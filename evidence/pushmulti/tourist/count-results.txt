@@ -22,3 +22,7 @@ min=17 received_total=0
 min=18 received_total=0
 min=19 received_total=0
 min=20 received_total=0
+min=21 received_total=0
+min=22 received_total=0
+min=23 received_total=0
+min=24 received_total=0
