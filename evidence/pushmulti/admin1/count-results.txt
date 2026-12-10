@@ -18,3 +18,5 @@ min=8 received_total=7
 open_test m8 pid0=2064 pid_now=2064
 min=9 received_total=9
 open_test m9 pid0=2064 pid_now=2064
+min=10 received_total=10
+open_test m10 pid0=2064 pid_now=2064
