@@ -1,0 +1,18 @@
+apk: app/build/outputs/apk/release/app-release.apk  bytes: 52453139
+sha256: 464dac87c7f4332bf18db5f5d4b4434cf40d4046393610407b32a10257a0a449
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Joe Sharm Travel, OU=Android, O=Joe Sharm Travel, L=Sharm El Sheikh, ST=South Sinai, C=EG
+V2 Signer: certificate SHA-256 digest: eed27f152c91d4a13d8ebdcea836a6649bec3ec88b740b6376d2b2ab7d978312
+V2 Signer: certificate SHA-1 digest: d1f9d4daca6d21f7a81cc9b76f1b32575cd485e5
+package: name='com.joesharmtravel.app' versionCode='6' versionName='1.5' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+application-label:'Joe Sharm Travel'
+launchable-activity: name='com.joesharm.travel.MainActivity'  label='' icon=''
