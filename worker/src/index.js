@@ -42,15 +42,37 @@ async function queryEq(tok, collection, field, value) {
   if (!r.ok) throw new Error('query ' + collection + ' ' + r.status);
   return (await r.json()).filter((x) => x.document).map((x) => x.document);
 }
+// Token documents keep their id, so a dead token can be deleted by name later.
+const docPath = (name) => String(name).split('/documents/')[1] || '';
+const docId = (name) => docPath(name).split('/').pop();
+const tokenOf = (d) => (d.fields && d.fields.token && d.fields.token.stringValue) || '';
+
 async function tokensFor(tok, uid) {
   const docs = await queryEq(tok, 'userTokens', 'uid', uid);
-  return docs.map((d) => d.fields && d.fields.token && d.fields.token.stringValue).filter(Boolean);
+  return docs.filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
 }
 async function allTokens(tok) {
   const r = await fetch(FS + '/adminTokens?pageSize=50', { headers: { authorization: 'Bearer ' + tok } });
   if (!r.ok) throw new Error('tokens ' + r.status);
   const j = await r.json();
-  return (j.documents || []).map((d) => d.fields && d.fields.token && d.fields.token.stringValue).filter(Boolean);
+  return (j.documents || []).filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
+}
+
+// A token document that can never receive a push again is deleted, not just skipped.
+async function dropToken(tok, docName) {
+  const p = docPath(docName);
+  if (!p) return false;
+  const r = await fetch(FS + '/' + p, { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } });
+  return r.ok;
+}
+
+// adminTokens document ids are "<uid>_<hash>"; that uid must still exist in admins/.
+let adminCache = {};
+async function isAdmin(tok, uid) {
+  if (uid in adminCache) return adminCache[uid];
+  const r = await fetch(FS + '/admins/' + uid, { headers: { authorization: 'Bearer ' + tok } });
+  adminCache[uid] = r.ok;
+  return r.ok;
 }
 const sv = (f, k) => (f[k] && (f[k].stringValue ?? f[k].integerValue)) ?? '';
 const idOf = (doc) => doc.name.split('/').pop();
@@ -68,14 +90,16 @@ async function send(tok, token, data) {
   const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
     method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
     body: JSON.stringify({ message: { token, data, android: { priority: 'HIGH', ttl: '3600s' } } }) });
-  if (r.status === 200) { fcmErr = ''; return r.status; }
+  if (r.status === 200) { fcmErr = ''; return { status: 200, unregistered: false }; }
   let body = '';
   try { body = (await r.text()).slice(0, 240).replace(/\s+/g, ' '); } catch (_) {}
   fcmErr = 'fcm ' + r.status + ' type=' + ((data && data.type) || '?') + ' ' + body;
-  return r.status;
+  // 404 UNREGISTERED means the app was uninstalled or the token was replaced: it never comes back.
+  return { status: r.status, unregistered: r.status === 404 && /UNREGISTERED|not been registered|Requested entity was not found/i.test(body) };
 }
 
 export async function run(env, dry, scheduledTime) {
+  adminCache = {};
   const sa = JSON.parse(env.SA);
   const tok = await accessToken(sa);
   const now = Date.now();
@@ -162,20 +186,47 @@ export async function run(env, dry, scheduledTime) {
   }
 
   let sent = 0;
+  const gone = [];   // token documents deleted this run, reported in KV `err`
   if (!dry) {
     if (admin.length) {
-      const at = await allTokens(tok);
-      for (const e of admin) for (const tk of at) if (await send(tok, tk, e) === 200) sent++;
+      for (const d of await allTokens(tok)) {
+        const uid = String(d.id).split('_')[0];
+        if (!uid || !(await isAdmin(tok, uid))) {
+          const why = uid ? 'no admins/' + uid : 'bad doc id';
+          if (await dropToken(tok, d.name)) gone.push('adminTokens/' + d.id + ' deleted: ' + why);
+          continue;
+        }
+        for (const e of admin) {
+          const res = await send(tok, d.token, e);
+          if (res.status === 200) { sent++; continue; }
+          if (res.unregistered) {
+            if (await dropToken(tok, d.name)) gone.push('adminTokens/' + d.id + ' deleted: fcm UNREGISTERED');
+            break;
+          }
+        }
+      }
     }
     for (const pe of personal) {
-      for (const tk of await tokensFor(tok, pe.uid)) if (await send(tok, tk, pe.data) === 200) sent++;
+      for (const d of await tokensFor(tok, pe.uid)) {
+        const res = await send(tok, d.token, pe.data);
+        if (res.status === 200) { sent++; continue; }
+        if (res.unregistered) {
+          if (await dropToken(tok, d.name)) gone.push('userTokens/' + d.id + ' deleted: fcm UNREGISTERED uid=' + pe.uid);
+          break;
+        }
+      }
     }
   }
   if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t)) {
     await env.STATE.put('last', JSON.stringify({ b, r, c, p, t }));
   }
-  if (!dry && fcmErr && env.STATE) {
-    try { await env.STATE.put('err', new Date().toISOString() + ' ' + fcmErr); } catch (_) {}
+  if (!dry && env.STATE) {
+    const notes = [];
+    if (fcmErr) notes.push(fcmErr);
+    if (gone.length) notes.push('cleanup ' + gone.join('; '));
+    if (notes.length) {
+      try { await env.STATE.put('err', new Date().toISOString() + ' ' + notes.join(' | ').slice(0, 400)); } catch (_) {}
+    }
   }
   return { admin: admin.length, personal: personal.length, sent };
 }
