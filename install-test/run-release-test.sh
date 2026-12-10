@@ -153,6 +153,8 @@ set_amount() {
   while [ $i -lt 12 ]; do adb shell input keyevent 67; i=$((i+1)); done
   sleep 1
   adb shell input text "40"; sleep 2
+  # the keypad covers the confirm button, so a tap on it lands on a digit: hide the keypad
+  adb shell input keyevent 4; sleep 3
 }
 # Scrolls the page down until the label is on screen, then taps it.
 tap_scroll() {
@@ -530,24 +532,19 @@ for code in $CODES; do
   fi
   # The amount field cannot be read back through uiautomator (it reports its hint), so the
   # screenshot is the evidence for the typed value and the sheet itself is the proof.
-  set_amount; sleep 2
-  adb exec-out screencap -p > "$OUTD/s51b-collect-amount.png"
-  adb shell uiautomator dump /sdcard/u4.xml > /dev/null 2>&1; adb pull /sdcard/u4.xml /tmp/u4.xml > /dev/null 2>&1
-  if grep -q 'Confirm cash received' /tmp/u4.xml; then
-    tap_text "=Confirm cash received"; sleep 10
-  else
-    say "Confirm cash received is not on screen, not tapping"
-  fi
-  adb exec-out screencap -p > "$OUTD/s52-collect-done.png"
-  adb shell uiautomator dump /sdcard/u3.xml > /dev/null 2>&1; adb pull /sdcard/u3.xml /tmp/u3.xml > /dev/null 2>&1
-  say "after confirm sheet dump:"
-  python3 - <<'PYDUMP' | tee -a "$SUM"
-import re
-x = open('/tmp/u3.xml', encoding='utf-8').read()
-i = x.find('Paid so far')
-print('  ' + (re.sub(r'\s+', ' ', x[i:i+500])[:300] if i > 0 else 'sheet closed'))
-PYDUMP
-  paid=$(python3 - <<'PYPAID'
+  paid=""
+  for attempt in 1 2; do
+    set_amount; sleep 2
+    adb exec-out screencap -p > "$OUTD/s51b-collect-amount.png"
+    adb shell uiautomator dump /sdcard/u4.xml > /dev/null 2>&1; adb pull /sdcard/u4.xml /tmp/u4.xml > /dev/null 2>&1
+    if grep -q 'Confirm cash received' /tmp/u4.xml; then
+      tap_text "=Confirm cash received"; sleep 10
+    else
+      say "Confirm cash received is not on screen, not tapping"
+    fi
+    adb exec-out screencap -p > "$OUTD/s52-collect-done.png"
+    adb shell uiautomator dump /sdcard/u3.xml > /dev/null 2>&1; adb pull /sdcard/u3.xml /tmp/u3.xml > /dev/null 2>&1
+    paid=$(python3 - <<'PYPAID'
 import re
 try:
     x=open('/tmp/u3.xml',encoding='utf-8').read()
@@ -561,7 +558,19 @@ vals=re.findall(r'text="([^"]*)"', m.group(1))
 print(vals[0] if vals else '')
 PYPAID
 )
-  say "after confirm, Paid so far = [$paid]"
+    say "after confirm attempt $attempt, Paid so far = [$paid]"
+    case "$paid" in
+      ""|0*) sleep 2 ;;
+      *) break ;;
+    esac
+  done
+  say "after confirm sheet dump:"
+  python3 - <<'PYDUMP' | tee -a "$SUM"
+import re
+x = open('/tmp/u3.xml', encoding='utf-8').read()
+i = x.find('Paid so far')
+print('  ' + (re.sub(r'\s+', ' ', x[i:i+500])[:300] if i > 0 else 'sheet closed'))
+PYDUMP
   case "$paid" in
     ""|0*) say "confirm did not change Paid so far" ;;
     *) COLLECTED=$code ;;
@@ -574,6 +583,20 @@ for n in 2 3; do adb shell input swipe 160 500 160 160 400; sleep 2; adb exec-ou
 # ---------- admin cancels the ZZTEST bookings from the in-app screen ----------
 # Only bookings whose own detail sheet shows ZZTEST are touched; anything else is skipped.
 navtap "My Bookings" 160; sleep 6
+adb shell uiautomator dump /sdcard/l.xml > /dev/null 2>&1; adb pull /sdcard/l.xml /tmp/list.xml > /dev/null 2>&1
+zztest_near() {
+  python3 - "$1" <<'PYNEAR'
+import re,sys
+code=sys.argv[1]
+try:
+    x=open('/tmp/list.xml',encoding='utf-8').read()
+except Exception:
+    raise SystemExit(1)
+joined=" | ".join(t for t in re.findall(r'text="([^"]*)"',x) if t.strip())
+i=joined.find(code)
+raise SystemExit(0 if i>=0 and 'ZZTEST' in joined[max(0,i-300):i+300] else 1)
+PYNEAR
+}
 BEFORE=$(codes)
 say "admin bookings on screen before cleanup: [$BEFORE]"
 CANCELLED=""
@@ -583,7 +606,7 @@ for code in $BEFORE; do
   adb exec-out screencap -p > "$OUTD/s60-open-$code.png"
   adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1
   adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1
-  if ! grep -q 'ZZTEST' /tmp/u.xml; then
+  if ! grep -q 'ZZTEST' /tmp/u.xml && ! zztest_near "$code"; then
     say "$code is not a ZZTEST booking, left alone"
     tap_btn "Close"; sleep 3
     continue
