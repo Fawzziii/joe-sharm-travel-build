@@ -6,7 +6,11 @@ import java.util.HashMap;
 public class Strings {
   public static final HashMap<String,String[]> TR = new HashMap<String,String[]>();
   static void P(String k, String en, String ru, String it, String ar) { TR.put(k, new String[]{en, ru, it, ar}); }
-  public static void init() {
+  private static boolean filled = false;
+  /** Fills the table once. The push service calls this on its own thread, so a second call must be a no-op. */
+  public static synchronized void init() {
+    if (filled) return;
+    filled = true;
         P("tagline", "Trips and easy booking, pay cash to your guide", "Поездки и удобное бронирование, оплата гиду наличными", "Gite e prenotazione facile, paghi in contanti alla guida", "رحلات وحجز سهل، والدفع كاش للمرشد");
         P("name", "Name", "Имя", "Nome", "الاسم");
         P("email", "Email", "Эл. почта", "Email", "الإيميل");

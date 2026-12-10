@@ -60,6 +60,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Crash.install(this);
+        android.util.Log.e("JSLife", "onCreate pid=" + android.os.Process.myPid() + " saved=" + (b != null) + " task=" + getTaskId());
+        getSharedPreferences("jst", MODE_PRIVATE).edit()
+                .putString("last_launch", "pid " + android.os.Process.myPid() + (b != null ? " restored" : " fresh")).apply();
         d = getResources().getDisplayMetrics().density;
         sp = getSharedPreferences("jst", MODE_PRIVATE);
         String forced = getIntent() == null ? null : getIntent().getStringExtra("jst_lang");
@@ -98,7 +102,18 @@ public class MainActivity extends Activity {
             });
         }
     }
-    @Override protected void onDestroy(){super.onDestroy();if(store!=null && store.cloud!=null)store.cloud.stop();}
+    @Override protected void onDestroy(){
+        android.util.Log.e("JSLife", "onDestroy pid=" + android.os.Process.myPid()
+                + " finishing=" + isFinishing() + " configChange=" + isChangingConfigurations());
+        super.onDestroy();
+        if(store!=null && store.cloud!=null)store.cloud.stop();
+    }
+    /** A notification tap or any later intent lands on the running screen; the activity is never rebuilt. */
+    @Override protected void onNewIntent(android.content.Intent i){
+        super.onNewIntent(i); setIntent(i);
+        android.util.Log.e("JSLife", "onNewIntent pid=" + android.os.Process.myPid() + " kept the screen");
+        render();
+    }
 
     /** Android 13+ asks once for the notification permission; the answer is remembered by the OS. */
     void askNotificationPermission() {
@@ -2032,6 +2047,11 @@ public class MainActivity extends Activity {
                 + (tok ? L4("registered", "\u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "registrato", "\u0645\u0633\u062c\u0651\u0644")
                        : L4("not registered", "\u043d\u0435 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "non registrato", "\u0644\u0627")), 13, tok ? INK : RED, false), lp(2));
         c.addView(tv(L4("Account type: ", "\u0422\u0438\u043f: ", "Tipo account: ", "\u0646\u0648\u0639 \u0627\u0644\u062d\u0633\u0627\u0628: ") + roleTxt, 13, MUTED, false), lp(2));
+        String crash = sp.getString("last_crash", "");
+        String restart = crash.isEmpty() ? sp.getString("last_launch", "") : crash;
+        if (restart.length() > 170) restart = restart.substring(0, 170);
+        if (restart.isEmpty()) restart = L4("none", "\u043d\u0435\u0442", "nessuna", "\u0644\u0627 \u064a\u0648\u062c\u062f");
+        c.addView(tv(L4("Last restart: ", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u043a: ", "Ultimo riavvio: ", "\u0622\u062e\u0631 \u0625\u0639\u0627\u062f\u0629 \u062a\u0634\u063a\u064a\u0644: ") + restart, 11, MUTED, false), lp(2));
         if (!perm) c.addView(tv(L4("Permission is off.", "\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e.", "Permesso disattivato.", "\u0627\u0644\u0625\u0630\u0646 \u0645\u0642\u0641\u0648\u0644."), 12, MUTED, false), lp(2));
         else if (!sysOn) c.addView(tv(L4("Blocked in phone settings.", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445.", "Bloccate nelle impostazioni.", "\u0645\u062d\u0638\u0648\u0631\u0629 \u0645\u0646 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0647\u0627\u062a\u0641."), 12, MUTED, false), lp(2));
         else if (!chanOn) c.addView(tv(L4("Booking channel is off.", "\u041a\u0430\u043d\u0430\u043b \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d.", "Canale prenotazioni disattivato.", "\u0642\u0646\u0627\u0629 \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0645\u0642\u0641\u0648\u0644\u0629."), 12, MUTED, false), lp(2));
