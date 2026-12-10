@@ -23,3 +23,6 @@ min=18 state=background onMessageReceived_count=2
 min=19 state=killed onMessageReceived_count=2
 min=20 state=killed onMessageReceived_count=2
 min=21 state=killed onMessageReceived_count=2
+min=22 state=killed onMessageReceived_count=2
+min=23 state=killed onMessageReceived_count=2
+min=24 state=killed onMessageReceived_count=2
