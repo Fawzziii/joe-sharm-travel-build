@@ -1,0 +1,66 @@
+Performing Streamed Install
+Success
+notification permission pre-granted
+signed in; waiting for the FCM token
+12-10 16:57:24.151  2160  2160 E JSPush  : token ok len=142
+12-10 16:57:24.151  2160  2160 E JSPush  : token ok len=142
+12-10 16:57:24.151  2160  2160 E JSPush  : token ok len=142
+A: Details not found
+text="1 seats left"
+text="Super Safari"
+text="★ 4.4 (14)  ·  Sat, 5 Dec · 2:30 PM  ·  Half day"
+text="35 EUR"
+text="2 seats left"
+text="Bedouin dinner with camel ride"
+text="★ 3.7 (14)  ·  Mon, 7 Dec · 3:30 PM  ·  Half day"
+text="Home"
+text="Manage"
+text="My Bookings"
+text="Reviews"
+text="Profile"
+A: waiting for the worker cron
+A: drawer captured
+B: Details not found
+text="Submarine"
+text="★ 3.9 (13)  ·  Mon, 7 Dec · 10:00 AM  ·  Half day"
+text="55 EUR"
+text="Sold out"
+text="Boat trip to Ras Mohammed and White Island"
+text="★ 4.6 (15)  ·  Sat, 5 Dec · 9:00 AM  ·  Full day"
+text="45 EUR"
+text="Home"
+text="Manage"
+text="My Bookings"
+text="Reviews"
+text="Profile"
+B: app backgrounded
+B: drawer captured
+C: Details not found
+text="Calendar"
+text="Camera"
+text="Chrome"
+text="Clock"
+text="Contacts"
+text="Drive"
+text="Files"
+text="Gmail"
+text="Google"
+text="Joe Sharm Travel"
+text="Maps"
+text="Messages"
+text="Phone"
+text="Photos"
+text="Safety"
+text="Settings"
+text="TMoble"
+text="YouTube"
+text="YT Music"
+text="Settings"
+text="Photos"
+text="Clock"
+text="Gmail"
+text="YouTube"
+text="Search web and more"
+C: app process killed
+C: drawer captured
+done
