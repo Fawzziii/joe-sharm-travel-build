@@ -5,6 +5,14 @@
 const PROJECT = 'joe-sharm-travel-demo';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 let cached = { token: '', exp: 0 };
+// Dedupe state kept in ONE KV value ("sent") so a run costs 1 read + 1 write
+// instead of two subrequests per event per device (free plan caps at 50).
+let seen = {}, seenDirty = false, aCache = {};
+function seenAt(k) { const e = seen[k]; return e ? e > Date.now() : false; }
+function markSeen(k, ttlSec) {
+  seen[k] = Date.now() + (ttlSec || 2592000) * 1000;
+  seenDirty = true;
+}
 
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const enc = (s) => new TextEncoder().encode(s);
@@ -123,7 +131,7 @@ export async function run(env, dry, scheduledTime) {
   for (const d of await query(tok, 'bookings', 'ts', b)) {
     const f = d.fields; b = Math.max(b, Number(sv(f, 'ts')));
     if (sv(f, 'status') !== 'confirmed') continue;
-    admin.push({ type: 'booking', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), seats: String(sv(f, 'seats')) });
+    admin.push({ k: 'b:' + idOf(d), data: { type: 'booking', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), seats: String(sv(f, 'seats')) } });
     sold.push({ tripId: sv(f, 'tripId'), date: sv(f, 'date'), title: sv(f, 'title') });
   }
   for (const d of await query(tok, 'bookings', 'cancelledAt', c)) {
@@ -131,17 +139,17 @@ export async function run(env, dry, scheduledTime) {
     const uid = sv(f, 'uid'), by = sv(f, 'cancelledBy');
     if (by && by === uid) {
       // The tourist cancelled: the admin needs to know, the tourist already knows.
-      admin.push({ type: 'cancel', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), paid: String(paidOf(f)) });
+      admin.push({ k: 'c:' + idOf(d), data: { type: 'cancel', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), paid: String(paidOf(f)) } });
     } else if (uid) {
       // The admin cancelled it: tell the tourist whose booking it was.
-      personal.push({ uid, data: { type: 'cancel_you', id: idOf(d), trip: sv(f, 'title'), date: sv(f, 'date'), paid: String(paidOf(f)) } });
+      personal.push({ uid, k: 'cy:' + idOf(d), data: { type: 'cancel_you', id: idOf(d), trip: sv(f, 'title'), date: sv(f, 'date'), paid: String(paidOf(f)) } });
     }
   }
   for (const d of await query(tok, 'bookings', 'lastPaymentTs', p)) {
     const f = d.fields; p = Math.max(p, Number(sv(f, 'lastPaymentTs')));
     const uid = sv(f, 'uid'); if (!uid) continue;
     const lp = lastPay(f);
-    personal.push({ uid, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR' } });
+    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR' } });
   }
   for (const d of await query(tok, 'trips', 'updatedAt', t)) {
     const f = d.fields; t = Math.max(t, Number(sv(f, 'updatedAt')));
@@ -151,7 +159,7 @@ export async function run(env, dry, scheduledTime) {
       const bf = bk.fields;
       if (sv(bf, 'status') !== 'confirmed') continue;
       const uid = sv(bf, 'uid'); if (!uid) continue;
-      personal.push({ uid, data: { type: 'trip_change', id: tripId, trip: title, fields: changed, when } });
+      personal.push({ uid, k: 'tc:' + tripId + ':' + when, data: { type: 'trip_change', id: tripId, trip: title, fields: changed, when } });
     }
   }
   // Reviews. The first run after this shipped starts the review watermark at "now" so the
@@ -167,38 +175,49 @@ export async function run(env, dry, scheduledTime) {
         if (rr.ok) { const td = await rr.json(); title = sv(td.fields, 'tEn') || sv(td.fields, 'title') || tripId; }
       } catch (_) {}
     }
-    admin.push({ type: 'review', id: idOf(d), name: sv(f, 'name'), rating: String(sv(f, 'rating')), trip: title });
+    admin.push({ k: 'r:' + idOf(d), data: { type: 'review', id: idOf(d), name: sv(f, 'name'), rating: String(sv(f, 'rating')), trip: title } });
   }
 
   // A departure that just took its last seat. One read per new booking, and one push per departure.
+  seen = {}; seenDirty = false; aCache = {};
+  if (env.STATE) {
+    try { seen = JSON.parse((await env.STATE.get('sent')) || '{}') || {}; } catch (_) { seen = {}; }
+    const nowMs = Date.now();
+    for (const k of Object.keys(seen)) { if (!seen[k] || seen[k] < nowMs) delete seen[k]; }
+  }
   for (const s1 of sold) {
     if (!s1.tripId || !s1.date) continue;
     const key = 'full:' + s1.tripId + ':' + s1.date;
-    if (env.STATE && (await env.STATE.get(key))) continue;
+    if (seenAt(key)) continue;
     const rr = await fetch(FS + '/trips/' + s1.tripId + '/dates/' + encodeURIComponent(s1.date), { headers: { authorization: 'Bearer ' + tok } });
     if (!rr.ok) continue;
     const doc = await rr.json();
     const left = doc.fields && doc.fields.seatsLeft ? Number(doc.fields.seatsLeft.integerValue) : -1;
     if (left === 0) {
-      admin.push({ type: 'full', id: s1.tripId, trip: s1.title, date: s1.date, when: s1.date + ':full' });
-      if (env.STATE && !dry) await env.STATE.put(key, '1', { expirationTtl: 5184000 });
+      admin.push({ k: 'f:' + s1.tripId + ':' + s1.date, data: { type: 'full', id: s1.tripId, trip: s1.title, date: s1.date, when: s1.date + ':full' } });
+      if (!dry) markSeen(key, 5184000);
     }
   }
 
-  let sent = 0;
+  let sent = 0, dedup = 0;
   const gone = [];   // token documents deleted this run, reported in KV `err`
   if (!dry) {
     if (admin.length) {
       for (const d of await allTokens(tok)) {
         const uid = String(d.id).split('_')[0];
-        if (!uid || !(await isAdmin(tok, uid))) {
+        if (uid && aCache[uid] === undefined) aCache[uid] = await isAdmin(tok, uid);
+        if (!uid || !aCache[uid]) {
           const why = uid ? 'no admins/' + uid : 'bad doc id';
           if (await dropToken(tok, d.name)) gone.push('adminTokens/' + d.id + ' deleted: ' + why);
           continue;
         }
         for (const e of admin) {
-          const res = await send(tok, d.token, e);
-          if (res.status === 200) { sent++; continue; }
+          // One push per event per device, remembered in KV so a restart, an overlapping
+          // run or a lost watermark can never send the same booking twice.
+          const mk = 'n:' + e.k + '|' + d.id;
+          if (seenAt(mk)) { dedup++; continue; }
+          const res = await send(tok, d.token, e.data);
+          if (res.status === 200) { sent++; markSeen(mk); continue; }
           if (res.unregistered) {
             if (await dropToken(tok, d.name)) gone.push('adminTokens/' + d.id + ' deleted: fcm UNREGISTERED');
             break;
@@ -208,14 +227,19 @@ export async function run(env, dry, scheduledTime) {
     }
     for (const pe of personal) {
       for (const d of await tokensFor(tok, pe.uid)) {
+        const mk = 'n:' + pe.k + '|' + d.id;
+        if (seenAt(mk)) { dedup++; continue; }
         const res = await send(tok, d.token, pe.data);
-        if (res.status === 200) { sent++; continue; }
+        if (res.status === 200) { sent++; markSeen(mk); continue; }
         if (res.unregistered) {
           if (await dropToken(tok, d.name)) gone.push('userTokens/' + d.id + ' deleted: fcm UNREGISTERED uid=' + pe.uid);
           break;
         }
       }
     }
+  }
+  if (env.STATE && seenDirty) {
+    try { await env.STATE.put('sent', JSON.stringify(seen)); } catch (_) {}
   }
   if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t)) {
     await env.STATE.put('last', JSON.stringify({ b, r, c, p, t }));
@@ -228,7 +252,12 @@ export async function run(env, dry, scheduledTime) {
       try { await env.STATE.put('err', new Date().toISOString() + ' ' + notes.join(' | ').slice(0, 400)); } catch (_) {}
     }
   }
-  return { admin: admin.length, personal: personal.length, sent };
+  // A tiny run log, written only when something was sent or skipped as a duplicate,
+  // so "two runs in a row" can be checked from the KV without reading logs.
+  if (!dry && env.STATE && (sent || dedup)) {
+    try { await env.STATE.put('log:' + now, JSON.stringify({ sent, dedup, admin: admin.length, personal: personal.length }), { expirationTtl: 604800 }); } catch (_) {}
+  }
+  return { admin: admin.length, personal: personal.length, sent, dedup };
 }
 
 export default {
