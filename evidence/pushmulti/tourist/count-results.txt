@@ -30,3 +30,7 @@ min=25 received_total=0
 min=26 received_total=0
 min=27 received_total=0
 min=28 received_total=0
+min=29 received_total=0
+min=30 received_total=0
+min=31 received_total=0
+min=32 received_total=0
