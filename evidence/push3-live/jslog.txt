@@ -34,3 +34,7 @@
 12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
 12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
 12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:36:37.928  2554  4959 E JSPush  : onMessageReceived type=booking id=GH88CC role=admin canPost=true keys=[name, id, trip, type, seats] hasNotifPayload=false
+12-10 17:36:37.929  2554  4959 E JSPush  : calling Notif.post channel=jst_booking nid=2056156291
+12-10 17:36:37.929  2554  4959 E JSPush  : Notif.post channel=jst_booking canPost=true enabled=true
+12-10 17:36:37.935  2554  4959 E JSPush  : Notif.post notify() done id=2056156291

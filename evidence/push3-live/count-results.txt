@@ -5,3 +5,6 @@ token chars: 143
 min=1 state=open onMessageReceived_count=0
 min=2 state=open onMessageReceived_count=0
 min=3 state=open onMessageReceived_count=0
+min=4 state=open onMessageReceived_count=0
+min=5 state=open onMessageReceived_count=1
+min=6 state=open onMessageReceived_count=1
