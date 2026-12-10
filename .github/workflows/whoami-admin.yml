@@ -23,6 +23,8 @@ jobs:
           : > $O
           SIGN=$(curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$K" \
             -H 'Content-Type: application/json' \
+            -H 'X-Android-Package: com.joesharmtravel.app' \
+            -H 'X-Android-Cert: D1F9D4DACA6D21F7A81CC9B76F1B32575CD485E5' \
             -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
           UID_=$(printf '%s' "$SIGN" | jq -r '.localId // empty')
           TOK=$(printf '%s' "$SIGN" | jq -r '.idToken // empty')
