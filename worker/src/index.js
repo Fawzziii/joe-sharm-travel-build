@@ -8,6 +8,11 @@ let cached = { token: '', exp: 0 };
 // Dedupe state kept in ONE KV value ("sent") so a run costs 1 read + 1 write
 // instead of two subrequests per event per device (free plan caps at 50).
 let seen = {}, seenDirty = false, aCache = {};
+// Free plan allows 50 subrequests per invocation. Count them and stop before the cap,
+// because a run that dies halfway is what re-sent notifications.
+let sreq = 0;
+const SREQ_MAX = 45, SREQ_SOFT = 30;
+async function f2(url, opts) { sreq++; return globalThis.fetch(url, opts); }
 function seenAt(k) { const e = seen[k]; return e ? e > Date.now() : false; }
 function markSeen(k, ttlSec) {
   seen[k] = Date.now() + (ttlSec || 2592000) * 1000;
@@ -26,7 +31,7 @@ async function accessToken(sa) {
   const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, enc(head + '.' + claim));
-  const r = await fetch('https://oauth2.googleapis.com/token', {
+  const r = await f2('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=' + head + '.' + claim + '.' + b64u(sig) });
   if (!r.ok) throw new Error('token ' + r.status);
@@ -38,15 +43,15 @@ async function accessToken(sa) {
 async function query(tok, collection, field, after) {
   const body = { structuredQuery: { from: [{ collectionId: collection }],
     where: { fieldFilter: { field: { fieldPath: field }, op: 'GREATER_THAN', value: { integerValue: String(after) } } },
-    orderBy: [{ field: { fieldPath: field }, direction: 'ASCENDING' }], limit: 20 } };
-  const r = await fetch(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    orderBy: [{ field: { fieldPath: field }, direction: 'ASCENDING' }], limit: 8 } };
+  const r = await f2(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('query ' + collection + ' ' + r.status);
   return (await r.json()).filter((x) => x.document).map((x) => x.document);
 }
 async function queryEq(tok, collection, field, value) {
   const body = { structuredQuery: { from: [{ collectionId: collection }],
     where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } }, limit: 20 } };
-  const r = await fetch(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await f2(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('query ' + collection + ' ' + r.status);
   return (await r.json()).filter((x) => x.document).map((x) => x.document);
 }
@@ -60,7 +65,7 @@ async function tokensFor(tok, uid) {
   return docs.filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
 }
 async function allTokens(tok) {
-  const r = await fetch(FS + '/adminTokens?pageSize=50', { headers: { authorization: 'Bearer ' + tok } });
+  const r = await f2(FS + '/adminTokens?pageSize=50', { headers: { authorization: 'Bearer ' + tok } });
   if (!r.ok) throw new Error('tokens ' + r.status);
   const j = await r.json();
   return (j.documents || []).filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
@@ -70,7 +75,7 @@ async function allTokens(tok) {
 async function dropToken(tok, docName) {
   const p = docPath(docName);
   if (!p) return false;
-  const r = await fetch(FS + '/' + p, { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } });
+  const r = await f2(FS + '/' + p, { method: 'DELETE', headers: { authorization: 'Bearer ' + tok } });
   return r.ok;
 }
 
@@ -78,7 +83,7 @@ async function dropToken(tok, docName) {
 let adminCache = {};
 async function isAdmin(tok, uid) {
   if (uid in adminCache) return adminCache[uid];
-  const r = await fetch(FS + '/admins/' + uid, { headers: { authorization: 'Bearer ' + tok } });
+  const r = await f2(FS + '/admins/' + uid, { headers: { authorization: 'Bearer ' + tok } });
   adminCache[uid] = r.ok;
   return r.ok;
 }
@@ -95,7 +100,7 @@ const paidOf = (f) => { try { return (f.payments.arrayValue.values || []).reduce
 let fcmErr = '';
 
 async function send(tok, token, data) {
-  const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
+  const r = await f2(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
     method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
     body: JSON.stringify({ message: { token, data, android: { priority: 'HIGH', ttl: '3600s' } } }) });
   if (r.status === 200) { fcmErr = ''; return { status: 200, unregistered: false }; }
@@ -111,6 +116,8 @@ export async function run(env, dry, scheduledTime) {
   const sa = JSON.parse(env.SA);
   const tok = await accessToken(sa);
   const now = Date.now();
+  sreq = 0;
+  let capped = false;
   let st = null;
   if (env.STATE) {
     st = JSON.parse((await env.STATE.get('last')) || 'null');
@@ -166,12 +173,13 @@ export async function run(env, dry, scheduledTime) {
   // reviews already in the database are not pushed as a burst of old notifications.
   if (env.STATE && !(await env.STATE.get('rinit'))) { r = now; await env.STATE.put('rinit', '1'); }
   for (const d of await query(tok, 'reviews', 'ts', r)) {
+    if (sreq >= SREQ_SOFT) { capped = true; break; }
     const f = d.fields; r = Math.max(r, Number(sv(f, 'ts')));
     const tripId = sv(f, 'tripId');
     let title = tripId;
     if (tripId) {
       try {
-        const rr = await fetch(FS + '/trips/' + tripId, { headers: { authorization: 'Bearer ' + tok } });
+        const rr = await f2(FS + '/trips/' + tripId, { headers: { authorization: 'Bearer ' + tok } });
         if (rr.ok) { const td = await rr.json(); title = sv(td.fields, 'tEn') || sv(td.fields, 'title') || tripId; }
       } catch (_) {}
     }
@@ -187,9 +195,10 @@ export async function run(env, dry, scheduledTime) {
   }
   for (const s1 of sold) {
     if (!s1.tripId || !s1.date) continue;
+    if (sreq >= SREQ_SOFT) { capped = true; break; }
     const key = 'full:' + s1.tripId + ':' + s1.date;
     if (seenAt(key)) continue;
-    const rr = await fetch(FS + '/trips/' + s1.tripId + '/dates/' + encodeURIComponent(s1.date), { headers: { authorization: 'Bearer ' + tok } });
+    const rr = await f2(FS + '/trips/' + s1.tripId + '/dates/' + encodeURIComponent(s1.date), { headers: { authorization: 'Bearer ' + tok } });
     if (!rr.ok) continue;
     const doc = await rr.json();
     const left = doc.fields && doc.fields.seatsLeft ? Number(doc.fields.seatsLeft.integerValue) : -1;
@@ -204,6 +213,7 @@ export async function run(env, dry, scheduledTime) {
   if (!dry) {
     if (admin.length) {
       for (const d of await allTokens(tok)) {
+        if (capped) break;
         const uid = String(d.id).split('_')[0];
         if (uid && aCache[uid] === undefined) aCache[uid] = await isAdmin(tok, uid);
         if (!uid || !aCache[uid]) {
@@ -212,6 +222,7 @@ export async function run(env, dry, scheduledTime) {
           continue;
         }
         for (const e of admin) {
+          if (sreq >= SREQ_MAX) { capped = true; break; }
           // One push per event per device, remembered in KV so a restart, an overlapping
           // run or a lost watermark can never send the same booking twice.
           const mk = 'n:' + e.k + '|' + d.id;
@@ -226,7 +237,9 @@ export async function run(env, dry, scheduledTime) {
       }
     }
     for (const pe of personal) {
+      if (capped) break;
       for (const d of await tokensFor(tok, pe.uid)) {
+        if (sreq >= SREQ_MAX) { capped = true; break; }
         const mk = 'n:' + pe.k + '|' + d.id;
         if (seenAt(mk)) { dedup++; continue; }
         const res = await send(tok, d.token, pe.data);
@@ -238,6 +251,9 @@ export async function run(env, dry, scheduledTime) {
       }
     }
   }
+  // If the budget ran out, leave the watermarks untouched: the next run re-reads the same
+  // window, the `sent` map skips what already went out, and the rest goes in the next batch.
+  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; }
   if (env.STATE && seenDirty) {
     try { await env.STATE.put('sent', JSON.stringify(seen)); } catch (_) {}
   }
@@ -254,8 +270,8 @@ export async function run(env, dry, scheduledTime) {
   }
   // A tiny run log, written only when something was sent or skipped as a duplicate,
   // so "two runs in a row" can be checked from the KV without reading logs.
-  if (!dry && env.STATE && (sent || dedup)) {
-    try { await env.STATE.put('log:' + now, JSON.stringify({ sent, dedup, admin: admin.length, personal: personal.length }), { expirationTtl: 604800 }); } catch (_) {}
+  if (!dry && env.STATE && (sent || dedup || capped)) {
+    try { await env.STATE.put('log:' + now, JSON.stringify({ sent, dedup, admin: admin.length, personal: personal.length, capped, sreq }), { expirationTtl: 604800 }); } catch (_) {}
   }
   return { admin: admin.length, personal: personal.length, sent, dedup };
 }
