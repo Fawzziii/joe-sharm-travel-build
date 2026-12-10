@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.joesharmtravel.app/com.joesharm.travel.MainActivity
+TotalTime: 1004
+WaitTime: 1005
+Complete
