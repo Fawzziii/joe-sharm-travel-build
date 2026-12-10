@@ -1,2 +1,22 @@
-signIn: uid= token_len=0
-signIn error: Permission denied on the service.
+signIn: uid=aSSt32XU5Jb6kO77artKKz2P51F2 token_len=964
+signIn ok
+admins/aSSt32XU5Jb6kO77artKKz2P51F2 -> HTTP 200
+bookings list -> HTTP 200
+bookings docs returned: 215
+{
+  "documents": [
+    {
+      "name": "projects/joe-sharm-travel-demo/databases/(default)/documents/bookings/0dFpQ7R1Kfn5xKP9F6oK",
+      "fields": {
+        "seats": {
+          "integerValue": "2"
+        },
+        "tripId": {
+          "stringValue": "t_demo_251"
+        },
+        "amount": {
+          "integerValue": "80"
+        },
+        "name": {
+          "stringValue": "zezofawzi1+zzb
+reviews list -> HTTP 200, docs: 105
