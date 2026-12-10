@@ -28,3 +28,5 @@ open_test m13 pid0=2064 pid_now=2064
 min=14 received_total=12
 min=15 received_total=13
 open_test m15 pid0=2064 pid_now=2064
+min=16 received_total=14
+open_test m16 pid0=2064 pid_now=2064
