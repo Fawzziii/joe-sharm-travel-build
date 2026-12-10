@@ -14,38 +14,52 @@ import android.os.Build;
  * Local notifications. There is no server push on the free plan: these fire on the
  * device from the app's own Firestore listeners, so they arrive while the app is
  * installed and the listener is live, with no paid service.
- * One channel per event type, because a channel's sound is fixed once the channel is
- * created: a new booking, a new review and a cancellation each get their own short sound.
- * The status-bar icon is the app logo silhouette, not the ship.
+ *
+ * The channels are the v2 ids: a channel's importance and sound are frozen once it exists, so the
+ * first channels (IMPORTANCE_DEFAULT) could never become a heads-up banner with sound. The v2
+ * channels are IMPORTANCE_HIGH with the soft app sound, vibration and a public lock screen, and the
+ * old low channels are deleted so nothing can fall back to them.
  */
 final class Notif {
 
-    static final String CH_BOOKING = "jst_booking";
-    static final String CH_REVIEW = "jst_review";
-    static final String CH_CANCEL = "jst_cancel";
+    static final String CH_BOOKING = "jst_booking_v2";
+    static final String CH_REVIEW = "jst_review_v2";
+    static final String CH_CANCEL = "jst_cancel_v2";
     /** Silent low channel for the group summary, so the summary never plays a second sound. */
     static final String CH_MISC = "jst_misc";
     static final String GROUP = "jst_bookings";
     static final int SUMMARY_ID = 1000;
+    /** The channels that shipped first; kept only so init can delete them. */
+    private static final String[] OLD = {"jst_booking", "jst_review", "jst_cancel"};
 
     static void init(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
-        channel(c, nm, CH_BOOKING, "Joe Sharm: bookings", R.raw.snd_booking);
-        channel(c, nm, CH_REVIEW, "Joe Sharm: reviews", R.raw.snd_review);
-        channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations", R.raw.snd_cancel);
+        for (String old : OLD) {
+            try { nm.deleteNotificationChannel(old); } catch (Throwable ignore) { }
+        }
+        channel(c, nm, CH_BOOKING, "Joe Sharm: bookings");
+        channel(c, nm, CH_REVIEW, "Joe Sharm: reviews");
+        channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations");
         if (nm.getNotificationChannel(CH_MISC) == null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CH_MISC, "Joe Sharm Travel", NotificationManager.IMPORTANCE_LOW));
         }
     }
 
-    private static void channel(Context c, NotificationManager nm, String id, String label, int sound) {
+    /** One high-importance channel per event type: heads-up banner, the soft sound, vibration, public. */
+    private static void channel(Context c, NotificationManager nm, String id, String label) {
         if (nm.getNotificationChannel(id) != null) return;
-        NotificationChannel ch = new NotificationChannel(id, label, NotificationManager.IMPORTANCE_DEFAULT);
-        ch.setSound(soundUri(c, sound), new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
+        NotificationChannel ch = new NotificationChannel(id, label, NotificationManager.IMPORTANCE_HIGH);
+        ch.setDescription(label);
+        ch.setSound(soundUri(c, R.raw.snd_soft), new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+        ch.enableVibration(true);
+        ch.setVibrationPattern(new long[]{0, 220, 160, 220});
+        ch.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
+        ch.setShowBadge(true);
         nm.createNotificationChannel(ch);
     }
 
@@ -54,9 +68,7 @@ final class Notif {
     }
 
     static int soundFor(String channelId) {
-        if (CH_REVIEW.equals(channelId)) return R.raw.snd_review;
-        if (CH_CANCEL.equals(channelId)) return R.raw.snd_cancel;
-        return R.raw.snd_booking;
+        return R.raw.snd_soft;
     }
 
     /** Android 13+ needs the runtime notification permission; older versions always may post. */
@@ -110,11 +122,21 @@ final class Notif {
         b.setSmallIcon(R.drawable.ic_stat_logo).setLargeIcon(large(c))
                 .setContentTitle(title)
                 .setContentText(body)
+                .setStyle(new android.app.Notification.BigTextStyle().bigText(body))
                 .setContentIntent(openApp(c, extras, id))
                 .setGroup(GROUP)
-                .setOnlyAlertOnce(true)
+                .setCategory(android.app.Notification.CATEGORY_EVENT)
+                .setColor(0xFF0A1F33)
+                .setVisibility(android.app.Notification.VISIBILITY_PUBLIC)
+                .setShowWhen(true)
                 .setAutoCancel(true);
-        if (Build.VERSION.SDK_INT < 26) b.setSound(soundUri(c, soundFor(channelId)));
+        if (Build.VERSION.SDK_INT < 26) {
+            b.setPriority(android.app.Notification.PRIORITY_HIGH)
+                    .setDefaults(android.app.Notification.DEFAULT_SOUND
+                            | android.app.Notification.DEFAULT_VIBRATE
+                            | android.app.Notification.DEFAULT_LIGHTS)
+                    .setSound(soundUri(c, soundFor(channelId)));
+        }
         nm.notify(id, b.build());
         android.util.Log.e("JSPush", "Notif.post notify() done id=" + id);
         // The group summary keeps many notifications collapsed under one heading. It sits on
@@ -128,4 +150,3 @@ final class Notif {
         nm.notify(SUMMARY_ID, sum.build());
     }
 }
-
