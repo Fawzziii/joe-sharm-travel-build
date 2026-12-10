@@ -10,3 +10,5 @@ open_test m3 pid0=2064 pid_now=2064
 min=4 received_total=3
 min=5 received_total=4
 open_test m5 pid0=2064 pid_now=2064
+min=6 received_total=5
+open_test m6 pid0=2064 pid_now=2064
