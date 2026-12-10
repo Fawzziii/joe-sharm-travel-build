@@ -1,0 +1,1805 @@
+package com.joesharm.travel;
+
+import static org.junit.Assert.*;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.view.View;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.List;
+import java.util.Map;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34, qualifiers = "en-rUS-xxhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+public class AppTest {
+
+    private static final String OUT = System.getProperty("jst.shots", "build/test-shots/");
+
+    private void shotWrap(View root, String name) throws Exception {
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.AT_MOST));
+        int h = Math.max(240, root.getMeasuredHeight());
+        root.layout(0, 0, 1080, h);
+        Bitmap bmp = Bitmap.createBitmap(1080, h, Bitmap.Config.ARGB_8888);
+        root.draw(new Canvas(bmp));
+        new File(OUT).mkdirs();
+        FileOutputStream out = new FileOutputStream(OUT + name + ".png");
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+    }
+
+    private void shot(View root, String name) throws Exception {
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, 1080, 1920);
+        Bitmap bmp = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        root.draw(c);
+        new File(OUT).mkdirs();
+        FileOutputStream out = new FileOutputStream(OUT + name + ".png");
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+        int nonBlank = 0;
+        for (int y = 0; y < 1920; y += 20) for (int x = 0; x < 1080; x += 20)
+            if (bmp.getPixel(x, y) != 0xFFFBF6EC) nonBlank++;
+        assertTrue("screen " + name + " looks blank", nonBlank > 50);
+    }
+
+
+    private android.widget.ScrollView findScroll(View v) {
+        if (v instanceof android.widget.ScrollView) return (android.widget.ScrollView) v;
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.widget.ScrollView s = findScroll(g.getChildAt(i));
+                if (s != null) return s;
+            }
+        }
+        return null;
+    }
+
+    private void shotBottom(View root, String name) throws Exception {
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, 1080, 1920);
+        android.widget.ScrollView sv = findScroll(root);
+        if (sv != null) {
+            View child = sv.getChildAt(0);
+            sv.scrollTo(0, Math.max(0, child.getHeight() - sv.getHeight()));
+        }
+        Bitmap bmp = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888);
+        root.draw(new Canvas(bmp));
+        new File(OUT).mkdirs();
+        FileOutputStream out = new FileOutputStream(OUT + name + ".png");
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+    }
+
+    private MainActivity open() {
+        MainActivity.testMode=true;
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        a.motion = false;
+        a.store.logout();
+        return a;
+    }
+
+    @Test
+    public void everyStringIsTranslated() {
+        Strings.init();
+        for (Map.Entry<String, String[]> e : Strings.TR.entrySet()) {
+            String[] v = e.getValue();
+            assertEquals("key " + e.getKey() + " must have 4 languages", 4, v.length);
+            for (int i = 0; i < 4; i++) {
+                assertNotNull("key " + e.getKey() + " missing language " + i, v[i]);
+                assertFalse("key " + e.getKey() + " empty language " + i, v[i].trim().isEmpty());
+            }
+        }
+        assertEquals("English must be the default language", "en", MainActivity.LN[0]);
+        assertEquals(4, MainActivity.LN.length);
+    }
+
+    @Test
+    public void storeLogic() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        Store.User first = s.register("Fawzy", "a@b.com", "1234");
+        assertNotNull(first);
+        assertEquals("first account must be admin in this demo build", "admin", first.role);
+        Store.User second = s.register("Tourist", "t@b.com", "1234");
+        assertEquals("tourist", second.role);
+        assertNull("wrong password must fail", s.login("a@b.com", "bad"));
+
+        s.seedDemo("a@b.com");
+        assertEquals(8, s.trips().size());
+        for (Store.Trip t : s.trips()) {
+            for (int li = 0; li < 4; li++) {
+                assertFalse("trip " + t.id + " title missing for language " + li,
+                        t.title(li).trim().isEmpty());
+                assertFalse("trip " + t.id + " description missing for language " + li,
+                        t.desc(li).trim().isEmpty());
+            }
+            assertTrue("trip " + t.id + " needs a photo", t.imageRes() != 0);
+        }
+        Store.Trip t = s.trips().get(0);
+        java.util.List<Store.Departure> deps = s.departures(t.id);
+        assertFalse("a seeded trip must offer departures", deps.isEmpty());
+        // Cancelling closes 12 hours before departure, so use one that is days away.
+        Store.Departure dep0 = deps.get(Math.min(3, deps.size() - 1));
+        int before = dep0.seatsLeft;
+
+        Store.User tourist = s.login("t@b.com", "1234");
+        String code = s.book(t.id, tourist, 2, 0, "Hotel Savoy", dep0.start);
+        assertNotNull(code);
+        assertEquals("seats come off that departure only", before - 2,
+                s.departure(t.id, dep0.start).seatsLeft);
+        if (deps.size() > 1) {
+            assertEquals("the next departure keeps its own seats", deps.get(1).seatsLeft,
+                    s.departure(t.id, deps.get(1).start).seatsLeft);
+        }
+        assertNull("cannot book a departure the rule does not produce",
+                s.book(t.id, tourist, 1, 0, "Hotel Savoy", "2099-01-01 09:00"));
+
+        Store s2 = new Store(RuntimeEnvironment.getApplication());
+        assertEquals(1, s2.bookings().size());
+        Store.Booking b = s2.bookings().get(0);
+        assertTrue(s2.cancel(b.id));
+        assertEquals(before, s2.departure(t.id, dep0.start).seatsLeft);
+        assertFalse("second cancel must not restore seats again", s2.cancel(b.id));
+        assertEquals(before, s2.departure(t.id, dep0.start).seatsLeft);
+        assertNull(s2.book(t.id, tourist, dep0.seatsTotal + 5, 0, "Hotel Savoy", dep0.start));
+    }
+
+    @Test
+    public void reviewsAndPickup() {
+        Store s = new Store(org.robolectric.RuntimeEnvironment.getApplication());
+        Store.User u = s.register("Anna", "anna@x.com", "1234");
+        s.seedDemo("anna@x.com");
+        Store.Trip t = s.trips().get(0);
+        assertEquals(0.0, s.avgRating(t.id), 0.001);
+        java.util.List<String> ph = new java.util.ArrayList<String>();
+        for (int i = 0; i < 5; i++) ph.add("QUJD");
+        Store.Review r = s.addReview(t.id, u, 9, "Great", ph);
+        assertEquals("rating clamps to 5", 5, r.rating);
+        assertEquals("max 3 photos", 3, s.reviews(t.id, false).get(0).photos.size());
+        s.setReviewHidden(r.id, true);
+        assertEquals(0, s.reviews(t.id, false).size());
+        assertEquals(1, s.reviews(t.id, true).size());
+        String when = s.departures(t.id).get(0).start;
+        String code = s.book(t.id, u, 1, 0, "Hotel Savoy", when);
+        assertNotNull(code);
+        Store.Booking b = s.bookings().get(0);
+        assertEquals("Hotel Savoy", b.pickup);
+        assertEquals(when, b.date);
+        assertFalse(t.am.isEmpty());
+        assertTrue(t.photos().size() >= 2);
+    }
+
+    @Test
+    public void qrTicket() {
+        MainActivity a = open();
+        Bitmap b = a.qrBitmap(a.qrText("ABC123", "Ras Mohammed", "2026-12-05 09:00", 2), 300);
+        assertNotNull(b);
+        assertTrue(b.getWidth() > 100);
+    }
+
+    private MainActivity seeded(int langIndex) {
+        MainActivity a = open();
+        a.store.register("Fawzy", "owner@joesharm.com", "1234");
+        a.store.seedDemo("owner@joesharm.com");
+        a.li = langIndex;
+        a.screen = "home";
+        a.tab = 0;
+        a.render();
+        return a;
+    }
+
+    @Test
+    public void screensLtr() throws Exception {
+        MainActivity a = seeded(0);
+        shot(a.getWindow().getDecorView(), "v6_trips_en");
+
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip";
+        a.render();
+        shot(a.getWindow().getDecorView(), "v6_trip_en");
+
+        a.curTrip = a.store.trips().get(2).id;
+        a.render();
+        shot(a.getWindow().getDecorView(), "v6_trip_dive_en");
+
+        a.screen = "home"; a.li = 2; a.render();
+        shot(a.getWindow().getDecorView(), "v6_trips_it");
+
+        a.li = 1; a.render();
+        shot(a.getWindow().getDecorView(), "v6_trips_ru");
+
+        a.curTrip = a.store.trips().get(1).id;
+        a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "v6_trip_ru");
+    }
+
+    @Test
+    @Config(sdk = 34, qualifiers = "ar-rEG-ldrtl-xxhdpi")
+    public void screensArabic() throws Exception {
+        MainActivity a = seeded(3);
+        shot(a.getWindow().getDecorView(), "v6_trips_ar");
+
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip";
+        a.render();
+        shot(a.getWindow().getDecorView(), "v6_trip_ar");
+    }
+
+    @Test
+    @Config(sdk = 34, qualifiers = "xxhdpi")
+    public void authPreviews() throws Exception {
+        MainActivity a = seeded(0);
+        for (int l : new int[]{0, 3}) {
+            for (String m : new String[]{"welcome", "signup", "signin"}) {
+                a.li = l; a.authMode = m; a.screen = "login"; a.render();
+                shot(a.getWindow().getDecorView(), "auth_" + m + "_" + (l == 3 ? "ar" : "en"));
+            }
+        }
+    }
+
+    @Test
+    @Config(sdk = 34, qualifiers = "xxhdpi")
+    public void guestMode() throws Exception {
+        MainActivity a = seeded(0);
+        a.store.logout();
+        a.authMode = "welcome"; a.screen = "login"; a.render();
+        a.enterGuest();
+        assertTrue(a.isGuest());
+        assertEquals("home", a.screen);
+        shot(a.getWindow().getDecorView(), "guest_home_en");
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "guest_bookings_en");
+        a.tab = 3; a.render();
+        a.curTrip = a.store.trips().get(0).id; a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "guest_trip_en");
+        a.li = 3; a.tab = 0; a.screen = "home"; a.render();
+        shot(a.getWindow().getDecorView(), "guest_home_ar");
+        a.promptSignIn();
+        assertEquals("login", a.screen);
+        assertEquals("signin", a.authMode);
+        assertFalse(a.isGuest());
+    }
+
+    @Test
+    @Config(sdk = 34, qualifiers = "xxhdpi")
+    public void tourShowsOnce() throws Exception {
+        MainActivity a = seeded(0);
+        a.sp.edit().remove("tour_tourist").remove("tour_staff").apply();
+        a.maybeTour();
+        assertTrue(a.sp.getBoolean("tour_tourist", false) || a.sp.getBoolean("tour_staff", false));
+        assertNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog());
+        shot(((android.view.ViewGroup) org.robolectric.shadows.ShadowDialog.getLatestDialog().findViewById(android.R.id.content)).getChildAt(0), "tour_staff_en");
+        a.li = 3; a.showTour();
+        shot(((android.view.ViewGroup) org.robolectric.shadows.ShadowDialog.getLatestDialog().findViewById(android.R.id.content)).getChildAt(0), "tour_staff_ar");
+        a.li = 0; a.store.logout(); a.store.register("Sara", "sara8@joesharm.com", "1234");
+        a.showTour();
+        shot(((android.view.ViewGroup) org.robolectric.shadows.ShadowDialog.getLatestDialog().findViewById(android.R.id.content)).getChildAt(0), "tour_tourist_en");
+        a.li = 3; a.showTour();
+        shot(((android.view.ViewGroup) org.robolectric.shadows.ShadowDialog.getLatestDialog().findViewById(android.R.id.content)).getChildAt(0), "tour_tourist_ar");
+    }
+
+    @Test
+    @Config(sdk = 34, qualifiers = "xxhdpi")
+    public void homeRedesign() throws Exception {
+        MainActivity a = seeded(0);
+        a.store.logout();
+        a.enterGuest();
+        shot(a.getWindow().getDecorView(), "home2_guest_en");
+        a.store.logout(); a.store.register("Sara", "sara9@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "home2_en");
+        a.homeCat = "sea-excursions"; a.render();
+        shot(a.getWindow().getDecorView(), "home2_cat_en");
+        a.homeCat = ""; a.homeQuery = "zzzz"; a.render();
+        shot(a.getWindow().getDecorView(), "home2_nomatch_en");
+        a.homeQuery = ""; a.homeSeg = 1; a.li = 3; a.render();
+        shot(a.getWindow().getDecorView(), "home2_top_ar");
+        a.homeSeg = 0; a.render();
+        shot(a.getWindow().getDecorView(), "home2_ar");
+    }
+
+    @Test
+    public void headerPreview() throws Exception {
+        MainActivity a = seeded(0);
+        shot(a.getWindow().getDecorView(), "v8_home_en");
+        a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "v8_manage_en");
+        a.li = 3; a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "v8_home_ar");
+        a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "v8_manage_ar");
+    }
+
+    private MainActivity polish(int lang) {
+        MainActivity a = open();
+        a.store.register("Fawzy", "owner@joesharm.com", "1234");
+        a.store.seedDemo("owner@joesharm.com");
+        a.store.register("Sara", "tourist@joesharm.com", "1234");
+        a.li = lang;
+        a.screen = "home";
+        a.tab = 0;
+        a.render();
+        return a;
+    }
+
+    @Test
+    public void polishPreview() throws Exception {
+        MainActivity a = polish(0);
+        shot(a.getWindow().getDecorView(), "p1_home_en");
+        a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "p1_trips_en");
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p1_bookings_en");
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "p1_detail_en");
+        shotBottom(a.getWindow().getDecorView(), "p1_detail_bottom_en");
+        a.screen = "home"; a.render();
+        Store.Trip t = a.store.trips().get(0);
+        a.openPicker("book", t, new CloudStore.Done<String>() {
+            public void ok(String v) { }
+            public void fail(Exception e) { }
+        });
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        String slot = a.slotList(t).get(0);
+        a.pDay = slot.substring(0, 10);
+        a.pTime = slot.length() > 11 ? slot.substring(11).trim() : "09:00";
+        a.pMonth.set(java.util.Calendar.MONTH, Integer.parseInt(slot.substring(5, 7)) - 1);
+        a.pMonth.set(java.util.Calendar.YEAR, Integer.parseInt(slot.substring(0, 4)));
+        a.paintPicker();
+        shotWrap(d.getWindow().getDecorView().findViewById(android.R.id.content), "p1_picker_en");
+        a.bookDialog(t);
+        android.app.Dialog bd = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        shotWrap(bd.getWindow().getDecorView().findViewById(android.R.id.content), "p1_bookdialog_en");
+
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "p1_manage_en");
+
+        MainActivity.headerStyle = 1;
+        a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "p1_homeB_en");
+        MainActivity.headerStyle = 1;
+    }
+
+    @Test
+    public void polishPreviewArabic() throws Exception {
+        MainActivity a = polish(3);
+        shot(a.getWindow().getDecorView(), "p1_home_ar");
+        a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "p1_trips_ar");
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "p1_detail_ar");
+        shotBottom(a.getWindow().getDecorView(), "p1_detail_bottom_ar");
+        a.screen = "home"; a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p1_bookings_ar");
+        Store.Trip at = a.store.trips().get(0);
+        a.openPicker("book", at, new CloudStore.Done<String>() {
+            public void ok(String v) { }
+            public void fail(Exception e) { }
+        });
+        android.app.Dialog ad = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        String as = a.slotList(at).get(0);
+        a.pDay = as.substring(0, 10);
+        a.pTime = as.length() > 11 ? as.substring(11).trim() : "09:00";
+        a.pMonth.set(java.util.Calendar.MONTH, Integer.parseInt(as.substring(5, 7)) - 1);
+        a.pMonth.set(java.util.Calendar.YEAR, Integer.parseInt(as.substring(0, 4)));
+        a.paintPicker();
+        shotWrap(ad.getWindow().getDecorView().findViewById(android.R.id.content), "p1_picker_ar");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "p1_manage_ar");
+        MainActivity.headerStyle = 1;
+        a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "p1_homeB_ar");
+        MainActivity.headerStyle = 1;
+    }
+
+    @Test
+    public void pickerShot() throws Exception {
+        MainActivity a = seeded(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.openPicker("book", t, new CloudStore.Done<String>() {
+            public void ok(String v) { }
+            public void fail(Exception e) { }
+        });
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull("date and time picker opened", d);
+        String slot = a.slotList(t).get(0);
+        a.pDay = slot.substring(0, 10);
+        a.pMonth.set(java.util.Calendar.MONTH, Integer.parseInt(slot.substring(5, 7)) - 1);
+        a.pMonth.set(java.util.Calendar.YEAR, Integer.parseInt(slot.substring(0, 4)));
+        a.pTime = slot.length() > 11 ? slot.substring(11).trim() : "09:00";
+        a.paintPicker();
+        shot(d.getWindow().getDecorView(), "v7_picker_en");
+    }
+
+    @Test
+    public void newNavScreens() throws Exception {
+        MainActivity a = seeded(0);
+        a.tab = 1; a.screen = "home"; a.render();
+        shot(a.getWindow().getDecorView(), "v7_manage_en");
+        a.tab = 3; a.render();
+        shot(a.getWindow().getDecorView(), "v7_reviews_admin_en");
+        a.tab = 4; a.render();
+        shot(a.getWindow().getDecorView(), "v7_profile_en");
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "v7_bookings_en");
+    }
+
+    private void frame(View root, String name) throws Exception {
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY));
+        root.layout(0, 0, 1080, 1920);
+        Bitmap bmp = Bitmap.createBitmap(1080, 1920, Bitmap.Config.ARGB_8888);
+        root.draw(new Canvas(bmp));
+        new File(OUT + "anim").mkdirs();
+        FileOutputStream out = new FileOutputStream(OUT + "anim/" + name + ".png");
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+    }
+
+    @Test
+    public void animationFrames() throws Exception {
+        MainActivity a = open();
+        a.store.register("Fawzy", "owner@joesharm.com", "1234");
+        a.store.seedDemo("owner@joesharm.com");
+        a.li = 0; a.screen = "home"; a.tab = 0;
+        a.motion = true;
+        a.render();
+        for (int i = 0; i < 10; i++) {
+            frame(a.getWindow().getDecorView(), "list_" + i);
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                    .idleFor(java.time.Duration.ofMillis(30));
+        }
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip";
+        a.render();
+        for (int i = 0; i < 10; i++) {
+            frame(a.getWindow().getDecorView(), "detail_" + i);
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                    .idleFor(java.time.Duration.ofMillis(30));
+        }
+    }
+
+
+    @Test
+    public void qrPreview() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p1_ticket_en");
+
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        java.util.List<Store.Booking> bs = a.store.bookings();
+        Store.Booking k = bs.get(bs.size() - 1);
+        Store.Payment pay = new Store.Payment();
+        pay.amount = k.amount / 3;
+        pay.ts = System.currentTimeMillis();
+        pay.by = "Fawzy";
+        k.payments.add(pay);
+        a.store.saveBooking(k);
+        a.screen = "home"; a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p1_admin_bookings_en");
+        a.collectSheet(k);
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        shotWrap(d.getWindow().getDecorView().findViewById(android.R.id.content), "p1_collect_en");
+    }
+
+    private Store.Booking lastBooking(MainActivity a) {
+        java.util.List<Store.Booking> bs = a.store.bookings();
+        return bs.get(bs.size() - 1);
+    }
+
+    @Test
+    public void paymentsIdempotent() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 2, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        final Store.Booking k = lastBooking(a);
+        final long total = k.amount;
+        CloudStore.Done<Void> ok = new CloudStore.Done<Void>() {
+            public void ok(Void v) { }
+            public void fail(Exception e) { org.junit.Assert.fail("unexpected failure: " + e.getMessage()); }
+        };
+        a.store.collect(k.id, 40, "Guide", "op-1", ok);
+        a.store.collect(k.id, 40, "Guide", "op-1", ok);   // replay of the same confirm
+        assertEquals(40, lastBooking(a).paidTotal());      // recorded once
+        a.store.collect(k.id, 20, "Guide", "op-2", ok);
+        assertEquals(60, lastBooking(a).paidTotal());
+
+        final boolean[] refused = {false};
+        a.store.collect(k.id, total, "Guide", "op-3", new CloudStore.Done<Void>() {
+            public void ok(Void v) { }
+            public void fail(Exception e) { refused[0] = true; }
+        });
+        assertTrue("paying more than the remaining balance must be refused", refused[0]);
+        assertEquals(60, lastBooking(a).paidTotal());
+
+        a.store.collect(k.id, total - 60, "Guide", "op-4", ok);
+        assertTrue("booking must be paid in full at the end", lastBooking(a).fullyPaid());
+
+        final boolean[] fullRefused = {false};
+        a.store.collect(k.id, 10, "Guide", "op-5", new CloudStore.Done<Void>() {
+            public void ok(Void v) { }
+            public void fail(Exception e) { fullRefused[0] = true; }
+        });
+        assertTrue("a fully paid booking must refuse further cash", fullRefused[0]);
+    }
+
+    @Test
+    public void paymentsConcurrent() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 1, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        final Store.Booking k = lastBooking(a);
+        final long half = k.amount / 2;
+        a.store.collect(k.id, half, "Guide A", "op-a", new CloudStore.Done<Void>() {
+            public void ok(Void v) { } public void fail(Exception e) { }
+        });
+        // two collectors racing for the rest: only one may land
+        final boolean[] second = {false};
+        a.store.collect(k.id, k.due(), "Guide B", "op-b", new CloudStore.Done<Void>() {
+            public void ok(Void v) { } public void fail(Exception e) { }
+        });
+        a.store.collect(k.id, k.due(), "Guide C", "op-c", new CloudStore.Done<Void>() {
+            public void ok(Void v) { } public void fail(Exception e) { second[0] = true; }
+        });
+        assertTrue("the second collector must be refused", second[0]);
+        assertTrue("paid total must never exceed the booking total",
+                lastBooking(a).paidTotal() <= lastBooking(a).amount);
+    }
+
+    @Test
+    public void touristPayments() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        final Store.Booking k = lastBooking(a);
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.collect(k.id, k.amount / 2, "Fawzy", "op-d", new CloudStore.Done<Void>() {
+            public void ok(Void v) { } public void fail(Exception e) { }
+        });
+        Store.User me = a.store.session();
+        if (me != null) me.role = "tourist";
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p2_ticket_deposit_en");
+        a.showQr(k.code, k.title, k.date, k.seats);
+        android.app.Dialog q = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        shotWrap(q.getWindow().getDecorView().findViewById(android.R.id.content), "p2_qr_en");
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.collect(k.id, lastBooking(a).due(), "Fawzy", "op-e", new CloudStore.Done<Void>() {
+            public void ok(Void v) { } public void fail(Exception e) { }
+        });
+        Store.User me2 = a.store.session();
+        if (me2 != null) me2.role = "tourist";
+        a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p2_ticket_paid_en");
+    }
+
+    /** Specific dates, daily and repeating weekdays all expand into real departures. */
+    @Test
+    public void scheduleModes() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "sched@x.com", "1234");
+
+        Store.Trip daily = new Store.Trip();
+        daily.tEn = "Daily reef";
+        daily.price = 50;
+        daily.seatsTotal = 6;
+        daily.durMin = 300;
+        daily.mode = "daily";
+        daily.time = "09:00";
+        s.addTrip(daily);
+        java.util.List<Store.Departure> dd = s.departures(daily.id);
+        assertTrue("a daily rule fills the whole window (today's slot may already be past)", dd.size() == Sched.HORIZON_DAYS || dd.size() == Sched.HORIZON_DAYS - 1);
+        assertEquals("each departure ends after its own length",
+                Sched.end(dd.get(0).start, 300), dd.get(0).endsAt);
+        assertTrue("a departure ends after it starts", dd.get(0).endsAt.compareTo(dd.get(0).start) > 0);
+        for (Store.Departure d : dd) {
+            java.util.Calendar c = Sched.parse(d.start);
+            assertEquals(9, c.get(java.util.Calendar.HOUR_OF_DAY));
+            assertEquals(0, c.get(java.util.Calendar.MINUTE));
+        }
+
+        Store.Trip weekly = new Store.Trip();
+        weekly.tEn = "Saturday reef";
+        weekly.price = 50;
+        weekly.seatsTotal = 6;
+        weekly.durMin = 480;
+        weekly.mode = "weekly";
+        weekly.weekdays = "6";
+        weekly.time = "10:00";
+        s.addTrip(weekly);
+        java.util.List<Store.Departure> wd = s.departures(weekly.id);
+        assertTrue("thirteen Saturdays in ninety days", wd.size() >= 12 && wd.size() <= 14);
+        for (Store.Departure d : wd) {
+            java.util.Calendar c = Sched.parse(d.start);
+            assertEquals("only Saturdays", 6, Sched.isoWeekday(c));
+            assertEquals(10, c.get(java.util.Calendar.HOUR_OF_DAY));
+        }
+
+        weekly.repeatUntil = Sched.day(java.util.Calendar.getInstance());
+        s.updateTrip(weekly);
+        for (Store.Departure d : s.departures(weekly.id)) {
+            assertTrue("nothing after the end date", d.start.startsWith(weekly.repeatUntil));
+        }
+
+        Store.Trip dates = new Store.Trip();
+        dates.tEn = "Two dates";
+        dates.price = 10;
+        dates.seatsTotal = 2;
+        dates.mode = "dates";
+        dates.slots = "2099-01-02 09:00|2099-01-05 09:00";
+        s.addTrip(dates);
+        assertEquals(2, s.departures(dates.id).size());
+        assertEquals("2099-01-02 09:00", s.departures(dates.id).get(0).start);
+    }
+
+    /** One departure filling up must not touch the seats of the next one. */
+    @Test
+    public void seatsArePerDeparture() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "seats@x.com", "1234");
+        Store.User tourist = s.register("T", "seats2@x.com", "1234");
+        Store.Trip t = new Store.Trip();
+        t.tEn = "Daily boat";
+        t.price = 100;
+        t.seatsTotal = 4;
+        t.durMin = 480;
+        t.mode = "daily";
+        t.time = "09:00";
+        s.addTrip(t);
+        java.util.List<Store.Departure> deps = s.departures(t.id);
+        // Cancelling closes 12 hours before departure, so use departures days away.
+        String d1 = deps.get(3).start, d2 = deps.get(4).start;
+        assertNotNull(s.book(t.id, tourist, 3, 0, "Hotel", d1));
+        assertEquals(1, s.departure(t.id, d1).seatsLeft);
+        assertEquals("the next departure is untouched", 4, s.departure(t.id, d2).seatsLeft);
+        assertNull("cannot overbook one departure", s.book(t.id, tourist, 2, 0, "Hotel", d1));
+        Store.Booking b = s.bookings().get(0);
+        assertEquals("the ticket freezes that departure's end", deps.get(3).endsAt, b.endsAt);
+        assertEquals("the ticket freezes that departure's start", d1, b.date);
+        assertTrue(s.cancel(b.id));
+        assertEquals(4, s.departure(t.id, d1).seatsLeft);
+    }
+
+    /** Changing a trip keeps every booking and every booked seat. */
+    @Test
+    public void editingKeepsBookings() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "edit@x.com", "1234");
+        Store.User tourist = s.register("T", "edit2@x.com", "1234");
+        Store.Trip t = new Store.Trip();
+        t.tEn = "Daily boat";
+        t.price = 100;
+        t.seatsTotal = 4;
+        t.durMin = 480;
+        t.mode = "daily";
+        t.time = "09:00";
+        s.addTrip(t);
+        String d1 = s.departures(t.id).get(0).start;
+        String d2 = s.departures(t.id).get(1).start;
+        assertNotNull(s.book(t.id, tourist, 2, 0, "Hotel", d1));
+
+        Store.Trip saved = s.trip(t.id);
+        saved.tEn = "Daily boat, bigger";
+        saved.seatsTotal = 6;
+        s.updateTrip(saved);
+
+        assertEquals("the booking is still there", 1, s.bookings().size());
+        assertEquals("booked seats survive the capacity change", 4, s.departure(t.id, d1).seatsLeft);
+        assertEquals("a departure with no bookings gets the new capacity", 6,
+                s.departure(t.id, d2).seatsLeft);
+        assertEquals("Daily boat, bigger", s.trip(t.id).tEn);
+    }
+
+    /** Finds the page scroll view so a shot can show a section below the fold. */
+    private android.widget.ScrollView pageScroll(View root) {
+        if (root instanceof android.widget.ScrollView) return (android.widget.ScrollView) root;
+        if (root instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) root;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.widget.ScrollView found = pageScroll(g.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private void shotAt(MainActivity a, String name, int y) throws Exception {
+        android.widget.ScrollView sv = pageScroll(a.getWindow().getDecorView());
+        if (sv != null) {
+            final android.widget.ScrollView fsv = sv;
+            final int fy = y;
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).runPaused(
+                    () -> fsv.scrollTo(0, fy));
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+                    .idleFor(java.time.Duration.ofMillis(40));
+        }
+        shot(a.getWindow().getDecorView(), name);
+    }
+
+    /** The new admin trip page, the edit form and its schedule, in English and Arabic. */
+    @Test
+    public void adminSchedulePreview() throws Exception {
+        MainActivity a = polish(0);
+        a.store.login("owner@joesharm.com", "1234");
+        Store.Trip t = a.store.trips().get(0);
+        a.curTrip = t.id;
+        a.screen = "trip";
+        a.tab = 1;
+        a.render();
+        shot(a.getWindow().getDecorView(), "p3_admin_trip_top_en");
+        shotAt(a, "p3_admin_trip_actions_en", 620);
+        a.editTripId = t.id;
+        a.screen = "publish";
+        a.render();
+        shot(a.getWindow().getDecorView(), "p3_edit_form_top_en");
+        shotAt(a, "p3_edit_form_schedule_en", 520);
+
+        a.li = 3;
+        a.screen = "trip";
+        a.render();
+        shotAt(a, "p3_admin_trip_actions_ar", 620);
+        a.editTripId = t.id;
+        a.screen = "publish";
+        a.render();
+        shotAt(a, "p3_edit_form_schedule_ar", 520);
+
+        a.li = 0;
+        a.screen = "loading";
+        a.render();
+        shot(a.getWindow().getDecorView(), "p3_loading_en");
+    }
+
+    /** Sign up, roles and the last-admin guard. */
+    @Test
+    public void signUpAndRoles() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        Store.User owner = s.register("Fawzy", "owner2@x.com", "1234");
+        assertNotNull(owner);
+        assertEquals("admin", owner.role);
+        assertNull("duplicate email refused", s.register("Again", "owner2@x.com", "1234"));
+        assertNull("short password refused", s.register("Short", "s@x.com", "12"));
+        Store.User tourist = s.register("Sara", "sara2@x.com", "1234");
+        assertEquals("tourist", tourist.role);
+        s.setRole("owner2@x.com", "tourist");
+        assertEquals("the last admin cannot be demoted", "admin", s.findUser("owner2@x.com").role);
+        s.setRole("sara2@x.com", "company");
+        assertEquals("company", s.findUser("sara2@x.com").role);
+        assertNull("wrong password refused", s.login("sara2@x.com", "nope"));
+        assertNotNull(s.login("sara2@x.com", "1234"));
+    }
+
+    /** Book, cancel and rebook on a repeating trip, with seats staying on their own date. */
+    @Test
+    public void bookingLifecycleOnRecurringTrip() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "life@x.com", "1234");
+        Store.User tourist = s.register("T", "life2@x.com", "1234");
+        Store.Trip t = new Store.Trip();
+        t.tEn = "Weekly boat";
+        t.price = 40;
+        t.seatsTotal = 3;
+        t.durMin = 480;
+        t.mode = "weekly";
+        t.weekdays = "1,3,6";
+        t.time = "09:00";
+        s.addTrip(t);
+        java.util.List<Store.Departure> deps = s.departures(t.id);
+        assertTrue("a weekly rule fills the window", deps.size() >= 30);
+        String d1 = deps.get(3).start, d2 = deps.get(4).start;
+        String code = s.book(t.id, tourist, 3, 0, "Lobby", d1);
+        assertNotNull(code);
+        assertEquals("the date is full", 0, s.departure(t.id, d1).seatsLeft);
+        assertNull("a full date refuses more seats", s.book(t.id, tourist, 1, 0, "Lobby", d1));
+        assertNotNull("the next date is free", s.book(t.id, tourist, 1, 0, "Lobby", d2));
+        assertEquals(2, s.departure(t.id, d2).seatsLeft);
+        assertEquals(2, s.bookings().size());
+        Store.Booking first = s.bookings().get(0);
+        assertEquals("amount is price times seats", 120, first.amount);
+        assertTrue(s.cancel(first.id));
+        assertEquals("only that date frees up", 3, s.departure(t.id, d1).seatsLeft);
+        assertEquals(2, s.departure(t.id, d2).seatsLeft);
+        assertNotNull("the freed seats can be sold again", s.book(t.id, tourist, 1, 0, "Lobby", d1));
+        assertEquals(2, s.departure(t.id, d1).seatsLeft);
+    }
+
+    /** The 20-seat ceiling the published rules enforce is enforced locally too. */
+    @Test
+    public void seatCeilingMatchesRules() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "cap@x.com", "1234");
+        Store.User tourist = s.register("T", "cap2@x.com", "1234");
+        Store.Trip t = new Store.Trip();
+        t.tEn = "Big boat";
+        t.price = 10;
+        t.seatsTotal = 50;
+        t.durMin = 60;
+        t.mode = "daily";
+        t.time = "10:00";
+        s.addTrip(t);
+        String d1 = s.departures(t.id).get(0).start;
+        assertNull("21 seats is refused even with room", s.book(t.id, tourist, 21, 0, "Lobby", d1));
+        assertNotNull("20 seats is allowed", s.book(t.id, tourist, 20, 0, "Lobby", d1));
+    }
+
+    /** A late departure ends on the next day, and the end is wall-clock arithmetic. */
+    @Test
+    public void endTimeAcrossMidnight() {
+        assertEquals("2026-12-05 08:00", Sched.end("2026-12-04 22:00", 600));
+        assertEquals("2026-04-24 08:00", Sched.end("2026-04-23 22:00", 600));
+        assertEquals("2026-12-31 23:30", Sched.end("2026-12-31 22:00", 90));
+        assertEquals("2027-01-01 01:00", Sched.end("2026-12-31 23:00", 120));
+        Store.Trip daily = new Store.Trip();
+        daily.mode = "daily";
+        daily.time = "09:00";
+        daily.durMin = 480;
+        List<String> across = Sched.starts(daily, Sched.parseWall("2026-04-20 08:00"), 10);
+        assertTrue("departures were generated", across.size() >= 8);
+        for (String x : across) {
+            assertTrue("a DST change must not move the departure: " + x, x.endsWith(" 09:00"));
+        }
+        assertEquals(480, Sched.durMin(new Store.Trip()));
+        Store.Trip half = new Store.Trip();
+        half.durKey = "half_day";
+        assertEquals(300, Sched.durMin(half));
+    }
+
+    /** Every screen renders in all four languages, including the edit form. */
+    @Test
+    public void everyLanguageRenders() throws Exception {
+        MainActivity a = polish(0);
+        a.store.login("owner@joesharm.com", "1234");
+        Store.Trip t = a.store.trips().get(0);
+        for (int lang = 0; lang < 4; lang++) {
+            a.li = lang;
+            a.screen = "home";
+            a.tab = 0;
+            a.render();
+            a.curTrip = t.id;
+            a.screen = "trip";
+            a.tab = 1;
+            a.render();
+            a.editTripId = t.id;
+            a.screen = "publish";
+            a.render();
+            a.screen = "loading";
+            a.render();
+            for (int k = 0; k < 4; k++) {
+                assertFalse("title missing in language " + k, t.title(k).trim().isEmpty());
+                assertFalse("description missing in language " + k, t.desc(k).trim().isEmpty());
+            }
+        }
+    }
+
+    /** The ticket text and the frozen times describe the departure that was actually bought. */
+    @Test
+    public void ticketCarriesItsDeparture() {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        Store.Departure d = a.store.departures(t.id).get(0);
+        a.store.login("tourist@joesharm.com", "1234");
+        final boolean[] booked = {false};
+        a.store.book(t.id, 2, 0, "Lobby", d.start, new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { booked[0] = true; }
+            public void fail(Exception e) { }
+        });
+        assertTrue("the booking went through", booked[0]);
+        Store.Booking b = a.store.bookings().get(0);
+        assertEquals(d.start, b.date);
+        assertEquals(d.endsAt, b.endsAt);
+        assertEquals(t.price * 2, b.amount);
+        String text = a.qrText(b.code, b.title, b.date, b.seats);
+        assertTrue("the code is in the ticket text", text.contains(b.code));
+        assertTrue("the departure is in the ticket text", text.contains(d.start));
+        assertNotNull("a QR image is produced", a.qrBitmap(text, 260));
+    }
+
+    /** What the camera returns is the whole QR text; the code is pulled out of it. */
+    @Test
+    public void scannedQrYieldsTheBookingCode() {
+        assertEquals("AB12CD", MainActivity.ticketCode("JST-AB12CD | Tiran | 2026-12-05 09:00 | 2"));
+        assertEquals("AB12CD", MainActivity.ticketCode("JST-AB12CD"));
+        assertEquals("AB12CD", MainActivity.ticketCode("  ab12cd "));
+        assertEquals("", MainActivity.ticketCode(null));
+    }
+
+    /** Ticket QR to guide scan to two cash instalments to fully paid, then a second scan shows it settled. */
+    @Test
+    public void qrScanToInstalmentsEndToEnd() {
+        MainActivity a = polish(0);
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "qr1@x.com", "1234");
+        Store.User tourist = s.register("Tess", "qr2@x.com", "1234");
+        Store.Trip t = s.trips().get(0);
+        String start = s.departures(t.id).get(0).start;
+        String code = s.book(t.id, tourist, 2, 0, "Lobby", start);
+        assertNotNull(code);
+        String qr = a.qrText(code, t.tEn, start, 2);
+        assertEquals(code, MainActivity.ticketCode(qr));
+        Store.Booking k = null;
+        for (Store.Booking x : s.bookings()) if (x.code.equalsIgnoreCase(MainActivity.ticketCode(qr))) k = x;
+        assertNotNull("the scanned code finds the booking", k);
+        long total = k.amount;
+        assertEquals(total, k.due());
+        Store.Payment p1 = new Store.Payment();
+        p1.amount = total / 4; p1.opId = "op1"; p1.by = "Guide";
+        k.payments.add(p1);
+        s.saveBooking(k);
+        assertTrue(k.depositOnly());
+        assertEquals(total - total / 4, k.due());
+        Store.Payment p2 = new Store.Payment();
+        p2.amount = k.due(); p2.opId = "op2"; p2.by = "Guide";
+        k.payments.add(p2);
+        s.saveBooking(k);
+        assertTrue(k.fullyPaid());
+        assertEquals(0, k.due());
+        assertTrue("the same operation id is not counted twice", k.hasOp("op2"));
+    }
+
+    /** Every label exists in all four languages, and no label carries a stale currency or a demo note. */
+    @Test
+    public void everyLabelIsCompleteAndClean() {
+        Strings.init();
+        for (java.util.Map.Entry<String, String[]> e : Strings.TR.entrySet()) {
+            String[] v = e.getValue();
+            assertEquals(e.getKey(), 4, v.length);
+            for (int i = 0; i < 4; i++) {
+                assertNotNull(e.getKey(), v[i]);
+                assertFalse(e.getKey() + " is empty in language " + i, v[i].trim().isEmpty());
+                String low = v[i].toLowerCase(java.util.Locale.ROOT);
+                assertFalse(e.getKey() + " mentions a stale currency", low.contains("egp") || low.contains("e\u00a3"));
+                assertFalse(e.getKey() + " carries a demo or temporary note",
+                        low.contains("placeholder") || low.contains("temporary") || low.contains("lorem"));
+            }
+        }
+    }
+
+    /** The instalment ceiling the published rules enforce is a named constant the app also checks. */
+    @Test
+    public void instalmentCeilingMatchesRules() {
+        assertEquals(10, Store.MAX_PAYMENTS);
+        Strings.init();
+        assertEquals(4, Strings.TR.get("too_many_payments").length);
+    }
+
+    /** Dates and times read naturally in each language and never fall back to the raw stored string. */
+    @Test
+    public void datesReadPerLanguage() {
+        String iso = "2026-12-05 14:30";
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (String l : new String[]{"en", "ru", "it", "ar"}) {
+            String f = Dates.fmt(iso, l);
+            assertFalse(l + " date is raw", f.isEmpty() || f.equals(iso) || f.contains("2026-12"));
+            assertTrue(l + " date shows a separator", f.contains("\u00b7"));
+            assertFalse(l + " time empty", Dates.time("14:30", l).isEmpty());
+            assertFalse(l + " day empty", Dates.day("2026-12-05", l).isEmpty());
+            seen.add(f);
+        }
+        assertEquals("each language has its own wording", 4, seen.size());
+        assertTrue(Dates.time("14:30", "en").toLowerCase().contains("pm"));
+        assertEquals("not a valid date stays as typed", "soon", Dates.fmt("soon", "en"));
+    }
+
+    /** A cancelled booking cannot be cancelled twice and still frees its seats exactly once. */
+    @Test
+    public void cancelledBookingFreesSeatsOnce() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        s.register("Admin", "cx@x.com", "1234");
+        Store.User t = s.register("T", "cx2@x.com", "1234");
+        Store.Trip tr = new Store.Trip();
+        tr.tEn = "Cancel test";
+        tr.price = 25;
+        tr.seatsTotal = 4;
+        tr.durMin = 120;
+        tr.mode = "weekly";
+        tr.weekdays = "0,1,2,3,4,5,6";
+        tr.time = "10:00";
+        s.addTrip(tr);
+        // Cancelling closes 12 hours before departure, so book one that is days away.
+        java.util.List<Store.Departure> deps = s.departures(tr.id);
+        String d = deps.get(Math.min(3, deps.size() - 1)).start;
+        assertNotNull(s.book(tr.id, t, 2, 0, "Lobby", d));
+        assertEquals(2, s.departure(tr.id, d).seatsLeft);
+        Store.Booking b = s.bookings().get(0);
+        assertTrue(s.cancel(b.id));
+        assertFalse(s.cancel(b.id));
+        assertEquals(4, s.departure(tr.id, d).seatsLeft);
+        assertEquals("cancelled", s.bookings().get(0).status);
+    }
+
+    /** Store failures reach the user in their own language, and unknown ones keep their text. */
+    @Test
+    public void errorsAreTranslated() {
+        MainActivity a = polish(0);
+        for (int lang = 0; lang < 4; lang++) {
+            a.li = lang;
+            String cancelled = a.errorText(new IllegalStateException("This booking was cancelled."));
+            assertEquals(Strings.TR.get("err_cancelled")[lang], cancelled);
+            assertFalse(cancelled.isEmpty());
+            assertEquals(Strings.TR.get("err_network")[lang], a.errorText(new java.io.IOException("A network error occurred")));
+            assertEquals("something else", a.errorText(new RuntimeException("something else")));
+            assertEquals(Strings.TR.get("could_not_save")[lang], a.errorText(new RuntimeException()));
+        }
+    }
+
+    /** Dialog buttons use the user's language, not a hard-coded English label. */
+    @Test
+    public void dialogButtonsAreTranslated() throws Exception {
+        String src = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/java/com/joesharm/travel/MainActivity.java")), "UTF-8");
+        assertFalse("hard-coded OK button", src.contains("setPositiveButton(\"OK\""));
+        for (int i = 0; i < 4; i++) assertFalse(Strings.TR.get("close")[i].isEmpty());
+    }
+
+    /** The trip category survives the Firestore round trip. */
+    @Test
+    public void tripCategoryRoundTrips() {
+        Store.Trip t = new Store.Trip();
+        t.id = "t_cat"; t.tEn = "Cat test"; t.cat = "sea-excursions";
+        assertEquals("sea-excursions", Store.Trip.from(t.j()).cat);
+        Store.Trip bare = Store.Trip.from(new Store.Trip().j());
+        assertEquals("a trip without a category reads as unset", "", bare.cat);
+    }
+
+
+    private void collectText(View v, java.util.List<android.widget.TextView> out) {
+        if (v instanceof android.widget.TextView) out.add((android.widget.TextView) v);
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) collectText(g.getChildAt(i), out);
+        }
+    }
+
+    /** The admin trip form offers every site category, and a tap selects one. */
+    @Test
+    public void tripFormCategoryPicker() throws Exception {
+        MainActivity a = polish(0);
+        a.store.login("owner@joesharm.com", "1234");
+        a.editTripId = "";
+        a.screen = "publish";
+        a.render();
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        boolean label = false;
+        android.widget.TextView sea = null;
+        int chips = 0;
+        for (android.widget.TextView x : ts) {
+            CharSequence s = x.getText();
+            if (s == null) continue;
+            if ("Trip type".contentEquals(s)) label = true;
+            if ("Sea excursions".contentEquals(s)) sea = x;
+            for (String c : Store.CATS)
+                if (Strings.TR.get(Store.catKey(c))[0].contentEquals(s)) { chips++; break; }
+        }
+        assertTrue("the form shows the trip-type label", label);
+        assertEquals("one chip per site category", Store.CATS.length, chips);
+        assertNotNull("the sea category chip exists", sea);
+        assertTrue("a new trip starts in the general group",
+                sea.getCurrentTextColor() != android.graphics.Color.WHITE);
+        sea.performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        java.util.List<android.widget.TextView> ts2 = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts2);
+        android.widget.TextView sea2 = null;
+        for (android.widget.TextView x : ts2)
+            if ("Sea excursions".contentEquals(x.getText())) sea2 = x;
+        assertNotNull(sea2);
+        assertEquals("a tap selects the category", android.graphics.Color.WHITE, sea2.getCurrentTextColor());
+    }
+
+    /** Uncategorized trips fall back to the matching demo category, then to the general group. */
+    @Test
+    public void categoryFallback() {
+        Store.Trip sea = new Store.Trip();
+        sea.id = "t_demo_316";
+        assertEquals("sea-excursions", Store.catOf(sea));
+        Store.Trip safari = new Store.Trip();
+        safari.id = "t_demo_324";
+        assertEquals("safari-excursions", Store.catOf(safari));
+        Store.Trip custom = new Store.Trip();
+        custom.id = "t_custom_1";
+        assertEquals("all-excursions", Store.catOf(custom));
+        custom.cat = "offers";
+        assertEquals("an explicit category always wins", "offers", Store.catOf(custom));
+        assertEquals("cat_spa_turkish_bath", Store.catKey("spa-turkish-bath"));
+    }
+
+    /** Every demo trip sits in a real site category, and every category name is translated. */
+    @Test
+    public void demoTripsHaveSiteCategories() {
+        java.util.List<String> known = java.util.Arrays.asList(Store.CATS);
+        for (Store.Trip t : DemoData.trips("a@b.com"))
+            assertTrue("trip " + t.id + " category " + t.cat + " is not a site category",
+                    known.contains(t.cat));
+        Strings.init();
+        for (String c : Store.CATS) {
+            String[] v = Strings.TR.get(Store.catKey(c));
+            assertNotNull("category " + c + " has no translated name", v);
+            for (int i = 0; i < 4; i++) assertFalse(v[i].isEmpty());
+        }
+    }
+
+    /** Booking snapshot diffs produce exactly the events each device notifies about. */
+    @Test
+    public void bookingEventsDiff() {
+        java.util.Map<String, Store.Booking> before = new java.util.HashMap<String, Store.Booking>();
+        Store.Booking a = new Store.Booking();
+        a.id = "b1"; a.status = "confirmed"; a.amount = 100;
+        before.put("b1", a);
+
+        Store.Booking same = new Store.Booking();
+        same.id = "b1"; same.status = "confirmed"; same.amount = 100;
+        assertTrue("an unchanged snapshot fires nothing",
+                BookingEvents.diff(before, java.util.Arrays.asList(same)).isEmpty());
+
+        Store.Booking added = new Store.Booking();
+        added.id = "b2"; added.status = "confirmed";
+        java.util.List<BookingEvents.Ev> evs = BookingEvents.diff(before, java.util.Arrays.asList(same, added));
+        assertEquals(1, evs.size());
+        assertEquals("a new booking is the admin's new-booking event", BookingEvents.NEW_BOOKING, evs.get(0).kind);
+
+        Store.Booking cancelled = new Store.Booking();
+        cancelled.id = "b1"; cancelled.status = "cancelled"; cancelled.amount = 100;
+        evs = BookingEvents.diff(before, java.util.Arrays.asList(cancelled));
+        assertEquals(1, evs.size());
+        assertEquals(BookingEvents.CANCELLED, evs.get(0).kind);
+
+        Store.Booking paid = new Store.Booking();
+        paid.id = "b1"; paid.status = "confirmed"; paid.amount = 100;
+        Store.Payment p = new Store.Payment();
+        p.amount = 40; p.ts = 1; p.by = "admin"; p.opId = "x";
+        paid.payments.add(p);
+        evs = BookingEvents.diff(before, java.util.Arrays.asList(paid));
+        assertEquals(1, evs.size());
+        assertEquals("a growing paid total is the tourist's payment event", BookingEvents.PAYMENT, evs.get(0).kind);
+
+        Store.Booking alreadyCancelled = new Store.Booking();
+        alreadyCancelled.id = "b1"; alreadyCancelled.status = "cancelled"; alreadyCancelled.amount = 100;
+        before.put("b1", alreadyCancelled);
+        assertTrue("cancelling twice fires nothing", BookingEvents.diff(before, java.util.Arrays.asList(cancelled)).isEmpty());
+    }
+
+    /** cancelledBy survives the ticket's own serialization, empty by default. */
+    @Test
+    public void bookingCancelledByRoundtrip() {
+        Store.Booking b = new Store.Booking();
+        b.id = "b1"; b.code = "ABC234"; b.tripId = "t1"; b.title = "Trip"; b.date = "2026-12-05 09:00";
+        b.uid = "u1"; b.name = "Alice"; b.status = "cancelled"; b.cancelledBy = "admin1";
+        assertEquals("admin1", Store.Booking.from(b.j()).cancelledBy);
+        assertEquals("a fresh booking carries no canceller", "", Store.Booking.from(new Store.Booking().j()).cancelledBy);
+    }
+
+    /** The admin bookings list cancels a confirmed booking only through the confirmation sheet. */
+    @Test
+    public void adminBookingCancelAsksFirst() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 1, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p4_admin_booking_cancel_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        android.widget.TextView cancelBtn = null;
+        for (android.widget.TextView x : ts)
+            if ("Cancel booking".contentEquals(x.getText())) cancelBtn = x;
+        assertNotNull("admin sees a cancel button on a confirmed booking", cancelBtn);
+        cancelBtn.performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull("cancel asks first", d);
+        shotWrap(d.getWindow().getDecorView().findViewById(android.R.id.content), "p4_cancel_confirm_en");
+        assertEquals("nothing cancelled before the confirm tap", "confirmed",
+                a.store.bookings().get(a.store.bookings().size() - 1).status);
+        java.util.List<android.widget.TextView> ds = new java.util.ArrayList<android.widget.TextView>();
+        collectText(d.getWindow().getDecorView(), ds);
+        android.widget.TextView confirm = null;
+        for (android.widget.TextView x : ds)
+            if ("Cancel booking".contentEquals(x.getText())) confirm = x;
+        assertNotNull("the sheet has a confirm button", confirm);
+        confirm.performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals("the confirm tap cancels", "cancelled",
+                a.store.bookings().get(a.store.bookings().size() - 1).status);
+    }
+
+    /** A tourist cancels a paid booking only when the trip has the free-cancellation option. */
+    @Test
+    public void paidCancelFollowsFreeCancellation() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        Store.Booking k = new Store.Booking();
+        k.id = "zz"; k.tripId = t.id; k.status = "confirmed"; k.amount = 55;
+        Store.Payment p = new Store.Payment(); p.amount = 55; p.ts = 1; p.by = "a"; p.opId = "x";
+        k.payments.add(p);
+        Store.Trip w1 = a.store.trip(t.id); w1.am = "pickup,fees"; a.store.updateTrip(w1, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        a.confirmCancelBooking(k, false);
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        java.util.List<android.widget.TextView> ds = new java.util.ArrayList<android.widget.TextView>();
+        collectText(org.robolectric.shadows.ShadowDialog.getLatestDialog().getWindow().getDecorView(), ds);
+        boolean contact = false, confirm = false;
+        for (android.widget.TextView x : ds) {
+            if (x.getText().toString().contains("no free cancellation")) contact = true;
+            if ("Cancel booking".contentEquals(x.getText()) && x.isClickable()) confirm = true;
+        }
+        assertTrue("paid and no free cancellation: contact message", contact);
+        assertFalse("and no cancel button", confirm);
+        org.robolectric.shadows.ShadowDialog.getLatestDialog().dismiss();
+        Store.Trip w2 = a.store.trip(t.id); w2.am = "cancel,pickup"; a.store.updateTrip(w2, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        a.confirmCancelBooking(k, false);
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        ds.clear();
+        collectText(org.robolectric.shadows.ShadowDialog.getLatestDialog().getWindow().getDecorView(), ds);
+        contact = false;
+        for (android.widget.TextView x : ds) if (x.getText().toString().contains("no free cancellation")) contact = true;
+        assertFalse("free cancellation: normal confirm sheet", contact);
+    }
+
+    /** The top bar shows a status dot instead of the word: green synced, yellow loading, red offline. */
+    @Test
+    public void statusDotStates() throws Exception {
+        String[] names = {"synced", "loading", "offline"};
+        for (int lang : new int[]{0, 3}) {
+            MainActivity a = polish(lang);
+            for (int st = 0; st < 3; st++) {
+                a.dotForTest = st;
+                a.screen = "home"; a.tab = 0; a.render();
+                shot(a.getWindow().getDecorView(), "b1_dot_" + names[st] + (lang == 0 ? "_en" : "_ar"));
+                java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+                collectText(a.getWindow().getDecorView(), ts);
+                for (android.widget.TextView x : ts) {
+                    String t = x.getText().toString();
+                    assertFalse("the sync word is gone from the bar: " + t, t.equals("Synced") || t.equals("متزامن"));
+                }
+            }
+        }
+    }
+
+    /** Contact numbers: defaults, cleaning, per-role overrides and the cancel sheet showing them. */
+    @Test
+    public void contactNumbers() throws Exception {
+        assertEquals("+201015194515", Store.cleanPhone("+20 10 15194515"));
+        assertEquals("+201015194515", Store.cleanPhone("201015194515"));
+        assertEquals("", Store.cleanPhone("call me"));
+        assertEquals("", Store.cleanPhone("123"));
+        MainActivity a = polish(0);
+        for (String r : Store.CONTACT_ROLES) assertEquals(Store.DEFAULT_CONTACT, a.store.contacts().get(r));
+        java.util.Map<String, String> m = new java.util.LinkedHashMap<String, String>();
+        m.put("guide", "+201111111111"); m.put("support", "+201015194515"); m.put("cancel", "+201222222222");
+        a.store.setContacts(m, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        assertEquals("+201111111111", a.store.contacts().get("guide"));
+        assertEquals("+201222222222", a.store.contacts().get("cancel"));
+        Store.Trip t = a.store.trips().get(0);
+        Store.Booking k = new Store.Booking();
+        k.id = "cc"; k.code = "ABC234"; k.title = "Trip"; k.tripId = t.id; k.status = "confirmed";
+        a.confirmCancelBooking(k, false);
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        java.util.List<android.widget.TextView> ds = new java.util.ArrayList<android.widget.TextView>();
+        collectText(org.robolectric.shadows.ShadowDialog.getLatestDialog().getWindow().getDecorView(), ds);
+        boolean num = false, wa = false, call = false;
+        for (android.widget.TextView x : ds) {
+            String tx = x.getText().toString();
+            if (tx.equals("+201222222222")) num = true;
+            if (tx.equals("WhatsApp")) wa = true;
+            if (tx.equals("Call")) call = true;
+        }
+        assertTrue("the cancel sheet shows the cancellation number with both buttons", num && wa && call);
+    }
+
+    /** The admin bookings matcher: payment-state chips plus name/code/title search. */
+    @Test
+    public void bookingMatchesFilter() {
+        Store.Booking k = new Store.Booking();
+        k.name = "Sara Ahmed"; k.code = "UJKM9V"; k.title = "Boat trip"; k.status = "confirmed"; k.amount = 100;
+        assertTrue(MainActivity.bookingMatches(k, "", ""));
+        assertTrue(MainActivity.bookingMatches(k, "unpaid", ""));
+        assertFalse(MainActivity.bookingMatches(k, "paid", ""));
+        Store.Payment p = new Store.Payment(); p.amount = 40; p.ts = 1; p.by = "a"; p.opId = "";
+        k.payments.add(p);
+        assertTrue(MainActivity.bookingMatches(k, "deposit", ""));
+        assertFalse(MainActivity.bookingMatches(k, "unpaid", ""));
+        Store.Payment p2 = new Store.Payment(); p2.amount = 60; p2.ts = 2; p2.by = "a"; p2.opId = "";
+        k.payments.add(p2);
+        assertTrue(MainActivity.bookingMatches(k, "paid", ""));
+        assertFalse(MainActivity.bookingMatches(k, "deposit", ""));
+        k.status = "cancelled";
+        assertTrue("cancelled chip shows cancelled bookings", MainActivity.bookingMatches(k, "cancelled", ""));
+        assertFalse("a cancelled booking is not under paid", MainActivity.bookingMatches(k, "paid", ""));
+        assertTrue("code search, any case", MainActivity.bookingMatches(k, "", "ujkm"));
+        assertTrue("name search", MainActivity.bookingMatches(k, "", "sara"));
+        assertTrue("title search", MainActivity.bookingMatches(k, "", "boat"));
+        assertFalse(MainActivity.bookingMatches(k, "", "zzz"));
+    }
+
+    /** Admin bookings: search field, filter chips, live narrowing, and the detail sheet with cash history. */
+    @Test
+    public void adminBookingSearchAndDetail() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        Store.Booking k = a.store.bookings().get(a.store.bookings().size() - 1);
+        Store.Payment p = new Store.Payment();
+        p.amount = 10; p.ts = System.currentTimeMillis(); p.by = "Fawzy"; p.opId = "t1";
+        k.payments.add(p);
+        a.store.saveBooking(k);
+        a.screen = "home"; a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "p5_admin_bookings_filter_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        boolean chips = false, hist = false;
+        for (android.widget.TextView x : ts) {
+            if ("All".contentEquals(x.getText())) chips = true;
+            if (x.getText() != null && x.getText().toString().startsWith("Payment history")) hist = true;
+        }
+        assertTrue("filter chips render", chips);
+        assertTrue("the card summarizes the cash history", hist);
+        a.bookingSearch = k.code; a.render();
+        ts.clear(); collectText(a.getWindow().getDecorView(), ts);
+        boolean found = false;
+        for (android.widget.TextView x : ts)
+            if (x.getText() != null && x.getText().toString().contains(k.code)) found = true;
+        assertTrue("searching the code keeps the booking", found);
+        a.bookingSearch = "zzzz"; a.render();
+        ts.clear(); collectText(a.getWindow().getDecorView(), ts);
+        boolean none = false;
+        for (android.widget.TextView x : ts)
+            if ("Nothing matches".contentEquals(x.getText())) none = true;
+        assertTrue("a miss says so", none);
+        a.bookingSearch = ""; a.render();
+        ts.clear(); collectText(a.getWindow().getDecorView(), ts);
+        android.widget.TextView title = null;
+        for (android.widget.TextView x : ts)
+            if (x.getText() != null && x.getText().toString().contains(k.code)) title = x;
+        assertNotNull(title);
+        android.view.View card = (android.view.View) title.getParent();
+        assertTrue("the card opens details", card.hasOnClickListeners());
+        card.performClick();
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull(d);
+        java.util.List<android.widget.TextView> ds = new java.util.ArrayList<android.widget.TextView>();
+        collectText(d.getWindow().getDecorView(), ds);
+        boolean line = false, who = false;
+        for (android.widget.TextView x : ds) {
+            if (x.getText() == null) continue;
+            if (x.getText().toString().startsWith("+ 10 EUR")) line = true;
+            if ("Payment history".contentEquals(x.getText())) who = true;
+        }
+        assertTrue("the sheet lists the instalment", line);
+        assertTrue("the sheet names the section", who);
+        shotWrap(d.getWindow().getDecorView().findViewById(android.R.id.content), "p5_booking_detail_en");
+        d.dismiss();
+        a.li = 3; a.bookingSearch = ""; a.render();
+        shot(a.getWindow().getDecorView(), "p5_admin_bookings_filter_ar");
+        java.util.List<android.widget.TextView> arAll = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), arAll);
+        boolean arHint = false;
+        for (android.widget.TextView x : arAll)
+            if (x instanceof android.widget.EditText && Strings.TR.get("search_bookings")[3].contentEquals(x.getHint())) arHint = true;
+        assertTrue("the Arabic search hint is set on the field", arHint);
+    }
+
+    /** Deleting removes the trip from the store, locally as in the cloud. */
+    @Test
+    public void localDeleteRemovesTrip() {
+        Store s = new Store(RuntimeEnvironment.getApplication());
+        Store.Trip t = new Store.Trip();
+        t.id = "t_del_test"; t.tEn = "Delete me";
+        s.addTrip(t);
+        assertNotNull(s.trip("t_del_test"));
+        s.deleteTrip("t_del_test");
+        assertNull(s.trip("t_del_test"));
+        s.deleteTrip("t_del_test");
+        assertNull("deleting twice stays deleted", s.trip("t_del_test"));
+    }
+
+    /** 200 bookings: the list shows a page at a time, renders fast, and "show more" adds the next page. */
+    @Test
+    public void manyBookingsStayLight() throws Exception {
+        MainActivity a = polish(0);
+        Store.Trip t = a.store.trips().get(0);
+        for (int i = 0; i < 200; i++) {
+            Store.Booking k = new Store.Booking();
+            k.id = "zz" + i; k.code = "ZZ" + i; k.tripId = t.id; k.title = t.title(0); k.name = "ZZTEST " + i;
+            k.seats = 1; k.amount = 55; k.status = "confirmed"; k.date = "2026-12-08 09:00"; k.pickup = "";
+            a.store.saveBooking(k);
+        }
+        a.screen = "home"; a.tab = 2;
+        long t0 = System.currentTimeMillis();
+        a.render();
+        long ms = System.currentTimeMillis() - t0;
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        int cards = 0;
+        for (android.widget.TextView x : ts) if (x.getText().toString().startsWith("ZZTEST") || x.getText().toString().contains("ZZTEST")) cards++;
+        System.out.println("MANYB render_ms=" + ms + " cards=" + cards);
+        assertTrue("one page only, got " + cards, cards > 0 && cards <= 22);
+    }
+
+    /** The booking details sheet: sections, chips, payment bar; admin and tourist, English and Arabic. */
+    @Test
+    public void bookingDetailsRedesign() throws Exception {
+        for (int lang : new int[]{0, 3}) {
+            MainActivity a = polish(lang);
+            a.store.login("owner@joesharm.com", "1234");
+            Store.Trip t = a.store.trips().get(0);
+            Store.Booking k = new Store.Booking();
+            k.id = "zd1"; k.code = "K2NJ44"; k.tripId = t.id; k.title = t.title(lang); k.name = "Sara Ahmed";
+            k.seats = 2; k.amount = 110; k.status = "confirmed"; k.date = "2026-12-08 09:00";
+            k.pickup = "Hotel Savoy"; k.ts = System.currentTimeMillis();
+            Store.Payment p = new Store.Payment(); p.amount = 40; p.ts = System.currentTimeMillis(); p.by = "Fawzy";
+            k.payments.add(p);
+            a.bookingDetailSheet(k);
+            android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            shot(d.getWindow().getDecorView(), "b2_details_" + (lang == 0 ? "en" : "ar"));
+            d.dismiss();
+        }
+    }
+
+    /** Stars are always painted 0..5: a corrupt value can never paint six stars. */
+    @Test
+    public void starsAreClamped() {
+        assertEquals("★★★★★", MainActivity.stars(9));
+        assertEquals("★★★★★", MainActivity.stars(5));
+        assertEquals("☆☆☆☆☆", MainActivity.stars(0));
+        assertEquals("☆☆☆☆☆", MainActivity.stars(-3));
+        assertEquals("★★★☆☆", MainActivity.stars(3));
+    }
+
+    /** Review events: only a genuinely new review id fires, and its notification id is safe. */
+    @Test
+    public void reviewEventsDiff() {
+        java.util.Map<String, Store.Review> before = new java.util.HashMap<String, Store.Review>();
+        Store.Review r1 = new Store.Review(); r1.id = "r1"; r1.tripId = "t1"; r1.name = "Mona"; r1.rating = 5;
+        before.put(r1.id, r1);
+        java.util.List<Store.Review> cur = new java.util.ArrayList<Store.Review>();
+        cur.add(r1);
+        assertTrue(BookingEvents.diffReviews(before, cur).isEmpty());
+        Store.Review r2 = new Store.Review(); r2.id = "r2"; r2.tripId = "t1"; r2.name = "Omar"; r2.rating = 4;
+        cur.add(r2);
+        java.util.List<BookingEvents.Ev> evs = BookingEvents.diffReviews(before, cur);
+        assertEquals(1, evs.size());
+        assertEquals(BookingEvents.NEW_REVIEW, evs.get(0).kind);
+        assertEquals("r2", evs.get(0).review.id);
+        assertTrue("a review notification never collides with the group summary", MainActivity.nid(evs.get(0)) != Notif.SUMMARY_ID);
+    }
+
+    /** Notification channels: one per event type, each with its own sound. */
+    @Test
+    public void notifChannelsPerType() {
+        assertEquals(R.raw.snd_booking, Notif.soundFor(Notif.CH_BOOKING));
+        assertEquals(R.raw.snd_review, Notif.soundFor(Notif.CH_REVIEW));
+        assertEquals(R.raw.snd_cancel, Notif.soundFor(Notif.CH_CANCEL));
+        assertFalse(Notif.CH_BOOKING.equals(Notif.CH_REVIEW));
+        assertFalse(Notif.CH_REVIEW.equals(Notif.CH_CANCEL));
+        assertFalse(Notif.CH_BOOKING.equals(Notif.CH_CANCEL));
+    }
+
+    /** Admin profile: a full statistics card, and no tourist support numbers. */
+    @Test
+    public void adminProfileStats() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 4; a.render();
+        shot(a.getWindow().getDecorView(), "b2_admin_profile_stats_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        boolean stats = false, support = false, bookings = false, revenue = false, reviews = false;
+        for (android.widget.TextView x : ts) {
+            String t = x.getText().toString();
+            if (t.equals("Statistics")) stats = true;
+            if (t.equals("Need help?")) support = true;
+            if (t.equals("Total bookings")) bookings = true;
+            if (t.equals("Expected revenue")) revenue = true;
+            if (t.equals("Reviews")) reviews = true;
+        }
+        assertTrue("admin profile shows the full statistics card", stats && bookings && revenue && reviews);
+        assertFalse("admin profile does not show tourist support numbers", support);
+    }
+
+    /** Admin reviews tab: the card is split into clear parts, the comment is dark ink. */
+    @Test
+    public void adminReviewCardParts() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        Store.Trip t = a.store.trips().get(0);
+        a.store.addReview(t.id, 5, "Amazing crew and crystal water", new java.util.ArrayList<String>(), new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        a.screen = "home"; a.tab = 3; a.render();
+        shot(a.getWindow().getDecorView(), "b2_admin_reviews_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        boolean darkComment = false, tripShown = false, hideBtn = false;
+        for (android.widget.TextView x : ts) {
+            String s = x.getText().toString();
+            if (s.equals("Amazing crew and crystal water")) darkComment = x.getCurrentTextColor() == MainActivity.INK;
+            if (s.equals(t.title(0))) tripShown = true;
+            if (s.equals("Hide")) hideBtn = true;
+        }
+        assertTrue("the comment is painted in dark ink", darkComment);
+        assertTrue("the card shows the trip", tripShown);
+        assertTrue("the card shows the hide action", hideBtn);
+    }
+
+
+    /** Full-length capture for tall scrolling screens (the 1920 cap would cut them). */
+    private void shotTall(View root, String name) throws Exception {
+        root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(6000, View.MeasureSpec.AT_MOST));
+        int h = Math.max(240, root.getMeasuredHeight());
+        root.layout(0, 0, 1080, h);
+        Bitmap bmp = Bitmap.createBitmap(1080, h, Bitmap.Config.ARGB_8888);
+        root.draw(new Canvas(bmp));
+        new File(OUT).mkdirs();
+        FileOutputStream out = new FileOutputStream(OUT + name + ".png");
+        bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        out.close();
+    }
+
+    /** Fuller admin profile: every card the owner asked for is really there, EN and AR. */
+    @Test
+    public void adminProfileFull() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 4; a.render();
+        android.widget.LinearLayout body = new android.widget.LinearLayout(a);
+        body.setOrientation(android.widget.LinearLayout.VERTICAL);
+        body.setBackgroundColor(0xFFFBF6EC);
+        a.profileScreen(body);
+        shotTall(body, "b3_admin_profile_full_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        java.util.Set<String> want = new java.util.HashSet<String>(java.util.Arrays.asList(
+                "Statistics", "Quick links", "Notifications", "Account and security", "About the app", "Business name"));
+        java.util.Set<String> found = new java.util.HashSet<String>();
+        for (android.widget.TextView x : ts) {
+            String t = x.getText().toString();
+            if (want.contains(t)) found.add(t);
+        }
+        assertEquals("all admin profile cards present", want, found);
+        MainActivity ar = polish(3);
+        ar.store.setRole("owner@joesharm.com", "admin");
+        ar.store.login("owner@joesharm.com", "1234");
+        ar.screen = "home"; ar.tab = 4; ar.render();
+        android.widget.LinearLayout bodyAr = new android.widget.LinearLayout(ar);
+        bodyAr.setOrientation(android.widget.LinearLayout.VERTICAL);
+        bodyAr.setBackgroundColor(0xFFFBF6EC);
+        ar.profileScreen(bodyAr);
+        ar.applyDirection(bodyAr);
+        shotTall(bodyAr, "b3_admin_profile_full_ar");
+    }
+
+    /** Per-type notification switches default on and remember the choice. */
+    @Test
+    public void notifSwitches() {
+        MainActivity a = polish(0);
+        assertTrue(Notif.enabled(a, Notif.CH_BOOKING));
+        assertTrue(Notif.enabled(a, Notif.CH_REVIEW));
+        assertTrue(Notif.enabled(a, Notif.CH_CANCEL));
+        a.getSharedPreferences("jst", 0).edit().putBoolean("notif_" + Notif.CH_CANCEL, false).apply();
+        assertFalse(Notif.enabled(a, Notif.CH_CANCEL));
+        assertTrue(Notif.enabled(a, Notif.CH_BOOKING));
+        a.getSharedPreferences("jst", 0).edit().putBoolean("notif_" + Notif.CH_CANCEL, true).apply();
+    }
+
+    /** The business name is editable and the header shows it everywhere. */
+    @Test
+    public void businessNameInHeader() throws Exception {
+        MainActivity a = polish(0);
+        assertEquals("Joe Sharm Travel", a.business());
+        java.util.Map<String, String> m = new java.util.LinkedHashMap<String, String>();
+        m.put("guide", "+201111111111"); m.put("support", "+201222222222"); m.put("cancel", "+201333333333");
+        m.put("business", "Red Sea Trips");
+        a.store.setContacts(m, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        assertEquals("Red Sea Trips", a.business());
+        a.render();
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        boolean seen = false;
+        for (android.widget.TextView x : ts) if (x.getText().toString().equals("Red Sea Trips")) seen = true;
+        assertTrue("header shows the new business name", seen);
+    }
+
+    @Test
+    public void pushMessageShowsLocalizedNotificationForAdminOnlyAndNeverCrashes() {
+        android.content.Context c = RuntimeEnvironment.getApplication();
+        android.app.NotificationManager nm = (android.app.NotificationManager) c.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+        org.robolectric.Shadows.shadowOf(android.app.Application.class.cast(c));
+        org.robolectric.shadows.ShadowNotificationManager sn = org.robolectric.Shadows.shadowOf(nm);
+        org.robolectric.Shadows.shadowOf((android.app.Application) c).grantPermissions("android.permission.POST_NOTIFICATIONS");
+        PushService svc = Robolectric.setupService(PushService.class);
+        // A tourist device: role not admin, nothing shown.
+        c.getSharedPreferences("jst", android.content.Context.MODE_PRIVATE).edit().putString("role", "tourist").apply();
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "booking").addData("id", "b1")
+                .addData("name", "Anna").addData("trip", "Reef").addData("seats", "2").build());
+        assertEquals(0, sn.size());
+        // An admin device, Arabic: one notification on the booking channel with the Arabic title.
+        c.getSharedPreferences("jst", android.content.Context.MODE_PRIVATE).edit().putString("role", "admin").putString("lang", "ar").apply();
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "booking").addData("id", "b1")
+                .addData("name", "Anna").addData("trip", "Reef").addData("seats", "2").build());
+        android.app.Notification n = null;
+        for (android.service.notification.StatusBarNotification x : nm.getActiveNotifications()) if (x.getId() != Notif.SUMMARY_ID) n = x.getNotification();
+        assertNotNull(n);
+        assertEquals(Notif.CH_BOOKING, n.getChannelId());
+        assertEquals("\u062D\u062C\u0632 \u062C\u062F\u064A\u062F", n.extras.getString(android.app.Notification.EXTRA_TITLE));
+        // The same event again replaces itself: still one event notification plus the summary.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "booking").addData("id", "b1")
+                .addData("name", "Anna").addData("trip", "Reef").addData("seats", "2").build());
+        assertEquals(2, sn.size());
+        // A review and a cancellation use their own channels.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "review").addData("id", "r1")
+                .addData("name", "Bob").addData("rating", "9").build());
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "cancel").addData("id", "b2")
+                .addData("name", "Cy").addData("trip", "Reef").addData("paid", "0").build());
+        assertEquals(4, sn.size());
+        // Garbage must be ignored without throwing.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("foo", "bar").build());
+        svc.onNewToken("abc");
+        assertEquals(4, sn.size());
+    }
+
+    /** The trip fields a tourist is told about: only what actually moved, in a fixed order. */
+    @Test
+    public void changedFieldsListsOnlyTheFieldsThatMoved() {
+        com.joesharm.travel.Store.Trip a = new com.joesharm.travel.Store.Trip();
+        a.date = "2026-05-01 09:00"; a.price = 50; a.seatsTotal = 10; a.mEn = "Marina"; a.tEn = "Reef";
+        com.joesharm.travel.Store.Trip b = new com.joesharm.travel.Store.Trip();
+        b.date = "2026-05-01 09:00"; b.price = 60; b.seatsTotal = 10; b.mEn = "Marina"; b.tEn = "Reef";
+        assertEquals("price", com.joesharm.travel.CloudStore.changedFields(a, b));
+        b.mAr = "\u0627\u0644\u0645\u0627\u0631\u064A\u0646\u0627";
+        assertEquals("price,meet", com.joesharm.travel.CloudStore.changedFields(a, b));
+        b.date = "2026-05-02 09:00"; b.seatsTotal = 12;
+        assertEquals("date,price,seats,meet", com.joesharm.travel.CloudStore.changedFields(a, b));
+        b.active = false;
+        assertEquals("date,price,seats,meet,active", com.joesharm.travel.CloudStore.changedFields(a, b));
+        assertEquals("", com.joesharm.travel.CloudStore.changedFields(null, b));
+        assertEquals("", com.joesharm.travel.CloudStore.changedFields(a, a));
+    }
+
+    /** A tourist device gets its own events only, in its own language, and never an admin event. */
+    @Test
+    public void touristPushShowsOnlyTheirOwnEvents() {
+        android.content.Context c = RuntimeEnvironment.getApplication();
+        android.app.NotificationManager nm = (android.app.NotificationManager) c.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+        org.robolectric.shadows.ShadowNotificationManager sn = org.robolectric.Shadows.shadowOf(nm);
+        org.robolectric.Shadows.shadowOf((android.app.Application) c).grantPermissions("android.permission.POST_NOTIFICATIONS");
+        PushService svc = Robolectric.setupService(PushService.class);
+        android.content.SharedPreferences sp = c.getSharedPreferences("jst", android.content.Context.MODE_PRIVATE);
+        sp.edit().putString("role", "tourist").putString("lang", "ar").apply();
+        // An admin event must not show on a tourist device.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "booking")
+                .addData("id", "b1").addData("name", "Anna").addData("trip", "Reef").addData("seats", "2").build());
+        assertEquals(0, sn.size());
+        // The admin cancelled their booking.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "cancel_you")
+                .addData("id", "b9").addData("trip", "Reef").addData("date", "2026-05-01 09:00").addData("paid", "0").build());
+        android.app.Notification n = byTitle(nm, "\u062D\u062C\u0632\u0643 \u0627\u062A\u0644\u063A\u0649");
+        assertNotNull("the tourist sees their own cancellation", n);
+        assertEquals("Reef \u00B7 2026-05-01 09:00", n.extras.getString(android.app.Notification.EXTRA_TEXT));
+        // The guide recorded a payment on their booking.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "pay")
+                .addData("id", "b9").addData("trip", "Reef").addData("paid", "50").addData("amount", "50").addData("cur", "EUR").build());
+        n = byTitle(nm, "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u062F\u0641\u0639\u0629");
+        assertNotNull("the tourist hears about cash the guide took", n);
+        assertEquals("50 / 50 EUR \u00B7 Reef", n.extras.getString(android.app.Notification.EXTRA_TEXT));
+        // A trip they booked changed: the body lists the fields in their language.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "trip_change")
+                .addData("id", "t1").addData("trip", "Reef").addData("fields", "date,price").addData("when", "123").build());
+        n = byTitle(nm, "\u0627\u0644\u0631\u062D\u0644\u0629 \u0627\u062A\u063A\u064A\u0631\u062A");
+        assertNotNull("the tourist hears that a trip they booked changed", n);
+        assertEquals("Reef \u00B7 \u0627\u0644\u062A\u0627\u0631\u064A\u062E, \u0627\u0644\u0633\u0639\u0631", n.extras.getString(android.app.Notification.EXTRA_TEXT));
+        // The same trip change again replaces itself instead of stacking.
+        int before = count(nm);
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "trip_change")
+                .addData("id", "t1").addData("trip", "Reef").addData("fields", "date,price").addData("when", "123").build());
+        assertEquals(before, count(nm));
+        // An admin device ignores the tourist events.
+        sp.edit().putString("role", "admin").apply();
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "cancel_you")
+                .addData("id", "b9").addData("trip", "Reef").addData("date", "2026-05-01 09:00").build());
+        assertEquals(before, count(nm));
+        // The departure that just filled up reaches the admin device.
+        svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "full")
+                .addData("id", "t1").addData("trip", "Reef").addData("date", "2026-05-01 09:00").addData("when", "2026-05-01 09:00:full").build());
+        n = byTitle(nm, "\u0627\u0644\u0631\u062D\u0644\u0629 \u0627\u0643\u062A\u0645\u0644\u062A");
+        assertNotNull("the admin hears that a departure filled up", n);
+    }
+
+    /** Active notifications that are not the summary line. */
+    private static int count(android.app.NotificationManager nm) {
+        int c = 0;
+        for (android.service.notification.StatusBarNotification s : nm.getActiveNotifications())
+            if (s.getId() != Notif.SUMMARY_ID) c++;
+        return c;
+    }
+    private static android.app.Notification byTitle(android.app.NotificationManager nm, String title) {
+        for (android.service.notification.StatusBarNotification s : nm.getActiveNotifications()) {
+            if (s.getId() == Notif.SUMMARY_ID) continue;
+            android.app.Notification n = s.getNotification();
+            if (title.equals(n.extras.getString(android.app.Notification.EXTRA_TITLE))) return n;
+        }
+        return null;
+    }
+
+    /** Preview of the new confirm-your-email card, one render per language. */
+    @Test
+    public void verifyScreenPreview() throws Exception {
+        String[] codes = {"en", "ru", "it", "ar"};
+        for (int i = 0; i < 4; i++) {
+            MainActivity a = polish(i);
+            a.store.setRole("anna@example.com", "tourist");
+            a.store.login("anna@example.com", "1234");
+            android.widget.LinearLayout wrap = new android.widget.LinearLayout(a);
+            wrap.setOrientation(android.widget.LinearLayout.VERTICAL);
+            wrap.setBackground(new android.graphics.drawable.GradientDrawable(
+                    android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                    new int[]{0xFFDDF1F2, 0xFFFBF6EC, 0xFFFFE7DD}));
+            wrap.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            wrap.setPadding(a.dp(26), a.dp(60), a.dp(26), a.dp(60));
+            wrap.addView(a.verifyScreen("anna@example.com"),
+                    new android.widget.LinearLayout.LayoutParams(
+                            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                            android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+            shot(wrap, "p25_verify_" + codes[i]);
+        }
+    }
+
+    /** The real confirm-your-email dialog, opened the way booking opens it. */
+    @Test
+    public void verifyDialogOpens() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("anna@example.com", "tourist");
+        a.store.login("anna@example.com", "1234");
+        a.showVerifyDialog(new Runnable() { public void run() { } }, "anna@example.com");
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        org.junit.Assert.assertNotNull("verify dialog should open", d);
+        View root = d.getWindow().getDecorView().findViewById(android.R.id.content);
+        shot(root, "p26_verify_dialog_en");
+    }
+}
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default Firebase app values.
+     The app used to create its Firebase app only by hand (named "joe-sharm" in CloudStore),
+     which leaves no default app: Crashlytics and Analytics both need one and both refuse to
+     start without it. These are the same values the Firebase console hands out for the demo
+     Android app, written as resources so the SDK can build the default app at process start.
+     Keep in sync with ClientConfig.java. -->
+<resources>
+  <string name="google_app_id" translatable="false">1:135256327080:android:d5364d44fd8174ae97939d</string>
+  <string name="google_api_key" translatable="false">AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E</string>
+  <string name="project_id" translatable="false">joe-sharm-travel-demo</string>
+  <string name="gcm_defaultSenderId" translatable="false">135256327080</string>
+  <string name="google_storage_bucket" translatable="false">joe-sharm-travel-demo.firebasestorage.app</string>
+  <string name="firebase_database_url" translatable="false">https://joe-sharm-travel-demo.firebaseio.com</string>
+</resources>
+

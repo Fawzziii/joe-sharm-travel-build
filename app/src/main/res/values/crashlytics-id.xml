@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crashlytics refuses to start without a build id ("The Crashlytics build ID is missing")
+     and the official way to supply it is the Crashlytics Gradle plugin. The plugin also uploads
+     the R8 mapping file, which this project cannot use because it has no google-services.json.
+     The SDK only reads the string resource com.crashlytics.android.build_id, so it is written
+     here directly with a stable UUID. Consequence: release crash reports arrive deobfuscated
+     only if the mapping file is uploaded by hand. -->
+<resources>
+  <string name="com.crashlytics.android.build_id" translatable="false">6850c7f1-47f7-4fd3-9a53-e305dbe2286e</string>
+</resources>
+

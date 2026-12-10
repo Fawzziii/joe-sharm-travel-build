@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Cream from the very first frame, so nothing white flashes before the launch logo. -->
+  <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/js_cream</item>
+    <item name="android:colorBackground">@color/js_cream</item>
+  </style>
+</resources>
+
