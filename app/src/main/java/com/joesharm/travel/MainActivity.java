@@ -4564,6 +4564,13 @@ public class MainActivity extends Activity {
             for (Store.Booking b2 : scoped) if (b2.tripId.equals(bookingTripFilter)) keep.add(b2);
             scoped = keep;
         }
+        if (!staff) {
+            // A tourist only sees live bookings: once a booking is cancelled it leaves the list
+            // at once, which is what "cancel from the phone" has to look like.
+            List<Store.Booking> live = new ArrayList<Store.Booking>();
+            for (Store.Booking b2 : scoped) if ("confirmed".equals(b2.status)) live.add(b2);
+            scoped = live;
+        }
         if (scoped.isEmpty()) {
             b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"), T("no_bookings_sub"),
                     T("nav_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));
