@@ -26,3 +26,6 @@ min=21 state=killed onMessageReceived_count=2
 min=22 state=killed onMessageReceived_count=2
 min=23 state=killed onMessageReceived_count=2
 min=24 state=killed onMessageReceived_count=2
+min=25 state=killed onMessageReceived_count=3
+min=26 state=killed onMessageReceived_count=3
+min=27 state=killed onMessageReceived_count=3
