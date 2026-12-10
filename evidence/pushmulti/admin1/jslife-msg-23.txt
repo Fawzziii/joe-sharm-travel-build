@@ -1,0 +1,8 @@
+12-10 19:59:15.846  2064  2064 E JSLife  : onNewIntent pid=2064 kept the screen
+12-10 19:59:15.847  2064  2064 E JSLife  : notification target booking=bk1a2613aafc0hnfw
+12-10 20:00:29.897  2064  2064 E JSLife  : onNewIntent pid=2064 kept the screen
+12-10 20:00:29.897  2064  2064 E JSLife  : notification target booking=bk1a2613aafc0hnfw
+12-10 20:01:42.884  2064  2064 E JSLife  : onNewIntent pid=2064 kept the screen
+12-10 20:01:42.884  2064  2064 E JSLife  : notification target booking=bk1a2613aafc0hnfw
+12-10 20:02:57.846  2064  2064 E JSLife  : onNewIntent pid=2064 kept the screen
+12-10 20:02:57.846  2064  2064 E JSLife  : notification target booking=bk1a2613aafc0hnfw
