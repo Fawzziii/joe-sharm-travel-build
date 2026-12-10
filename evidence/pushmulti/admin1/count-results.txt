@@ -35,3 +35,5 @@ min=18 received_total=15
 open_test m18 pid0=2064 pid_now=2064
 min=19 received_total=16
 open_test m19 pid0=2064 pid_now=2064
+min=20 received_total=17
+open_test m20 pid0=2064 pid_now=2064
