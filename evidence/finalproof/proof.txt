@@ -1,13 +1,7 @@
+account zzproof48637755897@gmail.com uid=Te9xLv3iqXMBBp3AitTqonfMo3S2
 Performing Streamed Install
 Success
 notification permission granted
-signed in as zezofawzi1+zztest@gmail.com
-identitytoolkit sign-in failed: {
-  "error": {
-    "code": 400,
-    "message": "INVALID_LOGIN_CREDENTIALS",
-    "errors": [
-      {
-        "message": "INVALID_LOGIN_CREDENTIALS",
-        "domain": "global",
-        "reason": "inval
+signed in on the device as zzproof48637755897@gmail.com
+trip=t_demo_251 price=40 title=null
+no departure with a free seat
