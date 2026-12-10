@@ -1,0 +1,54 @@
+name: whoami-admin
+
+# Signs in as the ZZ admin test account over REST and reports what Firestore lets that account
+# read. Prints no token: the repository is public and an ID token is a live credential.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the account
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        run: |
+          set -u
+          K=AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
+          O=/tmp/who.txt
+          : > $O
+          SIGN=$(curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$K" \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
+          UID_=$(printf '%s' "$SIGN" | jq -r '.localId // empty')
+          TOK=$(printf '%s' "$SIGN" | jq -r '.idToken // empty')
+          echo "signIn: uid=$UID_ token_len=${#TOK}" >> $O
+          printf '%s' "$SIGN" | jq -r 'if .error then "signIn error: " + (.error.message // "?") else "signIn ok" end' >> $O
+          if [ -n "$TOK" ]; then
+            A=$(curl -s -o /tmp/a.json -w '%{http_code}' -H "Authorization: Bearer $TOK" \
+              "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/admins/$UID_")
+            echo "admins/$UID_ -> HTTP $A" >> $O
+            B=$(curl -s -o /tmp/b.json -w '%{http_code}' -H "Authorization: Bearer $TOK" \
+              "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/bookings?pageSize=300")
+            echo "bookings list -> HTTP $B" >> $O
+            echo "bookings docs returned: $(jq -r '[.documents[]?] | length' /tmp/b.json 2>/dev/null)" >> $O
+            head -c 400 /tmp/b.json >> $O; echo >> $O
+            C=$(curl -s -o /tmp/c.json -w '%{http_code}' -H "Authorization: Bearer $TOK" \
+              "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/reviews?pageSize=300")
+            echo "reviews list -> HTTP $C, docs: $(jq -r '[.documents[]?] | length' /tmp/c.json 2>/dev/null)" >> $O
+          fi
+          mkdir -p evidence/whoami
+          cp $O evidence/whoami/who.txt
+          cat $O
+      - name: Commit
+        run: |
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git add -A evidence/whoami
+          git commit -m "evidence: whoami ${{ github.run_number }}" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
