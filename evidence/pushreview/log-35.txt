@@ -1,0 +1,8 @@
+12-10 20:50:16.163  2255  2255 E JSPush  : Notif.post channel=jst_review_v2 canPost=true enabled=true
+12-10 20:50:16.170  2255  2255 E JSPush  : Notif.post notify() done id=1821661535
+12-10 20:51:31.630  2255  2255 E JSPush  : Notif.post channel=jst_cancel_v2 canPost=true enabled=true
+12-10 20:51:31.633  2255  2255 E JSPush  : Notif.post notify() done id=1579164385
+12-10 20:51:36.052  2255  2255 E JSPush  : Notif.post channel=jst_cancel_v2 canPost=true enabled=true
+12-10 20:51:36.055  2255  2255 E JSPush  : Notif.post notify() done id=323839907
+12-10 21:02:25.975  2255  2255 E JSPush  : Notif.post channel=jst_review_v2 canPost=true enabled=true
+12-10 21:02:25.979  2255  2255 E JSPush  : Notif.post notify() done id=-199292631

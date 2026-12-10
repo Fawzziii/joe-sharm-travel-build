@@ -1,0 +1,50 @@
+Performing Streamed Install
+Success
+notification permission granted
+signed in as zezofawzi1+zzadmin@gmail.com
+pid0=2255
+min=0 received=0 types=
+min=1 received=0 types=
+min=1 received=0 types=
+min=2 received=0 types=
+min=2 received=0 types=
+min=3 received=0 types=
+min=3 received=0 types=
+min=4 received=0 types=
+min=4 received=0 types=
+min=5 received=0 types=
+min=5 received=0 types=
+min=6 received=0 types=
+min=6 received=0 types=
+min=7 received=0 types=
+min=7 received=0 types=
+min=8 received=0 types=
+min=8 received=0 types=
+min=9 received=0 types=
+min=9 received=0 types=
+min=10 received=0 types=
+min=10 received=0 types=
+min=11 received=0 types=
+min=11 received=0 types=
+min=12 received=0 types=
+min=12 received=0 types=
+min=13 received=0 types=
+min=13 received=0 types=
+min=14 received=0 types=
+min=14 received=0 types=
+min=15 received=0 types=
+min=15 received=0 types=
+min=16 received=0 types=
+min=16 received=0 types=
+min=17 received=0 types=
+min=17 received=0 types=
+min=18 received=0 types=
+min=18 received=0 types=
+min=19 received=0 types=
+min=19 received=0 types=
+min=20 received=0 types=
+min=20 received=0 types=
+min=21 received=0 types=
+min=21 received=0 types=
+min=22 received=0 types=
+done
