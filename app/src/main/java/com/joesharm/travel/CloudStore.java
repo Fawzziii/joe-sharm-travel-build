@@ -225,8 +225,15 @@ final class CloudStore {
             syncDepartureListeners();
             snapshot(0,s); }));
         if (isGuest()) { snapshots.add(1); caches.put(1,false); } else
-        listeners.add((isAdmin()?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",me.uid)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
-            if(e!=null){error(e);return;} if(s==null)return;
+        final boolean adminQuery = isAdmin();
+        android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
+                + " role=" + (me == null ? "null" : me.role) + " adminQuery=" + adminQuery
+                + " fromCacheProfile=" + fromCache);
+        listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",me.uid)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null){ android.util.Log.e("JSBook", "bookings ERROR: " + e); error(e);return;} if(s==null)return;
+            android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
+                    + " fromCache=" + s.getMetadata().isFromCache()
+                    + " pending=" + s.getMetadata().hasPendingWrites());
             bookings.clear();for(DocumentSnapshot d:s.getDocuments())bookings.add(Store.Booking.from(new JSONObject(d.getData())));
             // Events fire only on server-confirmed changes after the first load: a local write
             // echoes back with pending writes, and the first snapshot is the existing state.
