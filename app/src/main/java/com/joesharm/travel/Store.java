@@ -1,0 +1,671 @@
+package com.joesharm.travel;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+/** Local data store for the demo build. Same shape as the remote backend will use. */
+public class Store {
+
+    public static final String CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private final SharedPreferences sp;
+    private final Random rnd = new Random();
+
+    public Store(Context c) { sp = c.getSharedPreferences("jst_data", Context.MODE_PRIVATE); }
+
+    // ---------- models ----------
+    public static class User {
+        public String uid = "", email = "", name = "", role = "tourist", pass = "";
+        JSONObject j() {
+            JSONObject o = new JSONObject();
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); } catch (Exception e) {}
+            return o;
+        }
+        static User from(JSONObject o) {
+            User u = new User();
+            u.uid = o.optString("uid"); u.email = o.optString("email"); u.name = o.optString("name");
+            u.role = o.optString("role", "tourist"); u.pass = o.optString("pass"); // offline demo only: a hash, never the password
+            return u;
+        }
+    }
+
+    public static class Trip {
+        // Language order everywhere is EN, RU, IT, AR. English is the default.
+        public String id = "", tEn = "", tRu = "", tIt = "", tAr = "";
+        public String dEn = "", dRu = "", dIt = "", dAr = "";
+        public String mEn = "", mRu = "", mIt = "", mAr = "";
+        public String iEn = "", iRu = "", iIt = "", iAr = "";
+        public String date = "", companyId = "";
+        /** Trip type, one of the joesharmtravel.com category slugs (see CATS). Empty means not set. */
+        public String cat = "";
+        public String durKey = "day_trip", lvlKey = "lvl_all";
+        public String img = "", imgCredit = "";
+        public long price = 0;
+        /** Seats on one departure. Each departure keeps its own count; there is no trip-wide pool. */
+        public int seatsTotal = 0;
+        /** Legacy trip-wide counter from before per-departure seats. No longer written or read. */
+        public int seatsLeft = 0;
+        public boolean active = true;
+        /** "dates" (explicit list), "daily" (every day at time) or "weekly" (weekdays at time). */
+        public String mode = "dates";
+        /** ISO weekdays for weekly trips: Monday 1 ... Sunday 7, comma separated. */
+        public String weekdays = "";
+        /** Departure time for daily and weekly trips, "HH:mm". */
+        public String time = "";
+        /** Last day a repeating rule may produce, "yyyy-MM-dd". Empty means it repeats indefinitely. */
+        public String repeatUntil = "";
+        /** Length of one departure in minutes. 0 falls back to the trip length label. */
+        public int durMin = 0;
+        /** Amenity keys, comma separated (see Amenities). Admin ticks them per trip. */
+        public String am = "";
+        /** Bookable start times, "yyyy-MM-dd HH:mm" separated by "|". Empty means the single date field. */
+        public String slots = "";
+        public String gallery = "";
+        /** Admin-set end of the departure, "yyyy-MM-dd HH:mm". Empty means not specified. */
+        public String endsAt = "";
+        public List<String> customPhotos = new ArrayList<String>();
+
+        public String title(int li) { return pick(tEn, tRu, tIt, tAr, li); }        public String desc(int li) { return pick(dEn, dRu, dIt, dAr, li); }
+        public String meet(int li) { return pick(mEn, mRu, mIt, mAr, li); }
+        public String incl(int li) { return pick(iEn, iRu, iIt, iAr, li); }
+
+        static String pick(String en, String ru, String it, String ar, int li) {
+            String[] v = {en, ru, it, ar};
+            String s = (li >= 0 && li < v.length) ? v[li] : en;
+            if (s == null || s.isEmpty()) s = en;
+            if (s == null || s.isEmpty()) s = ar;
+            return s == null ? "" : s;
+        }
+
+        /** Drawable for the card and hero photo. Falls back to the sea photo so no card is blank. */
+        public int imageRes() { return res(img); }
+
+        public static int res(String name) {
+            try { return R.drawable.class.getField(name).getInt(null); }
+            catch (Exception e) { return R.drawable.p_coast; }
+        }
+
+        /** Drawable names for the swipe gallery. The cover photo comes first. */
+        public java.util.List<String> photos() {
+            java.util.List<String> out = new java.util.ArrayList<String>();
+            if (!customPhotos.isEmpty()) { out.addAll(customPhotos); return out; }
+            if (gallery != null && !gallery.isEmpty()) {
+                for (String g : gallery.split(",")) if (!g.trim().isEmpty()) out.add(g.trim());
+            }
+            if (out.isEmpty()) out.add(img);
+            return out;
+        }
+
+        /** Departure starts this trip offers from now on, expanded from its schedule rule. */
+        public java.util.List<String> upcomingStarts() {
+            return Sched.starts(this, java.util.Calendar.getInstance(), Sched.HORIZON_DAYS);
+        }
+
+        /** The departure a card advertises: the first one still ahead. */
+        public String nextStart() { return Sched.next(upcomingStarts()); }
+
+        /** Length of one departure in minutes. */
+        public int durationMin() { return Sched.durMin(this); }
+
+        JSONObject j() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("id", id);
+                o.put("tEn", tEn); o.put("tRu", tRu); o.put("tIt", tIt); o.put("tAr", tAr);
+                o.put("dEn", dEn); o.put("dRu", dRu); o.put("dIt", dIt); o.put("dAr", dAr);
+                o.put("mEn", mEn); o.put("mRu", mRu); o.put("mIt", mIt); o.put("mAr", mAr);
+                o.put("iEn", iEn); o.put("iRu", iRu); o.put("iIt", iIt); o.put("iAr", iAr);
+                o.put("date", date); o.put("companyId", companyId); o.put("cat", cat);
+                o.put("durKey", durKey); o.put("lvlKey", lvlKey); o.put("img", img); o.put("imgCredit", imgCredit);
+                o.put("price", price); o.put("seatsTotal", seatsTotal); o.put("seatsLeft", seatsTotal);
+                o.put("active", active);
+                o.put("mode", mode); o.put("weekdays", weekdays); o.put("time", time);
+                o.put("repeatUntil", repeatUntil); o.put("durMin", durMin);
+                JSONArray ph = new JSONArray(); for (String x : customPhotos) ph.put(x); o.put("photos", ph);
+                o.put("am", am); o.put("slots", slots); o.put("gallery", gallery); o.put("endsAt", endsAt);
+            } catch (Exception e) {}
+            return o;
+        }
+        static Trip from(JSONObject o) {
+            Trip t = new Trip();
+            t.id = o.optString("id");
+            t.tEn = o.optString("tEn"); t.tRu = o.optString("tRu"); t.tIt = o.optString("tIt"); t.tAr = o.optString("tAr");
+            t.dEn = o.optString("dEn"); t.dRu = o.optString("dRu"); t.dIt = o.optString("dIt"); t.dAr = o.optString("dAr");
+            t.mEn = o.optString("mEn"); t.mRu = o.optString("mRu"); t.mIt = o.optString("mIt"); t.mAr = o.optString("mAr");
+            t.iEn = o.optString("iEn"); t.iRu = o.optString("iRu"); t.iIt = o.optString("iIt"); t.iAr = o.optString("iAr");
+            t.date = o.optString("date"); t.companyId = o.optString("companyId");
+            t.cat = o.optString("cat");
+            t.durKey = o.optString("durKey", "day_trip"); t.lvlKey = o.optString("lvlKey", "lvl_all");
+            t.img = o.optString("img"); t.imgCredit = o.optString("imgCredit");
+            t.price = o.optLong("price"); t.seatsTotal = o.optInt("seatsTotal"); t.seatsLeft = o.optInt("seatsLeft");
+            t.active = o.optBoolean("active", true);
+            t.mode = o.optString("mode", "dates"); t.weekdays = o.optString("weekdays");
+            t.time = o.optString("time"); t.repeatUntil = o.optString("repeatUntil");
+            t.durMin = o.optInt("durMin");
+            if (t.mode == null || t.mode.isEmpty()) t.mode = "dates";
+            JSONArray ph = o.optJSONArray("photos"); if (ph != null) for(int i=0;i<ph.length() && i<3;i++) t.customPhotos.add(ph.optString(i));
+            t.am = o.optString("am"); t.slots = o.optString("slots"); t.gallery = o.optString("gallery");
+            t.endsAt = o.optString("endsAt");
+            return t;
+        }
+    }
+
+    /** One real departure: a start time, its end, and the seats it still has. */
+    public static class Departure {
+        public String tripId = "", start = "", endsAt = "";
+        public int seatsTotal = 0, seatsLeft = 0;
+        public Departure() {}
+        public Departure(String tripId, String start, String endsAt, int total, int left) {
+            this.tripId = tripId; this.start = start; this.endsAt = endsAt;
+            this.seatsTotal = total; this.seatsLeft = left;
+        }
+        public boolean soldOut() { return seatsLeft <= 0; }
+    }
+
+    /** Most cash instalments one booking can hold. The published rules enforce the same ceiling. */
+    public static final int MAX_PAYMENTS = 10;
+
+    public static class Booking {
+        public String id = "", code = "", tripId = "", title = "", date = "", uid = "", name = "", status = "confirmed";
+        public String pickup = "";
+        /** Who cancelled the booking: the tourist themselves or the admin. Empty while confirmed. */
+        public String cancelledBy = "";
+        /** End of the departure, copied from the trip at booking time. Empty means not specified. */
+        public String endsAt = "";
+        public int seats = 1;
+        public long ts = 0;
+        /** Total price in EUR at booking time, so a later price change cannot rewrite an old ticket. */
+        public long amount = 0;
+        /** Every cash instalment the guide recorded, oldest first. A booking is paid when they add up to the total. */
+        public List<Payment> payments = new ArrayList<Payment>();
+        /** Cash the guide still has to hand back after a cancellation. 0 when nothing is owed. */
+        public long refundAmount = 0;
+        /** Set by the admin once the cash actually went back to the tourist. */
+        public boolean refunded = false;
+
+        public long paidTotal() {
+            long sum = 0;
+            for (Payment p : payments) sum += p.amount;
+            return sum;
+        }
+        public long due() { return Math.max(0, amount - paidTotal()); }
+        public boolean fullyPaid() { return amount > 0 && paidTotal() >= amount; }
+        public boolean depositOnly() { return paidTotal() > 0 && !fullyPaid(); }
+        /** True when this exact operation already landed, so a retry must not add it again. */
+        public boolean hasOp(String opId) {
+            if (opId == null || opId.isEmpty()) return false;
+            for (Payment p : payments) if (opId.equals(p.opId)) return true;
+            return false;
+        }
+
+        JSONObject j() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("id", id); o.put("code", code); o.put("tripId", tripId); o.put("title", title);
+                o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
+                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("cancelledBy", cancelledBy);
+                o.put("amount", amount); o.put("endsAt", endsAt);
+                o.put("refundAmount", refundAmount); o.put("refunded", refunded);
+                JSONArray pa = new JSONArray();
+                for (Payment p : payments) pa.put(p.j());
+                o.put("payments", pa);
+            } catch (Exception e) {}
+            return o;
+        }
+        static Booking from(JSONObject o) {
+            Booking b = new Booking();
+            b.id = o.optString("id"); b.code = o.optString("code"); b.tripId = o.optString("tripId");
+            b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
+            b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
+            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup");
+            b.amount = o.optLong("amount"); b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
+            b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
+            JSONArray pa = o.optJSONArray("payments");
+            if (pa != null) for (int i = 0; i < pa.length(); i++) {
+                JSONObject po = pa.optJSONObject(i);
+                if (po != null) b.payments.add(Payment.from(po));
+            }
+            return b;
+        }
+    }
+
+
+    /** One cash instalment: how much the guide actually took, when, and who took it. */
+    public static class Payment {
+        public long amount = 0;
+        public long ts = 0;
+        public String by = "";
+        /** Client operation id, so a retried confirm cannot record the same cash twice. */
+        public String opId = "";
+        JSONObject j() {
+            JSONObject o = new JSONObject();
+            try { o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId); } catch (Exception e) {}
+            return o;
+        }
+        static Payment from(JSONObject o) {
+            Payment p = new Payment();
+            p.amount = o.optLong("amount"); p.ts = o.optLong("ts"); p.by = o.optString("by");
+            p.opId = o.optString("opId");
+            return p;
+        }
+    }
+
+    public static class Review {
+        public String id = "", tripId = "", uid = "", name = "", comment = "";
+        public int rating = 5;
+        public boolean hidden = false;
+        public long ts = 0;
+        /** Up to 3 photos, each a small base64 JPEG (about 100 KB). */
+        public List<String> photos = new ArrayList<String>();
+        JSONObject j() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("id", id); o.put("tripId", tripId); o.put("uid", uid); o.put("name", name);
+                o.put("comment", comment); o.put("rating", rating); o.put("hidden", hidden); o.put("ts", ts);
+                JSONArray a = new JSONArray(); for (String p : photos) a.put(p); o.put("photos", a);
+            } catch (Exception e) {}
+            return o;
+        }
+        static Review from(JSONObject o) {
+            Review r = new Review();
+            r.id = o.optString("id"); r.tripId = o.optString("tripId"); r.uid = o.optString("uid");
+            r.name = o.optString("name"); r.comment = o.optString("comment");
+            r.rating = o.optInt("rating", 5); r.hidden = o.optBoolean("hidden", false); r.ts = o.optLong("ts");
+            JSONArray a = o.optJSONArray("photos");
+            if (a != null) for (int i = 0; i < a.length() && i < 3; i++) r.photos.add(a.optString(i));
+            return r;
+        }
+    }
+
+    // ---------- users ----------
+    public List<User> users() {
+        List<User> out = new ArrayList<User>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("users", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(User.from(a.getJSONObject(i)));
+        } catch (Exception e) {}
+        return out;
+    }
+
+    private void saveUsers(List<User> list) {
+        JSONArray a = new JSONArray();
+        for (User u : list) a.put(u.j());
+        sp.edit().putString("users", a.toString()).apply();
+    }
+
+    public User findUser(String email) {
+        for (User u : users()) if (u.email.equalsIgnoreCase(email)) return u;
+        return null;
+    }
+
+    public User register(String name, String email, String pass) {
+        if (email.trim().isEmpty() || pass.length() < 4 || name.trim().isEmpty()) return null;
+        if (findUser(email) != null) return null;
+        User u = new User();
+        u.name = name.trim(); u.email = email.trim().toLowerCase(); u.pass = hash(email.trim().toLowerCase() + ":" + pass);
+        u.role = users().isEmpty() ? "admin" : "tourist";   // first account owns the app
+        List<User> all = users(); all.add(u); saveUsers(all);
+        sp.edit().putString("session", u.email).apply();
+        return u;
+    }
+
+    public User login(String email, String pass) {
+        User u = findUser(email);
+        if (u == null || !u.pass.equals(hash(u.email + ":" + pass))) return null;
+        sp.edit().putString("session", u.email).apply();
+        return u;
+    }
+
+    public void logout() { sp.edit().remove("session").apply(); }
+
+    /** Contact numbers for the guide, support and cancellations; each defaults until the admin changes it. */
+    public static final String DEFAULT_CONTACT = "+201015194515";
+    public static final String DEFAULT_BUSINESS = "Joe Sharm Travel";
+    public static final String[] CONTACT_ROLES = {"guide", "support", "cancel"};
+    /** A phone number as "+digits", or "" when it is not a usable number. */
+    public static String cleanPhone(String raw) {
+        if (raw == null) return "";
+        StringBuilder sb = new StringBuilder();
+        String t = raw.trim();
+        for (int i = 0; i < t.length(); i++) {
+            char ch = t.charAt(i);
+            if (ch >= '0' && ch <= '9') sb.append(ch);
+            else if (ch == '+' && i == 0) sb.append(ch);
+            else if (ch == ' ' || ch == '-' || ch == '(' || ch == ')') continue;
+            else return "";
+        }
+        String out = sb.toString();
+        String digits = out.startsWith("+") ? out.substring(1) : out;
+        if (digits.length() < 8 || digits.length() > 15) return "";
+        return out.startsWith("+") ? out : "+" + out;
+    }
+    public static Map<String, String> contactsFrom(Map<String, ?> raw) {
+        Map<String, String> out = new LinkedHashMap<String, String>();
+        for (String r : CONTACT_ROLES) {
+            Object v = raw == null ? null : raw.get(r);
+            String n = v == null ? "" : cleanPhone(v.toString());
+            out.put(r, n.isEmpty() ? DEFAULT_CONTACT : n);
+        }
+        Object bz = raw == null ? null : raw.get("business");
+        String bs = bz == null ? "" : bz.toString().trim();
+        out.put("business", bs.isEmpty() ? DEFAULT_BUSINESS : bs);
+        return out;
+    }
+    public Map<String, String> contacts() {
+        Map<String, String> raw = new HashMap<String, String>();
+        try {
+            JSONObject o = new JSONObject(sp.getString("contacts", "{}"));
+            for (String r : CONTACT_ROLES) raw.put(r, o.optString(r, ""));
+            raw.put("business", o.optString("business", ""));
+        } catch (Exception e) {}
+        return contactsFrom(raw);
+    }
+    public void setContacts(Map<String, String> m) {
+        JSONObject o = new JSONObject();
+        try { for (String r : CONTACT_ROLES) o.put(r, m.get(r));
+            String bz = m.get("business"); o.put("business", bz == null ? "" : bz); } catch (Exception e) {}
+        sp.edit().putString("contacts", o.toString()).apply();
+    }
+
+    public User session() {
+        ensureAdmin();
+        String e = sp.getString("session", "");
+        return e.isEmpty() ? null : findUser(e);
+    }
+
+    /** Safety net: the app must always have an admin. If none is left (for example the only admin
+     *  changed their own role), the earliest registered account becomes admin again. Data is kept. */
+    private void ensureAdmin() {
+        List<User> all = users();
+        if (all.isEmpty()) return;
+        for (User u : all) if ("admin".equals(u.role)) return;
+        all.get(0).role = "admin";
+        saveUsers(all);
+    }
+
+    public void setRole(String email, String role) {
+        List<User> all = users();
+        int admins = 0;
+        for (User u : all) if ("admin".equals(u.role)) admins++;
+        for (User u : all) {
+            if (!u.email.equalsIgnoreCase(email)) continue;
+            // The last admin cannot be demoted, so nobody can lock themselves out.
+            if ("admin".equals(u.role) && !"admin".equals(role) && admins <= 1) return;
+            u.role = role;
+        }
+        saveUsers(all);
+    }
+
+    // ---------- trips ----------
+    public List<Trip> trips() {
+        List<Trip> out = new ArrayList<Trip>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("trips", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(Trip.from(a.getJSONObject(i)));
+        } catch (Exception e) {}
+        return out;
+    }
+
+    private void saveTrips(List<Trip> list) {
+        JSONArray a = new JSONArray();
+        for (Trip t : list) a.put(t.j());
+        sp.edit().putString("trips", a.toString()).apply();
+    }
+
+    public Trip trip(String id) {
+        for (Trip t : trips()) if (t.id.equals(id)) return t;
+        return null;
+    }
+
+    public void addTrip(Trip t) {
+        if (t.id == null || t.id.isEmpty()) t.id = "t" + System.currentTimeMillis();
+        List<Trip> all = trips(); all.add(t); saveTrips(all);
+    }
+
+    public void updateTrip(Trip t) {
+        List<Trip> all = trips();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(t.id)) all.set(i, t);
+        saveTrips(all);
+    }
+
+    public void deleteTrip(String id) {
+        List<Trip> all = trips();
+        for (int i = all.size() - 1; i >= 0; i--) if (all.get(i).id.equals(id)) all.remove(i);
+        saveTrips(all);
+    }
+
+    /** Trip types, in the order joesharmtravel.com lists its categories. */
+    public static final String[] CATS = {"all-excursions", "adventures-trips", "safari-excursions",
+            "sea-excursions", "spa-turkish-bath", "activities", "offers"};
+
+    /** String key of a category's translated name. */
+    public static String catKey(String cat) { return "cat_" + cat.replace('-', '_'); }
+
+    /**
+     * A trip's category. Trips saved before categories existed fall back to the category of the
+     * matching demo trip, or to the general excursions group when nothing matches.
+     */
+    public static String catOf(Trip t) {
+        if (t.cat != null && !t.cat.isEmpty()) return t.cat;
+        if ("t_demo_251".equals(t.id)) return "adventures-trips";
+        if ("t_demo_324".equals(t.id) || "t_demo_339".equals(t.id)) return "safari-excursions";
+        if ("t_demo_316".equals(t.id) || "t_demo_310".equals(t.id)
+                || "t_demo_265".equals(t.id) || "t_demo_341".equals(t.id)) return "sea-excursions";
+        return "all-excursions";
+    }
+
+    /** Seats already taken on one departure, counted from confirmed bookings. */
+    public int bookedSeats(String tripId, String start) {
+        int n = 0;
+        for (Booking b : bookings())
+            if (b.tripId.equals(tripId) && b.date.equals(start) && "confirmed".equals(b.status)) n += b.seats;
+        return n;
+    }
+
+    /** Every departure this trip offers from now on, each with its own seats left. */
+    public List<Departure> departures(String tripId) {
+        List<Departure> out = new ArrayList<Departure>();
+        Trip t = trip(tripId);
+        if (t == null) return out;
+        int total = Math.max(1, t.seatsTotal);
+        int dur = Sched.durMin(t);
+        for (String s : t.upcomingStarts()) {
+            out.add(new Departure(tripId, s, Sched.end(s, dur), total,
+                    Math.max(0, total - bookedSeats(tripId, s))));
+        }
+        return out;
+    }
+
+    public Departure departure(String tripId, String start) {
+        if (start == null) return null;
+        for (Departure d : departures(tripId)) if (d.start.equals(start)) return d;
+        return null;
+    }
+
+    // ---------- bookings ----------
+    public List<Booking> bookings() {
+        List<Booking> out = new ArrayList<Booking>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("bookings", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(Booking.from(a.getJSONObject(i)));
+        } catch (Exception e) {}
+        return out;
+    }
+
+    private void saveBookings(List<Booking> list) {
+        JSONArray a = new JSONArray();
+        for (Booking b : list) a.put(b.j());
+        sp.edit().putString("bookings", a.toString()).apply();
+    }
+
+    public Booking booking(String id) {
+        for (Booking b : bookings()) if (b.id.equals(id)) return b;
+        return null;
+    }
+
+    /** Saves one booking back into local storage (used after the guide marks the cash as collected). */
+    public void saveBooking(Booking b) {
+        List<Booking> all = bookings();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(b.id)) { all.set(i, b); saveBookings(all); return; }
+        all.add(b); saveBookings(all);
+    }
+
+    public String newCode() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 6; i++) sb.append(CODE_CHARS.charAt(rnd.nextInt(CODE_CHARS.length())));
+        return sb.toString();
+    }
+
+    /** Books seats. Returns the ticket code, or null when there is not enough room. */
+    public String book(String tripId, User u, int seats, int li) { return book(tripId, u, seats, li, "", ""); }
+
+    public String book(String tripId, User u, int seats, int li, String pickup, String when) {
+        Trip t = trip(tripId);
+        if (t == null || !t.active || seats < 1 || seats > 20) return null;
+        Departure d = departure(tripId, when);
+        if (d == null || d.seatsLeft < seats) return null;
+        Booking b = new Booking();
+        b.id = "b" + System.currentTimeMillis();
+        b.code = newCode();
+        b.tripId = t.id;
+        b.title = t.title(li);
+        b.date = d.start;
+        b.pickup = pickup == null ? "" : pickup.trim();
+        b.uid = u.email;
+        b.name = u.name;
+        b.seats = seats;
+        b.ts = System.currentTimeMillis();
+        b.amount = t.price * seats;
+        b.endsAt = d.endsAt;
+        List<Booking> all = bookings(); all.add(b); saveBookings(all);
+        return b.code;
+    }
+
+    /** Hours left before the departure starts. NaN when the booking carries no usable start time. */
+    public static double hoursToStart(Booking b) {
+        if (b == null) return Double.NaN;
+        // A booking that carries only a day is treated as leaving at the end of that day.
+        String when = b.date == null ? "" : b.date.trim();
+        if (when.length() == 10) when = when + " 23:59";
+        java.util.Date t = Dates.parse(when);
+        if (t == null) return Double.NaN;
+        return (t.getTime() - System.currentTimeMillis()) / 3600000.0;
+    }
+
+    /** Cancelling closes 12 hours before departure. Unknown start times are allowed through. */
+    public static boolean cancelAllowed(Booking b) {
+        double h = hoursToStart(b);
+        return Double.isNaN(h) || h >= 12;
+    }
+
+    /** True when this trip promises the money back. The admin ticks the "cancel" amenity on the trip. */
+    public boolean freeCancel(Trip t) {
+        return t != null && ("," + t.am + ",").contains(",cancel,");
+    }
+
+    /** Cancels a booking. Its seats go back to that departure, which is derived from bookings. */
+    public boolean cancel(String bookingId) {
+        Booking b = booking(bookingId);
+        if (b == null || !"confirmed".equals(b.status)) return false;
+        if (!cancelAllowed(b)) return false;
+        b.status = "cancelled";
+        b.cancelledBy = "tourist";
+        b.refundAmount = freeCancel(trip(b.tripId)) ? b.paidTotal() : 0;
+        b.refunded = b.refundAmount == 0;
+        List<Booking> all = bookings();
+        for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(b.id)) all.set(i, b);
+        saveBookings(all);
+        return true;
+    }
+
+
+    // ---------- reviews ----------
+    public List<Review> reviews(String tripId, boolean includeHidden) {
+        List<Review> out = new ArrayList<Review>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("reviews", "[]"));
+            for (int i = 0; i < a.length(); i++) {
+                Review r = Review.from(a.getJSONObject(i));
+                if (!r.tripId.equals(tripId)) continue;
+                if (r.hidden && !includeHidden) continue;
+                out.add(r);
+            }
+        } catch (Exception e) {}
+        return out;
+    }
+
+    public List<Review> reviewsAll() { return allReviews(); }
+
+    private List<Review> allReviews() {
+        List<Review> out = new ArrayList<Review>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("reviews", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(Review.from(a.getJSONObject(i)));
+        } catch (Exception e) {}
+        return out;
+    }
+
+    private void saveReviews(List<Review> list) {
+        JSONArray a = new JSONArray();
+        for (Review r : list) a.put(r.j());
+        sp.edit().putString("reviews", a.toString()).apply();
+    }
+
+    /** Adds a review. Rating is clamped to 1..5, comment to 1000 chars, photos to 3. */
+    public Review addReview(String tripId, User u, int rating, String comment, List<String> photos) {
+        Review r = new Review();
+        r.id = "r" + System.currentTimeMillis();
+        r.tripId = tripId; r.uid = u.email; r.name = u.name;
+        r.rating = Math.max(1, Math.min(5, rating));
+        r.comment = comment == null ? "" : (comment.length() > 1000 ? comment.substring(0, 1000) : comment);
+        if (photos != null) for (int i = 0; i < photos.size() && i < 3; i++) r.photos.add(photos.get(i));
+        r.ts = System.currentTimeMillis();
+        List<Review> all = allReviews(); all.add(r); saveReviews(all);
+        return r;
+    }
+
+    public void setReviewHidden(String id, boolean hidden) {
+        List<Review> all = allReviews();
+        for (Review r : all) if (r.id.equals(id)) r.hidden = hidden;
+        saveReviews(all);
+    }
+
+    /** Average of visible ratings, or 0 when there are none (the UI then shows no rating). */
+    public double avgRating(String tripId) {
+        List<Review> rs = reviews(tripId, false);
+        if (rs.isEmpty()) return 0;
+        int sum = 0;
+        for (Review r : rs) sum += r.rating;
+        return sum / (double) rs.size();
+    }
+
+    public int reviewCount(String tripId) { return reviews(tripId, false).size(); }
+
+    // ---------- demo data ----------
+    public boolean isEmpty() { return trips().isEmpty(); }
+
+    /** Salted hash for the offline demo account list: the app never keeps a password in clear. */
+    static String hash(String value) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(("joesharm-offline:" + value).getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : d) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) { return ""; }
+    }
+
+    public void seedDemo(String companyId) {
+        if (!isEmpty()) return;
+        for (Trip t : DemoData.trips(companyId)) addTrip(t);
+    }
+}
+

@@ -1,0 +1,26 @@
+t316_0	https://joesharmtravel.com/wp-content/uploads/2024/09/Excursions-from-Sharm-J-6.png
+t316_1	https://joesharmtravel.com/wp-content/uploads/2024/08/The-White-Island-Joe-sharm-Travel-3.png
+t316_2	https://joesharmtravel.com/wp-content/uploads/2024/08/The-White-Island-Joe-sharm-Travel-5.png
+t310_0	https://joesharmtravel.com/wp-content/uploads/2024/09/Excursions-from-Sharm-J-7.png
+t310_1	https://joesharmtravel.com/wp-content/uploads/2024/08/Tiran-Island-Boat-Trip-Joe-sharm-Travel-1.png
+t310_2	https://joesharmtravel.com/wp-content/uploads/2024/08/Tiran-Island-Boat-Trip-Joe-sharm-Travel-2.png
+t251_0	https://joesharmtravel.com/wp-content/uploads/2024/08/Joe-Sharm-Travel-Excursions-sharm-14-scaled.jpg
+t251_1	https://joesharmtravel.com/wp-content/uploads/2024/08/pj63-prm6501jpg-promo-image.jpg
+t251_2	https://joesharmtravel.com/wp-content/uploads/2024/08/speed-boat-adventure-1.png
+t265_0	https://joesharmtravel.com/wp-content/uploads/2024/09/Excursions-from-Sharm-J-8.png
+t265_1	https://joesharmtravel.com/wp-content/uploads/2024/08/submarine-Joe-srarm-Travel-1-1.png
+t265_2	https://joesharmtravel.com/wp-content/uploads/2024/08/submarine-Joe-srarm-Travel-2-1.png
+t341_0	https://joesharmtravel.com/wp-content/uploads/2024/08/Joe-Sharm-Travel-Excursions-sharm-30-scaled.jpg
+t341_1	https://joesharmtravel.com/wp-content/uploads/2024/08/Evening-cruise-Joe-sharm-Travel-1.png
+t341_2	https://joesharmtravel.com/wp-content/uploads/2024/08/Evening-cruise-Joe-sharm-Travel-2.png
+t324_0	https://joesharmtravel.com/wp-content/uploads/2024/08/Joe-Sharm-Travel-Excursions-sharm-26-scaled.jpg
+t324_1	https://joesharmtravel.com/wp-content/uploads/2024/08/Safari-Excursions-Joe-sharm-Travel-7-scaled.jpg
+t324_2	https://joesharmtravel.com/wp-content/uploads/2024/08/10-scaled.jpg
+t339_0	https://joesharmtravel.com/wp-content/uploads/2024/08/Joe-Sharm-Travel-Excursions-sharm-27-scaled.jpg
+t339_1	https://joesharmtravel.com/wp-content/uploads/2024/08/Bedouin-dinner-with-camel-ride-2.png
+t339_2	https://joesharmtravel.com/wp-content/uploads/2024/08/Bedouin-dinner-with-camel-ride-4.png
+t328_0	https://joesharmtravel.com/wp-content/uploads/2024/08/Joe-Sharm-Travel-Excursions-sharm-24-scaled.jpg
+t328_1	https://joesharmtravel.com/wp-content/uploads/2024/08/city-tour-Joe-sharm-Travel-1-scaled.jpg
+t328_2	https://joesharmtravel.com/wp-content/uploads/2024/08/city-tour-Joe-sharm-Travel-2-scaled.jpg
+js_logo	https://joesharmtravel.com/wp-content/uploads/2024/08/13-2-e1754952164713.png
+

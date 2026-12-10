@@ -1,0 +1,77 @@
+package com.joesharm.travel;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+/** Turns stored trip date-time strings ("yyyy-MM-dd HH:mm") into a readable form per language. */
+public class Dates {
+    public static String fmt(String iso, String lang) {
+        if (iso == null) return "";
+        String s = iso.trim();
+        if (s.isEmpty()) return "";
+        Date d = parse(s);
+        if (d == null) return s;
+        String pat;
+        Locale loc;
+        if ("ru".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM \u00b7 h:mm a"; loc = new Locale("ar"); }
+        else { pat = "EEE, d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
+        return new SimpleDateFormat(pat, loc).format(d);
+    }
+
+    /** Formats a stored date-only string ("yyyy-MM-dd") without a time. */
+    public static String day(String iso, String lang) {
+        if (iso == null) return "";
+        String s = iso.trim();
+        if (s.isEmpty()) return "";
+        Date d = parse(s);
+        if (d == null) return s;
+        String pat;
+        Locale loc;
+        if ("ru".equals(lang)) { pat = "d MMM yyyy"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "d MMM yyyy"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "d MMMM yyyy"; loc = new Locale("ar"); }
+        else { pat = "d MMM yyyy"; loc = Locale.ENGLISH; }
+        return new SimpleDateFormat(pat, loc).format(d);
+    }
+
+    public static String fmt(String iso) { return fmt(iso, "en"); }
+
+    /** Formats an epoch-millis timestamp ("d MMM · h:mm a") per language, for payment history. */
+    public static String ts(long millis, String lang) {
+        String pat; Locale loc;
+        if ("ru".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "d MMMM \u00b7 h:mm a"; loc = new Locale("ar"); }
+        else { pat = "d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
+        return new SimpleDateFormat(pat, loc).format(new Date(millis));
+    }
+
+    static Date parse(String s) {
+        String[] pats = {"yyyy-MM-dd HH:mm", "yyyy-MM-dd"};
+        for (String p : pats) {
+            try {
+                SimpleDateFormat f = new SimpleDateFormat(p, Locale.US);
+                f.setLenient(false);
+                return f.parse(s);
+            } catch (Exception ignored) { }
+        }
+        return null;
+    }
+
+    /** Formats a stored "HH:mm" time of day for the given language. */
+    public static String time(String hm, String lang) {
+        if (hm == null || hm.trim().isEmpty()) return "";
+        Date d = parse("2000-01-01 " + hm.trim());
+        if (d == null) return hm;
+        String pat; Locale loc;
+        if ("ru".equals(lang)) { pat = "H:mm"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "H:mm"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "h:mm a"; loc = new Locale("ar"); }
+        else { pat = "h:mm a"; loc = Locale.ENGLISH; }
+        return new SimpleDateFormat(pat, loc).format(d);
+    }
+}
+

@@ -1,0 +1,108 @@
+package com.joesharm.travel;
+
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessagingService;
+import com.google.firebase.messaging.RemoteMessage;
+import java.util.Map;
+
+/**
+ * Receives the admin push that the free Cloudflare worker sends while the app is closed.
+ * It never touches the network or the UI thread beyond posting one local notification, and
+ * every failure is swallowed: a bad push must never crash the app.
+ */
+public class PushService extends FirebaseMessagingService {
+
+    @Override public void onMessageReceived(RemoteMessage m) {
+        try {
+            Context c = getApplicationContext();
+            android.content.SharedPreferences sp = c.getSharedPreferences("jst", Context.MODE_PRIVATE);
+            // A device only shows the events that belong to the role it last confirmed.
+            String role = sp.getString("role", "");
+            if (!"admin".equals(role) && !"tourist".equals(role)) return;
+            Map<String, String> d = m.getData();
+            String type = d.get("type");
+            String id = d.get("id");
+            if (type == null || id == null) return;
+            boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
+                    || "full".equals(type);
+            boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type);
+            if (adminType && !"admin".equals(role)) return;
+            if (touristType && !"tourist".equals(role)) return;
+            if (!adminType && !touristType) return;
+            Strings.init();
+            int li = Math.max(0, java.util.Arrays.asList(MainActivity.LN).indexOf(sp.getString("lang", "en")));
+            String name = d.get("name") == null ? "" : d.get("name");
+            String trip = d.get("trip") == null ? "" : d.get("trip");
+            String title, body, channel;
+            int kind;
+            if ("cancel_you".equals(type)) {
+                title = tr("notif_cancel_you_t", li);
+                body = trip + (d.get("date") == null || d.get("date").isEmpty() ? "" : " \u00B7 " + d.get("date"));
+                channel = Notif.CH_CANCEL; kind = BookingEvents.CANCELLED;
+            } else if ("pay".equals(type)) {
+                title = tr("notif_pay_t", li);
+                body = (d.get("paid") == null ? "" : d.get("paid")) + " / "
+                        + (d.get("amount") == null ? "" : d.get("amount")) + " " + (d.get("cur") == null ? "EUR" : d.get("cur"))
+                        + (trip.isEmpty() ? "" : " \u00B7 " + trip);
+                channel = Notif.CH_BOOKING; kind = BookingEvents.PAYMENT;
+            } else if ("trip_change".equals(type)) {
+                title = tr("notif_trip_change_t", li);
+                body = trip + (d.get("fields") == null || d.get("fields").isEmpty() ? "" : " \u00B7 " + fields(d.get("fields"), li));
+                channel = Notif.CH_BOOKING; kind = 5;
+            } else if ("full".equals(type)) {
+                title = tr("notif_full_t", li);
+                body = trip + (d.get("date") == null || d.get("date").isEmpty() ? "" : " \u00B7 " + d.get("date"));
+                channel = Notif.CH_BOOKING; kind = 6;
+            } else if ("review".equals(type)) {
+                int r = 0;
+                try { r = Integer.parseInt(d.get("rating")); } catch (Exception ignore) { }
+                title = tr("notif_review_t", li);
+                body = name + "  " + MainActivity.stars(r) + (trip.isEmpty() ? "" : " \u00B7 " + trip);
+                channel = Notif.CH_REVIEW; kind = BookingEvents.NEW_REVIEW;
+            } else if ("cancel".equals(type)) {
+                title = tr("notif_cancel_t", li);
+                body = name + (trip.isEmpty() ? "" : " \u00B7 " + trip);
+                channel = Notif.CH_CANCEL; kind = BookingEvents.CANCELLED;
+            } else {
+                title = tr("notif_new_t", li);
+                body = name + " \u00B7 " + d.get("seats") + " \u00D7 " + trip;
+                channel = Notif.CH_BOOKING; kind = BookingEvents.NEW_BOOKING;
+            }
+            // Same id scheme as the in-app listener, so one event is one notification.
+            String key = kind == BookingEvents.NEW_REVIEW ? kind + "|" + id
+                    : kind == 5 || kind == 6 ? type + "|" + id + "|" + (d.get("when") == null ? "" : d.get("when"))
+                    : kind + "|" + id + "|" + (d.get("paid") == null ? "0" : d.get("paid")) + "|"
+                      + (kind == BookingEvents.CANCELLED ? "cancelled" : "confirmed");
+            int nid = key.hashCode();
+            if (nid == Notif.SUMMARY_ID) nid = 1001;
+            Notif.post(c, title, body, nid, channel);
+        } catch (Throwable ignore) { }
+    }
+
+    /** "date,price" from the trip save, as the labels the app already speaks. */
+    private static String fields(String csv, int li) {
+        StringBuilder sb = new StringBuilder();
+        for (String f : csv.split(",")) {
+            String k = "fld_" + f.trim();
+            if (!Strings.TR.containsKey(k)) continue;
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(tr(k, li));
+        }
+        return sb.toString();
+    }
+
+    private static String tr(String k, int li) {
+        String[] v = Strings.TR.get(k);
+        if (v == null) return k;
+        return v[li] == null || v[li].isEmpty() ? v[0] : v[li];
+    }
+
+    @Override public void onNewToken(String token) {
+        try {
+            // Remember it; the app uploads it the next time an admin has it open.
+            getApplicationContext().getSharedPreferences("jst", Context.MODE_PRIVATE)
+                    .edit().remove("fcm_sent").apply();
+        } catch (Throwable ignore) { }
+    }
+}
+

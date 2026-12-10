@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trip photos are looked up by name at run time (Store.Trip.res uses reflection), so the resource
+     shrinker cannot see they are used and would replace them with empty stubs in the release build. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/*,@raw/*" />
+
