@@ -1,0 +1,51 @@
+name: diag-auth
+
+# Checks which Firebase Auth route works from CI with the Android-restricted API key:
+# the ZZ_PASS secret against the three test accounts, and a fresh signup account.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Probe
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        run: |
+          set -u
+          K=AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
+          H1='X-Android-Package: com.joesharmtravel.app'
+          H2='X-Android-Cert: D1F9D4DACA6D21F7A81CC9B76F1B32575CD485E5'
+          O=/tmp/auth.txt; : > $O
+          echo "pass_len=${#ZZ_PASS} nonalnum=$(printf '%s' "$ZZ_PASS" | tr -d 'A-Za-z0-9' | wc -c)" >> $O
+          for e in zezofawzi1+zztest@gmail.com zezofawzi1+zzadmin@gmail.com zezofawzi1+zzbook@gmail.com; do
+            J=$(jq -n --arg e "$e" --arg p "$ZZ_PASS" '{email:$e,password:$p,returnSecureToken:true}')
+            R=$(curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$K" -H 'Content-Type: application/json' -H "$H1" -H "$H2" -d "$J")
+            echo "signin $e -> $(printf '%s' "$R" | jq -r 'if .error then "ERR " + (.error.message // "?") else "OK uid=" + .localId + " tok=" + (.idToken|length|tostring) end')" >> $O
+          done
+          NE="zzproof$(date +%s)@gmail.com"
+          J=$(jq -n --arg e "$NE" --arg p "ZzProof123456" '{email:$e,password:$p,returnSecureToken:true}')
+          R=$(curl -s -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$K" -H 'Content-Type: application/json' -H "$H1" -H "$H2" -d "$J")
+          echo "signup $NE -> $(printf '%s' "$R" | jq -r 'if .error then "ERR " + (.error.message // "?") else "OK uid=" + .localId + " tok=" + (.idToken|length|tostring) end')" >> $O
+          TOK=$(printf '%s' "$R" | jq -r '.idToken // empty')
+          if [ -n "$TOK" ]; then
+            C=$(curl -s -o /tmp/trips.json -w '%{http_code}' -H "Authorization: Bearer $TOK" \
+              "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/trips?pageSize=5")
+            echo "trips read as new account -> HTTP $C docs=$(jq -r '[.documents[]?]|length' /tmp/trips.json 2>/dev/null)" >> $O
+          fi
+          mkdir -p evidence/auth
+          cp $O evidence/auth/auth.txt
+          cat $O
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git add -A evidence/auth || true
+          git commit -m "evidence: auth diag" || true
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main >/dev/null 2>&1; git push -q origin HEAD:main && break; sleep 3; done
