@@ -1,0 +1,127 @@
+name: release-build
+
+# Signed store build, package com.joesharm.travel (no .demo suffix), R8 + resource shrinking.
+# Manual only. Uses the repo secrets JS_KS_B64 (keystore, base64), JS_KS_PASS, JS_KS_ALIAS.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Install platform 36 and build tools
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+          ls -l app/src/main/assets/fonts
+
+      - name: Build the signed release APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Verify package, signature and size
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          mkdir -p out-release
+          cp "$APK" out-release/JoeSharm-Travel-release.apk
+          {
+            echo "apk: $APK  bytes: $(stat -c %s "$APK")"
+            echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
+            "$BT/apksigner" verify --verbose --print-certs "$APK" 2>&1 | head -12
+            "$BT/aapt2" dump badging "$APK" 2>&1 | grep -E "^package|sdkVersion|targetSdk|application-label:|launchable"
+          } | tee out-release/release-report.txt
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install the signed release APK on Android 15 and open it as a guest
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash install-test/run-release-test.sh
+
+      - name: Publish evidence to a GitHub Release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ( cd out-release && zip -q -r ../release-evidence.zip . )
+          TAG="build-${{ github.run_number }}-a${{ github.run_attempt }}"
+          gh release create "$TAG" --title "Build ${{ github.run_number }} attempt ${{ github.run_attempt }}" --notes "Automated release build evidence: APK, screenshots, logs." --prerelease
+          gh release upload "$TAG" release-evidence.zip --clobber
+
+      - name: Upload the evidence to a public file host
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          ( cd out-release && zip -q -r ../release-evidence.zip . )
+          curl -sS --retry 3 --max-time 600 -F "file=@out-release/JoeSharm-Travel-release.apk" -F "file=@release-evidence.zip" https://upload.gofile.io/uploadfile | tee gofile-upload.json
+
+      - name: Commit the screenshots to the repo
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/run${{ github.run_number }}
+          cp out-release/*.png evidence/run${{ github.run_number }}/ 2>/dev/null || true
+          cp out-release/*.txt evidence/run${{ github.run_number }}/ 2>/dev/null || true
+          cp out-release/*.log evidence/run${{ github.run_number }}/ 2>/dev/null || true
+          cp out-release/*.xml evidence/run${{ github.run_number }}/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/run${{ github.run_number }}
+          git commit -m "evidence: run ${{ github.run_number }}" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
