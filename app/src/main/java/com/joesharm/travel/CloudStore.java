@@ -239,6 +239,7 @@ final class CloudStore {
         for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
         for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
     }
+    private boolean roleSwitching = false;
     private void startListeners() {
         stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
         prevBookings.clear(); bookingsPrimed=false;
@@ -249,6 +250,7 @@ final class CloudStore {
             trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
             syncDepartureListeners();
             snapshot(0,s); }));
+        listenProfile();
         if (isGuest()) { snapshots.add(1); caches.put(1,false); } else {
         final boolean adminQuery = isAdmin();
         android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
@@ -286,6 +288,39 @@ final class CloudStore {
     }
 
     /** One listener per trip, so every departure carries its own seats. */
+    /**
+     * The profile name and the admin flag stay live too: a role change made from any other device
+     * reaches this screen immediately, and the booking query is rebuilt for the new role.
+     */
+    private void listenProfile() {
+        final FirebaseUser u = auth.getCurrentUser();
+        if (u == null) return;
+        final String uid = u.getUid();
+        listeners.add(db.collection("profiles").document(uid).addSnapshotListener((d, e) -> {
+            if (e != null || d == null || !d.exists()) return;
+            String nm = d.getString("name");
+            if (nm != null && !nm.trim().isEmpty() && me != null && !nm.trim().equals(me.name)) {
+                me.name = nm.trim();
+                prefs.edit().putString("name", me.name).apply();
+                changed();
+            }
+        }));
+        listeners.add(db.collection("admins").document(uid).addSnapshotListener((d, e) -> {
+            if (e != null || d == null || me == null || roleSwitching) return;
+            String role = d.exists() ? "admin" : "tourist";
+            if (role.equals(me.role)) return;
+            me.role = role; cachedRole = role;
+            prefs.edit().putString("role", role).apply();
+            android.util.Log.e("JSLive", "role changed live to " + role);
+            roleSwitching = true;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                startListeners();
+                roleSwitching = false;
+                changed();
+            });
+        }));
+    }
+
     private void syncDepartureListeners() {
         Set<String> ids = new HashSet<>();
         for (Store.Trip t : trips) ids.add(t.id);
