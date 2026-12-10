@@ -1,0 +1,48 @@
+12-10 17:32:07.243  2554  4704 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.243  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.248  2554  4706 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.248  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.249  2554  4705 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.249  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.251  2554  4707 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.251  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.527  2554  4714 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.527  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  4715 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  4716 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  4717 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  4718 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  4719 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  4721 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.528  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.529  2554  4720 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-10 17:32:07.529  2554  2554 E JSPush  : fis id ok len=22
+12-10 17:32:07.946  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.948  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.948  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:32:07.949  2554  2554 E JSPush  : token ok len=142
+12-10 17:36:37.928  2554  4959 E JSPush  : onMessageReceived type=booking id=GH88CC role=admin canPost=true keys=[name, id, trip, type, seats] hasNotifPayload=false
+12-10 17:36:37.929  2554  4959 E JSPush  : calling Notif.post channel=jst_booking nid=2056156291
+12-10 17:36:37.929  2554  4959 E JSPush  : Notif.post channel=jst_booking canPost=true enabled=true
+12-10 17:36:37.935  2554  4959 E JSPush  : Notif.post notify() done id=2056156291
+12-10 17:46:58.233  2554  5236 E JSPush  : onMessageReceived type=booking id=GH88CC role=admin canPost=true keys=[name, id, trip, type, seats] hasNotifPayload=false
+12-10 17:46:58.235  2554  5236 E JSPush  : calling Notif.post channel=jst_booking nid=2056156291
+12-10 17:46:58.235  2554  5236 E JSPush  : Notif.post channel=jst_booking canPost=true enabled=true
+12-10 17:46:58.241  2554  5236 E JSPush  : Notif.post notify() done id=2056156291
+12-10 17:56:18.541  5466  5505 E JSPush  : onMessageReceived type=booking id=GH88CC role=admin canPost=true keys=[name, id, trip, type, seats] hasNotifPayload=false
+12-10 17:56:18.543  5466  5505 E JSPush  : calling Notif.post channel=jst_booking nid=2056156291
+12-10 17:56:18.543  5466  5505 E JSPush  : Notif.post channel=jst_booking canPost=true enabled=true
+12-10 17:56:18.549  5466  5505 E JSPush  : Notif.post notify() done id=2056156291

@@ -1,0 +1,33 @@
+Performing Streamed Install
+Success
+notification permission pre-granted
+token chars: 143
+min=1 state=open onMessageReceived_count=0
+min=2 state=open onMessageReceived_count=0
+min=3 state=open onMessageReceived_count=0
+min=4 state=open onMessageReceived_count=0
+min=5 state=open onMessageReceived_count=1
+min=6 state=open onMessageReceived_count=1
+min=7 state=open onMessageReceived_count=1
+min=8 state=open onMessageReceived_count=1
+min=9 state=open onMessageReceived_count=1
+min=10 state=background onMessageReceived_count=1
+min=11 state=background onMessageReceived_count=1
+min=12 state=background onMessageReceived_count=1
+min=13 state=background onMessageReceived_count=1
+min=14 state=background onMessageReceived_count=1
+min=15 state=background onMessageReceived_count=1
+min=16 state=background onMessageReceived_count=2
+min=17 state=background onMessageReceived_count=2
+min=18 state=background onMessageReceived_count=2
+min=19 state=killed onMessageReceived_count=2
+min=20 state=killed onMessageReceived_count=2
+min=21 state=killed onMessageReceived_count=2
+min=22 state=killed onMessageReceived_count=2
+min=23 state=killed onMessageReceived_count=2
+min=24 state=killed onMessageReceived_count=2
+min=25 state=killed onMessageReceived_count=3
+min=26 state=killed onMessageReceived_count=3
+min=27 state=killed onMessageReceived_count=3
+min=28 state=killed onMessageReceived_count=3
+done
