@@ -25,13 +25,13 @@ public class PushService extends FirebaseMessagingService {
             String id = d.get("id");
             lg("onMessageReceived type=" + type + " id=" + id + " role=" + role + " canPost=" + Notif.canPost(c)
                     + " keys=" + d.keySet() + " hasNotifPayload=" + (m.getNotification() != null));
-            if (!"admin".equals(role) && !"tourist".equals(role)) { lg("SKIP: role not admin/tourist"); return; }
+            if (!"admin".equals(role) && !"tourist".equals(role)) { lg("WARN: saved role is empty or unknown (" + role + "), showing the push anyway"); }
             if (type == null || id == null) { lg("SKIP: type or id null"); return; }
             boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
                     || "full".equals(type);
             boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type);
-            if (adminType && !"admin".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
-            if (touristType && !"tourist".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
+            if (adminType && "tourist".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
+            if (touristType && "admin".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
             if (!adminType && !touristType) { lg("SKIP: unknown type " + type); return; }
             Strings.init();
             int li = Math.max(0, java.util.Arrays.asList(MainActivity.LN).indexOf(sp.getString("lang", "en")));

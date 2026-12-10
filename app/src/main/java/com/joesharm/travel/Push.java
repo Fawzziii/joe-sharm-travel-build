@@ -75,7 +75,6 @@ final class Push {
                     }
                     android.util.Log.e("JSPush", "token ok len=" + task.getResult().length());
                     String tok = task.getResult();
-                    android.util.Log.e("JSPush", "TOKEN=" + tok);
                     final String lang = sp.getString("lang", "en");
                     Runnable saved = () -> sp.edit().putString("fcm_sent", tok).apply();
                     // Upload on every launch. Skipping when the token looked unchanged left a device

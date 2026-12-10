@@ -1947,6 +1947,7 @@ public class MainActivity extends Activity {
         if (adminUi()) statsCard(b);
 
         quickLinksCard(b);
+        pushDiagCard(b);
         notifCard(b);
 
         if (!staffUi()) {
@@ -2001,6 +2002,56 @@ public class MainActivity extends Activity {
             public void onClick(View v) { tab = target; screen = "home"; render(); }
         });
         c.addView(row, lp(8));
+    }
+
+    /** One card that tells the user, and support, whether pushes can reach this phone. */
+    void pushDiagCard(LinearLayout b) {
+        LinearLayout c = (LinearLayout) card(16);
+        c.addView(tv(L4("Notification check", "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Controllo notifiche", "\u0641\u062d\u0635 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), 14, INK, true));
+        boolean perm = Notif.canPost(this);
+        boolean sysOn = perm;
+        boolean chanOn = true;
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) {
+                sysOn = nm.areNotificationsEnabled();
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    android.app.NotificationChannel ch = nm.getNotificationChannel(Notif.CH_BOOKING);
+                    if (ch != null && ch.getImportance() == android.app.NotificationManager.IMPORTANCE_NONE) chanOn = false;
+                }
+            }
+        } catch (Throwable ignore) { }
+        boolean on = perm && sysOn && chanOn;
+        boolean tok = !sp.getString("fcm_sent", "").isEmpty();
+        String role = sp.getString("role", "");
+        String roleTxt = "admin".equals(role) ? "admin" : "tourist".equals(role) ? "tourist" : "-";
+        c.addView(tv(L4("Notifications: ", "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f: ", "Notifiche: ", "\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a: ")
+                + (on ? L4("on", "\u0432\u043a\u043b\u044e\u0447\u0435\u043d\u044b", "attive", "\u0645\u0641\u0639\u0651\u0644\u0629")
+                      : L4("off", "\u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u044b", "disattivate", "\u0645\u0642\u0641\u0648\u0644\u0629")), 13, on ? INK : RED, false), lp(6));
+        c.addView(tv(L4("Token: ", "\u0422\u043e\u043a\u0435\u043d: ", "Token: ", "\u0627\u0644\u062a\u0648\u0643\u0646: ")
+                + (tok ? L4("registered", "\u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "registrato", "\u0645\u0633\u062c\u0651\u0644")
+                       : L4("not registered", "\u043d\u0435 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "non registrato", "\u0644\u0627")), 13, tok ? INK : RED, false), lp(2));
+        c.addView(tv(L4("Account type: ", "\u0422\u0438\u043f: ", "Tipo account: ", "\u0646\u0648\u0639 \u0627\u0644\u062d\u0633\u0627\u0628: ") + roleTxt, 13, MUTED, false), lp(2));
+        if (!perm) c.addView(tv(L4("Permission is off.", "\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e.", "Permesso disattivato.", "\u0627\u0644\u0625\u0630\u0646 \u0645\u0642\u0641\u0648\u0644."), 12, MUTED, false), lp(2));
+        else if (!sysOn) c.addView(tv(L4("Blocked in phone settings.", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445.", "Bloccate nelle impostazioni.", "\u0645\u062d\u0638\u0648\u0631\u0629 \u0645\u0646 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0647\u0627\u062a\u0641."), 12, MUTED, false), lp(2));
+        else if (!chanOn) c.addView(tv(L4("Booking channel is off.", "\u041a\u0430\u043d\u0430\u043b \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d.", "Canale prenotazioni disattivato.", "\u0642\u0646\u0627\u0629 \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0645\u0642\u0641\u0648\u0644\u0629."), 12, MUTED, false), lp(2));
+        Button open = btn(L4("Open notification settings", "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Apri impostazioni notifiche", "\u0641\u062a\u062d \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    android.content.Intent i = new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                            .putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                    startActivity(i);
+                } catch (Throwable e) {
+                    try {
+                        startActivity(new android.content.Intent("android.settings.APPLICATION_DETAILS_SETTINGS",
+                                android.net.Uri.parse("package:" + getPackageName())));
+                    } catch (Throwable ignore) { }
+                }
+            }
+        });
+        c.addView(open, lp(8));
+        b.addView(c, lp(10));
     }
 
     /** Per-type switches plus a test button that posts a real sample notification. */
