@@ -1,0 +1,5 @@
+Performing Streamed Install
+Success
+signed in as the admin test account
+reviews screen settled in 6690 ms
+done
