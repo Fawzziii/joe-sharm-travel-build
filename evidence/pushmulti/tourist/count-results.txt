@@ -38,3 +38,7 @@ min=33 received_total=0
 min=34 received_total=0
 min=35 received_total=0
 min=36 received_total=0
+min=37 received_total=0
+min=38 received_total=0
+min=39 received_total=0
+min=40 received_total=0
