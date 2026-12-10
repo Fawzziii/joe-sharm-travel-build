@@ -55,3 +55,5 @@ open_test m28 pid0=2064 pid_now=2064
 min=29 received_total=25
 min=30 received_total=26
 open_test m30 pid0=2064 pid_now=2064
+min=31 received_total=27
+open_test m31 pid0=2064 pid_now=2064
