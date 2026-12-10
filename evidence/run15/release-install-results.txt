@@ -1,0 +1,138 @@
+device: 15 api 35
+adb install exit: 0
+Performing Streamed Install
+Success
+installed: package:/data/app/~~F0TPojbJlQ0zIRC85VEHmg==/com.joesharmtravel.app-MaygyjUAPGwAPBXs3nEb5A==/base.apk
+    versionCode=6 minSdk=24 targetSdk=36     versionName=1.5 
+am start exit: 0
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.joesharmtravel.app/com.joesharm.travel.MainActivity
+TotalTime: 3105
+WaitTime: 3169
+process alive: 3063
+tap 'Wait' at: []
+tap 'Close app' at: []
+tap '=Sign in' at: [247 530]
+tap 'Forgot' at: [160 351]
+tap 'Sign Up' at: [160 409]
+tap 'Sign Up' at: [160 409]
+tap 'guest' at: [160 569]
+tap 'Next' at: [160 575]
+tap 'Skip' at: [267 73]
+tap 'كضيف' at: [160 569]
+tap 'تخطي' at: []
+tap 'تخطي' at: []
+tap 'حسابي' at: [44 591]
+tap 'استكشف' at: [198 591]
+tap 'حجوزاتي' at: [121 591]
+tap 'الرئيسية' at: [275 591]
+tap '=تفاصيل' at: [49 57]
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: [160 451]
+tap '=+' at: [52 420]
+tap 'رجوع' at: [269 60]
+tap 'guest' at: [160 569]
+tap 'Skip' at: []
+tap 'Account' at: [275 591]
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'guest' at: [160 569]
+tap 'Skip' at: []
+tap '=Details' at: [269 52]
+tap 'Back' at: [54 60]
+tap 'Evening cruise' at: []
+tap 'Back' at: []
+tap '=Explore' at: [121 591]
+tap 'Sea excursions' at: [236 437]
+tap 'Ras Mohammed' at: [178 407]
+tap 'Book' at: [160 360]
+tap '=+' at: [268 420]
+tap 'guest' at: [160 569]
+tap 'Skip' at: []
+tap 'My Bookings' at: [198 591]
+tap 'Account' at: [275 591]
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'تسجيل الدخول' at: [118 530]
+tap 'الإيميل' at: [140 227]
+tap 'كلمة السر' at: [140 299]
+tap '=تسجيل الدخول' at: [160 410]
+tap 'تخطي' at: []
+tap 'تخطي' at: []
+tap '=تفاصيل' at: [49 33]
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: [160 454]
+tap '=+' at: [52 420]
+tap 'اسم الفندق أو العنوان' at: [160 301]
+tap '=تأكيد الحجز' at: [160 386]
+tap 'حجوزاتي' at: [160 185]
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+session survived the restart: already signed in
+tap 'My Bookings' at: [198 591]
+tap 'Home' at: [44 591]
+tap '=Details' at: [269 37]
+tap 'Book now' at: []
+tap 'Book now' at: []
+tap 'Book now' at: [160 485]
+tap '=+' at: [268 420]
+tap 'Hotel name or address' at: [160 302]
+tap '=Confirm booking' at: [160 386]
+tap 'My Bookings' at: [160 183]
+tap 'Skip' at: []
+tap '=Explore' at: [409 1764]
+tap 'Account' at: [931 1764]
+tap 'My Bookings' at: [670 1764]
+tap 'تخطي' at: []
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'Skip' at: []
+tap 'Account' at: [275 591]
+tap '=Sign out' at: [160 239]
+tap '=Sign in' at: [247 530]
+tap 'Email' at: [180 227]
+tap 'Password' at: [180 299]
+tap '=Sign in' at: [160 411]
+tap 'Skip' at: [267 73]
+tap 'Skip' at: []
+tap '=Manage' at: [97 591]
+tap 'My Bookings' at: [159 591]
+tap '=Reviews' at: [221 591]
+tap '=Profile' at: [283 591]
+tap 'My Bookings' at: [159 591]
+visible booking codes: []
+partial payment recorded on: []
+tap 'My Bookings' at: [159 591]
+admin bookings on screen before cleanup: [65C2P2]
+-- opening booking 65C2P2
+tap '65C2P2' at: [160 340]
+65C2P2 is a ZZTEST booking, cancelling from the app screen
+tap_btn 'Cancel booking' at: [160 340]
+tap_btn 'Close' at: [160 340]
+tap '65C2P2' at: [50 104]
+65C2P2: the screen does not show it cancelled
+cancelled from the app: []
+tap 'تخطي' at: []
+tap '=الإدارة' at: [221 591]
+tap 'حجوزاتي' at: [159 591]
+tap '=التقييمات' at: [97 591]
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'Skip' at: []
+tap 'Account' at: []
+navtap fallback: Account -> x=288
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: [160 411]
+tap '=Sign in' at: [247 530]
+tap 'Email' at: [180 227]
+tap 'Password' at: [180 299]
+tap '=Sign in' at: [160 411]
+tap 'Skip' at: []
+tap 'My Bookings' at: [198 591]
+-- foreground:     topResumedActivity=ActivityRecord{da7cd6 u0 com.joesharmtravel.app/com.joesharm.travel.MainActivity t24}
+failures: 0
+-- crash lines:
+(end)
