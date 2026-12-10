@@ -1,0 +1,13 @@
+Performing Streamed Install
+Success
+notification permission granted
+signed in as zezofawzi1+zztest@gmail.com
+identitytoolkit sign-in failed: {
+  "error": {
+    "code": 403,
+    "message": "Permission denied on the service.",
+    "errors": [
+      {
+        "message": "Permission denied on the service.",
+        "domain": "global",
+        
