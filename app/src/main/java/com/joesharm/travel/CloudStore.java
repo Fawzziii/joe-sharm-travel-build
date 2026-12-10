@@ -68,7 +68,7 @@ final class CloudStore {
     void observe(Observer o) { observer = o; }
     void onBookingEvents(BookingEventSink s) { eventSink = s; }
     void error(Exception e) { if(observer != null) observer.error(e); }
-    void changed() { if(observer != null) observer.changed(); }
+    void changed() { try { recountSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recount threw " + t); } if(observer != null) observer.changed(); }
     Store.User session() { return me; }
     boolean hasAuth() { return auth.getCurrentUser() != null; }
     /** True only after the server profile read landed. Before that, the role is unknown. */
@@ -234,13 +234,13 @@ final class CloudStore {
     }
     void logout() { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
         trips.clear();bookings.clear();reviews.clear();deps.clear();healed.clear();ready=false;
-        prevReviews.clear(); reviewsPrimed=false; }
+        prevReviews.clear(); reviewsPrimed=false; recounted=false; }
     void stop() {
         for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
         for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
     }
     private void startListeners() {
-        stop(); ready=false;snapshots.clear();caches.clear();healed.clear();
+        stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
         listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
@@ -299,7 +299,8 @@ final class CloudStore {
             if (depListeners.containsKey(id)) continue;
             depListeners.put(id, db.collection("trips").document(id).collection("dates")
                 .addSnapshotListener((s, e) -> {
-                    if (e != null || s == null) return;
+                    if (e != null) { android.util.Log.e("JSSeats", "departures listener ERROR trip=" + id + " " + e); error(e); return; }
+                    if (s == null) return;
                     List<Store.Departure> list = new ArrayList<>();
                     for (DocumentSnapshot d : s.getDocuments()) {
                         Store.Departure dep = new Store.Departure();
@@ -459,6 +460,44 @@ final class CloudStore {
             }
             return null;
         }).addOnSuccessListener(v -> done.ok(null)).addOnFailureListener(done::fail);
+    }
+
+
+    private boolean recounted = false;
+    /**
+     * Admin only, once per session, after the server has answered for every list: a departure whose
+     * stored seatsLeft disagrees with its confirmed bookings is set to total minus booked. Each fix
+     * is a transaction that applies only if the stored value is still the one the screen saw and
+     * its last booking is already in the list, so it can never undo a booking made a moment ago.
+     */
+    private void recountSeats() {
+        if (recounted || !isAdmin() || !ready || offline || fromCache) return;
+        if (trips.isEmpty()) return;
+        for (Store.Trip t : trips) { List<Store.Departure> l = deps.get(t.id); if (l == null) return; }
+        recounted = true;
+        final Set<String> ids = new HashSet<>();
+        for (Store.Booking b : bookings) ids.add(b.id);
+        int fixed = 0;
+        for (Store.Trip t : trips) {
+            for (Store.Departure d : deps.get(t.id)) {
+                int want = Math.max(0, Math.min(d.seatsTotal, d.seatsTotal - bookedSeats(t.id, d.start)));
+                if (want == d.seatsLeft) continue;
+                final DocumentReference ref = db.collection("trips").document(t.id).collection("dates").document(d.start);
+                final int seen = d.seatsLeft, w = want; final String label = t.id + "/" + d.start;
+                fixed++;
+                db.runTransaction(tx -> {
+                    DocumentSnapshot s = tx.get(ref);
+                    Long l = s.getLong("seatsLeft");
+                    String lb = s.getString("lastBooking");
+                    if (l == null || l.intValue() != seen) return null;
+                    if (lb != null && !lb.isEmpty() && !ids.contains(lb)) return null;
+                    tx.update(ref, "seatsLeft", w);
+                    return null;
+                }).addOnSuccessListener(v -> android.util.Log.e("JSSeats", "recount " + label + " " + seen + " -> " + w))
+                  .addOnFailureListener(e -> android.util.Log.e("JSSeats", "recount failed " + label + " " + e));
+            }
+        }
+        android.util.Log.e("JSSeats", "recount checked, mismatches=" + fixed);
     }
 
     /** Admin self-heal for trips created before per-departure seats: give them real departures. */
