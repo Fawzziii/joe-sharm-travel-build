@@ -50,6 +50,8 @@ final class CloudStore {
      *  never authorizes anything: isAdmin() only trusts the live profile read. */
     private String cachedRole = "";
 
+    private Context appCtx;
+
     CloudStore(Context context, String apiKey, String appId) {
         FirebaseApp app;
         try { app = FirebaseApp.getInstance("joe-sharm"); }
@@ -60,6 +62,7 @@ final class CloudStore {
         auth = FirebaseAuth.getInstance(app);
         db = FirebaseFirestore.getInstance(app);
         prefs = context.getSharedPreferences("jst", Context.MODE_PRIVATE);
+        appCtx = context.getApplicationContext();
         cachedRole = prefs.getString("role", "");
     }
     void observe(Observer o) { observer = o; }
@@ -187,9 +190,30 @@ final class CloudStore {
     }
 
     /** Stores this admin device's push token. Best effort; the caller ignores failure. */
+    /** One stable id per phone, so a new FCM token overwrites this phone's document instead of adding another. */
+    private String deviceKey() {
+        String id = prefs.getString("dev_key", "");
+        if (id == null || id.isEmpty()) {
+            try { id = android.provider.Settings.Secure.getString(appCtx.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); }
+            catch (Throwable ignore) { id = ""; }
+            if (id == null || id.isEmpty()) id = Long.toHexString(new java.util.Random().nextLong());
+            id = id.replace("_", "");
+            prefs.edit().putString("dev_key", id).apply();
+        }
+        return id;
+    }
+    /** Old documents were keyed by uid plus a hash of the token; remove the one for the previous token. */
+    private void dropOld(String coll, String prefKey, String token) {
+        try {
+            String old = prefs.getString(prefKey, "");
+            if (old == null || old.isEmpty() || old.equals(token) || me == null) return;
+            db.collection(coll).document(me.uid + "_" + Integer.toHexString(old.hashCode())).delete();
+        } catch (Throwable ignore) { }
+    }
     void saveAdminToken(String token, Runnable ok) {
         if (me == null || !isAdmin()) return;
-        String id = me.uid + "_" + Integer.toHexString(token.hashCode());
+        dropOld("adminTokens", "fcm_admin_sent", token);
+        String id = me.uid + "_" + deviceKey();
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
         db.collection("adminTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
@@ -201,7 +225,8 @@ final class CloudStore {
      */
     void saveUserToken(String token, String lang, Runnable ok) {
         if (me == null || me.uid == null || me.uid.isEmpty()) return;
-        String id = me.uid + "_" + Integer.toHexString(token.hashCode());
+        dropOld("userTokens", "fcm_sent", token);
+        String id = me.uid + "_" + deviceKey();
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
         m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", me.uid);
