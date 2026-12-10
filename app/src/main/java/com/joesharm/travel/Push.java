@@ -40,9 +40,40 @@ final class Push {
                         .setProjectId("joe-sharm-travel-demo").setGcmSenderId("135256327080").build());
             }
             final android.content.SharedPreferences sp = c.getSharedPreferences("jst", Context.MODE_PRIVATE);
+            // Diagnostics: log exactly what the running app sees, so a registration failure names its cause.
+            try {
+                android.util.Log.e("JSPush", "opts appId=" + def.getOptions().getApplicationId()
+                        + " sender=" + def.getOptions().getGcmSenderId()
+                        + " project=" + def.getOptions().getProjectId()
+                        + " name=" + def.getName());
+            } catch (Throwable t) { android.util.Log.e("JSPush", "opts failed: " + t); }
+            try {
+                com.google.firebase.installations.FirebaseInstallations.getInstance().getId()
+                        .addOnCompleteListener(fis -> {
+                            if (fis.isSuccessful()) {
+                                android.util.Log.e("JSPush", "fis id ok len=" + (fis.getResult() == null ? -1 : fis.getResult().length()));
+                            } else {
+                                android.util.Log.e("JSPush", "fis id FAILED: " + fis.getException());
+                                Throwable k = fis.getException();
+                                for (int i = 0; k != null && i < 6; i++) {
+                                    android.util.Log.e("JSPush", "  fis cause[" + i + "] " + k.getClass().getName() + ": " + k.getMessage());
+                                    k = k.getCause();
+                                }
+                            }
+                        });
+            } catch (Throwable t) { android.util.Log.e("JSPush", "fis call failed: " + t); }
             FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
                 try {
-                    if (!task.isSuccessful() || task.getResult() == null) return;
+                    if (!task.isSuccessful() || task.getResult() == null) {
+                        android.util.Log.e("JSPush", "getToken FAILED: " + task.getException());
+                        Throwable k = task.getException();
+                        for (int i = 0; k != null && i < 6; i++) {
+                            android.util.Log.e("JSPush", "  token cause[" + i + "] " + k.getClass().getName() + ": " + k.getMessage());
+                            k = k.getCause();
+                        }
+                        return;
+                    }
+                    android.util.Log.e("JSPush", "token ok len=" + task.getResult().length());
                     String tok = task.getResult();
                     final String lang = sp.getString("lang", "en");
                     Runnable saved = () -> sp.edit().putString("fcm_sent", tok).apply();
