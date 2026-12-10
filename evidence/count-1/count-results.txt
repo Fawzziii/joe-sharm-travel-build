@@ -1,0 +1,8 @@
+Performing Streamed Install
+Success
+first page show-more button: [none]
+no Show more button on page 1
+pages scrolled: 1
+unique booking codes seen: 0
+sample codes: 
+done
