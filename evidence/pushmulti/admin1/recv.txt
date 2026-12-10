@@ -118,3 +118,7 @@
 12-10 20:12:49.260  2064  8800 E JSPush  : calling Notif.post channel=jst_booking_v2 nid=-138903817
 12-10 20:12:49.260  2064  8800 E JSPush  : Notif.post channel=jst_booking_v2 canPost=true enabled=true
 12-10 20:12:49.264  2064  8800 E JSPush  : Notif.post notify() done id=-138903817
+12-10 20:15:49.016  2064  8937 E JSPush  : onMessageReceived type=booking id=bk1a2613aafc0hnfw role=admin canPost=true keys=[name, id, trip, type, seats] hasNotifPayload=false
+12-10 20:15:49.018  2064  8937 E JSPush  : calling Notif.post channel=jst_booking_v2 nid=-138903817
+12-10 20:15:49.019  2064  8937 E JSPush  : Notif.post channel=jst_booking_v2 canPost=true enabled=true
+12-10 20:15:49.022  2064  8937 E JSPush  : Notif.post notify() done id=-138903817
