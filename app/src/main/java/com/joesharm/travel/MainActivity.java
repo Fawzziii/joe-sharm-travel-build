@@ -255,7 +255,24 @@ public class MainActivity extends Activity {
         android.util.Log.e("JSErr", cls + ": " + msg);
         return T("err_generic");
     }
-    void showError(Exception e){ new AlertDialog.Builder(this).setTitle(T("could_not_save")).setMessage(errorText(e)).setPositiveButton(T("close"),null).show(); }
+    /** Same card style as the rest of the app, never the system dialog look. */
+    void showError(Exception e) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("could_not_save"), 17, NAVY, true));
+        f.addView(tv(errorText(e), 13, MUTED, false), lp(8));
+        final Dialog dlg = sheet(f);
+        Button ok = btn(T("close"), NAVY);
+        ok.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bp.setMargins(0, dp(12), 0, dp(18));
+        f.addView(ok, bp);
+        dlg.show();
+    }
     CloudStore.Done<Void> saved(){return new CloudStore.Done<Void>(){public void ok(Void v){busy=false;draftOpen=false;toast(T("saved"));render();}public void fail(Exception e){busy=false;showError(e);}};}
 
     // ---------- small helpers ----------
@@ -463,7 +480,34 @@ public class MainActivity extends Activity {
         });
     }
 
-    void toast(String m) { Toast.makeText(this, m, Toast.LENGTH_SHORT).show(); }
+    /** In-app toast: navy pill above the tab bar, fades in and out; the system toast only as a fallback. */
+    void toast(String m) {
+        try {
+            final android.view.ViewGroup root = (android.view.ViewGroup) getWindow().getDecorView();
+            final TextView v = tv(m, 13, Color.WHITE, true);
+            v.setBackground(round(NAVY, 18));
+            v.setPadding(dp(18), dp(11), dp(18), dp(11));
+            v.setGravity(Gravity.CENTER);
+            v.setElevation(dp(6));
+            android.widget.FrameLayout.LayoutParams p =
+                    new android.widget.FrameLayout.LayoutParams(-2, -2);
+            p.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+            p.bottomMargin = dp(104);
+            root.addView(v, p);
+            v.setAlpha(0f);
+            v.setTranslationY(dp(14));
+            v.animate().alpha(1f).translationY(0f).setDuration(180).start();
+            v.postDelayed(new Runnable() {
+                public void run() {
+                    v.animate().alpha(0f).setDuration(200).withEndAction(new Runnable() {
+                        public void run() { try { root.removeView(v); } catch (Throwable ignore) { } }
+                    }).start();
+                }
+            }, 2200);
+        } catch (Throwable e) {
+            Toast.makeText(this, m, Toast.LENGTH_SHORT).show();
+        }
+    }
 
     void go(String s) { draftOpen=false;screen = s; render(); }
 

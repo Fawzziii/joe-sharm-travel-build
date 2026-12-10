@@ -17,8 +17,8 @@ import android.os.Build;
  *
  * The channels are the v2 ids: a channel's importance and sound are frozen once it exists, so the
  * first channels (IMPORTANCE_DEFAULT) could never become a heads-up banner with sound. The v2
- * channels are IMPORTANCE_HIGH with the soft app sound, vibration and a public lock screen, and the
- * old low channels are deleted so nothing can fall back to them.
+ * channels are IMPORTANCE_HIGH, each with its own soft sound, vibration and a public lock screen,
+ * and the old low channels are deleted so nothing can fall back to them.
  */
 final class Notif {
 
@@ -39,21 +39,21 @@ final class Notif {
         for (String old : OLD) {
             try { nm.deleteNotificationChannel(old); } catch (Throwable ignore) { }
         }
-        channel(c, nm, CH_BOOKING, "Joe Sharm: bookings");
-        channel(c, nm, CH_REVIEW, "Joe Sharm: reviews");
-        channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations");
+        channel(c, nm, CH_BOOKING, "Joe Sharm: bookings", R.raw.snd_new_booking);
+        channel(c, nm, CH_REVIEW, "Joe Sharm: reviews", R.raw.snd_new_review);
+        channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations", R.raw.snd_cancel_booking);
         if (nm.getNotificationChannel(CH_MISC) == null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CH_MISC, "Joe Sharm Travel", NotificationManager.IMPORTANCE_LOW));
         }
     }
 
-    /** One high-importance channel per event type: heads-up banner, the soft sound, vibration, public. */
-    private static void channel(Context c, NotificationManager nm, String id, String label) {
+    /** One high-importance channel per event type: heads-up banner, its own sound, vibration, public. */
+    private static void channel(Context c, NotificationManager nm, String id, String label, int sound) {
         if (nm.getNotificationChannel(id) != null) return;
         NotificationChannel ch = new NotificationChannel(id, label, NotificationManager.IMPORTANCE_HIGH);
         ch.setDescription(label);
-        ch.setSound(soundUri(c, R.raw.snd_soft), new AudioAttributes.Builder()
+        ch.setSound(soundUri(c, sound), new AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         ch.enableVibration(true);
@@ -67,8 +67,11 @@ final class Notif {
         return Uri.parse("android.resource://" + c.getPackageName() + "/" + raw);
     }
 
+    /** New booking, new review and a cancellation each keep their own sound. */
     static int soundFor(String channelId) {
-        return R.raw.snd_soft;
+        if (CH_REVIEW.equals(channelId)) return R.raw.snd_new_review;
+        if (CH_CANCEL.equals(channelId)) return R.raw.snd_cancel_booking;
+        return R.raw.snd_new_booking;
     }
 
     /** Android 13+ needs the runtime notification permission; older versions always may post. */
