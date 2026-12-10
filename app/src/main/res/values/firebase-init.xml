@@ -4,11 +4,14 @@
      which leaves no default app: Crashlytics and Analytics both need one and both refuse to
      start without it. These are the same values the Firebase console hands out for the demo
      Android app, written as resources so the SDK can build the default app at process start.
-     Keep in sync with ClientConfig.java. -->
+     Keep in sync with ClientConfig.java.
+     One key only: the default app and the named "joe-sharm" app must use the same API key.
+     A second key here was refused by Firebase Installations (403 Permission denied on the
+     service), which is why no FCM token was ever issued on the release build. -->
 <resources>
   <string name="google_app_id" translatable="false">1:135256327080:android:d5364d44fd8174ae97939d</string>
-  <string name="google_api_key" translatable="false">AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E</string>
-  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E</string>
+  <string name="google_api_key" translatable="false">AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8</string>
   <string name="project_id" translatable="false">joe-sharm-travel-demo</string>
   <string name="gcm_defaultSenderId" translatable="false">135256327080</string>
   <string name="google_storage_bucket" translatable="false">joe-sharm-travel-demo.firebasestorage.app</string>
