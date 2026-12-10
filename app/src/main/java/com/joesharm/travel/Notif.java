@@ -71,12 +71,19 @@ final class Notif {
     }
 
     /** A tap brings the running app forward instead of building a second copy of it. */
-    static PendingIntent openApp(Context c) {
+    static PendingIntent openApp(Context c) { return openApp(c, null, 0); }
+
+    /**
+     * One PendingIntent per notification, carrying the booking it is about. Two notifications must
+     * never share a request code, or the newer extras would overwrite the older notification's target.
+     */
+    static PendingIntent openApp(Context c, android.os.Bundle extras, int req) {
         Intent i = new Intent(c, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (extras != null) i.putExtras(extras);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
-        return PendingIntent.getActivity(c, 0, i, flags);
+        return PendingIntent.getActivity(c, req, i, flags);
     }
 
     /** Per-type master switch from the notification settings card; every type starts on. */
@@ -85,6 +92,11 @@ final class Notif {
     }
 
     static void post(Context c, String title, String body, int id, String channelId) {
+        post(c, title, body, id, channelId, null);
+    }
+
+    /** extras carries jst_bk / jst_date so a tap lands on that booking, not just the home tab. */
+    static void post(Context c, String title, String body, int id, String channelId, android.os.Bundle extras) {
         boolean cp = canPost(c), en = enabled(c, channelId);
         android.util.Log.e("JSPush", "Notif.post channel=" + channelId + " canPost=" + cp + " enabled=" + en);
         if (!cp) return;
@@ -98,7 +110,7 @@ final class Notif {
         b.setSmallIcon(R.drawable.ic_stat_logo).setLargeIcon(large(c))
                 .setContentTitle(title)
                 .setContentText(body)
-                .setContentIntent(openApp(c))
+                .setContentIntent(openApp(c, extras, id))
                 .setGroup(GROUP)
                 .setOnlyAlertOnce(true)
                 .setAutoCancel(true);

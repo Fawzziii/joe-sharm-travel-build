@@ -40,6 +40,14 @@ public class MainActivity extends Activity {
     static final int MUTED = 0xFF5F6B76, RED = 0xFFC0392B, GREENOK = 0xFF1E8E5A;
     // Language order is EN, RU, IT, AR. English is the default.
     static final String[] LN = {"en", "ru", "it", "ar"};
+    /** First launch speaks the phone's own language; nothing opens in English for an Arabic phone. */
+    static String deviceLang() {
+        String l = java.util.Locale.getDefault().getLanguage();
+        if (l.startsWith("ar")) return "ar";
+        if (l.startsWith("ru")) return "ru";
+        if (l.startsWith("it")) return "it";
+        return "en";
+    }
     static final String[] LNAME = {"EN", "RU", "IT", "AR"};
 
     float d;
@@ -52,6 +60,8 @@ public class MainActivity extends Activity {
     QRE qre = new QRE();
     int li;
     String screen = "home";
+    /** Booking id from a tapped notification: My Bookings opens on it, highlighted. */
+    String focusBooking = "";
     String curTrip = "";
     int tab = 0;
     /** Off in unit tests so screenshots are drawn in their final state. */
@@ -70,7 +80,7 @@ public class MainActivity extends Activity {
         if (forced != null && java.util.Arrays.asList(LN).contains(forced)) sp.edit().putString("lang", forced).apply();
         String forcedCur = getIntent() == null ? null : getIntent().getStringExtra("jst_cur");
         if (forcedCur != null && java.util.Arrays.asList(CURS).contains(forcedCur)) sp.edit().putString("cur", forcedCur).apply();
-        li = Math.max(0, java.util.Arrays.asList(LN).indexOf(sp.getString("lang", "en")));
+        li = Math.max(0, java.util.Arrays.asList(LN).indexOf(sp.getString("lang", deviceLang())));
         Strings.init();
         refreshRates();
         store = new TrialStore(this, testMode);
@@ -89,6 +99,7 @@ public class MainActivity extends Activity {
         if (store.session() == null) screen = signedIn ? "loading" : "login";
         // Test hook: pin the launch logo so a device screenshot can catch it.
         if (getIntent() != null && "loading".equals(getIntent().getStringExtra("jst_screen"))) screen = "loading";
+        openFromNotification(getIntent());
         render();
         // Background update check. Never blocks the first screen and fails silently.
         if (!testMode) Update.check(this, BuildConfig.VERSION_CODE, new Update.Ready() {
@@ -112,6 +123,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(android.content.Intent i){
         super.onNewIntent(i); setIntent(i);
         android.util.Log.e("JSLife", "onNewIntent pid=" + android.os.Process.myPid() + " kept the screen");
+        openFromNotification(i);
         render();
     }
 
@@ -162,6 +174,22 @@ public class MainActivity extends Activity {
         return T("booked_at") + ": " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
                 .format(new java.util.Date(k.ts));
     }
+    /**
+     * A tapped notification opens My Bookings on the booking it names. The running activity keeps its
+     * state: only the tab and the focus change. An id that is not in this account's list simply shows
+     * the normal list, so an admin push about someone else's booking never breaks the screen.
+     */
+    void openFromNotification(android.content.Intent i) {
+        if (i == null) return;
+        String bk = i.getStringExtra("jst_bk");
+        if (bk == null || bk.trim().isEmpty()) return;
+        focusBooking = bk.trim();
+        tab = 2;
+        screen = "home";
+        draftOpen = false;
+        android.util.Log.e("JSLife", "notification target booking=" + focusBooking);
+    }
+
     void bookingNotification(BookingEvents.Ev ev) {
         Store.User u = store.session();
         if (ev.kind == BookingEvents.NEW_REVIEW) {
@@ -177,20 +205,30 @@ public class MainActivity extends Activity {
         String tripTitle = t == null ? ev.booking.title : t.title(li);
         if (ev.kind == BookingEvents.NEW_BOOKING && adminUi()) {
             Notif.post(this, T("notif_new_t"),
-                    ev.booking.name + " \u00B7 " + ev.booking.seats + " \u00D7 " + tripTitle, nid(ev), Notif.CH_BOOKING);
+                    ev.booking.name + " \u00B7 " + ev.booking.seats + " \u00D7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
         } else if (ev.kind == BookingEvents.CANCELLED && adminUi()
                 && (u == null || !u.uid.equals(ev.booking.cancelledBy))) {
             Notif.post(this, T("notif_cancel_t"),
-                    ev.booking.name + " \u00B7 " + tripTitle, nid(ev), Notif.CH_CANCEL);
+                    ev.booking.name + " \u00B7 " + tripTitle, nid(ev), Notif.CH_CANCEL , evExtra(ev));
         } else if (ev.kind == BookingEvents.CANCELLED && u != null && ev.booking.uid.equals(u.uid)
                 && !u.uid.equals(ev.booking.cancelledBy)) {
             Notif.post(this, T("notif_cancel_you_t"),
-                    tripTitle + " \u00B7 " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_CANCEL);
+                    tripTitle + " \u00B7 " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_CANCEL , evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
             Notif.post(this, T("notif_pay_t"),
-                    ev.booking.paidTotal() + " / " + ev.booking.amount + " " + T("cur") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING);
+                    ev.booking.paidTotal() + " / " + ev.booking.amount + " " + T("cur") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
+    /** The booking a notification is about, so a tap can land on it. */
+    static android.os.Bundle evExtra(BookingEvents.Ev ev) {
+        android.os.Bundle x = new android.os.Bundle();
+        if (ev.booking != null && ev.booking.id != null) {
+            x.putString("jst_bk", ev.booking.id);
+            x.putString("jst_date", ev.booking.date == null ? "" : ev.booking.date);
+        }
+        return x;
+    }
+
     /** Maps known store and sign-in failures to the user's language; unknown ones keep their own text. */
     String errorText(Exception e) {
         String msg = e.getMessage() == null ? "" : e.getMessage();
@@ -209,7 +247,13 @@ public class MainActivity extends Activity {
         if (cls.contains("WeakPassword")) return T("err_weak");
         if (cls.contains("RecentLogin")) return T("err_reauth");
         if (cls.contains("Network") || msg.toLowerCase().contains("network error")) return T("err_network");
-        return msg.isEmpty() ? T("could_not_save") : msg;
+        if (cls.contains("Permission") || msg.contains("PERMISSION_DENIED")
+                || msg.toLowerCase().contains("insufficient permissions")
+                || msg.toLowerCase().contains("missing or insufficient")) return T("err_permission");
+        if (cls.contains("NotFound") || msg.toLowerCase().contains("not found")) return T("err_booking_gone");
+        // Anything else is a server or SDK message in English: the user gets a plain line instead.
+        android.util.Log.e("JSErr", cls + ": " + msg);
+        return T("err_generic");
     }
     void showError(Exception e){ new AlertDialog.Builder(this).setTitle(T("could_not_save")).setMessage(errorText(e)).setPositiveButton(T("close"),null).show(); }
     CloudStore.Done<Void> saved(){return new CloudStore.Done<Void>(){public void ok(Void v){busy=false;draftOpen=false;toast(T("saved"));render();}public void fail(Exception e){busy=false;showError(e);}};}
@@ -450,22 +494,15 @@ public class MainActivity extends Activity {
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF7F2E8, 0xFFF7F2E8, 0xFFF7F2E8}));
         boolean staffShell = staffUi() && "home".equals(screen);
         if (!"login".equals(screen) && !staffShell && !customerHome() && !customerTabs() && !customerTrip() && !customerBook() && !customerConfirm()) root.addView(header());
-        if (store.cloud != null && store.session() != null && !store.cloud.ready && "home".equals(screen)) {
-            android.widget.ProgressBar sp0 = new android.widget.ProgressBar(this);
-            sp0.setIndeterminate(true);
-            sp0.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(TEAL));
-            LinearLayout.LayoutParams spl = new LinearLayout.LayoutParams(dp(26), dp(26));
-            spl.gravity = Gravity.CENTER_HORIZONTAL;
-            spl.topMargin = dp(8);
-            root.addView(sp0, spl);
-        }
+        final boolean firstLoad = store.cloud != null && store.session() != null
+                && !store.cloud.ready && "home".equals(screen);
 
         ScrollView sv = new ScrollView(this);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(14), dp(12), dp(14), dp(96));
         if ("login".equals(screen)) loginScreen(body);
-        else if ("home".equals(screen)) homeScreen(body);
+        else if ("home".equals(screen)) { if (firstLoad) loadingScreen(body); else homeScreen(body); }
         else if ("trip".equals(screen)) tripScreen(body);
         else if ("book".equals(screen)) bookScreen(body);
         else if ("confirm".equals(screen)) confirmScreen(body);
@@ -1458,6 +1495,7 @@ public class MainActivity extends Activity {
                 public void onClick(View v) {
                     if (i == tab) return;
                     tab = i;
+                    focusBooking = "";
                     draftOpen = false;
                     screen = "home";
                     render();
@@ -4495,6 +4533,9 @@ public class MainActivity extends Activity {
         }
         java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() { public int compare(Store.Booking x, Store.Booking y) { if (x.ts != y.ts) return x.ts > y.ts ? -1 : 1; return y.code.compareTo(x.code); } });
         final int total = all.size();
+        int fIdx = -1;
+        for (int fi = 0; fi < total; fi++) if (all.get(fi).id.equals(focusBooking)) { fIdx = fi; break; }
+        if (fIdx >= bookingLimit) bookingLimit = fIdx + 1;
         final int shown = Math.min(total, bookingLimit);
         final LinearLayout host = b;
         for (final Store.Booking k : all.subList(0, shown)) {
@@ -4546,6 +4587,16 @@ public class MainActivity extends Activity {
                     public void onClick(View v) { confirmCancelBooking(k, true); }
                 });
                 c.addView(cx, lp(8));
+            }
+            if (!focusBooking.isEmpty() && k.id.equals(focusBooking)) {
+                GradientDrawable gd = round(0xFFFFFFFF, 14);
+                gd.setStroke(dp(2), 0xFFC8A24A);
+                c.setBackground(gd);
+                final View fv = c;
+                final LinearLayout host0 = b;
+                c.post(new Runnable() { public void run() {
+                    if (svRef != null) svRef.smoothScrollTo(0, fv.getTop() + host0.getTop());
+                } });
             }
             b.addView(c, lp(10));
         }
@@ -5329,12 +5380,16 @@ public class MainActivity extends Activity {
         TextView msg = tv(T("loading_trips"), 13, MUTED, false);
         msg.setGravity(Gravity.CENTER);
         brand.addView(msg, lp(6));
-        android.widget.ProgressBar pb = new android.widget.ProgressBar(this);
-        pb.setIndeterminate(true);
-        pb.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(TEAL));
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(dp(44), dp(44));
-        plp.topMargin = dp(18);
-        brand.addView(pb, plp);
+        LinearLayout dots = new LinearLayout(this);
+        dots.setGravity(Gravity.CENTER);
+        for (int di = 0; di < 3; di++) {
+            View dot = new View(this);
+            dot.setBackground(round(di == 1 ? 0xFFC8A24A : 0x55C8A24A, 6));
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(7), dp(7));
+            dlp.leftMargin = dp(4); dlp.rightMargin = dp(4); dlp.topMargin = dp(20);
+            dots.addView(dot, dlp);
+        }
+        brand.addView(dots);
         b.addView(brand);
         for (int i = 0; i < 3; i++) {
             LinearLayout sk = new LinearLayout(this);

@@ -80,7 +80,10 @@ public class PushService extends FirebaseMessagingService {
             int nid = key.hashCode();
             if (nid == Notif.SUMMARY_ID) nid = 1001;
             lg("calling Notif.post channel=" + channel + " nid=" + nid);
-            Notif.post(c, title, body, nid, channel);
+            android.os.Bundle ex = new android.os.Bundle();
+            ex.putString("jst_bk", id);
+            if (d.get("date") != null) ex.putString("jst_date", d.get("date"));
+            Notif.post(c, title, body, nid, channel, ex);
         } catch (Throwable t) { lg("onMessageReceived EXCEPTION " + t); }
     }
 

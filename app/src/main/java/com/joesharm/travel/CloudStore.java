@@ -598,9 +598,10 @@ final class CloudStore {
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
             DocumentSnapshot bs=tx.get(b);
-            if(!bs.exists())throw new IllegalStateException("Booking not found.");
+            if(!bs.exists())return (Void)null;            // already gone: the result the user asked for
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
-            if(me==null||!me.uid.equals(booking.uid)||!"confirmed".equals(booking.status))throw new IllegalStateException("This booking cannot be cancelled.");
+            if(me==null||!me.uid.equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
+            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
             if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 12 hours before the trip.");
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
@@ -608,8 +609,8 @@ final class CloudStore {
             boolean free=tripDoc.exists()&&String.valueOf(tripDoc.get("am")).contains(",cancel,");
             long paid=booking.paidTotal();
             long refund=free?paid:0;
-            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis(),
-                "refundAmount",refund,"refunded",refund==0);
+            // Only these three keys: the booking rules reject any other field on a cancel.
+            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -619,7 +620,13 @@ final class CloudStore {
                 tx.update(dr,"seatsLeft",back,"lastBooking",id);
             }
             return (Void)null;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /** The card turns to cancelled the moment the server takes it; the next snapshot confirms it. */
+    private void markCancelledLocal(String id) {
+        for (Store.Booking b : bookings)
+            if (b.id.equals(id)) { b.status = "cancelled"; if (me != null) b.cancelledBy = me.uid; }
+        changed();
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
     void adminCancel(String id,Done<Void> done){
@@ -627,14 +634,14 @@ final class CloudStore {
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
             DocumentSnapshot bs=tx.get(b);
-            if(!bs.exists())throw new IllegalStateException("Booking not found.");
+            if(!bs.exists())return (Void)null;            // already gone: nothing left to do
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
-            if(!"confirmed".equals(booking.status))throw new IllegalStateException("This booking cannot be cancelled.");
+            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             long paid=booking.paidTotal();
-            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis(),
-                "refundAmount",paid,"refunded",paid==0);
+            // Only these three keys: the booking rules reject any other field on a cancel.
+            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -644,7 +651,7 @@ final class CloudStore {
                 tx.update(dr,"seatsLeft",back,"lastBooking",id);
             }
             return (Void)null;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
     }
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
