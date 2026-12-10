@@ -14,9 +14,13 @@ import com.google.firebase.messaging.FirebaseMessaging;
  */
 final class Push {
     private static boolean started;
+    private static boolean adminSent;
 
     static void maybe(final Context ctx, final CloudStore cloud) {
-        if (started || cloud == null || !cloud.signedIn()) return;
+        if (cloud == null || !cloud.signedIn()) return;
+        // The role arrives with the user document, so an admin can be recognised after the first
+        // render: keep offering until this role's tokens are up, then stop for this process.
+        if (started && (!cloud.isAdmin() || adminSent)) return;
         started = true;
         final Context c = ctx.getApplicationContext();
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() { public void run() {
@@ -40,12 +44,20 @@ final class Push {
                 try {
                     if (!task.isSuccessful() || task.getResult() == null) return;
                     String tok = task.getResult();
-                    if (tok.equals(sp.getString("fcm_sent", ""))) return;
                     final String lang = sp.getString("lang", "en");
                     Runnable saved = () -> sp.edit().putString("fcm_sent", tok).apply();
+                    // Upload on every launch. Skipping when the token looked unchanged left a device
+                    // with no token on the server for good whenever the collection was cleared, or
+                    // whenever the user write landed and the admin write did not. The document id is
+                    // derived from uid + token, so this is one idempotent write per launch.
                     // Tourists are reached by userTokens; admins keep adminTokens for the shared events.
                     cloud.saveUserToken(tok, lang, saved);
-                    if (cloud.isAdmin()) cloud.saveAdminToken(tok, saved);
+                    if (cloud.isAdmin()) {
+                        cloud.saveAdminToken(tok, () -> {
+                            adminSent = true;
+                            sp.edit().putString("fcm_admin_sent", tok).apply();
+                        });
+                    }
                 } catch (Throwable ignore) { }
             });
         } catch (Throwable ignore) { }
