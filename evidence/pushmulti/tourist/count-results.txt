@@ -2,3 +2,7 @@ Performing Streamed Install
 Success
 notification permission pre-granted
 device=tourist email=zezofawzi1+zztest@gmail.com
+min=1 received_total=0
+min=2 received_total=0
+min=3 received_total=0
+min=4 received_total=0
