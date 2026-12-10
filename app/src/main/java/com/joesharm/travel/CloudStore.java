@@ -224,7 +224,7 @@ final class CloudStore {
             trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
             syncDepartureListeners();
             snapshot(0,s); }));
-        if (isGuest()) { snapshots.add(1); caches.put(1,false); } else
+        if (isGuest()) { snapshots.add(1); caches.put(1,false); } else {
         final boolean adminQuery = isAdmin();
         android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
                 + " role=" + (me == null ? "null" : me.role) + " adminQuery=" + adminQuery
@@ -243,6 +243,7 @@ final class CloudStore {
             prevBookings.clear(); for (Store.Booking b : bookings) prevBookings.put(b.id, b);
             bookingsPrimed = true;
             snapshot(1,s); }));
+        }
         listeners.add(db.collection("settings").document("contacts").addSnapshotListener((d,e)->{
             if(e!=null||d==null)return;
             contactMap=Store.contactsFrom(d.exists()?d.getData():null);
