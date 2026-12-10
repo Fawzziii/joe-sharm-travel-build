@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+notification permission pre-granted
+signed in; waiting for the FCM token
+12-10 16:12:37.334  2089  2089 E JSPush  : token ok len=142
+12-10 16:12:37.334  2089  2089 E JSPush  : token ok len=142
+12-10 16:12:37.334  2089  2089 E JSPush  : token ok len=142
+A: Details not found
+A: waiting for the worker cron
+A: drawer captured
+B: Details not found
+B: app backgrounded
+B: drawer captured
+C: Details not found
+C: app process killed
+C: drawer captured
+done
