@@ -1,0 +1,10 @@
+Performing Streamed Install
+Success
+notification permission pre-granted
+visible texts: Joe Sharm Travel | My Bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Submarine  ·  CY2QNH | Your pickup point: Naama Bay Hotel | Booked on: 2026-12-10 13:17 | Booked | Booking total | 60 EUR | Paid so far | 60 EUR | Home | Manage | My Bookings | Reviews | Profile
+first page show-more button: [none]
+no Show more button on page 1
+pages scrolled: 1
+unique booking codes seen: 1
+sample codes: CY2QNH 
+done
