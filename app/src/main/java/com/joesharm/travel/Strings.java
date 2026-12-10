@@ -401,6 +401,7 @@ public class Strings {
         P("keep_dates", "A date with bookings is never removed, and its booked seats are never reset.", "Дата с бронями не удаляется, а занятые места не сбрасываются.", "Una data con prenotazioni non viene rimossa e i posti occupati non si azzerano.", "أي موعد عليه حجز مش بيتشال، والمقاعد المحجوزة فيه مش بتترجع صفر.");
         P("no_departures", "No upcoming departures. Set the schedule below.", "Нет предстоящих выездов. Настройте расписание ниже.", "Nessuna partenza in arrivo. Imposta l'orario sotto.", "مفيش مواعيد جاية. حدد المواعيد تحت.");
         P("loading_trips", "Loading your trips...", "Загружаем ваши поездки...", "Carico le tue gite...", "جاري تحميل رحلاتك...");
+        P("loading_now", "Loading...", "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430...", "Caricamento...", "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644");
         P("checking_access", "Checking access...", "Проверяем доступ...", "Verifico l'accesso...", "بنتأكد من الصلاحية...");
         P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الموعد");
         P("add_date", "+ Add date and time", "+ Добавить дату и время", "+ Aggiungi data e ora", "+ ضيف تاريخ وميعاد");

@@ -501,8 +501,9 @@ public class MainActivity extends Activity {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(14), dp(12), dp(14), dp(96));
-        if ("login".equals(screen)) loginScreen(body);
-        else if ("home".equals(screen)) { if (firstLoad) loadingScreen(body); else homeScreen(body); }
+        if (firstLoad && !"login".equals(screen)) loadingBlock(body);
+        else if ("login".equals(screen)) loginScreen(body);
+        else if ("home".equals(screen)) homeScreen(body);
         else if ("trip".equals(screen)) tripScreen(body);
         else if ("book".equals(screen)) bookScreen(body);
         else if ("confirm".equals(screen)) confirmScreen(body);
@@ -5363,50 +5364,25 @@ public class MainActivity extends Activity {
         return getResources().getDrawable(R.drawable.loading_still, null);
     }
 
-    void loadingScreen(LinearLayout b) {
+    /** The agreed launch state: the animated mark and one line, inside the screen that is loading. */
+    void loadingBlock(LinearLayout b) {
         b.setGravity(Gravity.CENTER_HORIZONTAL);
         stopLoadingAnim();
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
         brand.setGravity(Gravity.CENTER_HORIZONTAL);
-        brand.setPadding(0, dp(44), 0, 0);
+        brand.setPadding(0, dp(56), 0, 0);
         ImageView logo = new ImageView(this);
         logo.setImageDrawable(loadingLogo());
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        brand.addView(logo, new LinearLayout.LayoutParams(dp(156), dp(151)));
-        TextView nm = tv("Joe Sharm Travel", 20, NAVY, true);
-        nm.setGravity(Gravity.CENTER);
-        brand.addView(nm, lp(10));
-        TextView msg = tv(T("loading_trips"), 13, MUTED, false);
+        brand.addView(logo, new LinearLayout.LayoutParams(dp(132), dp(128)));
+        TextView msg = tv(T("loading_now"), 14, MUTED, false);
         msg.setGravity(Gravity.CENTER);
-        brand.addView(msg, lp(6));
-        LinearLayout dots = new LinearLayout(this);
-        dots.setGravity(Gravity.CENTER);
-        for (int di = 0; di < 3; di++) {
-            View dot = new View(this);
-            dot.setBackground(round(di == 1 ? 0xFFC8A24A : 0x55C8A24A, 6));
-            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(7), dp(7));
-            dlp.leftMargin = dp(4); dlp.rightMargin = dp(4); dlp.topMargin = dp(20);
-            dots.addView(dot, dlp);
-        }
-        brand.addView(dots);
+        brand.addView(msg, lp(14));
         b.addView(brand);
-        for (int i = 0; i < 3; i++) {
-            LinearLayout sk = new LinearLayout(this);
-            sk.setOrientation(LinearLayout.VERTICAL);
-            sk.setBackground(round(Color.WHITE, 18));
-            sk.setPadding(dp(14), dp(14), dp(14), dp(14));
-            View l1 = new View(this);
-            l1.setBackground(round(0xFFEDF1F2, 6));
-            View l2 = new View(this);
-            l2.setBackground(round(0xFFEDF1F2, 6));
-            sk.addView(l1, new LinearLayout.LayoutParams(dp(240), dp(12)));
-            LinearLayout.LayoutParams l2p = new LinearLayout.LayoutParams(dp(150), dp(12));
-            l2p.topMargin = dp(10);
-            sk.addView(l2, l2p);
-            b.addView(sk, lp(14));
-        }
     }
+
+    void loadingScreen(LinearLayout b) { loadingBlock(b); }
 
     // ---------- QR ticket ----------
     String qrText(String code, String title, String date, int seats) {
