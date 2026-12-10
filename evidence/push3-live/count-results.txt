@@ -11,3 +11,6 @@ min=6 state=open onMessageReceived_count=1
 min=7 state=open onMessageReceived_count=1
 min=8 state=open onMessageReceived_count=1
 min=9 state=open onMessageReceived_count=1
+min=10 state=background onMessageReceived_count=1
+min=11 state=background onMessageReceived_count=1
+min=12 state=background onMessageReceived_count=1
