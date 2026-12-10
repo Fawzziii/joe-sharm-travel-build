@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -333,5 +334,277 @@ class Extras {
             p.setLineSpacing(0, 1.05f);
             b.addView(p, m.lp(12));
         }
+    }
+
+    // ---------- build 18 part 2: near me, compare, the guide card, referral, support ----------
+
+    /** The support chat stays off until its Firestore rules are deployed. */
+    static final boolean SUPPORT_ON = false;
+
+    static double[] destOf(Store.Trip t) {
+        String cat = Store.catOf(t);
+        if ("sea-excursions".equals(cat)) return new double[]{27.7300, 34.2500};
+        if ("safari-excursions".equals(cat)) return new double[]{27.9700, 34.3600};
+        if ("adventures-trips".equals(cat)) return new double[]{27.8600, 34.3000};
+        if ("spa-turkish-bath".equals(cat)) return new double[]{27.9100, 34.3300};
+        return new double[]{27.9157, 34.3300};
+    }
+
+    static double km(double lat1, double lon1, double lat2, double lon2) {
+        double r = 6371.0;
+        double dLat = Math.toRadians(lat2 - lat1), dLon = Math.toRadians(lon2 - lon1);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return r * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    static String kmLine(MainActivity m, Store.Trip t, double[] me) {
+        if (me == null) return "";
+        double[] d = destOf(t);
+        return m.nd(String.valueOf(Math.round(km(me[0], me[1], d[0], d[1])))) + " " + m.T("near_km");
+    }
+
+    // ---------- compare two trips ----------
+
+    static void comparePicker(MainActivity m, final Store.Trip a) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(18), m.dp(20), m.dp(8));
+        f.addView(m.tv(m.T("compare_pick"), 17, MainActivity.NAVY, true));
+        android.widget.ScrollView sv = new android.widget.ScrollView(m);
+        LinearLayout list = new LinearLayout(m);
+        list.setOrientation(LinearLayout.VERTICAL);
+        Store.User u = m.store.session();
+        for (final Store.Trip t : m.store.trips()) {
+            if (t.id.equals(a.id)) continue;
+            if (!m.tripVisible(t, u)) continue;
+            LinearLayout row = new LinearLayout(m);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(m.dp(4), m.dp(12), m.dp(4), m.dp(12));
+            TextView nm = m.tv(t.title(m.li), 14, MainActivity.INK, true);
+            row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(m.tv(m.money(t.price), 13, MainActivity.NAVY, true));
+            m.tap(row, new Runnable() { public void run() {
+                m.openCompare(a.id, t.id);
+            } });
+            list.addView(row);
+            View line = new View(m);
+            line.setBackgroundColor(LINE);
+            list.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+        }
+        sv.addView(list);
+        f.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(320)));
+        final Dialog d = m.sheet(f);
+        Button close = m.btn(m.T("close"), MainActivity.NAVY);
+        close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } });
+        f.addView(close, m.lp(10));
+        d.show();
+    }
+
+    static void compare(MainActivity m, LinearLayout b, Store.Trip a, Store.Trip c) {
+        LinearLayout head = new LinearLayout(m);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout left = new LinearLayout(m);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.addView(m.tv(a.title(m.li), 15, MainActivity.INK, true));
+        left.addView(m.tv(m.money(a.price), 14, MainActivity.NAVY, true), m.lp(4));
+        LinearLayout right = new LinearLayout(m);
+        right.setOrientation(LinearLayout.VERTICAL);
+        right.addView(m.tv(c.title(m.li), 15, MainActivity.INK, true));
+        right.addView(m.tv(m.money(c.price), 14, MainActivity.NAVY, true), m.lp(4));
+        head.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        head.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        b.addView(head, m.lp(6));
+        row(m, b, m.T("cmp_duration"), m.T(a.durKey), m.T(c.durKey));
+        row(m, b, m.T("cmp_level"), m.T(a.lvlKey), m.T(c.lvlKey));
+        row(m, b, m.T("cmp_rating"), m.ratingText(a), m.ratingText(c));
+        row(m, b, m.T("cmp_seats"), seats(m, a), seats(m, c));
+        row(m, b, m.T("cmp_next"), Dates.fmt(a.nextStart(), MainActivity.LN[m.li]), Dates.fmt(c.nextStart(), MainActivity.LN[m.li]));
+        row(m, b, m.T("cmp_egp"), egpLine(m, a.price), egpLine(m, c.price));
+    }
+
+    static String seats(MainActivity m, Store.Trip t) {
+        List<Store.Departure> ds = m.store.departures(t.id);
+        if (ds.isEmpty()) return "\u2014";
+        return m.nd(String.valueOf(ds.get(0).seatsLeft));
+    }
+
+    static void row(MainActivity m, LinearLayout b, String label, String x, String y) {
+        LinearLayout r = new LinearLayout(m);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(0, m.dp(10), 0, m.dp(10));
+        TextView l = m.tv(label, 12, MainActivity.MUTED, false);
+        r.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.9f));
+        TextView a1 = m.tv(x == null || x.isEmpty() ? "\u2014" : x, 13, MainActivity.INK, true);
+        r.addView(a1, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.05f));
+        TextView a2 = m.tv(y == null || y.isEmpty() ? "\u2014" : y, 13, MainActivity.INK, true);
+        r.addView(a2, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.05f));
+        b.addView(r);
+        View line = new View(m);
+        line.setBackgroundColor(LINE);
+        b.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+    }
+
+    // ---------- the guide card ----------
+
+    static void guideCard(MainActivity m, LinearLayout b, Store.Trip t) {
+        String company = t.companyId == null ? "" : t.companyId;
+        String name = company.contains("@") ? company.substring(0, company.indexOf('@')) : company;
+        if (name.isEmpty()) name = "Joe Sharm Travel";
+        int cnt = 0;
+        double sum = 0;
+        for (Store.Trip x : m.store.trips()) {
+            if (!company.equals(x.companyId)) continue;
+            int c = m.store.reviewCount(x.id);
+            if (c > 0) { sum += m.store.avgRating(x.id) * c; cnt += c; }
+        }
+        section(m, b, m.T("guide"));
+        LinearLayout c = cardBox(m, 14);
+        LinearLayout row = new LinearLayout(m);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView av = m.tv(name.substring(0, 1).toUpperCase(), 18, MainActivity.NAVY, true);
+        av.setGravity(Gravity.CENTER);
+        av.setBackground(m.round(0x33C8A24A, 40));
+        row.addView(av, new LinearLayout.LayoutParams(m.dp(48), m.dp(48)));
+        LinearLayout col = new LinearLayout(m);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(m.dp(12), 0, 0, 0);
+        col.addView(m.tv(name, 15, MainActivity.INK, true));
+        if (cnt > 0) {
+            col.addView(m.tv("\u2605 " + String.format(java.util.Locale.US, "%.1f", sum / cnt)
+                    + "  \u00b7  " + m.nd(String.valueOf(cnt)) + " " + m.T("reviews_word"),
+                    12, MainActivity.CORAL, true), m.lp(3));
+        } else {
+            col.addView(m.tv(m.T("new_guide"), 12, MainActivity.MUTED, false), m.lp(3));
+        }
+        row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (m.rtl()) m.mirrorRow(row);
+        c.addView(row);
+        final String number = m.store.contacts().get("guide");
+        if (number != null && !number.isEmpty()) {
+            Button wa = m.btn(m.T("contact_wa"), MainActivity.GREENOK);
+            wa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                openWhatsApp(m, number, "");
+            } });
+            c.addView(wa, m.lp(12));
+        }
+        b.addView(c, m.lp(8));
+    }
+
+    // ---------- referral code ----------
+
+    static String refCode(MainActivity m) {
+        Store.User u = m.store.session();
+        if (u == null || u.uid == null) return "";
+        String s = u.uid.replaceAll("[^A-Za-z0-9]", "").toUpperCase(java.util.Locale.US);
+        if (s.length() < 5) return "";
+        return "JS" + s.substring(s.length() - 5);
+    }
+
+    static void referralCard(MainActivity m, LinearLayout b) {
+        String code = refCode(m);
+        if (code.isEmpty()) return;
+        LinearLayout c = cardBox(m, 14);
+        c.addView(m.tv(m.T("referral"), 13, MainActivity.TEAL, true));
+        TextView cd = m.tv(code, 22, MainActivity.NAVY, true);
+        cd.setTextDirection(View.TEXT_DIRECTION_LTR);
+        c.addView(cd, m.lp(6));
+        c.addView(m.tv(m.T("referral_note"), 12, MainActivity.MUTED, false), m.lp(4));
+        final String msg = m.T("referral_msg") + " " + code;
+        Button sh = m.btn(m.T("share_wa"), MainActivity.GREENOK);
+        sh.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, msg);
+            try { i.setPackage("com.whatsapp"); m.startActivity(i); }
+            catch (Exception e) { i.setPackage(null); m.startActivity(Intent.createChooser(i, m.T("share"))); }
+        } });
+        c.addView(sh, m.lp(12));
+        b.addView(c, m.lp(10));
+    }
+
+    // ---------- support ----------
+
+    static void support(MainActivity m, LinearLayout b) {
+        if (!SUPPORT_ON) {
+            LinearLayout c = cardBox(m, 16);
+            c.addView(m.tv(m.T("support_soon"), 14, MainActivity.INK, false));
+            final String number = m.store.contacts().get("support");
+            if (number != null && !number.isEmpty()) {
+                Button wa = m.btn(m.T("wa_help"), MainActivity.GREENOK);
+                wa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                    openWhatsApp(m, number, "");
+                } });
+                c.addView(wa, m.lp(12));
+            }
+            b.addView(c, m.lp(10));
+            return;
+        }
+        m.supportChat(b);
+    }
+
+    // ---------- a new trip in a favourited category ----------
+
+    /** Once a day, a local notice when a new trip shows up in a category the guest favourited. */
+    static void newTripAlert(MainActivity m) {
+        try {
+            List<String> favs = favs(m);
+            if (favs.isEmpty()) return;
+            String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new Date());
+            if (today.equals(m.sp.getString("seen_day", ""))) return;
+            List<String> cats = new ArrayList<String>();
+            for (String id : favs) {
+                Store.Trip f = m.store.trip(id);
+                if (f != null && !cats.contains(Store.catOf(f))) cats.add(Store.catOf(f));
+            }
+            String seen = m.sp.getString("seen_trips", "");
+            List<String> known = new ArrayList<String>();
+            for (String x : seen.split(",")) if (!x.trim().isEmpty()) known.add(x.trim());
+            int fresh = 0;
+            StringBuilder all = new StringBuilder();
+            for (Store.Trip t : m.store.trips()) {
+                if (all.length() > 0) all.append(",");
+                all.append(t.id);
+                if (!cats.contains(Store.catOf(t))) continue;
+                if (known.contains(t.id)) continue;
+                fresh++;
+            }
+            m.sp.edit().putString("seen_trips", all.toString()).putString("seen_day", today).apply();
+            if (known.isEmpty()) return;
+            if (fresh > 0) {
+                Notif.post(m, m.T("new_trip_title"), m.T("new_trip_body"), 4900, "jst_booking_v2");
+            }
+        } catch (Exception e) { }
+    }
+
+    // ---------- discount code: built and switched off ----------
+
+    /** Off until the coupons rules are deployed. The server checks the code; the app only asks for it. */
+    static final boolean COUPON_ON = false;
+
+    static void couponBlock(final MainActivity m, LinearLayout b) {
+        if (!COUPON_ON) return;
+        LinearLayout box = new LinearLayout(m);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(0, m.dp(12), 0, 0);
+        box.addView(m.tv(m.T("coupon"), 13, MainActivity.TEAL, true));
+        LinearLayout row = new LinearLayout(m);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final android.widget.EditText f = new android.widget.EditText(m);
+        f.setHint(m.T("coupon"));
+        f.setTextSize(14);
+        f.setSingleLine(true);
+        row.addView(f, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Button ap = m.btn(m.T("coupon_apply"), MainActivity.NAVY);
+        ap.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            m.applyCoupon(f.getText().toString().trim().toUpperCase(java.util.Locale.US));
+        } });
+        LinearLayout.LayoutParams apl = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        apl.leftMargin = m.dp(8);
+        row.addView(ap, apl);
+        box.addView(row, m.lp(6));
+        b.addView(box);
     }
 }
