@@ -17,3 +17,6 @@ min=12 state=background onMessageReceived_count=1
 min=13 state=background onMessageReceived_count=1
 min=14 state=background onMessageReceived_count=1
 min=15 state=background onMessageReceived_count=1
+min=16 state=background onMessageReceived_count=2
+min=17 state=background onMessageReceived_count=2
+min=18 state=background onMessageReceived_count=2
