@@ -10,3 +10,7 @@ min=5 received_total=0
 min=6 received_total=0
 min=7 received_total=0
 min=8 received_total=0
+min=9 received_total=0
+min=10 received_total=0
+min=11 received_total=0
+min=12 received_total=0
