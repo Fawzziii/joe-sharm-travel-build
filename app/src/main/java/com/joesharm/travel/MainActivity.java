@@ -4614,11 +4614,23 @@ public class MainActivity extends Activity {
                 public void onClick(View v) { bookingDetailSheet(k); }
             });
             if (!staff && "confirmed".equals(k.status)) {
+                // The tourist cancels from here: QR and cancel side by side, the same action the
+                // dead ticketsList() used to carry, so a booking can be given up from the phone.
+                LinearLayout row = new LinearLayout(this);
                 Button qr = btn(T("show_qr"), NAVY);
                 qr.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
                 });
-                c.addView(qr, lp(8));
+                row.addView(qr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                Button cx = btn(T("cancel_book"), RED);
+                cx.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { confirmCancelBooking(k, false); }
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                cp.leftMargin = dp(8);
+                row.addView(cx, cp);
+                c.addView(row, lp(8));
             }
             if (staff && "confirmed".equals(k.status)) {
                 Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
