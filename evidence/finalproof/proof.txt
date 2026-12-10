@@ -1,30 +1,30 @@
-account zzproof48653626889@gmail.com uid=K4XmyTCi9kUue4Tyyod8pVYURQH2
+account zzproof48660433474@gmail.com uid=qMIKrN1dOHNotNlHSp76NM3MWPv2
 Performing Streamed Install
 Success
 notification permission granted
-signed in on the device as zzproof48653626889@gmail.com
+signed in on the device as zzproof48660433474@gmail.com
 trip=t_demo_265 price=30 title=Submarine
 departure=2026-12-11 10:00 seatsLeft=12 seatsTotal=20 endsAt=2026-12-11 15:00
-t0=1796938887295 write booking ZZPROOF1796938879 code D93XIF
+t0=1796941139692 write booking ZZPROOF1796941131 code EKXC2Y
 commit: {
   "writeResults": [
     {
-      "updateTime": "2026-12-10T21:41:27.504246Z"
+      "updateTime": "2026-12-10T22:19:00.631892Z"
     },
     {
-      "updateTime": "2026-12-10T21:41:27.504246Z"
+      "updateTime": "2026-12-10T22:19:00.631892Z"
     }
   ],
-  "commitTime": "2026-12-10T21:41:27.504246Z"
+  "commitTime": "2026-12-10T22:19:00.631892Z"
 }
-UI shows D93XIF after 2673 ms
+UI shows EKXC2Y after 3241 ms
 --- logcat JSBook (epoch seconds) ---
-         1796938887.106  2182  2182 E JSBook  : bookings snapshot docs=1 fromCache=false pending=false
-listener snapshot latency: not measured ms
+         1796941140.045  2263  2263 E JSBook  : bookings snapshot docs=1 fromCache=false pending=false
+listener snapshot latency: 353 ms
 text="0 USD"
 text="33 USD"
 text="Account"
-text="Booked on: 2026-12-10 21:41"
+text="Booked on: 2026-12-10 22:18"
 text="Booked"
 text="Booking total"
 text="Cancel booking"
@@ -35,15 +35,16 @@ text="My Bookings"
 text="Paid so far"
 text="Remaining"
 text="Show QR"
-text="Submarine  ·  D93XIF"
+text="Submarine  ·  EKXC2Y"
 text="Your pickup point: ZZTEST hotel lobby"
+booking gone from UI after 3192 ms
 --- error log (empty means none) ---
-server booking status: cancelled
+server booking status: confirmed
 server seatsLeft now: 
 --- notification channels ---
-    NotificationRecord(0x0cdf6b4a: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=2 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PUBLIC))
-    NotificationRecord(0x0add9bd8: pkg=android user=UserHandle{-1} id=19 tag=null importance=2 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|CAN_COLORIZE color=0x00000000 vis=PRIVATE))
-    NotificationRecord(0x0c9df797: pkg=android user=UserHandle{-1} id=55 tag=null importance=2 key=-1|android|55|null|1000: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=ONGOING_EVENT|CAN_COLORIZE color=0x00000000 vis=PUBLIC))
+    NotificationRecord(0x0b7287e4: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=2 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=ranker_group vis=PUBLIC))
+    NotificationRecord(0x01dcfb02: pkg=android user=UserHandle{-1} id=19 tag=null importance=2 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|CAN_COLORIZE color=0x00000000 vis=PRIVATE))
+    NotificationRecord(0x00911849: pkg=android user=UserHandle{-1} id=55 tag=null importance=2 key=-1|android|55|null|1000: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null tick defaults=0 flags=ONGOING_EVENT|CAN_COLORIZE color=0x00000000 vis=PUBLIC))
         NotificationChannel{mId='jst_misc', mName=Joe Sharm Travel, mDescription=, mImportance=2, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=false, mLightColor=0, mVibrationPattern=null, mVibrationEffect=null, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=false, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=2, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='jst_booking_v2', mName=Joe Sharm: bookings, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://com.joesharmtravel.app/2131558407, mLights=false, mLightColor=0, mVibrationPattern=[0, 220, 160, 220], mVibrationEffect=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=220}, Step{amplitude=0.0, frequencyHz=0.0, duration=160}, Step{amplitude=-1.0, frequencyHz=0.0, duration=220}], repeat=-1}, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
         NotificationChannel{mId='jst_cancel_v2', mName=Joe Sharm: cancellations, mDescription=hasDescription , mImportance=4, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=android.resource://com.joesharmtravel.app/2131558406, mLights=false, mLightColor=0, mVibrationPattern=[0, 220, 160, 220], mVibrationEffect=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=-1.0, frequencyHz=0.0, duration=220}, Step{amplitude=0.0, frequencyHz=0.0, duration=160}, Step{amplitude=-1.0, frequencyHz=0.0, duration=220}], repeat=-1}, mUserLockedFields=0, mUserVisibleTaskShown=false, mVibrationEnabled=true, mShowBadge=true, mDeleted=false, mDeletedTimeMs=-1, mGroup='null', mAudioAttributes=AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null, mBlockableSystem=false, mAllowBubbles=-1, mImportanceLockedDefaultApp=false, mOriginalImp=4, mParent=null, mConversationId=null, mDemoted=false, mImportantConvo=false, mLastNotificationUpdateTimeMs=0}
