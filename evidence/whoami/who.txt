@@ -1,0 +1,2 @@
+signIn: uid= token_len=0
+signIn error: Permission denied on the service.
