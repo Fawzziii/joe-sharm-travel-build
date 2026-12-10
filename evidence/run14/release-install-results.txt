@@ -1,0 +1,40 @@
+device: 15 api 35
+adb install exit: 0
+Performing Streamed Install
+Success
+installed: package:/data/app/~~dglZpkpSXA7BNNuHLOHX3A==/com.joesharmtravel.app-z5hxtham7lj_xG7EeBvLbA==/base.apk
+    versionCode=6 minSdk=24 targetSdk=36     versionName=1.5 
+am start exit: 0
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.joesharmtravel.app/com.joesharm.travel.MainActivity
+TotalTime: 2135
+WaitTime: 2180
+process alive: 3074
+tap 'Wait' at: []
+tap 'Close app' at: []
+tap '=Sign in' at: [247 530]
+tap 'Forgot' at: [160 351]
+tap 'Sign Up' at: [160 409]
+tap 'Sign Up' at: [160 409]
+tap 'guest' at: [160 569]
+tap 'Next' at: [160 575]
+tap 'Skip' at: [267 73]
+tap 'كضيف' at: [160 569]
+tap 'تخطي' at: []
+tap 'تخطي' at: []
+tap 'حسابي' at: [44 591]
+tap 'استكشف' at: [198 591]
+tap 'حجوزاتي' at: [121 591]
+tap 'الرئيسية' at: [275 591]
+tap '=تفاصيل' at: [49 52]
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: []
+tap 'احجز الآن' at: [160 459]
+tap '=+' at: [52 420]
+tap 'رجوع' at: [269 60]
+tap 'guest' at: [160 569]
+tap 'Skip' at: []
+tap 'Account' at: [275 591]
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
