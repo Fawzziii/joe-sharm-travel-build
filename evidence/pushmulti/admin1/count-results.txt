@@ -2,3 +2,6 @@ Performing Streamed Install
 Success
 notification permission pre-granted
 device=admin1 email=zezofawzi1+zzadmin@gmail.com
+min=1 received_total=0
+min=2 received_total=1
+open_test m2 pid0=2064 pid_now=2064

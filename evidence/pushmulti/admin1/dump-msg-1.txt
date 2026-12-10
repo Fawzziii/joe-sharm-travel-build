@@ -1,0 +1,4 @@
+    NotificationRecord(0x080aded5: pkg=com.joesharmtravel.app user=UserHandle{0} id=-138903817 tag=null importance=4 key=0|com.joesharmtravel.app|-138903817|null|10209: Notification(channel=jst_booking_v2 shortcut=null c
+      icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f070085)
+    NotificationRecord(0x00592078: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10209: Notification(channel=jst_misc shortcut=null contentView=null vi
+      icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f070085)

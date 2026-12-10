@@ -1,0 +1,2 @@
+12-10 19:35:45.469  2064  2064 E JSLife  : onNewIntent pid=2064 kept the screen
+12-10 19:35:45.469  2064  2064 E JSLife  : notification target booking=bk1a2613aafc0hnfw
