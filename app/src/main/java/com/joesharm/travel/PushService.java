@@ -12,23 +12,27 @@ import java.util.Map;
  */
 public class PushService extends FirebaseMessagingService {
 
+    private static void lg(String s) { android.util.Log.e("JSPush", s); }
+
     @Override public void onMessageReceived(RemoteMessage m) {
         try {
             Context c = getApplicationContext();
             android.content.SharedPreferences sp = c.getSharedPreferences("jst", Context.MODE_PRIVATE);
             // A device only shows the events that belong to the role it last confirmed.
             String role = sp.getString("role", "");
-            if (!"admin".equals(role) && !"tourist".equals(role)) return;
             Map<String, String> d = m.getData();
             String type = d.get("type");
             String id = d.get("id");
-            if (type == null || id == null) return;
+            lg("onMessageReceived type=" + type + " id=" + id + " role=" + role + " canPost=" + Notif.canPost(c)
+                    + " keys=" + d.keySet() + " hasNotifPayload=" + (m.getNotification() != null));
+            if (!"admin".equals(role) && !"tourist".equals(role)) { lg("SKIP: role not admin/tourist"); return; }
+            if (type == null || id == null) { lg("SKIP: type or id null"); return; }
             boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
                     || "full".equals(type);
             boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type);
-            if (adminType && !"admin".equals(role)) return;
-            if (touristType && !"tourist".equals(role)) return;
-            if (!adminType && !touristType) return;
+            if (adminType && !"admin".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
+            if (touristType && !"tourist".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
+            if (!adminType && !touristType) { lg("SKIP: unknown type " + type); return; }
             Strings.init();
             int li = Math.max(0, java.util.Arrays.asList(MainActivity.LN).indexOf(sp.getString("lang", "en")));
             String name = d.get("name") == null ? "" : d.get("name");
@@ -75,8 +79,9 @@ public class PushService extends FirebaseMessagingService {
                       + (kind == BookingEvents.CANCELLED ? "cancelled" : "confirmed");
             int nid = key.hashCode();
             if (nid == Notif.SUMMARY_ID) nid = 1001;
+            lg("calling Notif.post channel=" + channel + " nid=" + nid);
             Notif.post(c, title, body, nid, channel);
-        } catch (Throwable ignore) { }
+        } catch (Throwable t) { lg("onMessageReceived EXCEPTION " + t); }
     }
 
     /** "date,price" from the trip save, as the labels the app already speaks. */

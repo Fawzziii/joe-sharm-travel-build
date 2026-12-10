@@ -85,11 +85,13 @@ final class Notif {
     }
 
     static void post(Context c, String title, String body, int id, String channelId) {
-        if (!canPost(c)) return;
-        if (!enabled(c, channelId)) return;
+        boolean cp = canPost(c), en = enabled(c, channelId);
+        android.util.Log.e("JSPush", "Notif.post channel=" + channelId + " canPost=" + cp + " enabled=" + en);
+        if (!cp) return;
+        if (!en) return;
         init(c);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null) return;
+        if (nm == null) { android.util.Log.e("JSPush", "Notif.post SKIP: nm null"); return; }
         android.app.Notification.Builder b = Build.VERSION.SDK_INT >= 26
                 ? new android.app.Notification.Builder(c, channelId)
                 : new android.app.Notification.Builder(c);
@@ -102,6 +104,7 @@ final class Notif {
                 .setAutoCancel(true);
         if (Build.VERSION.SDK_INT < 26) b.setSound(soundUri(c, soundFor(channelId)));
         nm.notify(id, b.build());
+        android.util.Log.e("JSPush", "Notif.post notify() done id=" + id);
         // The group summary keeps many notifications collapsed under one heading. It sits on
         // the silent channel so the collapse never plays a second sound.
         android.app.Notification.Builder sum = Build.VERSION.SDK_INT >= 26
