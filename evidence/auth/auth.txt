@@ -1,0 +1,6 @@
+pass_len=20 nonalnum=0
+signin zezofawzi1+zztest@gmail.com -> ERR INVALID_LOGIN_CREDENTIALS
+signin zezofawzi1+zzadmin@gmail.com -> OK uid=aSSt32XU5Jb6kO77artKKz2P51F2 tok=964
+signin zezofawzi1+zzbook@gmail.com -> OK uid=5fr23QEvhzeVEOKihtmOTDuqkhP2 tok=960
+signup zzproof1796933586@gmail.com -> OK uid=wJYGAUsH0OYsNOSMGbHUZ9Jp1K03 tok=961
+trips read as new account -> HTTP 200 docs=5
