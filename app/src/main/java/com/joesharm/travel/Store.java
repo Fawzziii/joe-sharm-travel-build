@@ -24,9 +24,11 @@ public class Store {
     // ---------- models ----------
     public static class User {
         public String uid = "", email = "", name = "", role = "tourist", pass = "";
+        /** The admin stopped this account: it can read but not book. */
+        public boolean blocked = false;
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); } catch (Exception e) {}
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); } catch (Exception e) {}
             return o;
         }
         static User from(JSONObject o) {

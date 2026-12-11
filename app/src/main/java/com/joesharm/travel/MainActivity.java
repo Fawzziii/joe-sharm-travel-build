@@ -2195,12 +2195,18 @@ public class MainActivity extends Activity {
         c1.addView(top);
         b.addView(c1, lp(12));
 
+        if (u.blocked) {
+            LinearLayout cb = (LinearLayout) card(16);
+            cb.addView(tv(T("blocked_note"), 13, RED, true));
+            b.addView(cb, lp(10));
+        }
         LinearLayout c2 = (LinearLayout) card(16);
         c2.addView(tv(T("set_lang"), 14, INK, true));
         langRow(c2);
         b.addView(c2, lp(10));
 
         if (adminUi()) statsCard(b);
+        if (adminUi()) AdminExtra.usersCard(this, b);
         if (adminUi()) AdminExtra.bestSellers(this, b);
 
         quickLinksCard(b);

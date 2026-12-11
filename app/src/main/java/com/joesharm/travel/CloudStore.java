@@ -105,7 +105,10 @@ final class CloudStore {
         Tasks.whenAll(p,a).addOnSuccessListener(v -> {
             Store.User user = new Store.User(); user.uid=u.getUid(); user.email=u.getEmail()==null?"":u.getEmail();
             String name=p.getResult().getString("name"); user.name=name==null?user.email:name;
-            user.role=a.getResult().exists()?"admin":"tourist"; me=user;
+            user.role=a.getResult().exists()?"admin":"tourist";
+            Boolean blocked=p.getResult().getBoolean("blocked");
+            user.blocked=blocked!=null&&blocked.booleanValue();
+            me=user;
             cachedRole = user.role;
             fromCache = false;
             prefs.edit().putString("role", user.role).putString("uid", user.uid)
@@ -694,6 +697,28 @@ final class CloudStore {
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** Admin: every profile that ever signed in, with the block flag the rules read. */
+    void loadUsers(final Done<List<Store.User>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("profiles").get(Source.SERVER).addOnSuccessListener(qs->{
+            List<Store.User> out=new ArrayList<>();
+            for(DocumentSnapshot d:qs.getDocuments()){
+                Store.User u=new Store.User();
+                u.uid=d.getId();
+                String nm=d.getString("name");u.name=nm==null?"":nm;
+                String em=d.getString("email");u.email=em==null?"":em;
+                Boolean bl=d.getBoolean("blocked");u.blocked=bl!=null&&bl.booleanValue();
+                out.add(u);
+            }
+            done.ok(out);
+        }).addOnFailureListener(done::fail);
+    }
+    /** Stops an account from booking again, or lets it back in. */
+    void setBlocked(String uid,boolean blocked,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("profiles").document(uid).update("blocked",blocked)
+          .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
     /** Marks one departure as run, so every booking on it can show "this trip ran". */
     void completeDeparture(String tripId,String start,Done<Void> done){

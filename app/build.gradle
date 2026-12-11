@@ -6,8 +6,8 @@ android {
     applicationId 'com.joesharmtravel.app'
     minSdk 24
     targetSdk 36
-    versionCode 12
-    versionName '1.11'
+    versionCode 13
+    versionName '1.12'
     // 32-bit x86 is emulator-only and dead on phones: dropping it takes the APK from ~69 MB to ~50 MB.
     // Every real phone is arm64-v8a (or the older armeabi-v7a), and the test emulator is x86_64.
     ndk { abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64' }

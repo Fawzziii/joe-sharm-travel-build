@@ -452,6 +452,14 @@ public class Strings {
         P("trip_bookings", "Bookings for this trip", "Брони этой поездки", "Prenotazioni di questa gita", "حجوزات الرحلة");
         P("departures", "Departures", "Выезды", "Partenze", "المواعيد");
         P("dep_note", "Seats are counted per departure", "Места считаются по каждому выезду", "I posti sono per partenza", "المقاعد محسوبة لكل موعد لوحده");
+        P("users", "Users", "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438", "Utenti", "\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u064a\u0646");
+        P("users_note", "Every account that signed in, with its bookings and a block switch.", "\u0412\u0441\u0435 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u044b \u0441 \u0431\u0440\u043e\u043d\u044f\u043c\u0438", "Tutti gli account con le prenotazioni", "\u0643\u0644 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0628\u062d\u062c\u0648\u0632\u0627\u062a\u0647\u0627");
+        P("no_users", "No accounts yet", "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442", "Nessun account", "\u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628\u0627\u062a \u0644\u0633\u0647");
+        P("blocked_tag", "Blocked", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d", "Bloccato", "\u0645\u0648\u0642\u0648\u0641");
+        P("block", "Block account", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u0442\u044c", "Blocca", "\u0648\u0642\u0641 \u0627\u0644\u062d\u0633\u0627\u0628");
+        P("unblock", "Unblock account", "\u0420\u0430\u0437\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u0442\u044c", "Sblocca", "\u0634\u063a\u0651\u0644 \u0627\u0644\u062d\u0633\u0627\u0628");
+        P("blocked_note", "This account is on hold. Message us on WhatsApp to sort it out.", "\u0410\u043a\u043a\u0430\u0443\u043d\u0442 \u043d\u0430 \u043f\u0430\u0443\u0437\u0435", "Account sospeso", "\u0627\u0644\u062d\u0633\u0627\u0628 \u0645\u0648\u0642\u0648\u0641. \u0643\u0644\u0645\u0646\u0627 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628.");
+        P("saved", "Saved", "\u0421\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e", "Salvato", "\u0627\u062a\u062d\u0641\u0638");
         P("duplicate", "Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e\u0629");
         P("trip_copied", "Trip copied as a hidden draft", "\u041f\u043e\u0435\u0437\u0434\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430", "Gita copiata", "\u0627\u062a\u0646\u0633\u062e\u062a \u0643\u0645\u0633\u0648\u062f\u0629 \u0645\u062e\u0641\u064a\u0629");
         P("trip_status", "Dates", "\u0414\u0430\u0442\u044b", "Date", "\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f");

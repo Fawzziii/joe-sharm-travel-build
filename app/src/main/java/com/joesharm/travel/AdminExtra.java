@@ -148,4 +148,97 @@ class AdminExtra {
         } });
         b.addView(ex, m.lp(10));
     }
+
+    /** Admin: every signed-in customer with their booking history and a block switch. */
+    static void usersCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("users"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("users_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        Button open = m.btn(m.T("users"), MainActivity.NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                m.store.cloud.loadUsers(new CloudStore.Done<List<Store.User>>() {
+                    public void ok(List<Store.User> users) { showUsers(m, users); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        c.addView(open, m.lp(10));
+        b.addView(c, m.lp(10));
+    }
+
+    /** The list: name, how many bookings, how much they paid, and whether the account is blocked. */
+    static void showUsers(final MainActivity m, final List<Store.User> users) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+        f.addView(m.tv(m.T("users"), 17, MainActivity.NAVY, true));
+        if (users.isEmpty()) f.addView(m.tv(m.T("no_users"), 13, MainActivity.MUTED, false), m.lp(10));
+        for (final Store.User u : users) {
+            int count = 0;
+            long paid = 0;
+            for (Store.Booking k : m.store.bookings()) {
+                if (u.uid == null || !u.uid.equals(k.uid)) continue;
+                if ("cancelled".equals(k.status)) continue;
+                count++;
+                paid += k.paidTotal();
+            }
+            LinearLayout row = new LinearLayout(m);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, m.dp(9), 0, m.dp(9));
+            LinearLayout mid = new LinearLayout(m);
+            mid.setOrientation(LinearLayout.VERTICAL);
+            mid.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 14, MainActivity.INK, true));
+            mid.addView(m.tv(count + " " + m.T("nav_bookings") + "  \u00b7  " + m.money(paid)
+                    + (u.blocked ? "  \u00b7  " + m.T("blocked_tag") : ""),
+                    11, u.blocked ? MainActivity.RED : MainActivity.MUTED, false), m.lp(2));
+            row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { showUserBookings(m, u); }
+            });
+            if (m.rtl()) m.mirrorRow(row);
+            f.addView(row);
+        }
+        ScrollView sc = new ScrollView(m);
+        sc.addView(f);
+        m.sheet(sc).show();
+    }
+
+    /** One customer: their bookings, and the switch that stops them booking again. */
+    static void showUserBookings(final MainActivity m, final Store.User u) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+        f.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 17, MainActivity.NAVY, true));
+        if (u.email != null && !u.email.isEmpty()) f.addView(m.tv(u.email, 12, MainActivity.MUTED, false), m.lp(3));
+        int shown = 0;
+        for (Store.Booking k : m.store.bookings()) {
+            if (u.uid == null || !u.uid.equals(k.uid)) continue;
+            shown++;
+            f.addView(m.tv(k.title + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
+                    12, MainActivity.INK, false), m.lp(6));
+            f.addView(m.tv(("cancelled".equals(k.status) ? m.T("cancelled_tag") : m.T("st_booked"))
+                    + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.money(k.amount),
+                    11, "cancelled".equals(k.status) ? MainActivity.RED : MainActivity.GREENOK, false), m.lp(2));
+        }
+        if (shown == 0) f.addView(m.tv(m.T("no_bookings"), 13, MainActivity.MUTED, false), m.lp(10));
+        Button blk = m.btn(u.blocked ? m.T("unblock") : m.T("block"), u.blocked ? MainActivity.GREENOK : MainActivity.RED);
+        final boolean next = !u.blocked;
+        blk.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                m.store.cloud.setBlocked(u.uid, next, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { u.blocked = next; m.toast(m.T("saved")); m.render(); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        f.addView(blk, m.lp(14));
+        ScrollView sc = new ScrollView(m);
+        sc.addView(f);
+        m.sheet(sc).show();
+    }
 }
