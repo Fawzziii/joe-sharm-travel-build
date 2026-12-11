@@ -1,0 +1,171 @@
+== device: android 15 api 35 screen 320x640
+install exit: 0 | Success
+version:     versionCode=17 minSdk=24 targetSdk=36     versionName=1.16 
+TEXTS[welcome] Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+PASS | welcome screen shows the brand (saw 'Joe Sharm Travel')
+tap '=Continue as guest' @ 160 569
+PASS | onboarding opens for a guest
+TEXTS[onboarding-1] Skip | Find your trip | Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates. | Next
+tap 'Next' @ 160 575
+TEXTS[onboarding-2] Skip | Book in a few taps | Pick a date, seats and pickup place. You pay cash to your guide, nothing is charged in the app. | Next
+tap 'Next' @ 160 575
+TEXTS[onboarding-3] Skip | Follow your bookings | See your booking code and details, get updates as notifications, and cancel from the booking if the trip allows it. | Get started
+tap 'Skip' @ 267 73
+PASS | home loaded
+TEXTS[home-en] Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest | Sign in | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+tap 'Search trips' @ 170 197
+TEXTS[home-search] Joe Sharm Travel | Welcome | Guest | G | Submarine | You are browsing as a guest | Sign in | Last 3 seats | Sea excursions | Details | 32 USD | Home | Explore | My Bookings | Account | WhatsApp us
+PASS | search by name finds the trip
+TEXTS[home-search-empty] Joe Sharm Travel | Welcome | Guest | G | zzzzzz | You are browsing as a guest | Sign in | Nothing matches | Try another category or search. | Home | Explore | My Bookings | Account | WhatsApp us
+FAIL | no empty state for a dead search
+tap_nav '=Explore' @ 121 591
+TEXTS[explore] Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical &amp; city tours | 1 Trip | Adventure trips | Home | My Bookings | Account | WhatsApp us
+PASS | explore has a search box (saw 'Search trips')
+PASS | filter: Cheapest (saw 'Cheapest')
+PASS | filter: Soonest (saw 'Soonest')
+PASS | filter: Near me (saw 'Near me')
+tap 'Cheapest' @ 141 213
+TEXTS[explore-cheapest] Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Sharm El Sheikh city tour | Historical &amp; city tours | Details | 27 USD | Last 3 seats | Submarine | Sea excursions | 32 USD | Home | My Bookings | Account | WhatsApp us
+tap 'Near me' @ 49 267
+TEXTS[explore-nearme] Allow Joe Sharm Travel to access this device’s approximate location? | While using the app | Only this time | Don’t allow
+NOTE | near-me gave no location explanation
+FAIL | could not find 'Cheapest' on screen
+FAIL | could not find '=Details' on screen
+FAIL | trip page did not open
+TEXTS[trip-top] Allow Joe Sharm Travel to access this device’s approximate location? | While using the app | Only this time | Don’t allow
+FAIL | trip: about (missing 'About this trip')
+FAIL | trip: what is included (missing 'What is included')
+FAIL | trip: what to pack (missing 'What to pack')
+FAIL | trip: guide (missing 'Guide')
+FAIL | trip: cash note (missing 'Pay cash to the guide')
+FAIL | trip: per person (missing 'per person')
+FAIL | trip: cancellation promise (missing 'Free cancellation')
+PASS | no raw id on the trip page
+TEXTS[trip-bottom] Allow Joe Sharm Travel to access this device’s approximate location? | While using the app | Only this time | Don’t allow
+FAIL | trip: book button (missing 'Book now')
+NOTE | no map link on this trip
+FAIL | could not find 'Book now' on screen
+TEXTS[book-screen] Allow Joe Sharm Travel to access this device’s approximate location? | While using the app | Only this time | Don’t allow
+FAIL | book screen: seats (missing 'Number of seats')
+FAIL | book screen: pickup (missing 'Hotel name or address')
+FAIL | book screen: coupon (missing 'Discount code')
+FAIL | could not find 'Discount code' on screen
+FAIL | could not find 'Apply' on screen
+FAIL | a bad coupon gave no feedback
+TEXTS[book-coupon] Boat trip to Ras Mohammed and White Island | Sea excursions | ★ 5.0 | Details | 59 USD | Super Safari | Safari excursions | 65 USD | Historical &amp; city tours | 1 Trip | Adventure trips | Home | Explore | My Bookings | Account | WhatsApp us
+FAIL | HARDWARE BACK CLOSED THE APP (booking screen)
+tap '=Continue as guest' @ 160 569
+FAIL | could not find 'Skip' on screen
+tap '=Continue as guest' @ 160 569
+FAIL | could not find 'Skip' on screen
+tap_nav '=Explore' @ 121 591
+tap 'Cheapest' @ 141 213
+tap '=Details' @ 269 403
+FAIL | could not find 'Book now' on screen
+TEXTS[guest-book] Share | Share on WhatsApp | Compare | Reviews | No reviews yet | Write a review | Questions | Home | Explore | My Bookings | Account | WhatsApp us
+NOTE | guest booking did not ask for sign-in
+tap '=Sign in' @ 247 530
+TEXTS[signin] Joe Sharm Travel | Welcome back | Email | Password | Forgot password? | Sign in | G Continue with Google | New here? | Sign Up | Continue as guest
+tap 'Email' @ 180 227
+tap 'Password' @ 180 299
+tap_btn '=Sign in' @ 160 411
+PASS | tourist signed in
+TEXTS[home-signed-in] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+tap_nav '=Account' @ 275 591
+TEXTS[account] Joe Sharm Travel | Account | Z | Zezofawzi1 | zezofawzi1+zzbook@gmail.com | Tourist | Sign out | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | My Bookings | WhatsApp us
+tap '=EUR' @ 115 479
+TEXTS[account-eur] Joe Sharm Travel | Account | Z | Zezofawzi1 | zezofawzi1+zzbook@gmail.com | Tourist | Sign out | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | My Bookings | WhatsApp us
+tap_nav '=Home' @ 44 591
+TEXTS[home-eur] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 60 EUR | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+PASS | currency switch shows EUR prices on home
+tap_nav '=Account' @ 275 591
+tap '=USD' @ 56 479
+tap_nav '=Home' @ 44 591
+tap '=Details' @ 269 399
+FAIL | could not find 'Book now' on screen
+FAIL | could not find '=+' on screen
+FAIL | could not find 'Hotel name or address' on screen
+TEXTS[book-filled] Fri, Dec 11 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+FAIL | could not find 'Confirm booking' on screen
+FAIL | booking was not confirmed
+TEXTS[confirm] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+booking code: []
+FAIL | nav '=My Bookings' not found
+TEXTS[bookings] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+NOTE | the new booking code was not in the list
+tap '' @ 160 320
+TEXTS[booking-detail] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+NOTE | no QR button in the booking detail
+NOTE | change-people not offered for this booking
+tap_nav '=My Bookings' @ 198 591
+FAIL | could not find '=Sign in' on screen
+FAIL | could not find 'Email' on screen
+FAIL | could not find 'Password' on screen
+FAIL | could not find button '=Sign in' on screen
+FAIL | admin sign-in failed
+TEXTS[admin-home] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+FAIL | admin: today panel (missing 'Today')
+FAIL | admin: guests going today (missing 'Guests going today')
+FAIL | admin: still to collect (missing 'Still to collect')
+FAIL | nav '=Profile' not found
+TEXTS[admin-profile] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+FAIL | profile: users card (missing 'Users')
+FAIL | profile: activity card (missing 'Activity log')
+FAIL | profile: guides card (missing 'Guides and drivers')
+FAIL | profile: broadcast card (missing 'Broadcast message')
+FAIL | profile: money card (missing 'Money movement')
+FAIL | could not find button '=Users' on screen
+TEXTS[admin-users] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+FAIL | user list empty or has no block switch
+FAIL | could not find button '=Activity log' on screen
+TEXTS[admin-activity] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+NOTE | activity log looks empty
+FAIL | could not find button 'Guides and drivers' on screen
+TEXTS[admin-guides] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+FAIL | guides screen did not open
+FAIL | could not find 'Broadcast message' on screen
+TEXTS[admin-broadcast] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+NOTE | broadcast: card opens with Title and Message; not sent, so no real phone is notified
+FAIL | could not find button '=Money movement' on screen
+FAIL | could not find 'Open the log' on screen
+TEXTS[admin-money-log] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+NOTE | money log looks empty
+FAIL | nav '=Profile' not found
+NOTE | export CSV button not found
+FAIL | nav '=Manage' not found
+TEXTS[admin-manage] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+FAIL | manage screen title (missing 'Manage trips')
+FAIL | trip card actions missing
+FAIL | could not find button '=Dates' on screen
+TEXTS[admin-dates] Speed boat adventure | Adventure trips | ★ 4.0 | Details | 43 USD | Last 3 seats | Submarine | Sea excursions | 32 USD | Tiran Island boat trip | 54 USD | Super Safari | Safari excursions | ★ 5.0 | 65 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Home | Explore | My Bookings | Account | WhatsApp us
+tap_nav '=My Bookings' @ 198 591
+TEXTS[admin-bookings] Joe Sharm Travel | My Bookings | Submarine · 8CXAPF | Zezofawzi1 · 2 seat(s) · Mon, 7 Dec · 10:00 AM | Your pickup point: ZZTEST | Booked on: 2026-12-11 12:29 | Booked | Booking total | 65 USD | Paid so far | 43 USD | Remaining | 22 USD | Payment history: +43 USD | Show QR | Cancel booking | Home | Explore | Account | WhatsApp us
+FAIL | admin bookings: scan button (missing 'Scan ticket')
+FAIL | could not find '=Unpaid' on screen
+FAIL | filter 'Unpaid' did not work
+FAIL | could not find '=Paid' on screen
+FAIL | filter 'Paid' did not work
+FAIL | could not find button 'Scan ticket' on screen
+TEXTS[admin-scan] Change the number of people | How was the trip? | Submarine · Z56UJE | Zezofawzi1 · 2 seat(s) · Mon, 7 Dec · 10:00 AM | Your pickup point: ZZTEST | Booked on: 2026-12-11 10:22 | Booked | Booking total | 65 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Home | Explore | My Bookings | Account | WhatsApp us
+FAIL | nav '=Manage' not found
+FAIL | HARDWARE BACK CLOSED THE APP (admin manage)
+NOTE | arabic home did not load
+TEXTS[home-ar] Joe Sharm Travel | Z | أهلا بيك | Zezofawzi1 | دور على رحلة أو جزيرة | نصف يوم · ٦٥ دولار | الأكثر طلباً | سوبر سفاري | الكل | الأعلى تقييماً | حسابي | حجوزاتي | استكشف | الرئيسية | كلّمنا واتساب
+tap_nav 'حجوزاتي' @ 121 591
+TEXTS[admin-bookings-ar] Joe Sharm Travel | حجوزاتي | الغواصة · 8CXAPF | Zezofawzi1 · 2 مقعد · الاثنين، ٧ ديسمبر · ١٠:٠٠ ص | مكان الاستلام: ZZTEST | وقت الحجز: 2026-12-11 12:29 | محجوز | ٦٥ دولار | إجمالي الحجز | ٤٣ دولار | المدفوع | ٢٢ دولار | الباقي | سجل الدفع: +٤٣ دولار | اعرض الـQR | إلغاء الحجز | حسابي | استكشف | الرئيسية | كلّمنا واتساب
+FAIL | nav 'الإدارة' not found
+TEXTS[admin-manage-ar] Joe Sharm Travel | حجوزاتي | الغواصة · 8CXAPF | Zezofawzi1 · 2 مقعد · الاثنين، ٧ ديسمبر · ١٠:٠٠ ص | مكان الاستلام: ZZTEST | وقت الحجز: 2026-12-11 12:29 | محجوز | ٦٥ دولار | إجمالي الحجز | ٤٣ دولار | المدفوع | ٢٢ دولار | الباقي | سجل الدفع: +٤٣ دولار | اعرض الـQR | إلغاء الحجز | حسابي | استكشف | الرئيسية | كلّمنا واتساب
+tap_nav 'حسابي' @ 44 591
+TEXTS[admin-profile-ar] Joe Sharm Travel | حسابي | سائح | Zezofawzi1 | zezofawzi1+zzbook@gmail.com | Z | تسجيل الخروج | اللغة | AR | IT | RU | EN | العملة | EGP | GBP | EUR | USD | الأسعار بتتعرض بالعملة اللي تختارها. | حجوزاتي | استكشف | الرئيسية | كلّمنا واتساب
+FAIL | arabic: users card (missing 'المستخدمين')
+FAIL | arabic: money card (missing 'حركة الفلوس')
+FAIL | arabic: broadcast card (missing 'إشعار جماعي')
+FAIL | could not find '=Sign in' on screen
+FAIL | could not find 'Email' on screen
+FAIL | could not find 'Password' on screen
+FAIL | could not find button '=Sign in' on screen
+FAIL | nav '=My Bookings' not found
+TEXTS[cleanup-bookings] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+TEXTS[cleanup-done] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+app-side errors logged: 0
+== summary: 11 pass, 73 fail, 11 note
