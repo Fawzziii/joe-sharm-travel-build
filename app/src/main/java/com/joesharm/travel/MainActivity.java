@@ -559,6 +559,17 @@ public class MainActivity extends Activity {
         super.onBackPressed();
     }
 
+    /**
+     * A rotation or a window resize changes the configuration without recreating the activity, so
+     * the views on screen are still the ones laid out for the old size. Rebuild them for the new
+     * one, keeping the screen and the half-filled form the user was on.
+     */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        if (bkPickup != null) bkPickupText = bkPickup.getText().toString();
+        render();
+    }
+
     void render() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -4320,6 +4331,8 @@ public class MainActivity extends Activity {
     String bkDate = "", bkTime = "";
     int bkSeats = 1;
     EditText bkPickup;
+    /** What the tourist typed in the pickup box, kept across a rotation. */
+    String bkPickupText = "";
     LinearLayout bkDatesRow;
     android.widget.HorizontalScrollView bkDatesScroll;
     Flow bkTimesBox;
@@ -4428,6 +4441,7 @@ public class MainActivity extends Activity {
         bkTime = first.length() > 11 ? first.substring(11).trim() : "";
         bkSeats = 1;
         bkPickup = null;
+        bkPickupText = "";
         screen = "book";
         render();
     }
@@ -4592,6 +4606,7 @@ public class MainActivity extends Activity {
         kl.setGravity(ga);
         kc.addView(kl);
         bkPickup = field(T("pickup_hint"), false);
+        if (!bkPickupText.isEmpty()) bkPickup.setText(bkPickupText);
         kc.addView(bkPickup, lp(8));
         b.addView(kc, lp(14));
 
