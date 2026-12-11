@@ -59,8 +59,8 @@ final class TrialStore {
     void updateTrip(Store.Trip t,CloudStore.Done<Void>d){if(cloud==null){local.updateTrip(t);d.ok(null);}else cloud.updateTrip(t,d);}
     void deleteTrip(String id,CloudStore.Done<Void>d){if(cloud==null){local.deleteTrip(id);d.ok(null);}else cloud.deleteTrip(id,d);}
     void addTrip(Store.Trip t,CloudStore.Done<Void>d){if(cloud==null){local.addTrip(t);d.ok(null);}else cloud.addTrip(t,d);}
-    void book(String id,int n,int language,String pickup,String date,CloudStore.Done<Store.Booking>d){
-        if(cloud!=null){cloud.book(id,n,language,pickup,date,d);return;}
+    void book(String id,int n,int children,int language,String pickup,String date,CloudStore.Done<Store.Booking>d){
+        if(cloud!=null){cloud.book(id,n,children,language,pickup,date,d);return;}
         String code=local.book(id,local.session(),n,language,pickup,date);
         if(code==null){d.fail(new IllegalStateException("Not enough seats"));return;}
         Store.Booking b=new Store.Booking();b.code=code;d.ok(b);
