@@ -60,6 +60,9 @@ public class MainActivity extends Activity {
     QRE qre = new QRE();
     int li;
     String screen = "home";
+    String curArticle = "", exploreQuery = "", exploreFilter = "", cmpA = "", cmpB = "";
+    LinearLayout exploreResults;
+    static boolean tripAlertDone = false;
     /** Booking id from a tapped notification: My Bookings opens on it, highlighted. */
     String focusBooking = "";
     String curTrip = "";
@@ -554,6 +557,11 @@ public class MainActivity extends Activity {
         else if ("loading".equals(screen)) loadingScreen(body);
         else if ("publish".equals(screen)) publishScreen(body);
         else if ("users".equals(screen)) usersList(body);
+        else if ("articles".equals(screen)) articlesScreen(body);
+        else if ("article".equals(screen)) articleScreen(body);
+        else if ("faq".equals(screen)) faqScreen(body);
+        else if ("compare".equals(screen)) compareScreen(body);
+        else if ("support".equals(screen)) supportScreen(body);
         if (store.cloud != null && store.cloud.fromCache) body.addView(offlineBanner(), 0);
         sv.addView(body);
         root.addView(sv, new LinearLayout.LayoutParams(
@@ -569,8 +577,27 @@ public class MainActivity extends Activity {
         }
         applyDirection(root);
         applySafeArea(root);
-        setContentView(root);
+        View fab = waFab();
+        if (fab != null) {
+            FrameLayout wrap = new FrameLayout(this);
+            wrap.addView(root, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            FrameLayout.LayoutParams fl = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
+            fl.bottomMargin = dp(96);
+            fl.leftMargin = dp(14);
+            fl.rightMargin = dp(14);
+            wrap.addView(fab, fl);
+            setContentView(wrap);
+        } else {
+            setContentView(root);
+        }
         lightSystemBars();
+        if (!tripAlertDone && store.session() != null) {
+            tripAlertDone = true;
+            Extras.newTripAlert(this);
+        }
         svRef = sv;
         if (soft) {
             final int y = Math.max(0, pendingScrollY);
@@ -1427,6 +1454,7 @@ public class MainActivity extends Activity {
             return;
         }
         tabTitle(b, navLabel("nav_explore"));
+        exploreTop(b);
         catGrid(b, false);
     }
 
@@ -1576,7 +1604,9 @@ public class MainActivity extends Activity {
         if (tab == 0) {
             homeGreeting(b);
             homeSearch(b);
+            if (adminUi()) AdminExtra.todayPanel(this, b);
             homeListSection(b);
+            if (adminUi()) AdminExtra.exportButton(this, b);
         } else if (tab == 1) {
             tabWordmark(b);
             tabTitle(b, T("manage_t"));
@@ -1997,6 +2027,15 @@ public class MainActivity extends Activity {
         rc.addView(row);
         b.addView(rc, lp(10));
 
+        Extras.referralCard(this, b);
+        LinearLayout sup = whiteCard(16);
+        sup.addView(tv(T("support_chat"), 14, INK, true));
+        Button supB = btn(T("support_chat"), NAVY);
+        supB.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "support"; render(); }
+        });
+        sup.addView(supB, lp(10));
+        b.addView(sup, lp(10));
         b.addView(tourCard(), lp(10));
         LinearLayout ac = whiteCard(16);
         ac.addView(tv(T("set_app"), 14, INK, true));
@@ -2619,6 +2658,7 @@ public class MainActivity extends Activity {
         FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
         pl.bottomMargin = dp(8); pl.leftMargin = dp(8); pl.rightMargin = dp(8);
         ph.addView(pr, pl);
+        Extras.seatsBadge(this, ph, t);
         c.addView(ph);
         TextView nm = tv(t.title(li), 14, INK, true);
         nm.setMaxLines(2);
@@ -2640,6 +2680,7 @@ public class MainActivity extends Activity {
         c.setBackground(glassBg(22));
         c.setElevation(dp(1));
         FrameLayout ph = photo(t.photos().get(0), 84, 16, false);
+        Extras.seatsBadge(this, ph, t);
         c.addView(ph, new LinearLayout.LayoutParams(dp(84), dp(84)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -3445,7 +3486,216 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------- build 18: search, filters, the articles and the FAQ, and the WhatsApp button ----------
+
+    /** The WhatsApp pill that follows the guest on every screen. Support number, from the admin contacts. */
+    View waFab() {
+        if (staffUi()) return null;
+        final String number = store.contacts().get("support");
+        if (number == null || number.isEmpty()) return null;
+        TextView fab = new TextView(this);
+        fab.setText(T("wa_help"));
+        fab.setTextSize(13);
+        fab.setTypeface(fontB());
+        fab.setTextColor(Color.WHITE);
+        fab.setGravity(Gravity.CENTER);
+        fab.setPadding(dp(16), dp(12), dp(16), dp(12));
+        fab.setBackground(round(0xFF1E8E5A, 24));
+        fab.setElevation(dp(6));
+        fab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            Extras.openWhatsApp(MainActivity.this, number, "");
+        } });
+        return fab;
+    }
+
+    void openArticle(String id) { curArticle = id; screen = "article"; render(); }
+
+    void articlesScreen(LinearLayout b) {
+        tabWordmark(b);
+        tabTitle(b, T("articles"));
+        Extras.articles(this, b);
+    }
+
+    void articleScreen(LinearLayout b) {
+        tabWordmark(b);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView bk = tv((rtl() ? "\u2192  " : "\u2190  ") + T("back"), 13, NAVY, true);
+        bk.setBackground(round(Color.WHITE, 20));
+        bk.setPadding(dp(14), dp(8), dp(14), dp(8));
+        bk.setElevation(dp(1));
+        tap(bk, new Runnable() { public void run() { screen = "articles"; render(); } });
+        top.addView(bk, new LinearLayout.LayoutParams(-2, -2));
+        if (rtl()) mirrorRow(top);
+        b.addView(top, lp(10));
+        Extras.article(this, b, curArticle);
+    }
+
+    void faqScreen(LinearLayout b) {
+        tabWordmark(b);
+        tabTitle(b, T("faq_title"));
+        Extras.faq(this, b);
+    }
+
+    /** Search box, the three filter chips and the two content shortcuts at the top of Explore. */
+    void exploreTop(LinearLayout b) {
+        EditText e = new EditText(this);
+        e.setHint(T("search_trips"));
+        e.setText(exploreQuery);
+        e.setTextSize(14);
+        e.setSingleLine(true);
+        e.setTextColor(INK);
+        e.setHintTextColor(MUTED);
+        e.setBackground(round(Color.WHITE, 18));
+        e.setPadding(dp(14), dp(10), dp(14), dp(10));
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable s2) { exploreQuery = s2.toString().trim(); fillResults(); }
+            public void beforeTextChanged(CharSequence s2, int a, int c, int d) { }
+            public void onTextChanged(CharSequence s2, int a, int c, int d) { }
+        });
+        b.addView(e, lp(12));
+        Flow chips = new Flow(this, rtl(), dp(6));
+        String[] keys = {"filter_fav", "filter_cheap", "filter_soon", "near_me"};
+        String[] vals = {"fav", "cheap", "soon", "near"};
+        for (int i = 0; i < keys.length; i++) {
+            final String v = vals[i];
+            boolean on = v.equals(exploreFilter);
+            TextView c = chip(T(keys[i]), on ? 0xFFC8A24A : 0x140A1F33, NAVY, 12);
+            tap(c, new Runnable() { public void run() {
+                if ("near".equals(v)) { toggleNearMe(); return; }
+                exploreFilter = exploreFilter.equals(v) ? "" : v;
+                render();
+            } });
+            chips.addView(c);
+        }
+        b.addView(chips, lp(10));
+        LinearLayout row = new LinearLayout(this);
+        Button art = btn(T("articles"), NAVY);
+        art.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "articles"; render(); }
+        });
+        Button fq = btn(T("faq"), 0xFFC8A24A);
+        fq.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "faq"; render(); }
+        });
+        LinearLayout.LayoutParams a1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams a2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        a2.leftMargin = dp(8); a2.rightMargin = dp(8);
+        row.addView(art, a1);
+        row.addView(fq, a2);
+        b.addView(row, lp(12));
+        exploreResults = new LinearLayout(this);
+        exploreResults.setOrientation(LinearLayout.VERTICAL);
+        b.addView(exploreResults);
+        fillResults();
+    }
+
+    void fillResults() {
+        if (exploreResults == null) return;
+        exploreResults.removeAllViews();
+        if (exploreQuery.isEmpty() && exploreFilter.isEmpty()) return;
+        Store.User u = store.session();
+        java.util.List<Store.Trip> hits = new java.util.ArrayList<Store.Trip>();
+        for (Store.Trip t : store.trips()) {
+            if (!tripVisible(t, u)) continue;
+            if (!matches(t)) continue;
+            hits.add(t);
+        }
+        if ("cheap".equals(exploreFilter)) java.util.Collections.sort(hits, new java.util.Comparator<Store.Trip>() {
+            public int compare(Store.Trip a, Store.Trip c) { return Long.compare(a.price, c.price); }
+        });
+        if ("soon".equals(exploreFilter)) java.util.Collections.sort(hits, new java.util.Comparator<Store.Trip>() {
+            public int compare(Store.Trip a, Store.Trip c) { return a.nextStart().compareTo(c.nextStart()); }
+        });
+        if ("near".equals(exploreFilter)) {
+            final double[] me = myLoc();
+            if (me != null) java.util.Collections.sort(hits, new java.util.Comparator<Store.Trip>() {
+                public int compare(Store.Trip a, Store.Trip c) {
+                    double[] da = Extras.destOf(a), dc = Extras.destOf(c);
+                    return Double.compare(Extras.km(me[0], me[1], da[0], da[1]),
+                            Extras.km(me[0], me[1], dc[0], dc[1]));
+                }
+            });
+            for (Store.Trip t : hits) {
+                exploreResults.addView(tripCardH(t), lp(10));
+                String kml = Extras.kmLine(this, t, me);
+                if (!kml.isEmpty()) exploreResults.addView(tv(kml, 11, MUTED, false), lp(2));
+            }
+        } else {
+            for (Store.Trip t : hits) exploreResults.addView(tripCardH(t), lp(10));
+        }
+        if (hits.isEmpty()) exploreResults.addView(tv(T("no_results"), 13, MUTED, false), lp(10));
+    }
+
+    boolean matches(Store.Trip t) {
+        if ("fav".equals(exploreFilter) && !Extras.isFav(this, t.id)) return false;
+        if (exploreQuery.isEmpty()) return true;
+        String q = exploreQuery.toLowerCase();
+        if (t.title(li).toLowerCase().contains(q)) return true;
+        if (t.desc(li).toLowerCase().contains(q)) return true;
+        return T(Store.catKey(Store.catOf(t))).toLowerCase().contains(q);
+    }
+
+    // ---------- build 18 part 2: compare, support, near me ----------
+
+    void openCompare(String a, String b) { cmpA = a; cmpB = b; screen = "compare"; render(); }
+
+    void compareScreen(LinearLayout b) {
+        tabWordmark(b);
+        tabTitle(b, T("compare"));
+        Store.Trip a = store.trip(cmpA), c = store.trip(cmpB);
+        if (a == null || c == null) { b.addView(tv(T("no_results"), 13, MUTED, false), lp(10)); return; }
+        Extras.compare(this, b, a, c);
+        Button again = btn(T("compare_pick"), NAVY);
+        again.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Extras.comparePicker(MainActivity.this, store.trip(cmpA)); }
+        });
+        b.addView(again, lp(14));
+    }
+
+    void supportScreen(LinearLayout b) {
+        tabWordmark(b);
+        tabTitle(b, T("support_chat"));
+        Extras.support(this, b);
+    }
+
+    /** Live support thread, one per user. Only used once its rules are deployed. */
+    void supportChat(LinearLayout b) {
+        b.addView(tv(T("support_soon"), 13, MUTED, false), lp(10));
+    }
+
+    /** The phone's last known position, or null when it has none or the permission is off. */
+    double[] myLoc() {
+        try {
+            if (checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION")
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) return null;
+            android.location.LocationManager lm =
+                    (android.location.LocationManager) getSystemService(android.content.Context.LOCATION_SERVICE);
+            if (lm == null) return null;
+            android.location.Location best = null;
+            String[] ps = {android.location.LocationManager.GPS_PROVIDER,
+                    android.location.LocationManager.NETWORK_PROVIDER};
+            for (String p : ps) {
+                android.location.Location l = lm.getLastKnownLocation(p);
+                if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+            }
+            if (best == null) return null;
+            return new double[]{best.getLatitude(), best.getLongitude()};
+        } catch (Exception e) { return null; }
+    }
+
+    void toggleNearMe() {
+        if (myLoc() == null) {
+            requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, 78);
+            toast(T("near_ask"));
+            return;
+        }
+        exploreFilter = "near".equals(exploreFilter) ? "" : "near";
+        render();
+    }
+
     void tripScreen(LinearLayout b) {
+
         final Store.Trip t = store.trip(curTrip);
         if (t == null) { go("home"); return; }
         Store.User u = store.session();
@@ -3482,6 +3732,17 @@ public class MainActivity extends Activity {
             hero.addView(backChip, bc);
             tap(backChip, new Runnable() { public void run() { go("home"); } });
         }
+        Extras.seatsBadge(this, hero, t);
+        if (cu) {
+            final TextView favChip = chip(Extras.isFav(this, t.id) ? "\u2665" : "\u2661",
+                    0xCCFFFFFF, CORAL, 18);
+            FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
+            fp.topMargin = dp(10); fp.leftMargin = dp(10); fp.rightMargin = dp(10);
+            hero.addView(favChip, fp);
+            tap(favChip, new Runnable() { public void run() { Extras.toggleFav(MainActivity.this, t.id); } });
+        }
         b.addView(hero, cu ? lp(12) : new LinearLayout.LayoutParams(-1, -2));
         enter(hero, 0);
 
@@ -3505,10 +3766,24 @@ public class MainActivity extends Activity {
         about.setAllCaps(true);
         about.setGravity(ga);
         b.addView(about, lp(18));
-        TextView body = tv(t.desc(li), 15, INK, false);
+        String longDesc = TripContent.desc(t.id, li);
+        if (longDesc == null || longDesc.trim().isEmpty()) longDesc = t.desc(li);
+        final TextView body = tv(longDesc, 15, INK, false);
         body.setGravity(ga);
         body.setLineSpacing(0, 0.95f);
+        body.setMaxLines(6);
+        body.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(body, lp(6));
+        final TextView moreBtn = tv(T("read_more"), 13, CORAL, true);
+        moreBtn.setGravity(ga);
+        moreBtn.setPadding(0, dp(6), 0, dp(6));
+        moreBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            boolean closed = body.getMaxLines() != Integer.MAX_VALUE;
+            body.setMaxLines(closed ? Integer.MAX_VALUE : 6);
+            body.setEllipsize(closed ? null : android.text.TextUtils.TruncateAt.END);
+            moreBtn.setText(closed ? T("read_less") : T("read_more"));
+        } });
+        b.addView(moreBtn);
 
         
 
@@ -3532,6 +3807,11 @@ public class MainActivity extends Activity {
             info.addView(row, lp(8));
         }
         b.addView(info, lp(16));
+        Extras.itinerary(this, b, t);
+        Extras.gallery(this, b, t);
+        Extras.packing(this, b, t);
+        Extras.mapButton(this, b, t);
+        Extras.guideCard(this, b, t);
 
         LinearLayout bookingCard = (LinearLayout) card(16);
         bookingCard.setElevation(dp(3));
@@ -3540,6 +3820,8 @@ public class MainActivity extends Activity {
         LinearLayout priceCol = new LinearLayout(this);
         priceCol.setOrientation(LinearLayout.VERTICAL);
         priceCol.addView(tv(money(t.price), 22, NAVY, true));
+        String egpLine = Extras.egpLine(this, t.price);
+        if (!egpLine.isEmpty()) priceCol.addView(tv(egpLine, 12, MUTED, true), lp(2));
         priceCol.addView(tv(T("per_person") + " \u00B7 " + T("pay_cash"), 12, MUTED, false), lp(1));
         List<Store.Departure> tDeps = store.departures(t.id);
         Store.Departure tNext = tDeps.isEmpty() ? null : tDeps.get(0);
@@ -3558,6 +3840,9 @@ public class MainActivity extends Activity {
         bookingCard.addView(priceRow);
 
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
+            TextView pol = tv(T("cancel_policy"), 12, MUTED, false);
+            pol.setLineSpacing(0, 0.9f);
+            bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
             Button book = btn(open ? T("book") : T("no_seats"), open ? CORAL : MUTED);
             book.setOnClickListener(new View.OnClickListener() {
@@ -3610,7 +3895,18 @@ public class MainActivity extends Activity {
             }
         });
         b.addView(sh, lp(10));
+        b.addView(Extras.shareButton(this, t), lp(10));
+        Button cmp = btn(T("compare"), 0xFFC8A24A);
+        cmp.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Extras.comparePicker(MainActivity.this, t); }
+        });
+        b.addView(cmp, lp(10));
         reviewsBlock(b, t, u);
+        Button faqBtn = btn(T("faq"), NAVY);
+        faqBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "faq"; render(); }
+        });
+        b.addView(faqBtn, lp(12));
     }
 
 
@@ -3761,6 +4057,14 @@ public class MainActivity extends Activity {
     }
 
     /** The booking screen: the same cream header as Home and the trip page, then the four steps. */
+    /** Discount code entry. Stays unused until the coupons rules are deployed and Extras.COUPON_ON is flipped. */
+    String couponCode = "";
+    void applyCoupon(String code) {
+        if (code == null || code.isEmpty()) { toast(T("coupon_bad")); return; }
+        couponCode = code;
+        toast(T("coupon_bad"));
+    }
+
     void bookScreen(LinearLayout b) {
         final Store.Trip t = store.trip(curTrip);
         if (t == null) { go("home"); return; }
@@ -4039,6 +4343,7 @@ public class MainActivity extends Activity {
         final List<Store.Departure> deps = store.departures(t.id);
         chosenSlot = firstOpenStart(t.id);
         f.addView(tv(t.title(li), 18, NAVY, true));
+        Extras.couponBlock(this, f);
         f.addView(tv(money(t.price) + "  \u00b7  " + T("per_person") + "  \u00b7  " + T("pay_cash"),
                 12, MUTED, false), lp(4));
         f.addView(tv(T("pick_dep"), 13, INK, true), lp(14));
@@ -4556,6 +4861,88 @@ public class MainActivity extends Activity {
     }
 
     /** The booking cards under the admin search and filters; rebuilt in place on every keystroke. */
+    // ---------- build 18: book again, change the number of people, ask for a review after the trip ----------
+
+    /** One tap from an old booking back into the booking screen, on the same day when it is still open. */
+    void rebook(Store.Booking k) {
+        Store.Trip t = store.trip(k.tripId);
+        if (t == null) return;
+        openBooking(t);
+        String day = k.date != null && k.date.length() >= 10 ? k.date.substring(0, 10) : "";
+        String tm = k.date != null && k.date.length() > 11 ? k.date.substring(11).trim() : "";
+        java.util.LinkedHashMap<String, List<String>> days = bkDays(t);
+        if (days.containsKey(day)) { bkDate = day; bkTime = tm; }
+        if (k.seats > 0) bkSeats = k.seats;
+        render();
+    }
+
+    /** Changing the head count is a cancel plus a fresh booking: the seat counter and the rules stay as they are. */
+    void changePeople(final Store.Booking k) {
+        final int[] n = {Math.max(1, k.seats)};
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("change_people"), 17, NAVY, true));
+        TextView note = tv(T("change_people_note"), 13, MUTED, false);
+        note.setLineSpacing(0, 0.95f);
+        f.addView(note, lp(6));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView val = tv("" + n[0], 20, INK, true);
+        val.setGravity(Gravity.CENTER);
+        Button minus = btn("\u2212", MUTED);
+        minus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            n[0] = Math.max(1, n[0] - 1);
+            val.setText("" + n[0]);
+        } });
+        Button plus = btn("+", NAVY);
+        plus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            n[0] = Math.min(12, n[0] + 1);
+            val.setText("" + n[0]);
+        } });
+        row.addView(minus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(val, new LinearLayout.LayoutParams(dp(60), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(plus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        f.addView(row, lp(12));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("cancel_and_rebook"), RED, T("keep_booking"), new Runnable() {
+            public void run() {
+                dlg.dismiss();
+                if (busy) return;
+                busy = true;
+                CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
+                    public void ok(Void x) {
+                        busy = false;
+                        toast(T("cancel_done"));
+                        Store.Trip t = store.trip(k.tripId);
+                        if (t != null) {
+                            openBooking(t);
+                            bkSeats = n[0];
+                            render();
+                        }
+                    }
+                    public void fail(Exception e) { busy = false; showError(e); }
+                };
+                store.cancel(k.id, d);
+            }
+        }, dlg));
+        dlg.show();
+    }
+
+    boolean tripEnded(Store.Booking k) {
+        String now = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
+                .format(new java.util.Date());
+        String end = k.endsAt == null || k.endsAt.isEmpty() ? k.date : k.endsAt;
+        return end != null && end.length() >= 10 && end.compareTo(now) < 0;
+    }
+
+    boolean reviewed(String tripId) {
+        Store.User u = store.session();
+        if (u == null || u.uid.isEmpty()) return true;
+        for (Store.Review r : store.reviews(tripId, false)) if (u.uid.equals(r.uid)) return true;
+        return false;
+    }
+
     void fillBookingCards(LinearLayout b, final boolean staff) {
         b.removeAllViews();
         List<Store.Booking> scoped = store.bookings();
@@ -4571,6 +4958,7 @@ public class MainActivity extends Activity {
             for (Store.Booking b2 : scoped) if ("confirmed".equals(b2.status)) live.add(b2);
             scoped = live;
         }
+        if (!staff && sp.getBoolean("reminders", true)) Reminder.sync(this, scoped);
         if (scoped.isEmpty()) {
             b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"), T("no_bookings_sub"),
                     T("nav_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));
@@ -4638,6 +5026,24 @@ public class MainActivity extends Activity {
                 cp.leftMargin = dp(8);
                 row.addView(cx, cp);
                 c.addView(row, lp(8));
+                Button again = btn(T("rebook"), GREENOK);
+                again.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { rebook(k); }
+                });
+                c.addView(again, lp(8));
+                Button chg = btn(T("change_people"), MUTED);
+                chg.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { changePeople(k); }
+                });
+                c.addView(chg, lp(8));
+                Store.Trip rt = store.trip(k.tripId);
+                if (rt != null && tripEnded(k) && !reviewed(k.tripId)) {
+                    Button rv = btn(T("review_prompt"), 0xFFC8A24A);
+                    rv.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { reviewDialog(rt); }
+                    });
+                    c.addView(rv, lp(8));
+                }
             }
             if (staff && "confirmed".equals(k.status)) {
                 Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
