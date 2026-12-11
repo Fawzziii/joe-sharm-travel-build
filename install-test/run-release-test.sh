@@ -441,14 +441,27 @@ tap_text "Account"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-account.png"
 # the two legal pages the app carries, reached from the About card at the bottom of this screen.
 # No back key: that leaves the app. Scroll to the card, tap, screenshot, then return through the nav.
-for n in 1 2 3 4 5 6; do adb shell input swipe 160 900 160 260 400; sleep 1; done
+# scroll_back_to_about: leave the legal page, go to Account, scroll to the About card and
+# report whether a link with the given label is on screen. Returns 1 if it never appears.
+scroll_back_to_about() {
+  want="$1"
+  for attempt in 1 2 3; do
+    tap_text "Account"; sleep 5
+    for n in 1 2 3 4 5 6 7 8; do adb shell input swipe 160 900 160 260 400; sleep 1; done
+    adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1
+    adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1
+    if grep -q "text=\"$want\"" /tmp/u.xml; then return 0; fi
+    echo "retry: $want not on screen (attempt $attempt)"
+  done
+  return 1
+}
+for n in 1 2 3 4 5 6 7 8; do adb shell input swipe 160 900 160 260 400; sleep 1; done
 tap_text "Privacy"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-privacy.png"
-tap_text "Account"; sleep 3
-for n in 1 2 3 4 5 6; do adb shell input swipe 160 900 160 260 400; sleep 1; done
+scroll_back_to_about "Terms"
 tap_text "Terms"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-terms.png"
-tap_text "Account"; sleep 3
+tap_text "Account"; sleep 4
 tap_text "My Bookings"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-bookings.png"
 adb shell am force-stop $PKG; sleep 1
