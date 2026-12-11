@@ -1,0 +1,70 @@
+install exit: 0
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'Skip' at: []
+tap 'Account' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign out' at: []
+tap '=Sign in' at: []
+tap 'Email' at: []
+tap 'Password' at: []
+tap '=Sign in' at: []
+tap 'Skip' at: []
+tap 'Skip' at: []
+-- signed in as admin, restarting in Arabic
+Starting: Intent { cmp=com.joesharmtravel.app/com.joesharm.travel.MainActivity (has extras) }
+tap 'تخطي' at: []
+tap 'تخطي' at: []
+shot a1-profile-top.png
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+tap 'إشعار جماعي' at: []
+shot a2-broadcast-card.png
+tap 'رحلة جديدة' at: []
+shot a3-broadcast-filled.png
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+tap 'حركة الفلوس' at: []
+shot a4-money-card.png
+tap 'افتح السجل' at: []
+shot a5-money-log.png
+tap 'إغلاق' at: []
+shot a6-reviews.png
+tap 'رد' at: []
+shot a7-review-reply.png
+tap 'إغلاق' at: []
+shot a8-bookings.png
+tap 'استلام' at: []
+shot a9-collect-sheet.png
+tap 'تحويل لتاريخ تاني' at: []
+shot a10-move-booking.png
+done
+total 52304
+-rw-r--r-- 1 runner runner 52657935 Dec 11 13:17 JoeSharm-Travel-release.apk
+-rw-r--r-- 1 runner runner    80991 Dec 11 13:21 a1-profile-top.png
+-rw-r--r-- 1 runner runner    88462 Dec 11 13:23 a10-move-booking.png
+-rw-r--r-- 1 runner runner    80991 Dec 11 13:22 a2-broadcast-card.png
+-rw-r--r-- 1 runner runner    80991 Dec 11 13:22 a3-broadcast-filled.png
+-rw-r--r-- 1 runner runner    80991 Dec 11 13:23 a4-money-card.png
+-rw-r--r-- 1 runner runner    80991 Dec 11 13:23 a5-money-log.png
+-rw-r--r-- 1 runner runner   104689 Dec 11 13:23 a6-reviews.png
+-rw-r--r-- 1 runner runner   104689 Dec 11 13:23 a7-review-reply.png
+-rw-r--r-- 1 runner runner    88462 Dec 11 13:23 a8-bookings.png
+-rw-r--r-- 1 runner runner    88462 Dec 11 13:23 a9-collect-sheet.png
+-rw-r--r-- 1 runner runner       36 Dec 11 13:19 install.log
+-rw-r--r-- 1 runner runner     1648 Dec 11 13:23 shots-results.txt
