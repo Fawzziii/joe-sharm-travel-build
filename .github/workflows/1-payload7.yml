@@ -1,0 +1,32 @@
+name: payload7
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Apply the payload
+        run: |
+          set -e
+          echo 'H4sIAAAAAAAAA+1Z7VPbRhrP5/wVe/1Q2Vd7sXkxOTO0Y4iT0hCgmLTX6XWYtbS2F0taVbvC0Ez6t9/v2ZUswYSE3Fzn5mbYECztPm/7vD9GZNnGtFBxxOe5iGL57C9YPazB9jZ99nd3es1Petzpbfae9Xe2eoPdwdbO7u6zXn8bP89Y768Q5v4qjBU5Y8+MSKOpvnkQ7nPn/6cri4u5Sg17z1TEglAnHPfMtYq4yLJYhcIqnQbsw/Nym71/zlgqEmkyEUqPcaWlWYg84TYX1zIOAIHtTMVyEi3Z1gDvkZyJIraHOp2puaPBWIPBUXSXkidEIgQONFEpkdrcdm8w2FzaNW3GrmVuQOVQR5L1d5tbJ5CUBX3eH3hCGxtsa7M7VZbdvBgwZZhMilhYnXd1Gt8yXBKiiojplGULnUozZLh2lql0zoBkxVIaZheSjc7esFmuE/bn4B/s7QGzmv2508MTr/iMIcIty6WIPSnihqsNtrvXLwRr6dzR0XEkc9qXYqq617ui3XFS0JmVxq4FJHTIfDnY9hxSXP89A9IrFVtclgUNIkHHvXpe9OIxyY7M/TdqnuJO3h6mNAiEfikTDU+QqVX2luM1VlOZCyuhHCMzQY/+3iRgluuoCMmAbClvveBLmVmm0ooggeUy00bhDqChmXR6iYiRSzyMLA6tkopILGGLXDpS8Esr4hhqw8+aYpFFJIQGmVIIea10YRxJzk6IPpuV6j2LxS2bgLVc2+VEk7AsAZFcwTiAzIQxK51HLFbXkESlwIW6a7k5O9MqteyHyeXL8dvTyzcTJiwTjmVFF0QNMWIzOL6T38ga42w0mcDoGSkLTKvt0fHRaNKpwoNV/k90215ipyhvH5iNGLwi+sSkNQFHmXAEg0yvW0EtXdBm3w1ZwPmGU0olWtBu0jmrbv0AGRK5JBSUeCA0ihXM8QCKu06J07xLA/+LuX5wv3MZS2Hk4zXRVEKJ3C2yWIuIXy3NozXxZtKUKFyIdC6VfYQ+gPgxbTxOE5/iWoWwC56L20w2wvesDsg6iM/lrDCUtqqAWym70AX5r8tOZS7wIYwAbYRaigi3MrQyasY65b5QpCx1oYa8jWgEOT3zYQPIK+Dwj9utmXjupSFeApegSPpqdjtOxTQGf5sX1YFZ5Cpdnkujizyki9VH4D0vRB6RZxgGjb70kXXW2G8FFVS3LGpdistE/SG5vbEBMnANkRcgxPFaGQ5qGXmvWd8tlTIyZaaDPqFH7sL2vDxX/tBQLTp/UWU9XF16W9BpTd0FfGUL1BwqUjcyyUqFMqZmrOWbNU69iz1DVk7gOzm3wiyp4hkU8Vsq6ZZbfaxXMj+EHK02D3VqBdJqKyhlh4d9/TX72ycASZwa+IMD/3i0tddGRole5HoFxayQXudla4lyrvhr9zi+CaVLha01BmNfVfryCvJadbRZKxOkJu31WPurswPsVYeMS7yN8OPsK/ZNk8k7MCAqjQJkEUSuYkBr8GCQtgvhFJ9qipI71uZfVanjQyM9VaXTE3SRUPtH6Nx7SLb/BpvebUsvBrdOLU91JdjeqjhmpyfjijwFnSsq7oAwuENBG7YUc+m8hXbLoulgy1JJfYRhSDVLRLRPJlFdXM7vRSiizv5MXnk3Gu90a5NiNlM3yK3N5N5ouarzbvP8k6G/rqR39VllsSGZoeo/IEqnfsMVBVXQaTHv+qDibCJmktzFtRa8pggY5nMh+ZGFjhDjTBRWd+cydY1O5EmRKYZkf+cPRoa5tL4x8P1MpT8Cff9fUtGdzP5KukaIOnP3XqqNcp0DIqOeuhgikAJGu3BmRtSnYVxEcuRzW50m9x3yHiPveI/+5+Z7KbIJsh5Ogt1BLwn2KAqWvnHdZ4M9x+RYz+ekg/fUuaXgELisIyN0k/5f3e/XAnmmh9iGPqYqhg3ZD+Ja/OQ1wH8an0+OTk8u+5cv9sqG/lHA4Pbh+fNIZjKFa4SqrH4qyWKZQDynfZahZcZVkpabKuZaz5F+ZiqXUzj0sHroTnUy3Nrhm7zn+oF7RD6NC6dZBF+KRA++E/tSTCR1I8gOhAlffpVLSVPKBFGwRGqBEyEWSieJctfHkq+WKSBcyHDJv5SpT1wlx8NcmEV8a1VoXHIZoY8t36jpbcrD2QECx2XwMrf59vZVSdhH8GqhwoWnDa1sXIu4wMeaOeUhfpOgPykorqTZWzcuNIkt0MMbuFxqY5qyqMVxEU+++eUXre/2xZYRlR4+g5nES2WHmGxTA++Uw/4u7/GtpjlDpIVcsB/PmUF7ldIYQ5PWa4fvRxkj82uFYOY0xpTwmcwTZShQOkhYvnXAZ6jN5xRRjfrzxAwRMrfdijwsH8luKcWwP+B9hMhHaJUEbjjSo8vUIjbD5nOfb/1nmN278lC0PUzsI1fC3JqLHF7D142wh1DRcP3Qx736QZlMj+4RvaKcOvS/t3l/i28+BEktTq6nOkbXm6tw2HwmzIBSVlXRsoW22kdQrOfat8/Ozve+/MABa7kST65NX084s6LCIO+56mV9eKFdIOpZMcWZA64bUr2CAQPT8JE2ZxcUOy5opUViiHxfsciLdEljbdkUqcQ3Fakm6lOVClSFmeuraUxuFsNqSAZhnBnXOuEYUe7mzy4GHWkNNdf8OfWo1OnPASfzVuBkIM2MHFDgu0hkDE9p3893wT06Ll8TENLBS5WvwUwebiRoXDcoo0S5WNHw0E11lCmPoo8FqPqK7XF5soxUblq+rSOmkE5ExyqV2ETAp9HIVUxqknOVtNAFcynCBbZiALHut2V1J3kyiEK73CBn2VbwL7seNelYmWMy+j7Lfu39xvZReK/MJflB0ADy5RBA1D+7icVL2vFY37BWSeY7tBcZSgKjMfcqm6MHb8wIngyXN7gSbkKde7mFrDm3C2x9y/q9Xq8NI6LXSBsiIPOnpQDvzo9b2a/939pco+iiwqTSjYGtihfBchjmXP6OBE6jFrzN3rYCtNp5d4TGytJXUG/1H+hcxcZOWW3XqKEneQGHo+S+z7boa+E9f0imqE8GdNJUZzLH7hVahRuuErTBSvMj+jw6dZgtR0OlWWEnFhtJUz8OGXcs4rjdGFjuTyjBoS5oHMEoQCSZ48MCmMFppZJGI/wkW0Kct5hVOIbXFpJm1GG7mz18so1yX9wQY75SkV106AJ8IdV8YWvTpZat1mQA3u9A1tS2/U6uizSqSbC/s2UbE9DiMRiek0dpaNHrlu5OmuRiZb0y+QF6VKSXyKm0tQKXDlu73qdg+cUvZ+PLo5OLy9H56wO45+OAAduUi2wL2ahEINfBLhk6BrP2u7l3OvSBGKTm3+PCrTWbO9uGvxn/QgzG52enx6MLtJId9hDoT6Pjd+O7wJcHR8dHJ+PRec2ZUovXCumVvo0ORYz70PCF7Fzqas3D33NyODoeQyPj0eUILe3o9dHJa5iu536cG9b0lUFala07/uo0337A3Ve5si5R0LcXyAmdMtgrCjJuzHhev6v8weABonv8majm5uD2FbppYWlwaQVXmUSq4am8sWsBy+yXJyC5ynnZ8Tl09/3EGgwgVNoyJGgqR2/pO/uPSlHj8renL8eX43+eHR8dHl08ROnHQrjBYZ/1+O7m7I5c2jx4U+9c7u20sOtE0bqrPUaX0u6cnNI0t73myX6ddRA1+BydekdxpimhyNYdukBNXxsexs7ke06B9xyg/rKBBiBfRGGQcOFHM9Qm+qOMqyhQyAGVcMxn3HfwmCPHvmD5wcmcomu5X3hBGOt//feop/W0ntbTelpP62k9raf1tJ7WX7f+DeSej14AKAAA' | base64 -d > /tmp/payload.tgz
+          tar xzf /tmp/payload.tgz -C .
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/build.gradle
+          git commit -m "release 1.16 (versionCode 17)"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+      - name: Dispatch the release build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 5
+          gh workflow run release-build.yml --ref main
