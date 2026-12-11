@@ -769,6 +769,7 @@ public class MainActivity extends Activity {
         gb.setCornerRadius(dp(19));
         globe.setBackground(gb);
         globe.setPadding(dp(9), dp(9), dp(9), dp(9));
+        globe.setContentDescription(T("set_lang"));
         globe.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { showLangMenu(v); }
         });
@@ -4033,6 +4034,7 @@ public class MainActivity extends Activity {
         if (cu) {
             final TextView favChip = chip(Extras.isFav(this, t.id) ? "\u2665" : "\u2661",
                     0xCCFFFFFF, CORAL, 18);
+            favChip.setContentDescription(T("fav"));
             FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
