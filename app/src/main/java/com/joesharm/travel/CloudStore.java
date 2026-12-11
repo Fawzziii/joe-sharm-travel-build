@@ -668,6 +668,15 @@ final class CloudStore {
             return (Void)null;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /** Admin: fix the pickup point on a live booking. Only this one field may change. */
+    void updatePickup(String id,String pickup,final Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String v=pickup==null?"":pickup.trim();
+        if(v.isEmpty()){done.fail(new IllegalStateException("Enter the pickup point."));return;}
+        if(v.length()>200)v=v.substring(0,200);
+        db.collection("bookings").document(id).update("pickup",v)
+          .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+    }
     void cancel(String id,Done<Void> done){
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
@@ -773,6 +782,47 @@ final class CloudStore {
         m.put("amount",amount);
         db.collection("activity").add(m);
     }
+    /** The support thread of one account, oldest first. A user reads their own; an admin reads any. */
+    void loadSupport(String uid,final Done<List<Map<String,Object>>> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        db.collection("support").document(who).collection("messages")
+          .orderBy("ts",Query.Direction.ASCENDING).limit(200).get(Source.SERVER)
+          .addOnSuccessListener(qs->{
+              List<Map<String,Object>> out=new ArrayList<>();
+              for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              done.ok(out);
+          }).addOnFailureListener(done::fail);
+    }
+    /** Writes one message into a thread. The rules allow the owner and an admin, nothing else. */
+    void sendSupport(String uid,String text,final Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        String body=text==null?"":text.trim();
+        if(body.isEmpty()){done.fail(new IllegalStateException("Type your message first."));return;}
+        if(body.length()>2000)body=body.substring(0,2000);
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        Map<String,Object> m=new HashMap<>();
+        m.put("from",isAdmin()?"admin":"user");
+        m.put("text",body);
+        m.put("ts",System.currentTimeMillis());
+        m.put("name",me.name==null?"":me.name);
+        db.collection("support").document(who).collection("messages").add(m)
+          .addOnSuccessListener(r->done.ok(null)).addOnFailureListener(done::fail);
+    }
+    /** Admin: the accounts that have written to support, newest thread first. */
+    void loadSupportThreads(final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("support").get(Source.SERVER).addOnSuccessListener(qs->{
+            List<Map<String,Object>> out=new ArrayList<>();
+            for(DocumentSnapshot d:qs.getDocuments()){
+                Map<String,Object> m=new HashMap<>();
+                m.put("uid",d.getId());
+                out.add(m);
+            }
+            done.ok(out);
+        }).addOnFailureListener(done::fail);
+    }
+
     /** The newest activity lines, for the admin log screen. */
     void loadActivity(int limit,final Done<List<Map<String,Object>>> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}

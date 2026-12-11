@@ -1829,6 +1829,36 @@ public class MainActivity extends Activity {
     }
 
     /** Cancel confirm sheet: only a tap on Cancel booking cancels, and the seats go back. */
+    /** Admin: the tourist typed the wrong hotel, so the desk fixes the pickup point on the booking. */
+    void pickupDialog(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("edit_pickup"), 17, NAVY, true));
+        f.addView(tv(T("edit_pickup_note"), 12, MUTED, false), lp(6));
+        final EditText field = field(T("pickup_hint"), false);
+        field.setText(k.pickup);
+        f.addView(field, lp(10));
+        final Dialog dlg = sheet(f);
+        Button save = btn(T("save_changes"), TEAL);
+        save.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String pv = field.getText().toString().trim();
+                if (pv.isEmpty()) { toast(T("pickup_hint")); return; }
+                save.setEnabled(false);
+                store.cloud.updatePickup(k.id, pv, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { dlg.dismiss(); toast(T("saved")); render(); }
+                    public void fail(Exception e) { save.setEnabled(true); showError(e); }
+                });
+            }
+        });
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.setMargins(0, dp(10), 0, dp(18));
+        f.addView(save, sp);
+        dlg.show();
+    }
+
     void confirmCancelBooking(final Store.Booking k, final boolean byAdmin) {
         if (busy) return;
         Store.Trip bt = store.trip(k.tripId);
@@ -2281,6 +2311,7 @@ public class MainActivity extends Activity {
             contactBlock(cs, "guide", "");
             b.addView(cs, lp(10));
         }
+        if (adminUi()) AdminExtra.supportInbox(this, b);
         if (adminUi()) contactsEditor(b);
         securityCard(b);
         aboutCard(b);
@@ -3694,8 +3725,14 @@ public class MainActivity extends Activity {
         nm.setMaxLines(1);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         body.addView(nm);
-        body.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f (%d)",
-                store.avgRating(t.id), store.reviewCount(t.id)), 11, 0xFFF0A22E, true), lp(3));
+        // A trip with no reviews has no rating yet; printing 0.0 makes a new trip look badly rated.
+        int rvc = store.reviewCount(t.id);
+        if (rvc > 0) {
+            body.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f (%d)",
+                    store.avgRating(t.id), rvc), 11, 0xFFF0A22E, true), lp(3));
+        } else {
+            body.addView(tv(T("new_trip"), 11, MUTED, false), lp(3));
+        }
         body.addView(tv(money(t.price), 12, TEAL, true), lp(3));
         c.addView(body);
         tap(c, new Runnable() {
@@ -3960,8 +3997,78 @@ public class MainActivity extends Activity {
     }
 
     /** Live support thread, one per user. Only used once its rules are deployed. */
+    /** Which thread the support screen is showing: empty means the signed-in account's own. */
+    String supportUid = "";
+    List<java.util.Map<String, Object>> supportMsgs = null;
+    boolean supportLoading = false;
+
+    void openSupport(String uid) {
+        supportUid = uid == null ? "" : uid;
+        supportMsgs = null;
+        screen = "support";
+        render();
+    }
+
+    void loadSupportNow() {
+        if (supportLoading || store.cloud == null) return;
+        supportLoading = true;
+        store.cloud.loadSupport(supportUid, new CloudStore.Done<List<java.util.Map<String, Object>>>() {
+            public void ok(List<java.util.Map<String, Object>> v) { supportLoading = false; supportMsgs = v; render(); }
+            public void fail(Exception e) { supportLoading = false; supportMsgs = new ArrayList<java.util.Map<String, Object>>(); render(); }
+        });
+    }
+
     void supportChat(LinearLayout b) {
-        b.addView(tv(T("support_soon"), 13, MUTED, false), lp(10));
+        if (store.session() == null) { b.addView(tv(T("auth_need"), 13, MUTED, false), lp(10)); return; }
+        if (supportMsgs == null) {
+            b.addView(tv(T("loading_now"), 13, MUTED, false), lp(10));
+            loadSupportNow();
+            return;
+        }
+        LinearLayout card = whiteCard(12);
+        if (supportMsgs.isEmpty()) {
+            card.addView(tv(T("support_empty"), 13, MUTED, false));
+        } else {
+            for (java.util.Map<String, Object> m : supportMsgs) {
+                String from = String.valueOf(m.get("from"));
+                String text = String.valueOf(m.get("text"));
+                boolean mine = "admin".equals(from) == adminUi();
+                TextView line = tv(text, 14, mine ? 0xFFFFFFFF : INK, false);
+                line.setPadding(dp(12), dp(9), dp(12), dp(9));
+                line.setBackground(round(mine ? TEAL : 0xFFF3ECDC, 14));
+                LinearLayout row = new LinearLayout(this);
+                row.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                row.addView(line, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                card.addView(row, lp(6));
+            }
+        }
+        b.addView(card, lp(10));
+
+        final EditText input = field(T("support_hint"), false);
+        input.setSingleLine(false);
+        input.setMinLines(2);
+        b.addView(input, lp(8));
+        Button send = btn(T("support_send"), TEAL);
+        send.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String text = input.getText().toString().trim();
+                if (text.isEmpty()) { toast(T("support_hint")); return; }
+                send.setEnabled(false);
+                store.cloud.sendSupport(supportUid, text, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { input.setText(""); supportMsgs = null; render(); }
+                    public void fail(Exception e) { send.setEnabled(true); showError(e); }
+                });
+            }
+        });
+        b.addView(send, lp(10));
+
+        if (!adminUi()) {
+            TextView or = tv(T("support_or"), 12, MUTED, false);
+            or.setGravity(Gravity.CENTER);
+            b.addView(or, lp(8));
+            contactBlock(b, "support", "");
+        }
     }
 
     /** The phone's last known position, or null when it has none or the permission is off. */
@@ -5090,6 +5197,11 @@ public class MainActivity extends Activity {
                 });
                 f.addView(col, lp(10));
             }
+            Button ep = btn(T("edit_pickup"), TEAL);
+            ep.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
+            });
+            f.addView(ep, lp(8));
             Button cx = btn(T("cancel_book"), RED);
             cx.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }

@@ -183,6 +183,47 @@ class AdminExtra {
         b.addView(c, m.lp(10));
     }
 
+    /** Admin: every account that wrote to support, one tap from its thread. */
+    static void supportInbox(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("support_inbox"), 14, MainActivity.INK, true));
+        Button open = m.btn(m.T("support_inbox"), MainActivity.NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                m.store.cloud.loadSupportThreads(new CloudStore.Done<List<Map<String, Object>>>() {
+                    public void ok(List<Map<String, Object>> threads) { showThreads(m, threads); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        c.addView(open, m.lp(10));
+        b.addView(c, m.lp(10));
+    }
+
+    static void showThreads(final MainActivity m, List<Map<String, Object>> threads) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
+        f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
+        if (threads.isEmpty()) f.addView(m.tv(m.T("support_empty"), 13, MainActivity.MUTED, false), m.lp(10));
+        for (Map<String, Object> t : threads) {
+            final String uid = String.valueOf(t.get("uid"));
+            TextView row = m.tv(uid, 13, MainActivity.INK, false);
+            row.setPadding(0, m.dp(12), 0, m.dp(12));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlgCloseAndOpen(m, uid); }
+            });
+            f.addView(row, m.lp(2));
+        }
+        m.sheet(f).show();
+    }
+
+    static void dlgCloseAndOpen(MainActivity m, String uid) { m.openSupport(uid); }
+
     /** The list: name, how many bookings, how much they paid, and whether the account is blocked. */
     static void showUsers(final MainActivity m, final List<Store.User> users) {
         LinearLayout f = new LinearLayout(m);
