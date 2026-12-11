@@ -12,6 +12,7 @@ import android.widget.TextView;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 
 /** Admin side of build 18: the today panel and the bookings export. */
@@ -241,5 +242,63 @@ class AdminExtra {
         ScrollView sc = new ScrollView(m);
         sc.addView(f);
         m.sheet(sc).show();
+    }
+
+    /** The admin activity log: who did what, newest first. */
+    static void activityCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("activity_log"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("activity_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        Button open = m.btn(m.T("activity_log"), MainActivity.NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                m.store.cloud.loadActivity(60, new CloudStore.Done<List<Map<String, Object>>>() {
+                    public void ok(List<Map<String, Object>> rows) { showActivity(m, rows); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        c.addView(open, m.lp(10));
+        b.addView(c, m.lp(10));
+    }
+
+    static void showActivity(final MainActivity m, final List<Map<String, Object>> rows) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+        f.addView(m.tv(m.T("activity_log"), 17, MainActivity.NAVY, true));
+        if (rows.isEmpty()) f.addView(m.tv(m.T("no_activity"), 13, MainActivity.MUTED, false), m.lp(10));
+        for (Map<String, Object> r : rows) {
+            String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
+            String ref = r.get("ref") == null ? "" : String.valueOf(r.get("ref"));
+            Object tsObj = r.get("ts");
+            long ts = tsObj instanceof Number ? ((Number) tsObj).longValue() : 0L;
+            String who = r.get("email") == null ? "" : String.valueOf(r.get("email"));
+            LinearLayout row = new LinearLayout(m);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(0, m.dp(7), 0, m.dp(7));
+            row.addView(m.tv(activityLabel(m, action) + (ref.isEmpty() ? "" : "  \u00B7  " + ref), 13, MainActivity.INK, true));
+            row.addView(m.tv((ts > 0 ? Dates.ts(ts, MainActivity.LN[m.li]) : "") + (who.isEmpty() ? "" : "  \u00B7  " + who),
+                    11, MainActivity.MUTED, false), m.lp(2));
+            f.addView(row);
+        }
+        ScrollView sc = new ScrollView(m);
+        sc.addView(f);
+        m.sheet(sc).show();
+    }
+
+    /** Plain words for the log codes, in the app language. */
+    static String activityLabel(MainActivity m, String action) {
+        if ("trip_created".equals(action)) return m.T("act_trip_created");
+        if ("trip_saved".equals(action)) return m.T("act_trip_saved");
+        if ("departure_done".equals(action)) return m.T("act_dep_done");
+        if ("departure_moved".equals(action)) return m.T("act_dep_moved");
+        if ("user_blocked".equals(action)) return m.T("act_user_blocked");
+        if ("user_unblocked".equals(action)) return m.T("act_user_unblocked");
+        return action;
     }
 }

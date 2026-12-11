@@ -434,7 +434,7 @@ final class CloudStore {
         doc.put("updatedAt", System.currentTimeMillis());
         doc.put("changed", changed);
         db.collection("trips").document(t.id).set(doc)
-            .addOnSuccessListener(v -> generateDepartures(t, done))
+            .addOnSuccessListener(v -> {logActivity(isNew?"trip_created":"trip_saved",t.id,t.price);generateDepartures(t, done);})
             .addOnFailureListener(done::fail);
     }
 
@@ -698,6 +698,29 @@ final class CloudStore {
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /** One line in the admin activity log. Fire and forget: a failed log never blocks the action. */
+    void logActivity(String action,String ref,long amount){
+        if(me==null||!isAdmin())return;
+        Map<String,Object> m=new HashMap<>();
+        m.put("ts",System.currentTimeMillis());
+        m.put("uid",me.uid==null?"":me.uid);
+        m.put("email",me.email==null?"":me.email);
+        m.put("action",action==null?"":action);
+        m.put("ref",ref==null?"":ref);
+        m.put("amount",amount);
+        db.collection("activity").add(m);
+    }
+    /** The newest activity lines, for the admin log screen. */
+    void loadActivity(int limit,final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("activity").orderBy("ts",com.google.firebase.firestore.Query.Direction.DESCENDING).limit(limit).get(Source.SERVER)
+          .addOnSuccessListener(qs->{
+              List<Map<String,Object>> out=new ArrayList<>();
+              for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              done.ok(out);
+          }).addOnFailureListener(done::fail);
+    }
+
     /** Admin: every profile that ever signed in, with the block flag the rules read. */
     void loadUsers(final Done<List<Store.User>> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
@@ -718,14 +741,14 @@ final class CloudStore {
     void setBlocked(String uid,boolean blocked,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         db.collection("profiles").document(uid).update("blocked",blocked)
-          .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+          .addOnSuccessListener(v->{logActivity(blocked?"user_blocked":"user_unblocked",uid,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
     /** Marks one departure as run, so every booking on it can show "this trip ran". */
     void completeDeparture(String tripId,String start,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         db.collection("trips").document(tripId).collection("dates").document(start)
           .update("done",true,"doneAt",System.currentTimeMillis())
-          .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+          .addOnSuccessListener(v->{logActivity("departure_done",tripId+" "+start,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
     /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
     void moveDeparture(String tripId,String oldStart,final String newStart,Done<Void> done){
@@ -747,7 +770,7 @@ final class CloudStore {
             tx.set(to,m);
             tx.delete(from);
             return (Void)null;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v->{logActivity("departure_moved",tripId+" "+oldStart+" -> "+newStart,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
