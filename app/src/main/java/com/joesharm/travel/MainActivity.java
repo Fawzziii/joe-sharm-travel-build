@@ -1869,6 +1869,10 @@ public class MainActivity extends Activity {
             st.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { departuresDialog(t); }
             });
+            TextView cp = actionPill(T("duplicate"), 0xFF2F6F8F);
+            cp.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { duplicateTrip(t); }
+            });
             TextView del = actionPill(T("delete"), RED);
             del.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmDeleteTrip(t); }
@@ -1876,6 +1880,7 @@ public class MainActivity extends Activity {
             acts.addView(ed);
             acts.addView(hd, lp(6));
             acts.addView(st, lp(6));
+            acts.addView(cp, lp(6));
             acts.addView(del, lp(6));
             c.addView(acts);
             if (rtl()) {
@@ -1896,6 +1901,34 @@ public class MainActivity extends Activity {
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"),
                 T("tagline"), null, null), lp(10));
+    }
+
+    /** One tap copy of a trip: same content, photos, guide and pickup points, no bookings. */
+    void duplicateTrip(final Store.Trip t) {
+        new android.app.AlertDialog.Builder(this)
+                .setMessage(T("duplicate") + " \u00B7 " + t.title(li))
+                .setPositiveButton(T("duplicate"), new android.content.DialogInterface.OnClickListener() {
+                    public void onClick(android.content.DialogInterface di, int w) {
+                        if (busy) return;
+                        busy = true;
+                        Store.Trip n;
+                        try {
+                            org.json.JSONObject o = t.j();
+                            o.put("id", "");
+                            n = Store.Trip.from(o);
+                        } catch (Exception e) { busy = false; showError(e); return; }
+                        n.tEn = t.tEn + " (copy)";
+                        n.tRu = t.tRu + " (\u043a\u043e\u043f\u0438\u044f)";
+                        n.tIt = t.tIt + " (copia)";
+                        n.tAr = t.tAr + " (\u0646\u0633\u062e\u0629)";
+                        n.active = false;
+                        store.cloud.saveTrip(n, true, new CloudStore.Done<Void>() {
+                            public void ok(Void x) { busy = false; toast(T("trip_copied")); render(); }
+                            public void fail(Exception e) { busy = false; showError(e); }
+                        });
+                    }
+                })
+                .setNegativeButton(T("cancel"), null).show();
     }
 
     /** Admin: mark one departure as run, or move it to a new time. Seats sold travel with a move. */

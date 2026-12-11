@@ -452,6 +452,8 @@ public class Strings {
         P("trip_bookings", "Bookings for this trip", "Брони этой поездки", "Prenotazioni di questa gita", "حجوزات الرحلة");
         P("departures", "Departures", "Выезды", "Partenze", "المواعيد");
         P("dep_note", "Seats are counted per departure", "Места считаются по каждому выезду", "I posti sono per partenza", "المقاعد محسوبة لكل موعد لوحده");
+        P("duplicate", "Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e\u0629");
+        P("trip_copied", "Trip copied as a hidden draft", "\u041f\u043e\u0435\u0437\u0434\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430", "Gita copiata", "\u0627\u062a\u0646\u0633\u062e\u062a \u0643\u0645\u0633\u0648\u062f\u0629 \u0645\u062e\u0641\u064a\u0629");
         P("trip_status", "Dates", "\u0414\u0430\u0442\u044b", "Date", "\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f");
         P("trip_status_note", "Complete a date when the trip ran, or postpone it to a new time.", "\u041e\u0442\u043c\u0435\u0442\u044c\u0442\u0435 \u0432\u044b\u0435\u0437\u0434 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u044b\u043c \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u043d\u0435\u0441\u0438\u0442\u0435 \u0435\u0433\u043e.", "Segna una data come fatta o spostala.", "\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0648\u0639\u062f \u0643\u0645\u0646\u062a\u0647\u064a \u0644\u0645\u0627 \u0627\u0644\u0631\u062d\u0644\u0629 \u062a\u062a\u0639\u0645\u0644\u060c \u0623\u0648 \u0623\u062c\u0651\u0644\u0647 \u0644\u0645\u0648\u0639\u062f \u062c\u062f\u064a\u062f.");
         P("dep_complete", "Done", "\u0412\u044b\u043f\u043e\u043b\u043d\u0435\u043d", "Fatta", "\u0627\u062a\u0639\u0645\u0644\u062a");
