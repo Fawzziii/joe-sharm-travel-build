@@ -1060,7 +1060,9 @@ public class MainActivity extends Activity {
         final TextView nameErr = tv(L4("Please enter your first and last name.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0438 \u0444\u0430\u043c\u0438\u043b\u0438\u044e.", "Inserisci nome e cognome.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 \u0648\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629."), 12, RED, false);
         nameErr.setVisibility(View.GONE);
         final EditText email = glassField(T("email"), false, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
+        pass.setAutofillHints(android.view.View.AUTOFILL_HINT_PASSWORD);
         if (signup) { s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
         s.addView(fieldCard(1, email), lp(signup ? 10 : 0));
         s.addView(fieldCard(2, pass), lp(10));
@@ -2497,8 +2499,8 @@ public class MainActivity extends Activity {
         statRow(g, T("stat_bookings"), "" + total);
         statRow(g, T("stat_active"), "" + (total - cancelled));
         statRow(g, T("stat_cancelled"), "" + cancelled);
-        statRow(g, T("stat_revenue"), revenue + " " + T("cur"));
-        statRow(g, T("stat_collected"), collected + " " + T("cur"));
+        statRow(g, T("stat_revenue"), String.format(java.util.Locale.US, "%,d", revenue) + " " + T("cur"));
+        statRow(g, T("stat_collected"), String.format(java.util.Locale.US, "%,d", collected) + " " + T("cur"));
         statRow(g, T("stat_trips"), "" + store.trips().size());
         statRow(g, T("stat_reviews"), rv.isEmpty() ? "0"
                 : String.format(java.util.Locale.US, "%d \u00B7 \u2605 %.1f", rv.size(), avg));
@@ -3056,7 +3058,7 @@ public class MainActivity extends Activity {
         String c = curCode();
         double r = rateOf(c);
         if (r <= 0) { c = "EUR"; r = 1.0; }
-        return nd(String.valueOf(Math.round(eur * r))) + " " + curName(c);
+        return nd(String.format(java.util.Locale.US, "%,d", Math.round(eur * r))) + " " + curName(c);
     }
     /** The per-person price rounded once in the viewer currency, then multiplied by the people. */
     String moneyTimes(long eur, int n) {
@@ -3064,7 +3066,7 @@ public class MainActivity extends Activity {
         double r = rateOf(c);
         if (r <= 0) { c = "EUR"; r = 1.0; }
         long per = Math.round(eur * r);
-        return nd(String.valueOf(per * Math.max(1, n))) + " " + curName(c);
+        return nd(String.format(java.util.Locale.US, "%,d", per * Math.max(1, n))) + " " + curName(c);
     }
     String ratingText(Store.Trip t) {
         return store.reviewCount(t.id) > 0 ? nd(String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))) : "";
@@ -4192,16 +4194,6 @@ public class MainActivity extends Activity {
             b.addView(acts);
             b.addView(tv(T("admin_note2"), 11, MUTED, false), lp(8));
         }
-        Button sh = btn(T("share"), NAVY);
-        sh.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                Intent i = new Intent(Intent.ACTION_SEND);
-                i.setType("text/plain");
-                i.putExtra(Intent.EXTRA_TEXT, String.format(T("share_msg"), t.title(li), "" + t.price));
-                startActivity(Intent.createChooser(i, T("share")));
-            }
-        });
-        b.addView(sh, lp(10));
         b.addView(Extras.shareButton(this, t), lp(10));
         Button cmp = btn(T("compare"), 0xFFC8A24A);
         cmp.setOnClickListener(new View.OnClickListener() {

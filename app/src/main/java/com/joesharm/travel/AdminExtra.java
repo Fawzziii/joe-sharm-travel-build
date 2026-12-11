@@ -36,14 +36,14 @@ class AdminExtra {
         String t0 = today(), t1 = tomorrow();
         int todayCount = 0, tomorrowCount = 0, owed = 0;
         long owedAmount = 0;
-        StringBuilder todayList = new StringBuilder();
+        java.util.LinkedHashMap<String, Integer> todayTrips = new java.util.LinkedHashMap<String, Integer>();
         for (Store.Booking k : all) {
             if (!"confirmed".equals(k.status)) continue;
             String day = k.date != null && k.date.length() >= 10 ? k.date.substring(0, 10) : "";
             if (day.equals(t0)) {
                 todayCount += k.seats;
-                if (todayList.length() > 0) todayList.append(" \u00b7 ");
-                todayList.append(k.title);
+                Integer seen = todayTrips.get(k.title);
+                todayTrips.put(k.title, seen == null ? Integer.valueOf(k.seats) : Integer.valueOf(seen.intValue() + k.seats));
             }
             if (day.equals(t1)) tomorrowCount += k.seats;
             long left = k.amount - k.paidTotal();
@@ -58,7 +58,15 @@ class AdminExtra {
         line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount));
         line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.seatsWord(tomorrowCount));
         line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + "  \u00b7  " + m.money(owedAmount));
-        if (todayList.length() > 0) {
+        if (!todayTrips.isEmpty()) {
+            StringBuilder todayList = new StringBuilder();
+            int shown = 0;
+            for (java.util.Map.Entry<String, Integer> e : todayTrips.entrySet()) {
+                if (shown == 3) { todayList.append("  +").append(todayTrips.size() - 3); break; }
+                if (todayList.length() > 0) todayList.append("  \u00b7  ");
+                todayList.append(e.getKey()).append(" \u00d7").append(e.getValue());
+                shown++;
+            }
             TextView tl = m.tv(todayList.toString(), 12, MainActivity.MUTED, false);
             tl.setLineSpacing(0, 0.95f);
             c.addView(tl, m.lp(8));
