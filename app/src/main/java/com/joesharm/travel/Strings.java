@@ -393,6 +393,7 @@ public class Strings {
         P("f_guide_phone", "Guide phone", "Телефон гида", "Telefono guida", "تليفون المرشد");
         P("f_pickups", "Pickup points", "Точки сбора", "Punti di raccolta", "نقاط التجميع");
         P("f_pickups_hint", "One per line: place|time", "По одной в строке: место|время", "Uno per riga: luogo|ora", "كل نقطة في سطر: المكان|الوقت");
+        P("trip_moved", "This date changed - message us on WhatsApp", "Дата изменилась - напишите нам в WhatsApp", "La data è cambiata - scrivici su WhatsApp", "الميعاد ده اتغير — كلمنا على واتساب");
         P("notif_cancel_you_t", "Your booking was cancelled", "Ваша бронь отменена", "La tua prenotazione è stata annullata", "حجزك اتلغى");
         P("notif_pay_t", "Payment recorded", "Платёж записан", "Pagamento registrato", "تم تسجيل دفعة");
         P("notif_trip_change_t", "Trip changed", "Рейс изменён", "Viaggio modificato", "الرحلة اتغيرت");

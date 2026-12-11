@@ -5003,6 +5003,19 @@ public class MainActivity extends Activity {
                 break;
             }
             c.addView(tv(liveTitle + "  \u00b7  " + k.code, 15, INK, true));
+            if (!staff && "confirmed".equals(k.status)) {
+                Store.Trip mt = store.trip(k.tripId);
+                if (mt != null) {
+                    List<Store.Departure> dps = store.departures(k.tripId);
+                    boolean found = false;
+                    for (Store.Departure d : dps) if (d.start != null && d.start.equals(k.date)) { found = true; break; }
+                    if (!dps.isEmpty() && !found) {
+                        TextView mv = tv(T("trip_moved"), 12, CORAL, true);
+                        mv.setPadding(0, dp(6), 0, dp(2));
+                        c.addView(mv);
+                    }
+                }
+            }
             c.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + T("seat_word") + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
                     12, MUTED, false), lp(3));
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
