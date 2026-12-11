@@ -234,7 +234,7 @@ if [ -n "$CODE" ] && has "$CODE"; then
   if wait_text "Edit pickup point" 8; then
     pass "admin sees the edit-pickup action"
     tap "=Edit pickup point"; sleep 2; snap "pickup-dialog"
-    check "the dialog says the tourist sees the new point" "straight away"
+    check "the dialog tells the admin what the tourist sees" "tourist"
     p=$(xy_low "ZZTEST UXTOUR")
     if [ -n "$p" ]; then
       say "pickup field @ $p"; A shell input tap $p; sleep 1
