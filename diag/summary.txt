@@ -1,0 +1,18 @@
+stage9 exit=0
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+BUILD SUCCESSFUL in 2m 26s
+49 actionable tasks: 49 executed
+stage10 exit=0
+> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleRelease
+
+BUILD SUCCESSFUL in 1m 43s
+49 actionable tasks: 10 executed, 39 up-to-date
+stage11 exit=0
+> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleRelease
+
+BUILD SUCCESSFUL in 1m 47s
+49 actionable tasks: 18 executed, 31 up-to-date
