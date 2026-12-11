@@ -1,0 +1,40 @@
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:collectReleaseDependencies
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:bundleReleaseResources
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+
+> Task :app:lintVitalAnalyzeRelease
+e: file:///home/runner/.gradle/caches/transforms-4/138405b8eb51d65e447668dc6c0a500a/transformed/firebase-auth-25.0.0/jars/classes.jar!/META-INF/java.com.google.android.gmscore.integ.client.firebase-auth-api_firebase-auth-api.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.0.0.
+e: file:///home/runner/.gradle/caches/transforms-4/673e559177a1034c533df315f929489e/transformed/play-services-measurement-api-24.0.0/jars/classes.jar!/META-INF/java.com.google.android.gmscore.integ.client.measurement_api_measurement_api.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.0.0.
+e: file:///home/runner/.gradle/caches/transforms-4/e792bec48caa3990fcf29626ce8d49ed/transformed/play-services-measurement-impl-24.0.0/jars/classes.jar!/META-INF/third_party.kotlin.protobuf.src.commonMain.kotlin.com.google.protobuf.kotlin_only_for_use_in_proto_generated_code_its_generator_and_tests.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.0.0.
+e: file:///home/runner/.gradle/caches/transforms-4/e792bec48caa3990fcf29626ce8d49ed/transformed/play-services-measurement-impl-24.0.0/jars/classes.jar!/META-INF/java.com.google.android.gms.libs.filecompliance.proto_file_access_api_type_kt_proto_lite.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.0.0.
+e: file:///home/runner/.gradle/caches/transforms-4/e792bec48caa3990fcf29626ce8d49ed/transformed/play-services-measurement-impl-24.0.0/jars/classes.jar!/META-INF/third_party.kotlin.protobuf.src.commonMain.kotlin.com.google.protobuf.kotlin_shared_runtime.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.0.0.
+
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:minifyReleaseWithR8
+ERROR: R8: java.lang.NullPointerException: Cannot invoke "com.android.tools.r8.graph.i1.i1()" because "<parameter2>" is null
+
+> Task :app:minifyReleaseWithR8 FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:minifyReleaseWithR8'.
+> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+   > Compilation failed to complete
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 58s
+44 actionable tasks: 44 executed
