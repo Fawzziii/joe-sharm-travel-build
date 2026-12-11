@@ -3021,7 +3021,14 @@ public class MainActivity extends Activity {
 
     // ---------- currency: admin enters EUR, the tourist sees one price in the currency chosen in Settings ----------
     static final String[] CURS = {"USD", "EUR", "GBP", "EGP"};
-    String curCode() { return staffUi() ? "EUR" : sp.getString("cur", "USD"); }
+    /** What a tourist sees before choosing: Italian readers get EUR, Arabic gets EGP, the rest USD. */
+    String defaultCur() {
+        if (li == 2) return "EUR";
+        if (li == 3) return "EGP";
+        return "USD";
+    }
+
+    String curCode() { return staffUi() ? "EUR" : sp.getString("cur", defaultCur()); }
     double rateOf(String c) {
         if ("EUR".equals(c)) return 1.0;
         float r = sp.getFloat("fx_" + c, 0f);
@@ -3082,7 +3089,7 @@ public class MainActivity extends Activity {
         c.addView(tv(L4("Currency", "\u0412\u0430\u043b\u044e\u0442\u0430", "Valuta", "\u0627\u0644\u0639\u0645\u0644\u0629"), 13, TEAL, true));
         LinearLayout lr = new LinearLayout(this);
         lr.setPadding(0, dp(10), 0, 0);
-        final String cur = sp.getString("cur", "USD");
+        final String cur = curCode();
         for (final String k : CURS) {
             TextView ch = pickChip(k, k.equals(cur));
             ch.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sp.edit().putString("cur", k).apply(); render(); } });
