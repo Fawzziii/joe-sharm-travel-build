@@ -1,0 +1,107 @@
+name: fix3
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCmRlZiByZWFkKHApOgogICAgd2l0aCBpby5vcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgcmV0dXJuIGYucmVhZCgpCgpkZWYgd3JpdGUocCwgcyk6CiAgICB3aXRoIGlvLm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUocykKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQsIGZvdW5kICVkIGZvcjpcbiVzIiAlIChwYXRoLCBjb3VudCwgbiwgb2xkWzoxNjBdKSkKICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgib2sgJXMgeCVkIiAlIChwYXRoLCBjb3VudCkpCgpNQSA9ICJNYWluQWN0aXZpdHkuamF2YSIKCiMgMS4gVGhlIGRlZmF1bHQgY3VycmVuY3kgZm9sbG93cyB0aGUgYXBwIGxhbmd1YWdlIHVudGlsIHRoZSB0b3VyaXN0IHBpY2tzIG9uZS4KcmVwKE1BLCAnICAgIFN0cmluZyBjdXJDb2RlKCkgeyByZXR1cm4gc3RhZmZVaSgpID8gIkVVUiIgOiBzcC5nZXRTdHJpbmcoImN1ciIsICJVU0QiKTsgfScsCicnJyAgICAvKiogV2hhdCBhIHRvdXJpc3Qgc2VlcyBiZWZvcmUgY2hvb3Npbmc6IEl0YWxpYW4gcmVhZGVycyBnZXQgRVVSLCBBcmFiaWMgZ2V0cyBFR1AsIHRoZSByZXN0IFVTRC4gKi8KICAgIFN0cmluZyBkZWZhdWx0Q3VyKCkgewogICAgICAgIGlmIChsaSA9PSAyKSByZXR1cm4gIkVVUiI7CiAgICAgICAgaWYgKGxpID09IDMpIHJldHVybiAiRUdQIjsKICAgICAgICByZXR1cm4gIlVTRCI7CiAgICB9CgogICAgU3RyaW5nIGN1ckNvZGUoKSB7IHJldHVybiBzdGFmZlVpKCkgPyAiRVVSIiA6IHNwLmdldFN0cmluZygiY3VyIiwgZGVmYXVsdEN1cigpKTsgfScnJykKCiMgMi4gVGhlIGNoaXAgcm93IGhpZ2hsaWdodHMgdGhlIGN1cnJlbmN5IGFjdHVhbGx5IGluIHVzZS4KcmVwKE1BLCAnICAgICAgICBmaW5hbCBTdHJpbmcgY3VyID0gc3AuZ2V0U3RyaW5nKCJjdXIiLCAiVVNEIik7JywgJyAgICAgICAgZmluYWwgU3RyaW5nIGN1ciA9IGN1ckNvZGUoKTsnKQoKcHJpbnQoIlBBVENIIDMgQVBQTElFRCIpCg==' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel
+          git commit -m "ux fix batch 3: default currency follows the app language" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v3.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix3
+          cp out-ux/ux-report-lite.txt evidence/fix3/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix3/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix3/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix3
+          git commit -m "evidence: fix3" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
