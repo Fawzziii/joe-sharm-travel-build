@@ -1,0 +1,93 @@
+16:52:22 device: android 15 screen 320x640
+16:52:22 apk sha: 8198c6aef4c58541
+16:52:22 == install
+16:52:30 install exit 0 : Success
+16:52:41 PASS | app starts
+TEXTS[welcome] Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+16:52:44 tap '=Continue as guest' @ 160 569
+16:52:49 PASS | onboarding opens
+16:52:52 tap 'Skip' @ 267 73
+16:52:56 PASS | home loads
+TEXTS[home] Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest | Sign in | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+16:52:56 == trip page
+16:53:59 tap '=Details' @ 269 375
+16:54:03 PASS | trip page opens
+TEXTS[trip-top] ← Back | Joe Sharm Travel | ♡ | Speed boat adventure | Half day | All levels | ABOUT THIS TRIP | 43 USD | per person | Book now | Home | Explore | My Bookings | Account
+16:54:05 FAIL | trip shows the cash note (no 'Pay cash to the guide')
+16:54:07 FAIL | trip promises free cancellation (no 'Free cancellation')
+TEXTS[trip-bottom] ← Back | Joe Sharm Travel | ♡ | Speed boat adventure | Half day | All levels | ABOUT THIS TRIP | 43 USD | per person | Book now | Home | Explore | My Bookings | Account
+16:54:23 PASS | book button at the end
+16:54:23 == guest is asked to sign in
+16:54:25 tap 'Book now' @ 229 503
+16:54:32 NOTE | guest booking did not ask for sign-in
+TEXTS[guest-book] ← Back | Joe Sharm Travel | Book your trip | Speed boat adventure | Date and departure | Whole day | 14 of 20 left | Number of people | − | 1 | + | Price | per person | 43 USD | Total · 1 people | Home | Explore | My Bookings | Account
+16:54:32 == tourist sign-in and booking
+16:54:41 tap '=Sign in' @ 247 530
+TEXTS[signin] Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+16:54:47 tap 'Email' @ 180 227
+16:54:54 tap 'Password' @ 180 299
+16:55:00 tap '=Sign in' @ 160 411
+16:55:05 PASS | tourist signed in
+TEXTS[home-signed-in] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+16:55:12 nav '=Home' @ 44 591
+16:56:10 tap '=Details' @ 269 381
+16:56:31 tap 'Book now' @ 229 503
+16:56:37 tap '=+' @ 268 377
+16:57:08 tap 'Hotel name or address' @ 160 413
+TEXTS[book-filled] Price | per person | 43 USD | Total · 2 people | 86 USD | Paid now | 0 USD | Remaining | Cash is paid to the guide by QR. The full amount is due before the trip ends. | Pickup point | Hotel name or address | Confirm booking | Pay cash to the guide | Home | Explore | My Bookings | Account
+16:57:14 tap 'Confirm booking' @ 160 497
+16:57:18 PASS | booking created
+TEXTS[confirm] Joe Sharm Travel | Booking confirmed | Speed boat adventure | D63PCS | Booking code | Your booking | Date and departure | Sat, 5 Dec · 11:00 AM | Number of seats | 2 | Pickup point | ZZTEST | Home | Explore | My Bookings | Account
+16:57:18 booking code [D63PCS]
+16:57:18 == back button on an inner screen
+16:57:20 FAIL | HARDWARE BACK CLOSED THE APP from the confirm screen
+16:57:20 == bookings and cancel
+16:57:29 nav '=My Bookings' @ 198 591
+TEXTS[bookings] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+16:57:39 PASS | booking is in My Bookings
+16:57:42 tap 'D63PCS' @ 160 166
+TEXTS[booking-detail] Joe Sharm Travel | My Bookings | Speed boat adventure · D63PCS | Zezofawzi1 · 2 seats · Sat, 5 Dec · 11:00 AM | Pickup point: ZZTEST | Booked on: 11 Dec 2026 · 16:57 | Booked | Booking total | 86 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Home | Explore | Account | WhatsApp us
+16:57:50 tap 'Cancel' @ 229 490
+16:57:56 NOTE | no cancel confirmation
+16:57:56 == sign out of the tourist account
+16:58:05 nav '=Account' @ 275 591
+16:58:15 tap 'Sign out' @ 160 239
+16:58:22 PASS | tourist signed out
+TEXTS[after-signout] Joe Sharm Travel | Account | Z | Zezofawzi1 | zezofawzi1+zzbook@gmail.com | Tourist | Sign out | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | My Bookings | WhatsApp us
+16:58:22 == admin
+16:58:31 tap '=Sign in' @ 247 530
+16:58:37 tap 'Email' @ 180 227
+16:58:44 tap 'Password' @ 180 299
+16:58:51 tap '=Sign in' @ 160 411
+17:00:26 FAIL | admin sign-in failed
+17:00:30 tap 'Skip' @ 267 73
+TEXTS[admin-home] Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+17:00:38 PASS | admin today panel
+17:00:40 PASS | admin still to collect
+17:00:42 nav '=Profile' @ 283 591
+TEXTS[admin-profile] Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 9 seats | Guests going tomorrow | 13 seats | Still to collect | 51 · 3398 EUR | Submarine · Submarine · Submarine · Submarine | Historical &amp; city tours | 25 EUR | Home | Manage | My Bookings | Reviews | Profile
+17:00:51 FAIL | users card (no 'Users')
+17:00:53 FAIL | activity card (no 'Activity log')
+17:00:55 FAIL | guides card (no 'Guides and drivers')
+17:00:58 FAIL | broadcast card (no 'Broadcast message')
+17:01:00 FAIL | money card (no 'Money movement')
+17:01:02 nav '=Manage' @ 97 591
+TEXTS[admin-manage] Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 81 | Active bookings | 74 | Cancelled | 7 | Home | Manage | My Bookings | Reviews
+17:01:12 PASS | manage title
+17:01:14 nav '=My Bookings' @ 159 591
+TEXTS[admin-bookings] Joe Sharm Travel | Manage trips | Speed boat adventure | Sat, 5 Dec · 11:00 AM | Departures: 2 | Visible | Edit | Hide | Dates | Copy | Delete | Submarine | Home | Manage | My Bookings | Reviews | Profile
+17:01:24 PASS | scan ticket button
+TEXTS[admin-bookings-more] Joe Sharm Travel | My Bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Speed boat adventure · D63PCS | Zezofawzi1 · 2 seats · Sat, 5 Dec · 11:00 AM | Pickup point: ZZTEST | Booked on: 11 Dec 2026 · 16:57 | Booked | Booking total | 80 EUR | Paid so far | 0 EUR | Home | Manage | Reviews | Profile
+17:01:28 == arabic
+17:02:52 NOTE | arabic home did not load
+TEXTS[home-ar] Joe Sharm Travel | J | أهلا بيك | Joe Sharm Admin | دوّر على رحلة | النهاردة | ٩ مقعد | حاجزين النهاردة | ١٣ مقعد | حاجزين بكرة | ٥١ · ٣٣٩٨ يورو | لسه متحصّلش | Submarine · Submarine · Submarine · Submarine | جولات تاريخية وفي المدينة | ٢٥ يورو | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+17:02:54 nav 'حجوزاتي' @ 159 591
+TEXTS[admin-bookings-ar] Joe Sharm Travel | J | أهلا بيك | Joe Sharm Admin | دوّر على رحلة | النهاردة | ٩ مقعد | حاجزين النهاردة | ١٣ مقعد | حاجزين بكرة | ٥١ · ٣٣٩٨ يورو | لسه متحصّلش | Submarine · Submarine · Submarine · Submarine | جولات تاريخية وفي المدينة | ٢٥ يورو | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+17:03:02 == cleanup
+17:04:27 FAIL | not found: '=Sign in'
+17:05:47 FAIL | not found: 'Email'
+17:07:07 FAIL | not found: 'Password'
+17:08:27 FAIL | not found: '=Sign in'
+17:09:02 FAIL | nav not found: '=My Bookings'
+TEXTS[cleanup] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+17:09:09 == summary: 13 pass, 14 fail
