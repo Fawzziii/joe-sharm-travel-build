@@ -1865,12 +1865,17 @@ public class MainActivity extends Activity {
                     });
                 }
             });
+            TextView st = actionPill(T("trip_status"), 0xFF7A5C2E);
+            st.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { departuresDialog(t); }
+            });
             TextView del = actionPill(T("delete"), RED);
             del.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmDeleteTrip(t); }
             });
             acts.addView(ed);
             acts.addView(hd, lp(6));
+            acts.addView(st, lp(6));
             acts.addView(del, lp(6));
             c.addView(acts);
             if (rtl()) {
@@ -1891,6 +1896,84 @@ public class MainActivity extends Activity {
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"),
                 T("tagline"), null, null), lp(10));
+    }
+
+    /** Admin: mark one departure as run, or move it to a new time. Seats sold travel with a move. */
+    void departuresDialog(final Store.Trip t) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), dp(10));
+        f.addView(tv(t.title(li), 17, NAVY, true));
+        f.addView(tv(T("trip_status_note"), 12, MUTED, false), lp(4));
+        final List<Store.Departure> deps = store.departures(t.id);
+        if (deps.isEmpty()) f.addView(tv(T("dep_gone"), 13, MUTED, false), lp(10));
+        for (final Store.Departure d : deps) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(9), 0, dp(9));
+            TextView nm = tv(Dates.fmt(d.start, LN[li]) + (d.done ? "  \u00B7  " + T("dep_complete") : ""),
+                    13, d.done ? MUTED : INK, true);
+            row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView ok = actionPill(T("dep_complete"), GREENOK);
+            ok.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (busy || d.done) return;
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                            .setMessage(T("dep_complete") + " \u00B7 " + Dates.fmt(d.start, LN[li]))
+                            .setPositiveButton(T("dep_complete"), new android.content.DialogInterface.OnClickListener() {
+                                public void onClick(android.content.DialogInterface di, int w) {
+                                    busy = true;
+                                    store.cloud.completeDeparture(t.id, d.start, new CloudStore.Done<Void>() {
+                                        public void ok(Void x) { busy = false; toast(T("dep_done_ok")); render(); }
+                                        public void fail(Exception e) { busy = false; showError(e); }
+                                    });
+                                }
+                            })
+                            .setNegativeButton(T("cancel"), null).show();
+                }
+            });
+            TextView mv = actionPill(T("dep_postpone"), 0xFFB7791F);
+            mv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { postponeDialog(t, d); }
+            });
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ap.leftMargin = dp(6);
+            row.addView(ok);
+            row.addView(mv, ap);
+            if (rtl()) mirrorRow(row);
+            f.addView(row);
+        }
+        ScrollView sc = new ScrollView(this);
+        sc.addView(f);
+        sheet(sc).show();
+    }
+
+    /** The new time for one departure, typed as yyyy-MM-dd HH:mm. */
+    void postponeDialog(final Store.Trip t, final Store.Departure d) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), 0);
+        f.addView(tv(Dates.fmt(d.start, LN[li]), 15, NAVY, true));
+        final EditText in = field(T("new_date_hint"), false);
+        in.setText(d.start);
+        f.addView(in, lp(8));
+        ScrollView sc = new ScrollView(this);
+        sc.addView(f);
+        final Dialog dlg = sheet(sc);
+        f.addView(dialogActions(T("dep_postpone"), CORAL, new Runnable() {
+            public void run() {
+                final String v = in.getText().toString().trim();
+                if (Dates.parse(v) == null || v.equals(d.start)) { toast(T("bad_data")); return; }
+                if (busy) return;
+                busy = true;
+                store.cloud.moveDeparture(t.id, d.start, v, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("dep_moved_ok")); render(); }
+                    public void fail(Exception e) { busy = false; showError(e); }
+                });
+            }
+        }, dlg));
+        dlg.show();
     }
 
     void addTripButton(LinearLayout b) {
@@ -5019,6 +5102,14 @@ public class MainActivity extends Activity {
                         TextView mv = tv(T("trip_moved"), 12, CORAL, true);
                         mv.setPadding(0, dp(6), 0, dp(2));
                         c.addView(mv);
+                    } else {
+                        for (Store.Departure d : dps) {
+                            if (d.start == null || !d.start.equals(k.date) || !d.done) continue;
+                            TextView dn = tv(T("trip_done"), 12, GREENOK, true);
+                            dn.setPadding(0, dp(6), 0, dp(2));
+                            c.addView(dn);
+                            break;
+                        }
                     }
                 }
             }

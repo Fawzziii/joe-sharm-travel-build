@@ -439,6 +439,28 @@ tap_text "=Explore"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-explore.png"
 tap_text "Account"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-account.png"
+# tap_nav: tap a bottom-nav item by its exact label, ignoring page text with the same word.
+tap_nav() {
+  for try in 1 2 3; do
+    adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1
+    adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1 && break
+    sleep 2
+  done
+  xy=$(python3 - "$1" <<'NAVPY'
+import re,sys
+x=open('/tmp/u.xml',encoding='utf-8').read()
+q=" ".join(sys.argv[1].split()).lower()
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    t=" ".join(m.group(1).split()).lower()
+    a,b,c,d=map(int,m.groups()[1:])
+    if t==q and (b+d)//2>1400:
+        print((a+c)//2,(b+d)//2); break
+NAVPY
+)
+  if [ -n "$xy" ]; then adb shell input tap $xy; echo "tap nav '$1' at: [$xy]"; else echo "tap nav '$1' at: []"; fi
+}
+
+
 # the two legal pages the app carries, reached from the About card at the bottom of this screen.
 # No back key: that leaves the app. Scroll to the card, tap, screenshot, then return through the nav.
 # scroll_back_to_about: leave the legal page, go to Account, scroll to the About card and
@@ -446,12 +468,11 @@ adb exec-out screencap -p > "$OUTD/s30-360dp-account.png"
 scroll_back_to_about() {
   want="$1"
   for attempt in 1 2 3; do
-    # nav bar coordinates: text matching would hit page text first (the privacy page mentions terms)
-    adb shell input tap 931 1764; sleep 5
+    tap_nav "Account"; sleep 5
     for n in 1 2 3 4 5 6 7 8; do adb shell input swipe 160 900 160 260 400; sleep 1; done
     adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1
     adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1
-    if grep -q "text=\"$want\"" /tmp/u.xml && grep -q 'text="App"' /tmp/u.xml; then return 0; fi
+    if python3 -c "import re,sys;x=open('/tmp/u.xml',encoding='utf-8').read();t=[' '.join(m.group(1).split()).lower() for m in re.finditer(r'text=\"([^\"]*)\"',x)];sys.exit(0 if '$want'.lower() in t else 1)"; then return 0; fi
     echo "retry: $want not on screen (attempt $attempt)"
   done
   return 1
@@ -462,7 +483,7 @@ adb exec-out screencap -p > "$OUTD/s30-360dp-privacy.png"
 scroll_back_to_about "Terms"
 tap_text "Terms"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-terms.png"
-adb shell input tap 931 1764; sleep 4
+tap_nav "Account"; sleep 4
 tap_text "My Bookings"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-bookings.png"
 adb shell am force-stop $PKG; sleep 1

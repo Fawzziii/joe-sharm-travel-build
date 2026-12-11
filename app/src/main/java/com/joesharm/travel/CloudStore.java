@@ -347,6 +347,8 @@ final class CloudStore {
                         Long total = d.getLong("seatsTotal"), left = d.getLong("seatsLeft");
                         dep.seatsTotal = total == null ? 0 : total.intValue();
                         dep.seatsLeft = left == null ? 0 : left.intValue();
+                        Boolean dn = d.getBoolean("done");
+                        dep.done = dn != null && dn.booleanValue();
                         list.add(dep);
                     }
                     Collections.sort(list, (a, b) -> a.start.compareTo(b.start));
@@ -692,6 +694,35 @@ final class CloudStore {
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** Marks one departure as run, so every booking on it can show "this trip ran". */
+    void completeDeparture(String tripId,String start,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("trips").document(tripId).collection("dates").document(start)
+          .update("done",true,"doneAt",System.currentTimeMillis())
+          .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
+    void moveDeparture(String tripId,String oldStart,final String newStart,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        final DocumentReference from=db.collection("trips").document(tripId).collection("dates").document(oldStart);
+        final DocumentReference to=db.collection("trips").document(tripId).collection("dates").document(newStart);
+        tx(tx->{
+            DocumentSnapshot fs=tx.get(from);
+            if(!fs.exists())throw new IllegalStateException("That date is already gone.");
+            Long total=fs.getLong("seatsTotal"),left=fs.getLong("seatsLeft");
+            String ends=fs.getString("endsAt");
+            Map<String,Object> m=new HashMap<>();
+            m.put("start",newStart);
+            m.put("seatsTotal",total==null?0:total.intValue());
+            m.put("seatsLeft",left==null?0:left.intValue());
+            m.put("endsAt",ends==null?"":ends);
+            m.put("done",false);
+            m.put("movedFrom",oldStart);
+            tx.set(to,m);
+            tx.delete(from);
+            return (Void)null;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}

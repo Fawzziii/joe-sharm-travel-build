@@ -452,6 +452,15 @@ public class Strings {
         P("trip_bookings", "Bookings for this trip", "Брони этой поездки", "Prenotazioni di questa gita", "حجوزات الرحلة");
         P("departures", "Departures", "Выезды", "Partenze", "المواعيد");
         P("dep_note", "Seats are counted per departure", "Места считаются по каждому выезду", "I posti sono per partenza", "المقاعد محسوبة لكل موعد لوحده");
+        P("trip_status", "Dates", "\u0414\u0430\u0442\u044b", "Date", "\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f");
+        P("trip_status_note", "Complete a date when the trip ran, or postpone it to a new time.", "\u041e\u0442\u043c\u0435\u0442\u044c\u0442\u0435 \u0432\u044b\u0435\u0437\u0434 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u044b\u043c \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u043d\u0435\u0441\u0438\u0442\u0435 \u0435\u0433\u043e.", "Segna una data come fatta o spostala.", "\u0639\u0644\u0651\u0645 \u0627\u0644\u0645\u0648\u0639\u062f \u0643\u0645\u0646\u062a\u0647\u064a \u0644\u0645\u0627 \u0627\u0644\u0631\u062d\u0644\u0629 \u062a\u062a\u0639\u0645\u0644\u060c \u0623\u0648 \u0623\u062c\u0651\u0644\u0647 \u0644\u0645\u0648\u0639\u062f \u062c\u062f\u064a\u062f.");
+        P("dep_complete", "Done", "\u0412\u044b\u043f\u043e\u043b\u043d\u0435\u043d", "Fatta", "\u0627\u062a\u0639\u0645\u0644\u062a");
+        P("dep_postpone", "Postpone", "\u041f\u0435\u0440\u0435\u043d\u0435\u0441\u0442\u0438", "Sposta", "\u0623\u062c\u0651\u0644");
+        P("dep_done_ok", "Marked as done", "\u041e\u0442\u043c\u0435\u0447\u0435\u043d\u043e", "Segnata come fatta", "\u0627\u062a\u0639\u0644\u0651\u0645 \u0625\u0646\u0647 \u0627\u062a\u0639\u0645\u0644");
+        P("dep_moved_ok", "Postponed", "\u041f\u0435\u0440\u0435\u043d\u0435\u0441\u0435\u043d\u043e", "Spostata", "\u0627\u062a\u0623\u062c\u0644");
+        P("new_date_hint", "New date and time, e.g. 2026-03-14 08:00", "\u041d\u043e\u0432\u0430\u044f \u0434\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Nuova data e ora", "\u0627\u0644\u0645\u0648\u0639\u062f \u0627\u0644\u062c\u062f\u064a\u062f\u060c \u0645\u062b\u0644 2026-03-14 08:00");
+        P("trip_done", "This trip ran. Thanks for coming.", "\u041f\u043e\u0435\u0437\u0434\u043a\u0430 \u0441\u043e\u0441\u0442\u043e\u044f\u043b\u0430\u0441\u044c. \u0421\u043f\u0430\u0441\u0438\u0431\u043e!", "Questa gita si \u00e8 svolta. Grazie!", "\u0627\u0644\u0631\u062d\u0644\u0629 \u062f\u064a \u0627\u062a\u0639\u0645\u0644\u062a. \u0634\u0643\u0631\u064b\u0627 \u0644\u0645\u062c\u064a\u0626\u0643.");
+        P("dep_gone", "No dates left on this trip", "\u0414\u0430\u0442 \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0435\u0442", "Nessuna data", "\u0645\u0641\u064a\u0634 \u0645\u0648\u0627\u0639\u064a\u062f \u0641\u064a \u0627\u0644\u0631\u062d\u0644\u0629 \u062f\u064a");
         P("dep_left", "%1$d of %2$d left", "%1$d из %2$d свободно", "%1$d di %2$d liberi", "%1$d من %2$d متاح");
         P("sched", "Schedule", "Расписание", "Orario", "المواعيد");
         P("mode_dates", "Specific dates", "Конкретные даты", "Date precise", "تواريخ محددة");

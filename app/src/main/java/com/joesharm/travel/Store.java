@@ -169,6 +169,8 @@ public class Store {
     public static class Departure {
         public String tripId = "", start = "", endsAt = "";
         public int seatsTotal = 0, seatsLeft = 0;
+        /** The admin marked this departure as run. Bookings on it show a "this trip ran" line. */
+        public boolean done = false;
         public Departure() {}
         public Departure(String tripId, String start, String endsAt, int total, int left) {
             this.tripId = tripId; this.start = start; this.endsAt = endsAt;
