@@ -1,0 +1,89 @@
+16:53:58 device: android 15 screen 320x640
+16:53:58 apk sha: 8bb5f06f92f4ac74
+16:53:58 == install
+16:54:03 install exit 0 : Success
+16:54:14 PASS | app starts
+TEXTS[welcome] Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+16:54:17 tap '=Continue as guest' @ 160 569
+16:54:22 PASS | onboarding opens
+16:54:24 tap 'Skip' @ 267 73
+16:54:29 PASS | home loads
+TEXTS[home] Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest | Sign in | Half day · 66 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+16:54:29 == trip page
+16:55:30 tap '=Details' @ 269 370
+16:55:34 PASS | trip page opens
+TEXTS[trip-top] ← Back | Joe Sharm Travel | ♡ | Speed boat adventure | Half day | All levels | ABOUT THIS TRIP | A fast speedboat run from Sharm's marina to two snorkelling stops on the reef, with dolphins often following the wake on the way out. Groups stay small, the skipper knows the reef stop by stop, and snorkel gear, water and towels are already on board. There is time to swim in the shallows between stops, then fruit and a cold drink on the way back. Good for adults and children over six, and no swimming experience is needed. | Home | Explore | My Bookings | Account | WhatsApp us
+16:55:36 FAIL | trip shows the cash note (no 'Pay cash to the guide')
+16:55:38 FAIL | trip promises free cancellation (no 'Free cancellation')
+TEXTS[trip-bottom] ← Back | Joe Sharm Travel | ♡ | Speed boat adventure | Half day | All levels | ABOUT THIS TRIP | A fast speedboat run from Sharm's marina to two snorkelling stops on the reef, with dolphins often following the wake on the way out. Groups stay small, the skipper knows the reef stop by stop, and snorkel gear, water and towels are already on board. There is time to swim in the shallows between stops, then fruit and a cold drink on the way back. Good for adults and children over six, and no swimming experience is needed. | Home | Explore | My Bookings | Account | WhatsApp us
+16:55:55 FAIL | book button at the end (no 'Book now')
+16:55:55 == guest is asked to sign in
+16:57:12 FAIL | not found: 'Book now'
+16:57:16 NOTE | guest booking did not ask for sign-in
+TEXTS[guest-book] Compare | Reviews | ★ 4.0 · 1 | Mia Wilson ★★★★☆ | Fast boat, two snorkeling stops and dolphins on the way back. Only waited a bit at the marina but the captain made up for it. | Write a review | Questions | Home | Explore | My Bookings | Account | WhatsApp us
+16:57:16 == tourist sign-in and booking
+16:57:25 tap '=Sign in' @ 247 530
+TEXTS[signin] Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+16:57:31 tap 'Email' @ 180 227
+16:57:38 tap 'Password' @ 180 299
+16:57:44 tap '=Sign in' @ 160 411
+16:57:49 PASS | tourist signed in
+TEXTS[home-signed-in] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+16:57:56 nav '=Home' @ 44 591
+16:58:54 tap '=Details' @ 269 330
+17:00:29 FAIL | not found: 'Book now'
+17:01:48 FAIL | not found: '=+'
+17:03:06 FAIL | not found: 'Hotel name or address'
+TEXTS[book-filled] Compare | Reviews | ★ 4.0 · 1 | Mia Wilson ★★★★☆ | Fast boat, two snorkeling stops and dolphins on the way back. Only waited a bit at the marina but the captain made up for it. | Write a review | Questions | Home | Explore | My Bookings | Account | WhatsApp us
+17:04:29 FAIL | not found: 'Confirm booking'
+17:06:00 FAIL | booking not confirmed
+TEXTS[confirm] Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music | Search web and more
+17:06:00 booking code []
+17:06:00 == back button on an inner screen
+17:06:02 FAIL | HARDWARE BACK CLOSED THE APP from the confirm screen
+17:06:02 == bookings and cancel
+17:06:11 nav '=My Bookings' @ 198 591
+TEXTS[bookings] Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | Half day · 65 USD | Most popular | Super Safari | Top rated | See all | Home | Explore | My Bookings | Account | WhatsApp us
+17:06:19 NOTE | booking code not in the list
+17:06:19 == sign out of the tourist account
+17:06:29 nav '=Account' @ 275 591
+17:06:39 tap 'Sign out' @ 160 239
+17:06:46 PASS | tourist signed out
+TEXTS[after-signout] Joe Sharm Travel | Account | Z | Zezofawzi1 | zezofawzi1+zzbook@gmail.com | Tourist | Sign out | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | My Bookings | WhatsApp us
+17:06:46 == admin
+17:06:55 tap '=Sign in' @ 247 530
+17:07:01 tap 'Email' @ 180 227
+17:07:08 tap 'Password' @ 180 299
+17:07:14 tap '=Sign in' @ 160 411
+17:08:49 FAIL | admin sign-in failed
+17:08:53 tap 'Skip' @ 267 73
+TEXTS[admin-home] Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+17:09:01 PASS | admin today panel
+17:09:03 PASS | admin still to collect
+17:09:05 nav '=Profile' @ 283 591
+TEXTS[admin-profile] Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 9 seats | Guests going tomorrow | 13 seats | Still to collect | 51 · 3398 EUR | Submarine · Submarine · Submarine · Submarine | Historical &amp; city tours | 25 EUR | Home | Manage | My Bookings | Reviews | Profile
+17:09:14 FAIL | users card (no 'Users')
+17:09:16 FAIL | activity card (no 'Activity log')
+17:09:18 FAIL | guides card (no 'Guides and drivers')
+17:09:20 FAIL | broadcast card (no 'Broadcast message')
+17:09:22 FAIL | money card (no 'Money movement')
+17:09:24 nav '=Manage' @ 97 591
+TEXTS[admin-manage] Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 81 | Active bookings | 74 | Cancelled | 7 | Home | Manage | My Bookings | Reviews
+17:09:34 PASS | manage title
+17:09:36 nav '=My Bookings' @ 159 591
+TEXTS[admin-bookings] Joe Sharm Travel | Manage trips | Speed boat adventure | Sat, 5 Dec · 11:00 AM | Departures: 2 | Visible | Edit | Hide | Dates | Copy | Delete | Submarine | Mon, 7 Dec · 10:00 AM | Home | Manage | My Bookings | Reviews | Profile
+17:09:46 PASS | scan ticket button
+TEXTS[admin-bookings-more] Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Speed boat adventure · D63PCS | Zezofawzi1 · 2 seats · Sat, 5 Dec · 11:00 AM | Pickup point: ZZTEST | Booked on: 11 Dec 2026 · 16:57 | Booked | Booking total | 80 EUR | Paid so far | 0 EUR | Home | Manage | My Bookings | Reviews | Profile
+17:09:51 == arabic
+17:11:14 NOTE | arabic home did not load
+TEXTS[home-ar] Joe Sharm Travel | J | أهلا بيك | Joe Sharm Admin | دوّر على رحلة | النهاردة | ٩ مقعد | حاجزين النهاردة | ١٣ مقعد | حاجزين بكرة | ٥١ · ٣٣٩٨ يورو | لسه متحصّلش | Submarine · Submarine · Submarine · Submarine | جولات تاريخية وفي المدينة | ٢٥ يورو | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+17:11:16 nav 'حجوزاتي' @ 159 591
+TEXTS[admin-bookings-ar] Joe Sharm Travel | J | أهلا بيك | Joe Sharm Admin | دوّر على رحلة | النهاردة | ٩ مقعد | حاجزين النهاردة | ١٣ مقعد | حاجزين بكرة | ٥١ · ٣٣٩٨ يورو | لسه متحصّلش | Submarine · Submarine · Submarine · Submarine | جولات تاريخية وفي المدينة | ٢٥ يورو | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+17:11:24 == cleanup
+17:12:48 FAIL | not found: '=Sign in'
+17:14:07 FAIL | not found: 'Email'
+17:15:27 FAIL | not found: 'Password'
+17:16:47 FAIL | not found: '=Sign in'
+17:17:21 FAIL | nav not found: '=My Bookings'
+TEXTS[cleanup] Search web and more | Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Safety | Settings | TMoble | YouTube | YT Music
+17:17:29 == summary: 10 pass, 21 fail
