@@ -1,0 +1,32 @@
+name: attach38
+on:
+  push:
+    paths:
+      - '.github/workflows/*attach38*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Take the APK out of the build evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p out
+          gh release download build-38-a1 --repo "${{ github.repository }}" --pattern release-evidence.zip --dir out --clobber
+          cd out && unzip -o -q release-evidence.zip JoeSharm-Travel-release.apk release-report.txt
+          ls -l
+          sha256sum JoeSharm-Travel-release.apk | tee sha.txt
+          grep -E "^package:|sha256" release-report.txt || true
+      - name: Upload the APK to the same release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release upload build-38-a1 out/JoeSharm-Travel-release.apk --repo "${{ github.repository }}" --clobber
+          gh release view build-38-a1 --repo "${{ github.repository }}" --json assets --jq '.assets[].name'
