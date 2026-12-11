@@ -25,6 +25,8 @@ final class Notif {
     static final String CH_BOOKING = "jst_booking_v2";
     static final String CH_REVIEW = "jst_review_v2";
     static final String CH_CANCEL = "jst_cancel_v2";
+    /** One message the owner sends to every phone. */
+    static final String CH_NEWS = "jst_news_v1";
     /** Silent low channel for the group summary, so the summary never plays a second sound. */
     static final String CH_MISC = "jst_misc";
     static final String GROUP = "jst_bookings";
@@ -42,6 +44,7 @@ final class Notif {
         channel(c, nm, CH_BOOKING, "Joe Sharm: bookings", R.raw.snd_new_booking);
         channel(c, nm, CH_REVIEW, "Joe Sharm: reviews", R.raw.snd_new_review);
         channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations", R.raw.snd_cancel_booking);
+        channel(c, nm, CH_NEWS, "Joe Sharm: news", R.raw.snd_new_booking);
         if (nm.getNotificationChannel(CH_MISC) == null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CH_MISC, "Joe Sharm Travel", NotificationManager.IMPORTANCE_LOW));

@@ -1,0 +1,351 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function own(uid) { return signedIn() && request.auth.uid == uid; }
+    function blockedUser() {
+      let p = /databases/$(database)/documents/profiles/$(request.auth.uid);
+      return exists(p) && get(p).data.get('blocked', false) == true;
+    }
+    function photosOk(d) {
+      return d.photos is list && d.photos.size() <= 3
+        && (d.photos.size() < 1 || (d.photos[0] is string && d.photos[0].size() <= 180000))
+        && (d.photos.size() < 2 || (d.photos[1] is string && d.photos[1].size() <= 180000))
+        && (d.photos.size() < 3 || (d.photos[2] is string && d.photos[2].size() <= 180000));
+    }
+    function profileOk(d) {
+      return d.keys().hasOnly(['name','email']) && d.name is string && d.name.size() > 0
+        && d.name.size() <= 80 && d.email == request.auth.token.email;
+    }
+    match /profiles/{uid} {
+      allow get: if own(uid) || admin();
+      allow list: if admin();
+      allow create, update: if own(uid) && profileOk(request.resource.data);
+      /** The admin stops an account: one flag, nothing else. */
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
+        && request.resource.data.blocked is bool;
+    }
+    match /admins/{uid} { allow get: if own(uid); }
+    /** Device push tokens of a signed-in tourist. Written by that user's own device only; read by the push worker's service account, never by a client. */
+    match /userTokens/{id} {
+      allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
+        && id.split('_')[0] == request.auth.uid
+        && request.resource.data.keys().hasOnly(['token','ts','lang','role','uid'])
+        && request.resource.data.token is string && request.resource.data.token.size() <= 400
+        && request.resource.data.ts is int
+        && request.resource.data.lang in ['en','ru','it','ar']
+        && request.resource.data.role in ['admin','tourist'];
+      allow delete: if signedIn() && id.split('_')[0] == request.auth.uid;
+    }
+    /** Push tokens of admin devices. Written by the admin's own device only; read by the push worker's service account, never by a client. */
+    match /adminTokens/{id} {
+      allow create, update: if admin() && id.split('_')[0] == request.auth.uid
+        && request.resource.data.keys().hasOnly(['token','ts'])
+        && request.resource.data.token is string && request.resource.data.token.size() <= 400
+        && request.resource.data.ts is int;
+      allow delete: if signedIn() && id.split('_')[0] == request.auth.uid;
+    }
+
+
+    /**
+     * A trip is a template plus a schedule rule. Seats live on its departures, never here, so a
+     * repeating schedule cannot pool one counter across dates.
+     */
+    function tripOk(d) {
+      return d.keys().hasOnly(['id','tEn','tRu','tIt','tAr','dEn','dRu','dIt','dAr','mEn','mRu','mIt','mAr','iEn','iRu','iIt','iAr','date','companyId','cat','durKey','lvlKey','img','imgCredit','price','seatsTotal','seatsLeft','active','am','slots','gallery','photos','lastBooking','endsAt','mode','weekdays','time','repeatUntil','durMin','updatedAt','changed','guideId','childPrice','seasonPercent','seasonFrom','seasonTo'])
+        && d.tEn is string && d.tEn.size() > 0 && d.tEn.size() <= 200
+        && d.dEn is string && d.dEn.size() <= 5000
+        && d.price is int && d.price >= 0 && d.price <= 1000000
+        && d.seatsTotal is int && d.seatsTotal > 0 && d.seatsTotal <= 10000
+        && (!d.keys().hasAny(['seatsLeft']) || (d.seatsLeft is int && d.seatsLeft >= 0 && d.seatsLeft <= d.seatsTotal))
+        && d.active is bool
+        && (!d.keys().hasAny(['cat']) || (d.cat is string && d.cat.size() <= 40))
+        && (!d.keys().hasAny(['mode']) || d.mode in ['dates','daily','weekly'])
+        && (!d.keys().hasAny(['time']) || (d.time is string && d.time.size() <= 5))
+        && (!d.keys().hasAny(['weekdays']) || (d.weekdays is string && d.weekdays.size() <= 20))
+        && (!d.keys().hasAny(['repeatUntil']) || (d.repeatUntil is string && d.repeatUntil.size() <= 10))
+        && (!d.keys().hasAny(['durMin']) || (d.durMin is int && d.durMin >= 30 && d.durMin <= 10080))
+        && (!d.keys().hasAny(['endsAt']) || (d.endsAt is string && d.endsAt.size() <= 30))
+        && (!d.keys().hasAny(['updatedAt']) || (d.updatedAt is int && d.updatedAt > 0))
+        && (!d.keys().hasAny(['changed']) || (d.changed is string && d.changed.size() <= 120))
+        && ((d.get('mode','dates') == 'dates' && d.slots is string && d.slots.size() > 0 && d.slots.size() <= 4000)
+            || (d.get('mode','dates') != 'dates'))
+        && photosOk(d);
+    }
+    match /trips/{id} {
+      allow read: if true;
+      allow create: if admin() && request.resource.data.id == id && tripOk(request.resource.data);
+      allow update: if admin() && request.resource.data.id == id && tripOk(request.resource.data);
+      allow delete: if admin();
+    }
+
+
+    /**
+     * One real departure. Its start is its document id, so a booking can name the exact date it
+     * bought, and only departures the admin generated exist: a date outside the schedule has no
+     * document, so it cannot be booked.
+     */
+    function departureOk(d) {
+      return d.keys().hasOnly(['start','endsAt','seatsTotal','seatsLeft','lastBooking','done','doneAt','movedFrom'])
+        && d.start is string && d.start.size() >= 16 && d.start.size() <= 30
+        && d.endsAt is string && d.endsAt.size() >= 16 && d.endsAt.size() <= 30
+        && d.seatsTotal is int && d.seatsTotal > 0 && d.seatsTotal <= 10000
+        && d.seatsLeft is int && d.seatsLeft >= 0 && d.seatsLeft <= d.seatsTotal
+        && d.lastBooking is string && d.lastBooking.size() <= 100;
+    }
+
+
+    /** A booking or a cancellation may move seats on exactly the departure it names. */
+    function seatMove(id, start) {
+      let d = request.resource.data;
+      let before = resource.data;
+      let bid = d.lastBooking;
+      let path = /databases/$(database)/documents/bookings/$(bid);
+      let afterBooking = getAfter(path).data;
+      let had = exists(path);
+      return signedIn()
+        && d.diff(before).affectedKeys().hasOnly(['seatsLeft','lastBooking'])
+        && d.start == before.start && d.seatsTotal == before.seatsTotal && d.get('endsAt','') == before.get('endsAt','')
+        && afterBooking.tripId == id && afterBooking.date == start
+        && (( !had && afterBooking.status == 'confirmed' && afterBooking.uid == request.auth.uid
+              && d.seatsLeft == before.seatsLeft - afterBooking.seats )
+            || ( had && get(path).data.status == 'confirmed'
+              && afterBooking.status == 'cancelled'
+              && (d.seatsLeft == before.seatsLeft + afterBooking.seats
+                  || (before.seatsLeft + afterBooking.seats > before.seatsTotal && d.seatsLeft == before.seatsTotal)) ))
+        && d.seatsLeft >= 0 && d.seatsLeft <= before.seatsTotal;
+    }
+
+
+    match /trips/{id}/dates/{start} {
+      allow read: if true;
+      allow create: if admin() && departureOk(request.resource.data)
+        && request.resource.data.start == start;
+      allow update: if (admin() && departureOk(request.resource.data)
+          && request.resource.data.start == resource.data.start)
+        || seatMove(id, start);
+      allow delete: if admin();
+    }
+
+
+    function paymentEntry(p) {
+      return p is map && p.keys().hasOnly(['amount','ts','by','opId'])
+        && p.amount is int && p.amount > 0 && p.amount <= 1000000
+        && p.ts is int && p.by is string && p.by.size() <= 80
+        && p.opId is string && p.opId.size() <= 64;
+    }
+    /** Sum of a payments list, up to the 10 instalments one booking may carry. */
+    function payAt(l, i) { return l.size() > i ? l[i].amount : 0; }
+    function paidSum(l) {
+      return payAt(l,0)+payAt(l,1)+payAt(l,2)+payAt(l,3)+payAt(l,4)+payAt(l,5)+payAt(l,6)+payAt(l,7)+payAt(l,8)+payAt(l,9);
+    }
+    /** Only an admin may record cash, only by appending one payment, and never by touching the frozen total. */
+    function paymentsWrite() {
+      let d = request.resource.data;
+      let before = resource.data.payments;
+      return admin()
+        && d.diff(resource.data).affectedKeys().hasOnly(['payments','lastPaymentTs'])
+        && d.get('lastPaymentTs', 0) is int
+        && d.amount == resource.data.amount && d.uid == resource.data.uid && d.tripId == resource.data.tripId
+        && d.payments is list && d.payments.size() == before.size() + 1 && d.payments.size() <= 10
+        && paymentEntry(d.payments[d.payments.size() - 1])
+        && paidSum(d.payments) <= d.amount;
+    }
+    /** A discount is only allowed when an active coupon document says exactly what it is worth. */
+    function couponOk(d, t) {
+      let c = get(/databases/$(database)/documents/coupons/$(d.coupon)).data;
+      return c.active == true
+        && c.percent is int && c.percent >= 1 && c.percent <= 60
+        && (c.get('until', '') == '' || d.date <= c.until)
+        && d.get('discount', 0) == (t.price * d.seats * c.percent) / 100;
+    }
+    function bookingOk(d, id) {
+      let t = get(/databases/$(database)/documents/trips/$(d.tripId)).data;
+      let depPath = /databases/$(database)/documents/trips/$(d.tripId)/dates/$(d.date);
+      let dep = get(depPath);
+      let depAfter = getAfter(depPath).data;
+      return d.keys().hasOnly(['id','code','tripId','title','date','uid','name','status','pickup','seats','ts','amount','endsAt','payments','cancelledBy','startAt','coupon','discount'])
+        && d.get('cancelledBy', '') == ''
+        && (!d.keys().hasAny(['startAt']) || d.startAt is timestamp)
+        && exists(depPath)
+        && dep.data.start == d.date
+        && d.endsAt is string && d.endsAt.size() <= 30
+        && d.endsAt == dep.data.endsAt
+        && d.amount is int && d.amount >= 0 && d.amount <= 1000000
+        && d.amount == t.price * d.seats - d.get('discount', 0)
+        && (d.get('coupon', '') == '' || couponOk(d, t))
+        && dep.data.seatsLeft >= d.seats
+        && depAfter.lastBooking == id
+        && depAfter.seatsLeft == dep.data.seatsLeft - d.seats
+        && d.payments is list && d.payments.size() == 0
+        && d.id == id && own(d.uid) && d.seats is int && d.seats > 0 && d.seats <= 20
+        && d.status == 'confirmed' && d.pickup is string && d.pickup.size() > 0 && d.pickup.size() <= 300
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.code is string && d.code.size() == 6 && d.date is string && d.date.size() <= 30
+        && t.active == true
+        && !blockedUser();
+    }
+    /** The admin moves a confirmed booking to another departure of the same trip; the seats move with it. */
+    function moveOk(id) {
+      let d = request.resource.data;
+      let old = resource.data;
+      let depPath = /databases/$(database)/documents/trips/$(d.tripId)/dates/$(d.date);
+      return admin()
+        && d.diff(old).affectedKeys().hasOnly(['date','startAt','endsAt','movedFrom'])
+        && d.uid == old.uid && d.tripId == old.tripId && d.seats == old.seats && d.amount == old.amount
+        && d.status == 'confirmed' && old.status == 'confirmed'
+        && exists(depPath)
+        && getAfter(depPath).data.lastBooking == id
+        && getAfter(depPath).data.seatsLeft == get(depPath).data.seatsLeft - old.seats;
+    }
+    match /bookings/{id} {
+      allow read: if own(resource.data.uid) || admin();
+      allow create: if bookingOk(request.resource.data, id);
+      // A tourist may cancel until 12 hours before the departure; the admin may cancel at any
+      // time. Whatever was paid is recorded on the booking for the admin to hand back in cash.
+      allow update: if moveOk(id) || paymentsWrite() || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','cancelledBy','cancelledAt','refundAmount','refunded'])
+        && request.resource.data.get('cancelledAt', 0) is int
+        && resource.data.status == 'confirmed' && request.resource.data.status == 'cancelled'
+        && (request.resource.data.get('cancelledBy', '') == resource.data.get('cancelledBy', '')
+            || request.resource.data.get('cancelledBy', '') == request.auth.uid)
+        && (own(resource.data.uid) || admin())
+        && (admin() || !resource.data.keys().hasAny(['startAt'])
+            || request.time < resource.data.startAt - duration.value(12, 'h'))
+        && (!request.resource.data.keys().hasAny(['refundAmount'])
+            || (request.resource.data.refundAmount is int && request.resource.data.refundAmount >= 0
+                && request.resource.data.refundAmount <= resource.data.amount))
+        && (!request.resource.data.keys().hasAny(['refunded']) || request.resource.data.refunded is bool)
+        && (!exists(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date))
+            || (getAfter(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.lastBooking == id
+                && (getAfter(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsLeft
+                      == get(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsLeft + resource.data.seats
+                    || (get(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsLeft + resource.data.seats
+                          > get(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsTotal
+                        && getAfter(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsLeft
+                          == get(/databases/$(database)/documents/trips/$(resource.data.tripId)/dates/$(resource.data.date)).data.seatsTotal)))));
+    }
+    match /reviews/{id} {
+      allow read: if resource.data.hidden == false || admin();
+      allow create: if signedIn() && own(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['id','tripId','uid','name','comment','rating','hidden','ts','photos'])
+        && request.resource.data.id == id && request.resource.data.hidden == false
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 1000
+        && exists(/databases/$(database)/documents/trips/$(request.resource.data.tripId))
+        && photosOk(request.resource.data);
+      // The owner may hide a review or answer it. The answer is one plain string and can never
+      // rewrite the star rating or the tourist's own words.
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden','reply','replyTs'])
+        && request.resource.data.hidden is bool
+        && request.resource.data.rating == resource.data.rating
+        && request.resource.data.comment == resource.data.comment
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.get('reply','') is string && request.resource.data.get('reply','').size() <= 600
+        && request.resource.data.get('replyTs',0) is int;
+      allow delete: if admin() || own(resource.data.uid);
+    }
+    /** Contact numbers shown to tourists: anyone reads, only an admin writes. */
+    function phoneOk(v) { return v is string && v.matches('[+]?[0-9]{8,15}'); }
+    match /settings/{id} {
+      allow read: if true;
+      allow create, update: if admin() && id == 'contacts'
+        && request.resource.data.keys().hasOnly(['guide','support','cancel'])
+        && request.resource.data.keys().hasAll(['guide','support','cancel'])
+        && phoneOk(request.resource.data.guide) && phoneOk(request.resource.data.support) && phoneOk(request.resource.data.cancel);
+      allow delete: if false;
+    }
+    match /support/{uid} {
+      allow read: if own(uid) || admin();
+      allow write: if own(uid) || admin();
+      match /messages/{mid} {
+        allow read: if own(uid) || admin();
+        allow create: if (own(uid) || admin())
+          && request.resource.data.keys().hasOnly(['from','text','ts','name'])
+          && request.resource.data.from is string && request.resource.data.from.size() <= 40
+          && request.resource.data.text is string && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.ts is int;
+        allow update, delete: if false;
+      }
+    }
+
+    match /coupons/{code} {
+      allow get: if signedIn() && resource.data.active == true;
+      allow list: if admin();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['percent','active','until','label'])
+        && request.resource.data.percent is int && request.resource.data.percent >= 1 && request.resource.data.percent <= 60
+        && request.resource.data.active is bool
+        && request.resource.data.get('until', '') is string && request.resource.data.get('until', '').size() <= 10
+        && request.resource.data.get('label', '') is string && request.resource.data.get('label', '').size() <= 60;
+      allow delete: if admin();
+    }
+
+    match /content/{id} {
+      allow read: if true;
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['kind','titleEn','titleAr','bodyEn','bodyAr','order','active','tripId'])
+        && request.resource.data.kind in ['article','faq','itinerary']
+        && request.resource.data.titleEn is string && request.resource.data.titleEn.size() <= 200
+        && request.resource.data.bodyEn is string && request.resource.data.bodyEn.size() <= 8000
+        && request.resource.data.get('bodyAr', '') is string && request.resource.data.get('bodyAr', '').size() <= 8000;
+      allow delete: if admin();
+    }
+
+    match /guides/{id} {
+      allow read: if signedIn();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['name','phone','role','photo','active','note'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() >= 8 && request.resource.data.phone.size() <= 20
+        && request.resource.data.role in ['guide','driver']
+        && request.resource.data.active is bool;
+      allow delete: if admin();
+    }
+
+    match /activity/{id} {
+      allow read: if admin();
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly(['ts','uid','email','action','ref','amount'])
+        && request.resource.data.ts is int
+        && request.resource.data.action is string && request.resource.data.action.size() <= 60;
+      allow update, delete: if false;
+    }
+
+    match /expenses/{id} {
+      allow read, create, update: if admin()
+        && request.resource.data.keys().hasOnly(['tripId','date','kind','amount','note','ts','uid'])
+        && request.resource.data.amount is int && request.resource.data.amount >= 0 && request.resource.data.amount <= 1000000
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 40;
+      allow delete: if admin();
+    }
+
+    match /refunds/{id} {
+      allow read: if admin() || (signedIn() && request.auth.uid == resource.data.uid);
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly(['bookingId','uid','amount','ts','by','note'])
+        && request.resource.data.amount is int && request.resource.data.amount > 0;
+      allow update, delete: if false;
+    }
+
+    /** One message the owner sends to every phone. Everyone reads the newest; only an admin writes. */
+    match /broadcast/{id} {
+      allow read: if true;
+      allow create: if admin()
+        && request.resource.data.keys().hasOnly(['title','body','ts','by'])
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 500
+        && request.resource.data.ts is int && request.resource.data.by is string && request.resource.data.by.size() <= 80;
+      allow update, delete: if admin();
+    }
+
+    match /health/{id} { allow read: if true; }
+  }
+}
+
+
+

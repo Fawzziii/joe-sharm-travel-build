@@ -51,6 +51,11 @@ public class Store {
         public String durKey = "day_trip", lvlKey = "lvl_all";
         public String img = "", imgCredit = "";
         public long price = 0;
+        /** What a child seat costs. 0 means children pay the adult price. */
+        public long childPrice = 0;
+        /** Seasonal cut on the adult price, in percent, between seasonFrom and seasonTo. */
+        public int seasonPercent = 0;
+        public String seasonFrom = "", seasonTo = "";
         /** Seats on one departure. Each departure keeps its own count; there is no trip-wide pool. */
         public int seatsTotal = 0;
         /** Legacy trip-wide counter from before per-departure seats. No longer written or read. */
@@ -138,6 +143,8 @@ public class Store {
                 JSONArray ph = new JSONArray(); for (String x : customPhotos) ph.put(x); o.put("photos", ph);
                 o.put("am", am); o.put("slots", slots); o.put("gallery", gallery); o.put("endsAt", endsAt);
                 o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups);
+                o.put("childPrice", childPrice); o.put("seasonPercent", seasonPercent);
+                o.put("seasonFrom", seasonFrom); o.put("seasonTo", seasonTo);
             } catch (Exception e) {}
             return o;
         }
@@ -163,6 +170,8 @@ public class Store {
             t.endsAt = o.optString("endsAt");
             t.guideName = o.optString("guideName"); t.guidePhone = o.optString("guidePhone");
             t.pickups = o.optString("pickups");
+            t.childPrice = o.optLong("childPrice", 0); t.seasonPercent = o.optInt("seasonPercent", 0);
+            t.seasonFrom = o.optString("seasonFrom"); t.seasonTo = o.optString("seasonTo");
             return t;
         }
     }
@@ -204,6 +213,8 @@ public class Store {
         /** Every cash instalment the guide recorded, oldest first. A booking is paid when they add up to the total. */
         public List<Payment> payments = new ArrayList<Payment>();
         /** Cash the guide still has to hand back after a cancellation. 0 when nothing is owed. */
+        /** Money taken off the list price: child seats plus a seasonal cut. Never more than the total. */
+        public long discount = 0;
         public long refundAmount = 0;
         /** Set by the admin once the cash actually went back to the tourist. */
         public boolean refunded = false;
@@ -229,7 +240,7 @@ public class Store {
                 o.put("id", id); o.put("code", code); o.put("tripId", tripId); o.put("title", title);
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
                 o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("cancelledBy", cancelledBy);
-                o.put("amount", amount); o.put("endsAt", endsAt);
+                o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
                 o.put("refundAmount", refundAmount); o.put("refunded", refunded);
                 JSONArray pa = new JSONArray();
                 for (Payment p : payments) pa.put(p.j());
@@ -245,6 +256,7 @@ public class Store {
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup");
             b.amount = o.optLong("amount"); b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
+            b.discount = o.optLong("discount", 0);
             JSONArray pa = o.optJSONArray("payments");
             if (pa != null) for (int i = 0; i < pa.length(); i++) {
                 JSONObject po = pa.optJSONObject(i);
@@ -280,6 +292,9 @@ public class Store {
         public int rating = 5;
         public boolean hidden = false;
         public long ts = 0;
+        /** The owner's public answer to this review, empty until they write one. */
+        public String reply = "";
+        public long replyTs = 0;
         /** Up to 3 photos, each a small base64 JPEG (about 100 KB). */
         public List<String> photos = new ArrayList<String>();
         JSONObject j() {
@@ -287,6 +302,7 @@ public class Store {
             try {
                 o.put("id", id); o.put("tripId", tripId); o.put("uid", uid); o.put("name", name);
                 o.put("comment", comment); o.put("rating", rating); o.put("hidden", hidden); o.put("ts", ts);
+                o.put("reply", reply); o.put("replyTs", replyTs);
                 JSONArray a = new JSONArray(); for (String p : photos) a.put(p); o.put("photos", a);
             } catch (Exception e) {}
             return o;
@@ -296,6 +312,7 @@ public class Store {
             r.id = o.optString("id"); r.tripId = o.optString("tripId"); r.uid = o.optString("uid");
             r.name = o.optString("name"); r.comment = o.optString("comment");
             r.rating = o.optInt("rating", 5); r.hidden = o.optBoolean("hidden", false); r.ts = o.optLong("ts");
+            r.reply = o.optString("reply"); r.replyTs = o.optLong("replyTs");
             JSONArray a = o.optJSONArray("photos");
             if (a != null) for (int i = 0; i < a.length() && i < 3; i++) r.photos.add(a.optString(i));
             return r;

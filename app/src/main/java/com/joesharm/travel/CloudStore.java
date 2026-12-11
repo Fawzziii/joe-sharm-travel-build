@@ -43,6 +43,9 @@ final class CloudStore {
     private final Map<String, Store.Review> prevReviews = new HashMap<>();
     private boolean reviewsPrimed = false;
     private boolean bookingsPrimed = false;
+    /** The last broadcast every phone saw, so a new one is announced exactly once. */
+    private String bcastSeen = "";
+    private boolean bcastPrimed = false;
     private final Set<Integer> snapshots=new HashSet<>();
     private final Map<Integer,Boolean> caches=new HashMap<>();
     boolean ready = false, offline = false;
@@ -288,6 +291,23 @@ final class CloudStore {
             prevReviews.clear(); for (Store.Review r : reviews) prevReviews.put(r.id, r);
             reviewsPrimed = true;
             snapshot(2,s); }));
+        // One message channel for everyone: the admin writes a document, every phone posts it.
+        listeners.add(db.collection("broadcast").orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                .limit(1).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null||s==null)return;
+            if(s.getMetadata().hasPendingWrites())return;
+            for(DocumentSnapshot d:s.getDocuments()){
+                String id=d.getId();
+                if(bcastPrimed && !id.equals(bcastSeen)){
+                    String title=d.getString("title"), body=d.getString("body");
+                    if(eventSink!=null&&title!=null&&!title.isEmpty())eventSink.onEvent(new BookingEvents.Ev(id,title,body==null?"":body));
+                }
+                bcastSeen=id;
+                bcastTitle=d.getString("title")==null?"":d.getString("title");
+                bcastBody=d.getString("body")==null?"":d.getString("body");
+                Long bt=d.getLong("ts"); bcastTs=bt==null?0:bt.longValue();
+            }
+            bcastPrimed=true; }));
     }
 
     /** One listener per trip, so every departure carries its own seats. */
@@ -580,7 +600,7 @@ final class CloudStore {
             } else src.setException(e);
         });
     }
-    void book(String tripId,int seats,int language,String pickup,String date,Done<Store.Booking> done){
+    void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
         final Store.User user=me;
         final DocumentReference tRef=db.collection("trips").document(tripId);
@@ -598,7 +618,12 @@ final class CloudStore {
             if(start==null||start.isEmpty())start=date;
             if(!start.equals(date))throw new IllegalStateException("That departure is no longer available.");
             if(!t.active||seats<1||seats>20||seats>left)throw new IllegalStateException("The selected seats or departure are no longer available.");
-            b.title=t.title(language);b.amount=t.price*seats;b.endsAt=endsAt==null?"":endsAt;
+            b.title=t.title(language);b.endsAt=endsAt==null?"":endsAt;
+            long base=t.price*seats;
+            long childOff=(t.childPrice>0&&children>0)?Math.max(0,(t.price-t.childPrice))*Math.min(children,seats):0;
+            long seasonOff=seasonCut(t,date,base);
+            long off=Math.min(base,childOff+seasonOff);
+            b.discount=off;b.amount=base-off;
             java.util.Map<String,Object> bdata=map(b.j());
             // The booking rules allow only the create-time fields: the refund markers are added
             // later, when a booking is cancelled. Sending them at create is rejected.
@@ -610,6 +635,15 @@ final class CloudStore {
             return b;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /** The seasonal cut on one booking, from the trip's own season window. */
+    static long seasonCut(Store.Trip t,String date,long base){
+        if(t==null||t.seasonPercent<=0||date==null||date.length()<10)return 0;
+        String day=date.substring(0,10);
+        if(t.seasonFrom!=null&&!t.seasonFrom.isEmpty()&&day.compareTo(t.seasonFrom)<0)return 0;
+        if(t.seasonTo!=null&&!t.seasonTo.isEmpty()&&day.compareTo(t.seasonTo)>0)return 0;
+        return base*t.seasonPercent/100;
+    }
+
     /** Guide records the cash they actually took. Refuses a payment once the booking is fully paid. */
     void collect(String id,long amount,String by,String opId,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
@@ -801,6 +835,66 @@ final class CloudStore {
             return (Void)null;
         }).addOnSuccessListener(v->{logActivity("departure_moved",tripId+" "+oldStart+" -> "+newStart,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
+    /** The owner answers one review; the answer shows under it for every tourist. */
+    void replyReview(String id,String text,Done<Void> done){
+        db.collection("reviews").document(id)
+                .update("reply",text,"replyTs",System.currentTimeMillis())
+                .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
+    /** The admin sends one message to every phone. Each app posts it as a local notification. */
+    void sendBroadcast(String title,String body,Done<Void> done){
+        java.util.Map<String,Object> m=new java.util.HashMap<>();
+        m.put("title",title);m.put("body",body);m.put("ts",System.currentTimeMillis());
+        m.put("by",me==null?"":me.name);
+        db.collection("broadcast").document().set(m)
+                .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
+    private String bcastTitle="",bcastBody="";
+    private long bcastTs=0;
+    String lastBroadcastTitle(){return bcastTitle;}
+    String lastBroadcastBody(){return bcastBody;}
+    long lastBroadcastTs(){return bcastTs;}
+
+    /** Moves a confirmed booking to another departure of the same trip and carries its seats with it. */
+    void moveBooking(final Store.Booking b,final String newDate,final Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        if(b==null||newDate==null||newDate.isEmpty()){done.fail(new IllegalStateException("Pick a departure."));return;}
+        final DocumentReference bRef=db.collection("bookings").document(b.id);
+        final DocumentReference tRef=db.collection("trips").document(b.tripId);
+        final DocumentReference fromRef=tRef.collection("dates").document(b.date);
+        final DocumentReference toRef=tRef.collection("dates").document(newDate);
+        tx((Transaction.Function<Void>) t->{
+            DocumentSnapshot bs=t.get(bRef);
+            if(!bs.exists())throw new IllegalStateException("This booking is no longer there.");
+            String status=bs.getString("status");
+            if(!"confirmed".equals(status))throw new IllegalStateException("Only a confirmed booking can move.");
+            Long seatsL=bs.getLong("seats");int seats=seatsL==null?1:seatsL.intValue();
+            DocumentSnapshot ds=t.get(toRef);
+            if(!ds.exists())throw new IllegalStateException("That departure is no longer available.");
+            Long leftL=ds.getLong("seatsLeft");int left=leftL==null?0:leftL.intValue();
+            if(left<seats)throw new IllegalStateException("That departure does not have enough seats.");
+            String endsAt=ds.getString("endsAt");if(endsAt==null)endsAt="";
+            String oldDate=bs.getString("date");if(oldDate==null)oldDate="";
+            if(!newDate.equals(oldDate)){
+                DocumentSnapshot fs=t.get(fromRef);
+                if(fs.exists()){
+                    Long ol=fs.getLong("seatsLeft");int o=ol==null?0:ol.intValue();
+                    Long ot=fs.getLong("seatsTotal");int otn=ot==null?0:ot.intValue();
+                    t.update(fromRef,"seatsLeft",Math.min(otn,o+seats),"lastBooking",b.id);
+                }
+            }
+            t.update(toRef,"seatsLeft",left-seats,"lastBooking",b.id);
+            java.util.Map<String,Object> m=new java.util.HashMap<>();
+            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);
+            java.util.Date sd=Dates.parse(newDate.length()==10?newDate+" 23:59":newDate);
+            if(sd!=null)m.put("startAt",new com.google.firebase.Timestamp(sd));
+            t.update(bRef,m);
+            return null;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}

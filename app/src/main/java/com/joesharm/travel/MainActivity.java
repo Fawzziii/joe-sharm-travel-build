@@ -147,6 +147,8 @@ public class MainActivity extends Activity {
     static int nid(BookingEvents.Ev ev) {
         String key = ev.kind == BookingEvents.NEW_REVIEW
                 ? ev.kind + "|" + ev.review.id
+                : ev.kind == BookingEvents.BROADCAST
+                ? ev.kind + "|" + ev.bcastId
                 : ev.kind + "|" + ev.booking.id + "|" + ev.booking.paidTotal() + "|" + ev.booking.status;
         int h = key.hashCode();
         return h == Notif.SUMMARY_ID ? 1001 : h;
@@ -195,6 +197,10 @@ public class MainActivity extends Activity {
 
     void bookingNotification(BookingEvents.Ev ev) {
         Store.User u = store.session();
+        if (ev.kind == BookingEvents.BROADCAST) {
+            Notif.post(this, ev.bcastTitle, ev.bcastBody, nid(ev), Notif.CH_NEWS);
+            return;
+        }
         if (ev.kind == BookingEvents.NEW_REVIEW) {
             if (!adminUi()) return;
             Store.Review r = ev.review;
@@ -217,6 +223,9 @@ public class MainActivity extends Activity {
                 && !u.uid.equals(ev.booking.cancelledBy)) {
             Notif.post(this, T("notif_cancel_you_t"),
                     tripTitle + " \u00B7 " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_CANCEL , evExtra(ev));
+        } else if (ev.kind == BookingEvents.MOVED && u != null && ev.booking.uid.equals(u.uid)) {
+            Notif.post(this, T("notif_move_t"),
+                    tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
             Notif.post(this, T("notif_pay_t"),
                     ev.booking.paidTotal() + " / " + ev.booking.amount + " " + T("cur") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
@@ -2209,6 +2218,8 @@ public class MainActivity extends Activity {
         if (adminUi()) AdminExtra.usersCard(this, b);
         if (adminUi()) AdminExtra.activityCard(this, b);
         if (adminUi()) AdminExtra.guidesCard(this, b);
+        if (adminUi()) AdminExtra.broadcastCard(this, b);
+        if (adminUi()) AdminExtra.moneyCard(this, b);
         if (adminUi()) AdminExtra.bestSellers(this, b);
 
         quickLinksCard(b);
@@ -2504,12 +2515,19 @@ public class MainActivity extends Activity {
             // Part 3: the comment itself, dark enough to read comfortably.
             if (!r.comment.isEmpty()) c.addView(tv(r.comment, 13, INK, false), lp(4));
             if (!r.photos.isEmpty()) c.addView(reviewPhotos(r), lp(6));
+            if (r.reply != null && !r.reply.isEmpty()) c.addView(replyBox(r), lp(6));
             hairline(c);
             // Part 4: state and the hide/show action.
             LinearLayout bot = new LinearLayout(this);
             bot.setGravity(Gravity.CENTER_VERTICAL);
             bot.addView(tv(r.hidden ? "[" + T("hidden_tag") + "]" : "", 11, MUTED, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView rp = tv(r.reply == null || r.reply.isEmpty() ? T("reply_btn") : T("reply_edit"), 12, TEAL, true);
+            rp.setPadding(dp(8), dp(4), dp(8), dp(4));
+            rp.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { replyDialog(r); }
+            });
+            bot.addView(rp);
             TextView hb = tv(r.hidden ? T("unhide") : T("hide"), 12, r.hidden ? GREENOK : RED, true);
             hb.setPadding(dp(8), dp(4), dp(8), dp(4));
             hb.setOnClickListener(new View.OnClickListener() {
@@ -2521,6 +2539,87 @@ public class MainActivity extends Activity {
             shown++;
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_star, T("no_reviews"), L4("Reviews from tourists will show up here.", "\u041e\u0442\u0437\u044b\u0432\u044b \u0442\u0443\u0440\u0438\u0441\u0442\u043e\u0432 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.", "Le recensioni dei turisti appariranno qui.", "\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0627\u0644\u0632\u0648\u0627\u0631 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."), null, null), lp(6));
+    }
+
+    /** The owner answer under a review, in the same cream box on both sides of the app. */
+    View replyBox(Store.Review r) {
+        LinearLayout rb = new LinearLayout(this);
+        rb.setOrientation(LinearLayout.VERTICAL);
+        rb.setBackground(round(0xFFF3EEE2, 14));
+        rb.setPadding(dp(12), dp(10), dp(12), dp(10));
+        rb.addView(tv(T("reply_lbl"), 11, TEAL, true));
+        rb.addView(tv(r.reply, 13, INK, false), lp(3));
+        return rb;
+    }
+
+    /** The owner writes or edits the public answer to one review. */
+    void replyDialog(final Store.Review r) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.addView(tv(T("reply_title"), 18, NAVY, true));
+        f.addView(tv(r.name + "  " + stars(r.rating), 12, MUTED, false), lp(4));
+        if (!r.comment.isEmpty()) f.addView(tv(r.comment, 13, INK, false), lp(8));
+        final EditText body = field(T("reply_hint"), false);
+        body.setSingleLine(false);
+        body.setMinLines(3);
+        if (r.reply != null) body.setText(r.reply);
+        f.addView(body, lp(10));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("save"), NAVY, new Runnable() {
+            public void run() {
+                String text = body.getText().toString().trim();
+                if (text.isEmpty()) { toast(T("reply_hint")); return; }
+                if (text.length() > 600) { toast(T("reply_long")); return; }
+                if (store.cloud == null) { dlg.dismiss(); return; }
+                store.cloud.replyReview(r.id, text, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { dlg.dismiss(); toast(T("reply_ok")); render(); }
+                    public void fail(Exception e) { showError(e); }
+                });
+            }
+        }, dlg), lp(10));
+        dlg.show();
+    }
+
+    /** Pick another departure of the same trip: the seats move with the booking. */
+    void moveDialog(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.addView(tv(T("move_title"), 18, NAVY, true));
+        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 12, MUTED, false), lp(4));
+        f.addView(tv(T("move_note"), 11, MUTED, false), lp(4));
+        final Dialog dlg = sheet(f);
+        List<Store.Departure> ds = store.departures(k.tripId);
+        int shown = 0;
+        for (final Store.Departure d : ds) {
+            if (d.start.equals(k.date) || d.seatsLeft < k.seats) continue;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(14), dp(12), dp(14), dp(12));
+            row.setBackground(round(0xFFF7F2E8, 14));
+            row.addView(tv(Dates.fmt(d.start, LN[li]), 14, INK, true),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tv(d.seatsLeft + " " + T("seats_left"), 12, TEAL, true));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (busy) return;
+                    if (store.cloud == null) { dlg.dismiss(); return; }
+                    busy = true;
+                    store.cloud.moveBooking(k, d.start, new CloudStore.Done<Void>() {
+                        public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("move_ok")); render(); }
+                        public void fail(Exception e) { busy = false; showError(e); }
+                    });
+                }
+            });
+            f.addView(row, lp(8));
+            shown++;
+        }
+        if (shown == 0) f.addView(tv(T("move_none"), 13, MUTED, false), lp(10));
+        f.addView(dialogActions(T("close"), MUTED, new Runnable() {
+            public void run() { dlg.dismiss(); }
+        }, dlg), lp(10));
+        dlg.show();
     }
 
     /** Rounded white dialog that replaces the stock AlertDialog frame. */
@@ -4293,6 +4392,11 @@ public class MainActivity extends Activity {
         pl.setGravity(ga);
         pc.addView(pl);
         pc.addView(kvRow(T("per_person"), tv(money(t.price), 14, NAVY, true)), lp(10));
+        if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(money(t.childPrice), 14, NAVY, true)), lp(6));
+        if (t.seasonPercent > 0) {
+            String win = t.seasonFrom + "  -  " + t.seasonTo;
+            pc.addView(tv(T("season_lbl") + ": " + t.seasonPercent + "%  " + win, 11, TEAL, false), lp(6));
+        }
         View dv = new View(this);
         dv.setBackgroundColor(0x140A1F33);
         LinearLayout.LayoutParams dvlp = new LinearLayout.LayoutParams(-1, dp(1));
@@ -4420,7 +4524,7 @@ public class MainActivity extends Activity {
             public void run() {
                 if (busy) return;
                 busy = true;
-                store.book(t.id, count, li, place, selected, new CloudStore.Done<Store.Booking>() {
+                store.book(t.id, count, 0, li, place, selected, new CloudStore.Done<Store.Booking>() {
                     public void ok(Store.Booking b) {
                         busy = false;
                         showConfirm(t, b, count, place, selected);
@@ -4532,6 +4636,13 @@ public class MainActivity extends Activity {
         seats.setInputType(InputType.TYPE_CLASS_NUMBER);
         seats.setText("1");
         f.addView(seats, lp(8));
+        final EditText kids = field(T("children_hint"), false);
+        kids.setInputType(InputType.TYPE_CLASS_NUMBER);
+        kids.setText("0");
+        if (t.childPrice > 0) {
+            f.addView(tv(T("children") + "  ·  " + money(t.childPrice), 13, INK, true), lp(14));
+            f.addView(kids, lp(8));
+        }
         ScrollView sc = new ScrollView(this);
         sc.addView(f);
         final Dialog dlg = sheet(sc);
@@ -4548,8 +4659,13 @@ public class MainActivity extends Activity {
                 if (busy) return;
                 busy = true;
                 final int count = n;
+                int k;
+                try { k = Integer.parseInt(kids.getText().toString().trim()); }
+                catch (Exception e) { k = 0; }
+                if (k < 0 || k > n) k = 0;
+                final int kidsCount = k;
                 final String selected = chosenSlot;
-                store.book(t.id, count, li, pk, selected, new CloudStore.Done<Store.Booking>() {
+                store.book(t.id, count, kidsCount, li, pk, selected, new CloudStore.Done<Store.Booking>() {
                     public void ok(Store.Booking b) { busy = false; dlg.dismiss(); showConfirm(t, b, count, pk, selected); }
                     public void fail(Exception e) { busy = false; showError(e); }
                 });
@@ -4631,6 +4747,7 @@ public class MainActivity extends Activity {
                 }
                 c.addView(ph, lp(6));
             }
+            if (r.reply != null && !r.reply.isEmpty()) c.addView(replyBox(r), lp(6));
             if (admin) {
                 Button hb = btn(r.hidden ? T("unhide") : T("hide"), MUTED);
                 hb.setOnClickListener(new View.OnClickListener() {
@@ -5353,6 +5470,13 @@ public class MainActivity extends Activity {
         money.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? CORAL : GREENOK), lp(6));
         f.addView(money, lp(14));
 
+        if (adminUi() && "confirmed".equals(k.status)) {
+            Button mv = btn(T("move_btn"), 0xFF2F6F8F);
+            mv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { moveDialog(k); }
+            });
+            f.addView(mv, lp(10));
+        }
         if (overdue(k)) f.addView(tv(T("overdue_tag"), 12, RED, true), lp(8));
         if (!k.payments.isEmpty()) {
             f.addView(tv(T("payments_lbl"), 13, TEAL, true), lp(12));
@@ -5518,6 +5642,16 @@ public class MainActivity extends Activity {
         b.addView(tEn, lp(4));
         b.addView(tv(T("f_desc"), 11, MUTED, false), lp(8));
         b.addView(dEn, lp(4));
+        final EditText childPrice = field("0", false);
+        childPrice.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (editing != null && editing.childPrice > 0) childPrice.setText(String.valueOf(editing.childPrice));
+        final EditText seasonPct = field("0", false);
+        seasonPct.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (editing != null && editing.seasonPercent > 0) seasonPct.setText(String.valueOf(editing.seasonPercent));
+        final EditText seasonFrom = field("2026-01-01", false);
+        if (editing != null) seasonFrom.setText(editing.seasonFrom);
+        final EditText seasonTo = field("2026-01-01", false);
+        if (editing != null) seasonTo.setText(editing.seasonTo);
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.TOP);
         LinearLayout col1 = new LinearLayout(this);
@@ -5541,6 +5675,12 @@ public class MainActivity extends Activity {
         priceRow.addView(col2, cp2);
         priceRow.addView(col3, cp3);
         b.addView(priceRow, lp(8));
+        String[] lbls = {T("child_price"), T("season_pct"), T("season_from"), T("season_to")};
+        EditText[] inps = {childPrice, seasonPct, seasonFrom, seasonTo};
+        for (int i = 0; i < lbls.length; i++) {
+            b.addView(tv(lbls[i], 11, MUTED, false), lp(8));
+            b.addView(inps[i], lp(4));
+        }
         b.addView(tv(T("pickup"), 11, MUTED, false), lp(10));
         b.addView(meet, lp(4));
         b.addView(tv(T("f_guide"), 11, MUTED, false), lp(10));
@@ -5626,6 +5766,12 @@ public class MainActivity extends Activity {
                 t.tEn = tEn.getText().toString().trim();
                 t.dEn = dEn.getText().toString().trim();
                 try { t.price = Long.parseLong(price.getText().toString().trim()); } catch (Exception e) { t.price = 0; }
+                try { t.childPrice = Long.parseLong(childPrice.getText().toString().trim()); } catch (Exception e) { t.childPrice = 0; }
+                try { t.seasonPercent = Integer.parseInt(seasonPct.getText().toString().trim()); } catch (Exception e) { t.seasonPercent = 0; }
+                if (t.seasonPercent < 0) t.seasonPercent = 0;
+                if (t.seasonPercent > 60) t.seasonPercent = 60;
+                t.seasonFrom = seasonFrom.getText().toString().trim();
+                t.seasonTo = seasonTo.getText().toString().trim();
                 try { t.seatsTotal = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception e) { t.seatsTotal = 10; }
                 try { t.durMin = Math.max(1, Integer.parseInt(hours.getText().toString().trim())) * 60; }
                 catch (Exception e) { t.durMin = 480; }

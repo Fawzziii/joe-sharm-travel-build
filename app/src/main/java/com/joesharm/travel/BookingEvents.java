@@ -16,13 +16,22 @@ final class BookingEvents {
     static final int CANCELLED = 2;
     static final int PAYMENT = 3;
     static final int NEW_REVIEW = 4;
+    /** One message the admin sent to every phone. */
+    static final int BROADCAST = 5;
+    /** The admin moved a booking to another departure of the same trip. */
+    static final int MOVED = 6;
 
     static final class Ev {
         final int kind;
         final Store.Booking booking; // null on review events
         final Store.Review review;   // null on booking events
-        Ev(int kind, Store.Booking b) { this.kind = kind; this.booking = b; this.review = null; }
-        Ev(int kind, Store.Review r) { this.kind = kind; this.booking = null; this.review = r; }
+        final String bcastId, bcastTitle, bcastBody;
+        Ev(int kind, Store.Booking b) { this.kind = kind; this.booking = b; this.review = null;
+            this.bcastId = ""; this.bcastTitle = ""; this.bcastBody = ""; }
+        Ev(int kind, Store.Review r) { this.kind = kind; this.booking = null; this.review = r;
+            this.bcastId = ""; this.bcastTitle = ""; this.bcastBody = ""; }
+        Ev(String id, String title, String body) { this.kind = BROADCAST; this.booking = null;
+            this.review = null; this.bcastId = id; this.bcastTitle = title; this.bcastBody = body; }
     }
 
     /**
@@ -41,6 +50,9 @@ final class BookingEvents {
                 out.add(new Ev(CANCELLED, b));
             if (b.paidTotal() > old.paidTotal())
                 out.add(new Ev(PAYMENT, b));
+            if ("confirmed".equals(old.status) && "confirmed".equals(b.status)
+                    && old.date != null && !old.date.equals(b.date))
+                out.add(new Ev(MOVED, b));
         }
         return out;
     }

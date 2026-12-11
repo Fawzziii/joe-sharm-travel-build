@@ -305,6 +305,137 @@ class AdminExtra {
     }
 
     /** Guides and drivers the office works with: name, number, and who is still active. */
+    /** One message to every phone, with ready-made templates so nothing has to be typed twice. */
+    static void broadcastCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("bcast_title"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("bcast_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        final EditText title = m.field(m.T("bcast_head"), false);
+        title.setText(m.T("bcast_default_head"));
+        final EditText body = m.field(m.T("bcast_body"), false);
+        body.setSingleLine(false);
+        body.setMinLines(3);
+        c.addView(title, m.lp(8));
+        c.addView(body, m.lp(6));
+        LinearLayout tpl = new LinearLayout(m);
+        tpl.setOrientation(LinearLayout.HORIZONTAL);
+        final String[] keys = {"bcast_t1", "bcast_t2", "bcast_t3"};
+        for (int i = 0; i < keys.length; i++) {
+            final String key = keys[i];
+            TextView chip = m.tv(m.T(key), 11, MainActivity.TEAL, true);
+            chip.setPadding(m.dp(10), m.dp(6), m.dp(10), m.dp(6));
+            chip.setBackground(m.round(0xFFF3EEE2, 14));
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    body.setText(m.T(key + "_body"));
+                }
+            });
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            clp.rightMargin = m.dp(6);
+            tpl.addView(chip, clp);
+        }
+        c.addView(tpl, m.lp(8));
+        Button send = m.btn(m.T("bcast_send"), MainActivity.NAVY);
+        send.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String h = title.getText().toString().trim();
+                String t = body.getText().toString().trim();
+                if (h.isEmpty()) { m.toast(m.T("bcast_head")); return; }
+                if (t.isEmpty()) { m.toast(m.T("bcast_body")); return; }
+                if (t.length() > 500) { m.toast(m.T("bcast_long")); return; }
+                if (m.store.cloud == null) return;
+                m.store.cloud.sendBroadcast(h, t, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { m.toast(m.T("bcast_ok")); m.render(); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        c.addView(send, m.lp(10));
+        String last = m.store.cloud == null ? "" : m.store.cloud.lastBroadcastTitle();
+        if (last != null && !last.isEmpty()) {
+            c.addView(m.tv(m.T("bcast_last") + ": " + last, 11, MainActivity.MUTED, false), m.lp(8));
+        }
+        b.addView(c, m.lp(10));
+    }
+
+    /** Where the cash stands: collected, still owed, and owed back after cancellations. */
+    static void moneyCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("money_title"), 14, MainActivity.INK, true));
+        long taken = 0, due = 0, back = 0;
+        for (Store.Booking k : m.store.bookings()) {
+            taken += k.paidTotal();
+            if (!"cancelled".equals(k.status)) due += k.due();
+            if (k.refundAmount > 0 && !k.refunded) back += k.refundAmount;
+        }
+        c.addView(m.tv(m.T("money_taken") + ": " + m.money(taken), 13, MainActivity.TEAL, true), m.lp(8));
+        c.addView(m.tv(m.T("money_due") + ": " + m.money(due), 13, MainActivity.INK, true), m.lp(4));
+        c.addView(m.tv(m.T("money_back") + ": " + m.money(back), 13, back > 0 ? MainActivity.CORAL : MainActivity.MUTED, true), m.lp(4));
+        Button open = m.btn(m.T("money_open"), MainActivity.NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { showMoney(m); }
+        });
+        c.addView(open, m.lp(10));
+        b.addView(c, m.lp(10));
+    }
+
+    /** Every movement in one list, newest first: each cash instalment and each cancellation. */
+    static void showMoney(final MainActivity m) {
+        final class Row {
+            long ts; String text; long amount; boolean out;
+            Row(long ts, String text, long amount, boolean out) { this.ts = ts; this.text = text; this.amount = amount; this.out = out; }
+        }
+        List<Row> rows = new java.util.ArrayList<Row>();
+        for (Store.Booking k : m.store.bookings()) {
+            for (Store.Payment p : k.payments) {
+                rows.add(new Row(p.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  " + p.by, p.amount, false));
+            }
+            if ("cancelled".equals(k.status) && k.refundAmount > 0) {
+                rows.add(new Row(k.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  "
+                        + (k.refunded ? m.T("money_refunded") : m.T("money_refund_owed")), k.refundAmount, true));
+            }
+        }
+        java.util.Collections.sort(rows, new java.util.Comparator<Row>() {
+            public int compare(Row a, Row b) { return Long.compare(b.ts, a.ts); }
+        });
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(20), m.dp(20), 0);
+        f.addView(m.tv(m.T("money_title"), 18, MainActivity.NAVY, true));
+        f.addView(m.tv(m.T("money_note"), 11, MainActivity.MUTED, false), m.lp(4));
+        final Dialog dlg = m.sheet(f);
+        java.text.SimpleDateFormat raw = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+        int shown = 0;
+        for (Row r : rows) {
+            if (shown >= 200) break;
+            LinearLayout line = new LinearLayout(m);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout left = new LinearLayout(m);
+            left.setOrientation(LinearLayout.VERTICAL);
+            left.addView(m.tv(r.text, 12, MainActivity.INK, true));
+            left.addView(m.tv(r.ts > 0 ? raw.format(new Date(r.ts)) : "", 10, MainActivity.MUTED, false), m.lp(2));
+            line.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            line.addView(m.tv((r.out ? "-" : "+") + m.money(r.amount), 13,
+                    r.out ? MainActivity.CORAL : MainActivity.TEAL, true));
+            f.addView(line, m.lp(10));
+            shown++;
+        }
+        if (shown == 0) f.addView(m.tv(m.T("money_none"), 13, MainActivity.MUTED, false), m.lp(10));
+        f.addView(m.dialogActions(m.T("close"), MainActivity.MUTED, new Runnable() {
+            public void run() { dlg.dismiss(); }
+        }, dlg), m.lp(10));
+        dlg.show();
+    }
+
     static void guidesCard(final MainActivity m, LinearLayout b) {
         LinearLayout c = new LinearLayout(m);
         c.setOrientation(LinearLayout.VERTICAL);
