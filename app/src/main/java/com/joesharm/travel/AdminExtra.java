@@ -98,6 +98,45 @@ class AdminExtra {
         return "\"" + v.replace("\"", "\"\"") + "\"";
     }
 
+    /** Which trips actually sell: seats and money per trip, best first. Built from the live booking list. */
+    static void bestSellers(final MainActivity m, LinearLayout b) {
+        List<Store.Booking> all = m.store.bookings();
+        java.util.LinkedHashMap<String, long[]> byTrip = new java.util.LinkedHashMap<String, long[]>();
+        java.util.HashMap<String, String> names = new java.util.HashMap<String, String>();
+        for (Store.Booking k : all) {
+            if ("cancelled".equals(k.status)) continue;
+            String key = k.tripId == null || k.tripId.isEmpty() ? k.title : k.tripId;
+            long[] agg = byTrip.get(key);
+            if (agg == null) { agg = new long[]{0, 0}; byTrip.put(key, agg); }
+            agg[0] += k.seats;
+            agg[1] += k.amount;
+            if (!names.containsKey(key)) names.put(key, k.title);
+        }
+        if (byTrip.isEmpty()) return;
+        java.util.List<java.util.Map.Entry<String, long[]>> rows =
+                new java.util.ArrayList<java.util.Map.Entry<String, long[]>>(byTrip.entrySet());
+        java.util.Collections.sort(rows, new java.util.Comparator<java.util.Map.Entry<String, long[]>>() {
+            public int compare(java.util.Map.Entry<String, long[]> a, java.util.Map.Entry<String, long[]> c) {
+                return Long.compare(c.getValue()[0], a.getValue()[0]);
+            }
+        });
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("best_sellers"), 14, MainActivity.INK, true));
+        int shown = 0;
+        for (java.util.Map.Entry<String, long[]> e : rows) {
+            if (shown++ >= 5) break;
+            String name = names.get(e.getKey());
+            if (name == null || name.isEmpty()) name = e.getKey();
+            line(m, c, name, m.nd(String.valueOf(e.getValue()[0])) + " " + m.T("seats_booked")
+                    + "  \u00b7  " + m.money(e.getValue()[1]));
+        }
+        b.addView(c, m.lp(10));
+    }
+
     static void exportButton(final MainActivity m, LinearLayout b) {
         Button ex = m.btn(m.T("export_csv"), MainActivity.NAVY);
         ex.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {

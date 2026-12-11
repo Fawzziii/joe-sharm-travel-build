@@ -560,6 +560,8 @@ public class MainActivity extends Activity {
         else if ("articles".equals(screen)) articlesScreen(body);
         else if ("article".equals(screen)) articleScreen(body);
         else if ("faq".equals(screen)) faqScreen(body);
+        else if ("privacy".equals(screen)) Info.screen(this, body, 1);
+        else if ("terms".equals(screen)) Info.screen(this, body, 2);
         else if ("compare".equals(screen)) compareScreen(body);
         else if ("support".equals(screen)) supportScreen(body);
         if (store.cloud != null && store.cloud.fromCache) body.addView(offlineBanner(), 0);
@@ -2082,6 +2084,7 @@ public class MainActivity extends Activity {
         b.addView(c2, lp(10));
 
         if (adminUi()) statsCard(b);
+        if (adminUi()) AdminExtra.bestSellers(this, b);
 
         quickLinksCard(b);
         pushDiagCard(b);
@@ -2275,6 +2278,14 @@ public class MainActivity extends Activity {
         int dash = v.indexOf('-');
         if (dash > 0) v = v.substring(0, dash);
         c.addView(tv(Store.DEFAULT_BUSINESS + " \u00B7 v" + v, 12, MUTED, false), lp(4));
+        TextView pv = tv(T("privacy_title"), 13, TEAL, true);
+        pv.setPadding(0, dp(8), 0, dp(4));
+        pv.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "privacy"; render(); } });
+        c.addView(pv);
+        TextView tm = tv(T("terms_title"), 13, TEAL, true);
+        tm.setPadding(0, dp(4), 0, dp(2));
+        tm.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "terms"; render(); } });
+        c.addView(tm);
         b.addView(c, lp(10));
     }
 
@@ -3491,6 +3502,9 @@ public class MainActivity extends Activity {
     /** The WhatsApp pill that follows the guest on every screen. Support number, from the admin contacts. */
     View waFab() {
         if (staffUi()) return null;
+        // The pill floats over the page: on sign-in and while loading it sits on top of the links
+        // people need, so it only appears once there is a real screen behind it.
+        if ("login".equals(screen) || "loading".equals(screen)) return null;
         final String number = store.contacts().get("support");
         if (number == null || number.isEmpty()) return null;
         TextView fab = new TextView(this);

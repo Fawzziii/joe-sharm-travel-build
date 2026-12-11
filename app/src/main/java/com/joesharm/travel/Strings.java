@@ -382,6 +382,10 @@ public class Strings {
         P("sec_pw_changed", "Password changed", "Пароль изменён", "Password cambiata", "كلمة السر اتغيرت");
         P("err_reauth", "For your security, log out and log in again, then change the password.", "Для безопасности выйдите и войдите снова, затем смените пароль.", "Per sicurezza esci e accedi di nuovo, poi cambia la password.", "للأمان: اعمل خروج وادخل تاني، وبعدين غيّر كلمة السر.");
         P("about_title", "About the app", "О приложении", "Info sull'app", "عن التطبيق");
+        P("privacy_title", "Privacy", "Конфиденциальность", "Privacy", "الخصوصية");
+        P("terms_title", "Terms", "Условия", "Termini", "الشروط والأحكام");
+        P("best_sellers", "Best selling trips", "Самые продаваемые", "Più venduti", "الأكثر مبيعًا");
+        P("seats_booked", "seats", "мест", "posti", "مقعد");
         P("notif_cancel_you_t", "Your booking was cancelled", "Ваша бронь отменена", "La tua prenotazione è stata annullata", "حجزك اتلغى");
         P("notif_pay_t", "Payment recorded", "Платёж записан", "Pagamento registrato", "تم تسجيل دفعة");
         P("notif_trip_change_t", "Trip changed", "Рейс изменён", "Viaggio modificato", "الرحلة اتغيرت");
