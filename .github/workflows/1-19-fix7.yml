@@ -1,0 +1,107 @@
+name: fix7
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix7.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCmRlZiByZWFkKHApOgogICAgd2l0aCBpby5vcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgcmV0dXJuIGYucmVhZCgpCgpkZWYgd3JpdGUocCwgcyk6CiAgICB3aXRoIGlvLm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUocykKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQsIGZvdW5kICVkIGZvcjpcbiVzIiAlIChwYXRoLCBjb3VudCwgbiwgb2xkWzoxNjBdKSkKICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgib2sgJXMgeCVkIiAlIChwYXRoLCBjb3VudCkpCgpNQSA9ICJNYWluQWN0aXZpdHkuamF2YSIKQVggPSAiQWRtaW5FeHRyYS5qYXZhIgoKIyAxLiBUaGUgZGVzaydzIFRvZGF5IGNhcmQgZ3JvdXBzIHRoZSB0cmlwcyBpbnN0ZWFkIG9mIHJlcGVhdGluZyB0aGUgc2FtZSBuYW1lLgpyZXAoQVgsICcgICAgICAgIFN0cmluZ0J1aWxkZXIgdG9kYXlMaXN0ID0gbmV3IFN0cmluZ0J1aWxkZXIoKTsnLAogICAgICAgICcgICAgICAgIGphdmEudXRpbC5MaW5rZWRIYXNoTWFwPFN0cmluZywgSW50ZWdlcj4gdG9kYXlUcmlwcyA9IG5ldyBqYXZhLnV0aWwuTGlua2VkSGFzaE1hcDxTdHJpbmcsIEludGVnZXI+KCk7JykKcmVwKEFYLCAnJycgICAgICAgICAgICAgICAgaWYgKHRvZGF5TGlzdC5sZW5ndGgoKSA+IDApIHRvZGF5TGlzdC5hcHBlbmQoIiBcXHUwMGI3ICIpOwogICAgICAgICAgICAgICAgdG9kYXlMaXN0LmFwcGVuZChrLnRpdGxlKTsnJycsCicnJyAgICAgICAgICAgICAgICBJbnRlZ2VyIHNlZW4gPSB0b2RheVRyaXBzLmdldChrLnRpdGxlKTsKICAgICAgICAgICAgICAgIHRvZGF5VHJpcHMucHV0KGsudGl0bGUsIHNlZW4gPT0gbnVsbCA/IEludGVnZXIudmFsdWVPZihrLnNlYXRzKSA6IEludGVnZXIudmFsdWVPZihzZWVuLmludFZhbHVlKCkgKyBrLnNlYXRzKSk7JycnKQpyZXAoQVgsICcnJyAgICAgICAgaWYgKHRvZGF5TGlzdC5sZW5ndGgoKSA+IDApIHsKICAgICAgICAgICAgVGV4dFZpZXcgdGwgPSBtLnR2KHRvZGF5TGlzdC50b1N0cmluZygpLCAxMiwgTWFpbkFjdGl2aXR5Lk1VVEVELCBmYWxzZSk7JycnLAonJycgICAgICAgIGlmICghdG9kYXlUcmlwcy5pc0VtcHR5KCkpIHsKICAgICAgICAgICAgU3RyaW5nQnVpbGRlciB0b2RheUxpc3QgPSBuZXcgU3RyaW5nQnVpbGRlcigpOwogICAgICAgICAgICBpbnQgc2hvd24gPSAwOwogICAgICAgICAgICBmb3IgKGphdmEudXRpbC5NYXAuRW50cnk8U3RyaW5nLCBJbnRlZ2VyPiBlIDogdG9kYXlUcmlwcy5lbnRyeVNldCgpKSB7CiAgICAgICAgICAgICAgICBpZiAoc2hvd24gPT0gMykgeyB0b2RheUxpc3QuYXBwZW5kKCIgICsiKS5hcHBlbmQodG9kYXlUcmlwcy5zaXplKCkgLSAzKTsgYnJlYWs7IH0KICAgICAgICAgICAgICAgIGlmICh0b2RheUxpc3QubGVuZ3RoKCkgPiAwKSB0b2RheUxpc3QuYXBwZW5kKCIgIFxcdTAwYjcgICIpOwogICAgICAgICAgICAgICAgdG9kYXlMaXN0LmFwcGVuZChlLmdldEtleSgpKS5hcHBlbmQoIiBcXHUwMGQ3IikuYXBwZW5kKGUuZ2V0VmFsdWUoKSk7CiAgICAgICAgICAgICAgICBzaG93bisrOwogICAgICAgICAgICB9CiAgICAgICAgICAgIFRleHRWaWV3IHRsID0gbS50dih0b2RheUxpc3QudG9TdHJpbmcoKSwgMTIsIE1haW5BY3Rpdml0eS5NVVRFRCwgZmFsc2UpOycnJykKCiMgMi4gTW9uZXkgcmVhZHMgd2l0aCB0aG91c2FuZHMgc2VwYXJhdG9ycywgbGlrZSBhIHByaWNlIG9uIGEgcmVjZWlwdC4KcmVwKE1BLCAnICAgICAgICByZXR1cm4gbmQoU3RyaW5nLnZhbHVlT2YoTWF0aC5yb3VuZChldXIgKiByKSkpICsgIiAiICsgY3VyTmFtZShjKTsnLAogICAgICAgICcgICAgICAgIHJldHVybiBuZChTdHJpbmcuZm9ybWF0KGphdmEudXRpbC5Mb2NhbGUuVVMsICIlLGQiLCBNYXRoLnJvdW5kKGV1ciAqIHIpKSkgKyAiICIgKyBjdXJOYW1lKGMpOycpCnJlcChNQSwgJyAgICAgICAgcmV0dXJuIG5kKFN0cmluZy52YWx1ZU9mKHBlciAqIE1hdGgubWF4KDEsIG4pKSkgKyAiICIgKyBjdXJOYW1lKGMpOycsCiAgICAgICAgJyAgICAgICAgcmV0dXJuIG5kKFN0cmluZy5mb3JtYXQoamF2YS51dGlsLkxvY2FsZS5VUywgIiUsZCIsIHBlciAqIE1hdGgubWF4KDEsIG4pKSkgKyAiICIgKyBjdXJOYW1lKGMpOycpCnJlcChNQSwgJyAgICAgICAgc3RhdFJvdyhnLCBUKCJzdGF0X3JldmVudWUiKSwgcmV2ZW51ZSArICIgIiArIFQoImN1ciIpKTsnLAogICAgICAgICcgICAgICAgIHN0YXRSb3coZywgVCgic3RhdF9yZXZlbnVlIiksIFN0cmluZy5mb3JtYXQoamF2YS51dGlsLkxvY2FsZS5VUywgIiUsZCIsIHJldmVudWUpICsgIiAiICsgVCgiY3VyIikpOycpCnJlcChNQSwgJyAgICAgICAgc3RhdFJvdyhnLCBUKCJzdGF0X2NvbGxlY3RlZCIpLCBjb2xsZWN0ZWQgKyAiICIgKyBUKCJjdXIiKSk7JywKICAgICAgICAnICAgICAgICBzdGF0Um93KGcsIFQoInN0YXRfY29sbGVjdGVkIiksIFN0cmluZy5mb3JtYXQoamF2YS51dGlsLkxvY2FsZS5VUywgIiUsZCIsIGNvbGxlY3RlZCkgKyAiICIgKyBUKCJjdXIiKSk7JykKCiMgMy4gT25lIHNoYXJlIGJ1dHRvbiwgbm90IHR3bzogdGhlIFdoYXRzQXBwIG9uZSBpcyB0aGUgb25lIHBlb3BsZSB1c2UgaGVyZS4KcmVwKE1BLCAnJycgICAgICAgIEJ1dHRvbiBzaCA9IGJ0bihUKCJzaGFyZSIpLCBOQVZZKTsKICAgICAgICBzaC5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgewogICAgICAgICAgICBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgewogICAgICAgICAgICAgICAgSW50ZW50IGkgPSBuZXcgSW50ZW50KEludGVudC5BQ1RJT05fU0VORCk7CiAgICAgICAgICAgICAgICBpLnNldFR5cGUoInRleHQvcGxhaW4iKTsKICAgICAgICAgICAgICAgIGkucHV0RXh0cmEoSW50ZW50LkVYVFJBX1RFWFQsIFN0cmluZy5mb3JtYXQoVCgic2hhcmVfbXNnIiksIHQudGl0bGUobGkpLCAiIiArIHQucHJpY2UpKTsKICAgICAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkoSW50ZW50LmNyZWF0ZUNob29zZXIoaSwgVCgic2hhcmUiKSkpOwogICAgICAgICAgICB9CiAgICAgICAgfSk7CiAgICAgICAgYi5hZGRWaWV3KHNoLCBscCgxMCkpOwogICAgICAgIGIuYWRkVmlldyhFeHRyYXMuc2hhcmVCdXR0b24odGhpcywgdCksIGxwKDEwKSk7JycnLAonJycgICAgICAgIGIuYWRkVmlldyhFeHRyYXMuc2hhcmVCdXR0b24odGhpcywgdCksIGxwKDEwKSk7JycnKQoKIyA0LiBUaGUgc2lnbi1pbiBmb3JtIG9mZmVycyB0aGUgc2F2ZWQgYWNjb3VudCB0byB0aGUgcGFzc3dvcmQgbWFuYWdlci4KcmVwKE1BLCAnJycgICAgICAgIGZpbmFsIEVkaXRUZXh0IGVtYWlsID0gZ2xhc3NGaWVsZChUKCJlbWFpbCIpLCBmYWxzZSwgSW5wdXRUeXBlLlRZUEVfQ0xBU1NfVEVYVCB8IElucHV0VHlwZS5UWVBFX1RFWFRfVkFSSUFUSU9OX0VNQUlMX0FERFJFU1MpOwogICAgICAgIGZpbmFsIEVkaXRUZXh0IHBhc3MgPSBnbGFzc0ZpZWxkKFQoInBhc3N3b3JkIiksIHRydWUsIElucHV0VHlwZS5UWVBFX0NMQVNTX1RFWFQpOycnJywKJycnICAgICAgICBmaW5hbCBFZGl0VGV4dCBlbWFpbCA9IGdsYXNzRmllbGQoVCgiZW1haWwiKSwgZmFsc2UsIElucHV0VHlwZS5UWVBFX0NMQVNTX1RFWFQgfCBJbnB1dFR5cGUuVFlQRV9URVhUX1ZBUklBVElPTl9FTUFJTF9BRERSRVNTKTsKICAgICAgICBlbWFpbC5zZXRBdXRvZmlsbEhpbnRzKGFuZHJvaWQudmlldy5WaWV3LkFVVE9GSUxMX0hJTlRfRU1BSUxfQUREUkVTUyk7CiAgICAgICAgZmluYWwgRWRpdFRleHQgcGFzcyA9IGdsYXNzRmllbGQoVCgicGFzc3dvcmQiKSwgdHJ1ZSwgSW5wdXRUeXBlLlRZUEVfQ0xBU1NfVEVYVCk7CiAgICAgICAgcGFzcy5zZXRBdXRvZmlsbEhpbnRzKGFuZHJvaWQudmlldy5WaWV3LkFVVE9GSUxMX0hJTlRfUEFTU1dPUkQpOycnJykKCnByaW50KCJQQVRDSCA3IEFQUExJRUQiKQo=' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel
+          git commit -m "ux fix batch 7: today card groups trips, money with separators, one share button, autofill" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v3.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix7
+          cp out-ux/ux-report-lite.txt evidence/fix7/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix7/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix7/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix7
+          git commit -m "evidence: fix7" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
