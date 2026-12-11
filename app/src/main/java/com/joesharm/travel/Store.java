@@ -71,6 +71,10 @@ public class Store {
         public String gallery = "";
         /** Admin-set end of the departure, "yyyy-MM-dd HH:mm". Empty means not specified. */
         public String endsAt = "";
+        /** The guide who runs this trip: a name to show and a number to call. Empty means not set. */
+        public String guideName = "", guidePhone = "";
+        /** Pickup points, one per line as "place|time". Empty means the single meeting note is used. */
+        public String pickups = "";
         public List<String> customPhotos = new ArrayList<String>();
 
         public String title(int li) { return pick(tEn, tRu, tIt, tAr, li); }        public String desc(int li) { return pick(dEn, dRu, dIt, dAr, li); }
@@ -131,6 +135,7 @@ public class Store {
                 o.put("repeatUntil", repeatUntil); o.put("durMin", durMin);
                 JSONArray ph = new JSONArray(); for (String x : customPhotos) ph.put(x); o.put("photos", ph);
                 o.put("am", am); o.put("slots", slots); o.put("gallery", gallery); o.put("endsAt", endsAt);
+                o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups);
             } catch (Exception e) {}
             return o;
         }
@@ -154,6 +159,8 @@ public class Store {
             JSONArray ph = o.optJSONArray("photos"); if (ph != null) for(int i=0;i<ph.length() && i<3;i++) t.customPhotos.add(ph.optString(i));
             t.am = o.optString("am"); t.slots = o.optString("slots"); t.gallery = o.optString("gallery");
             t.endsAt = o.optString("endsAt");
+            t.guideName = o.optString("guideName"); t.guidePhone = o.optString("guidePhone");
+            t.pickups = o.optString("pickups");
             return t;
         }
     }

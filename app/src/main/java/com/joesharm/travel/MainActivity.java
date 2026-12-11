@@ -3826,6 +3826,7 @@ public class MainActivity extends Activity {
         Extras.packing(this, b, t);
         Extras.mapButton(this, b, t);
         Extras.guideCard(this, b, t);
+        Extras.pickups(this, b, t);
 
         LinearLayout bookingCard = (LinearLayout) card(16);
         bookingCard.setElevation(dp(3));
@@ -5341,6 +5342,15 @@ public class MainActivity extends Activity {
         hours.setText(editing == null ? "8" : String.valueOf(Math.max(1, editing.durationMin() / 60)));
         final EditText meet = field(T("pickup_hint"), false);
         meet.setText(editing == null ? "" : editing.mEn);
+        final EditText guideName = field(T("f_guide"), false);
+        guideName.setText(editing == null ? "" : editing.guideName);
+        final EditText guidePhone = field(T("f_guide_phone"), false);
+        guidePhone.setInputType(InputType.TYPE_CLASS_PHONE);
+        guidePhone.setText(editing == null ? "" : editing.guidePhone);
+        final EditText pickups = field(T("f_pickups_hint"), false);
+        pickups.setSingleLine(false);
+        pickups.setMinLines(2);
+        pickups.setText(editing == null ? "" : editing.pickups);
 
         final String[] cat = {editing == null ? "all-excursions" : Store.catOf(editing)};
         final String[] mode = {editing == null ? "dates" : Sched.mode(editing)};
@@ -5382,6 +5392,12 @@ public class MainActivity extends Activity {
         b.addView(priceRow, lp(8));
         b.addView(tv(T("pickup"), 11, MUTED, false), lp(10));
         b.addView(meet, lp(4));
+        b.addView(tv(T("f_guide"), 11, MUTED, false), lp(10));
+        b.addView(guideName, lp(4));
+        b.addView(tv(T("f_guide_phone"), 11, MUTED, false), lp(8));
+        b.addView(guidePhone, lp(4));
+        b.addView(tv(T("f_pickups"), 11, MUTED, false), lp(10));
+        b.addView(pickups, lp(4));
 
         b.addView(tv(T("f_cat"), 11, MUTED, false), lp(10));
         final LinearLayout catBox = new LinearLayout(this);
@@ -5463,6 +5479,9 @@ public class MainActivity extends Activity {
                 try { t.durMin = Math.max(1, Integer.parseInt(hours.getText().toString().trim())) * 60; }
                 catch (Exception e) { t.durMin = 480; }
                 t.mEn = meet.getText().toString().trim();
+                t.guideName = guideName.getText().toString().trim();
+                t.guidePhone = guidePhone.getText().toString().trim();
+                t.pickups = pickups.getText().toString().trim();
                 t.cat = cat[0];
                 t.mode = mode[0];
                 t.weekdays = weekdays[0];

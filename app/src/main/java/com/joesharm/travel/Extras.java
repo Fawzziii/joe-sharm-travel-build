@@ -452,6 +452,7 @@ class Extras {
         String company = t.companyId == null ? "" : t.companyId;
         String name = company.contains("@") ? company.substring(0, company.indexOf('@')) : company;
         if (name.isEmpty()) name = "Joe Sharm Travel";
+        if (t.guideName != null && !t.guideName.trim().isEmpty()) name = t.guideName.trim();
         int cnt = 0;
         double sum = 0;
         for (Store.Trip x : m.store.trips()) {
@@ -481,6 +482,17 @@ class Extras {
         row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (m.rtl()) m.mirrorRow(row);
         c.addView(row);
+        final String direct = t.guidePhone == null ? "" : t.guidePhone.trim();
+        if (!direct.isEmpty()) {
+            Button call = m.btn(m.T("guide_call"), MainActivity.NAVY);
+            call.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                try {
+                    Intent i = new Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + direct));
+                    m.startActivity(i);
+                } catch (Exception e) { m.toast(m.T("guide_call")); }
+            } });
+            c.addView(call, m.lp(10));
+        }
         final String number = m.store.contacts().get("guide");
         if (number != null && !number.isEmpty()) {
             Button wa = m.btn(m.T("contact_wa"), MainActivity.GREENOK);
@@ -488,6 +500,22 @@ class Extras {
                 openWhatsApp(m, number, "");
             } });
             c.addView(wa, m.lp(12));
+        }
+        b.addView(c, m.lp(8));
+    }
+
+    /** Pickup points written by the admin, one per line as "place|time". Nothing when empty. */
+    static void pickups(MainActivity m, LinearLayout b, Store.Trip t) {
+        if (t.pickups == null || t.pickups.trim().isEmpty()) return;
+        section(m, b, m.T("pickups_title"));
+        LinearLayout c = cardBox(m, 14);
+        for (String raw : t.pickups.split("\n")) {
+            String line = raw.trim();
+            if (line.isEmpty()) continue;
+            String place = line, time = "";
+            int bar = line.indexOf('|');
+            if (bar > 0) { place = line.substring(0, bar).trim(); time = line.substring(bar + 1).trim(); }
+            row(m, c, place, time, "");
         }
         b.addView(c, m.lp(8));
     }

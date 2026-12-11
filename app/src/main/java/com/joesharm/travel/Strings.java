@@ -386,6 +386,13 @@ public class Strings {
         P("terms_title", "Terms", "Условия", "Termini", "الشروط والأحكام");
         P("best_sellers", "Best selling trips", "Самые продаваемые", "Più venduti", "الأكثر مبيعًا");
         P("seats_booked", "seats", "мест", "posti", "مقعد");
+        P("guide_title", "Your guide", "Ваш гид", "La tua guida", "المرشد");
+        P("guide_call", "Call the guide", "Позвонить гиду", "Chiama la guida", "كلم المرشد");
+        P("pickups_title", "Pickup points", "Точки сбора", "Punti di raccolta", "نقاط التجميع");
+        P("f_guide", "Guide name", "Имя гида", "Nome guida", "اسم المرشد");
+        P("f_guide_phone", "Guide phone", "Телефон гида", "Telefono guida", "تليفون المرشد");
+        P("f_pickups", "Pickup points", "Точки сбора", "Punti di raccolta", "نقاط التجميع");
+        P("f_pickups_hint", "One per line: place|time", "По одной в строке: место|время", "Uno per riga: luogo|ora", "كل نقطة في سطر: المكان|الوقت");
         P("notif_cancel_you_t", "Your booking was cancelled", "Ваша бронь отменена", "La tua prenotazione è stata annullata", "حجزك اتلغى");
         P("notif_pay_t", "Payment recorded", "Платёж записан", "Pagamento registrato", "تم تسجيل دفعة");
         P("notif_trip_change_t", "Trip changed", "Рейс изменён", "Viaggio modificato", "الرحلة اتغيرت");

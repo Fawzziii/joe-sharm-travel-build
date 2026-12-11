@@ -439,6 +439,15 @@ tap_text "=Explore"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-explore.png"
 tap_text "Account"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-account.png"
+# the two legal pages the app carries, reached from the About card on the same screen
+adb shell input swipe 160 900 160 300 600; sleep 2
+adb shell input swipe 160 900 160 300 600; sleep 2
+tap_text "Privacy"; sleep 4
+adb exec-out screencap -p > "$OUTD/s30-360dp-privacy.png"
+adb shell input keyevent 4; sleep 3
+tap_text "Terms"; sleep 4
+adb exec-out screencap -p > "$OUTD/s30-360dp-terms.png"
+adb shell input keyevent 4; sleep 3
 tap_text "My Bookings"; sleep 4
 adb exec-out screencap -p > "$OUTD/s30-360dp-bookings.png"
 adb shell am force-stop $PKG; sleep 1
