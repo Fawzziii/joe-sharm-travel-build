@@ -592,6 +592,35 @@ public class MainActivity extends Activity {
         sv.addView(body);
         root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        // The price and the way to book stay on screen: the trip page is long, and the money
+        // question is the one thing a tourist must never have to hunt for.
+        if ("trip".equals(screen) && !staffUi()) {
+            final Store.Trip barTrip = store.trip(curTrip);
+            if (barTrip != null) {
+                LinearLayout bar = new LinearLayout(this);
+                bar.setGravity(Gravity.CENTER_VERTICAL);
+                bar.setBackground(round(0xFFFFFFFF, 0));
+                bar.setElevation(dp(10));
+                bar.setPadding(dp(16), dp(10), dp(16), dp(10));
+                LinearLayout col = new LinearLayout(this);
+                col.setOrientation(LinearLayout.VERTICAL);
+                col.addView(tv(money(barTrip.price), 18, NAVY, true));
+                col.addView(tv(T("per_person"), 11, MUTED, false));
+                bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                boolean barOpen = !firstOpenStart(barTrip.id).isEmpty();
+                Button bb = btn(barOpen ? T("book") : T("no_seats"), barOpen ? CORAL : MUTED);
+                bb.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        if (!firstOpenStart(barTrip.id).isEmpty()) openBooking(barTrip);
+                    }
+                });
+                bar.addView(bb, new LinearLayout.LayoutParams(dp(150), ViewGroup.LayoutParams.WRAP_CONTENT));
+                if (rtl()) mirrorRow(bar);
+                root.addView(bar, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+        }
+
         Store.User navUser = store.session();
         if (navUser == null && !"login".equals(screen) && !"loading".equals(screen) && !uiRole().isEmpty()) {
             navUser = new Store.User();
@@ -3749,16 +3778,18 @@ public class MainActivity extends Activity {
         // The pill floats over the page: on sign-in and while loading it sits on top of the links
         // people need, so it only appears once there is a real screen behind it.
         if ("login".equals(screen) || "loading".equals(screen)) return null;
+        // Screens that carry their own bottom action keep it clear: no pill over the price.
+        if ("trip".equals(screen) || "book".equals(screen) || "confirm".equals(screen)) return null;
         final String number = store.contacts().get("support");
         if (number == null || number.isEmpty()) return null;
         TextView fab = new TextView(this);
         fab.setText(T("wa_help"));
-        fab.setTextSize(13);
+        fab.setTextSize(12);
         fab.setTypeface(fontB());
         fab.setTextColor(Color.WHITE);
         fab.setGravity(Gravity.CENTER);
-        fab.setPadding(dp(16), dp(12), dp(16), dp(12));
-        fab.setBackground(round(0xFF1E8E5A, 24));
+        fab.setPadding(dp(13), dp(9), dp(13), dp(9));
+        fab.setBackground(round(0xFF1E8E5A, 20));
         fab.setElevation(dp(6));
         fab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             Extras.openWhatsApp(MainActivity.this, number, "");
