@@ -80,6 +80,8 @@ public class Store {
         public String endsAt = "";
         /** The guide who runs this trip: a name to show and a number to call. Empty means not set. */
         public String guideName = "", guidePhone = "";
+        /** The day's programme, one stop per line as "time|title|detail". Empty falls back to the built-in text. */
+        public String plan = "";
         /** Pickup points, one per line as "place|time". Empty means the single meeting note is used. */
         public String pickups = "";
         public List<String> customPhotos = new ArrayList<String>();
@@ -142,7 +144,7 @@ public class Store {
                 o.put("repeatUntil", repeatUntil); o.put("durMin", durMin);
                 JSONArray ph = new JSONArray(); for (String x : customPhotos) ph.put(x); o.put("photos", ph);
                 o.put("am", am); o.put("slots", slots); o.put("gallery", gallery); o.put("endsAt", endsAt);
-                o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups);
+                o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups); o.put("plan", plan);
                 o.put("childPrice", childPrice); o.put("seasonPercent", seasonPercent);
                 o.put("seasonFrom", seasonFrom); o.put("seasonTo", seasonTo);
             } catch (Exception e) {}
@@ -170,6 +172,7 @@ public class Store {
             t.endsAt = o.optString("endsAt");
             t.guideName = o.optString("guideName"); t.guidePhone = o.optString("guidePhone");
             t.pickups = o.optString("pickups");
+            t.plan = o.optString("plan");
             t.childPrice = o.optLong("childPrice", 0); t.seasonPercent = o.optInt("seasonPercent", 0);
             t.seasonFrom = o.optString("seasonFrom"); t.seasonTo = o.optString("seasonTo");
             return t;

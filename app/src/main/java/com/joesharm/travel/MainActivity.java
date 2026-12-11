@@ -4068,8 +4068,8 @@ public class MainActivity extends Activity {
         about.setAllCaps(true);
         about.setGravity(ga);
         b.addView(about, lp(18));
-        String longDesc = TripContent.desc(t.id, li);
-        if (longDesc == null || longDesc.trim().isEmpty()) longDesc = t.desc(li);
+        String longDesc = t.desc(li);
+        if (longDesc == null || longDesc.trim().isEmpty()) longDesc = TripContent.desc(t.id, li);
         final TextView body = tv(longDesc, 15, INK, false);
         body.setGravity(ga);
         body.setLineSpacing(0, 0.95f);
@@ -5678,6 +5678,10 @@ public class MainActivity extends Activity {
         final EditText guidePhone = field(T("f_guide_phone"), false);
         guidePhone.setInputType(InputType.TYPE_CLASS_PHONE);
         guidePhone.setText(editing == null ? "" : editing.guidePhone);
+        final EditText planField = field(T("f_plan_hint"), false);
+        planField.setSingleLine(false);
+        planField.setMinLines(4);
+        planField.setText(editing == null ? "" : editing.plan);
         final EditText pickups = field(T("f_pickups_hint"), false);
         pickups.setSingleLine(false);
         pickups.setMinLines(2);
@@ -5788,6 +5792,10 @@ public class MainActivity extends Activity {
         b.addView(schedBox, lp(4));
         paintSchedule(seg, schedBox, mode, weekdays, time, until, newSlots, seats);
 
+        b.addView(tv(T("f_plan"), 11, MUTED, false), lp(12));
+        b.addView(tv(T("f_plan_hint"), 10, MUTED, false), lp(2));
+        b.addView(planField, lp(4));
+
         b.addView(tv(T("amen"), 14, INK, true), lp(16));
         final List<android.widget.CheckBox> boxes = new ArrayList<android.widget.CheckBox>();
         for (String k : AMEN) {
@@ -5835,6 +5843,7 @@ public class MainActivity extends Activity {
                 t.guideName = guideName.getText().toString().trim();
                 t.guidePhone = guidePhone.getText().toString().trim();
                 t.pickups = pickups.getText().toString().trim();
+                t.plan = planField.getText().toString().trim();
                 t.cat = cat[0];
                 t.mode = mode[0];
                 t.weekdays = weekdays[0];

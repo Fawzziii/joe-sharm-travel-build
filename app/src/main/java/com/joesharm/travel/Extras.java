@@ -108,8 +108,28 @@ class Extras {
 
     // ---------- itinerary ----------
 
+    /** The admin's own programme, "time|title|detail" per line; null when the trip has none. */
+    static String[][] planRows(Store.Trip t, int li) {
+        if (t == null || t.plan == null || t.plan.trim().isEmpty()) return null;
+        java.util.List<String[]> out = new java.util.ArrayList<String[]>();
+        for (String raw : t.plan.split("\n")) {
+            String line = raw.trim();
+            if (line.isEmpty()) continue;
+            String[] parts = line.split("\\|", -1);
+            String a = parts.length > 0 ? parts[0].trim() : "";
+            String b = parts.length > 1 ? parts[1].trim() : "";
+            String c = parts.length > 2 ? parts[2].trim() : "";
+            if (a.isEmpty() && b.isEmpty() && c.isEmpty()) continue;
+            if (b.isEmpty() && !a.isEmpty()) { b = a; a = ""; }
+            out.add(new String[]{a, b, c});
+        }
+        if (out.isEmpty()) return null;
+        return out.toArray(new String[0][]);
+    }
+
     static void itinerary(MainActivity m, LinearLayout b, Store.Trip t) {
-        String[][] rows = TripContent.plan(t.id, m.li);
+        String[][] rows = planRows(t, m.li);
+        if (rows == null) rows = TripContent.plan(t.id, m.li);
         if (rows == null || rows.length == 0) return;
         section(m, b, m.T("itinerary"));
         LinearLayout c = cardBox(m, 16);
