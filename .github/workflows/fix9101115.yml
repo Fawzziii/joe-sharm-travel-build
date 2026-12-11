@@ -1,0 +1,126 @@
+name: fix9101115
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix9101115.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache the Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle','settings.gradle','gradle.properties','gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCgpkZWYgcmVhZChwKToKICAgIHdpdGggaW8ub3BlbihwLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIHJldHVybiBmLnJlYWQoKQoKCmRlZiB3cml0ZShwLCBzKToKICAgIHdpdGggaW8ub3BlbihwLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgZi53cml0ZShzKQoKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQsIGZvdW5kICVkIGZvcjpcbiVzIiAlIChwYXRoLCBjb3VudCwgbiwgb2xkWzoxNjBdKSkKICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgib2sgJXMgeCVkIiAlIChwYXRoLCBjb3VudCkpCgoKTUEgPSAiTWFpbkFjdGl2aXR5LmphdmEiCgojIEtlZXBpbmcgdGhlIGFjdGl2aXR5IGFsaXZlIGFjcm9zcyBhIHJvdGF0aW9uIGtlcHQgdGhlIHNjcmVlbiwgYnV0IHRoZSB2aWV3cyB3ZXJlIGxhaWQgb3V0IGZvcgojIHRoZSBvbGQgc2l6ZSBhbmQgdGhlIHBhZ2UgY2FtZSBiYWNrIGhhbGYgYnVpbHQuIFJlLXJlbmRlciBvbiB0aGUgbmV3IGNvbmZpZ3VyYXRpb24gaW5zdGVhZCwKIyBhbmQgY2FycnkgdGhlIHBpY2t1cCB0ZXh0IHRoZSB0b3VyaXN0IGFscmVhZHkgdHlwZWQgaW50byB0aGUgcmVidWlsdCBmb3JtLgpyZXAoTUEsICcgICAgRWRpdFRleHQgYmtQaWNrdXA7JywKJycnICAgIEVkaXRUZXh0IGJrUGlja3VwOwogICAgLyoqIFdoYXQgdGhlIHRvdXJpc3QgdHlwZWQgaW4gdGhlIHBpY2t1cCBib3gsIGtlcHQgYWNyb3NzIGEgcm90YXRpb24uICovCiAgICBTdHJpbmcgYmtQaWNrdXBUZXh0ID0gIiI7JycnKQoKcmVwKE1BLCAnICAgICAgICBia1NlYXRzID0gMTtcbiAgICAgICAgYmtQaWNrdXAgPSBudWxsOycsCicnJyAgICAgICAgYmtTZWF0cyA9IDE7CiAgICAgICAgYmtQaWNrdXAgPSBudWxsOwogICAgICAgIGJrUGlja3VwVGV4dCA9ICIiOycnJykKCnJlcChNQSwgJycnICAgICAgICBia1BpY2t1cCA9IGZpZWxkKFQoInBpY2t1cF9oaW50IiksIGZhbHNlKTsKICAgICAgICBrYy5hZGRWaWV3KGJrUGlja3VwLCBscCg4KSk7JycnLAonJycgICAgICAgIGJrUGlja3VwID0gZmllbGQoVCgicGlja3VwX2hpbnQiKSwgZmFsc2UpOwogICAgICAgIGlmICghYmtQaWNrdXBUZXh0LmlzRW1wdHkoKSkgYmtQaWNrdXAuc2V0VGV4dChia1BpY2t1cFRleHQpOwogICAgICAgIGtjLmFkZFZpZXcoYmtQaWNrdXAsIGxwKDgpKTsnJycpCgpyZXAoTUEsICcgICAgdm9pZCByZW5kZXIoKSB7JywKJycnICAgIC8qKgogICAgICogQSByb3RhdGlvbiBvciBhIHdpbmRvdyByZXNpemUgY2hhbmdlcyB0aGUgY29uZmlndXJhdGlvbiB3aXRob3V0IHJlY3JlYXRpbmcgdGhlIGFjdGl2aXR5LCBzbwogICAgICogdGhlIHZpZXdzIG9uIHNjcmVlbiBhcmUgc3RpbGwgdGhlIG9uZXMgbGFpZCBvdXQgZm9yIHRoZSBvbGQgc2l6ZS4gUmVidWlsZCB0aGVtIGZvciB0aGUgbmV3CiAgICAgKiBvbmUsIGtlZXBpbmcgdGhlIHNjcmVlbiBhbmQgdGhlIGhhbGYtZmlsbGVkIGZvcm0gdGhlIHVzZXIgd2FzIG9uLgogICAgICovCiAgICBAT3ZlcnJpZGUgcHVibGljIHZvaWQgb25Db25maWd1cmF0aW9uQ2hhbmdlZChhbmRyb2lkLmNvbnRlbnQucmVzLkNvbmZpZ3VyYXRpb24gYykgewogICAgICAgIHN1cGVyLm9uQ29uZmlndXJhdGlvbkNoYW5nZWQoYyk7CiAgICAgICAgaWYgKGJrUGlja3VwICE9IG51bGwpIGJrUGlja3VwVGV4dCA9IGJrUGlja3VwLmdldFRleHQoKS50b1N0cmluZygpOwogICAgICAgIHJlbmRlcigpOwogICAgfQoKICAgIHZvaWQgcmVuZGVyKCkgeycnJykKCnByaW50KCJQQVRDSCAxMyBBUFBMSUVEIikK' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          mkdir -p out-ux
+          ok=0
+          for i in 1 2 3 4 5; do
+            if ./gradlew assembleRelease --no-daemon > out-ux/build.log 2>&1; then ok=1; break; fi
+            echo "build attempt $i failed"
+            tail -20 out-ux/build.log
+            sleep 60
+          done
+          if [ "$ok" != "1" ]; then tail -80 out-ux/build.log; exit 1; fi
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel app/src/main/AndroidManifest.xml
+          git commit -m "ux fix: rotation rebuilds the screen for the new size and keeps the typed pickup" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v5.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix9101115
+          cp out-ux/ux-report-lite.txt evidence/fix9101115/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix9101115/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix9101115/ 2>/dev/null || true
+          tail -40 out-ux/build.log > evidence/fix9101115/build-tail.txt 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix9101115
+          git commit -m "evidence: fix9101115" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
