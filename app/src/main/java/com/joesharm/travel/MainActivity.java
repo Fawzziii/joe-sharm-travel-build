@@ -174,9 +174,17 @@ public class MainActivity extends Activity {
             }
         } }, wait);
     }
+    /** 1 seat, 2 seats, with the right form in each language. */
+    String seatsWord(int n) {
+        if (li == 1) return n == 1 ? "\u043c\u0435\u0441\u0442\u043e" : "\u043c\u0435\u0441\u0442";
+        if (li == 2) return n == 1 ? "posto" : "posti";
+        if (li == 3) return "\u0645\u0642\u0639\u062f";
+        return n == 1 ? "seat" : "seats";
+    }
+
     String bookedAt(Store.Booking k) {
         if (k.ts <= 0) return "";
-        return T("booked_at") + ": " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
+        return T("booked_at") + ": " + new java.text.SimpleDateFormat("d MMM yyyy \u00B7 HH:mm", loc())
                 .format(new java.util.Date(k.ts));
     }
     /**
@@ -544,6 +552,13 @@ public class MainActivity extends Activity {
 
 
     // ---------- render ----------
+    /** System back leaves an inner screen for Home instead of closing the app. */
+    @Override
+    public void onBackPressed() {
+        if (!"home".equals(screen) && !"login".equals(screen)) { go("home"); return; }
+        super.onBackPressed();
+    }
+
     void render() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -1786,7 +1801,7 @@ public class MainActivity extends Activity {
         if (busy) return;
         Store.Trip bt = store.trip(k.tripId);
         boolean freeCancel = bt != null && ("," + bt.am + ",").contains(",cancel,");
-        if (!byAdmin && ((k.paidTotal() > 0 && !freeCancel) || !Store.cancelAllowed(k))) {
+        if (!byAdmin && (!freeCancel || !Store.cancelAllowed(k))) {
             LinearLayout g = new LinearLayout(this);
             g.setOrientation(LinearLayout.VERTICAL);
             g.setPadding(dp(20), dp(18), dp(20), 0);
@@ -3997,6 +4012,7 @@ public class MainActivity extends Activity {
         Flow chips = new Flow(this, rtl(), dp(6));
         String[] meta = {Dates.fmt(t.nextStart(), LN[li]), T(t.durKey), T(t.lvlKey)};
         for (int i = 0; i < meta.length; i++) {
+            if (meta[i] == null || meta[i].trim().isEmpty()) continue;
             TextView c = chip(meta[i], i == 0 ? 0x1FC8A24A : 0x140A1F33,
                     i == 0 ? TEAL : NAVY, 12);
             c.setSingleLine(true);
@@ -4084,7 +4100,8 @@ public class MainActivity extends Activity {
         bookingCard.addView(priceRow);
 
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
-            TextView pol = tv(T("cancel_policy"), 12, MUTED, false);
+            boolean freeCancel = ("," + t.am + ",").contains(",cancel,");
+            TextView pol = tv(T(freeCancel ? "cancel_policy" : "cancel_no_free"), 12, MUTED, false);
             pol.setLineSpacing(0, 0.9f);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
@@ -4096,6 +4113,11 @@ public class MainActivity extends Activity {
                 }
             });
             bookingCard.addView(book, lp(14));
+            if (!open) {
+                TextView noDates = tv(T("no_dates"), 12, MUTED, false);
+                noDates.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+                bookingCard.addView(noDates, lp(6));
+            }
         }
         b.addView(departuresCard(t), lp(16));
         b.addView(bookingCard, lp(16));
@@ -4863,7 +4885,7 @@ public class MainActivity extends Activity {
             shown++;
             LinearLayout c = (LinearLayout) card(14);
             c.addView(tv(k.title, 16, INK, true));
-            c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.seats + " " + T("seat_word"), 13, MUTED, false), lp(4));
+            c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats), 13, MUTED, false), lp(4));
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
             c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
                     "confirmed".equals(k.status) ? GREENOK : RED, true), lp(4));
@@ -4989,7 +5011,7 @@ public class MainActivity extends Activity {
 
         LinearLayout trip = section(f, T("sec_trip"));
         if (!k.date.isEmpty()) kv(trip, T("date_lbl"), Dates.fmt(k.date, LN[li]), INK);
-        kv(trip, T("seat_word"), String.valueOf(k.seats), INK);
+        kv(trip, seatsWord(k.seats), String.valueOf(k.seats), INK);
         if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
 
         LinearLayout who = section(f, T("sec_tourist"));
@@ -5271,7 +5293,7 @@ public class MainActivity extends Activity {
                     }
                 }
             }
-            c.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + T("seat_word") + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
+            c.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
                     12, MUTED, false), lp(3));
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
@@ -5458,7 +5480,7 @@ public class MainActivity extends Activity {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
         f.addView(tv(k.title, 18, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + T("seat_word"), 13, INK, false), lp(4));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats), 13, INK, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
 
         LinearLayout money = new LinearLayout(this);

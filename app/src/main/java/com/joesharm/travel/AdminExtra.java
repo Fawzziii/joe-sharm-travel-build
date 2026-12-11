@@ -55,8 +55,8 @@ class AdminExtra {
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
         c.addView(m.tv(m.T("today_panel"), 14, MainActivity.INK, true));
-        line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.T("seat_word"));
-        line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.T("seat_word"));
+        line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount));
+        line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.seatsWord(tomorrowCount));
         line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + "  \u00b7  " + m.money(owedAmount));
         if (todayList.length() > 0) {
             TextView tl = m.tv(todayList.toString(), 12, MainActivity.MUTED, false);

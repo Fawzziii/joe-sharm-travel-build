@@ -450,8 +450,8 @@ class Extras {
 
     static void guideCard(MainActivity m, LinearLayout b, Store.Trip t) {
         String company = t.companyId == null ? "" : t.companyId;
-        String name = company.contains("@") ? company.substring(0, company.indexOf('@')) : company;
-        if (name.isEmpty()) name = "Joe Sharm Travel";
+        String name = company.contains("@") ? company.substring(0, company.indexOf('@')) : "";
+        if (name.trim().isEmpty()) name = "Joe Sharm Travel";
         if (t.guideName != null && !t.guideName.trim().isEmpty()) name = t.guideName.trim();
         int cnt = 0;
         double sum = 0;
