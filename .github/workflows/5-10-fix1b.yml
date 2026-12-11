@@ -1,0 +1,110 @@
+name: fix1b
+
+# Applies UX fix batch 1, builds a signed internal APK, runs the lean UX pass on it, and commits
+# both the source change and the report. No release, no APK published.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*10-fix1b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCmRlZiByZWFkKHApOgogICAgd2l0aCBpby5vcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgcmV0dXJuIGYucmVhZCgpCgpkZWYgd3JpdGUocCwgcyk6CiAgICB3aXRoIGlvLm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUocykKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQgb2NjdXJyZW5jZShzKSwgZm91bmQgJWQgZm9yOlxuJXMiICUgKHBhdGgsIGNvdW50LCBuLCBvbGRbOjEyMF0pKQogICAgd3JpdGUocCwgcy5yZXBsYWNlKG9sZCwgbmV3KSkKICAgIHByaW50KCJvayAlcyB4JWQiICUgKHBhdGgsIGNvdW50KSkKCk1BID0gIk1haW5BY3Rpdml0eS5qYXZhIgpTVCA9ICJTdHJpbmdzLmphdmEiCkVYID0gIkV4dHJhcy5qYXZhIgpBWCA9ICJBZG1pbkV4dHJhLmphdmEiCgojIC0tLS0tLS0tLS0gMS4gc3lzdGVtIGJhY2sgLS0tLS0tLS0tLQpyZXAoTUEsICIgICAgdm9pZCByZW5kZXIoKSB7XG4gICAgICAgIExpbmVhckxheW91dCByb290ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsiLAoiIiIgICAgLyoqIFN5c3RlbSBiYWNrIGxlYXZlcyBhbiBpbm5lciBzY3JlZW4gZm9yIEhvbWUgaW5zdGVhZCBvZiBjbG9zaW5nIHRoZSBhcHAuICovCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyB2b2lkIG9uQmFja1ByZXNzZWQoKSB7CiAgICAgICAgaWYgKCEiaG9tZSIuZXF1YWxzKHNjcmVlbikgJiYgISJsb2dpbiIuZXF1YWxzKHNjcmVlbikpIHsgZ28oImhvbWUiKTsgcmV0dXJuOyB9CiAgICAgICAgc3VwZXIub25CYWNrUHJlc3NlZCgpOwogICAgfQoKICAgIHZvaWQgcmVuZGVyKCkgewogICAgICAgIExpbmVhckxheW91dCByb290ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsiIiIpCgojIC0tLS0tLS0tLS0gMi4gc3RyaW5ncyAtLS0tLS0tLS0tCmRlZiByZXBfbGluZShwYXRoLCBwcmVmaXgsIG5ld2xpbmVzKToKICAgIHAgPSBvcy5wYXRoLmpvaW4oUk9PVCwgcGF0aCkKICAgIGxpbmVzID0gcmVhZChwKS5zcGxpdCgiXG4iKQogICAgaGl0cyA9IFtpIGZvciBpLCBsIGluIGVudW1lcmF0ZShsaW5lcykgaWYgbC5zdHJpcCgpLnN0YXJ0c3dpdGgocHJlZml4KV0KICAgIGlmIGxlbihoaXRzKSAhPSAxOgogICAgICAgIHN5cy5leGl0KCJQQVRDSCBGQUlMRUQ6ICVzIGZvdW5kICVkIGxpbmVzIHN0YXJ0aW5nIHdpdGggJXMiICUgKHBhdGgsIGxlbihoaXRzKSwgcHJlZml4KSkKICAgIGxpbmVzW2hpdHNbMF06aGl0c1swXSsxXSA9IG5ld2xpbmVzCiAgICB3cml0ZShwLCAiXG4iLmpvaW4obGluZXMpKQogICAgcHJpbnQoIm9rIGxpbmUgJXMgJXMiICUgKHBhdGgsIHByZWZpeCkpCgpyZXBfbGluZShTVCwgJ1AoImNhbmNlbF9wb2xpY3kiLCcsIHJlYWQoIi90bXAvbmV3c3RyaW5ncy50eHQiKS5yc3RyaXAoIlxuIikuc3BsaXQoIlxuIikpCgojIC0tLS0tLS0tLS0gMy4gcGlja3VwIGxhYmVsIGlzIG5ldXRyYWwgLS0tLS0tLS0tLQpyZXAoU1QsICdQKCJwaWNrdXAiLCAiWW91ciBwaWNrdXAgcG9pbnQiLCcsICdQKCJwaWNrdXAiLCAiUGlja3VwIHBvaW50IiwnKQoKIyAtLS0tLS0tLS0tIDQuIHRyaXAgcGFnZTogbm8gZW1wdHkgY2hpcCAtLS0tLS0tLS0tCnJlcChNQSwgJyAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBtZXRhLmxlbmd0aDsgaSsrKSB7XG4gICAgICAgICAgICBUZXh0VmlldyBjID0gY2hpcChtZXRhW2ldLCBpID09IDAgPyAweDFGQzhBMjRBIDogMHgxNDBBMUYzMywnLAogICAgICAgICcgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgbWV0YS5sZW5ndGg7IGkrKykge1xuICAgICAgICAgICAgaWYgKG1ldGFbaV0gPT0gbnVsbCB8fCBtZXRhW2ldLnRyaW0oKS5pc0VtcHR5KCkpIGNvbnRpbnVlO1xuICAgICAgICAgICAgVGV4dFZpZXcgYyA9IGNoaXAobWV0YVtpXSwgaSA9PSAwID8gMHgxRkM4QTI0QSA6IDB4MTQwQTFGMzMsJykKCiMgLS0tLS0tLS0tLSA1LiB0cmlwIHBhZ2U6IHRoZSBjYW5jZWxsYXRpb24gcHJvbWlzZSBtYXRjaGVzIHRoZSB0cmlwIC0tLS0tLS0tLS0KcmVwKE1BLCAnJycgICAgICAgIGlmICgidG91cmlzdCIuZXF1YWxzKHUucm9sZSkgfHwgImd1ZXN0Ii5lcXVhbHModS5yb2xlKSkgewogICAgICAgICAgICBUZXh0VmlldyBwb2wgPSB0dihUKCJjYW5jZWxfcG9saWN5IiksIDEyLCBNVVRFRCwgZmFsc2UpOycnJywKJycnICAgICAgICBpZiAoInRvdXJpc3QiLmVxdWFscyh1LnJvbGUpIHx8ICJndWVzdCIuZXF1YWxzKHUucm9sZSkpIHsKICAgICAgICAgICAgYm9vbGVhbiBmcmVlQ2FuY2VsID0gKCIsIiArIHQuYW0gKyAiLCIpLmNvbnRhaW5zKCIsY2FuY2VsLCIpOwogICAgICAgICAgICBUZXh0VmlldyBwb2wgPSB0dihUKGZyZWVDYW5jZWwgPyAiY2FuY2VsX3BvbGljeSIgOiAiY2FuY2VsX25vX2ZyZWUiKSwgMTIsIE1VVEVELCBmYWxzZSk7JycnKQoKIyAtLS0tLS0tLS0tIDYuIHRyaXAgcGFnZTogbm8gZGF0ZXMgbWVhbnMgYSByZWFsIG5leHQgc3RlcCAtLS0tLS0tLS0tCnJlcChNQSwgJyAgICAgICAgICAgIGJvb2tpbmdDYXJkLmFkZFZpZXcoYm9vaywgbHAoMTQpKTsnLAonJycgICAgICAgICAgICBib29raW5nQ2FyZC5hZGRWaWV3KGJvb2ssIGxwKDE0KSk7CiAgICAgICAgICAgIGlmICghb3BlbikgewogICAgICAgICAgICAgICAgVGV4dFZpZXcgbm9EYXRlcyA9IHR2KFQoIm5vX2RhdGVzIiksIDEyLCBNVVRFRCwgZmFsc2UpOwogICAgICAgICAgICAgICAgbm9EYXRlcy5zZXRHcmF2aXR5KHJ0bCgpID8gR3Jhdml0eS5SSUdIVCA6IEdyYXZpdHkuTEVGVCk7CiAgICAgICAgICAgICAgICBib29raW5nQ2FyZC5hZGRWaWV3KG5vRGF0ZXMsIGxwKDYpKTsKICAgICAgICAgICAgfScnJykKCiMgLS0tLS0tLS0tLSA3LiBjYW5jZWwgZmxvdyBmb2xsb3dzIHRoZSB0cmlwIHBvbGljeSAtLS0tLS0tLS0tCnJlcChNQSwgJyAgICAgICAgaWYgKCFieUFkbWluICYmICgoay5wYWlkVG90YWwoKSA+IDAgJiYgIWZyZWVDYW5jZWwpIHx8ICFTdG9yZS5jYW5jZWxBbGxvd2VkKGspKSkgeycsCiAgICAgICAgJyAgICAgICAgaWYgKCFieUFkbWluICYmICghZnJlZUNhbmNlbCB8fCAhU3RvcmUuY2FuY2VsQWxsb3dlZChrKSkpIHsnKQoKIyAtLS0tLS0tLS0tIDguIGRhdGVzIGluIHRoZSBhcHAncyBvd24gZm9ybWF0IC0tLS0tLS0tLS0KcmVwKE1BLCAnJycgICAgICAgIHJldHVybiBUKCJib29rZWRfYXQiKSArICI6ICIgKyBuZXcgamF2YS50ZXh0LlNpbXBsZURhdGVGb3JtYXQoInl5eXktTU0tZGQgSEg6bW0iLCBqYXZhLnV0aWwuTG9jYWxlLlVTKQogICAgICAgICAgICAgICAgLmZvcm1hdChuZXcgamF2YS51dGlsLkRhdGUoay50cykpOycnJywKJycnICAgICAgICByZXR1cm4gVCgiYm9va2VkX2F0IikgKyAiOiAiICsgbmV3IGphdmEudGV4dC5TaW1wbGVEYXRlRm9ybWF0KCJkIE1NTSB5eXl5IFxcdTAwQjcgSEg6bW0iLCBsb2MoKSkKICAgICAgICAgICAgICAgIC5mb3JtYXQobmV3IGphdmEudXRpbC5EYXRlKGsudHMpKTsnJycpCgojIC0tLS0tLS0tLS0gOS4gc2VhdHMgcmVhZCBsaWtlIHdvcmRzIC0tLS0tLS0tLS0KcmVwKE1BLCAnICAgIFN0cmluZyBib29rZWRBdChTdG9yZS5Cb29raW5nIGspIHsnLAonJycgICAgLyoqIDEgc2VhdCwgMiBzZWF0cywgd2l0aCB0aGUgcmlnaHQgZm9ybSBpbiBlYWNoIGxhbmd1YWdlLiAqLwogICAgU3RyaW5nIHNlYXRzV29yZChpbnQgbikgewogICAgICAgIGlmIChsaSA9PSAxKSByZXR1cm4gbiA9PSAxID8gIlxcdTA0M2NcXHUwNDM1XFx1MDQ0MVxcdTA0NDJcXHUwNDNlIiA6ICJcXHUwNDNjXFx1MDQzNVxcdTA0NDFcXHUwNDQyIjsKICAgICAgICBpZiAobGkgPT0gMikgcmV0dXJuIG4gPT0gMSA/ICJwb3N0byIgOiAicG9zdGkiOwogICAgICAgIGlmIChsaSA9PSAzKSByZXR1cm4gIlxcdTA2NDVcXHUwNjQyXFx1MDYzOVxcdTA2MmYiOwogICAgICAgIHJldHVybiBuID09IDEgPyAic2VhdCIgOiAic2VhdHMiOwogICAgfQoKICAgIFN0cmluZyBib29rZWRBdChTdG9yZS5Cb29raW5nIGspIHsnJycpCnJlcChNQSwgJysgay5zZWF0cyArICIgIiArIFQoInNlYXRfd29yZCIpJywgJysgay5zZWF0cyArICIgIiArIHNlYXRzV29yZChrLnNlYXRzKScsIGNvdW50PTMpCnJlcChNQSwgJ2t2KHRyaXAsIFQoInNlYXRfd29yZCIpLCBTdHJpbmcudmFsdWVPZihrLnNlYXRzKSwgSU5LKTsnLCAna3YodHJpcCwgc2VhdHNXb3JkKGsuc2VhdHMpLCBTdHJpbmcudmFsdWVPZihrLnNlYXRzKSwgSU5LKTsnKQoKIyAtLS0tLS0tLS0tIDEwLiBhZG1pbiB0b2RheSBwYW5lbCByZWFkcyB0aGUgc2FtZSB3YXkgLS0tLS0tLS0tLQpyZXAoQVgsICdtLm5kKFN0cmluZy52YWx1ZU9mKHRvZGF5Q291bnQpKSArICIgIiArIG0uVCgic2VhdF93b3JkIiknLCAnbS5uZChTdHJpbmcudmFsdWVPZih0b2RheUNvdW50KSkgKyAiICIgKyBtLnNlYXRzV29yZCh0b2RheUNvdW50KScpCnJlcChBWCwgJ20ubmQoU3RyaW5nLnZhbHVlT2YodG9tb3Jyb3dDb3VudCkpICsgIiAiICsgbS5UKCJzZWF0X3dvcmQiKScsICdtLm5kKFN0cmluZy52YWx1ZU9mKHRvbW9ycm93Q291bnQpKSArICIgIiArIG0uc2VhdHNXb3JkKHRvbW9ycm93Q291bnQpJykKCiMgLS0tLS0tLS0tLSAxMS4gbmV2ZXIgc2hvdyBhIGRhdGFiYXNlIGlkIGFzIHRoZSBndWlkZSdzIG5hbWUgLS0tLS0tLS0tLQpyZXAoRVgsICcnJyAgICAgICAgU3RyaW5nIGNvbXBhbnkgPSB0LmNvbXBhbnlJZCA9PSBudWxsID8gIiIgOiB0LmNvbXBhbnlJZDsKICAgICAgICBTdHJpbmcgbmFtZSA9IGNvbXBhbnkuY29udGFpbnMoIkAiKSA/IGNvbXBhbnkuc3Vic3RyaW5nKDAsIGNvbXBhbnkuaW5kZXhPZignQCcpKSA6IGNvbXBhbnk7CiAgICAgICAgaWYgKG5hbWUuaXNFbXB0eSgpKSBuYW1lID0gIkpvZSBTaGFybSBUcmF2ZWwiOycnJywKJycnICAgICAgICBTdHJpbmcgY29tcGFueSA9IHQuY29tcGFueUlkID09IG51bGwgPyAiIiA6IHQuY29tcGFueUlkOwogICAgICAgIFN0cmluZyBuYW1lID0gY29tcGFueS5jb250YWlucygiQCIpID8gY29tcGFueS5zdWJzdHJpbmcoMCwgY29tcGFueS5pbmRleE9mKCdAJykpIDogIiI7CiAgICAgICAgaWYgKG5hbWUudHJpbSgpLmlzRW1wdHkoKSkgbmFtZSA9ICJKb2UgU2hhcm0gVHJhdmVsIjsnJycpCgpwcmludCgiUEFUQ0ggQVBQTElFRCIpCg==' | base64 -d > /tmp/patch1.py
+          echo 'ICAgICAgICBQKCJjYW5jZWxfcG9saWN5IiwgIkZyZWUgY2FuY2VsbGF0aW9uIHVwIHRvIDEyIGhvdXJzIGJlZm9yZSB0aGUgc3RhcnQuIiwgIlx1MDQxMVx1MDQzNVx1MDQ0MVx1MDQzZlx1MDQzYlx1MDQzMFx1MDQ0Mlx1MDQzZFx1MDQzMFx1MDQ0ZiBcdTA0M2VcdTA0NDJcdTA0M2NcdTA0MzVcdTA0M2RcdTA0MzAgXHUwNDNkXHUwNDM1IFx1MDQzZlx1MDQzZVx1MDQzN1x1MDQzNFx1MDQzZFx1MDQzNVx1MDQzNSBcdTA0NDdcdTA0MzVcdTA0M2MgXHUwNDM3XHUwNDMwIDEyIFx1MDQ0N1x1MDQzMFx1MDQ0MVx1MDQzZVx1MDQzMiBcdTA0MzRcdTA0M2UgXHUwNDNkXHUwNDMwXHUwNDQ3XHUwNDMwXHUwNDNiXHUwNDMwLiIsICJDYW5jZWxsYXppb25lIGdyYXR1aXRhIGZpbm8gYSAxMiBvcmUgcHJpbWEgZGVsbGEgcGFydGVuemEuIiwgIlx1MDYyNVx1MDY0NFx1MDYzYVx1MDYyN1x1MDYyMSBcdTA2NDVcdTA2MmNcdTA2MjdcdTA2NDZcdTA2NGEgXHUwNjQ0XHUwNjJkXHUwNjJmIFx1MDY2MVx1MDY2MiBcdTA2MzNcdTA2MjdcdTA2MzlcdTA2MjkgXHUwNjQyXHUwNjI4XHUwNjQ0IFx1MDY0NVx1MDY0YVx1MDYzOVx1MDYyN1x1MDYyZiBcdTA2MjdcdTA2NDRcdTA2MzFcdTA2MmRcdTA2NDRcdTA2MjkuIik7CiAgICAgICAgUCgiY2FuY2VsX25vX2ZyZWUiLCAiVGhpcyB0cmlwIGlzIG5vdCByZWZ1bmRhYmxlLiBUbyBjYW5jZWwsIHNlbmQgdXMgYSByZXF1ZXN0IG9uIFdoYXRzQXBwIGFuZCB3ZSBoYW5kbGUgaXQgd2l0aCB5b3UuIiwgIlx1MDQyZFx1MDQ0Mlx1MDQzMCBcdTA0M2ZcdTA0M2VcdTA0MzVcdTA0MzdcdTA0MzRcdTA0M2FcdTA0MzAgXHUwNDNkXHUwNDM1XHUwNDMyXHUwNDNlXHUwNDM3XHUwNDMyXHUwNDQwXHUwNDMwXHUwNDQyXHUwNDNkXHUwNDMwXHUwNDRmLiBcdTA0MjdcdTA0NDJcdTA0M2VcdTA0MzFcdTA0NGIgXHUwNDNlXHUwNDQyXHUwNDNjXHUwNDM1XHUwNDNkXHUwNDM4XHUwNDQyXHUwNDRjLCBcdTA0M2RcdTA0MzBcdTA0M2ZcdTA0MzhcdTA0NDhcdTA0MzhcdTA0NDJcdTA0MzUgXHUwNDNkXHUwNDMwXHUwNDNjIFx1MDQzMiBXaGF0c0FwcCwgXHUwNDM4IFx1MDQzY1x1MDQ0YiBcdTA0MzJcdTA0NDFcdTA0NTEgXHUwNDQwXHUwNDM1XHUwNDQ4XHUwNDM4XHUwNDNjLiIsICJRdWVzdGEgZ2l0YSBub24gXHUwMGU4IHJpbWJvcnNhYmlsZS4gUGVyIGFubnVsbGFyZSBzY3JpdmljaSBzdSBXaGF0c0FwcCBlIGxhIGdlc3RpYW1vIGNvbiB0ZS4iLCAiXHUwNjI3XHUwNjQ0XHUwNjMxXHUwNjJkXHUwNjQ0XHUwNjI5IFx1MDYyZlx1MDY0YSBcdTA2M2FcdTA2NGFcdTA2MzEgXHUwNjQyXHUwNjI3XHUwNjI4XHUwNjQ0XHUwNjI5IFx1MDY0NFx1MDY0NFx1MDYyN1x1MDYzM1x1MDYyYVx1MDYzMVx1MDYyZlx1MDYyN1x1MDYyZi4gXHUwNjQ0XHUwNjQ4IFx1MDYzOVx1MDYyN1x1MDY0YVx1MDYzMiBcdTA2MmFcdTA2NDRcdTA2M2FcdTA2NGFcdTA2MGMgXHUwNjI3XHUwNjI4XHUwNjM5XHUwNjJhXHUwNjQ0XHUwNjQ2XHUwNjI3IFx1MDYzN1x1MDY0NFx1MDYyOCBcdTA2MzlcdTA2NDRcdTA2NDkgXHUwNjQ4XHUwNjI3XHUwNjJhXHUwNjMzXHUwNjI3XHUwNjI4IFx1MDY0OFx1MDYyNVx1MDYyZFx1MDY0Nlx1MDYyNyBcdTA2NDZcdTA2MmFcdTA2MzlcdTA2MjdcdTA2NDVcdTA2NDQgXHUwNjQ1XHUwNjM5XHUwNjI3XHUwNjQzLiIpOwogICAgICAgIFAoIm5vX2RhdGVzIiwgIk5vIGRhdGVzIG9uIHNhbGUgcmlnaHQgbm93LiBNZXNzYWdlIHVzIGFuZCB3ZSBhcnJhbmdlIG9uZSBmb3IgeW91LiIsICJcdTA0MjFcdTA0MzVcdTA0MzlcdTA0NDdcdTA0MzBcdTA0NDEgXHUwNDM0XHUwNDMwXHUwNDQyIFx1MDQzZFx1MDQzNVx1MDQ0MiBcdTA0MzIgXHUwNDNmXHUwNDQwXHUwNDNlXHUwNDM0XHUwNDMwXHUwNDM2XHUwNDM1LiBcdTA0MWRcdTA0MzBcdTA0M2ZcdTA0MzhcdTA0NDhcdTA0MzhcdTA0NDJcdTA0MzUgXHUwNDNkXHUwNDMwXHUwNDNjLCBcdTA0MzggXHUwNDNjXHUwNDRiIFx1MDQzZlx1MDQzZVx1MDQzNFx1MDQzMVx1MDQzNVx1MDQ0MFx1MDQ1MVx1MDQzYyBcdTA0MzRcdTA0MzBcdTA0NDJcdTA0NDMuIiwgIk5lc3N1bmEgZGF0YSBpbiB2ZW5kaXRhIGFkZXNzby4gU2NyaXZpY2kgZSBuZSB0cm92aWFtbyB1bmEuIiwgIlx1MDY0NVx1MDY0MVx1MDY0YVx1MDYzNCBcdTA2NDVcdTA2NDhcdTA2MjdcdTA2MzlcdTA2NGFcdTA2MmYgXHUwNjQ1XHUwNjM5XHUwNjMxXHUwNjQ4XHUwNjM2XHUwNjI5IFx1MDYyZlx1MDY0NFx1MDY0OFx1MDY0Mlx1MDYyYVx1MDY0YS4gXHUwNjQzXHUwNjQ0XHUwNjUxXHUwNjQ1XHUwNjQ2XHUwNjI3IFx1MDY0OFx1MDY0Nlx1MDYzOFx1MDYyOFx1MDYzN1x1MDY0NFx1MDY0MyBcdTA2NDVcdTA2NGFcdTA2MzlcdTA2MjdcdTA2MmYuIik7Cg==' | base64 -d > /tmp/newstrings.txt
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch1.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel
+          git commit -m "ux fix batch 1: system back, cancellation promise, guide name, dates and seats wording, empty chip" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v3.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/ux-fix1
+          cp out-ux/ux-report-lite.txt evidence/ux-fix1/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/ux-fix1/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/ux-fix1/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/ux-fix1
+          git commit -m "evidence: ux fix batch 1" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
