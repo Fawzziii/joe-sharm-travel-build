@@ -1,0 +1,107 @@
+name: fix4
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCmRlZiByZWFkKHApOgogICAgd2l0aCBpby5vcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgcmV0dXJuIGYucmVhZCgpCgpkZWYgd3JpdGUocCwgcyk6CiAgICB3aXRoIGlvLm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUocykKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQsIGZvdW5kICVkIGZvcjpcbiVzIiAlIChwYXRoLCBjb3VudCwgbiwgb2xkWzoxNjBdKSkKICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgib2sgJXMgeCVkIiAlIChwYXRoLCBjb3VudCkpCgpkZWYgcmVwX2xpbmUocGF0aCwgcHJlZml4LCBuZXdsaW5lKToKICAgIHAgPSBvcy5wYXRoLmpvaW4oUk9PVCwgcGF0aCkKICAgIGxpbmVzID0gcmVhZChwKS5zcGxpdCgiXG4iKQogICAgaGl0cyA9IFtpIGZvciBpLCBsIGluIGVudW1lcmF0ZShsaW5lcykgaWYgbC5zdHJpcCgpLnN0YXJ0c3dpdGgocHJlZml4KV0KICAgIGlmIGxlbihoaXRzKSAhPSAxOgogICAgICAgIHN5cy5leGl0KCJQQVRDSCBGQUlMRUQ6ICVzIGZvdW5kICVkIGxpbmVzIHN0YXJ0aW5nIHdpdGggJXMiICUgKHBhdGgsIGxlbihoaXRzKSwgcHJlZml4KSkKICAgIGxpbmVzW2hpdHNbMF1dID0gbmV3bGluZQogICAgd3JpdGUocCwgIlxuIi5qb2luKGxpbmVzKSkKICAgIHByaW50KCJvayBsaW5lICVzICVzIiAlIChwYXRoLCBwcmVmaXgpKQoKTUEgPSAiTWFpbkFjdGl2aXR5LmphdmEiClNUID0gIlN0cmluZ3MuamF2YSIKCiMgMS4gVGhlIGFkbWluJ3MgYm9va2luZyB0YWIgaXMgZXZlcnkgYm9va2luZywgbm90IHRoZSBhZG1pbidzIG93bi4KcmVwX2xpbmUoU1QsICdQKCJuYXZfYm9va2luZ3MiLCcsCiAnICAgICAgICBQKCJuYXZfYm9va2luZ3MiLCAiTXkgQm9va2luZ3MiLCAi0JzQvtC4INCx0YDQvtC90LgiLCAiTGUgbWllIHByZW5vdGF6aW9uaSIsICLYrdis2YjYstin2KrZiiIpO1xuJwogJyAgICAgICAgUCgiYWxsX2Jvb2tpbmdzIiwgIkFsbCBib29raW5ncyIsICLQktGB0LUg0LHRgNC+0L3QuCIsICJUdXR0ZSBsZSBwcmVub3RhemlvbmkiLCAi2YPZhCDYp9mE2K3YrNmI2LLYp9iqIik7JykKCnJlcChNQSwgJycnICAgICAgICB9IGVsc2UgaWYgKHRhYiA9PSAyKSB7CiAgICAgICAgICAgIHRhYldvcmRtYXJrKGIpOwogICAgICAgICAgICB0YWJUaXRsZShiLCBUKCJuYXZfYm9va2luZ3MiKSk7CiAgICAgICAgICAgIGJvb2tpbmdzTGlzdChiKTsnJycsCicnJyAgICAgICAgfSBlbHNlIGlmICh0YWIgPT0gMikgewogICAgICAgICAgICB0YWJXb3JkbWFyayhiKTsKICAgICAgICAgICAgdGFiVGl0bGUoYiwgYWRtaW5VaSgpID8gVCgiYWxsX2Jvb2tpbmdzIikgOiBUKCJuYXZfYm9va2luZ3MiKSk7CiAgICAgICAgICAgIGJvb2tpbmdzTGlzdChiKTsnJycpCgojIDIuIERlbGV0ZSBpcyBubyBsb25nZXIgYSBmaWxsZWQgYnV0dG9uIG5leHQgdG8gRWRpdDogaXQgbW92ZXMgdG8gaXRzIG93biBsaW5lIGFzIGEgcmVkIGxpbmsuCnJlcChNQSwgJycnICAgICAgICAgICAgYWN0cy5hZGRWaWV3KGVkKTsKICAgICAgICAgICAgYWN0cy5hZGRWaWV3KGhkLCBscCg2KSk7CiAgICAgICAgICAgIGFjdHMuYWRkVmlldyhzdCwgbHAoNikpOwogICAgICAgICAgICBhY3RzLmFkZFZpZXcoY3AsIGxwKDYpKTsKICAgICAgICAgICAgYWN0cy5hZGRWaWV3KGRlbCwgbHAoNikpOwogICAgICAgICAgICBjLmFkZFZpZXcoYWN0cyk7JycnLAonJycgICAgICAgICAgICBhY3RzLmFkZFZpZXcoZWQpOwogICAgICAgICAgICBhY3RzLmFkZFZpZXcoaGQsIGxwKDYpKTsKICAgICAgICAgICAgYWN0cy5hZGRWaWV3KHN0LCBscCg2KSk7CiAgICAgICAgICAgIGFjdHMuYWRkVmlldyhjcCwgbHAoNikpOwogICAgICAgICAgICBjLmFkZFZpZXcoYWN0cyk7JycnKQoKcmVwKE1BLCAnJycgICAgICAgICAgICBUZXh0VmlldyBkZWwgPSBhY3Rpb25QaWxsKFQoImRlbGV0ZSIpLCBSRUQpOwogICAgICAgICAgICBkZWwuc2V0T25DbGlja0xpc3RlbmVyKG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsKICAgICAgICAgICAgICAgIHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IGNvbmZpcm1EZWxldGVUcmlwKHQpOyB9CiAgICAgICAgICAgIH0pOycnJywKJycnICAgICAgICAgICAgVGV4dFZpZXcgZGVsID0gdHYoVCgiZGVsZXRlIiksIDEyLCBSRUQsIHRydWUpOwogICAgICAgICAgICBkZWwuc2V0UGFkZGluZyhkcCgyKSwgZHAoMTApLCBkcCgyKSwgZHAoMikpOwogICAgICAgICAgICBkZWwuc2V0T25DbGlja0xpc3RlbmVyKG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsKICAgICAgICAgICAgICAgIHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IGNvbmZpcm1EZWxldGVUcmlwKHQpOyB9CiAgICAgICAgICAgIH0pOycnJykKCiMgMy4gVGhlIGRlbGV0ZSBsaW5rIGdldHMgaXRzIG93biByb3cgdW5kZXIgdGhlIGNhcmQsIGF3YXkgZnJvbSBFZGl0LgpyZXAoTUEsICcnJyAgICAgICAgICAgIGMuYWRkVmlldyhhY3RzKTsKICAgICAgICAgICAgaWYgKHJ0bCgpKSB7JycnLAonJycgICAgICAgICAgICBjLmFkZFZpZXcoYWN0cyk7CiAgICAgICAgICAgIGMuYWRkVmlldyhkZWwpOwogICAgICAgICAgICBpZiAocnRsKCkpIHsnJycpCgojIDQuIEZpdmUgcGF5bWVudCBmaWx0ZXJzIGZpdCBhIDM2MGRwIHBob25lIHdpdGhvdXQgY3V0dGluZyB0aGUgbGFzdCBvbmUuCnJlcChNQSwgJycnICAgICAgICAgICAgVGV4dFZpZXcgYyA9IHR2KGxhYmVsc1tpXSwgMTIsIHNlbCA/IENvbG9yLldISVRFIDogVEVBTCwgdHJ1ZSk7CiAgICAgICAgICAgIGMuc2V0VGFnKDEyKTsKICAgICAgICAgICAgYy5zZXRCYWNrZ3JvdW5kKHJvdW5kKHNlbCA/IFRFQUwgOiAweDFGQzhBMjRBLCAxMikpOwogICAgICAgICAgICBjLnNldFBhZGRpbmcoZHAoMTApLCBkcCg3KSwgZHAoMTApLCBkcCg3KSk7JycnLAonJycgICAgICAgICAgICBUZXh0VmlldyBjID0gdHYobGFiZWxzW2ldLCAxMSwgc2VsID8gQ29sb3IuV0hJVEUgOiBURUFMLCB0cnVlKTsKICAgICAgICAgICAgYy5zZXRUYWcoMTIpOwogICAgICAgICAgICBjLnNldEJhY2tncm91bmQocm91bmQoc2VsID8gVEVBTCA6IDB4MUZDOEEyNEEsIDEyKSk7CiAgICAgICAgICAgIGMuc2V0UGFkZGluZyhkcCg4KSwgZHAoNiksIGRwKDgpLCBkcCg2KSk7JycnKQoKcHJpbnQoIlBBVENIIDQgQVBQTElFRCIpCg==' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel
+          git commit -m "ux fix batch 4: admin booking title, delete away from edit, filters fit" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v3.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix4
+          cp out-ux/ux-report-lite.txt evidence/fix4/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix4/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix4/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix4
+          git commit -m "evidence: fix4" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
