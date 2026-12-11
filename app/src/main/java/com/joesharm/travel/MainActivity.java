@@ -1669,7 +1669,7 @@ public class MainActivity extends Activity {
             addTripButton(b);
         } else if (tab == 2) {
             tabWordmark(b);
-            tabTitle(b, T("nav_bookings"));
+            tabTitle(b, adminUi() ? T("all_bookings") : T("nav_bookings"));
             bookingsList(b);
         } else if (tab == 3 && adminUi()) {
             tabWordmark(b);
@@ -1926,7 +1926,8 @@ public class MainActivity extends Activity {
             cp.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { duplicateTrip(t); }
             });
-            TextView del = actionPill(T("delete"), RED);
+            TextView del = tv(T("delete"), 12, RED, true);
+            del.setPadding(dp(2), dp(10), dp(2), dp(2));
             del.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmDeleteTrip(t); }
             });
@@ -1934,8 +1935,8 @@ public class MainActivity extends Activity {
             acts.addView(hd, lp(6));
             acts.addView(st, lp(6));
             acts.addView(cp, lp(6));
-            acts.addView(del, lp(6));
             c.addView(acts);
+            c.addView(del);
             if (rtl()) {
                 java.util.ArrayList<View> kids = new java.util.ArrayList<View>();
                 for (int k = 0; k < c.getChildCount(); k++) kids.add(c.getChildAt(k));
@@ -4990,10 +4991,10 @@ public class MainActivity extends Activity {
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
             boolean sel = bookingPayFilter.equals(key);
-            TextView c = tv(labels[i], 12, sel ? Color.WHITE : TEAL, true);
+            TextView c = tv(labels[i], 11, sel ? Color.WHITE : TEAL, true);
             c.setTag(12);
             c.setBackground(round(sel ? TEAL : 0x1FC8A24A, 12));
-            c.setPadding(dp(10), dp(7), dp(10), dp(7));
+            c.setPadding(dp(8), dp(6), dp(8), dp(6));
             payChipViews.put(key, c);
             c.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {

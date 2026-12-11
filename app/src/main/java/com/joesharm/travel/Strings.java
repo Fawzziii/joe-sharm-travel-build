@@ -475,7 +475,8 @@ public class Strings {
         P("photo_too_big", "Photo is too large after compression. Choose another.", "Фото слишком большое. Выберите другое.", "Foto troppo grande. Scegline un’altra.", "الصورة كبيرة بعد الضغط. اختار صورة تانية.");
         P("nav_home", "Home", "Главная", "Home", "الرئيسية");
         P("nav_trips", "Trips", "Поездки", "Viaggi", "الرحلات");
-        P("nav_bookings", "My Bookings", "Брони", "Prenotazioni", "حجوزاتي");
+        P("nav_bookings", "My Bookings", "Мои брони", "Le mie prenotazioni", "حجوزاتي");
+        P("all_bookings", "All bookings", "Все брони", "Tutte le prenotazioni", "كل الحجوزات");
         P("nav_settings", "Settings", "Настройки", "Impostazioni", "الإعدادات");
         P("nav_manage", "Manage", "Управление", "Gestione", "الإدارة");
         P("nav_reviews", "Reviews", "Отзывы", "Recensioni", "التقييمات");
