@@ -4320,6 +4320,7 @@ public class MainActivity extends Activity {
     }
 
     void openBooking(Store.Trip t) {
+        if (isGuest()) { toast(T("auth_need")); promptSignIn(); return; }
         curTrip = t.id;
         String first = firstOpenStart(t.id);
         bkDate = first.length() >= 10 ? first.substring(0, 10) : "";
