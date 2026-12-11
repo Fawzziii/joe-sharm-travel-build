@@ -184,6 +184,12 @@ public class Store {
     /** Most cash instalments one booking can hold. The published rules enforce the same ceiling. */
     public static final int MAX_PAYMENTS = 10;
 
+    /** A guide or a driver the office books trips with. Stored in the guides collection. */
+    public static class Guide {
+        public String id = "", name = "", phone = "", role = "guide";
+        public boolean active = true;
+    }
+
     public static class Booking {
         public String id = "", code = "", tripId = "", title = "", date = "", uid = "", name = "", status = "confirmed";
         public String pickup = "";

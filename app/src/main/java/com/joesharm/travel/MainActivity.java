@@ -2208,6 +2208,7 @@ public class MainActivity extends Activity {
         if (adminUi()) statsCard(b);
         if (adminUi()) AdminExtra.usersCard(this, b);
         if (adminUi()) AdminExtra.activityCard(this, b);
+        if (adminUi()) AdminExtra.guidesCard(this, b);
         if (adminUi()) AdminExtra.bestSellers(this, b);
 
         quickLinksCard(b);

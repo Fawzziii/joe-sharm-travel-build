@@ -452,6 +452,14 @@ public class Strings {
         P("trip_bookings", "Bookings for this trip", "Брони этой поездки", "Prenotazioni di questa gita", "حجوزات الرحلة");
         P("departures", "Departures", "Выезды", "Partenze", "المواعيد");
         P("dep_note", "Seats are counted per departure", "Места считаются по каждому выезду", "I posti sono per partenza", "المقاعد محسوبة لكل موعد لوحده");
+        P("guides_title", "Guides and drivers", "\u0413\u0438\u0434\u044b \u0438 \u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0438", "Guide e autisti", "\u0627\u0644\u0645\u0631\u0634\u062f\u064a\u0646 \u0648\u0627\u0644\u0633\u0648\u0627\u0642\u064a\u0646");
+        P("guides_note", "Who works with you: name, number, and whether they are active.", "\u041a\u0442\u043e \u0441 \u0432\u0430\u043c\u0438 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442", "Chi lavora con te", "\u0645\u064a\u0646 \u0628\u064a\u0634\u062a\u063a\u0644 \u0645\u0639\u0627\u0643: \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0631\u0642\u0645 \u0648\u0644\u0633\u0647 \u0634\u063a\u0627\u0644 \u0648\u0644\u0627 \u0644\u0623");
+        P("no_guides", "No guides yet", "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442", "Nessuna guida", "\u0645\u0641\u064a\u0634 \u0645\u0631\u0634\u062f\u064a\u0646 \u0644\u0633\u0647");
+        P("add_guide", "Add a guide or driver", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c", "Aggiungi", "\u0636\u064a\u0641 \u0645\u0631\u0634\u062f \u0623\u0648 \u0633\u0627\u0626\u0642");
+        P("guide_name", "Name", "\u0418\u043c\u044f", "Nome", "\u0627\u0644\u0627\u0633\u0645");
+        P("guide_phone", "Phone number", "\u0422\u0435\u043b\u0435\u0444\u043e\u043d", "Telefono", "\u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646");
+        P("guide", "Guide", "\u0413\u0438\u0434", "Guida", "\u0645\u0631\u0634\u062f");
+        P("driver", "Driver", "\u0412\u043e\u0434\u0438\u0442\u0435\u043b\u044c", "Autista", "\u0633\u0627\u0626\u0642");
         P("activity_log", "Activity log", "\u0416\u0443\u0440\u043d\u0430\u043b \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439", "Registro attivit\u00e0", "\u0633\u062c\u0644 \u0627\u0644\u0646\u0634\u0627\u0637");
         P("activity_note", "Who changed what, newest first. Only an admin sees it.", "\u041a\u0442\u043e \u0447\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u043b", "Chi ha cambiato cosa", "\u0645\u064a\u0646 \u0639\u0645\u0644 \u0625\u064a\u0647\u060c \u0648\u0627\u0644\u0623\u062f\u0645\u0646 \u0628\u0633 \u0627\u0644\u0644\u064a \u064a\u0634\u0648\u0641\u0647");
         P("no_activity", "Nothing logged yet", "\u041f\u043e\u043a\u0430 \u043f\u0443\u0441\u0442\u043e", "Ancora niente", "\u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0644\u0633\u0647");

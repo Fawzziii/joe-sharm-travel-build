@@ -698,6 +698,35 @@ final class CloudStore {
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /** Guides and drivers, newest name order, for the admin list. */
+    void loadGuides(final Done<List<Store.Guide>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("guides").get(Source.SERVER).addOnSuccessListener(qs->{
+            List<Store.Guide> out=new ArrayList<>();
+            for(DocumentSnapshot d:qs.getDocuments()){
+                Store.Guide g=new Store.Guide();
+                g.id=d.getId();
+                String nm=d.getString("name");g.name=nm==null?"":nm;
+                String ph=d.getString("phone");g.phone=ph==null?"":ph;
+                String rl=d.getString("role");g.role=rl==null?"guide":rl;
+                Boolean ac=d.getBoolean("active");g.active=ac==null||ac.booleanValue();
+                out.add(g);
+            }
+            done.ok(out);
+        }).addOnFailureListener(done::fail);
+    }
+    /** Adds or updates one guide. */
+    void saveGuide(Store.Guide g,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        Map<String,Object> m=new HashMap<>();
+        m.put("name",g.name);
+        m.put("phone",g.phone);
+        m.put("role",g.role);
+        m.put("active",g.active);
+        DocumentReference ref=g.id==null||g.id.isEmpty()?db.collection("guides").document():db.collection("guides").document(g.id);
+        ref.set(m).addOnSuccessListener(v->{logActivity("guide_saved",g.name,0);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+
     /** One line in the admin activity log. Fire and forget: a failed log never blocks the action. */
     void logActivity(String action,String ref,long amount){
         if(me==null||!isAdmin())return;

@@ -5,6 +5,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -300,5 +301,120 @@ class AdminExtra {
         if ("user_blocked".equals(action)) return m.T("act_user_blocked");
         if ("user_unblocked".equals(action)) return m.T("act_user_unblocked");
         return action;
+    }
+
+    /** Guides and drivers the office works with: name, number, and who is still active. */
+    static void guidesCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("guides_title"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("guides_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        Button open = m.btn(m.T("guides_title"), MainActivity.NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                m.store.cloud.loadGuides(new CloudStore.Done<List<Store.Guide>>() {
+                    public void ok(List<Store.Guide> rows) { showGuides(m, rows); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        c.addView(open, m.lp(10));
+        b.addView(c, m.lp(10));
+    }
+
+    static void showGuides(final MainActivity m, final List<Store.Guide> rows) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+        f.addView(m.tv(m.T("guides_title"), 17, MainActivity.NAVY, true));
+        if (rows.isEmpty()) f.addView(m.tv(m.T("no_guides"), 13, MainActivity.MUTED, false), m.lp(10));
+        for (final Store.Guide g : rows) {
+            LinearLayout row = new LinearLayout(m);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, m.dp(9), 0, m.dp(9));
+            LinearLayout mid = new LinearLayout(m);
+            mid.setOrientation(LinearLayout.VERTICAL);
+            mid.addView(m.tv(g.name + "  \u00b7  " + ("driver".equals(g.role) ? m.T("driver") : m.T("guide")),
+                    14, g.active ? MainActivity.INK : MainActivity.MUTED, true));
+            mid.addView(m.tv(g.phone, 11, MainActivity.MUTED, false), m.lp(2));
+            row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView ed = m.actionPill(m.T("edit"), MainActivity.TEAL);
+            ed.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { guideDialog(m, g); }
+            });
+            row.addView(ed);
+            if (m.rtl()) m.mirrorRow(row);
+            f.addView(row);
+        }
+        Button add = m.btn("+ " + m.T("add_guide"), MainActivity.TEAL);
+        add.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { guideDialog(m, null); }
+        });
+        f.addView(add, m.lp(14));
+        ScrollView sc = new ScrollView(m);
+        sc.addView(f);
+        m.sheet(sc).show();
+    }
+
+    /** Add or edit one guide or driver. */
+    static void guideDialog(final MainActivity m, final Store.Guide g) {
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(20), m.dp(10), m.dp(20), 0);
+        final EditText name = m.field(m.T("guide_name"), false);
+        final EditText phone = m.field(m.T("guide_phone"), false);
+        if (g != null) { name.setText(g.name); phone.setText(g.phone); }
+        f.addView(name, m.lp(8));
+        f.addView(phone, m.lp(8));
+        final boolean[] isDriver = {g != null && "driver".equals(g.role)};
+        final boolean[] active = {g == null || g.active};
+        LinearLayout row = new LinearLayout(m);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView role = m.tv(isDriver[0] ? m.T("driver") : m.T("guide"), 13, MainActivity.NAVY, true);
+        role.setBackground(m.round(0xFFEFE8D8, 16));
+        role.setPadding(m.dp(14), m.dp(8), m.dp(14), m.dp(8));
+        role.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                isDriver[0] = !isDriver[0];
+                role.setText(isDriver[0] ? m.T("driver") : m.T("guide"));
+            }
+        });
+        final TextView act = m.tv(active[0] ? m.T("visible") : m.T("hidden_tag"), 13, MainActivity.NAVY, true);
+        act.setBackground(m.round(0xFFEFE8D8, 16));
+        act.setPadding(m.dp(14), m.dp(8), m.dp(14), m.dp(8));
+        act.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                active[0] = !active[0];
+                act.setText(active[0] ? m.T("visible") : m.T("hidden_tag"));
+            }
+        });
+        row.addView(role);
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rp.leftMargin = m.dp(8);
+        row.addView(act, rp);
+        f.addView(row, m.lp(10));
+        ScrollView sc = new ScrollView(m);
+        sc.addView(f);
+        final Dialog dlg = m.sheet(sc);
+        f.addView(m.dialogActions(m.T("save"), MainActivity.CORAL, new Runnable() {
+            public void run() {
+                String nm = name.getText().toString().trim();
+                String ph = phone.getText().toString().trim();
+                if (nm.isEmpty() || ph.length() < 8) { m.toast(m.T("bad_data")); return; }
+                Store.Guide out = g == null ? new Store.Guide() : g;
+                out.name = nm; out.phone = ph;
+                out.role = isDriver[0] ? "driver" : "guide";
+                out.active = active[0];
+                m.store.cloud.saveGuide(out, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { dlg.dismiss(); m.toast(m.T("saved")); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        }, dlg));
+        dlg.show();
     }
 }
