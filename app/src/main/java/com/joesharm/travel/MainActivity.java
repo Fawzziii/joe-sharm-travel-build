@@ -2042,6 +2042,7 @@ public class MainActivity extends Activity {
         LinearLayout ac = whiteCard(16);
         ac.addView(tv(T("set_app"), 14, INK, true));
         ac.addView(tv("Joe Sharm Travel \u00b7 v" + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")", 12, MUTED, false), lp(4));
+        legalLinks(ac);
         b.addView(ac, lp(10));
     }
 
@@ -2267,6 +2268,18 @@ public class MainActivity extends Activity {
                 .setNegativeButton(T("cancel"), null).show();
     }
 
+    /** Privacy and terms links, shown wherever the app shows its version. */
+    void legalLinks(LinearLayout c) {
+        TextView pv = tv(T("privacy_title"), 13, TEAL, true);
+        pv.setPadding(0, dp(8), 0, dp(4));
+        pv.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "privacy"; render(); } });
+        c.addView(pv);
+        TextView tm = tv(T("terms_title"), 13, TEAL, true);
+        tm.setPadding(0, dp(4), 0, dp(2));
+        tm.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "terms"; render(); } });
+        c.addView(tm);
+    }
+
     /** Version line, so support questions can name the exact build. */
     void aboutCard(LinearLayout b) {
         LinearLayout c = (LinearLayout) card(16);
@@ -2278,14 +2291,7 @@ public class MainActivity extends Activity {
         int dash = v.indexOf('-');
         if (dash > 0) v = v.substring(0, dash);
         c.addView(tv(Store.DEFAULT_BUSINESS + " \u00B7 v" + v, 12, MUTED, false), lp(4));
-        TextView pv = tv(T("privacy_title"), 13, TEAL, true);
-        pv.setPadding(0, dp(8), 0, dp(4));
-        pv.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "privacy"; render(); } });
-        c.addView(pv);
-        TextView tm = tv(T("terms_title"), 13, TEAL, true);
-        tm.setPadding(0, dp(4), 0, dp(2));
-        tm.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "terms"; render(); } });
-        c.addView(tm);
+        legalLinks(c);
         b.addView(c, lp(10));
     }
 
