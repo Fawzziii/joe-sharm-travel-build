@@ -1,0 +1,22 @@
+name: add-apk-asset29
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attach the APK to build-29-a1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -fsSL -o rel.zip "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/build-29-a1/release-evidence.zip"
+          unzip -o -q rel.zip JoeSharm-Travel-release.apk
+          sha256sum JoeSharm-Travel-release.apk
+          gh release upload build-29-a1 JoeSharm-Travel-release.apk --clobber --repo Fawzziii/joe-sharm-travel-build
+          gh release view build-29-a1 --repo Fawzziii/joe-sharm-travel-build --json assets -q ".assets[] | .name + \" \" + (.size|tostring)"
