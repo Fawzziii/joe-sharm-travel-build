@@ -133,7 +133,8 @@ say "== rotating the phone keeps the screen and the form"
 A shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
 A shell settings put system user_rotation 1 >/dev/null 2>&1
 sleep 4; snap "trip-landscape"
-if has "About this trip"; then pass "rotation keeps the trip page open"; else fail "rotation threw the user off the trip page"; fi
+if wait_text "Speed boat adventure" 12; then pass "rotation keeps the trip page open"; else fail "rotation threw the user off the trip page"; fi
+snap "trip-landscape-check"
 A shell settings put system user_rotation 0 >/dev/null 2>&1
 sleep 3; snap "trip-portrait"
 check_scroll "trip shows the cash note" "Pay cash to the guide"
@@ -157,8 +158,12 @@ if has "Skip"; then tap "Skip"; fi
 sleep 3; snap "home-signed-in"
 
 say "== support chat inside the app"
-tap_nav "=Account"; sleep 4; snap "account"
-tap_scroll_low "=Chat with us"; sleep 4; snap "support"
+tap_nav "=Account"
+if wait_text "Currency" 30; then pass "account screen loads"; else note "account screen slow"; fi
+sleep 2; snap "account"
+tap_scroll_low "=Chat with us"; sleep 3
+if wait_text "Write your message" 20; then pass "support screen opens"; else fail "support screen did not open"; fi
+snap "support"
 if has "Write your message"; then pass "support screen opens with a message box"; else fail "support screen has no message box"; fi
 tap "Write your message"; sleep 1
 A shell input text "ZZTEST%sSUPPORT%splease"; sleep 1; A shell input keyevent 4; sleep 1
