@@ -1,0 +1,55 @@
+name: cleanup-runners
+
+# The build mirror accumulated one throwaway workflow per fix batch. They only ever ran once,
+# they still hold whole source trees inline, and one of them re-triggers on every push that
+# touches its own path. This removes every runner except the two that are still used, and the
+# duplicate upload rows under install-test/.
+on:
+  push:
+    paths:
+      - '.github/workflows/99-cleanup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Remove the one-off runners
+        run: |
+          set -e
+          cd .github/workflows
+          for f in *.yml; do
+            case "$f" in
+              fix91011.yml|release-build.yml|99-cleanup.yml) echo "keep $f" ;;
+              *) git rm -q "$f"; echo "rm $f" ;;
+            esac
+          done
+          cd ../..
+
+      - name: Remove the duplicate upload rows
+        run: |
+          set -e
+          cd install-test
+          for f in *.sh; do
+            case "$f" in
+              [0-9]*-*) git rm -q "$f"; echo "rm $f" ;;
+              *) echo "keep $f" ;;
+            esac
+          done
+          cd ..
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "repo: remove the one-off fix runners and the duplicate upload rows" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
