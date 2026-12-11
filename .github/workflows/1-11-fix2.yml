@@ -1,0 +1,107 @@
+name: fix2
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKCmRlZiByZWFkKHApOgogICAgd2l0aCBpby5vcGVuKHAsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgcmV0dXJuIGYucmVhZCgpCgpkZWYgd3JpdGUocCwgcyk6CiAgICB3aXRoIGlvLm9wZW4ocCwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUocykKCmRlZiByZXAocGF0aCwgb2xkLCBuZXcsIGNvdW50PTEpOgogICAgcCA9IG9zLnBhdGguam9pbihST09ULCBwYXRoKQogICAgcyA9IHJlYWQocCkKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gY291bnQ6CiAgICAgICAgc3lzLmV4aXQoIlBBVENIIEZBSUxFRDogJXMgZXhwZWN0ZWQgJWQsIGZvdW5kICVkIGZvcjpcbiVzIiAlIChwYXRoLCBjb3VudCwgbiwgb2xkWzoxNjBdKSkKICAgIHdyaXRlKHAsIHMucmVwbGFjZShvbGQsIG5ldykpCiAgICBwcmludCgib2sgJXMgeCVkIiAlIChwYXRoLCBjb3VudCkpCgpNQSA9ICJNYWluQWN0aXZpdHkuamF2YSIKCiMgMS4gQSBwcmljZSBhbmQgYSBib29raW5nIGJ1dHRvbiB0aGF0IG5ldmVyIHNjcm9sbCBhd2F5IG9uIHRoZSB0cmlwIHBhZ2UuCnJlcChNQSwgJycnICAgICAgICBTdG9yZS5Vc2VyIG5hdlVzZXIgPSBzdG9yZS5zZXNzaW9uKCk7JycnLAonJycgICAgICAgIC8vIFRoZSBwcmljZSBhbmQgdGhlIHdheSB0byBib29rIHN0YXkgb24gc2NyZWVuOiB0aGUgdHJpcCBwYWdlIGlzIGxvbmcsIGFuZCB0aGUgbW9uZXkKICAgICAgICAvLyBxdWVzdGlvbiBpcyB0aGUgb25lIHRoaW5nIGEgdG91cmlzdCBtdXN0IG5ldmVyIGhhdmUgdG8gaHVudCBmb3IuCiAgICAgICAgaWYgKCJ0cmlwIi5lcXVhbHMoc2NyZWVuKSAmJiAhc3RhZmZVaSgpKSB7CiAgICAgICAgICAgIGZpbmFsIFN0b3JlLlRyaXAgYmFyVHJpcCA9IHN0b3JlLnRyaXAoY3VyVHJpcCk7CiAgICAgICAgICAgIGlmIChiYXJUcmlwICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIExpbmVhckxheW91dCBiYXIgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICAgICAgICAgYmFyLnNldEdyYXZpdHkoR3Jhdml0eS5DRU5URVJfVkVSVElDQUwpOwogICAgICAgICAgICAgICAgYmFyLnNldEJhY2tncm91bmQocm91bmQoMHhGRkZGRkZGRiwgMCkpOwogICAgICAgICAgICAgICAgYmFyLnNldEVsZXZhdGlvbihkcCgxMCkpOwogICAgICAgICAgICAgICAgYmFyLnNldFBhZGRpbmcoZHAoMTYpLCBkcCgxMCksIGRwKDE2KSwgZHAoMTApKTsKICAgICAgICAgICAgICAgIExpbmVhckxheW91dCBjb2wgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICAgICAgICAgY29sLnNldE9yaWVudGF0aW9uKExpbmVhckxheW91dC5WRVJUSUNBTCk7CiAgICAgICAgICAgICAgICBjb2wuYWRkVmlldyh0dihtb25leShiYXJUcmlwLnByaWNlKSwgMTgsIE5BVlksIHRydWUpKTsKICAgICAgICAgICAgICAgIGNvbC5hZGRWaWV3KHR2KFQoInBlcl9wZXJzb24iKSwgMTEsIE1VVEVELCBmYWxzZSkpOwogICAgICAgICAgICAgICAgYmFyLmFkZFZpZXcoY29sLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygwLCBWaWV3R3JvdXAuTGF5b3V0UGFyYW1zLldSQVBfQ09OVEVOVCwgMWYpKTsKICAgICAgICAgICAgICAgIGJvb2xlYW4gYmFyT3BlbiA9ICFmaXJzdE9wZW5TdGFydChiYXJUcmlwLmlkKS5pc0VtcHR5KCk7CiAgICAgICAgICAgICAgICBCdXR0b24gYmIgPSBidG4oYmFyT3BlbiA/IFQoImJvb2siKSA6IFQoIm5vX3NlYXRzIiksIGJhck9wZW4gPyBDT1JBTCA6IE1VVEVEKTsKICAgICAgICAgICAgICAgIGJiLnNldE9uQ2xpY2tMaXN0ZW5lcihuZXcgVmlldy5PbkNsaWNrTGlzdGVuZXIoKSB7CiAgICAgICAgICAgICAgICAgICAgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsKICAgICAgICAgICAgICAgICAgICAgICAgaWYgKCFmaXJzdE9wZW5TdGFydChiYXJUcmlwLmlkKS5pc0VtcHR5KCkpIG9wZW5Cb29raW5nKGJhclRyaXApOwogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0pOwogICAgICAgICAgICAgICAgYmFyLmFkZFZpZXcoYmIsIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKGRwKDE1MCksIFZpZXdHcm91cC5MYXlvdXRQYXJhbXMuV1JBUF9DT05URU5UKSk7CiAgICAgICAgICAgICAgICBpZiAocnRsKCkpIG1pcnJvclJvdyhiYXIpOwogICAgICAgICAgICAgICAgcm9vdC5hZGRWaWV3KGJhciwgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoCiAgICAgICAgICAgICAgICAgICAgICAgIFZpZXdHcm91cC5MYXlvdXRQYXJhbXMuTUFUQ0hfUEFSRU5ULCBWaWV3R3JvdXAuTGF5b3V0UGFyYW1zLldSQVBfQ09OVEVOVCkpOwogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICBTdG9yZS5Vc2VyIG5hdlVzZXIgPSBzdG9yZS5zZXNzaW9uKCk7JycnKQoKIyAyLiBUaGUgZmxvYXRpbmcgaGVscCBwaWxsIG5ldmVyIHNpdHMgb24gdG9wIG9mIGEgcHJpY2Ugb3IgYSBib3R0b20gYWN0aW9uLgpyZXAoTUEsICcnJyAgICAgICAgaWYgKCJsb2dpbiIuZXF1YWxzKHNjcmVlbikgfHwgImxvYWRpbmciLmVxdWFscyhzY3JlZW4pKSByZXR1cm4gbnVsbDsnJycsCicnJyAgICAgICAgaWYgKCJsb2dpbiIuZXF1YWxzKHNjcmVlbikgfHwgImxvYWRpbmciLmVxdWFscyhzY3JlZW4pKSByZXR1cm4gbnVsbDsKICAgICAgICAvLyBTY3JlZW5zIHRoYXQgY2FycnkgdGhlaXIgb3duIGJvdHRvbSBhY3Rpb24ga2VlcCBpdCBjbGVhcjogbm8gcGlsbCBvdmVyIHRoZSBwcmljZS4KICAgICAgICBpZiAoInRyaXAiLmVxdWFscyhzY3JlZW4pIHx8ICJib29rIi5lcXVhbHMoc2NyZWVuKSB8fCAiY29uZmlybSIuZXF1YWxzKHNjcmVlbikpIHJldHVybiBudWxsOycnJykKCiMgMy4gU21hbGxlciBwaWxsIGV2ZXJ5d2hlcmUgZWxzZSwgc28gaXQgY292ZXJzIGxlc3Mgb2YgYSBib29raW5nIGNhcmQgb3IgYSBjaGlwIHJvdy4KcmVwKE1BLCAnICAgICAgICBmYWIuc2V0VGV4dFNpemUoMTMpOycsICcgICAgICAgIGZhYi5zZXRUZXh0U2l6ZSgxMik7JykKcmVwKE1BLCAnICAgICAgICBmYWIuc2V0UGFkZGluZyhkcCgxNiksIGRwKDEyKSwgZHAoMTYpLCBkcCgxMikpOycsICcgICAgICAgIGZhYi5zZXRQYWRkaW5nKGRwKDEzKSwgZHAoOSksIGRwKDEzKSwgZHAoOSkpOycpCnJlcChNQSwgJyAgICAgICAgZmFiLnNldEJhY2tncm91bmQocm91bmQoMHhGRjFFOEU1QSwgMjQpKTsnLCAnICAgICAgICBmYWIuc2V0QmFja2dyb3VuZChyb3VuZCgweEZGMUU4RTVBLCAyMCkpOycpCgpwcmludCgiUEFUQ0ggMiBBUFBMSUVEIikK' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel
+          git commit -m "ux fix batch 2: price and book button always on the trip page, no floating pill over prices" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v3.sh | head -1)
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix2
+          cp out-ux/ux-report-lite.txt evidence/fix2/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix2/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix2/ 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix2
+          git commit -m "evidence: fix2" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
