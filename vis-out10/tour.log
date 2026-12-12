@@ -1,0 +1,58 @@
+install exit: 0
+===== admin en =====
+shot en-01-entry
+welcome -> guest
+tour -> skip
+home up
+login as zezofawzi1+zzadmin@gmail.com
+nav nav_bookings @ 447 1386
+signin button @ 360 508
+email field @ 400 450
+password field @ 351 592
+submit @ 360 817
+  texts: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G Continue with Google | New here? | Sign Up | Continue as guest
+tour -> skip
+signed in ok
+  texts: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · T99PW4 | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:06 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+--- cancel PT7WZA
+nav nav_bookings @ 359 1386
+  texts: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · T99PW4 | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:06 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+PT7WZA not listed
+--- cancel ERZPRC
+nav nav_bookings @ 359 1386
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+ERZPRC not listed
+nav nav_home @ 81 1386
+shot en-10-admin-home-1
+shot en-11-admin-home-2
+nav nav_manage @ 220 1386
+shot en-12-admin-manage
+shot en-13-admin-manage-2
+nav nav_bookings @ 359 1386
+shot en-14-admin-bookings
+nav nav_reviews @ 498 1386
+shot en-15-admin-reviews
+nav nav_profile @ 638 1386
+shot en-16-admin-profile
+shot en-17-admin-profile-2
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+===== admin ar =====
+nav nav_profile @ 638 1386
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+AR chip @ 315 1153
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+shot ar-20-admin-home-1
+shot ar-21-admin-home-2
+nav miss: nav_manage [الإدارة]
+shot ar-22-admin-manage
+shot ar-23-admin-manage-2
+nav miss: nav_bookings [حجوزاتي]
+shot ar-24-admin-bookings
+nav miss: nav_reviews [التقييمات]
+shot ar-25-admin-reviews
+nav miss: nav_profile [حسابي]
+shot ar-26-admin-profile
+shot ar-27-admin-profile-2
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+done: 17 screenshots
