@@ -382,6 +382,14 @@ public class Strings {
         P("photo_max", "3 photos maximum", "Не больше 3 фото", "Massimo 3 foto", "3 صور بحد أقصى");
         P("send", "Send", "Отправить", "Invia", "إرسال");
         P("review_ok", "Thanks for your review", "Спасибо за отзыв", "Grazie per la recensione", "شكراً على تقييمك");
+        P("favs", "Favourites", "Избранное", "Preferiti", "المفضلة");
+        P("fav_add", "Save", "В избранное", "Salva", "أضف للمفضلة");
+        P("fav_on", "Saved", "В избранном", "Salvata", "في المفضلة");
+        P("top_rated_4", "4 stars and up", "4 звезды и выше", "4 stelle e più", "٤ نجوم وأكثر");
+        P("any_price", "Any price", "Любая цена", "Qualsiasi prezzo", "أي سعر");
+        P("price_lt25", "Under 25 EUR", "До 25 EUR", "Sotto 25 EUR", "أقل من ٢٥ يورو");
+        P("price_25_50", "25 to 50 EUR", "25-50 EUR", "Da 25 a 50 EUR", "من ٢٥ لـ٥٠ يورو");
+        P("price_gt50", "Over 50 EUR", "Больше 50 EUR", "Oltre 50 EUR", "أكتر من ٥٠ يورو");
         P("rev_newest", "Newest", "Сначала новые", "Piu recenti", "الأحدث");
         P("rev_top", "Highest rated", "Сначала высокие", "Piu votate", "الأعلى تقييمًا");
         P("directions", "Directions", "Маршрут", "Indicazioni", "الاتجاهات على الخريطة");

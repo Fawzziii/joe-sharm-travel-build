@@ -62,6 +62,10 @@ public class MainActivity extends Activity {
     int li;
     String screen = "home";
     String curArticle = "", exploreQuery = "", exploreFilter = "", cmpA = "", cmpB = "";
+    /** Favourites live on this phone only, and the list filters are session state. */
+    boolean onlyFavs = false, onlyTopRated = false;
+    /** 0 = any price, 1 = under 25 EUR, 2 = 25 to 50, 3 = over 50. */
+    int priceBand = 0;
     /** 0 = newest review first, 1 = highest rated first. */
     int reviewSort = 0;
     LinearLayout exploreResults;
@@ -3356,10 +3360,57 @@ public class MainActivity extends Activity {
     }
 
     /** Customer home: featured card, Top rated row, Nearby trips row, then all trips. A search shows plain results. */
+    /** Trip ids the tourist starred. Kept on the phone, so it needs no account and no rules. */
+    java.util.Set<String> favs() {
+        java.util.Set<String> out = new java.util.HashSet<String>();
+        for (String p : sp.getString("favs", "").split(",")) if (!p.trim().isEmpty()) out.add(p.trim());
+        return out;
+    }
+    boolean isFav(String id) { return favs().contains(id); }
+    void toggleFav(String id) {
+        java.util.Set<String> s = favs();
+        if (!s.remove(id)) s.add(id);
+        StringBuilder sb = new StringBuilder();
+        for (String p : s) { if (sb.length() > 0) sb.append(','); sb.append(p); }
+        sp.edit().putString("favs", sb.toString()).apply();
+    }
+    boolean matchesFilters(Store.Trip t) {
+        if (onlyFavs && !isFav(t.id)) return false;
+        if (onlyTopRated && store.avgRating(t.id) < 4.0) return false;
+        if (priceBand == 1 && t.price >= 25) return false;
+        if (priceBand == 2 && (t.price < 25 || t.price > 50)) return false;
+        if (priceBand == 3 && t.price <= 50) return false;
+        return true;
+    }
+    /** One row of filter chips above the list: favourites, 4 stars and up, and a price band. */
+    View filterRow() {
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        TextView fv = chip("\u2665  " + T("favs"), onlyFavs ? NAVY : 0x14000000, onlyFavs ? Color.WHITE : INK, 12);
+        fv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyFavs = !onlyFavs; render(); } });
+        TextView tr = chip("\u2605  " + T("top_rated_4"), onlyTopRated ? NAVY : 0x14000000, onlyTopRated ? Color.WHITE : INK, 12);
+        tr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyTopRated = !onlyTopRated; render(); } });
+        final String[] bands = {T("any_price"), T("price_lt25"), T("price_25_50"), T("price_gt50")};
+        TextView pr = chip(bands[priceBand], priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);
+        pr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { priceBand = (priceBand + 1) % 4; render(); } });
+        row.addView(fv);
+        LinearLayout.LayoutParams g1 = new LinearLayout.LayoutParams(-2, -2);
+        g1.leftMargin = dp(6);
+        row.addView(tr, g1);
+        LinearLayout.LayoutParams g2 = new LinearLayout.LayoutParams(-2, -2);
+        g2.leftMargin = dp(6);
+        row.addView(pr, g2);
+        hs.addView(row);
+        return hs;
+    }
+
     void homeSections(LinearLayout b) {
         Store.User u = store.session();
         java.util.List<Store.Trip> vis = new java.util.ArrayList<Store.Trip>();
-        for (Store.Trip t : store.trips()) if (tripVisible(t, u) && matchesQuery(t)) vis.add(t);
+        for (Store.Trip t : store.trips()) if (tripVisible(t, u) && matchesQuery(t) && matchesFilters(t)) vis.add(t);
+        b.addView(filterRow(), lp(4));
         if (vis.isEmpty()) {
             b.addView(emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe, T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"), L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null), lp(6));
             return;
@@ -4188,6 +4239,16 @@ public class MainActivity extends Activity {
         }
         b.addView(hero, cu ? lp(12) : new LinearLayout.LayoutParams(-1, -2));
         enter(hero, 0);
+        if (cu) {
+            final boolean fav = isFav(t.id);
+            TextView fv = chip((fav ? "\u2665  " : "\u2661  ") + T(fav ? "fav_on" : "fav_add"),
+                    fav ? CORAL : 0x14000000, fav ? NAVY : INK, 12);
+            fv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleFav(t.id); render(); } });
+            LinearLayout frow = new LinearLayout(this);
+            frow.setGravity(ga);
+            frow.addView(fv);
+            b.addView(frow, lp(8));
+        }
 
         TextView title = tv(t.title(li), 22, NAVY, true);
         title.setLineSpacing(0, 0.9f);
