@@ -3698,12 +3698,14 @@ public class MainActivity extends Activity {
         bg.setColor(Color.WHITE);
         bell.setBackground(bg);
         bell.setElevation(dp(2));
+        bell.setContentDescription(T("a11y_notifications"));
         bell.setOnClickListener(v -> { if (isGuest()) promptSignIn(); else { tab = 2; render(); } });
         txt.setPadding(0, 0, dp(12), 0);
         ImageView srch = new ImageView(this);
         srch.setImageResource(R.drawable.ic_search);
         srch.setColorFilter(NAVY);
         srch.setPadding(dp(11), dp(11), dp(11), dp(11));
+        srch.setContentDescription(T("a11y_search"));
         srch.setOnClickListener(v -> { homeSearchOpen = !homeSearchOpen; render(); });
         bell.setBackground(null);
         bell.setElevation(0);
@@ -4774,6 +4776,39 @@ public class MainActivity extends Activity {
         TextView kl = tv(T("pickup"), 13, TEAL, true);
         kl.setGravity(ga);
         kc.addView(kl);
+        // The office already runs a fixed set of pickup places for this trip, so the tourist taps
+        // one instead of typing it. Typing stays available for anyone staying somewhere else.
+        final java.util.List<String> placeNames = new java.util.ArrayList<String>();
+        if (t != null && t.pickups != null) {
+            for (String raw : t.pickups.split("\n")) {
+                String ln = raw.trim();
+                if (ln.isEmpty()) continue;
+                int bar = ln.indexOf('|');
+                String nm = (bar > 0 ? ln.substring(0, bar) : ln).trim();
+                if (!nm.isEmpty()) placeNames.add(nm);
+            }
+        }
+        if (!placeNames.isEmpty()) {
+            Flow pf = new Flow(this, rtl(), dp(6));
+            final java.util.List<TextView> placeChips = new java.util.ArrayList<TextView>();
+            for (final String nm : placeNames) {
+                final TextView ch = tv(nm, 13, NAVY, true);
+                ch.setPadding(dp(12), dp(8), dp(12), dp(8));
+                boolean on = nm.equalsIgnoreCase(bkPickupText);
+                ch.setBackground(round(on ? 0xFFE2D3B4 : 0xFFEFE8D8, 18));
+                ch.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        bkPickupText = nm;
+                        if (bkPickup != null) bkPickup.setText(nm);
+                        for (TextView x : placeChips) x.setBackground(round(0xFFEFE8D8, 18));
+                        ch.setBackground(round(0xFFE2D3B4, 18));
+                    }
+                });
+                placeChips.add(ch);
+                pf.addView(ch);
+            }
+            kc.addView(pf, lp(8));
+        }
         bkPickup = field(T("pickup_hint"), false);
         if (!bkPickupText.isEmpty()) bkPickup.setText(bkPickupText);
         kc.addView(bkPickup, lp(8));

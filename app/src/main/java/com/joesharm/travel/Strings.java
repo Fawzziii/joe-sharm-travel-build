@@ -400,6 +400,8 @@ public class Strings {
         P("no_maps", "No maps app on this phone", "Нет приложения карт", "Nessuna app di mappe", "مفيش تطبيق خرائط على الموبايل");
         P("no_calendar", "Could not open the calendar", "Не удалось открыть календарь", "Impossibile aprire il calendario", "مش قادر أفتح التقويم");
         P("hide", "Hide", "Скрыть", "Nascondi", "إخفاء");
+        P("a11y_search", "Search", "Поиск", "Cerca", "بحث");
+        P("a11y_notifications", "Notifications", "Уведомления", "Notifiche", "الإشعارات");
         P("show_pw", "Show", "Показать", "Mostra", "إظهار");
         P("hide_pw", "Hide", "Скрыть", "Nascondi", "إخفاء");
         P("home_hello", "Welcome to Joe Sharm Travel", "Добро пожаловать в Joe Sharm Travel", "Benvenuto in Joe Sharm Travel", "أهلاً بيك في جو شرم ترافل");
