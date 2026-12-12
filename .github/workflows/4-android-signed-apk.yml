@@ -20,7 +20,12 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - run: sdkmanager 'platforms;android-36' 'build-tools;34.0.0'
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
       - name: Build and verify the signed APK
         env:
           KS_B64: ${{ secrets.JS_KS_B64 }}
