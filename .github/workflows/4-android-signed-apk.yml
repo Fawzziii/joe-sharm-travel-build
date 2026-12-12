@@ -1,0 +1,52 @@
+name: Android signed APK (review)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - run: sdkmanager 'platforms;android-36' 'build-tools;34.0.0'
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out-release
+          apk=out-release/JoeSharm-Travel-release.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" > out-release/verification.txt
+          "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/joe-badging.txt"
+          grep "^package: name='com.joesharmtravel.app' " "$RUNNER_TEMP/joe-badging.txt" >> out-release/verification.txt
+          git rev-parse HEAD >> out-release/verification.txt
+          (cd out-release && sha256sum JoeSharm-Travel-release.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-${{ github.sha }}
+          path: out-release/
+          retention-days: 7
+          if-no-files-found: error
