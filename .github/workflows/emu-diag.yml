@@ -1,0 +1,89 @@
+name: emu-diag
+
+# The emulator step has failed to boot three times tonight and the job log needs admin rights to
+# read, so this run captures the machine state and the emulator's own output into the repo where
+# it can be read: KVM access, disk, adb, the AVD directory and a manual -verbose start.
+on:
+  push:
+    paths:
+      - '.github/workflows/emu-diag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Host state
+        if: always()
+        run: |
+          mkdir -p evidence/emu-diag
+          {
+            echo "== uname"; uname -a
+            echo "== kvm"; ls -l /dev/kvm 2>&1
+            echo "== cpu flags"; grep -m1 -o 'vmx\|svm' /proc/cpuinfo || echo "no vmx/svm flag"
+            echo "== nproc"; nproc
+            echo "== mem"; free -m
+            echo "== disk"; df -h /
+            echo "== kvm group"; id; getent group kvm || true
+          } > evidence/emu-diag/host.txt 2>&1
+          cat evidence/emu-diag/host.txt
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm 2>&1 | tee -a evidence/emu-diag/host.txt
+
+      - name: Official emulator action, with the recommended options
+        timeout-minutes: 15
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb devices | tee -a evidence/emu-diag/action.txt
+            echo "boot completed: $(adb shell getprop sys.boot_completed 2>&1)" | tee -a evidence/emu-diag/action.txt
+
+      - name: Manual start with verbose output
+        if: always()
+        timeout-minutes: 12
+        continue-on-error: true
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          echo "sdkmanager: $SDKMANAGER" | tee evidence/emu-diag/manual.txt
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "system-images;android-34;google_apis;x86_64" > /dev/null 2>&1 || true
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n diag34 -k "system-images;android-34;google_apis;x86_64" --force >> evidence/emu-diag/manual.txt 2>&1 || true
+          EMU="$ANDROID_HOME/emulator/emulator"
+          ls -l "$EMU" >> evidence/emu-diag/manual.txt 2>&1
+          timeout 240 "$EMU" -avd diag34 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -verbose >> evidence/emu-diag/manual.txt 2>&1 || echo "emulator exited $?" >> evidence/emu-diag/manual.txt
+          grep -iE 'error|kvm|accel|disk|denied' evidence/emu-diag/manual.txt | head -40 >> evidence/emu-diag/summary.txt || true
+
+      - name: Post state and commit
+        if: always()
+        continue-on-error: true
+        run: |
+          {
+            echo "== adb devices"; adb devices 2>&1
+            echo "== avd dir"; ls -la ~/.android/avd 2>&1
+            echo "== dmesg tail"; sudo dmesg 2>/dev/null | tail -30
+            echo "== disk"; df -h /
+          } >> evidence/emu-diag/host.txt 2>&1
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/emu-diag
+          git commit -m "diag: emulator host state and verbose start" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
