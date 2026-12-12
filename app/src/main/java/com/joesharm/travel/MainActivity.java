@@ -3373,15 +3373,16 @@ public class MainActivity extends Activity {
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 14, INK, true);
         nm.setGravity(ga);
-        nm.setMinLines(2); nm.setMaxLines(2);
+        // Let a short title use one line; reserve the second line only if the title wraps.
+        nm.setMaxLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(w, -2);
-        nl.topMargin = dp(8);
+        nl.topMargin = dp(6);
         c.addView(nm, nl);
         TextView price = tv(cardMoney(t.price), 12, NAVY, true);
         price.setGravity(ga);
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(w, -2);
-        pp.topMargin = dp(3);
+        pp.topMargin = dp(2);
         c.addView(tripOpenHint(price, GOLDTX), pp);
         String rt = ratingText(t);
         TextView meta = tv(T(t.durKey) + (rt.isEmpty() ? "" : "  \u00b7  \u2605 " + rt), 12, MUTED, false);
