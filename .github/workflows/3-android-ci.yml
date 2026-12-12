@@ -2,10 +2,10 @@ name: Android CI
 
 on:
   pull_request:
-    paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/android-ci.yml']
+    paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/3-android-ci.yml']
   push:
     branches: [main]
-    paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/android-ci.yml']
+    paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/3-android-ci.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,5 +24,10 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - run: sdkmanager 'platforms;android-36' 'build-tools;34.0.0'
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
       - run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
