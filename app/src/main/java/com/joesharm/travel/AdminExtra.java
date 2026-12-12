@@ -32,7 +32,7 @@ class AdminExtra {
 
     /** What the desk needs at a glance: trips running today, trips leaving tomorrow, cash still owed. */
     static void todayPanel(final MainActivity m, LinearLayout b) {
-        List<Store.Booking> all = m.store.bookings();
+        List<Store.Booking> all = m.staffBookings();
         String t0 = today(), t1 = tomorrow();
         int todayCount = 0, tomorrowCount = 0, owed = 0;
         long owedAmount = 0;
@@ -89,7 +89,7 @@ class AdminExtra {
     static String csv(MainActivity m) {
         StringBuilder sb = new StringBuilder();
         sb.append("code,trip,date,seats,name,phone,pickup,status,amount,paid,currency\n");
-        List<Store.Booking> all = m.store.bookings();
+        List<Store.Booking> all = m.staffBookings();
         for (Store.Booking k : all) {
             sb.append(q(k.code)).append(",")
               .append(q(k.title)).append(",")
@@ -112,7 +112,7 @@ class AdminExtra {
 
     /** Which trips actually sell: seats and money per trip, best first. Built from the live booking list. */
     static void bestSellers(final MainActivity m, LinearLayout b) {
-        List<Store.Booking> all = m.store.bookings();
+        List<Store.Booking> all = m.staffBookings();
         java.util.LinkedHashMap<String, long[]> byTrip = new java.util.LinkedHashMap<String, long[]>();
         java.util.HashMap<String, String> names = new java.util.HashMap<String, String>();
         for (Store.Booking k : all) {
@@ -234,7 +234,7 @@ class AdminExtra {
         for (final Store.User u : users) {
             int count = 0;
             long paid = 0;
-            for (Store.Booking k : m.store.bookings()) {
+            for (Store.Booking k : m.staffBookings()) {
                 if (u.uid == null || !u.uid.equals(k.uid)) continue;
                 if ("cancelled".equals(k.status)) continue;
                 count++;
@@ -269,7 +269,7 @@ class AdminExtra {
         f.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 17, MainActivity.NAVY, true));
         if (u.email != null && !u.email.isEmpty()) f.addView(m.tv(u.email, 12, MainActivity.MUTED, false), m.lp(3));
         int shown = 0;
-        for (Store.Booking k : m.store.bookings()) {
+        for (Store.Booking k : m.staffBookings()) {
             if (u.uid == null || !u.uid.equals(k.uid)) continue;
             shown++;
             f.addView(m.tv(k.title + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
@@ -421,7 +421,7 @@ class AdminExtra {
         c.setElevation(m.dp(2));
         c.addView(m.tv(m.T("money_title"), 14, MainActivity.INK, true));
         long taken = 0, due = 0, back = 0;
-        for (Store.Booking k : m.store.bookings()) {
+        for (Store.Booking k : m.staffBookings()) {
             taken += k.paidTotal();
             if (!"cancelled".equals(k.status)) due += k.due();
             if (k.refundAmount > 0 && !k.refunded) back += k.refundAmount;
@@ -444,7 +444,7 @@ class AdminExtra {
             Row(long ts, String text, long amount, boolean out) { this.ts = ts; this.text = text; this.amount = amount; this.out = out; }
         }
         List<Row> rows = new java.util.ArrayList<Row>();
-        for (Store.Booking k : m.store.bookings()) {
+        for (Store.Booking k : m.staffBookings()) {
             for (Store.Payment p : k.payments) {
                 rows.add(new Row(p.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  " + p.by, p.amount, false));
             }

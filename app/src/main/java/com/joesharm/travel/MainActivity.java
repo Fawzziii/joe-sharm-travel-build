@@ -2604,7 +2604,7 @@ public class MainActivity extends Activity {
 
     /** Full statistics for the admin: bookings, cancellations, money and reviews from the live lists. */
     void statsCard(LinearLayout b) {
-        List<Store.Booking> bs = store.bookings();
+        List<Store.Booking> bs = staffBookings();
         int total = bs.size(), cancelled = 0;
         long revenue = 0, collected = 0;
         for (Store.Booking k : bs) {
@@ -3756,6 +3756,7 @@ public class MainActivity extends Activity {
         fb.setColorFilter(NAVY);
         fb.setPadding(dp(11), dp(11), dp(11), dp(11));
         fb.setBackground(round(CORAL, 16));
+        fb.setContentDescription(T("sort_t"));
         fb.setOnClickListener(v -> sortDialog());
         row.addView(box, new LinearLayout.LayoutParams(0, dp(46), 1f));
         LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(dp(46), dp(46));
@@ -4516,6 +4517,24 @@ public class MainActivity extends Activity {
     /** The booking went through, so there is no draft left to keep. */
     void clearBookDraft() {
         if (sp != null) sp.edit().remove("bk_trip").remove("bk_pickup").apply();
+    }
+
+    /**
+     * A booking the office made while testing carries ZZTEST in the name or the pickup point.
+     * The desk must never see one, and the data itself stays where it is.
+     */
+    static boolean isTestBooking(Store.Booking k) {
+        if (k == null) return false;
+        String p = k.pickup == null ? "" : k.pickup.toUpperCase(java.util.Locale.US);
+        String n = k.name == null ? "" : k.name.toUpperCase(java.util.Locale.US);
+        return p.contains("ZZTEST") || n.contains("ZZTEST");
+    }
+
+    /** Every booking the desk should see: the real ones. */
+    java.util.List<Store.Booking> staffBookings() {
+        java.util.List<Store.Booking> out = new java.util.ArrayList<Store.Booking>();
+        for (Store.Booking k : store.bookings()) if (!isTestBooking(k)) out.add(k);
+        return out;
     }
 
     boolean customerBook() { return "book".equals(screen) && !staffUi(); }
@@ -5709,8 +5728,10 @@ public class MainActivity extends Activity {
             return;
         }
         List<Store.Booking> all = new ArrayList<Store.Booking>();
-        for (Store.Booking b2 : scoped)
+        for (Store.Booking b2 : scoped) {
+            if (staff && isTestBooking(b2)) continue;
             if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "")) all.add(b2);
+        }
         if (all.isEmpty()) {
             b.addView(tv(T("no_match"), 15, MUTED, false), lp(20));
             return;
