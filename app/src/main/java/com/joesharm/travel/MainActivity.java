@@ -268,7 +268,7 @@ public class MainActivity extends Activity {
                     tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
             Notif.post(this, T("notif_pay_t"),
-                    ev.booking.paidTotal() + " / " + ev.booking.amount + " " + T("cur") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
+                    amountWithCode(ev.booking.paidTotal(), "EUR") + " / " + amountWithCode(ev.booking.amount, "EUR") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
     /** The booking a notification is about, so a tap can land on it. */
@@ -2608,8 +2608,8 @@ public class MainActivity extends Activity {
         statRow(g, T("stat_bookings"), "" + total);
         statRow(g, T("stat_active"), "" + (total - cancelled));
         statRow(g, T("stat_cancelled"), "" + cancelled);
-        statRow(g, T("stat_revenue"), String.format(java.util.Locale.US, "%,d", revenue) + " " + T("cur"));
-        statRow(g, T("stat_collected"), String.format(java.util.Locale.US, "%,d", collected) + " " + T("cur"));
+        statRow(g, T("stat_revenue"), amountWithCode(revenue, "EUR"));
+        statRow(g, T("stat_collected"), amountWithCode(collected, "EUR"));
         statRow(g, T("stat_trips"), "" + store.trips().size());
         statRow(g, T("stat_reviews"), rv.isEmpty() ? "0"
                 : String.format(java.util.Locale.US, "%d \u00B7 \u2605 %.1f", rv.size(), avg));
@@ -3069,6 +3069,22 @@ public class MainActivity extends Activity {
         return c;
     }
 
+    /** The whole card opens the trip. The chevron is a hint, not a second tap target. */
+    View tripOpenHint(TextView primary, int color) {
+        LinearLayout row = new LinearLayout(this);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView arrow = tv(rtl() ? "\u2039" : "\u203a", 20, color, true);
+        arrow.setTextDirection(View.TEXT_DIRECTION_LTR);
+        arrow.setGravity(Gravity.CENTER);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams icon = new LinearLayout.LayoutParams(dp(26), -2);
+        LinearLayout.LayoutParams text = new LinearLayout.LayoutParams(0, -2, 1f);
+        if (rtl()) { row.addView(arrow, icon); row.addView(primary, text); }
+        else { row.addView(primary, text); row.addView(arrow, icon); }
+        return row;
+    }
+
     /** Horizontal list card: photo on one side, name, rating and price on the other. */
     View tripCardH(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
@@ -3099,7 +3115,7 @@ public class MainActivity extends Activity {
         c.addView(summary, lp(0));
         TextView price = tv(cardMoney(t.price), 14, NAVY, true);
         price.setGravity(ga);
-        c.addView(price, lp(5));
+        c.addView(tripOpenHint(price, GOLDTX), lp(5));
         tap(c, () -> { curTrip = t.id; screen = "trip"; render(); });
         return c;
     }
@@ -3153,37 +3169,20 @@ public class MainActivity extends Activity {
         if (r > 0f) return r;
         return "USD".equals(c) ? 1.10 : 0.0;
     }
-    String curName(String c) {
-        if (!rtl()) return c;
-        if ("USD".equals(c)) return "\u062f\u0648\u0644\u0627\u0631";
-        if ("EUR".equals(c)) return "\u064a\u0648\u0631\u0648";
-        if ("GBP".equals(c)) return "\u062c\u0646\u064a\u0647 \u0625\u0633\u062a\u0631\u0644\u064a\u0646\u064a";
-        if ("EGP".equals(c)) return "\u062c\u0646\u064a\u0647 \u0645\u0635\u0631\u064a";
-        return c;
-    }
-    /** Numbers stay in Latin digits in every language, so one screen never shows two systems. */
+    /** Numbers stay in Latin digits in every language. */
     String nd(String x) { return LocalizedLabels.latinDigits(x); }
-    /** One price, in the viewer currency. Staff see the stored EUR amount. */
-    String money(long eur) {
-        String c = curCode();
-        double r = rateOf(c);
-        if (r <= 0) { c = "EUR"; r = 1.0; }
-        return nd(String.format(java.util.Locale.US, "%,d", Math.round(eur * r))) + " " + curName(c);
+    /** One amount format across trip cards, details and booking screens. */
+    String money(long eur) { return moneyTimes(eur, 1); }
+    String cardMoney(long eur) { return money(eur); }
+    String cardMoneyTimes(long eur, int seats) { return moneyTimes(eur, seats); }
+    String moneyTimes(long eur, int seats) {
+        String code = curCode();
+        double rate = rateOf(code);
+        if (rate <= 0) { code = "EUR"; rate = 1.0; }
+        return amountWithCode(Math.round(eur * rate) * Math.max(1, seats), code);
     }
-    String cardMoney(long eur) { return cardMoneyTimes(eur, 1); }
-    String cardMoneyTimes(long eur, int seats) {
-        String c = curCode();
-        double r = rateOf(c);
-        if (r <= 0) { c = "EUR"; r = 1.0; }
-        return LocalizedLabels.priceWithCode(Math.round(eur * r) * Math.max(1, seats), c, rtl());
-    }
-    /** The per-person price rounded once in the viewer currency, then multiplied by the people. */
-    String moneyTimes(long eur, int n) {
-        String c = curCode();
-        double r = rateOf(c);
-        if (r <= 0) { c = "EUR"; r = 1.0; }
-        long per = Math.round(eur * r);
-        return nd(String.format(java.util.Locale.US, "%,d", per * Math.max(1, n))) + " " + curName(c);
+    String amountWithCode(long amount, String code) {
+        return LocalizedLabels.priceWithCode(amount, code, rtl());
     }
     String ratingText(Store.Trip t) {
         return store.reviewCount(t.id) > 0 ? nd(String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))) : "";
@@ -3352,7 +3351,7 @@ public class MainActivity extends Activity {
         col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
         TextView nm = tv(t.title(li).trim(), 19, Color.WHITE, true);
         nm.setGravity(ga); nm.setMaxLines(3);
-        col.addView(nm, lp(3));
+        col.addView(tripOpenHint(nm, 0xFFC8A24A), lp(3));
         f.addView(col, new LinearLayout.LayoutParams(-1, -2));
         tap(f, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return f;
@@ -3383,7 +3382,7 @@ public class MainActivity extends Activity {
         price.setGravity(ga);
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(w, -2);
         pp.topMargin = dp(3);
-        c.addView(price, pp);
+        c.addView(tripOpenHint(price, GOLDTX), pp);
         String rt = ratingText(t);
         TextView meta = tv(T(t.durKey) + (rt.isEmpty() ? "" : "  \u00b7  \u2605 " + rt), 12, MUTED, false);
         meta.setMaxLines(1); meta.setGravity(ga);
@@ -5667,6 +5666,13 @@ public class MainActivity extends Activity {
         return false;
     }
 
+    private void addArabicBookingDateLine(LinearLayout card, String value, int top, int direction) {
+        TextView line = tv(value, 12, MUTED, false);
+        line.setTextDirection(direction);
+        line.setGravity(Gravity.RIGHT);
+        card.addView(line, lp(top));
+    }
+
     void fillBookingCards(LinearLayout b, final boolean staff) {
         b.removeAllViews();
         List<Store.Booking> scoped = store.bookings();
@@ -5735,8 +5741,21 @@ public class MainActivity extends Activity {
                     }
                 }
             }
-            c.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
-                    12, MUTED, false), lp(3));
+            if (rtl()) {
+                TextView party = tv("\u2068" + friendlyName(k.name) + "\u2069  \u00b7  " + seatCount(k.seats), 12, MUTED, false);
+                party.setTextDirection(View.TEXT_DIRECTION_RTL);
+                party.setGravity(Gravity.RIGHT);
+                c.addView(party, lp(3));
+                String when = Dates.fmt(k.date, LN[li]);
+                int dot = when.lastIndexOf('\u00b7');
+                String day = dot < 0 ? when : when.substring(0, dot).trim();
+                String clock = dot < 0 ? "" : when.substring(dot + 1).trim();
+                if (!day.isEmpty()) addArabicBookingDateLine(c, day, 3, View.TEXT_DIRECTION_RTL);
+                if (!clock.isEmpty()) addArabicBookingDateLine(c, clock, 2, View.TEXT_DIRECTION_LTR);
+            } else {
+                c.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
+                        12, MUTED, false), lp(3));
+            }
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
             c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,

@@ -61,7 +61,7 @@ class Extras {
         double r = m.rateOf("EGP");
         if (r <= 0) r = 50.0;
         long v = Math.round(eur * r);
-        return "\u2248 " + m.nd(String.valueOf(v)) + " " + m.curName("EGP");
+        return "\u2248 " + m.amountWithCode(v, "EGP");
     }
 
     // ---------- last three seats ----------
