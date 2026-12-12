@@ -16,7 +16,7 @@ public class Dates {
         Locale loc;
         if ("ru".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
         else if ("it".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM \u00b7 h:mm a"; loc = new Locale("ar"); }
+        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "EEE, d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
         return new SimpleDateFormat(pat, loc).format(d);
     }
@@ -32,7 +32,7 @@ public class Dates {
         Locale loc;
         if ("ru".equals(lang)) { pat = "d MMM yyyy"; loc = new Locale("ru"); }
         else if ("it".equals(lang)) { pat = "d MMM yyyy"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "d MMMM yyyy"; loc = new Locale("ar"); }
+        else if ("ar".equals(lang)) { pat = "d MMMM yyyy"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "d MMM yyyy"; loc = Locale.ENGLISH; }
         return new SimpleDateFormat(pat, loc).format(d);
     }
@@ -44,7 +44,7 @@ public class Dates {
         String pat; Locale loc;
         if ("ru".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
         else if ("it".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "d MMMM \u00b7 h:mm a"; loc = new Locale("ar"); }
+        else if ("ar".equals(lang)) { pat = "d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
         return new SimpleDateFormat(pat, loc).format(new Date(millis));
     }
@@ -69,7 +69,7 @@ public class Dates {
         String pat; Locale loc;
         if ("ru".equals(lang)) { pat = "H:mm"; loc = new Locale("ru"); }
         else if ("it".equals(lang)) { pat = "H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "h:mm a"; loc = new Locale("ar"); }
+        else if ("ar".equals(lang)) { pat = "h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "h:mm a"; loc = Locale.ENGLISH; }
         return new SimpleDateFormat(pat, loc).format(d);
     }

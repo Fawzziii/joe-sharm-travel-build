@@ -38,7 +38,9 @@ public class MainActivity extends Activity {
 
     static final int NAVY = 0xFF0A1F33, TEAL = 0xFF0A1F33, AQUA = 0xFFC8A24A;
     static final int SAND = 0xFFF7F2E8, CORAL = 0xFFC8A24A, INK = 0xFF0A1F33;
-    static final int MUTED = 0xFF5F6B76, RED = 0xFFC0392B, GREENOK = 0xFF1E8E5A;
+    /** The brand gold is 2.2:1 on sand, so gold text that carries meaning uses this darker tone (4.8:1). */
+    static final int GOLDTX = 0xFF8A6414;
+    static final int MUTED = 0xFF4A5560, RED = 0xFFC0392B, GREENOK = 0xFF1E8E5A;
     // Language order is EN, RU, IT, AR. English is the default.
     static final String[] LN = {"en", "ru", "it", "ar"};
     /** First launch speaks the phone's own language; nothing opens in English for an Arabic phone. */
@@ -327,14 +329,23 @@ public class MainActivity extends Activity {
 
     int dp(float v) { return (int) (v * d + 0.5f); }
 
+    /** One type scale for the whole app: five sizes, snapped from whatever a screen asks for. */
+    static int snapSize(int size) {
+        if (size <= 12) return 12;
+        if (size <= 14) return 14;
+        if (size <= 17) return 16;
+        if (size <= 22) return 20;
+        return 24;
+    }
     TextView tv(String s, int size, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(s);
-        t.setTextSize(size);
+        t.setTextSize(snapSize(size));
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
-        t.setLineSpacing(0, 0.85f);
+        // Arabic needs room between lines: 0.85 used to cut the tails off.
+        t.setLineSpacing(0, 1.15f);
         return t;
     }
 
@@ -658,7 +669,8 @@ public class MainActivity extends Activity {
             FrameLayout.LayoutParams fl = new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
-            fl.bottomMargin = dp(96);
+            fl.bottomMargin = dp(104);
+            fab.setAlpha(0.94f);
             fl.leftMargin = dp(14);
             fl.rightMargin = dp(14);
             wrap.addView(fab, fl);
@@ -1221,7 +1233,7 @@ public class MainActivity extends Activity {
 
         TextView body = tv(T("verify_msg"), 13, MUTED, false);
         body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 0.95f);
+        body.setLineSpacing(0, 1.15f);
         LinearLayout.LayoutParams mlp = lp(8);
         mlp.leftMargin = dp(6); mlp.rightMargin = dp(6);
         card.addView(body, mlp);
@@ -1419,7 +1431,7 @@ public class MainActivity extends Activity {
         final TextView ttl = tv("", 28, NAVY, true);
         final TextView body = tv("", 16, MUTED, false);
         ttl.setGravity(Gravity.CENTER); body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 1.0f);
+        body.setLineSpacing(0, 1.15f);
         txt.addView(ttl, lp(0));
         txt.addView(body, lp(14));
         col.addView(txt, new LinearLayout.LayoutParams(-1, -2));
@@ -2605,7 +2617,7 @@ public class MainActivity extends Activity {
             LinearLayout c = (LinearLayout) card(14);
             // Part 1: who and how many stars.
             c.addView(tv(r.name, 14, INK, true));
-            c.addView(tv(stars(r.rating), 16, CORAL, true), lp(2));
+            c.addView(tv(stars(r.rating), 16, GOLDTX, true), lp(2));
             hairline(c);
             // Part 2: which trip.
             c.addView(tv(t == null ? "" : t.title(li), 12, TEAL, true), lp(6));
@@ -3031,24 +3043,29 @@ public class MainActivity extends Activity {
         ty.setGravity(ga); ty.setMaxLines(2);
         col.addView(ty, lp(4));
         String rt = ratingText(t);
-        if (!rt.isEmpty()) {
-            TextView st = tv("\u2605 " + rt, 12, CORAL, true);
-            st.setGravity(ga);
-            col.addView(st, lp(3));
-        }
         c.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout side = new LinearLayout(this);
         side.setOrientation(LinearLayout.VERTICAL);
         int oa = rtl() ? Gravity.LEFT : Gravity.RIGHT;
         side.setGravity(oa);
         side.setPadding(0, 0, dp(2), 0);
-        TextView dl = tv(L4("Details", "\u0414\u0435\u0442\u0430\u043b\u0438", "Dettagli", "\u062a\u0641\u0627\u0635\u064a\u0644"), 12, CORAL, true);
+        TextView dl = tv(L4("Details", "\u0414\u0435\u0442\u0430\u043b\u0438", "Dettagli", "\u062a\u0641\u0627\u0635\u064a\u0644"), 12, GOLDTX, true);
         dl.setPaintFlags(dl.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         dl.setPadding(dp(6), dp(6), dp(6), dp(6));
         dl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { curTrip = t.id; screen = "trip"; render(); } });
         side.addView(dl, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout prRow = new LinearLayout(this);
+        prRow.setOrientation(LinearLayout.HORIZONTAL);
+        prRow.setGravity(Gravity.CENTER_VERTICAL | oa);
         TextView pr = tv(money(t.price), 14, NAVY, true);
-        side.addView(pr, lp(6));
+        prRow.addView(pr, new LinearLayout.LayoutParams(-2, -2));
+        if (!rt.isEmpty()) {
+            TextView st = tv("\u2605 " + rt, 12, GOLDTX, true);
+            LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-2, -2);
+            stp.leftMargin = dp(6);
+            prRow.addView(st, stp);
+        }
+        side.addView(prRow, lp(6));
         c.addView(side, new LinearLayout.LayoutParams(-2, -2));
         if (rtl()) mirrorRow(c);
         tap(c, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
@@ -3112,12 +3129,8 @@ public class MainActivity extends Activity {
         if ("EGP".equals(c)) return "\u062c\u0646\u064a\u0647 \u0645\u0635\u0631\u064a";
         return c;
     }
-    String nd(String x) {
-        if (!rtl()) return x;
-        StringBuilder o = new StringBuilder();
-        for (char ch : x.toCharArray()) o.append(ch >= '0' && ch <= '9' ? (char) ('\u0660' + (ch - '0')) : ch == '.' ? '\u066b' : ch);
-        return o.toString();
-    }
+    /** Numbers stay in Latin digits in every language, so one screen never shows two systems. */
+    String nd(String x) { return x; }
     /** One price, in the viewer currency. Staff see the stored EUR amount. */
     String money(long eur) {
         String c = curCode();
@@ -3267,7 +3280,7 @@ public class MainActivity extends Activity {
         TextView t = tv(title, 18, NAVY, true);
         t.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         row.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView all = tv(L4("See all", "\u0412\u0441\u0435", "Tutti", "\u0627\u0644\u0643\u0644"), 13, CORAL, true);
+        TextView all = tv(L4("See all", "\u0412\u0441\u0435", "Tutti", "\u0627\u0644\u0643\u0644"), 13, GOLDTX, true);
         all.setOnClickListener(v -> { tab = 1; render(); });
         row.addView(all);
         if (rtl()) mirrorRow(row);
@@ -3922,7 +3935,7 @@ public class MainActivity extends Activity {
         fab.setTypeface(fontB());
         fab.setTextColor(Color.WHITE);
         fab.setGravity(Gravity.CENTER);
-        fab.setPadding(dp(13), dp(9), dp(13), dp(9));
+        fab.setPadding(dp(10), dp(7), dp(10), dp(7));
         fab.setBackground(round(0xFF1E8E5A, 20));
         fab.setElevation(dp(6));
         fab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -4251,7 +4264,7 @@ public class MainActivity extends Activity {
         }
 
         TextView title = tv(t.title(li), 22, NAVY, true);
-        title.setLineSpacing(0, 0.9f);
+        title.setLineSpacing(0, 1.15f);
         title.setGravity(ga);
         b.addView(title, lp(14));
 
@@ -4275,11 +4288,11 @@ public class MainActivity extends Activity {
         if (longDesc == null || longDesc.trim().isEmpty()) longDesc = TripContent.desc(t.id, li);
         final TextView body = tv(longDesc, 15, INK, false);
         body.setGravity(ga);
-        body.setLineSpacing(0, 0.95f);
+        body.setLineSpacing(0, 1.15f);
         body.setMaxLines(6);
         body.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(body, lp(6));
-        final TextView moreBtn = tv(T("read_more"), 13, CORAL, true);
+        final TextView moreBtn = tv(T("read_more"), 13, GOLDTX, true);
         moreBtn.setGravity(ga);
         moreBtn.setPadding(0, dp(6), 0, dp(6));
         moreBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -4302,8 +4315,10 @@ public class MainActivity extends Activity {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             TextView ck = tv("\u2713", 15, GREENOK, true);
-            LinearLayout.LayoutParams ckp = new LinearLayout.LayoutParams(dp(26),
+            ck.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams ckp = new LinearLayout.LayoutParams(dp(24),
                     ViewGroup.LayoutParams.WRAP_CONTENT);
+            ckp.rightMargin = dp(6);
             row.addView(ck, ckp);
             TextView amx = tv(T("am_" + k), 14, INK, false);
             amx.setGravity(ga);
@@ -4349,7 +4364,7 @@ public class MainActivity extends Activity {
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
             boolean freeCancel = ("," + t.am + ",").contains(",cancel,");
             TextView pol = tv(T(freeCancel ? "cancel_policy" : "cancel_no_free"), 12, MUTED, false);
-            pol.setLineSpacing(0, 0.9f);
+            pol.setLineSpacing(0, 1.15f);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
             Button book = btn(open ? T("book") : T("no_seats"), open ? CORAL : MUTED);
@@ -4466,7 +4481,7 @@ public class MainActivity extends Activity {
         TextView h2 = tv(t == null ? "" : t.title(li), 13, MUTED, false);
         h2.setGravity(Gravity.CENTER);
         hero.addView(h2, lp(2));
-        TextView code = tv(lastCode, 26, CORAL, true);
+        TextView code = tv(lastCode, 26, GOLDTX, true);
         code.setGravity(Gravity.CENTER);
         hero.addView(code, lp(8));
         TextView cl = tv(L4("Booking code", "\u041a\u043e\u0434 \u0431\u0440\u043e\u043d\u0438", "Codice prenotazione", "\u0643\u0648\u062f \u0627\u0644\u062d\u062c\u0632"), 11, MUTED, false);
@@ -4992,7 +5007,7 @@ public class MainActivity extends Activity {
         double avg = store.avgRating(t.id);
         if (avg > 0) {
             b.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f  \u00b7  %d", avg,
-                    store.reviewCount(t.id)), 14, CORAL, true), lp(4));
+                    store.reviewCount(t.id)), 14, GOLDTX, true), lp(4));
         }
         List<Store.Review> rs = new ArrayList<Store.Review>(store.reviews(t.id, admin));
         if (rs.size() > 1) {
@@ -5482,7 +5497,7 @@ public class MainActivity extends Activity {
         f.setPadding(dp(20), dp(18), dp(20), 0);
         f.addView(tv(T("change_people"), 17, NAVY, true));
         TextView note = tv(T("change_people_note"), 13, MUTED, false);
-        note.setLineSpacing(0, 0.95f);
+        note.setLineSpacing(0, 1.15f);
         f.addView(note, lp(6));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -5593,7 +5608,7 @@ public class MainActivity extends Activity {
                     boolean found = false;
                     for (Store.Departure d : dps) if (d.start != null && d.start.equals(k.date)) { found = true; break; }
                     if (!dps.isEmpty() && !found) {
-                        TextView mv = tv(T("trip_moved"), 12, CORAL, true);
+                        TextView mv = tv(T("trip_moved"), 12, GOLDTX, true);
                         mv.setPadding(0, dp(6), 0, dp(2));
                         c.addView(mv);
                     } else {
@@ -5803,7 +5818,7 @@ public class MainActivity extends Activity {
         money.setPadding(dp(16), dp(14), dp(16), dp(14));
         money.addView(moneyRow(T("total_lbl"), money(k.amount), NAVY));
         money.addView(moneyRow(T("paid_lbl"), money(k.paidTotal()), TEAL), lp(6));
-        money.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? CORAL : GREENOK), lp(6));
+        money.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
         f.addView(money, lp(14));
 
         if (adminUi() && "confirmed".equals(k.status)) {
@@ -5893,7 +5908,7 @@ public class MainActivity extends Activity {
         m.setPadding(dp(16), dp(14), dp(16), dp(14));
         m.addView(moneyRow(T("total_lbl"), money(k.amount), NAVY));
         m.addView(moneyRow(T("paid_lbl"), money(k.paidTotal()), TEAL), lp(6));
-        m.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? CORAL : GREENOK), lp(6));
+        m.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
         return m;
     }
 
