@@ -1,0 +1,40 @@
+install exit: 0
+===== tourist en =====
+shot en-01-entry
+welcome -> guest
+tour -> skip
+home up
+login as zezofawzi1+zzbook@gmail.com
+nav nav_bookings @ 447 1386
+signin button @ 360 508
+email field @ 400 450
+password field @ 400 592
+submit @ 360 817
+  texts: Joe Sharm Travel | Welcome back | zezofawzi1+zzbook@gmail.com | •••••••••••••••••••• | Forgot password? | Sign in | G Continue with Google | New here? | Sign Up | Continue as guest
+still not signed in
+  texts: Joe Sharm Travel | Welcome | Zezofawzi1 | Z | Search trips or islands | ♥ Favourites | ★ 4 stars and up | Any price | Full day · 59 USD | Most popular | Boat trip to Ras Mohammed and White Island | Top rated | See all | Home | Explore | Bookings | Account | WhatsApp us
+home up
+nav nav_home @ 99 1386
+shot en-02-home-1
+shot en-03-home-2
+nav nav_bookings @ 447 1386
+shot en-04-bookings
+nav nav_home @ 99 1386
+tap(scroll) book @ 538 1199
+pickup @ 360 697
+shot en-05-book-filled
+confirm @ 360 863
+shot en-06-confirm-1
+shot en-07-confirm-2
+  texts: per person | 59 USD | Total · 1 people | 59 USD | Paid now | 0 USD | Remaining | 59 USD | Cash is paid to the guide by QR. The full amount is due before the trip ends. | Pickup point | ZZTEST Hotel | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+new booking code: 
+nav nav_bookings @ 447 1386
+shot en-08-bookings-new
+  texts: per person | 59 USD | Total · 1 people | 59 USD | Paid now | 0 USD | Remaining | 59 USD | Cash is paid to the guide by QR. The full amount is due before the trip ends. | Pickup point | ZZTEST Hotel | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+card cancel @ 518 300
+  texts: Paid so far | 0 USD | Remaining | 59 USD | Show QR | Cancel booking | Book again | Change the number of people | How was the trip? | Boat trip to Ras Mohammed and White Island · ERZPRC | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:03 | Booked | Booking total | 59 USD | Home | Explore | Bookings | Account | WhatsApp us
+shot en-09-cancel-sheet
+sheet confirm @ 518 300
+  texts: Paid so far | 0 USD | Remaining | 59 USD | Show QR | Cancel booking | Book again | Change the number of people | How was the trip? | Boat trip to Ras Mohammed and White Island · ERZPRC | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:03 | Booked | Booking total | 59 USD | Home | Explore | Bookings | Account | WhatsApp us
+shot en-10-after-cancel
+done: 10 screenshots
