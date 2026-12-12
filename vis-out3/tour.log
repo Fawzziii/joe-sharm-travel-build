@@ -1,0 +1,71 @@
+install exit: 0
+===== tourist en =====
+shot en-01-entry
+welcome -> guest
+tour -> skip
+home up
+login as zezofawzi1+zzbook@gmail.com
+nav nav_bookings @ 447 1386
+signin button @ 360 508
+email field @ 400 450
+password field @ 400 592
+submit @ 360 817
+still not signed in
+home up
+shot en-10-home-signedin
+shot en-11-trip
+tap(scroll) book @ 538 1199
+shot en-12-book-1
+shot en-13-book-2
+shot en-14-book-3
+no pickup field
+shot en-15-book-filled
+never found: confirm [Confirm booking]
+shot en-16-confirm-1
+shot en-17-confirm-2
+nav nav_bookings @ 447 1386
+shot en-18-bookings-signedin
+shot en-19-booking-detail
+===== tourist ar =====
+shot ar-20-home-signedin
+shot ar-21-trip
+tap(scroll) book @ 182 1198
+shot ar-22-book-1
+shot ar-23-book-2
+shot ar-24-book-3
+shot ar-25-book-filled
+nav nav_bookings @ 273 1386
+shot ar-26-bookings-signedin
+shot ar-27-booking-detail
+never found: cancel_book [إلغاء الحجز]
+shot ar-28-cancel-sheet
+miss: cancel_ok [تم إلغاء الحجز ورجعت المقاعد]
+shot ar-29-after-cancel
+===== admin en =====
+login as zezofawzi1+zzadmin@gmail.com
+nav miss: nav_bookings [My Bookings]
+no Sign in button on bookings tab
+shot en-30-admin-home-1
+shot en-31-admin-home-2
+nav miss: nav_manage [Manage]
+shot en-32-admin-manage
+shot en-33-admin-manage-2
+nav nav_bookings @ 447 1386
+shot en-34-admin-bookings
+nav miss: nav_reviews [Reviews]
+shot en-35-admin-reviews
+nav miss: nav_profile [Profile]
+shot en-36-admin-profile
+shot en-37-admin-profile-2
+===== admin ar =====
+shot ar-40-admin-home
+nav miss: nav_manage [الإدارة]
+shot ar-41-admin-manage
+nav miss: nav_bookings [حجوزاتي]
+shot ar-42-admin-bookings
+nav miss: nav_reviews [التقييمات]
+shot ar-43-admin-reviews
+nav miss: nav_profile [حسابي]
+shot ar-44-admin-profile
+shot ar-45-admin-profile-2
+done: 35 screenshots
