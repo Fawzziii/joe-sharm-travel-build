@@ -1,0 +1,55 @@
+name: worker-batch16b
+
+# Batch 16b: commit the new worker source (support reply, pickup change, moved booking) to main.
+# Nothing is deployed from here; the worker is deployed by hand from the Cloudflare dashboard.
+on:
+  push:
+    paths:
+      - '.github/workflows/*batch16b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache the Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle','settings.gradle','gradle.properties','gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIiQmF0Y2ggMTZiOiBwdXQgdGhlIHRocmVlIG5ldyB3YXRjaGVycyBpbnRvIHRoZSBDbG91ZGZsYXJlIHdvcmtlci4iIiIKaW1wb3J0IGlvLCBzeXMKcCA9ICd3b3JrZXIvc3JjL2luZGV4LmpzJwpzID0gaW8ub3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKaWYgInBpY2t1cFRzIiBpbiBzOgogICAgcHJpbnQoIkFMUkVBRFkgQVBQTElFRCIpOyBzeXMuZXhpdCgwKQoKZGVmIHN1YihvbGQsIG5ldywgbGFiZWwpOgogICAgZ2xvYmFsIHMKICAgIG4gPSBzLmNvdW50KG9sZCkKICAgIGlmIG4gIT0gMToKICAgICAgICBzeXMuZXhpdCgnQU5DSE9SICVzID0gJWQnICUgKGxhYmVsLCBuKSkKICAgIHMgPSBzLnJlcGxhY2Uob2xkLCBuZXcpCgpzdWIoIiAgICBpZiAoIXN0KSB7IGF3YWl0IGVudi5TVEFURS5wdXQoJ2xhc3QnLCBKU09OLnN0cmluZ2lmeSh7IGI6IG5vdywgcjogbm93LCBjOiBub3csIHA6IG5vdywgdDogbm93IH0pKTsgcmV0dXJuIHsgaW5pdDogdHJ1ZSB9OyB9IiwKICAgICIgICAgaWYgKCFzdCkgeyBhd2FpdCBlbnYuU1RBVEUucHV0KCdsYXN0JywgSlNPTi5zdHJpbmdpZnkoeyBiOiBub3csIHI6IG5vdywgYzogbm93LCBwOiBub3csIHQ6IG5vdywgbTogbm93LCBxOiBub3csIHY6IG5vdyB9KSk7IHJldHVybiB7IGluaXQ6IHRydWUgfTsgfSIsICdzdGF0ZSBpbml0JykKc3ViKCIgICAgc3QgPSB7IGI6IGJhc2UgLSA2MDAwMCwgcjogYmFzZSAtIDYwMDAwLCBjOiBiYXNlIC0gNjAwMDAsIHA6IGJhc2UgLSA2MDAwMCwgdDogYmFzZSAtIDYwMDAwIH07IiwKICAgICIgICAgc3QgPSB7IGI6IGJhc2UgLSA2MDAwMCwgcjogYmFzZSAtIDYwMDAwLCBjOiBiYXNlIC0gNjAwMDAsIHA6IGJhc2UgLSA2MDAwMCwgdDogYmFzZSAtIDYwMDAwLCBtOiBiYXNlIC0gNjAwMDAsIHE6IGJhc2UgLSA2MDAwMCwgdjogYmFzZSAtIDYwMDAwIH07IiwgJ3N0YXRlIGJhc2UnKQpzdWIoIiIiICBsZXQgeyBiLCByLCBjLCBwLCB0IH0gPSBzdDsKICBpZiAoYiA9PSBudWxsKSBiID0gbm93OyBpZiAociA9PSBudWxsKSByID0gbm93OyBpZiAoYyA9PSBudWxsKSBjID0gbm93OwogIGlmIChwID09IG51bGwpIHAgPSBub3c7IGlmICh0ID09IG51bGwpIHQgPSBub3c7IiIiLAogICAgIiIiICBsZXQgeyBiLCByLCBjLCBwLCB0LCBtLCBxLCB2IH0gPSBzdDsKICBpZiAoYiA9PSBudWxsKSBiID0gbm93OyBpZiAociA9PSBudWxsKSByID0gbm93OyBpZiAoYyA9PSBudWxsKSBjID0gbm93OwogIGlmIChwID09IG51bGwpIHAgPSBub3c7IGlmICh0ID09IG51bGwpIHQgPSBub3c7CiAgaWYgKG0gPT0gbnVsbCkgbSA9IG5vdzsgaWYgKHEgPT0gbnVsbCkgcSA9IG5vdzsgaWYgKHYgPT0gbnVsbCkgdiA9IG5vdzsiIiIsICdzdGF0ZSBkZXN0cnVjdHVyZScpCgp3YXRjaGVycyA9ICIiIiAgLy8gQSBuZXcgYW5zd2VyIGluIGEgc3VwcG9ydCB0aHJlYWQ6IHRoZSBhZG1pbiBzdGFtcHMgc3VwcG9ydC97dWlkfS5hZG1pblRzIHdoZW4gdGhleSByZXBseSwKICAvLyBzbyBvbmUgY2hlYXAgcXVlcnkgZmluZHMgZXZlcnkgZnJlc2ggcmVwbHkgd2l0aG91dCByZWFkaW5nIHdob2xlIHRocmVhZHMuCiAgZm9yIChjb25zdCBkIG9mIGF3YWl0IHF1ZXJ5KHRvaywgJ3N1cHBvcnQnLCAnYWRtaW5UcycsIG0pKSB7CiAgICBjb25zdCBmID0gZC5maWVsZHM7IG0gPSBNYXRoLm1heChtLCBOdW1iZXIoc3YoZiwgJ2FkbWluVHMnKSkpOwogICAgY29uc3QgdWlkID0gaWRPZihkKTsKICAgIGNvbnN0IHRleHQgPSBTdHJpbmcoc3YoZiwgJ2FkbWluVGV4dCcpIHx8ICcnKTsKICAgIGlmICghdWlkIHx8ICF0ZXh0KSBjb250aW51ZTsKICAgIHBlcnNvbmFsLnB1c2goeyB1aWQsIGs6ICdjaDonICsgdWlkICsgJzonICsgc3YoZiwgJ2FkbWluVHMnKSwKICAgICAgZGF0YTogeyB0eXBlOiAnY2hhdF9yZXBseScsIGlkOiB1aWQsIHRleHQ6IHRleHQuc2xpY2UoMCwgMTIwKSwgd2hlbjogU3RyaW5nKHN2KGYsICdhZG1pblRzJykpIH0gfSk7CiAgfQogIC8vIFRoZSBwaWNrdXAgcG9pbnQgb24gYSBib29raW5nIGNoYW5nZWQgYWZ0ZXIgdGhlIHRvdXJpc3QgYm9va2VkIGl0LgogIGZvciAoY29uc3QgZCBvZiBhd2FpdCBxdWVyeSh0b2ssICdib29raW5ncycsICdwaWNrdXBUcycsIHEpKSB7CiAgICBjb25zdCBmID0gZC5maWVsZHM7IHEgPSBNYXRoLm1heChxLCBOdW1iZXIoc3YoZiwgJ3BpY2t1cFRzJykpKTsKICAgIGNvbnN0IHVpZCA9IHN2KGYsICd1aWQnKTsgaWYgKCF1aWQpIGNvbnRpbnVlOwogICAgaWYgKHN2KGYsICdzdGF0dXMnKSAhPT0gJ2NvbmZpcm1lZCcpIGNvbnRpbnVlOwogICAgcGVyc29uYWwucHVzaCh7IHVpZCwgazogJ3BrOicgKyBpZE9mKGQpICsgJzonICsgc3YoZiwgJ3BpY2t1cFRzJyksCiAgICAgIGRhdGE6IHsgdHlwZTogJ3BpY2t1cCcsIGlkOiBpZE9mKGQpLCB0cmlwOiBzdihmLCAndGl0bGUnKSwgcGlja3VwOiBzdihmLCAncGlja3VwJyksIHdoZW46IFN0cmluZyhzdihmLCAncGlja3VwVHMnKSkgfSB9KTsKICB9CiAgLy8gVGhlIGJvb2tpbmcgd2FzIG1vdmVkIHRvIGFub3RoZXIgZGVwYXJ0dXJlOiBpdHMgZGF0ZSBhbmQgdGltZSBhcmUgbmV3LgogIGZvciAoY29uc3QgZCBvZiBhd2FpdCBxdWVyeSh0b2ssICdib29raW5ncycsICdtb3ZlZEF0JywgdikpIHsKICAgIGNvbnN0IGYgPSBkLmZpZWxkczsgdiA9IE1hdGgubWF4KHYsIE51bWJlcihzdihmLCAnbW92ZWRBdCcpKSk7CiAgICBjb25zdCB1aWQgPSBzdihmLCAndWlkJyk7IGlmICghdWlkKSBjb250aW51ZTsKICAgIGlmIChzdihmLCAnc3RhdHVzJykgIT09ICdjb25maXJtZWQnKSBjb250aW51ZTsKICAgIHBlcnNvbmFsLnB1c2goeyB1aWQsIGs6ICdtdjonICsgaWRPZihkKSArICc6JyArIHN2KGYsICdtb3ZlZEF0JyksCiAgICAgIGRhdGE6IHsgdHlwZTogJ3RyaXBfdGltZScsIGlkOiBpZE9mKGQpLCB0cmlwOiBzdihmLCAndGl0bGUnKSwgZGF0ZTogc3YoZiwgJ2RhdGUnKSwgd2hlbjogU3RyaW5nKHN2KGYsICdtb3ZlZEF0JykpIH0gfSk7CiAgfQogIGZvciAoY29uc3QgZCBvZiBhd2FpdCBxdWVyeSh0b2ssICd0cmlwcycsICd1cGRhdGVkQXQnLCB0KSkgeyIiIgpzdWIoIiAgZm9yIChjb25zdCBkIG9mIGF3YWl0IHF1ZXJ5KHRvaywgJ3RyaXBzJywgJ3VwZGF0ZWRBdCcsIHQpKSB7Iiwgd2F0Y2hlcnMsICd3YXRjaGVycycpCgpzdWIoIiAgaWYgKGNhcHBlZCkgeyBiID0gc3QuYjsgciA9IHN0LnI7IGMgPSBzdC5jOyBwID0gc3QucDsgdCA9IHN0LnQ7IH0iLAogICAgIiAgaWYgKGNhcHBlZCkgeyBiID0gc3QuYjsgciA9IHN0LnI7IGMgPSBzdC5jOyBwID0gc3QucDsgdCA9IHN0LnQ7IG0gPSBzdC5tOyBxID0gc3QucTsgdiA9IHN0LnY7IH0iLCAnY2FwcGVkJykKc3ViKCIiIiAgaWYgKGVudi5TVEFURSAmJiAoYiAhPT0gc3QuYiB8fCByICE9PSBzdC5yIHx8IGMgIT09IHN0LmMgfHwgcCAhPT0gc3QucCB8fCB0ICE9PSBzdC50KSkgewogICAgYXdhaXQgZW52LlNUQVRFLnB1dCgnbGFzdCcsIEpTT04uc3RyaW5naWZ5KHsgYiwgciwgYywgcCwgdCB9KSk7IiIiLAogICAgIiIiICBpZiAoZW52LlNUQVRFICYmIChiICE9PSBzdC5iIHx8IHIgIT09IHN0LnIgfHwgYyAhPT0gc3QuYyB8fCBwICE9PSBzdC5wIHx8IHQgIT09IHN0LnQKICAgICAgfHwgbSAhPT0gc3QubSB8fCBxICE9PSBzdC5xIHx8IHYgIT09IHN0LnYpKSB7CiAgICBhd2FpdCBlbnYuU1RBVEUucHV0KCdsYXN0JywgSlNPTi5zdHJpbmdpZnkoeyBiLCByLCBjLCBwLCB0LCBtLCBxLCB2IH0pKTsiIiIsICdwZXJzaXN0JykKCmlvLm9wZW4ocCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShzKQpwcmludCgnUEFUQ0ggMTkgQVBQTElFRCcpCg==' | base64 -d > /tmp/patch.py
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - name: Commit the worker
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add worker
+          git commit -m "worker: watch support replies, pickup changes and moved bookings" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Keep the build log
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: out-ux/build.log
+          retention-days: 3
