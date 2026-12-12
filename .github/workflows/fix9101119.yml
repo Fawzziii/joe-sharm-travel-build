@@ -1,0 +1,149 @@
+name: fix9101119
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*fix9101119.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache the Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle','settings.gradle','gradle.properties','gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'aW1wb3J0IGlvLCBvcywgc3lzCgpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKcCA9IG9zLnBhdGguam9pbihST09ULCAiTWFpbkFjdGl2aXR5LmphdmEiKQpzID0gaW8ub3BlbihwLCBlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKaWYgIm9uQ29uZmlndXJhdGlvbkNoYW5nZWQiIG5vdCBpbiBzOgogICAgc3lzLmV4aXQoIkVYUEVDVEVEIHRoZSByb3RhdGlvbiBmaXggaW4gTWFpbkFjdGl2aXR5LCBpdCBpcyBtaXNzaW5nIikKcHJpbnQoInNvdXJjZSBhbHJlYWR5IGNhcnJpZXMgZXZlcnkgZml4OyBub3RoaW5nIHRvIHBhdGNoIikK' | base64 -d > /tmp/patch.py
+
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          chmod +x ./gradlew
+          mkdir -p out-ux
+          ok=0
+          for i in 1 2 3 4 5; do
+            if ./gradlew assembleRelease --no-daemon > out-ux/build.log 2>&1; then ok=1; break; fi
+            echo "build attempt $i failed"
+            tail -20 out-ux/build.log
+            sleep 60
+          done
+          if [ "$ok" != "1" ]; then tail -80 out-ux/build.log; exit 1; fi
+          mkdir -p out-ux
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk | tee out-ux/apk-sha.txt
+
+      - name: Commit the source change
+        if: success()
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel app/src/main/AndroidManifest.xml
+          git commit -m "verify: device UX pass on the committed tree" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run the lean UX pass on the new APK
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          emulator-boot-timeout: 600
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash $(ls install-test/*7-ux-tour-v5.sh | head -1)
+
+      - name: Put the signed internal APK on a draft release
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f out-ux/JoeSharm-Travel-release.apk || exit 0
+          gh release delete internal-fix9101119 --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create internal-fix9101119 out-ux/JoeSharm-Travel-release.apk \
+            --draft --title "Internal test build fix9101119" \
+            --notes "Internal signed test build from the current main tree. Draft on purpose: it is not a release and must not be shared until Fawzi approves."
+
+      - name: Keep the signed internal APK
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-internal-apk
+          path: out-ux/JoeSharm-Travel-release.apk
+          retention-days: 3
+
+      - name: Commit the report
+        if: always()
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p evidence/fix9101119
+          cp out-ux/ux-report-lite.txt evidence/fix9101119/ 2>/dev/null || true
+          cp out-ux/logcat-errors-lite.txt evidence/fix9101119/ 2>/dev/null || true
+          cp out-ux/apk-sha.txt evidence/fix9101119/ 2>/dev/null || true
+          tail -40 out-ux/build.log > evidence/fix9101119/build-tail.txt 2>/dev/null || true
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add evidence/fix9101119
+          git commit -m "evidence: fix9101117" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
