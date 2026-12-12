@@ -184,10 +184,16 @@ public class MainActivity extends Activity {
         } }, wait);
     }
     /** 1 seat, 2 seats, with the right form in each language. */
+    /** The date and the head count in the order that reads naturally for this direction. */
+    String whenLine(Store.Booking k) {
+        String when = Dates.fmt(k.date, LN[li]);
+        String seats = k.seats + " " + seatsWord(k.seats);
+        return rtl() ? seats + "  \u00B7  " + when : when + "  \u00B7  " + seats;
+    }
     String seatsWord(int n) {
         if (li == 1) return n == 1 ? "\u043c\u0435\u0441\u0442\u043e" : "\u043c\u0435\u0441\u0442";
         if (li == 2) return n == 1 ? "posto" : "posti";
-        if (li == 3) return "\u0645\u0642\u0639\u062f";
+        if (li == 3) return n == 1 ? "\u0645\u0642\u0639\u062f" : "\u0645\u0642\u0627\u0639\u062f";
         return n == 1 ? "seat" : "seats";
     }
 
@@ -354,6 +360,23 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         p.topMargin = dp(top);
         return p;
+    }
+
+    /** A quiet button: white fill, coloured edge. Used where a second action must not shout. */
+    Button btnOutline(String label, int color) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextSize(snapSize(14));
+        b.setTypeface(fontB());
+        b.setTextColor(color);
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(Color.WHITE);
+        g.setCornerRadius(dp(22));
+        g.setStroke(dp(2), color);
+        b.setBackground(g);
+        b.setMinHeight(dp(44));
+        return b;
     }
 
     Button btn(String label, int bg) {
@@ -600,7 +623,7 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(14), dp(12), dp(14), dp(96));
+        body.setPadding(dp(14), dp(12), dp(14), dp(150));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
         else if ("login".equals(screen)) loginScreen(body);
         else if ("home".equals(screen)) homeScreen(body);
@@ -1989,8 +2012,7 @@ public class MainActivity extends Activity {
             cp.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { duplicateTrip(t); }
             });
-            TextView del = tv(T("delete"), 12, RED, true);
-            del.setPadding(dp(2), dp(10), dp(2), dp(2));
+            Button del = btnOutline(T("delete"), RED);
             del.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmDeleteTrip(t); }
             });
@@ -1998,8 +2020,8 @@ public class MainActivity extends Activity {
             acts.addView(hd, lp(6));
             acts.addView(st, lp(6));
             acts.addView(cp, lp(6));
+            acts.addView(del, lp(6));
             c.addView(acts);
-            c.addView(del);
             if (rtl()) {
                 java.util.ArrayList<View> kids = new java.util.ArrayList<View>();
                 for (int k = 0; k < c.getChildCount(); k++) kids.add(c.getChildAt(k));
@@ -4481,7 +4503,9 @@ public class MainActivity extends Activity {
         TextView h2 = tv(t == null ? "" : t.title(li), 13, MUTED, false);
         h2.setGravity(Gravity.CENTER);
         hero.addView(h2, lp(2));
-        TextView code = tv(lastCode, 26, GOLDTX, true);
+        TextView code = tv(lastCode, 26, INK, true);
+        code.setLetterSpacing(0.12f);
+        code.setGravity(Gravity.CENTER);
         code.setGravity(Gravity.CENTER);
         hero.addView(code, lp(8));
         TextView cl = tv(L4("Booking code", "\u041a\u043e\u0434 \u0431\u0440\u043e\u043d\u0438", "Codice prenotazione", "\u0643\u0648\u062f \u0627\u0644\u062d\u062c\u0632"), 11, MUTED, false);
@@ -4525,13 +4549,11 @@ public class MainActivity extends Activity {
         pc.addView(note, lp(12));
         b.addView(pc, lp(10));
 
-        Button mb = btn(T("nav_bookings"), NAVY);
+        Button mb = btnOutline(T("nav_bookings"), NAVY);
         tap(mb, new Runnable() { public void run() { tab = 1; screen = "home"; render(); } });
         b.addView(mb, lp(16));
 
-        Button q = btn(T("show_qr"), 0xFFFFFFFF);
-        q.setTextColor(NAVY);
-        q.setBackground(glass(0xFFFFFFFF, dp(18), 0xFFD9CFB8));
+        Button q = btn(T("show_qr"), NAVY);
         final String cc = lastCode, ti = t == null ? "" : t.title(li), wh = lastWhen, pk = lastPickup;
         final int nn = lastCount;
         tap(q, new Runnable() { public void run() { showQr(cc, ti, wh, nn); } });
@@ -5079,7 +5101,7 @@ public class MainActivity extends Activity {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(10), dp(20), 0);
-        final TextView st = tv(stars(5), 30, CORAL, false);
+        final TextView st = tv(stars(5), 30, GOLDTX, false);
         f.addView(st);
         st.setOnTouchListener(new View.OnTouchListener() {
             public boolean onTouch(View v, android.view.MotionEvent e) {
@@ -5187,7 +5209,7 @@ public class MainActivity extends Activity {
             });
             row.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             if ("confirmed".equals(k.status)) {
-                Button cx = btn(T("cancel_book"), RED);
+                Button cx = btnOutline(T("cancel_book"), RED);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         confirmCancelBooking(k, false);
@@ -5385,7 +5407,7 @@ public class MainActivity extends Activity {
                 public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
             });
             f.addView(ep, lp(8));
-            Button cx = btn(T("cancel_book"), RED);
+            Button cx = btnOutline(T("cancel_book"), RED);
             cx.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
             });
@@ -5651,7 +5673,7 @@ public class MainActivity extends Activity {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
                 });
                 row.addView(qr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                Button cx = btn(T("cancel_book"), RED);
+                Button cx = btnOutline(T("cancel_book"), RED);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, false); }
                 });
@@ -5686,7 +5708,7 @@ public class MainActivity extends Activity {
                     public void onClick(View v) { collectSheet(k); }
                 });
                 c.addView(col, lp(8));
-                Button cx = btn(T("cancel_book"), RED);
+                Button cx = btnOutline(T("cancel_book"), RED);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, true); }
                 });
