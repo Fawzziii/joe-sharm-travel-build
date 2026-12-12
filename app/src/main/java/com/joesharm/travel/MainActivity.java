@@ -204,6 +204,14 @@ public class MainActivity extends Activity {
         return n == 1 ? "seat" : "seats";
     }
 
+    /** 1 person, 2 people: the head count, in the form this language wants. */
+    String peopleWord(int n) {
+        if (li == 1) return "\u0447\u0435\u043b.";
+        if (li == 2) return n == 1 ? "persona" : "persone";
+        if (li == 3) return n == 1 ? "\u0634\u062e\u0635" : "\u0623\u0634\u062e\u0627\u0635";
+        return n == 1 ? "person" : "people";
+    }
+
     String bookedAt(Store.Booking k) {
         if (k.ts <= 0) return "";
         return T("booked_at") + ": " + new java.text.SimpleDateFormat("d MMM yyyy \u00B7 HH:mm", loc())
@@ -949,7 +957,10 @@ public class MainActivity extends Activity {
     }
 
     /** One row of the sign-in card: a sand circle with a navy icon, then a borderless field. */
-    LinearLayout fieldRow(int kind, EditText e) {
+    LinearLayout fieldRow(int kind, EditText e) { return fieldRow(kind, e, null); }
+
+    /** The same row with one extra control at the end, such as the show-password toggle. */
+    LinearLayout fieldRow(int kind, EditText e, View trailing) {
         String hh = String.valueOf(e.getHint()).replaceAll("\\s*[\\(\\uFF08].*$", "");
         e.setHint(hh);
         LinearLayout r = new LinearLayout(this);
@@ -978,17 +989,21 @@ public class MainActivity extends Activity {
         e.setPadding(dp(12), dp(10), dp(8), dp(10));
         r.addView(c, new LinearLayout.LayoutParams(dp(40), dp(40)));
         r.addView(e, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (trailing != null) r.addView(trailing, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (rtl()) mirrorRow(r);
         return r;
     }
 
-    LinearLayout fieldCard(int kind, EditText e) {
+    LinearLayout fieldCard(int kind, EditText e) { return fieldCard(kind, e, null); }
+
+    LinearLayout fieldCard(int kind, EditText e, View trailing) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(glass(Color.WHITE, dp(20), 0xFFEDE6D6));
         c.setElevation(dp(2));
         c.setPadding(dp(12), dp(4), dp(12), dp(4));
-        c.addView(fieldRow(kind, e));
+        c.addView(fieldRow(kind, e, trailing));
         return c;
     }
 
@@ -1123,9 +1138,24 @@ public class MainActivity extends Activity {
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
         pass.setAutofillHints(android.view.View.AUTOFILL_HINT_PASSWORD);
+        email.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
+        pass.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        // A typed password is invisible by default; the tourist can check what they typed.
+        final boolean[] shown = {false};
+        final TextView eye = tv(T("show_pw"), 12, TEAL, true);
+        eye.setPadding(dp(8), dp(8), dp(8), dp(8));
+        eye.setOnClickListener(v -> {
+            shown[0] = !shown[0];
+            pass.setInputType(InputType.TYPE_CLASS_TEXT
+                    | (shown[0] ? InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                                : InputType.TYPE_TEXT_VARIATION_PASSWORD));
+            pass.setTypeface(fontR());
+            pass.setSelection(pass.getText().length());
+            eye.setText(T(shown[0] ? "hide_pw" : "show_pw"));
+        });
         if (signup) { s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
         s.addView(fieldCard(1, email), lp(signup ? 10 : 0));
-        s.addView(fieldCard(2, pass), lp(10));
+        s.addView(fieldCard(2, pass, eye), lp(10));
         if (!signup) {
             TextView fg = tv(T("auth_forgot"), 13, TEAL, true);
             fg.setPadding(dp(4), dp(8), dp(4), dp(2));
@@ -1148,6 +1178,10 @@ public class MainActivity extends Activity {
             };
             if (signup) store.register(name.getText().toString(), email.getText().toString(), pass.getText().toString(), d);
             else store.login(email.getText().toString(), pass.getText().toString(), d);
+        });
+        pass.setOnEditorActionListener((v, actionId, ev) -> {
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { go.performClick(); return true; }
+            return false;
         });
         s.addView(go, lp(12));
         LinearLayout orRow = new LinearLayout(this);
@@ -4818,8 +4852,8 @@ public class MainActivity extends Activity {
                 : String.format(java.util.Locale.US, T("dep_left"), left, Math.max(1, t.seatsTotal)));
         bkLeftTxt.setTextColor(left > 0 ? GREENOK : RED);
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
-        bkTotalLbl.setText(nd(String.format(java.util.Locale.US,
-                L4("Total \u00b7 %d people", "\u0418\u0442\u043e\u0433\u043e \u00b7 %d \u0447\u0435\u043b.", "Totale \u00b7 %d persone", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a \u00b7 %d \u0623\u0634\u062e\u0627\u0635"), bkSeats)));
+        bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
+                + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
         bkTotalTxt.setText(moneyTimes(t.price, bkSeats));
         bkRemainTxt.setText(moneyTimes(t.price, bkSeats));
     }
