@@ -1,6 +1,6 @@
-> Task :app:generateReleaseLintVitalReportModel
 Generating lint files for backported methods only (compile API B)
 
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:mergeReleaseStartupProfile
@@ -11,10 +11,10 @@ Generating lint files for backported methods only (compile API B)
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processApplicationManifestReleaseForBundle
-> Task :app:collectReleaseDependencies
 > Task :app:expandReleaseArtProfileWildcards
-> Task :app:sdkReleaseDependencyData
+> Task :app:collectReleaseDependencies
 > Task :app:bundleReleaseResources
+> Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
@@ -36,5 +36,5 @@ e: file:///home/runner/.gradle/caches/transforms-4/e792bec48caa3990fcf29626ce8d4
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
 
-BUILD SUCCESSFUL in 2m 43s
+BUILD SUCCESSFUL in 1m 54s
 49 actionable tasks: 49 executed
