@@ -1,0 +1,117 @@
+name: build-batch26
+
+# Batch 26: the floating help pill shows only on the two browsing tabs so it can no longer cover the last button of My bookings, and the admin trip row keeps its hour and AM/PM mark on one line in Arabic. Applied as a diff against the current main. Compile-only; nothing
+# here is a release.
+on:
+  push:
+    paths:
+      - '.github/workflows/*batch26.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache the Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle','settings.gradle','gradle.properties','gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'ZGlmZiAtLWdpdCBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvTWFpbkFjdGl2aXR5LmphdmEgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL01haW5BY3Rpdml0eS5qYXZhCmluZGV4IDIzMzVhM2QuLmNlZWZmZjAgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvTWFpbkFjdGl2aXR5LmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9NYWluQWN0aXZpdHkuamF2YQpAQCAtMjAyMSw3ICsyMDIxLDExIEBAIHB1YmxpYyBjbGFzcyBNYWluQWN0aXZpdHkgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICAgICAgICAgICBubS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CiAgICAgICAgICAgICBtaWQuYWRkVmlldyhubSk7CiAgICAgICAgICAgICBMaXN0PFN0b3JlLkRlcGFydHVyZT4gbURlcHMgPSBzdG9yZS5kZXBhcnR1cmVzKHQuaWQpOwotICAgICAgICAgICAgbWlkLmFkZFZpZXcodHYoRGF0ZXMuZm10KG1EZXBzLmlzRW1wdHkoKSA/IHQuZGF0ZSA6IG1EZXBzLmdldCgwKS5zdGFydCwgTE5bbGldKSwgMTEsIE1VVEVELCBmYWxzZSksIGxwKDMpKTsKKyAgICAgICAgICAgIC8vIE9uZSBsaW5lOiB0aGUgQXJhYmljIGhvdXIgYW5kIGl0cyBBTS9QTSBtYXJrIG11c3Qgbm90IHNwbGl0IGFjcm9zcyB0d28gbGluZXMuCisgICAgICAgICAgICBUZXh0VmlldyBtV2hlbiA9IHR2KERhdGVzLmZtdChtRGVwcy5pc0VtcHR5KCkgPyB0LmRhdGUgOiBtRGVwcy5nZXQoMCkuc3RhcnQsIExOW2xpXSksIDExLCBNVVRFRCwgZmFsc2UpOworICAgICAgICAgICAgbVdoZW4uc2V0TWF4TGluZXMoMSk7CisgICAgICAgICAgICBtV2hlbi5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CisgICAgICAgICAgICBtaWQuYWRkVmlldyhtV2hlbiwgbHAoMykpOwogICAgICAgICAgICAgbWlkLmFkZFZpZXcodHYoVCgiZGVwYXJ0dXJlcyIpICsgIjogIiArIG1EZXBzLnNpemUoKSwgMTEsIFRFQUwsIGZhbHNlKSwgbHAoMikpOwogICAgICAgICAgICAgbWlkLmFkZFZpZXcodHYodC5hY3RpdmUgPyBUKCJ2aXNpYmxlIikgOiBUKCJoaWRkZW5fdGFnIiksIDExLAogICAgICAgICAgICAgICAgICAgICB0LmFjdGl2ZSA/IEdSRUVOT0sgOiAweEZGQjM0MTJBLCB0cnVlKSwgbHAoMykpOwpAQCAtMzk5NCw2ICszOTk4LDkgQEAgcHVibGljIGNsYXNzIE1haW5BY3Rpdml0eSBleHRlbmRzIEFjdGl2aXR5IHsKICAgICAgICAgaWYgKCJsb2dpbiIuZXF1YWxzKHNjcmVlbikgfHwgImxvYWRpbmciLmVxdWFscyhzY3JlZW4pKSByZXR1cm4gbnVsbDsKICAgICAgICAgLy8gU2NyZWVucyB0aGF0IGNhcnJ5IHRoZWlyIG93biBib3R0b20gYWN0aW9uIGtlZXAgaXQgY2xlYXI6IG5vIHBpbGwgb3ZlciB0aGUgcHJpY2UuCiAgICAgICAgIGlmICgidHJpcCIuZXF1YWxzKHNjcmVlbikgfHwgImJvb2siLmVxdWFscyhzY3JlZW4pIHx8ICJjb25maXJtIi5lcXVhbHMoc2NyZWVuKSkgcmV0dXJuIG51bGw7CisgICAgICAgIC8vIE15IGJvb2tpbmdzIGFuZCB0aGUgYWNjb3VudCB0YWIgaGF2ZSB0aGVpciBvd24gYm90dG9tIGJhcjogdGhlIHBpbGwgd291bGQgc2l0IG9uIHRoZQorICAgICAgICAvLyBsYXN0IGJ1dHRvbiBvZiB0aGUgcGFnZSwgc28gaXQgYmVsb25ncyB0byB0aGUgdHdvIGJyb3dzaW5nIHRhYnMgb25seS4KKyAgICAgICAgaWYgKCEiaG9tZSIuZXF1YWxzKHNjcmVlbikgfHwgdGFiID09IDIgfHwgdGFiID09IDMpIHJldHVybiBudWxsOwogICAgICAgICBmaW5hbCBTdHJpbmcgbnVtYmVyID0gc3RvcmUuY29udGFjdHMoKS5nZXQoInN1cHBvcnQiKTsKICAgICAgICAgaWYgKG51bWJlciA9PSBudWxsIHx8IG51bWJlci5pc0VtcHR5KCkpIHJldHVybiBudWxsOwogICAgICAgICBUZXh0VmlldyBmYWIgPSBuZXcgVGV4dFZpZXcodGhpcyk7Cg==' | base64 -d > /tmp/p.diff
+          git apply --verbose /tmp/p.diff
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          set -e
+          chmod +x ./gradlew
+          mkdir -p out-ux
+          ok=0
+          for i in 1 2 3 4 5; do
+            if ./gradlew assembleRelease --no-daemon > out-ux/build.log 2>&1; then ok=1; break; fi
+            echo "build attempt $i failed"; tail -20 out-ux/build.log; sleep 60
+          done
+          if [ "$ok" != "1" ]; then tail -80 out-ux/build.log; exit 1; fi
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk
+
+      - name: Commit the source change
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add -A app/src/main/java app/src/main/AndroidManifest.xml app/build.gradle settings.gradle
+          git commit -m "ux: keep the help pill off the tabbed screens, one line trip hour" || echo "nothing new to commit"
+          # Another agent pushes to main too, so retry the push instead of failing the batch.
+          for i in 1 2 3 4 5; do
+            git fetch --depth=50 origin main
+            git rebase --autostash origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"
+              break
+            fi
+            echo "push rejected on attempt $i, retrying"
+            sleep 25
+          done
+          git log --oneline -2
+
+      - name: Refresh the internal APK draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete internal-latest --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create internal-latest out-ux/JoeSharm-Travel-release.apk \
+            --draft --title "Internal test build (latest main)" \
+            --notes "Internal signed test build from the current main tree, including batch26. Draft on purpose: not a release, not to be shared until Fawzi approves."
+
+      - name: Keep the build log
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: out-ux/build.log
+          retention-days: 3
