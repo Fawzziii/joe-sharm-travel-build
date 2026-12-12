@@ -360,7 +360,7 @@ public class MainActivity extends Activity {
     }
     TextView tv(String s, int size, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(nd(s));
         t.setTextSize(snapSize(size));
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
@@ -699,23 +699,7 @@ public class MainActivity extends Activity {
         }
         applyDirection(root);
         applySafeArea(root);
-        View fab = waFab();
-        if (fab != null) {
-            FrameLayout wrap = new FrameLayout(this);
-            wrap.addView(root, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            FrameLayout.LayoutParams fl = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
-            fl.bottomMargin = dp(104);
-            fab.setAlpha(0.94f);
-            fl.leftMargin = dp(14);
-            fl.rightMargin = dp(14);
-            wrap.addView(fab, fl);
-            setContentView(wrap);
-        } else {
-            setContentView(root);
-        }
+        setContentView(root);
         lightSystemBars();
         if (!tripAlertDone && store.session() != null) {
             tripAlertDone = true;
@@ -1576,7 +1560,7 @@ public class MainActivity extends Activity {
     java.util.Locale loc() {
         if (li == 1) return new java.util.Locale("ru");
         if (li == 2) return java.util.Locale.ITALIAN;
-        if (li == 3) return new java.util.Locale("ar");
+        if (li == 3) return java.util.Locale.forLanguageTag("ar-u-nu-latn");
         return java.util.Locale.ENGLISH;
     }
 
@@ -1606,6 +1590,7 @@ public class MainActivity extends Activity {
             return;
         }
         tabTitle(b, navLabel("nav_explore"));
+        addWhatsAppHelp(b);
         exploreTop(b);
         catGrid(b, false);
     }
@@ -1638,8 +1623,7 @@ public class MainActivity extends Activity {
                 nm.setMaxLines(2);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 cell.addView(nm, lp(fromHome ? 6 : 10));
-                String tw = T("nav_trips"); if (cnt == 1 && tw.equals("Trips")) tw = "Trip";
-                TextView ct = tv(cnt + " " + tw, fromHome ? 10 : 11, MUTED, false);
+                TextView ct = tv(LocalizedLabels.tripCount(cnt, li), fromHome ? 10 : 11, MUTED, false);
                 ct.setGravity(Gravity.CENTER);
                 cell.addView(ct, lp(2));
                 cell.setOnClickListener(v -> { exploreCat = cat; if (fromHome) tab = 1; render(); });
@@ -1741,6 +1725,7 @@ public class MainActivity extends Activity {
                 homeGreeting(b);
                 homeSearch(b);
                 if (isGuest()) b.addView(guestLine(), lp(6));
+                addWhatsAppHelp(b);
                 homeListSection(b);
             } else if (tab == 1) {
                 exploreScreen(b);
@@ -1997,94 +1982,88 @@ public class MainActivity extends Activity {
         dlg.show();
     }
 
-    /** Admin/company manage rows: thumbnail, title, date, visible or hidden, Edit, Hide/Show and Delete. */
+    /** Give the trip details their own row so actions never squeeze the date or time. */
     void manageList(LinearLayout b) {
         Store.User u = store.session();
-        List<Store.Trip> all = store.trips();
         int shown = 0;
-        for (final Store.Trip t : all) {
+        for (final Store.Trip t : store.trips()) {
             if (u != null && !adminUi() && !t.companyId.equals(u.email)) continue;
             LinearLayout c = new LinearLayout(this);
-            c.setOrientation(LinearLayout.HORIZONTAL);
-            c.setGravity(Gravity.CENTER_VERTICAL);
+            c.setOrientation(LinearLayout.VERTICAL);
             c.setBackground(round(Color.WHITE, 16));
-            c.setPadding(dp(10), dp(10), dp(10), dp(10));
-            if (!t.active) c.setAlpha(0.55f);
-            FrameLayout th = photo(t.photos().get(0), 64, 12, false);
-            c.addView(th, new LinearLayout.LayoutParams(dp(74), dp(64)));
+            c.setPadding(dp(12), dp(12), dp(12), dp(10));
 
+            LinearLayout details = new LinearLayout(this);
+            details.setGravity(Gravity.CENTER_VERTICAL);
+            FrameLayout th = photo(t.photos().get(0), 64, 12, false);
+            details.addView(th, new LinearLayout.LayoutParams(dp(74), dp(64)));
             LinearLayout mid = new LinearLayout(this);
             mid.setOrientation(LinearLayout.VERTICAL);
-            mid.setPadding(dp(12), 0, dp(8), 0);
-            TextView nm = tv(t.title(li), 14, INK, true);
-            nm.setMaxLines(2);
-            nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            mid.addView(nm);
-            List<Store.Departure> mDeps = store.departures(t.id);
-            // One line: the Arabic hour and its AM/PM mark must not split across two lines.
-            TextView mWhen = tv(Dates.fmt(mDeps.isEmpty() ? t.date : mDeps.get(0).start, LN[li]), 11, MUTED, false);
-            mWhen.setMaxLines(1);
-            mWhen.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            mid.addView(mWhen, lp(3));
-            mid.addView(tv(T("departures") + ": " + mDeps.size(), 11, TEAL, false), lp(2));
+            mid.setPadding(dp(10), 0, dp(10), 0);
+            TextView name = tv(t.title(li), 14, INK, true);
+            name.setMaxLines(2);
+            name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            mid.addView(name, lp(0));
+            List<Store.Departure> deps = store.departures(t.id);
+            String when = Dates.fmt(deps.isEmpty() ? t.date : deps.get(0).start, LN[li]);
+            // On narrow screens allow the date to wrap, but keep the hour and AM/PM together.
+            int dot = when.lastIndexOf("\u00b7");
+            if (dot >= 0) when = when.substring(0, dot + 1) + " " + when.substring(dot + 1).trim().replace(' ', '\u00a0');
+            mid.addView(tv(when, 11, MUTED, false), lp(3));
+            mid.addView(tv(T("departures") + ": " + deps.size(), 11, TEAL, false), lp(2));
             mid.addView(tv(t.active ? T("visible") : T("hidden_tag"), 11,
                     t.active ? GREENOK : 0xFFB3412A, true), lp(3));
-            c.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            LinearLayout acts = new LinearLayout(this);
-            acts.setOrientation(LinearLayout.VERTICAL);
-            TextView ed = actionPill(T("edit"), TEAL);
-            ed.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { draftOpen = false; editTripId = t.id; screen = "publish"; render(); }
-            });
-            TextView hd = actionPill(t.active ? T("hide") : T("unhide"), 0xFFB7791F);
-            hd.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (busy) return;
-                    busy = true;
-                    t.active = !t.active;
-                    store.updateTrip(t, new CloudStore.Done<Void>() {
-                        public void ok(Void x) { busy = false; render(); }
-                        public void fail(Exception e) { busy = false; showError(e); }
-                    });
-                }
-            });
-            TextView st = actionPill(T("trip_status"), 0xFF7A5C2E);
-            st.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { departuresDialog(t); }
-            });
-            TextView cp = actionPill(T("duplicate"), 0xFF2F6F8F);
-            cp.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { duplicateTrip(t); }
-            });
-            Button del = btnOutline(T("delete"), RED);
-            del.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { confirmDeleteTrip(t); }
-            });
-            acts.addView(ed);
-            acts.addView(hd, lp(6));
-            acts.addView(st, lp(6));
-            acts.addView(cp, lp(6));
-            acts.addView(del, lp(6));
-            c.addView(acts);
-            if (rtl()) {
-                java.util.ArrayList<View> kids = new java.util.ArrayList<View>();
-                for (int k = 0; k < c.getChildCount(); k++) kids.add(c.getChildAt(k));
-                c.removeAllViews();
-                for (int k = kids.size() - 1; k >= 0; k--) {
-                    View kv = kids.get(k);
-                    c.addView(kv, kv.getLayoutParams());
-                }
+            if (rtl()) for (int i = 0; i < mid.getChildCount(); i++) {
+                ((TextView) mid.getChildAt(i)).setGravity(Gravity.RIGHT);
             }
+            details.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+            if (rtl()) mirrorRow(details);
+            c.addView(details, lp(0));
+            tap(details, () -> { draftOpen = false; curTrip = t.id; screen = "trip"; render(); });
 
-            tap(c, new Runnable() {
-                public void run() { draftOpen = false; curTrip = t.id; screen = "trip"; render(); }
-            });
+            LinearLayout actions = new LinearLayout(this);
+            Button edit = btnOutline(T("edit"), TEAL);
+            edit.setOnClickListener(v -> { draftOpen = false; editTripId = t.id; screen = "publish"; render(); });
+            Button more = btnOutline(T("trip_actions"), NAVY);
+            more.setOnClickListener(v -> showTripActions(t));
+            actions.addView(edit, new LinearLayout.LayoutParams(0, -2, 1f));
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(0, -2, 1f);
+            if (rtl()) mp.rightMargin = dp(8); else mp.leftMargin = dp(8);
+            actions.addView(more, mp);
+            if (rtl()) mirrorRow(actions);
+            c.addView(actions, lp(8));
             b.addView(c, lp(10));
             shown++;
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"),
                 T("tagline"), null, null), lp(10));
+    }
+
+    private void showTripActions(final Store.Trip t) {
+        String[] items = {T("trip_status"), T(t.active ? "hide" : "unhide"), T("duplicate"), T("delete")};
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(T("trip_actions"))
+                .setItems(items, (d, index) -> {
+                    if (index == 0) departuresDialog(t);
+                    else if (index == 1) setTripVisibility(t);
+                    else if (index == 2) duplicateTrip(t);
+                    else if (index == 3) confirmDeleteTrip(t);
+                })
+                .setNegativeButton(T("cancel"), null).create();
+        dialog.show();
+        if (rtl() && dialog.getWindow() != null) {
+            dialog.getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        }
+    }
+
+    private void setTripVisibility(Store.Trip t) {
+        if (busy) return;
+        busy = true;
+        t.active = !t.active;
+        store.updateTrip(t, new CloudStore.Done<Void>() {
+            public void ok(Void x) { busy = false; render(); }
+            public void fail(Exception e) { busy = false; t.active = !t.active; showError(e); }
+        });
     }
 
     /** One tap copy of a trip: same content, photos, guide and pickup points, no bookings. */
@@ -3068,7 +3047,7 @@ public class MainActivity extends Activity {
         c.setOrientation(LinearLayout.VERTICAL);
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
-        TextView pr = badge(money(t.price), CORAL, NAVY);
+        TextView pr = badge(cardMoney(t.price), CORAL, NAVY);
         pr.setTextSize(11);
         pr.setPadding(dp(9), dp(4), dp(9), dp(4));
         FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
@@ -3124,7 +3103,7 @@ public class MainActivity extends Activity {
         LinearLayout prRow = new LinearLayout(this);
         prRow.setOrientation(LinearLayout.HORIZONTAL);
         prRow.setGravity(Gravity.CENTER_VERTICAL | oa);
-        TextView pr = tv(money(t.price), 14, NAVY, true);
+        TextView pr = tv(cardMoney(t.price), 14, NAVY, true);
         prRow.addView(pr, new LinearLayout.LayoutParams(-2, -2));
         if (!rt.isEmpty()) {
             TextView st = tv("\u2605 " + rt, 12, GOLDTX, true);
@@ -3197,13 +3176,19 @@ public class MainActivity extends Activity {
         return c;
     }
     /** Numbers stay in Latin digits in every language, so one screen never shows two systems. */
-    String nd(String x) { return x; }
+    String nd(String x) { return LocalizedLabels.latinDigits(x); }
     /** One price, in the viewer currency. Staff see the stored EUR amount. */
     String money(long eur) {
         String c = curCode();
         double r = rateOf(c);
         if (r <= 0) { c = "EUR"; r = 1.0; }
         return nd(String.format(java.util.Locale.US, "%,d", Math.round(eur * r))) + " " + curName(c);
+    }
+    String cardMoney(long eur) {
+        String c = curCode();
+        double r = rateOf(c);
+        if (r <= 0) { c = "EUR"; r = 1.0; }
+        return LocalizedLabels.priceWithCode(Math.round(eur * r), c, rtl());
     }
     /** The per-person price rounded once in the viewer currency, then multiplied by the people. */
     String moneyTimes(long eur, int n) {
@@ -3362,7 +3347,7 @@ public class MainActivity extends Activity {
         f.setClipToOutline(true);
         FrameLayout ph = photo(t.photos().get(0), 150, 0, false);
         scrim(ph, 86, false);
-        TextView chip = tv(T(t.durKey) + "  \u00b7  " + money(t.price), 12, Color.WHITE, true);
+        TextView chip = tv(T(t.durKey) + "  \u00b7  " + cardMoney(t.price), 12, Color.WHITE, true);
         GradientDrawable cg = new GradientDrawable();
         cg.setColor(0x990A1F33); cg.setCornerRadius(dp(14)); cg.setStroke(dp(1), 0x4DFFFFFF);
         chip.setBackground(cg);
@@ -3398,7 +3383,7 @@ public class MainActivity extends Activity {
         int w = rowCardW();
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
-        TextView price = tv(money(t.price), 11, NAVY, true);
+        TextView price = tv(cardMoney(t.price), 11, NAVY, true);
         price.setBackground(round(Color.WHITE, 12));
         price.setPadding(dp(9), dp(4), dp(9), dp(4));
         price.setElevation(dp(2));
@@ -3528,7 +3513,7 @@ public class MainActivity extends Activity {
         FrameLayout ph = photo(t.photos().get(0), 230, 24, false);
         scrim(ph, 88, true);
         scrim(ph, 88, false);
-        TextView priceChip = badge(money(t.price), CORAL, NAVY);
+        TextView priceChip = badge(cardMoney(t.price), CORAL, NAVY);
         FrameLayout.LayoutParams pc = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
@@ -3805,7 +3790,7 @@ public class MainActivity extends Activity {
         TextView tt = tv(t.title(li), 20, Color.WHITE, true);
         tt.setMaxLines(2);
         tx.addView(tt, lp(0));
-        TextView cta = tv(T("promo_cta") + "  \u00b7  " + money(t.price), 13, NAVY, true);
+        TextView cta = tv(T("promo_cta") + "  \u00b7  " + cardMoney(t.price), 13, NAVY, true);
         cta.setBackground(round(CORAL, 20));
         cta.setPadding(dp(16), dp(8), dp(16), dp(8));
         LinearLayout.LayoutParams cl2 = new LinearLayout.LayoutParams(-2, -2); cl2.topMargin = dp(10);
@@ -3903,7 +3888,7 @@ public class MainActivity extends Activity {
             // A new trip has no rating yet, so say that instead of a word the tourist has to guess.
             body.addView(tv(T("no_reviews"), 11, MUTED, false), lp(3));
         }
-        body.addView(tv(money(t.price), 12, TEAL, true), lp(3));
+        body.addView(tv(cardMoney(t.price), 12, TEAL, true), lp(3));
         c.addView(body);
         tap(c, new Runnable() {
             public void run() { curTrip = t.id; screen = "trip"; render(); }
@@ -3990,32 +3975,16 @@ public class MainActivity extends Activity {
 
     // ---------- build 18: search, filters, the articles and the FAQ, and the WhatsApp button ----------
 
-    /** The WhatsApp pill that follows the guest on every screen. Support number, from the admin contacts. */
-    View waFab() {
-        if (staffUi()) return null;
-        // The pill floats over the page: on sign-in and while loading it sits on top of the links
-        // people need, so it only appears once there is a real screen behind it.
-        if ("login".equals(screen) || "loading".equals(screen)) return null;
-        // Screens that carry their own bottom action keep it clear: no pill over the price.
-        if ("trip".equals(screen) || "book".equals(screen) || "confirm".equals(screen)) return null;
-        // My bookings and the account tab have their own bottom bar: the pill would sit on the
-        // last button of the page, so it belongs to the two browsing tabs only.
-        if (!"home".equals(screen) || tab == 2 || tab == 3) return null;
+    /** WhatsApp stays reachable without covering a title, a price or a card tap target. */
+    void addWhatsAppHelp(LinearLayout b) {
         final String number = store.contacts().get("support");
-        if (number == null || number.isEmpty()) return null;
-        TextView fab = new TextView(this);
-        fab.setText(T("wa_help"));
-        fab.setTextSize(12);
-        fab.setTypeface(fontB());
-        fab.setTextColor(Color.WHITE);
-        fab.setGravity(Gravity.CENTER);
-        fab.setPadding(dp(10), dp(7), dp(10), dp(7));
-        fab.setBackground(round(0xFF1E8E5A, 20));
-        fab.setElevation(dp(6));
-        fab.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            Extras.openWhatsApp(MainActivity.this, number, "");
-        } });
-        return fab;
+        if (number == null || number.isEmpty()) return;
+        Button help = btnOutline(T("wa_help"), GREENOK);
+        help.setOnClickListener(v -> Extras.openWhatsApp(MainActivity.this, number, ""));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+        p.gravity = rtl() ? Gravity.RIGHT : Gravity.LEFT;
+        p.topMargin = dp(6);
+        b.addView(help, p);
     }
 
     void openArticle(String id) { curArticle = id; screen = "article"; render(); }
@@ -4789,7 +4758,7 @@ public class MainActivity extends Activity {
         TextView pl = tv(L4("Price", "\u0426\u0435\u043d\u0430", "Prezzo", "\u0627\u0644\u0633\u0639\u0631"), 13, TEAL, true);
         pl.setGravity(ga);
         pc.addView(pl);
-        pc.addView(kvRow(T("per_person"), tv(money(t.price), 14, NAVY, true)), lp(10));
+        pc.addView(kvRow(T("per_person"), tv(cardMoney(t.price), 14, NAVY, true)), lp(10));
         if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(money(t.childPrice), 14, NAVY, true)), lp(6));
         if (t.seasonPercent > 0) {
             String win = t.seasonFrom + "  -  " + t.seasonTo;

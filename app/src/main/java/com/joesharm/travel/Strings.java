@@ -305,6 +305,7 @@ public class Strings {
         P("last3", "Last 3 seats", "Осталось 3 места", "Ultimi 3 posti", "آخر ٣ مقاعد");
         P("packing", "What to pack", "Что взять с собой", "Cosa portare", "جهّز شنطتك");
         P("fav", "Favourites", "Избранное", "Preferiti", "المفضلة");
+        P("trip_actions", "More actions", "Другие действия", "Altre azioni", "إجراءات أخرى");
         P("wa_help", "WhatsApp us", "Написать в WhatsApp", "Scrivici su WhatsApp", "كلّمنا واتساب");
         P("search_trips", "Search trips", "Поиск поездок", "Cerca gite", "دوّر على رحلة");
         P("no_results", "Nothing matched your search", "Ничего не найдено", "Nessun risultato", "مفيش نتائج مطابقة");

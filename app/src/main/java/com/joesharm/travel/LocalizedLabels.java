@@ -1,0 +1,44 @@
+package com.joesharm.travel;
+
+import java.util.Locale;
+
+final class LocalizedLabels {
+    private LocalizedLabels() {}
+
+    static String latinDigits(String text) {
+        if (text == null) return null;
+        StringBuilder result = null;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            int digit = c >= '\u0660' && c <= '\u0669' ? c - '\u0660'
+                    : c >= '\u06f0' && c <= '\u06f9' ? c - '\u06f0' : -1;
+            if (digit >= 0) {
+                if (result == null) result = new StringBuilder(text);
+                result.setCharAt(i, (char) ('0' + digit));
+            }
+        }
+        return result == null ? text : result.toString();
+    }
+
+    static String priceWithCode(long amount, String code, boolean rtl) {
+        String price = String.format(Locale.US, "%,d", amount) + "\u00a0" + code;
+        return rtl ? "\u2066" + price + "\u2069" : price;
+    }
+
+    static String tripCount(int n, int language) {
+        if (language == 3) {
+            if (n == 0) return "لا توجد رحلات";
+            if (n == 1) return "رحلة واحدة";
+            if (n == 2) return "رحلتان";
+            return n + (n <= 10 ? " رحلات" : " رحلة");
+        }
+        if (language == 2) return n + (n == 1 ? " viaggio" : " viaggi");
+        if (language == 1) {
+            int last = n % 10, lastTwo = n % 100;
+            if (last == 1 && lastTwo != 11) return n + " поездка";
+            if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return n + " поездки";
+            return n + " поездок";
+        }
+        return n + (n == 1 ? " trip" : " trips");
+    }
+}
