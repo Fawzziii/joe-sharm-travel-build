@@ -674,7 +674,7 @@ final class CloudStore {
         String v=pickup==null?"":pickup.trim();
         if(v.isEmpty()){done.fail(new IllegalStateException("Enter the pickup point."));return;}
         if(v.length()>200)v=v.substring(0,200);
-        db.collection("bookings").document(id).update("pickup",v)
+        db.collection("bookings").document(id).update("pickup",v,"pickupTs",System.currentTimeMillis())
           .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
     }
     void cancel(String id,Done<Void> done){
@@ -806,8 +806,19 @@ final class CloudStore {
         m.put("text",body);
         m.put("ts",System.currentTimeMillis());
         m.put("name",me.name==null?"":me.name);
+        final boolean asAdmin=isAdmin();
+        final String said=body;
+        final long at=System.currentTimeMillis();
         db.collection("support").document(who).collection("messages").add(m)
-          .addOnSuccessListener(r->done.ok(null)).addOnFailureListener(done::fail);
+          .addOnSuccessListener(r->{
+              done.ok(null);
+              if(asAdmin){
+                  Map<String,Object> head=new HashMap<>();
+                  head.put("adminTs",at);
+                  head.put("adminText",said.length()>120?said.substring(0,120):said);
+                  db.collection("support").document(who).set(head,SetOptions.merge());
+              }
+          }).addOnFailureListener(done::fail);
     }
     /** Admin: the accounts that have written to support, newest thread first. */
     void loadSupportThreads(final Done<List<Map<String,Object>>> done){
@@ -937,7 +948,7 @@ final class CloudStore {
             }
             t.update(toRef,"seatsLeft",left-seats,"lastBooking",b.id);
             java.util.Map<String,Object> m=new java.util.HashMap<>();
-            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);
+            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);m.put("movedAt",System.currentTimeMillis());
             java.util.Date sd=Dates.parse(newDate.length()==10?newDate+" 23:59":newDate);
             if(sd!=null)m.put("startAt",new com.google.firebase.Timestamp(sd));
             t.update(bRef,m);

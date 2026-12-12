@@ -382,6 +382,9 @@ public class Strings {
         P("photo_max", "3 photos maximum", "Не больше 3 фото", "Massimo 3 foto", "3 صور بحد أقصى");
         P("send", "Send", "Отправить", "Invia", "إرسال");
         P("review_ok", "Thanks for your review", "Спасибо за отзыв", "Grazie per la recensione", "شكراً على تقييمك");
+        P("notif_chat_t", "Support replied", "Ответ поддержки", "Risposta del supporto", "الدعم رد عليك");
+        P("notif_pickup_t", "Pickup point changed", "Место встречи изменено", "Punto di ritrovo cambiato", "مكان الاستلام اتغيّر");
+        P("notif_trip_time_t", "Trip time changed", "Время поездки изменено", "Orario della gita cambiato", "ميعاد الرحلة اتغيّر");
         P("favs", "Favourites", "Избранное", "Preferiti", "المفضلة");
         P("fav_add", "Save", "В избранное", "Salva", "أضف للمفضلة");
         P("fav_on", "Saved", "В избранном", "Salvata", "في المفضلة");

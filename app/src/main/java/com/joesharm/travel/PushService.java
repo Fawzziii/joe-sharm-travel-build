@@ -29,7 +29,8 @@ public class PushService extends FirebaseMessagingService {
             if (type == null || id == null) { lg("SKIP: type or id null"); return; }
             boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
                     || "full".equals(type);
-            boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type);
+            boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type)
+                    || "chat_reply".equals(type) || "pickup".equals(type) || "trip_time".equals(type);
             if (adminType && "tourist".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
             if (touristType && "admin".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
             if (!adminType && !touristType) { lg("SKIP: unknown type " + type); return; }
@@ -67,6 +68,18 @@ public class PushService extends FirebaseMessagingService {
                 title = tr("notif_cancel_t", li);
                 body = name + (trip.isEmpty() ? "" : " \u00B7 " + trip);
                 channel = Notif.CH_CANCEL; kind = BookingEvents.CANCELLED;
+            } else if ("chat_reply".equals(type)) {
+                title = tr("notif_chat_t", li);
+                body = d.get("text") == null ? "" : d.get("text");
+                channel = Notif.CH_BOOKING; kind = 6;
+            } else if ("pickup".equals(type)) {
+                title = tr("notif_pickup_t", li);
+                body = (trip.isEmpty() ? "" : trip + " \u00B7 ") + (d.get("pickup") == null ? "" : d.get("pickup"));
+                channel = Notif.CH_BOOKING; kind = 5;
+            } else if ("trip_time".equals(type)) {
+                title = tr("notif_trip_time_t", li);
+                body = (trip.isEmpty() ? "" : trip + " \u00B7 ") + (d.get("date") == null ? "" : d.get("date"));
+                channel = Notif.CH_BOOKING; kind = 6;
             } else {
                 title = tr("notif_new_t", li);
                 body = name + " \u00B7 " + d.get("seats") + " \u00D7 " + trip;
