@@ -2021,7 +2021,11 @@ public class MainActivity extends Activity {
             nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
             mid.addView(nm);
             List<Store.Departure> mDeps = store.departures(t.id);
-            mid.addView(tv(Dates.fmt(mDeps.isEmpty() ? t.date : mDeps.get(0).start, LN[li]), 11, MUTED, false), lp(3));
+            // One line: the Arabic hour and its AM/PM mark must not split across two lines.
+            TextView mWhen = tv(Dates.fmt(mDeps.isEmpty() ? t.date : mDeps.get(0).start, LN[li]), 11, MUTED, false);
+            mWhen.setMaxLines(1);
+            mWhen.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            mid.addView(mWhen, lp(3));
             mid.addView(tv(T("departures") + ": " + mDeps.size(), 11, TEAL, false), lp(2));
             mid.addView(tv(t.active ? T("visible") : T("hidden_tag"), 11,
                     t.active ? GREENOK : 0xFFB3412A, true), lp(3));
@@ -3994,6 +3998,9 @@ public class MainActivity extends Activity {
         if ("login".equals(screen) || "loading".equals(screen)) return null;
         // Screens that carry their own bottom action keep it clear: no pill over the price.
         if ("trip".equals(screen) || "book".equals(screen) || "confirm".equals(screen)) return null;
+        // My bookings and the account tab have their own bottom bar: the pill would sit on the
+        // last button of the page, so it belongs to the two browsing tabs only.
+        if (!"home".equals(screen) || tab == 2 || tab == 3) return null;
         final String number = store.contacts().get("support");
         if (number == null || number.isEmpty()) return null;
         TextView fab = new TextView(this);
