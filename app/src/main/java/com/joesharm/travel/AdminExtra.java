@@ -57,7 +57,7 @@ class AdminExtra {
         c.addView(m.tv(m.T("today_panel"), 14, MainActivity.INK, true));
         line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount));
         line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.seatsWord(tomorrowCount));
-        line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + "  \u00b7  " + m.money(owedAmount));
+        line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed) + "  \u00b7  " + m.money(owedAmount));
         if (!todayTrips.isEmpty()) {
             StringBuilder todayList = new StringBuilder();
             int shown = 0;
@@ -68,7 +68,7 @@ class AdminExtra {
                 shown++;
             }
             TextView tl = m.tv(todayList.toString(), 12, MainActivity.MUTED, false);
-            tl.setLineSpacing(0, 0.95f);
+            tl.setLineSpacing(0, 1.15f);
             c.addView(tl, m.lp(8));
         }
         b.addView(c, m.lp(10));

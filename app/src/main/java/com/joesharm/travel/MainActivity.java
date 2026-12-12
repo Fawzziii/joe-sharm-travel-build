@@ -190,6 +190,13 @@ public class MainActivity extends Activity {
         String seats = k.seats + " " + seatsWord(k.seats);
         return rtl() ? seats + "  \u00B7  " + when : when + "  \u00B7  " + seats;
     }
+    /** 1 booking, 2 bookings, with the right form in each language. */
+    String bookingsWord(int n) {
+        if (li == 1) return n == 1 ? "\u0431\u0440\u043e\u043d\u044c" : "\u0431\u0440\u043e\u043d\u0438";
+        if (li == 2) return n == 1 ? "prenotazione" : "prenotazioni";
+        if (li == 3) return n == 1 ? "\u062d\u062c\u0632" : "\u062d\u062c\u0648\u0632\u0627\u062a";
+        return n == 1 ? "booking" : "bookings";
+    }
     String seatsWord(int n) {
         if (li == 1) return n == 1 ? "\u043c\u0435\u0441\u0442\u043e" : "\u043c\u0435\u0441\u0442";
         if (li == 2) return n == 1 ? "posto" : "posti";
