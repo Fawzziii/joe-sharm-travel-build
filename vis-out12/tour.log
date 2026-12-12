@@ -1,0 +1,32 @@
+install exit: 0
+===== admin en =====
+shot en-01-entry
+welcome -> guest
+tour -> skip
+home up
+login as zezofawzi1+zzadmin@gmail.com
+nav nav_bookings @ 447 1386
+signin button @ 360 508
+email field @ 400 450
+password field @ 351 592
+submit @ 360 817
+  texts: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G Continue with Google | New here? | Sign Up | Continue as guest
+tour -> skip
+signed in ok
+--- cancel PT7WZA
+nav nav_bookings @ 359 1386
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Nothing matches | Home | Manage | Bookings | Reviews | Profile
+PT7WZA card is at 360 312
+never found: cancel_book [Cancel booking]
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Nothing matches | Home | Manage | Bookings | Reviews | Profile
+shot en-02-PT7WZA-confirm-sheet
+no confirm button
+--- cancel T99PW4
+nav nav_bookings @ 359 1386
+  texts: Joe Sharm Travel | All bookings | T99PW4 | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Nothing matches | Home | Manage | Bookings | Reviews | Profile
+T99PW4 card is at 360 312
+never found: cancel_book [Cancel booking]
+  texts: Joe Sharm Travel | All bookings | T99PW4 | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Nothing matches | Home | Manage | Bookings | Reviews | Profile
+shot en-02-T99PW4-confirm-sheet
+no confirm button
+done: 3 screenshots
