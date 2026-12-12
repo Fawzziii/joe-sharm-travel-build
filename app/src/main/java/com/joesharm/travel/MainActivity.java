@@ -3895,7 +3895,8 @@ public class MainActivity extends Activity {
             body.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f (%d)",
                     store.avgRating(t.id), rvc), 11, 0xFFF0A22E, true), lp(3));
         } else {
-            body.addView(tv(T("new_trip"), 11, MUTED, false), lp(3));
+            // A new trip has no rating yet, so say that instead of a word the tourist has to guess.
+            body.addView(tv(T("no_reviews"), 11, MUTED, false), lp(3));
         }
         body.addView(tv(money(t.price), 12, TEAL, true), lp(3));
         c.addView(body);
