@@ -1,0 +1,64 @@
+install exit: 0
+===== admin en =====
+shot en-01-entry
+welcome -> guest
+tour -> skip
+home up
+login as zezofawzi1+zzadmin@gmail.com
+nav nav_bookings @ 447 1386
+signin button @ 360 508
+email field @ 400 450
+password field @ 351 592
+submit @ 360 817
+  texts: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G Continue with Google | New here? | Sign Up | Continue as guest
+tour -> skip
+signed in ok
+  texts: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · T99PW4 | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:06 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+--- cancel PT7WZA
+nav nav_bookings @ 359 1386
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · PT7WZA | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 13:19 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+open the card @ 360 312
+  texts: Joe Sharm Travel | All bookings | PT7WZA | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+shot en-02-PT7WZA-sheet
+no cancel in the sheet
+--- cancel T99PW4
+nav nav_bookings @ 359 646
+  texts: Joe Sharm Travel | All bookings | T99PW4 | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Boat trip to Ras Mohammed and White Island · T99PW4 | Zezofawzi1 · 1 seat · Sat, 5 Dec · 9:00 AM | Pickup point: ZZTEST Hotel | Booked on: 12 Dec 2026 · 14:06 | Booked | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+open the card @ 360 312
+  texts: Joe Sharm Travel | All bookings | T99PW4 | All | Unpaid | Deposit | Paid | Cancelled | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+shot en-02-T99PW4-sheet
+no cancel in the sheet
+===== admin en screens =====
+nav nav_home @ 81 646
+shot en-10-admin-home-1
+shot en-11-admin-home-2
+nav nav_manage @ 220 646
+shot en-12-admin-manage
+shot en-13-admin-manage-2
+nav nav_bookings @ 359 646
+shot en-14-admin-bookings
+nav nav_reviews @ 498 646
+shot en-15-admin-reviews
+nav nav_profile @ 638 646
+shot en-16-admin-profile
+shot en-17-admin-profile-2
+  texts: Joe Sharm Travel | ✓ | Guide | ✓ | Wi-Fi | ✓ | Toilet | ✓ | Kids friendly | ITINERARY | ● | 09:30 | The great mosque | A short visit, dress code applies | ● | 10:30 | Old market | Free time to shop | ● | 12:00 | The church | A short stop with the guide | ● | 12:45 | Home | Manage | Bookings | Reviews | Profile
+===== admin ar =====
+nav nav_profile @ 638 1386
+AR chip @ 398 714
+  texts: Joe Sharm Travel | حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | إدارة | اللغة | AR | IT | RU | EN | الإحصائيات | 88 | كل الحجوزات | 81 | الحجوزات الشغالة | 7 | الملغية | 6,950 يورو | الدخل المتوقع | 3,067 يورو | الكاش المحصل | 8 | عدد الرحلات | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+  texts: Joe Sharm Travel | J | أهلا بيك | Joe Sharm Admin | دوّر على رحلة | النهاردة | 13 مقاعد | حاجزين النهاردة | 5 مقاعد | حاجزين بكرة | 58 حجوزات · 3,883 يورو | لسه متحصّلش | Boat trip to Ras Mohammed and White Island ×6 · Bedouin dinner with camel ride ×7 | جولات تاريخية وفي المدينة | 25 يورو | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+shot ar-20-admin-home-1
+shot ar-21-admin-home-2
+nav nav_manage @ 498 1386
+shot ar-22-admin-manage
+shot ar-23-admin-manage-2
+nav nav_bookings @ 359 1386
+shot ar-24-admin-bookings
+nav nav_reviews @ 220 1386
+shot ar-25-admin-reviews
+nav nav_profile @ 81 1386
+shot ar-26-admin-profile
+shot ar-27-admin-profile-2
+  texts: الإحصائيات | 88 | كل الحجوزات | 81 | الحجوزات الشغالة | 7 | الملغية | 6,950 يورو | الدخل المتوقع | 3,067 يورو | الكاش المحصل | 8 | عدد الرحلات | 3 · ★ 4.7 | التقييمات | المستخدمين | كل الحسابات بحجوزاتها | المستخدمين | سجل النشاط | مين عمل إيه، والأدمن بس اللي يشوفه | سجل النشاط | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+done: 19 screenshots
