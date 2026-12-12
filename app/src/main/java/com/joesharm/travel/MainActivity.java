@@ -4504,6 +4504,19 @@ public class MainActivity extends Activity {
     Flow bkTimesBox;
     TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt;
 
+    /** A half-filled booking form must survive Android killing the app in the background. */
+    void saveBookDraft() {
+        if (sp == null || curTrip == null || curTrip.isEmpty()) return;
+        sp.edit().putString("bk_trip", curTrip)
+                .putString("bk_date", bkDate).putString("bk_time", bkTime)
+                .putInt("bk_seats", bkSeats).putString("bk_pickup", bkPickupText).apply();
+    }
+
+    /** The booking went through, so there is no draft left to keep. */
+    void clearBookDraft() {
+        if (sp != null) sp.edit().remove("bk_trip").remove("bk_pickup").apply();
+    }
+
     boolean customerBook() { return "book".equals(screen) && !staffUi(); }
 
     /** After a booking goes through: the ticket in full, ending in My Bookings. */
@@ -4519,6 +4532,7 @@ public class MainActivity extends Activity {
         lastCount = Math.max(1, n);
         lastPickup = pk == null ? "" : pk;
         lastWhen = when == null ? "" : when;
+        clearBookDraft();
         screen = "confirm";
         render();
     }
@@ -4613,7 +4627,16 @@ public class MainActivity extends Activity {
         bkSeats = 1;
         bkPickup = null;
         bkPickupText = "";
+        // Android may have killed the app while this form was half filled: put it back.
+        if (sp != null && t.id != null && t.id.equals(sp.getString("bk_trip", ""))) {
+            String d = sp.getString("bk_date", ""), tm = sp.getString("bk_time", "");
+            String slot = tm == null || tm.isEmpty() ? d : d + " " + tm;
+            if (!d.isEmpty() && store.departure(t.id, slot) != null) { bkDate = d; bkTime = tm; }
+            bkSeats = Math.max(1, sp.getInt("bk_seats", 1));
+            bkPickupText = sp.getString("bk_pickup", "");
+        }
         screen = "book";
+        saveBookDraft();
         render();
     }
 
@@ -4811,6 +4834,14 @@ public class MainActivity extends Activity {
         }
         bkPickup = field(T("pickup_hint"), false);
         if (!bkPickupText.isEmpty()) bkPickup.setText(bkPickupText);
+        bkPickup.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable e2) {
+                bkPickupText = e2.toString();
+                saveBookDraft();
+            }
+            public void beforeTextChanged(CharSequence s2, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s2, int a, int b, int c) { }
+        });
         kc.addView(bkPickup, lp(8));
         b.addView(kc, lp(14));
 
@@ -4826,6 +4857,7 @@ public class MainActivity extends Activity {
 
     /** Repaints the day chips, the departure chips and the money, without rebuilding the screen. */
     void paintBooking() {
+        saveBookDraft();
         Store.Trip t = store.trip(curTrip);
         if (t == null || bkDatesRow == null) return;
         final java.util.LinkedHashMap<String, List<String>> days = bkDays(t);
