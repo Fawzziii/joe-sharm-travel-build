@@ -3075,6 +3075,22 @@ public class MainActivity extends Activity {
     }
 
     String curCode() { return staffUi() ? "EUR" : sp.getString("cur", defaultCur()); }
+    /**
+     * True when the currency the tourist picked has no rate yet, so every price falls back to euro.
+     * USD keeps its own fallback rate, so it is never in this state.
+     */
+    boolean fxStale() {
+        String c = curCode();
+        if ("EUR".equals(c) || "USD".equals(c)) return false;
+        return sp.getFloat("fx_" + c, 0f) <= 0f;
+    }
+    /** The line that says why the price is in euro, in the app's four languages. */
+    String fxNote() {
+        return L4("The daily exchange rate is unavailable, so prices are shown in euro.",
+                "\u041a\u0443\u0440\u0441 \u0432\u0430\u043b\u044e\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d, \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0446\u0435\u043d\u044b \u0432 \u0435\u0432\u0440\u043e.",
+                "Il cambio del giorno non \u00e8 disponibile, quindi i prezzi sono in euro.",
+                "\u0633\u0639\u0631 \u0627\u0644\u0635\u0631\u0641 \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a\u060c \u0641\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0639\u0631\u0648\u0636\u0629 \u0628\u0627\u0644\u064a\u0648\u0631\u0648.");
+    }
     double rateOf(String c) {
         if ("EUR".equals(c)) return 1.0;
         float r = sp.getFloat("fx_" + c, 0f);
@@ -3151,6 +3167,11 @@ public class MainActivity extends Activity {
                 "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u062a\u062a\u0639\u0631\u0636 \u0628\u0627\u0644\u0639\u0645\u0644\u0629 \u0627\u0644\u0644\u064a \u062a\u062e\u062a\u0627\u0631\u0647\u0627."), 11, MUTED, false);
         note.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         c.addView(note, lp(10));
+        if (fxStale()) {
+            TextView fx = tv(fxNote(), 11, CORAL, false);
+            fx.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+            c.addView(fx, lp(4));
+        }
         b.addView(c, lp(10));
     }
 
@@ -4241,6 +4262,7 @@ public class MainActivity extends Activity {
         LinearLayout priceCol = new LinearLayout(this);
         priceCol.setOrientation(LinearLayout.VERTICAL);
         priceCol.addView(tv(money(t.price), 22, NAVY, true));
+        if (fxStale()) priceCol.addView(tv(fxNote(), 11, MUTED, false), lp(2));
         String egpLine = Extras.egpLine(this, t.price);
         if (!egpLine.isEmpty()) priceCol.addView(tv(egpLine, 12, MUTED, true), lp(2));
         priceCol.addView(tv(T("per_person") + " \u00B7 " + T("pay_cash"), 12, MUTED, false), lp(1));
@@ -4407,6 +4429,11 @@ public class MainActivity extends Activity {
                 tv(money(per), 13, MUTED, true)), lp(10));
         pc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                 tv(moneyTimes(per, lastCount), 15, NAVY, true)), lp(8));
+        if (fxStale()) {
+            TextView fx = tv(fxNote(), 11, CORAL, false);
+            fx.setGravity(ga);
+            pc.addView(fx, lp(6));
+        }
         pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
                 tv(money(0), 14, MUTED, true)), lp(8));
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
