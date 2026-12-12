@@ -1,0 +1,29 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Settings file '/home/runner/work/joe-sharm-travel-build/joe-sharm-travel-build/settings.gradle' line: 5
+
+* What went wrong:
+Could not compile settings file '/home/runner/work/joe-sharm-travel-build/joe-sharm-travel-build/settings.gradle'.
+> startup failed:
+  settings file '/home/runner/work/joe-sharm-travel-build/joe-sharm-travel-build/settings.gradle': 5: The pluginManagement {} block must appear before any other statements in the script.
+  
+  For more information on the pluginManagement {} block, please refer to https://docs.gradle.org/8.7/userguide/plugins.html#sec:plugin_management in the Gradle documentation.
+  
+   @ line 5, column 1.
+     pluginManagement { repositories { google(); maven { url centralMirror }; mavenCentral(); gradlePluginPortal() } }
+     ^
+  
+  1 error
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2s
