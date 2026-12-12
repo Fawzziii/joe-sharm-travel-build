@@ -29,6 +29,7 @@ import android.widget.Toast;
 
 import android.content.Intent;
 import android.net.Uri;
+import android.provider.CalendarContract;
 import android.graphics.BitmapFactory;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +62,8 @@ public class MainActivity extends Activity {
     int li;
     String screen = "home";
     String curArticle = "", exploreQuery = "", exploreFilter = "", cmpA = "", cmpB = "";
+    /** 0 = newest review first, 1 = highest rated first. */
+    int reviewSort = 0;
     LinearLayout exploreResults;
     static boolean tripAlertDone = false;
     /** Booking id from a tapped notification: My Bookings opens on it, highlighted. */
@@ -4930,12 +4933,32 @@ public class MainActivity extends Activity {
             b.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f  \u00b7  %d", avg,
                     store.reviewCount(t.id)), 14, CORAL, true), lp(4));
         }
-        List<Store.Review> rs = store.reviews(t.id, admin);
+        List<Store.Review> rs = new ArrayList<Store.Review>(store.reviews(t.id, admin));
+        if (rs.size() > 1) {
+            LinearLayout srt = new LinearLayout(this);
+            final Button bNew = btn(T("rev_newest"), reviewSort == 0 ? NAVY : MUTED);
+            final Button bTop = btn(T("rev_top"), reviewSort == 1 ? NAVY : MUTED);
+            bNew.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { reviewSort = 0; render(); } });
+            bTop.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { reviewSort = 1; render(); } });
+            LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, -2, 1);
+            LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, -2, 1);
+            l2.leftMargin = dp(6);
+            srt.addView(bNew, l1);
+            srt.addView(bTop, l2);
+            b.addView(srt, lp(6));
+        }
+        java.util.Collections.sort(rs, new java.util.Comparator<Store.Review>() {
+            public int compare(Store.Review x, Store.Review y) {
+                if (reviewSort == 1 && x.rating != y.rating) return y.rating - x.rating;
+                return Long.compare(y.ts, x.ts);
+            }
+        });
         if (rs.isEmpty()) b.addView(tv(T("no_reviews"), 13, MUTED, false), lp(6));
         for (final Store.Review r : rs) {
             LinearLayout c = (LinearLayout) card(12);
             c.addView(tv(r.name + "  " + stars(r.rating) + (r.hidden ? "  [" + T("hidden_tag") + "]" : ""),
                     13, INK, true));
+            if (r.ts > 0) c.addView(tv(Dates.ts(r.ts, LN[li]), 11, MUTED, false), lp(2));
             if (!r.comment.isEmpty()) c.addView(tv(r.comment, 13, INK, false), lp(4));
             if (!r.photos.isEmpty()) {
                 LinearLayout ph = new LinearLayout(this);
@@ -5159,6 +5182,38 @@ public class MainActivity extends Activity {
     }
 
     /** Full booking sheet: ticket facts, the cash instalments with time and collector, and who cancelled. */
+    /** Hands the pickup point to whatever maps app the phone has. */
+    void openMaps(String place) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(place))));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://www.google.com/maps/search/?api=1&query=" + Uri.encode(place))));
+            } catch (Exception e2) { toast(T("no_maps")); }
+        }
+    }
+
+    /** Opens the phone's calendar with the trip prefilled; nothing is saved until the user confirms. */
+    void addToCalendar(Store.Booking k) {
+        java.util.Date d = Dates.parse(k.date);
+        if (d == null) { toast(T("no_calendar")); return; }
+        try {
+            long begin = d.getTime();
+            long end = begin + 3L * 60L * 60L * 1000L;
+            java.util.Date e2 = k.endsAt.isEmpty() ? null : Dates.parse(k.endsAt);
+            if (e2 != null && e2.getTime() > begin) end = e2.getTime();
+            Intent i = new Intent(Intent.ACTION_INSERT);
+            i.setData(CalendarContract.Events.CONTENT_URI);
+            i.putExtra(CalendarContract.Events.TITLE, k.title);
+            i.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, begin);
+            i.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end);
+            i.putExtra(CalendarContract.Events.EVENT_LOCATION, k.pickup);
+            i.putExtra(CalendarContract.Events.DESCRIPTION, k.code);
+            startActivity(i);
+        } catch (Exception e) { toast(T("no_calendar")); }
+    }
+
     void bookingDetailSheet(final Store.Booking k) {
         Store.User u = store.session();
         final boolean live = "confirmed".equals(k.status);
@@ -5196,6 +5251,16 @@ public class MainActivity extends Activity {
         if (!k.date.isEmpty()) kv(trip, T("date_lbl"), Dates.fmt(k.date, LN[li]), INK);
         kv(trip, seatsWord(k.seats), String.valueOf(k.seats), INK);
         if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
+        if (!k.pickup.isEmpty()) {
+            Button dm = btn(T("directions"), TEAL);
+            dm.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMaps(k.pickup); } });
+            trip.addView(dm, lp(6));
+        }
+        if (live && !k.date.isEmpty()) {
+            Button ac = btn(T("add_calendar"), NAVY);
+            ac.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addToCalendar(k); } });
+            trip.addView(ac, lp(6));
+        }
 
         LinearLayout who = section(f, T("sec_tourist"));
         kv(who, T("name_lbl"), k.name, INK);

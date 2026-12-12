@@ -382,6 +382,12 @@ public class Strings {
         P("photo_max", "3 photos maximum", "Не больше 3 фото", "Massimo 3 foto", "3 صور بحد أقصى");
         P("send", "Send", "Отправить", "Invia", "إرسال");
         P("review_ok", "Thanks for your review", "Спасибо за отзыв", "Grazie per la recensione", "شكراً على تقييمك");
+        P("rev_newest", "Newest", "Сначала новые", "Piu recenti", "الأحدث");
+        P("rev_top", "Highest rated", "Сначала высокие", "Piu votate", "الأعلى تقييمًا");
+        P("directions", "Directions", "Маршрут", "Indicazioni", "الاتجاهات على الخريطة");
+        P("add_calendar", "Add to calendar", "В календарь", "Aggiungi al calendario", "أضف للتقويم");
+        P("no_maps", "No maps app on this phone", "Нет приложения карт", "Nessuna app di mappe", "مفيش تطبيق خرائط على الموبايل");
+        P("no_calendar", "Could not open the calendar", "Не удалось открыть календарь", "Impossibile aprire il calendario", "مش قادر أفتح التقويم");
         P("hide", "Hide", "Скрыть", "Nascondi", "إخفاء");
         P("home_hello", "Welcome to Joe Sharm Travel", "Добро пожаловать в Joe Sharm Travel", "Benvenuto in Joe Sharm Travel", "أهلاً بيك في جو شرم ترافل");
         P("no_bookings_sub", "Your booked trips will appear here.", "Здесь появятся ваши брони.", "Le tue prenotazioni appariranno qui.", "حجوزاتك هتظهر هنا.");
