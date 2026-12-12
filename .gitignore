@@ -1,8 +1,30 @@
 .gradle/
-build/
+**/build/
 local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Environment and signing material
+.env
+.env.*
 *.jks
 *.keystore
 *.b64
 *.pass
-.idea/
+*.pem
+*.p12
+*.pfx
+*.key
+*service-account*.json
+
+# Generated builds and test evidence
+*.apk
+*.aab
+*.log
+/evidence/
+/diag/
+/out-*/
+/vis-out*/
+/release-evidence.zip
+/gofile-upload.json
