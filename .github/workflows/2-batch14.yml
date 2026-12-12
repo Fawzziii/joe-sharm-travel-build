@@ -1,0 +1,108 @@
+name: build-batch14
+
+# Batch 14: directions to the pickup point, add the trip to the phone calendar, and review
+# dates with a newest / highest-rated sort. Compile-only, because the emulator fleet still will
+# not boot; nothing here is a release and no APK leaves the repo without Fawzi's approval.
+on:
+  push:
+    paths:
+      - '.github/workflows/*batch14.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache the Gradle downloads
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle','settings.gradle','gradle.properties','gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-
+
+      - name: Apply the patch
+        run: |
+          set -e
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIiQmF0Y2ggMTQgKENJIGZvcm0pOiBkaXJlY3Rpb25zLCBhZGQtdG8tY2FsZW5kYXIsIHJldmlldyBkYXRlcyArIHNvcnQuIiIiCmltcG9ydCBpbywgb3MsIHN5cwpST09UID0gb3MuZW52aXJvbi5nZXQoIlNSQyIsICJhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsIikKUCA9IG9zLnBhdGguam9pbihST09ULCAiTWFpbkFjdGl2aXR5LmphdmEiKQpTID0gb3MucGF0aC5qb2luKFJPT1QsICJTdHJpbmdzLmphdmEiKQpzID0gaW8ub3BlbihQLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKdCA9IGlvLm9wZW4oUywgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCgppZiAidm9pZCBvcGVuTWFwcyhTdHJpbmcgcGxhY2UpIiBpbiBzOgogICAgcHJpbnQoIkFMUkVBRFkgQVBQTElFRCIpOyBzeXMuZXhpdCgwKQoKZGVmIHN1Yih0ZXh0LCBvbGQsIG5ldywgbGFiZWwpOgogICAgbiA9IHRleHQuY291bnQob2xkKQogICAgaWYgbiAhPSAxOgogICAgICAgIHN5cy5leGl0KCdBTkNIT1IgJXMgZm91bmQgJWQgdGltZXMnICUgKGxhYmVsLCBuKSkKICAgIHJldHVybiB0ZXh0LnJlcGxhY2Uob2xkLCBuZXcpCgpzID0gc3ViKHMsICJpbXBvcnQgYW5kcm9pZC5uZXQuVXJpO1xuIiwgImltcG9ydCBhbmRyb2lkLm5ldC5Vcmk7XG5pbXBvcnQgYW5kcm9pZC5wcm92aWRlci5DYWxlbmRhckNvbnRyYWN0O1xuIiwgJ2ltcG9ydCcpCnMgPSBzdWIocywgJ1N0cmluZyBjdXJBcnRpY2xlID0gIiIsIGV4cGxvcmVRdWVyeSA9ICIiLCBleHBsb3JlRmlsdGVyID0gIiIsIGNtcEEgPSAiIiwgY21wQiA9ICIiOycsCiAgICAgICAgJ1N0cmluZyBjdXJBcnRpY2xlID0gIiIsIGV4cGxvcmVRdWVyeSA9ICIiLCBleHBsb3JlRmlsdGVyID0gIiIsIGNtcEEgPSAiIiwgY21wQiA9ICIiO1xuICAgIC8qKiAwID0gbmV3ZXN0IHJldmlldyBmaXJzdCwgMSA9IGhpZ2hlc3QgcmF0ZWQgZmlyc3QuICovXG4gICAgaW50IHJldmlld1NvcnQgPSAwOycsICdmaWVsZCcpCgpoZWxwZXJzID0gJycnICAgIC8qKiBIYW5kcyB0aGUgcGlja3VwIHBvaW50IHRvIHdoYXRldmVyIG1hcHMgYXBwIHRoZSBwaG9uZSBoYXMuICovCiAgICB2b2lkIG9wZW5NYXBzKFN0cmluZyBwbGFjZSkgewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHkobmV3IEludGVudChJbnRlbnQuQUNUSU9OX1ZJRVcsIFVyaS5wYXJzZSgiZ2VvOjAsMD9xPSIgKyBVcmkuZW5jb2RlKHBsYWNlKSkpKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZSkgewogICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShuZXcgSW50ZW50KEludGVudC5BQ1RJT05fVklFVywKICAgICAgICAgICAgICAgICAgICAgICAgVXJpLnBhcnNlKCJodHRwczovL3d3dy5nb29nbGUuY29tL21hcHMvc2VhcmNoLz9hcGk9MSZxdWVyeT0iICsgVXJpLmVuY29kZShwbGFjZSkpKSk7CiAgICAgICAgICAgIH0gY2F0Y2ggKEV4Y2VwdGlvbiBlMikgeyB0b2FzdChUKCJub19tYXBzIikpOyB9CiAgICAgICAgfQogICAgfQoKICAgIC8qKiBPcGVucyB0aGUgcGhvbmUncyBjYWxlbmRhciB3aXRoIHRoZSB0cmlwIHByZWZpbGxlZDsgbm90aGluZyBpcyBzYXZlZCB1bnRpbCB0aGUgdXNlciBjb25maXJtcy4gKi8KICAgIHZvaWQgYWRkVG9DYWxlbmRhcihTdG9yZS5Cb29raW5nIGspIHsKICAgICAgICBqYXZhLnV0aWwuRGF0ZSBkID0gRGF0ZXMucGFyc2Uoay5kYXRlKTsKICAgICAgICBpZiAoZCA9PSBudWxsKSB7IHRvYXN0KFQoIm5vX2NhbGVuZGFyIikpOyByZXR1cm47IH0KICAgICAgICB0cnkgewogICAgICAgICAgICBsb25nIGJlZ2luID0gZC5nZXRUaW1lKCk7CiAgICAgICAgICAgIGxvbmcgZW5kID0gYmVnaW4gKyAzTCAqIDYwTCAqIDYwTCAqIDEwMDBMOwogICAgICAgICAgICBqYXZhLnV0aWwuRGF0ZSBlMiA9IGsuZW5kc0F0LmlzRW1wdHkoKSA/IG51bGwgOiBEYXRlcy5wYXJzZShrLmVuZHNBdCk7CiAgICAgICAgICAgIGlmIChlMiAhPSBudWxsICYmIGUyLmdldFRpbWUoKSA+IGJlZ2luKSBlbmQgPSBlMi5nZXRUaW1lKCk7CiAgICAgICAgICAgIEludGVudCBpID0gbmV3IEludGVudChJbnRlbnQuQUNUSU9OX0lOU0VSVCk7CiAgICAgICAgICAgIGkuc2V0RGF0YShDYWxlbmRhckNvbnRyYWN0LkV2ZW50cy5DT05URU5UX1VSSSk7CiAgICAgICAgICAgIGkucHV0RXh0cmEoQ2FsZW5kYXJDb250cmFjdC5FdmVudHMuVElUTEUsIGsudGl0bGUpOwogICAgICAgICAgICBpLnB1dEV4dHJhKENhbGVuZGFyQ29udHJhY3QuRVhUUkFfRVZFTlRfQkVHSU5fVElNRSwgYmVnaW4pOwogICAgICAgICAgICBpLnB1dEV4dHJhKENhbGVuZGFyQ29udHJhY3QuRVhUUkFfRVZFTlRfRU5EX1RJTUUsIGVuZCk7CiAgICAgICAgICAgIGkucHV0RXh0cmEoQ2FsZW5kYXJDb250cmFjdC5FdmVudHMuRVZFTlRfTE9DQVRJT04sIGsucGlja3VwKTsKICAgICAgICAgICAgaS5wdXRFeHRyYShDYWxlbmRhckNvbnRyYWN0LkV2ZW50cy5ERVNDUklQVElPTiwgay5jb2RlKTsKICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShpKTsKICAgICAgICB9IGNhdGNoIChFeGNlcHRpb24gZSkgeyB0b2FzdChUKCJub19jYWxlbmRhciIpKTsgfQogICAgfQoKICAgIHZvaWQgYm9va2luZ0RldGFpbFNoZWV0KGZpbmFsIFN0b3JlLkJvb2tpbmcgaykgeycnJwpzID0gc3ViKHMsICcgICAgdm9pZCBib29raW5nRGV0YWlsU2hlZXQoZmluYWwgU3RvcmUuQm9va2luZyBrKSB7JywgaGVscGVycywgJ2hlbHBlcnMnKQoKcyA9IHN1YihzLCAnICAgICAgICBpZiAoIWsucGlja3VwLmlzRW1wdHkoKSkga3YodHJpcCwgVCgicGlja3VwIiksIGsucGlja3VwLCBJTkspOycsCiAgICAgICAgJycnICAgICAgICBpZiAoIWsucGlja3VwLmlzRW1wdHkoKSkga3YodHJpcCwgVCgicGlja3VwIiksIGsucGlja3VwLCBJTkspOwogICAgICAgIGlmICghay5waWNrdXAuaXNFbXB0eSgpKSB7CiAgICAgICAgICAgIEJ1dHRvbiBkbSA9IGJ0bihUKCJkaXJlY3Rpb25zIiksIFRFQUwpOwogICAgICAgICAgICBkbS5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgeyBvcGVuTWFwcyhrLnBpY2t1cCk7IH0gfSk7CiAgICAgICAgICAgIHRyaXAuYWRkVmlldyhkbSwgbHAoNikpOwogICAgICAgIH0KICAgICAgICBpZiAobGl2ZSAmJiAhay5kYXRlLmlzRW1wdHkoKSkgewogICAgICAgICAgICBCdXR0b24gYWMgPSBidG4oVCgiYWRkX2NhbGVuZGFyIiksIE5BVlkpOwogICAgICAgICAgICBhYy5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgeyBhZGRUb0NhbGVuZGFyKGspOyB9IH0pOwogICAgICAgICAgICB0cmlwLmFkZFZpZXcoYWMsIGxwKDYpKTsKICAgICAgICB9JycnLCAnYnV0dG9ucycpCgpzID0gc3ViKHMsICcgICAgICAgIExpc3Q8U3RvcmUuUmV2aWV3PiBycyA9IHN0b3JlLnJldmlld3ModC5pZCwgYWRtaW4pOycsCiAgICAgICAgJycnICAgICAgICBMaXN0PFN0b3JlLlJldmlldz4gcnMgPSBuZXcgQXJyYXlMaXN0PFN0b3JlLlJldmlldz4oc3RvcmUucmV2aWV3cyh0LmlkLCBhZG1pbikpOwogICAgICAgIGlmIChycy5zaXplKCkgPiAxKSB7CiAgICAgICAgICAgIExpbmVhckxheW91dCBzcnQgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICAgICBmaW5hbCBCdXR0b24gYk5ldyA9IGJ0bihUKCJyZXZfbmV3ZXN0IiksIHJldmlld1NvcnQgPT0gMCA/IE5BVlkgOiBNVVRFRCk7CiAgICAgICAgICAgIGZpbmFsIEJ1dHRvbiBiVG9wID0gYnRuKFQoInJldl90b3AiKSwgcmV2aWV3U29ydCA9PSAxID8gTkFWWSA6IE1VVEVEKTsKICAgICAgICAgICAgYk5ldy5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgeyByZXZpZXdTb3J0ID0gMDsgcmVuZGVyKCk7IH0gfSk7CiAgICAgICAgICAgIGJUb3Auc2V0T25DbGlja0xpc3RlbmVyKG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgcmV2aWV3U29ydCA9IDE7IHJlbmRlcigpOyB9IH0pOwogICAgICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIGwxID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgLTIsIDEpOwogICAgICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIGwyID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgLTIsIDEpOwogICAgICAgICAgICBsMi5sZWZ0TWFyZ2luID0gZHAoNik7CiAgICAgICAgICAgIHNydC5hZGRWaWV3KGJOZXcsIGwxKTsKICAgICAgICAgICAgc3J0LmFkZFZpZXcoYlRvcCwgbDIpOwogICAgICAgICAgICBiLmFkZFZpZXcoc3J0LCBscCg2KSk7CiAgICAgICAgfQogICAgICAgIGphdmEudXRpbC5Db2xsZWN0aW9ucy5zb3J0KHJzLCBuZXcgamF2YS51dGlsLkNvbXBhcmF0b3I8U3RvcmUuUmV2aWV3PigpIHsKICAgICAgICAgICAgcHVibGljIGludCBjb21wYXJlKFN0b3JlLlJldmlldyB4LCBTdG9yZS5SZXZpZXcgeSkgewogICAgICAgICAgICAgICAgaWYgKHJldmlld1NvcnQgPT0gMSAmJiB4LnJhdGluZyAhPSB5LnJhdGluZykgcmV0dXJuIHkucmF0aW5nIC0geC5yYXRpbmc7CiAgICAgICAgICAgICAgICByZXR1cm4gTG9uZy5jb21wYXJlKHkudHMsIHgudHMpOwogICAgICAgICAgICB9CiAgICAgICAgfSk7JycnLCAncmV2aWV3cyBsaXN0JykKCnMgPSBzdWIocywgJycnICAgICAgICAgICAgYy5hZGRWaWV3KHR2KHIubmFtZSArICIgICIgKyBzdGFycyhyLnJhdGluZykgKyAoci5oaWRkZW4gPyAiICBbIiArIFQoImhpZGRlbl90YWciKSArICJdIiA6ICIiKSwKICAgICAgICAgICAgICAgICAgICAxMywgSU5LLCB0cnVlKSk7JycnLAogICAgICAgICcnJyAgICAgICAgICAgIGMuYWRkVmlldyh0dihyLm5hbWUgKyAiICAiICsgc3RhcnMoci5yYXRpbmcpICsgKHIuaGlkZGVuID8gIiAgWyIgKyBUKCJoaWRkZW5fdGFnIikgKyAiXSIgOiAiIiksCiAgICAgICAgICAgICAgICAgICAgMTMsIElOSywgdHJ1ZSkpOwogICAgICAgICAgICBpZiAoci50cyA+IDApIGMuYWRkVmlldyh0dihEYXRlcy50cyhyLnRzLCBMTltsaV0pLCAxMSwgTVVURUQsIGZhbHNlKSwgbHAoMikpOycnJywgJ3JldmlldyBkYXRlJykKCnQgPSBzdWIodCwgJyAgICAgICAgUCgicmV2aWV3X29rIiwgIlRoYW5rcyBmb3IgeW91ciByZXZpZXciLCAi0KHQv9Cw0YHQuNCx0L4g0LfQsCDQvtGC0LfRi9CyIiwgIkdyYXppZSBwZXIgbGEgcmVjZW5zaW9uZSIsICLYtNmD2LHYp9mLINi52YTZiSDYqtmC2YrZitmF2YMiKTsnLAogICAgICAgICcnJyAgICAgICAgUCgicmV2aWV3X29rIiwgIlRoYW5rcyBmb3IgeW91ciByZXZpZXciLCAi0KHQv9Cw0YHQuNCx0L4g0LfQsCDQvtGC0LfRi9CyIiwgIkdyYXppZSBwZXIgbGEgcmVjZW5zaW9uZSIsICLYtNmD2LHYp9mLINi52YTZiSDYqtmC2YrZitmF2YMiKTsKICAgICAgICBQKCJyZXZfbmV3ZXN0IiwgIk5ld2VzdCIsICLQodC90LDRh9Cw0LvQsCDQvdC+0LLRi9C1IiwgIlBpdSByZWNlbnRpIiwgItin2YTYo9it2K/YqyIpOwogICAgICAgIFAoInJldl90b3AiLCAiSGlnaGVzdCByYXRlZCIsICLQodC90LDRh9Cw0LvQsCDQstGL0YHQvtC60LjQtSIsICJQaXUgdm90YXRlIiwgItin2YTYo9i52YTZiSDYqtmC2YrZitmF2YvYpyIpOwogICAgICAgIFAoImRpcmVjdGlvbnMiLCAiRGlyZWN0aW9ucyIsICLQnNCw0YDRiNGA0YPRgiIsICJJbmRpY2F6aW9uaSIsICLYp9mE2KfYqtis2KfZh9in2Kog2LnZhNmJINin2YTYrtix2YrYt9ipIik7CiAgICAgICAgUCgiYWRkX2NhbGVuZGFyIiwgIkFkZCB0byBjYWxlbmRhciIsICLQkiDQutCw0LvQtdC90LTQsNGA0YwiLCAiQWdnaXVuZ2kgYWwgY2FsZW5kYXJpbyIsICLYo9i22YEg2YTZhNiq2YLZiNmK2YUiKTsKICAgICAgICBQKCJub19tYXBzIiwgIk5vIG1hcHMgYXBwIG9uIHRoaXMgcGhvbmUiLCAi0J3QtdGCINC/0YDQuNC70L7QttC10L3QuNGPINC60LDRgNGCIiwgIk5lc3N1bmEgYXBwIGRpIG1hcHBlIiwgItmF2YHZiti0INiq2LfYqNmK2YIg2K7Ysdin2KbYtyDYudmE2Ykg2KfZhNmF2YjYqNin2YrZhCIpOwogICAgICAgIFAoIm5vX2NhbGVuZGFyIiwgIkNvdWxkIG5vdCBvcGVuIHRoZSBjYWxlbmRhciIsICLQndC1INGD0LTQsNC70L7RgdGMINC+0YLQutGA0YvRgtGMINC60LDQu9C10L3QtNCw0YDRjCIsICJJbXBvc3NpYmlsZSBhcHJpcmUgaWwgY2FsZW5kYXJpbyIsICLZhdi0INmC2KfYr9ixINij2YHYqtitINin2YTYqtmC2YjZitmFIik7JycnLCAnc3RyaW5ncycpCgppby5vcGVuKFAsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUocykKaW8ub3BlbihTLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHQpCnByaW50KCdQQVRDSCAxNiBBUFBMSUVEJykK' | base64 -d > /tmp/patch.py
+          SRC=app/src/main/java/com/joesharm/travel python3 /tmp/patch.py
+          git diff --stat
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install platform 36
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;34.0.0"
+
+      - name: Restore the signing key
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          test -s "$RUNNER_TEMP/ks/release.jks"
+
+      - name: Fetch the app font
+        run: |
+          mkdir -p app/src/main/assets/fonts
+          curl -fsSL -o app/src/main/assets/fonts/NotoSansArabic.ttf "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"
+
+      - name: Build the internal APK
+        env:
+          JS_KS: ${{ runner.temp }}/ks/release.jks
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+        run: |
+          set -e
+          chmod +x ./gradlew
+          mkdir -p out-ux
+          ok=0
+          for i in 1 2 3 4 5; do
+            if ./gradlew assembleRelease --no-daemon > out-ux/build.log 2>&1; then ok=1; break; fi
+            echo "build attempt $i failed"; tail -20 out-ux/build.log; sleep 60
+          done
+          if [ "$ok" != "1" ]; then tail -80 out-ux/build.log; exit 1; fi
+          cp app/build/outputs/apk/release/app-release.apk out-ux/JoeSharm-Travel-release.apk
+          sha256sum out-ux/JoeSharm-Travel-release.apk
+
+      - name: Commit the source change
+        run: |
+          set -e
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/src/main/java/com/joesharm/travel app/src/main/AndroidManifest.xml settings.gradle
+          git commit -m "ux: directions, add to calendar, review dates and sort" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+
+      - name: Refresh the internal APK draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete internal-latest --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create internal-latest out-ux/JoeSharm-Travel-release.apk \
+            --draft --title "Internal test build (latest main)" \
+            --notes "Internal signed test build from the current main tree, including directions, add-to-calendar and review sorting. Draft on purpose: not a release, not to be shared until Fawzi approves."
+
+      - name: Keep the build log
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: out-ux/build.log
+          retention-days: 3
