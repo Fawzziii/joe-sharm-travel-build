@@ -1,14 +1,14 @@
 == uname
 Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
 == kvm
-crw-rw---- 1 root kvm 10, 232 Dec 12 10:59 /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 12 15:19 /dev/kvm
 == cpu flags
 svm
 == nproc
 4
 == mem
                total        used        free      shared  buff/cache   available
-Mem:           15983        1279       13120          45        1928       14703
+Mem:           15983        1064       13326          44        1937       14918
 Swap:           3071           0        3071
 == disk
 Filesystem      Size  Used Avail Use% Mounted on
@@ -16,50 +16,50 @@ Filesystem      Size  Used Avail Use% Mounted on
 == kvm group
 uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),112(docker),999(systemd-journal)
 kvm:x:991:
-crw-rw-rw- 1 root kvm 10, 232 Dec 12 10:59 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 12 15:20 /dev/kvm
 == adb devices
 List of devices attached
 emulator-5554	offline
 
 == avd dir
 total 24
-drwxr-xr-x 4 runner runner 4096 Dec 12 11:01 .
-drwxr-xr-x 3 runner runner 4096 Dec 12 11:01 ..
-drwxr-xr-x 4 runner runner 4096 Dec 12 11:05 diag34.avd
--rw-r--r-- 1 runner runner   83 Dec 12 11:01 diag34.ini
-drwxr-xr-x 4 runner runner 4096 Dec 12 11:01 test.avd
--rw-r--r-- 1 runner runner   81 Dec 12 11:00 test.ini
+drwxr-xr-x 4 runner runner 4096 Dec 12 15:21 .
+drwxr-xr-x 3 runner runner 4096 Dec 12 15:21 ..
+drwxr-xr-x 4 runner runner 4096 Dec 12 15:25 diag34.avd
+-rw-r--r-- 1 runner runner   83 Dec 12 15:21 diag34.ini
+drwxr-xr-x 4 runner runner 4096 Dec 12 15:21 test.avd
+-rw-r--r-- 1 runner runner   81 Dec 12 15:21 test.ini
 == dmesg tail
-[    5.160393] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
-[    5.189454] mana 7870:00:00.0 mana_0: Port: 1 Link DOWN
-[    5.596714] mana 7870:00:00.0 ens1: Configured vPort 0 PD 18 DB 16
-[    5.603046] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
-[    5.603718] hv_netvsc f8615163-0000-1000-2000-7ced8d085e97 eth0: Data path switched to VF: ens1
-[    5.603963] mana 7870:00:00.0 mana_0: Port: 1 Link ACTIVE
-[    6.160492] EXT4-fs (nvme0n1p1): resizing filesystem from 19370235 to 39031035 blocks
-[    7.090763] EXT4-fs (nvme0n1p1): resized filesystem to 39031035
-[    7.134670] ephemeral0: Can't lookup blockdev
-[    7.181876] systemd-fstab-generator[852]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
-[    7.730706] ephemeral0: Can't lookup blockdev
-[    7.849168] kauditd_printk_skb: 175 callbacks suppressed
-[    7.849173] audit: type=1400 audit(1797073156.412:186): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/journal/socket" pid=1105 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
-[    7.849226] audit: type=1400 audit(1797073156.412:187): apparmor="DENIED" operation="capable" class="cap" profile="systemd-detect-virt" pid=1105 comm="systemd-detect-" capability=38  capname="perfmon"
-[    7.851384] audit: type=1400 audit(1797073156.414:188): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/notify" pid=1105 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
-[    7.901111] audit: type=1400 audit(1797073156.464:189): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=995 comm="apparmor_parser"
-[    7.985616] block nvme0n1: No UUID available providing old NGUID
-[    8.106925] loop0: detected capacity change from 0 to 8
-[    8.111927] NET: Registered PF_QIPCRTR protocol family
-[    8.275861] audit: type=1400 audit(1797073156.838:190): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1290 comm="apparmor_parser"
-[    8.476245] Adding 3145724k swap on /swapfile.  Priority:-1 extents:36 across:155107328k SS
-[    8.576959] audit: type=1400 audit(1797073157.139:191): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1425 comm="apparmor_parser"
-[    8.765139] Initializing XFRM netlink socket
-[    8.776747] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
-[    8.899017] systemd-fstab-generator[1679]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
-[    9.568756] systemd-fstab-generator[1870]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
-[    9.767528] systemd-fstab-generator[1940]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
-[   49.097561] hv_balloon: Max. dynamic memory size: 16384 MB
-[   87.196685] kvm: kvm [2646]: vcpu0, guest rIP: 0xffffffff8ac03a51 Unhandled WRMSR(0xc0010007) = 0xffff
-[  124.077736] kvm: kvm [3141]: vcpu0, guest rIP: 0xffffffff82803a51 Unhandled WRMSR(0xc0010007) = 0xffff
+[    5.686897] hv_netvsc 002248b7-c72d-0022-48b7-c72d002248b7 eth0: Data path switched from VF: enP16792s1
+[    5.713861] mlx5_core 4198:00:02.0 mlx5_0: Port: 1 Link DOWN
+[    6.317007] mlx5_core 4198:00:02.0 enP16792s1: Link up
+[    6.335063] hv_netvsc 002248b7-c72d-0022-48b7-c72d002248b7 eth0: Data path switched to VF: enP16792s1
+[    6.335335] mlx5_core 4198:00:02.0 mlx5_0: Port: 1 Link ACTIVE
+[    8.215311] EXT4-fs (nvme0n1p1): resizing filesystem from 19370235 to 39031035 blocks
+[    9.449261] EXT4-fs (nvme0n1p1): resized filesystem to 39031035
+[    9.509536] ephemeral0: Can't lookup blockdev
+[    9.552653] systemd-fstab-generator[862]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   10.196834] ephemeral0: Can't lookup blockdev
+[   10.390586] kauditd_printk_skb: 175 callbacks suppressed
+[   10.390590] audit: type=1400 audit(1797088776.661:186): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/journal/socket" pid=1123 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[   10.390596] audit: type=1400 audit(1797088776.661:187): apparmor="DENIED" operation="capable" class="cap" profile="systemd-detect-virt" pid=1123 comm="systemd-detect-" capability=38  capname="perfmon"
+[   10.390599] audit: type=1400 audit(1797088776.661:188): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/notify" pid=1123 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[   10.468693] audit: type=1400 audit(1797088776.740:189): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=1084 comm="apparmor_parser"
+[   10.503736] block nvme0n1: No UUID available providing old NGUID
+[   10.584016] NET: Registered PF_QIPCRTR protocol family
+[   10.703240] loop0: detected capacity change from 0 to 8
+[   10.962291] audit: type=1400 audit(1797088777.233:190): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1294 comm="apparmor_parser"
+[   11.385167] Adding 3145724k swap on /swapfile.  Priority:-1 extents:36 across:155107328k SS
+[   11.400756] audit: type=1400 audit(1797088777.672:191): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1419 comm="apparmor_parser"
+[   11.637709] Initializing XFRM netlink socket
+[   11.652055] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   11.764164] systemd-fstab-generator[1644]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   12.715805] systemd-fstab-generator[1883]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   12.959233] systemd-fstab-generator[1948]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   15.538361] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[   48.899159] hv_balloon: Max. dynamic memory size: 16384 MB
+[  100.122225] kvm: kvm [2654]: vcpu0, guest rIP: 0xffffffffb5803a51 Unhandled WRMSR(0xc0010007) = 0xffff
+[  140.952443] kvm: kvm [3145]: vcpu0, guest rIP: 0xffffffffa0c03a51 Unhandled WRMSR(0xc0010007) = 0xffff
 == disk
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       145G   66G   79G  46% /
