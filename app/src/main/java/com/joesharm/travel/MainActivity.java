@@ -187,7 +187,7 @@ public class MainActivity extends Activity {
     /** The date and the head count in the order that reads naturally for this direction. */
     String whenLine(Store.Booking k) {
         String when = Dates.fmt(k.date, LN[li]);
-        String seats = k.seats + " " + seatsWord(k.seats);
+        String seats = seatCount(k.seats);
         return rtl() ? seats + "  \u00B7  " + when : when + "  \u00B7  " + seats;
     }
     /** 1 booking, 2 bookings, with the right form in each language. */
@@ -197,6 +197,8 @@ public class MainActivity extends Activity {
         if (li == 3) return n == 1 ? "\u062d\u062c\u0632" : "\u062d\u062c\u0648\u0632\u0627\u062a";
         return n == 1 ? "booking" : "bookings";
     }
+    String seatCount(int seats) { return LocalizedLabels.seatCount(seats, seatsWord(seats), rtl()); }
+
     String seatsWord(int n) {
         if (li == 1) return n == 1 ? "\u043c\u0435\u0441\u0442\u043e" : "\u043c\u0435\u0441\u0442";
         if (li == 2) return n == 1 ? "posto" : "posti";
@@ -3070,13 +3072,15 @@ public class MainActivity extends Activity {
     /** Horizontal list card: photo on one side, name, rating and price on the other. */
     View tripCardH(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
-        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout summary = new LinearLayout(this);
+        summary.setGravity(Gravity.CENTER_VERTICAL);
         c.setPadding(dp(8), dp(8), dp(8), dp(8));
         c.setBackground(glassBg(22));
         c.setElevation(dp(1));
         FrameLayout ph = photo(t.photos().get(0), 84, 16, false);
         Extras.seatsBadge(this, ph, t);
-        c.addView(ph, new LinearLayout.LayoutParams(dp(84), dp(84)));
+        summary.addView(ph, new LinearLayout.LayoutParams(dp(84), dp(84)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(10), 0, dp(2), 0);
@@ -3089,32 +3093,14 @@ public class MainActivity extends Activity {
         ty.setGravity(ga); ty.setMaxLines(2);
         col.addView(ty, lp(4));
         String rt = ratingText(t);
-        c.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        LinearLayout side = new LinearLayout(this);
-        side.setOrientation(LinearLayout.VERTICAL);
-        int oa = rtl() ? Gravity.LEFT : Gravity.RIGHT;
-        side.setGravity(oa);
-        side.setPadding(0, 0, dp(2), 0);
-        TextView dl = tv(L4("Details", "\u0414\u0435\u0442\u0430\u043b\u0438", "Dettagli", "\u062a\u0641\u0627\u0635\u064a\u0644"), 12, GOLDTX, true);
-        dl.setPaintFlags(dl.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
-        dl.setPadding(dp(6), dp(6), dp(6), dp(6));
-        dl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { curTrip = t.id; screen = "trip"; render(); } });
-        side.addView(dl, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout prRow = new LinearLayout(this);
-        prRow.setOrientation(LinearLayout.HORIZONTAL);
-        prRow.setGravity(Gravity.CENTER_VERTICAL | oa);
-        TextView pr = tv(cardMoney(t.price), 14, NAVY, true);
-        prRow.addView(pr, new LinearLayout.LayoutParams(-2, -2));
-        if (!rt.isEmpty()) {
-            TextView st = tv("\u2605 " + rt, 12, GOLDTX, true);
-            LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-2, -2);
-            stp.leftMargin = dp(6);
-            prRow.addView(st, stp);
-        }
-        side.addView(prRow, lp(6));
-        c.addView(side, new LinearLayout.LayoutParams(-2, -2));
-        if (rtl()) mirrorRow(c);
-        tap(c, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
+        summary.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (!rt.isEmpty()) col.addView(tv("\u2605 " + rt, 12, GOLDTX, true), lp(3));
+        if (rtl()) mirrorRow(summary);
+        c.addView(summary, lp(0));
+        TextView price = tv(cardMoney(t.price), 14, NAVY, true);
+        price.setGravity(ga);
+        c.addView(price, lp(5));
+        tap(c, () -> { curTrip = t.id; screen = "trip"; render(); });
         return c;
     }
 
@@ -3184,11 +3170,12 @@ public class MainActivity extends Activity {
         if (r <= 0) { c = "EUR"; r = 1.0; }
         return nd(String.format(java.util.Locale.US, "%,d", Math.round(eur * r))) + " " + curName(c);
     }
-    String cardMoney(long eur) {
+    String cardMoney(long eur) { return cardMoneyTimes(eur, 1); }
+    String cardMoneyTimes(long eur, int seats) {
         String c = curCode();
         double r = rateOf(c);
         if (r <= 0) { c = "EUR"; r = 1.0; }
-        return LocalizedLabels.priceWithCode(Math.round(eur * r), c, rtl());
+        return LocalizedLabels.priceWithCode(Math.round(eur * r) * Math.max(1, seats), c, rtl());
     }
     /** The per-person price rounded once in the viewer currency, then multiplied by the people. */
     String moneyTimes(long eur, int n) {
@@ -3383,13 +3370,6 @@ public class MainActivity extends Activity {
         int w = rowCardW();
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
-        TextView price = tv(cardMoney(t.price), 11, NAVY, true);
-        price.setBackground(round(Color.WHITE, 12));
-        price.setPadding(dp(9), dp(4), dp(9), dp(4));
-        price.setElevation(dp(2));
-        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
-        pp.bottomMargin = dp(8); pp.leftMargin = dp(8); pp.rightMargin = dp(8);
-        ph.addView(price, pp);
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 14, INK, true);
@@ -3399,6 +3379,11 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(w, -2);
         nl.topMargin = dp(8);
         c.addView(nm, nl);
+        TextView price = tv(cardMoney(t.price), 12, NAVY, true);
+        price.setGravity(ga);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(w, -2);
+        pp.topMargin = dp(3);
+        c.addView(price, pp);
         String rt = ratingText(t);
         TextView meta = tv(T(t.durKey) + (rt.isEmpty() ? "" : "  \u00b7  \u2605 " + rt), 12, MUTED, false);
         meta.setMaxLines(1); meta.setGravity(ga);
@@ -4582,18 +4567,18 @@ public class MainActivity extends Activity {
         pc.addView(pl);
         long per = t == null ? 0 : t.price;
         pc.addView(kvRow(L4("Price per person", "\u0426\u0435\u043d\u0430 \u0437\u0430 \u0447\u0435\u043b\u043e\u0432\u0435\u043a\u0430", "Prezzo a persona", "\u0633\u0639\u0631 \u0627\u0644\u0641\u0631\u062f"),
-                tv(money(per), 13, MUTED, true)), lp(10));
+                tv(cardMoney(per), 13, MUTED, true)), lp(10));
         pc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
-                tv(moneyTimes(per, lastCount), 15, NAVY, true)), lp(8));
+                tv(cardMoneyTimes(per, lastCount), 15, NAVY, true)), lp(8));
         if (fxStale()) {
             TextView fx = tv(fxNote(), 11, CORAL, false);
             fx.setGravity(ga);
             pc.addView(fx, lp(6));
         }
         pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
-                tv(money(0), 14, MUTED, true)), lp(8));
+                tv(cardMoney(0), 14, MUTED, true)), lp(8));
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
-                tv(moneyTimes(per, lastCount), 14, TEAL, true)), lp(6));
+                tv(cardMoneyTimes(per, lastCount), 14, TEAL, true)), lp(6));
         TextView note = tv(L4("Cash is paid to the guide by QR. The full amount is due before the trip ends.",
                 "\u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u043f\u043e QR. \u0412\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
                 "Si paga in contanti alla guida con QR. L'intero importo entro la fine del viaggio.",
@@ -4759,7 +4744,7 @@ public class MainActivity extends Activity {
         pl.setGravity(ga);
         pc.addView(pl);
         pc.addView(kvRow(T("per_person"), tv(cardMoney(t.price), 14, NAVY, true)), lp(10));
-        if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(money(t.childPrice), 14, NAVY, true)), lp(6));
+        if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(cardMoney(t.childPrice), 14, NAVY, true)), lp(6));
         if (t.seasonPercent > 0) {
             String win = t.seasonFrom + "  -  " + t.seasonTo;
             pc.addView(tv(T("season_lbl") + ": " + t.seasonPercent + "%  " + win, 11, TEAL, false), lp(6));
@@ -4778,7 +4763,7 @@ public class MainActivity extends Activity {
         if (rtl()) mirrorRow(totalRow);
         pc.addView(totalRow, lp(12));
         pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
-                tv(money(0), 14, MUTED, true)), lp(8));
+                tv(cardMoney(0), 14, MUTED, true)), lp(8));
         bkRemainTxt = tv("", 14, TEAL, true);
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"), bkRemainTxt), lp(6));
         TextView note = tv(L4("Cash is paid to the guide by QR. The full amount is due before the trip ends.",
@@ -4917,8 +4902,8 @@ public class MainActivity extends Activity {
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
                 + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
-        bkTotalTxt.setText(moneyTimes(t.price, bkSeats));
-        bkRemainTxt.setText(moneyTimes(t.price, bkSeats));
+        bkTotalTxt.setText(cardMoneyTimes(t.price, bkSeats));
+        bkRemainTxt.setText(cardMoneyTimes(t.price, bkSeats));
     }
 
     void confirmBooking(final Store.Trip t) {
@@ -5293,7 +5278,7 @@ public class MainActivity extends Activity {
             shown++;
             LinearLayout c = (LinearLayout) card(14);
             c.addView(tv(k.title, 16, INK, true));
-            c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats), 13, MUTED, false), lp(4));
+            c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + seatCount(k.seats), 13, MUTED, false), lp(4));
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
             c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
                     "confirmed".equals(k.status) ? GREENOK : RED, true), lp(4));
@@ -5750,7 +5735,7 @@ public class MainActivity extends Activity {
                     }
                 }
             }
-            c.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
+            c.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
                     12, MUTED, false), lp(3));
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
@@ -5937,7 +5922,7 @@ public class MainActivity extends Activity {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
         f.addView(tv(k.title, 18, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats), 13, INK, false), lp(4));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats), 13, INK, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
 
         LinearLayout money = new LinearLayout(this);

@@ -25,6 +25,12 @@ final class LocalizedLabels {
         return rtl ? "\u2066" + price + "\u2069" : price;
     }
 
+    /** Keep a seat count together when neighbors have their own text directions. */
+    static String seatCount(int n, String word, boolean rtl) {
+        if (!rtl) return n + " " + word;
+        return "\u2067\u2066" + n + "\u2069\u00a0" + word + "\u2069";
+    }
+
     static String tripCount(int n, int language) {
         if (language == 3) {
             if (n == 0) return "لا توجد رحلات";
