@@ -121,15 +121,16 @@ export async function run(env, dry, scheduledTime) {
   let st = null;
   if (env.STATE) {
     st = JSON.parse((await env.STATE.get('last')) || 'null');
-    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now })); return { init: true }; }
+    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now, m: now, q: now, v: now })); return { init: true }; }
   } else {
     // No KV bound yet: cover the last minute before this run, so a normal cron run never misses a write.
     const base = Number(scheduledTime) || now;
-    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000 };
+    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000, m: base - 60000, q: base - 60000, v: base - 60000 };
   }
-  let { b, r, c, p, t } = st;
+  let { b, r, c, p, t, m, q, v } = st;
   if (b == null) b = now; if (r == null) r = now; if (c == null) c = now;
   if (p == null) p = now; if (t == null) t = now;
+  if (m == null) m = now; if (q == null) q = now; if (v == null) v = now;
 
   const admin = [];     // events for every admin device
   const personal = [];  // {uid, data} for one tourist
@@ -157,6 +158,32 @@ export async function run(env, dry, scheduledTime) {
     const uid = sv(f, 'uid'); if (!uid) continue;
     const lp = lastPay(f);
     personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR' } });
+  }
+  // A new answer in a support thread: the admin stamps support/{uid}.adminTs when they reply,
+  // so one cheap query finds every fresh reply without reading whole threads.
+  for (const d of await query(tok, 'support', 'adminTs', m)) {
+    const f = d.fields; m = Math.max(m, Number(sv(f, 'adminTs')));
+    const uid = idOf(d);
+    const text = String(sv(f, 'adminText') || '');
+    if (!uid || !text) continue;
+    personal.push({ uid, k: 'ch:' + uid + ':' + sv(f, 'adminTs'),
+      data: { type: 'chat_reply', id: uid, text: text.slice(0, 120), when: String(sv(f, 'adminTs')) } });
+  }
+  // The pickup point on a booking changed after the tourist booked it.
+  for (const d of await query(tok, 'bookings', 'pickupTs', q)) {
+    const f = d.fields; q = Math.max(q, Number(sv(f, 'pickupTs')));
+    const uid = sv(f, 'uid'); if (!uid) continue;
+    if (sv(f, 'status') !== 'confirmed') continue;
+    personal.push({ uid, k: 'pk:' + idOf(d) + ':' + sv(f, 'pickupTs'),
+      data: { type: 'pickup', id: idOf(d), trip: sv(f, 'title'), pickup: sv(f, 'pickup'), when: String(sv(f, 'pickupTs')) } });
+  }
+  // The booking was moved to another departure: its date and time are new.
+  for (const d of await query(tok, 'bookings', 'movedAt', v)) {
+    const f = d.fields; v = Math.max(v, Number(sv(f, 'movedAt')));
+    const uid = sv(f, 'uid'); if (!uid) continue;
+    if (sv(f, 'status') !== 'confirmed') continue;
+    personal.push({ uid, k: 'mv:' + idOf(d) + ':' + sv(f, 'movedAt'),
+      data: { type: 'trip_time', id: idOf(d), trip: sv(f, 'title'), date: sv(f, 'date'), when: String(sv(f, 'movedAt')) } });
   }
   for (const d of await query(tok, 'trips', 'updatedAt', t)) {
     const f = d.fields; t = Math.max(t, Number(sv(f, 'updatedAt')));
@@ -253,12 +280,13 @@ export async function run(env, dry, scheduledTime) {
   }
   // If the budget ran out, leave the watermarks untouched: the next run re-reads the same
   // window, the `sent` map skips what already went out, and the rest goes in the next batch.
-  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; }
+  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; m = st.m; q = st.q; v = st.v; }
   if (env.STATE && seenDirty) {
     try { await env.STATE.put('sent', JSON.stringify(seen)); } catch (_) {}
   }
-  if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t)) {
-    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t }));
+  if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t
+      || m !== st.m || q !== st.q || v !== st.v)) {
+    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t, m, q, v }));
   }
   if (!dry && env.STATE) {
     const notes = [];
