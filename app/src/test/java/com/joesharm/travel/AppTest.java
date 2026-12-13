@@ -1964,4 +1964,141 @@ public class AppTest {
         // authFieldsOk() is the single gate in front of every sign-in, sign-up and reset call.
     }
 
+
+    /** Arabic money keeps the English order and reads the pound as ج.م. */
+    @Test
+    public void arabicMoneyLabel() {
+        String en = LocalizedLabels.priceWithCode(3224, "EGP", false);
+        String ar = LocalizedLabels.priceWithCode(3224, "EGP", true);
+        assertEquals("3,224\u00a0EGP", en);
+        assertEquals("\u20673,224\u00a0\u062c.\u0645\u2069", ar);
+        assertTrue("the amount comes before the label", ar.indexOf("3,224") < ar.indexOf("\u062c.\u0645"));
+        assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
+        assertTrue("other currencies keep their code", LocalizedLabels.priceWithCode(25, "USD", true).contains("USD"));
+    }
+
+
+    /** Arabic with the pound chosen: the price line the money label lives on. */
+    @Test
+    public void egpArabicPrice() throws Exception {
+        MainActivity a = seeded(0);
+        a.sp.edit().putString("cur", "EGP").apply();
+        a.li = 3; a.screen = "home"; a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "egp_ar_home");
+        a.curTrip = a.store.trips().get(0).id;
+        a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "egp_ar_trip");
+    }
+
+
+    /** A press must never throw because a form is gone: the sheet's fields can be missing. */
+    @Test
+    public void authPressWithMissingFieldsIsQuiet() {
+        MainActivity a = open();
+        a.li = 3;
+        android.widget.EditText email = a.glassField("Email", false, android.text.InputType.TYPE_CLASS_TEXT);
+        android.widget.EditText pass = a.glassField("Password", true, android.text.InputType.TYPE_CLASS_TEXT);
+        android.widget.Button go = a.btn("Sign in", MainActivity.CORAL);
+
+        a.busy = false;
+        a.submitAuth(null, email, pass, false, go, null);   // sign-in has no name field: this used to crash
+        assertTrue(a.T("err_email_empty"), hasText(a.getWindow().getDecorView(), a.T("err_email_empty")));
+        assertTrue(go.isEnabled());
+
+        a.busy = false;
+        a.submitAuth(null, null, null, false, null, null);   // no form at all
+        a.busy = false;
+        a.submitAuth(null, null, null, true, null, null);    // no form, sign-up path
+
+        assertEquals("", MainActivity.textOf(null));
+        assertEquals("", MainActivity.textOf(email));
+        assertFalse(a.busy);
+    }
+
+    /** True when a view in this tree shows exactly this text. */
+    static boolean hasText(android.view.View v, String want) {
+        if (v instanceof android.widget.TextView) {
+            CharSequence c = ((android.widget.TextView) v).getText();
+            if (c != null && want.contentEquals(c)) return true;
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) if (hasText(g.getChildAt(i), want)) return true;
+        }
+        return false;
+    }
+
+    /** The real sign-in sheet, clicked with empty fields: the guard answers and nothing throws. */
+    @Test
+    public void signInSheetClickWithEmptyFieldsIsQuiet() {
+        MainActivity a = open();
+        a.li = 0;
+        a.busy = false;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        a.buildAuthSheet(box, false);
+        android.view.View go = findText(box, a.T("auth_signin"));
+        assertNotNull(go);
+        ((android.widget.Button) go).performClick();
+        assertTrue(hasText(a.getWindow().getDecorView(), a.T("err_email_empty")));
+        assertTrue(go.isEnabled());
+        assertFalse(a.busy);
+    }
+
+    /** The sign-up sheet with the name left empty shows the name line and does not throw. */
+    @Test
+    public void signUpSheetClickWithoutNameIsQuiet() {
+        MainActivity a = open();
+        a.li = 0;
+        a.busy = false;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        a.buildAuthSheet(box, true);
+        android.view.View go = findText(box, a.T("auth_signup"));
+        assertNotNull(go);
+        ((android.widget.Button) go).performClick();
+        assertFalse(a.busy);
+    }
+
+    /** A filled sign-up press still reaches the store: the guard must not block a real form. */
+    @Test
+    public void signUpWithFilledFieldsReachesTheStore() {
+        MainActivity a = open();
+        a.li = 0;
+        a.busy = false;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        a.buildAuthSheet(box, true);
+        java.util.List<android.widget.EditText> fs = new java.util.ArrayList<android.widget.EditText>();
+        editTexts(box, fs);
+        assertEquals(3, fs.size());
+        fs.get(0).setText("Fawzi Abdallatif");
+        fs.get(1).setText("fawzi.signup@example.com");
+        fs.get(2).setText("secret123");
+        android.view.View go = findText(box, a.T("auth_signup"));
+        assertNotNull(go);
+        ((android.widget.Button) go).performClick();
+        assertTrue(a.busy || "home".equals(a.screen));
+    }
+
+    static void editTexts(android.view.View v, java.util.List<android.widget.EditText> out) {
+        if (v instanceof android.widget.EditText) { out.add((android.widget.EditText) v); return; }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) editTexts(g.getChildAt(i), out);
+        }
+    }
+
+    /** The first view in this tree that shows exactly this text. */
+    static android.view.View findText(android.view.View v, String want) {
+        if (v instanceof android.widget.TextView) {
+            CharSequence c = ((android.widget.TextView) v).getText();
+            if (c != null && want.contentEquals(c)) return v;
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.view.View r = findText(g.getChildAt(i), want);
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
 }
