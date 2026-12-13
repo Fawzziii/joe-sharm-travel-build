@@ -15,13 +15,16 @@ service cloud.firestore {
         && (d.photos.size() < 3 || (d.photos[2] is string && d.photos[2].size() <= 180000));
     }
     function profileOk(d) {
-      return d.keys().hasOnly(['name','email']) && d.name is string && d.name.size() > 0
-        && d.name.size() <= 80 && d.email == request.auth.token.email;
+      return d.keys().hasOnly(['name','email','phone']) && d.name is string && d.name.size() > 0
+        && d.name.size() <= 80 && d.email == request.auth.token.email
+        && (!d.keys().hasAny(['phone']) || (d.phone is string && d.phone.size() <= 20));
     }
     match /profiles/{uid} {
       allow get: if own(uid) || admin();
       allow list: if admin();
       allow create, update: if own(uid) && profileOk(request.resource.data);
+      /** Account deletion: the user removes their own profile. */
+      allow delete: if own(uid);
       /** The admin stops an account: one flag, nothing else. */
       allow update: if admin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
@@ -166,7 +169,7 @@ service cloud.firestore {
       let depPath = /databases/$(database)/documents/trips/$(d.tripId)/dates/$(d.date);
       let dep = get(depPath);
       let depAfter = getAfter(depPath).data;
-      return d.keys().hasOnly(['id','code','tripId','title','date','uid','name','status','pickup','seats','ts','amount','endsAt','payments','cancelledBy','startAt','coupon','discount'])
+      return d.keys().hasOnly(['id','code','tripId','title','date','uid','name','status','pickup','seats','ts','amount','endsAt','payments','cancelledBy','startAt','coupon','discount','phone'])
         && d.get('cancelledBy', '') == ''
         && (!d.keys().hasAny(['startAt']) || d.startAt is timestamp)
         && exists(depPath)
@@ -205,6 +208,10 @@ service cloud.firestore {
       allow create: if bookingOk(request.resource.data, id);
       // A tourist may cancel until 12 hours before the departure; the admin may cancel at any
       // time. Whatever was paid is recorded on the booking for the admin to hand back in cash.
+      // Account deletion strips the personal fields off the tourist's own bookings.
+      allow update: if own(resource.data.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','pickup'])
+        && request.resource.data.name == '' && request.resource.data.pickup == '';
       allow update: if moveOk(id) || paymentsWrite() || (signedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','cancelledBy','cancelledAt','refundAmount','refunded'])
         && request.resource.data.get('cancelledAt', 0) is int
@@ -346,6 +353,5 @@ service cloud.firestore {
     match /health/{id} { allow read: if true; }
   }
 }
-
 
 
