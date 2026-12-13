@@ -194,32 +194,44 @@ class AdminExtra {
         Button open = m.btn(m.T("support_inbox"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                m.store.cloud.loadSupportThreads(new CloudStore.Done<List<Map<String, Object>>>() {
-                    public void ok(List<Map<String, Object>> threads) { showThreads(m, threads); }
+                final LinearLayout f = new LinearLayout(m);
+                f.setOrientation(LinearLayout.VERTICAL);
+                f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
+                f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
+                final android.app.Dialog dlg = m.sheet(f);
+                final com.google.firebase.firestore.ListenerRegistration[] reg =
+                        new com.google.firebase.firestore.ListenerRegistration[1];
+                dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+                });
+                reg[0] = m.store.cloud.watchSupportThreads(new CloudStore.Done<List<Map<String, Object>>>() {
+                    public void ok(List<Map<String, Object>> threads) { fillThreads(m, f, dlg, threads); }
                     public void fail(Exception e) { m.showError(e); }
                 });
+                dlg.show();
             }
         });
         c.addView(open, m.lp(10));
         b.addView(c, m.lp(10));
     }
 
-    static void showThreads(final MainActivity m, List<Map<String, Object>> threads) {
-        LinearLayout f = new LinearLayout(m);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
-        f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
-        if (threads.isEmpty()) f.addView(m.tv(m.T("support_empty"), 13, MainActivity.MUTED, false), m.lp(10));
+    /** Draws the thread list into the open sheet, and redraws it whenever the list changes. */
+    static void fillThreads(final MainActivity m, LinearLayout f, final android.app.Dialog dlg,
+                            List<Map<String, Object>> threads) {
+        while (f.getChildCount() > 1) f.removeViewAt(f.getChildCount() - 1);
+        if (threads.isEmpty()) {
+            f.addView(m.tv(m.T("support_empty"), 13, MainActivity.MUTED, false), m.lp(10));
+            return;
+        }
         for (Map<String, Object> t : threads) {
             final String uid = String.valueOf(t.get("uid"));
             TextView row = m.tv(uid, 13, MainActivity.INK, false);
             row.setPadding(0, m.dp(12), 0, m.dp(12));
             row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { dlgCloseAndOpen(m, uid); }
+                public void onClick(View v) { dlg.dismiss(); dlgCloseAndOpen(m, uid); }
             });
             f.addView(row, m.lp(2));
         }
-        m.sheet(f).show();
     }
 
     static void dlgCloseAndOpen(MainActivity m, String uid) { m.openSupport(uid); }
