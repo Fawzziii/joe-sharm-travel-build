@@ -696,7 +696,8 @@ abstract class TouristScreens extends AuthScreens {
         si.setImageResource(R.drawable.ic_search);
         si.setColorFilter(MUTED);
         final EditText q = new EditText(this);
-        q.setHint(cust ? L4("Search trips or islands", "Поиск поездок или островов", "Cerca gite o isole", "دور على رحلة أو جزيرة") : T("home_search"));
+        final String qHint = cust ? L4("Search trips or islands", "Поиск поездок или островов", "Cerca gite o isole", "دور على رحلة أو جزيرة") : T("home_search");
+        q.setHint(qHint);
         if (cust && rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         q.setHintTextColor(0xFF7C8D99);
         q.setTextColor(INK);
@@ -717,8 +718,9 @@ abstract class TouristScreens extends AuthScreens {
         });
         LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(44), 1f);
         ql.leftMargin = dp(8); ql.rightMargin = dp(8);
-        if (cust && rtl()) { box.addView(q, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
-        else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(q, ql); }
+        View qf = searchField(q, qHint, 0, 0);
+        if (cust && rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
+        else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(qf, ql); }
         ImageView fb = new ImageView(this);
         fb.setImageResource(R.drawable.ic_filter);
         fb.setColorFilter(NAVY);
@@ -744,14 +746,13 @@ abstract class TouristScreens extends AuthScreens {
         e.setSingleLine(true);
         e.setTextColor(INK);
         e.setHintTextColor(MUTED);
-        e.setBackground(round(Color.WHITE, 18));
         e.setPadding(dp(14), dp(10), dp(14), dp(10));
         e.addTextChangedListener(new android.text.TextWatcher() {
             public void afterTextChanged(android.text.Editable s2) { exploreQuery = s2.toString().trim(); fillResults(); }
             public void beforeTextChanged(CharSequence s2, int a, int c, int d) { }
             public void onTextChanged(CharSequence s2, int a, int c, int d) { }
         });
-        b.addView(e, lp(12));
+        b.addView(searchField(e, T("search_trips"), 18, Color.WHITE), lp(12));
         Flow chips = new Flow(this, rtl(), dp(6));
         String[] keys = {"filter_fav", "filter_cheap", "filter_soon", "near_me"};
         String[] vals = {"fav", "cheap", "soon", "near"};
