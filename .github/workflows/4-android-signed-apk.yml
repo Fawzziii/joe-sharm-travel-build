@@ -48,6 +48,22 @@ jobs:
           grep "^package: name='com.joesharmtravel.app' " "$RUNNER_TEMP/joe-badging.txt" >> out-release/verification.txt
           git rev-parse HEAD >> out-release/verification.txt
           (cd out-release && sha256sum JoeSharm-Travel-release.apk > SHA256SUMS)
+      - name: Prove the built APK carries no demo seeding
+        run: |
+          set -eu
+          work="$(mktemp -d)"
+          unzip -q -o out-release/JoeSharm-Travel-release.apk -d "$work"
+          seed="$(grep -rac -- seed_trips "$work" | awk -F: '{s+=$2} END{print s+0}')"
+          tabd="$(grep -rac -- tab_demo "$work" | awk -F: '{s+=$2} END{print s+0}')"
+          ids="$(grep -rac -- t_demo_ "$work" | awk -F: '{s+=$2} END{print s+0}')"
+          echo "seed_trips = $seed"
+          echo "tab_demo = $tabd"
+          echo "t_demo_ = $ids (real catalogue trip ids, expected)"
+          if [ "$seed" != "0" ] || [ "$tabd" != "0" ]; then
+            echo "FAIL: demo seeding strings are in the built APK"
+            exit 1
+          fi
+          echo "PASS: no demo seeding in the built APK"
       - uses: actions/upload-artifact@v4
         with:
           name: joe-sharm-signed-apk-${{ github.sha }}
