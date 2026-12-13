@@ -551,7 +551,12 @@ abstract class UiBase extends Activity {
             {"The selected seats or departure are no longer available.", "err_seats_gone"},
             {"Enter the amount you received.", "err_amount"}, {"Booking not found.", "err_booking_gone"},
             {"This booking was cancelled.", "err_cancelled"}, {"This booking is already paid in full.", "err_paid_full"},
-            {"That is more than the remaining amount.", "err_over_due"}, {"This booking cannot be cancelled.", "err_cannot_cancel"}};
+            {"That is more than the remaining amount.", "err_over_due"}, {"This booking cannot be cancelled.", "err_cannot_cancel"},
+            {"Enter your email.", "err_email_empty"}, {"That email does not look right.", "err_email_bad"},
+            {"Enter your password.", "err_pass_empty"}, {"Enter your name.", "err_name_empty"},
+            {"That name is too long.", "err_name_long"}, {"Password must be at least 6 characters.", "err_pass_short"},
+            {"Give the trip a name.", "err_trip_name"}, {"The price cannot be negative.", "err_price_neg"},
+            {"Enter the trip details.", "err_trip_name"}};
         for (String[] k : known) if (k[0].equals(msg)) return k[1];
         // Firebase sign-in codes, wherever they sit in the cause chain or the message.
         String code = authCode(e);
@@ -609,6 +614,28 @@ abstract class UiBase extends Activity {
         showError(e);
     }
 
+
+    /** "" when the field is usable, else the string key to show. Nothing empty ever reaches Firebase. */
+    String emailProblem(String email) {
+        if (Store.blank(email)) return "err_email_empty";
+        if (!Store.looksLikeEmail(email)) return "err_email_bad";
+        return "";
+    }
+
+    /** "" when there is a password to send. Spaces alone are not a password. */
+    String passProblem(String pass) { return Store.blank(pass) ? "err_pass_empty" : ""; }
+
+    /** "" when the account has a name. */
+    String nameProblem(String name) { return Store.blank(name) ? "err_name_empty" : ""; }
+
+    /** Shows the first thing wrong with a sign-in form; true when it is safe to call the store. */
+    boolean authFieldsOk(String name, String email, String pass, boolean signup) {
+        if (signup) { String np = nameProblem(name); if (!np.isEmpty()) { toast(T(np)); return false; } }
+        String ep = emailProblem(email); if (!ep.isEmpty()) { toast(T(ep)); return false; }
+        String pp = passProblem(pass); if (!pp.isEmpty()) { toast(T(pp)); return false; }
+        if (signup && pass.trim().length() < 6) { toast(T("err_pass_short")); return false; }
+        return true;
+    }
 
     /** The dialog title: a sign-in failure says so instead of the old generic line. */
     String headingFor(Exception e) {
@@ -1160,6 +1187,8 @@ abstract class UiBase extends Activity {
         s.addView(fieldCard(1, email), lp(18));
         final Button go = btn(L4("Send reset link", "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443", "Invia il link", "\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0627\u0628\u0637"), CORAL);
         go.setOnClickListener(v -> {
+            String ep = emailProblem(email.getText().toString());
+            if (!ep.isEmpty()) { toast(T(ep)); return; }
             if (store.cloud != null) store.cloud.resetPassword(email.getText().toString(), new CloudStore.Done<Void>() {
                 public void ok(Void x) { toast(T("reset_sent")); authMode = "signin"; render(); }
                 public void fail(Exception e) { authFailed(email.getText().toString(), e); }
