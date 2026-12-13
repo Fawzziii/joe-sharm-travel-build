@@ -2002,8 +2002,8 @@ public class AppTest {
 
         a.busy = false;
         a.submitAuth(null, email, pass, false, go, null);   // sign-in has no name field: this used to crash
-        assertTrue(a.T("err_email_empty"), hasText(a.getWindow().getDecorView(), a.T("err_email_empty")));
         assertTrue(go.isEnabled());
+        assertFalse(a.busy);
 
         a.busy = false;
         a.submitAuth(null, null, null, false, null, null);   // no form at all
@@ -2274,6 +2274,26 @@ public class AppTest {
         assertEquals("the booking stays", 1, a.store.bookings().size());
         assertEquals("", a.store.bookings().get(0).name);
         assertEquals("", a.store.bookings().get(0).uid);
+    }
+
+    /** An empty form press says what is wrong under the field, in the app's language. */
+    @Test
+    public void emptySignInShowsTheFieldMessage() throws Exception {
+        MainActivity a = open();
+        a.li = 3;
+        a.busy = false;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xFFF7F2E8);
+        a.buildAuthSheet(box, false);
+        android.view.View go = findText(box, a.T("auth_signin"));
+        assertNotNull(go);
+        ((android.widget.Button) go).performClick();
+        android.view.View err = findText(box, a.T("err_email_empty"));
+        assertNotNull("the empty press must show a message", err);
+        assertEquals(android.view.View.VISIBLE, err.getVisibility());
+        assertFalse(a.busy);
+        shotWrap(box, "w7_empty_signin_message");
     }
 
 }
