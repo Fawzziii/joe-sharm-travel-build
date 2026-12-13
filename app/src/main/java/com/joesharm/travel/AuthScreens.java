@@ -291,7 +291,17 @@ abstract class AuthScreens extends UiHelpers {
             }
             busy = true; go.setEnabled(false);
             CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
-                public void ok(Store.User u) { busy = false; if (u == null) { go.setEnabled(true); toast(T("err_fill")); return; } screen = "home"; tab = 0; render(); maybeTour(); }
+                public void ok(Store.User u) {
+                    busy = false;
+                    if (u == null) { go.setEnabled(true); toast(T("err_fill")); return; }
+                    if (bkReturnAfterAuth) {
+                        bkReturnAfterAuth = false;
+                        String back = sp == null ? "" : sp.getString("bk_trip", "");
+                        Store.Trip bt = back.isEmpty() ? null : store.trip(back);
+                        if (bt != null) { openBooking(bt); return; }
+                    }
+                    screen = "home"; tab = 0; render(); maybeTour();
+                }
                 public void fail(Exception e) { busy = false; go.setEnabled(true); showError(e); }
             };
             if (signup) store.register(name.getText().toString(), email.getText().toString(), pass.getText().toString(), d);
