@@ -93,6 +93,14 @@ public class Strings {
         P("cur", "EUR", "EUR", "EUR", "يورو");
         P("seats_left", "seats left", "мест осталось", "posti rimasti", "مقاعد متاحة");
         P("book", "Book now", "Забронировать", "Prenota ora", "احجز الآن");
+        P("book_in_app", "Book it in the app", "Забронируйте в приложении", "Prenota nell'app", "احجز من التطبيق");
+        P("call_customer", "WhatsApp the customer", "Написать клиенту в WhatsApp", "Scrivi al cliente su WhatsApp", "كلّم العميل واتساب");
+        P("phone_title", "Your phone number", "Ваш телефон", "Il tuo numero", "رقم تليفونك");
+        P("phone_note", "The guide uses it only to reach you about a booking.", "Гид использует его только для связи по брони.", "La guida lo usa solo per contattarti sulla prenotazione.", "المرشد بيستخدمه بس للتواصل معاك بخصوص الحجز.");
+        P("err_phone_empty", "Enter your phone number.", "Введите номер телефона.", "Inserisci il numero.", "اكتب رقم تليفونك");
+        P("err_phone_short", "That number looks too short.", "Номер слишком короткий.", "Il numero è troppo corto.", "الرقم قصير أوي");
+        P("phone_save", "Save", "Сохранить", "Salva", "حفظ");
+        P("busy_save", "Saving...", "Сохраняем...", "Salvo...", "جاري الحفظ...");
         P("no_seats", "Sold out", "Мест нет", "Esaurito", "مفيش مقاعد");
         P("stop_trip", "Stop this trip", "Остановить поездку", "Sospendi questa gita", "إيقاف الرحلة");
         P("book_title", "Booking", "Бронь", "Prenotazione", "حجز");
