@@ -2101,4 +2101,41 @@ public class AppTest {
         }
         return null;
     }
+    /** A pressed button says it is working, and comes back exactly as it was when the call ends. */
+    @Test
+    public void busyButtonSaysItIsWorkingAndComesBack() {
+        MainActivity a = open();
+        a.li = 0;
+        android.widget.Button b = a.btn("Sign in", MainActivity.CORAL);
+        String idle = b.getText().toString();
+        a.setBusy(b, true, a.T("busy_signin"));
+        assertFalse(b.isEnabled());
+        assertEquals(a.T("busy_signin"), b.getText().toString());
+        assertNotNull("busy button needs its spinner", b.getCompoundDrawablesRelative()[0]);
+        a.setBusy(b, false, null);
+        assertTrue(b.isEnabled());
+        assertEquals(idle, b.getText().toString());
+        assertNull("the spinner must be gone when the call ends", b.getCompoundDrawablesRelative()[0]);
+        a.setBusy(null, true, a.T("busy_signin"));
+    }
+
+    /** The busy button next to an idle one, so the change can be seen. */
+    @Test
+    public void busyButtonShot() throws Exception {
+        MainActivity a = open();
+        a.li = 3;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xFFF7F2E8);
+        box.setPadding(40, 60, 40, 60);
+        android.widget.Button idle = a.btn(a.T("confirm"), MainActivity.CORAL);
+        box.addView(idle, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        android.widget.Button busy = a.btn(a.T("confirm"), MainActivity.CORAL);
+        a.setBusy(busy, true, a.T("busy_booking"));
+        android.widget.LinearLayout.LayoutParams lp2 = new android.widget.LinearLayout.LayoutParams(-1, -2);
+        lp2.topMargin = 40;
+        box.addView(busy, lp2);
+        shotWrap(box, "w5_busy_button");
+    }
+
 }
