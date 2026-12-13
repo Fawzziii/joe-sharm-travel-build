@@ -22,6 +22,9 @@ public class Store {
     public Store(Context c) { sp = c.getSharedPreferences("jst_data", Context.MODE_PRIVATE); }
 
     // ---------- models ----------
+    /** A real account has an id; a guest session has none, so it owns no documents. */
+    public static boolean hasAccount(User u) { return u != null && u.uid != null && !u.uid.trim().isEmpty(); }
+
     public static class User {
         public String uid = "", email = "", name = "", role = "tourist", pass = "";
         /** The admin stopped this account: it can read but not book. */
@@ -717,3 +720,4 @@ public class Store {
         for (Trip t : DemoData.trips(companyId)) addTrip(t);
     }
 }
+
