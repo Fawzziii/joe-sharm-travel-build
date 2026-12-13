@@ -2165,4 +2165,22 @@ public class AppTest {
         assertNotNull(findText(d.getWindow().getDecorView(), a.T("close")));
     }
 
+    /** The first load shows trip-shaped skeletons, then says the network is slow and offers a retry. */
+    @Test
+    public void loadingSkeletonsAndSlowLine() throws Exception {
+        MainActivity a = open();
+        a.li = 3;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xFFF7F2E8);
+        a.loadingBlock(box);
+        shotWrap(box, "w5_loading_skeletons");
+        android.view.View slow = findText(box, a.T("slow_net"));
+        assertNotNull(slow);
+        assertEquals("the slow line waits ten seconds", android.view.View.GONE, slow.getVisibility());
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(11, java.util.concurrent.TimeUnit.SECONDS);
+        assertEquals(android.view.View.VISIBLE, slow.getVisibility());
+        shotWrap(box, "w5_loading_slow");
+    }
+
 }
