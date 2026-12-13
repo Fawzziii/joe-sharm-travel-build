@@ -221,7 +221,6 @@ abstract class BookingScreens extends ExtraScreens {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(0xFFFFFFFF, 16));
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
-        card.addView(tv(T("guests_title"), 14, INK, true));
         String[] days = {today, tomorrow};
         boolean any = false;
         for (int d = 0; d < days.length; d++) {
@@ -240,7 +239,7 @@ abstract class BookingScreens extends ExtraScreens {
                     return x != 0 ? x : a.date.compareTo(c.date);
                 }
             });
-            card.addView(tv(d == 0 ? T("guests_today") : T("guests_tomorrow"), 13, TEAL, true), lp(10));
+            card.addView(tv(d == 0 ? T("today_bookings") : T("tomorrow_bookings"), 13, TEAL, true), lp(10));
             String lastTrip = "";
             for (Store.Booking k : list) {
                 if (!k.tripId.equals(lastTrip)) {
@@ -252,7 +251,6 @@ abstract class BookingScreens extends ExtraScreens {
                 card.addView(guestRow(k), lp(6));
             }
         }
-        if (!any) card.addView(tv(T("guests_none"), 12, MUTED, false), lp(6));
         return card;
     }
 
@@ -272,7 +270,7 @@ abstract class BookingScreens extends ExtraScreens {
         r.setOrientation(LinearLayout.VERTICAL);
         r.setBackground(round(0xFFF6F1E4, 10));
         r.setPadding(dp(10), dp(8), dp(10), dp(8));
-        String who = (k.name == null || k.name.isEmpty() ? T("guest") : k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats);
+        String who = (k.name == null || k.name.isEmpty() ? k.code : k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats);
         r.addView(tv(who, 13, INK, true));
         String pt = pickupTime(k);
         String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
@@ -1111,4 +1109,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-             }
+            }
