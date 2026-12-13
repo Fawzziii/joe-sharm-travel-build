@@ -101,6 +101,11 @@ public class Strings {
         P("err_phone_short", "That number looks too short.", "Номер слишком короткий.", "Il numero è troppo corto.", "الرقم قصير أوي");
         P("phone_save", "Save", "Сохранить", "Salva", "حفظ");
         P("ticket_used", "This ticket was already used.", "Этот билет уже использован.", "Questo biglietto è già stato usato.", "التذكرة دي اتستخدمت قبل كده");
+        P("guests_title", "Today and tomorrow", "Сегодня и завтра", "Oggi e domani", "ضيوف النهاردة وبكرة");
+        P("guests_today", "Today", "Сегодня", "Oggi", "النهاردة");
+        P("guests_tomorrow", "Tomorrow", "Завтра", "Domani", "بكرة");
+        P("guests_none", "No guests today or tomorrow.", "Сегодня и завтра гостей нет.", "Nessun ospite oggi o domani.", "مفيش ضيوف النهاردة ولا بكرة");
+        P("guest", "Guest", "Гость", "Ospite", "ضيف");
         P("busy_save", "Saving...", "Сохраняем...", "Salvo...", "جاري الحفظ...");
         P("no_seats", "Sold out", "Мест нет", "Esaurito", "مفيش مقاعد");
         P("stop_trip", "Stop this trip", "Остановить поездку", "Sospendi questa gita", "إيقاف الرحلة");
