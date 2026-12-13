@@ -214,7 +214,7 @@ abstract class ExtraScreens extends TouristScreens {
         for (String k : am) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            TextView ck = tv("\u2713", 15, GREENOK, true);
+            TextView ck = tv("\u2713", 15, GREEN_TXT, true);
             ck.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams ckp = new LinearLayout.LayoutParams(dp(24),
                     ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -451,7 +451,7 @@ abstract class ExtraScreens extends TouristScreens {
         dc.addView(bkDatesRow, lp(10));
         bkTimesBox = new Flow(this, rtl(), dp(6));
         dc.addView(bkTimesBox, lp(10));
-        bkLeftTxt = tv("", 12, GREENOK, true);
+        bkLeftTxt = tv("", 12, GREEN_TXT, true);
         bkLeftTxt.setGravity(ga);
         dc.addView(bkLeftTxt, lp(8));
         b.addView(dc, lp(14));
@@ -934,7 +934,7 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + seatCount(k.seats), 13, MUTED, false), lp(4));
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
             c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
-                    "confirmed".equals(k.status) ? GREENOK : RED, true), lp(4));
+                    "confirmed".equals(k.status) ? GREEN_TXT : RED, true), lp(4));
             c.addView(moneyBlock(k), lp(8));
             if (!k.payments.isEmpty()) {
                 StringBuilder ph = new StringBuilder();
