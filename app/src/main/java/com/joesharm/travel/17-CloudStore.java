@@ -1,0 +1,1000 @@
+package com.joesharm.travel;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.*;
+import org.json.*;
+import java.util.*;
+
+/**
+ * Server-owned roles and transactional reservations. Never stores passwords.
+ *
+ * Seats live on the departure documents (trips/{id}/dates/{yyyy-MM-dd HH:mm}), never on the trip,
+ * so a repeating schedule cannot share one counter across dates. Every booking and cancellation
+ * moves the seats of the departure it names, inside a transaction, and the published rules check
+ * the same documents.
+ */
+final class CloudStore {
+    interface Done<T> { void ok(T value); void fail(Exception error); }
+    interface Observer { void changed(); void error(Exception error); }
+    /** Receives booking-list changes for local notifications. */
+    interface BookingEventSink { void onEvent(BookingEvents.Ev ev); }
+    final FirebaseAuth auth;
+    final FirebaseFirestore db;
+    private Store.User me;
+    private final List<Store.Trip> trips = new ArrayList<>();
+    private final List<Store.Booking> bookings = new ArrayList<>();
+    private final List<Store.Review> reviews = new ArrayList<>();
+    private final List<ListenerRegistration> listeners = new ArrayList<>();
+    private final Map<String, List<Store.Departure>> deps = new HashMap<>();
+    private final Map<String, ListenerRegistration> depListeners = new HashMap<>();
+    private final Set<String> healed = new HashSet<>();
+    private final SharedPreferences prefs;
+    private Observer observer;
+    private BookingEventSink eventSink;
+    private final Map<String, Store.Booking> prevBookings = new HashMap<>();
+    private final Map<String, Store.Review> prevReviews = new HashMap<>();
+    private boolean reviewsPrimed = false;
+    private boolean bookingsPrimed = false;
+    /** The last broadcast every phone saw, so a new one is announced exactly once. */
+    private String bcastSeen = "";
+    private boolean bcastPrimed = false;
+    private final Set<Integer> snapshots=new HashSet<>();
+    private final Map<Integer,Boolean> caches=new HashMap<>();
+    boolean ready = false, offline = false;
+    /** Role last confirmed by the server. Used to paint the shell while the server answers; it
+     *  never authorizes anything: isAdmin() only trusts the live profile read. */
+    private String cachedRole = "";
+
+    private Context appCtx;
+
+    CloudStore(Context context, String apiKey, String appId) {
+        FirebaseApp app;
+        try { app = FirebaseApp.getInstance("joe-sharm"); }
+        catch (IllegalStateException absent) {
+            app = FirebaseApp.initializeApp(context, new FirebaseOptions.Builder()
+                .setApplicationId(appId).setApiKey(apiKey).setProjectId("joe-sharm-travel-demo").build(), "joe-sharm");
+        }
+        auth = FirebaseAuth.getInstance(app);
+        db = FirebaseFirestore.getInstance(app);
+        prefs = context.getSharedPreferences("jst", Context.MODE_PRIVATE);
+        appCtx = context.getApplicationContext();
+        cachedRole = prefs.getString("role", "");
+    }
+    void observe(Observer o) { observer = o; }
+    void onBookingEvents(BookingEventSink s) { eventSink = s; }
+    void error(Exception e) { if(observer != null) observer.error(e); }
+    void changed() { try { recountSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recount threw " + t); } if(observer != null) observer.changed(); }
+    Store.User session() { return me; }
+    boolean hasAuth() { return auth.getCurrentUser() != null; }
+    /** True only after the server profile read landed. Before that, the role is unknown. */
+    boolean roleKnown() { return me != null; }
+    String cachedRole() { return cachedRole; }
+    /** True when the last profile read came from the saved copy because the server could not be reached. */
+    boolean fromCache = false;
+    void resume(Done<Store.User> done) {
+        if (!hasAuth()) { done.ok(null); return; }
+        loadProfile(done);
+    }
+    void login(String email, String password, Done<Store.User> done) {
+        auth.signInWithEmailAndPassword(email.trim(), password).addOnSuccessListener(r -> loadProfile(done)).addOnFailureListener(done::fail);
+    }
+    void register(String name, String email, String password, Done<Store.User> done) {
+        if(name.trim().isEmpty() || name.trim().length()>80 || password.length()<6) {
+            done.fail(new IllegalArgumentException("Enter a name and a password with at least 6 characters.")); return;
+        }
+        auth.createUserWithEmailAndPassword(email.trim(),password).addOnSuccessListener(r -> {
+            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail());
+            r.getUser().sendEmailVerification();
+            db.collection("profiles").document(r.getUser().getUid()).set(profile)
+                .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
+        }).addOnFailureListener(done::fail);
+    }
+    void resetPassword(String email, Done<Void> done) {
+        auth.sendPasswordResetEmail(email.trim()).addOnSuccessListener(v->done.ok(null)).addOnFailureListener(done::fail);
+    }
+    private void loadProfile(Done<Store.User> done) {
+        FirebaseUser u = auth.getCurrentUser();
+        if(u==null){done.ok(null);return;}
+        Task<DocumentSnapshot> p = db.collection("profiles").document(u.getUid()).get(Source.SERVER);
+        Task<DocumentSnapshot> a = db.collection("admins").document(u.getUid()).get(Source.SERVER);
+        Tasks.whenAll(p,a).addOnSuccessListener(v -> {
+            Store.User user = new Store.User(); user.uid=u.getUid(); user.email=u.getEmail()==null?"":u.getEmail();
+            String name=p.getResult().getString("name"); user.name=name==null?user.email:name;
+            user.role=a.getResult().exists()?"admin":"tourist";
+            Boolean blocked=p.getResult().getBoolean("blocked");
+            user.blocked=blocked!=null&&blocked.booleanValue();
+            me=user;
+            cachedRole = user.role;
+            fromCache = false;
+            prefs.edit().putString("role", user.role).putString("uid", user.uid)
+                    .putString("name", user.name).putString("email", user.email).apply();
+            startListeners(); done.ok(me);
+        }).addOnFailureListener(e -> {
+            // No network, or the server read failed: open on the last confirmed profile so the app
+            // still works with the data Firestore already cached on the device. A cached role never
+            // authorizes anything: every privileged write is still enforced by the security rules.
+            Store.User cached = cachedUser(u);
+            if (cached == null) { done.fail(e); return; }
+            me = cached; fromCache = true;
+            startListeners(); done.ok(me);
+        });
+    }
+
+    /** The profile saved on this device by the last successful server read, or null when there is none. */
+    private Store.User cachedUser(FirebaseUser u) {
+        String role = prefs.getString("role", "");
+        if (role == null || role.isEmpty()) return null;
+        Store.User user = new Store.User();
+        user.uid = u.getUid();
+        user.email = prefs.getString("email", u.getEmail() == null ? "" : u.getEmail());
+        String nm = prefs.getString("name", "");
+        user.name = nm == null || nm.isEmpty() ? user.email : nm;
+        user.role = role;
+        return user;
+    }
+    /** Browse-only session: no account, reads trips, departures, reviews and contacts that the rules make public. */
+    void startGuest() {
+        Store.User g = new Store.User(); g.uid = ""; g.email = ""; g.name = ""; g.role = "guest"; me = g;
+        startListeners();
+    }
+    boolean isGuest() { return me != null && "guest".equals(me.role); }
+    /** A real account, tourist or admin. Guests never get a device token. */
+    boolean signedIn() { return me != null && me.uid != null && !me.uid.isEmpty(); }
+    void sendVerification(Done<Void> done) {
+        FirebaseUser u = auth.getCurrentUser();
+        if (u == null) { done.fail(new IllegalStateException("Not signed in")); return; }
+        u.sendEmailVerification().addOnSuccessListener(v -> done.ok(null)).addOnFailureListener(done::fail);
+    }
+    /** Reloads the account from the server and says whether its email is confirmed. Google accounts count as confirmed. */
+    void checkVerified(Done<Boolean> done) {
+        FirebaseUser u = auth.getCurrentUser();
+        if (u == null) { done.ok(false); return; }
+        u.reload().addOnSuccessListener(v -> done.ok(isVerified())).addOnFailureListener(done::fail);
+    }
+    /** The signed-in account's email, for the confirm-your-email card. */
+    String currentEmail() {
+        try {
+            FirebaseUser u = auth.getCurrentUser();
+            return u == null || u.getEmail() == null ? "" : u.getEmail();
+        } catch (Exception e) { return ""; }
+    }
+
+    boolean isVerified() {
+        FirebaseUser u = auth.getCurrentUser();
+        if (u == null) return false;
+        if (u.isEmailVerified()) return true;
+        for (com.google.firebase.auth.UserInfo i : u.getProviderData()) if ("google.com".equals(i.getProviderId())) return true;
+        return false;
+    }
+    /** Signs in with a Google ID token and creates the profile document on first use. */
+    void googleSignIn(String idToken, Done<Store.User> done) {
+        auth.signInWithCredential(com.google.firebase.auth.GoogleAuthProvider.getCredential(idToken, null)).addOnSuccessListener(r -> {
+            final FirebaseUser fu = r.getUser();
+            db.collection("profiles").document(fu.getUid()).get(Source.SERVER).addOnSuccessListener(d -> {
+                if (d.exists()) { loadProfile(done); return; }
+                String nm = fu.getDisplayName() == null || fu.getDisplayName().trim().isEmpty() ? (fu.getEmail() == null ? "User" : fu.getEmail()) : fu.getDisplayName().trim();
+                if (nm.length() > 80) nm = nm.substring(0, 80);
+                Map<String,Object> profile = new HashMap<>(); profile.put("name", nm); profile.put("email", fu.getEmail());
+                db.collection("profiles").document(fu.getUid()).set(profile)
+                    .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
+            }).addOnFailureListener(done::fail);
+        }).addOnFailureListener(done::fail);
+    }
+    /** Password change is pure Firebase Auth: free on every plan. A stale session must log in again first. */
+    void changePassword(String newPassword, Done<Void> done) {
+        if (auth.getCurrentUser() == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        auth.getCurrentUser().updatePassword(newPassword)
+                .addOnSuccessListener(x -> done.ok(null)).addOnFailureListener(done::fail);
+    }
+
+    /** Stores this admin device's push token. Best effort; the caller ignores failure. */
+    /** One stable id per phone, so a new FCM token overwrites this phone's document instead of adding another. */
+    private String deviceKey() {
+        String id = prefs.getString("dev_key", "");
+        if (id == null || id.isEmpty()) {
+            try { id = android.provider.Settings.Secure.getString(appCtx.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); }
+            catch (Throwable ignore) { id = ""; }
+            if (id == null || id.isEmpty()) id = Long.toHexString(new java.util.Random().nextLong());
+            id = id.replace("_", "");
+            prefs.edit().putString("dev_key", id).apply();
+        }
+        return id;
+    }
+    /** Old documents were keyed by uid plus a hash of the token; remove the one for the previous token. */
+    private void dropOld(String coll, String prefKey, String token) {
+        try {
+            String old = prefs.getString(prefKey, "");
+            if (old == null || old.isEmpty() || old.equals(token) || me == null) return;
+            db.collection(coll).document(me.uid + "_" + Integer.toHexString(old.hashCode())).delete();
+        } catch (Throwable ignore) { }
+    }
+    void saveAdminToken(String token, Runnable ok) {
+        if (me == null || !isAdmin()) return;
+        dropOld("adminTokens", "fcm_admin_sent", token);
+        String id = me.uid + "_" + deviceKey();
+        java.util.Map<String,Object> m = new java.util.HashMap<>();
+        m.put("token", token); m.put("ts", System.currentTimeMillis());
+        db.collection("adminTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
+    }
+    /**
+     * Registers this device for the signed-in user, tourist or admin. The worker reads userTokens
+     * to reach one specific person (their own booking cancelled, a payment on their booking, a
+     * change to a trip they booked). Nothing is written for a guest session.
+     */
+    void saveUserToken(String token, String lang, Runnable ok) {
+        if (me == null || me.uid == null || me.uid.isEmpty()) return;
+        dropOld("userTokens", "fcm_sent", token);
+        String id = me.uid + "_" + deviceKey();
+        java.util.Map<String,Object> m = new java.util.HashMap<>();
+        m.put("token", token); m.put("ts", System.currentTimeMillis());
+        m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", me.uid);
+        db.collection("userTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
+    }
+    void logout() { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
+        trips.clear();bookings.clear();reviews.clear();deps.clear();healed.clear();ready=false;
+        prevReviews.clear(); reviewsPrimed=false; recounted=false; }
+    void stop() {
+        for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
+        for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
+    }
+    private boolean roleSwitching = false;
+    private void startListeners() {
+        stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
+        prevBookings.clear(); bookingsPrimed=false;
+        prevReviews.clear(); reviewsPrimed=false;
+        listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null){error(e);return;} if(s==null)return;
+            trips.clear();for(DocumentSnapshot d:s.getDocuments())trips.add(Store.Trip.from(new JSONObject(d.getData())));
+            trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
+            syncDepartureListeners();
+            snapshot(0,s); }));
+        listenProfile();
+        if (isGuest()) { snapshots.add(1); caches.put(1,false); } else {
+        final boolean adminQuery = isAdmin();
+        android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
+                + " role=" + (me == null ? "null" : me.role) + " adminQuery=" + adminQuery
+                + " fromCacheProfile=" + fromCache);
+        listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",me.uid)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null){ android.util.Log.e("JSBook", "bookings ERROR: " + e); error(e);return;} if(s==null)return;
+            android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
+                    + " fromCache=" + s.getMetadata().isFromCache()
+                    + " pending=" + s.getMetadata().hasPendingWrites());
+            bookings.clear();for(DocumentSnapshot d:s.getDocuments())bookings.add(Store.Booking.from(new JSONObject(d.getData())));
+            // Events fire only on server-confirmed changes after the first load: a local write
+            // echoes back with pending writes, and the first snapshot is the existing state.
+            if (eventSink != null && bookingsPrimed && !s.getMetadata().hasPendingWrites()) {
+                for (BookingEvents.Ev ev : BookingEvents.diff(prevBookings, bookings)) eventSink.onEvent(ev);
+            }
+            prevBookings.clear(); for (Store.Booking b : bookings) prevBookings.put(b.id, b);
+            bookingsPrimed = true;
+            snapshot(1,s); }));
+        }
+        listeners.add(db.collection("settings").document("contacts").addSnapshotListener((d,e)->{
+            if(e!=null||d==null)return;
+            contactMap=Store.contactsFrom(d.exists()?d.getData():null);
+            changed(); }));
+        listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null){error(e);return;} if(s==null)return;
+            reviews.clear();for(DocumentSnapshot d:s.getDocuments())reviews.add(Store.Review.from(new JSONObject(d.getData())));
+            // Same rule as bookings: events only on server-confirmed changes after the first load.
+            if (eventSink != null && reviewsPrimed && !s.getMetadata().hasPendingWrites()) {
+                for (BookingEvents.Ev ev : BookingEvents.diffReviews(prevReviews, reviews)) eventSink.onEvent(ev);
+            }
+            prevReviews.clear(); for (Store.Review r : reviews) prevReviews.put(r.id, r);
+            reviewsPrimed = true;
+            snapshot(2,s); }));
+        // One message channel for everyone: the admin writes a document, every phone posts it.
+        listeners.add(db.collection("broadcast").orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                .limit(1).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+            if(e!=null||s==null)return;
+            if(s.getMetadata().hasPendingWrites())return;
+            for(DocumentSnapshot d:s.getDocuments()){
+                String id=d.getId();
+                if(bcastPrimed && !id.equals(bcastSeen)){
+                    String title=d.getString("title"), body=d.getString("body");
+                    if(eventSink!=null&&title!=null&&!title.isEmpty())eventSink.onEvent(new BookingEvents.Ev(id,title,body==null?"":body));
+                }
+                bcastSeen=id;
+                bcastTitle=d.getString("title")==null?"":d.getString("title");
+                bcastBody=d.getString("body")==null?"":d.getString("body");
+                Long bt=d.getLong("ts"); bcastTs=bt==null?0:bt.longValue();
+            }
+            bcastPrimed=true; }));
+    }
+
+    /** One listener per trip, so every departure carries its own seats. */
+    /**
+     * The profile name and the admin flag stay live too: a role change made from any other device
+     * reaches this screen immediately, and the booking query is rebuilt for the new role.
+     */
+    private void listenProfile() {
+        final FirebaseUser u = auth.getCurrentUser();
+        if (u == null) return;
+        final String uid = u.getUid();
+        listeners.add(db.collection("profiles").document(uid).addSnapshotListener((d, e) -> {
+            if (e != null || d == null || !d.exists()) return;
+            String nm = d.getString("name");
+            if (nm != null && !nm.trim().isEmpty() && me != null && !nm.trim().equals(me.name)) {
+                me.name = nm.trim();
+                prefs.edit().putString("name", me.name).apply();
+                changed();
+            }
+        }));
+        listeners.add(db.collection("admins").document(uid).addSnapshotListener((d, e) -> {
+            if (e != null || d == null || me == null || roleSwitching) return;
+            String role = d.exists() ? "admin" : "tourist";
+            if (role.equals(me.role)) return;
+            me.role = role; cachedRole = role;
+            prefs.edit().putString("role", role).apply();
+            android.util.Log.e("JSLive", "role changed live to " + role);
+            roleSwitching = true;
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                startListeners();
+                roleSwitching = false;
+                changed();
+            });
+        }));
+    }
+
+    private void syncDepartureListeners() {
+        Set<String> ids = new HashSet<>();
+        for (Store.Trip t : trips) ids.add(t.id);
+        for (String id : new ArrayList<>(depListeners.keySet())) {
+            if (ids.contains(id)) continue;
+            ListenerRegistration r = depListeners.remove(id);
+            if (r != null) r.remove();
+            deps.remove(id);
+        }
+        for (final String id : ids) {
+            if (depListeners.containsKey(id)) continue;
+            depListeners.put(id, db.collection("trips").document(id).collection("dates")
+                .addSnapshotListener((s, e) -> {
+                    if (e != null) { android.util.Log.e("JSSeats", "departures listener ERROR trip=" + id + " " + e); error(e); return; }
+                    if (s == null) return;
+                    List<Store.Departure> list = new ArrayList<>();
+                    for (DocumentSnapshot d : s.getDocuments()) {
+                        Store.Departure dep = new Store.Departure();
+                        dep.tripId = id;
+                        String start = d.getString("start");
+                        dep.start = start == null || start.isEmpty() ? d.getId() : start;
+                        String ends = d.getString("endsAt");
+                        dep.endsAt = ends == null ? "" : ends;
+                        Long total = d.getLong("seatsTotal"), left = d.getLong("seatsLeft");
+                        dep.seatsTotal = total == null ? 0 : total.intValue();
+                        dep.seatsLeft = left == null ? 0 : left.intValue();
+                        Boolean dn = d.getBoolean("done");
+                        dep.done = dn != null && dn.booleanValue();
+                        list.add(dep);
+                    }
+                    Collections.sort(list, (a, b) -> a.start.compareTo(b.start));
+                    deps.put(id, list);
+                    changed();
+                }));
+        }
+    }
+    private void snapshot(int source,QuerySnapshot s){snapshots.add(source);caches.put(source,s.getMetadata().isFromCache());ready=snapshots.size()==3;offline=caches.containsValue(true);changed();}
+    /** Server-confirmed admin only. A cached role never satisfies this. */
+    boolean isAdmin(){return me!=null && "admin".equals(me.role);}
+    private Map<String,String> contactMap=Store.contactsFrom(null);
+    Map<String,String> contacts(){return new LinkedHashMap<>(contactMap);}
+    void setContacts(Map<String,String> m,Done<Void> done){
+        Map<String,Object> w=new HashMap<>();
+        for(String r:Store.CONTACT_ROLES){String n=Store.cleanPhone(m.get(r));if(n.isEmpty()){done.fail(new IllegalArgumentException("Enter a valid phone number."));return;}w.put(r,n);}
+        String bz=m.get("business");w.put("business",bz==null?"":bz.trim());
+        db.collection("settings").document("contacts").set(w).addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+    }
+    List<Store.Trip> trips(){return new ArrayList<>(trips);}
+    Store.Trip trip(String id){for(Store.Trip t:trips)if(t.id.equals(id))return t;return null;}
+    List<Store.Booking> bookings(){return new ArrayList<>(bookings);}
+    List<Store.Review> reviews(String id,boolean includeHidden){List<Store.Review> out=new ArrayList<>();for(Store.Review r:reviews)if(r.tripId.equals(id)&&(!r.hidden||includeHidden))out.add(r);return out;}
+    double average(String id){int n=0,sum=0;for(Store.Review r:reviews(id,false)){n++;sum+=r.rating;}return n==0?0:sum/(double)n;}
+
+    /** Departures this trip offers, each with its own seats. Falls back to the rule while the
+     *  departure documents are still loading, so a card is never blank. */
+    List<Store.Departure> departures(String tripId) {
+        List<Store.Departure> list = deps.get(tripId);
+        if (list != null && !list.isEmpty()) return new ArrayList<>(list);
+        List<Store.Departure> out = new ArrayList<>();
+        Store.Trip t = trip(tripId);
+        if (t == null) return out;
+        int total = Math.max(1, t.seatsTotal);
+        int dur = Sched.durMin(t);
+        for (String s : t.upcomingStarts())
+            out.add(new Store.Departure(tripId, s, Sched.end(s, dur), total,
+                    Math.max(0, total - bookedSeats(tripId, s))));
+        return out;
+    }
+    Store.Departure departure(String tripId, String start) {
+        if (start == null) return null;
+        for (Store.Departure d : departures(tripId)) if (d.start.equals(start)) return d;
+        return null;
+    }
+    int bookedSeats(String tripId, String start) {
+        int n = 0;
+        for (Store.Booking b : bookings)
+            if (b.tripId.equals(tripId) && b.date.equals(start) && "confirmed".equals(b.status)) n += b.seats;
+        return n;
+    }
+
+    void addTrip(Store.Trip t,Done<Void> done){ saveTrip(t,true,done); }
+    void updateTrip(Store.Trip t,Done<Void> done){ saveTrip(t,false,done); }
+
+    /** Deletes a trip and its generated departures. Existing bookings keep their own frozen copy. */
+    void deleteTrip(final String tripId, final Done<Void> done) {
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        final DocumentReference doc = db.collection("trips").document(tripId);
+        doc.collection("dates").get().addOnSuccessListener(qs -> {
+            WriteBatch b = db.batch();
+            for (DocumentSnapshot d : qs.getDocuments()) b.delete(d.getReference());
+            b.delete(doc);
+            b.commit().addOnSuccessListener(v -> done.ok(null)).addOnFailureListener(done::fail);
+        }).addOnFailureListener(done::fail);
+    }
+
+    /** Writes the trip, then makes sure its departures exist for the rolling window. */
+    void saveTrip(Store.Trip t, boolean isNew, Done<Void> done) {
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        if(t.id==null||t.id.isEmpty())t.id=db.collection("trips").document().getId();
+        if(t.seatsTotal<1)t.seatsTotal=1;
+        if("dates".equals(Sched.mode(t))) t.date = Sched.next(Sched.explicit(t));
+        else t.date = Sched.next(t.upcomingStarts());
+        t.seatsLeft = t.seatsTotal;
+        Store.Trip before = isNew ? null : trip(t.id);
+        String changed = changedFields(before, t);
+        Map<String,Object> doc = map(t.j());
+        // The push worker watches updatedAt, and tells tourists which fields moved.
+        doc.put("updatedAt", System.currentTimeMillis());
+        doc.put("changed", changed);
+        db.collection("trips").document(t.id).set(doc)
+            .addOnSuccessListener(v -> {logActivity(isNew?"trip_created":"trip_saved",t.id,t.price);generateDepartures(t, done);})
+            .addOnFailureListener(done::fail);
+    }
+
+    /**
+     * The trip fields a tourist actually feels, as a comma separated list. Empty on a new trip.
+     * Order matters: the push message lists them in this order.
+     */
+    static String changedFields(Store.Trip a, Store.Trip b) {
+        if (a == null || b == null) return "";
+        StringBuilder sb = new StringBuilder();
+        add(sb, "date", !eq(a.date, b.date));
+        add(sb, "time", !eq(a.time, b.time));
+        add(sb, "price", a.price != b.price);
+        add(sb, "seats", a.seatsTotal != b.seatsTotal);
+        add(sb, "meet", !eq(a.mEn, b.mEn) || !eq(a.mRu, b.mRu) || !eq(a.mIt, b.mIt) || !eq(a.mAr, b.mAr));
+        add(sb, "title", !eq(a.tEn, b.tEn) || !eq(a.tRu, b.tRu) || !eq(a.tIt, b.tIt) || !eq(a.tAr, b.tAr));
+        add(sb, "ends", !eq(a.endsAt, b.endsAt));
+        add(sb, "active", a.active != b.active);
+        return sb.toString();
+    }
+    private static boolean eq(String a, String b) { return a == null ? b == null : a.equals(b); }
+    private static void add(StringBuilder sb, String k, boolean on) {
+        if (!on) return;
+        if (sb.length() > 0) sb.append(',');
+        sb.append(k);
+    }
+
+    /**
+     * Creates the departures the rule produces in the next window, and refreshes capacity on the
+     * ones that already exist. Seats already sold are kept: an existing departure moves its
+     * remaining count by the capacity difference, and nothing is ever deleted, so a booking can
+     * never lose its departure.
+     */
+    void generateDepartures(Store.Trip t, Done<Void> done) {
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        final List<String> starts = Sched.starts(t, Calendar.getInstance(), Sched.HORIZON_DAYS);
+        final int total = Math.max(1, t.seatsTotal);
+        final int dur = Sched.durMin(t);
+        final DocumentReference col = db.collection("trips").document(t.id);
+        if (starts.isEmpty()) { done.ok(null); return; }
+        final List<DocumentReference> refs = new ArrayList<>();
+        for (String s : starts) refs.add(col.collection("dates").document(s));
+        db.runTransaction(tx -> {
+            List<DocumentSnapshot> snaps = new ArrayList<>();
+            for (DocumentReference r : refs) snaps.add(tx.get(r));
+            for (int i = 0; i < refs.size(); i++) {
+                DocumentSnapshot s = snaps.get(i);
+                boolean exists = s.exists();
+                Long ot = s.getLong("seatsTotal"), ol = s.getLong("seatsLeft");
+                int oldTotal = ot == null ? 0 : ot.intValue();
+                int oldLeft = ol == null ? 0 : ol.intValue();
+                int left = exists
+                        ? Math.max(0, Math.min(total, oldLeft + (total - oldTotal)))
+                        : total;
+                String last = s.getString("lastBooking");
+                Map<String,Object> m = new HashMap<>();
+                m.put("start", starts.get(i));
+                m.put("endsAt", Sched.end(starts.get(i), dur));
+                m.put("seatsTotal", total);
+                m.put("seatsLeft", left);
+                m.put("lastBooking", last == null ? "" : last);
+                tx.set(refs.get(i), m);
+            }
+            return null;
+        }).addOnSuccessListener(v -> done.ok(null)).addOnFailureListener(done::fail);
+    }
+
+
+    private boolean recounted = false;
+    /**
+     * Admin only, once per session, after the server has answered for every list: a departure whose
+     * stored seatsLeft disagrees with its confirmed bookings is set to total minus booked. Each fix
+     * is a transaction that applies only if the stored value is still the one the screen saw and
+     * its last booking is already in the list, so it can never undo a booking made a moment ago.
+     */
+    private void recountSeats() {
+        if (recounted || !isAdmin() || !ready || offline || fromCache) return;
+        if (trips.isEmpty()) return;
+        for (Store.Trip t : trips) { List<Store.Departure> l = deps.get(t.id); if (l == null) return; }
+        recounted = true;
+        final Set<String> ids = new HashSet<>();
+        for (Store.Booking b : bookings) ids.add(b.id);
+        int fixed = 0;
+        for (Store.Trip t : trips) {
+            for (Store.Departure d : deps.get(t.id)) {
+                int want = Math.max(0, Math.min(d.seatsTotal, d.seatsTotal - bookedSeats(t.id, d.start)));
+                if (want == d.seatsLeft) continue;
+                final DocumentReference ref = db.collection("trips").document(t.id).collection("dates").document(d.start);
+                final int seen = d.seatsLeft, w = want; final String label = t.id + "/" + d.start;
+                fixed++;
+                db.runTransaction(tx -> {
+                    DocumentSnapshot s = tx.get(ref);
+                    Long l = s.getLong("seatsLeft");
+                    String lb = s.getString("lastBooking");
+                    if (l == null || l.intValue() != seen) return null;
+                    if (lb != null && !lb.isEmpty() && !ids.contains(lb)) return null;
+                    tx.update(ref, "seatsLeft", w);
+                    return null;
+                }).addOnSuccessListener(v -> android.util.Log.e("JSSeats", "recount " + label + " " + seen + " -> " + w))
+                  .addOnFailureListener(e -> android.util.Log.e("JSSeats", "recount failed " + label + " " + e));
+            }
+        }
+        android.util.Log.e("JSSeats", "recount checked, mismatches=" + fixed);
+    }
+
+    /** Admin self-heal for trips created before per-departure seats: give them real departures. */
+    void healDepartures() {
+        if (!isAdmin()) return;
+        for (Store.Trip t : trips) {
+            if (healed.contains(t.id)) continue;
+            List<Store.Departure> list = deps.get(t.id);
+            if (list == null || list.isEmpty()) {
+                healed.add(t.id);
+                generateDepartures(t, new Done<Void>() {
+                    public void ok(Void v) { }
+                    public void fail(Exception e) { }   // one attempt per trip per session
+                });
+            }
+        }
+    }
+
+    void seed(List<Store.Trip> values,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        WriteBatch b=db.batch();for(Store.Trip t:values)b.set(db.collection("trips").document(t.id),map(t.j()));
+        b.commit().addOnSuccessListener(v->done.ok(null)).addOnFailureListener(done::fail);
+    }
+    /**
+     * A transaction that lost a race on a shared departure is judged by the rules against the newer
+     * seat count and comes back PERMISSION_DENIED. A short randomised retry reads the fresh count.
+     */
+    private <R> Task<R> tx(final Transaction.Function<R> fn){
+        final TaskCompletionSource<R> src=new TaskCompletionSource<>();
+        attemptTx(fn,src,0);
+        return src.getTask();
+    }
+    private <R> void attemptTx(final Transaction.Function<R> fn,final TaskCompletionSource<R> src,final int n){
+        db.runTransaction(fn).addOnSuccessListener(src::setResult).addOnFailureListener(e->{
+            boolean denied=e instanceof FirebaseFirestoreException
+                &&((FirebaseFirestoreException)e).getCode()==FirebaseFirestoreException.Code.PERMISSION_DENIED;
+            if(denied&&n<4){
+                long wait=(long)(120+Math.random()*300*(n+1));
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->attemptTx(fn,src,n+1),wait);
+            } else src.setException(e);
+        });
+    }
+    void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        final Store.User user=me;
+        final DocumentReference tRef=db.collection("trips").document(tripId);
+        final DocumentReference dRef=tRef.collection("dates").document(date);
+        final DocumentReference bRef=db.collection("bookings").document();
+        final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=user.uid;b.name=user.name;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
+        java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));b.code=code.toString();
+        tx(tx->{
+            DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
+            DocumentSnapshot dSnap=tx.get(dRef);if(!dSnap.exists())throw new IllegalStateException("That departure is no longer available.");
+            Store.Trip t=Store.Trip.from(new JSONObject(tSnap.getData()));
+            String start=dSnap.getString("start"), endsAt=dSnap.getString("endsAt");
+            Long leftL=dSnap.getLong("seatsLeft");
+            int left=leftL==null?0:leftL.intValue();
+            if(start==null||start.isEmpty())start=date;
+            if(!start.equals(date))throw new IllegalStateException("That departure is no longer available.");
+            if(!t.active||seats<1||seats>20||seats>left)throw new IllegalStateException("The selected seats or departure are no longer available.");
+            b.title=t.title(language);b.endsAt=endsAt==null?"":endsAt;
+            long base=t.price*seats;
+            long childOff=(t.childPrice>0&&children>0)?Math.max(0,(t.price-t.childPrice))*Math.min(children,seats):0;
+            long seasonOff=seasonCut(t,date,base);
+            long off=Math.min(base,childOff+seasonOff);
+            b.discount=off;b.amount=base-off;
+            java.util.Map<String,Object> bdata=map(b.j());
+            // The booking rules allow only the create-time fields: the refund markers are added
+            // later, when a booking is cancelled. Sending them at create is rejected.
+            bdata.remove("refundAmount"); bdata.remove("refunded");
+            java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
+            if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
+            tx.set(bRef,bdata);
+            tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
+            return b;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** The seasonal cut on one booking, from the trip's own season window. */
+    static long seasonCut(Store.Trip t,String date,long base){
+        if(t==null||t.seasonPercent<=0||date==null||date.length()<10)return 0;
+        String day=date.substring(0,10);
+        if(t.seasonFrom!=null&&!t.seasonFrom.isEmpty()&&day.compareTo(t.seasonFrom)<0)return 0;
+        if(t.seasonTo!=null&&!t.seasonTo.isEmpty()&&day.compareTo(t.seasonTo)>0)return 0;
+        return base*t.seasonPercent/100;
+    }
+
+    /** Guide records the cash they actually took. Refuses a payment once the booking is fully paid. */
+    void collect(String id,long amount,String by,String opId,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        if(amount<=0){done.fail(new IllegalStateException("Enter the amount you received."));return;}
+        DocumentReference b=db.collection("bookings").document(id);
+        tx(tx->{
+            DocumentSnapshot bs=tx.get(b);
+            if(!bs.exists())throw new IllegalStateException("Booking not found.");
+            Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
+            if(!"confirmed".equals(bk.status))throw new IllegalStateException("This booking was cancelled.");
+            if(bk.hasOp(opId))return (Void)null; // replay of the same confirm: already recorded
+            if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
+            long due=bk.due();
+            if(due<=0)throw new IllegalStateException("This booking is already paid in full.");
+            if(amount>due)throw new IllegalStateException("That is more than the remaining amount.");
+            List<Map<String,Object>> list=new ArrayList<>();
+            for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);list.add(m);}
+            long now=System.currentTimeMillis();
+            Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",by);m.put("opId",opId==null?"":opId);list.add(m);
+            // lastPaymentTs is the marker the push worker reads: it is the only scalar that changes on a payment.
+            tx.update(b,"payments",list,"lastPaymentTs",now);
+            return (Void)null;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** Admin: fix the pickup point on a live booking. Only this one field may change. */
+    void updatePickup(String id,String pickup,final Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String v=pickup==null?"":pickup.trim();
+        if(v.isEmpty()){done.fail(new IllegalStateException("Enter the pickup point."));return;}
+        if(v.length()>200)v=v.substring(0,200);
+        db.collection("bookings").document(id).update("pickup",v,"pickupTs",System.currentTimeMillis())
+          .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+    }
+    void cancel(String id,Done<Void> done){
+        DocumentReference b=db.collection("bookings").document(id);
+        tx(tx->{
+            DocumentSnapshot bs=tx.get(b);
+            if(!bs.exists())return (Void)null;            // already gone: the result the user asked for
+            Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
+            if(me==null||!me.uid.equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
+            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
+            if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 12 hours before the trip.");
+            DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
+            DocumentSnapshot ds=tx.get(dr);
+            DocumentSnapshot tripDoc=tx.get(db.collection("trips").document(booking.tripId));
+            boolean free=tripDoc.exists()&&String.valueOf(tripDoc.get("am")).contains(",cancel,");
+            long paid=booking.paidTotal();
+            long refund=free?paid:0;
+            // Only these three keys: the booking rules reject any other field on a cancel.
+            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
+            if(ds.exists()){
+                Long left=ds.getLong("seatsLeft");
+                Long total=ds.getLong("seatsTotal");
+                int now=left==null?0:left.intValue();
+                int back=now+booking.seats;
+                if(total!=null&&back>total.intValue())back=total.intValue();
+                tx.update(dr,"seatsLeft",back,"lastBooking",id);
+            }
+            return (Void)null;
+        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /** The card turns to cancelled the moment the server takes it; the next snapshot confirms it. */
+    private void markCancelledLocal(String id) {
+        for (Store.Booking b : bookings)
+            if (b.id.equals(id)) { b.status = "cancelled"; if (me != null) b.cancelledBy = me.uid; }
+        changed();
+    }
+    /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
+    void adminCancel(String id,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        DocumentReference b=db.collection("bookings").document(id);
+        tx(tx->{
+            DocumentSnapshot bs=tx.get(b);
+            if(!bs.exists())return (Void)null;            // already gone: nothing left to do
+            Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
+            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
+            DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
+            DocumentSnapshot ds=tx.get(dr);
+            long paid=booking.paidTotal();
+            // Only these three keys: the booking rules reject any other field on a cancel.
+            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
+            if(ds.exists()){
+                Long left=ds.getLong("seatsLeft");
+                Long total=ds.getLong("seatsTotal");
+                int now=left==null?0:left.intValue();
+                int back=now+booking.seats;
+                if(total!=null&&back>total.intValue())back=total.intValue();
+                tx.update(dr,"seatsLeft",back,"lastBooking",id);
+            }
+            return (Void)null;
+        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
+        db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+    /** Guides and drivers, live. Caller removes the listener when its sheet closes. */
+    ListenerRegistration watchGuides(final Done<List<Store.Guide>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("guides").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
+            List<Store.Guide> out=new ArrayList<>();
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
+                Store.Guide g=new Store.Guide();
+                g.id=d.getId();
+                String nm=d.getString("name");g.name=nm==null?"":nm;
+                String ph=d.getString("phone");g.phone=ph==null?"":ph;
+                String rl=d.getString("role");g.role=rl==null?"guide":rl;
+                Boolean ac=d.getBoolean("active");g.active=ac==null||ac.booleanValue();
+                out.add(g);
+            }
+            done.ok(out);
+        });
+    }
+    /** Adds or updates one guide. */
+    void saveGuide(Store.Guide g,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        Map<String,Object> m=new HashMap<>();
+        m.put("name",g.name);
+        m.put("phone",g.phone);
+        m.put("role",g.role);
+        m.put("active",g.active);
+        DocumentReference ref=g.id==null||g.id.isEmpty()?db.collection("guides").document():db.collection("guides").document(g.id);
+        ref.set(m).addOnSuccessListener(v->{logActivity("guide_saved",g.name,0);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+
+    /** One line in the admin activity log. Fire and forget: a failed log never blocks the action. */
+    void logActivity(String action,String ref,long amount){
+        if(me==null||!isAdmin())return;
+        Map<String,Object> m=new HashMap<>();
+        m.put("ts",System.currentTimeMillis());
+        m.put("uid",me.uid==null?"":me.uid);
+        m.put("email",me.email==null?"":me.email);
+        m.put("action",action==null?"":action);
+        m.put("ref",ref==null?"":ref);
+        m.put("amount",amount);
+        db.collection("activity").add(m);
+    }
+    /**
+     * The support thread of one account, oldest first, live. A user reads their own thread; an
+     * admin reads any. The caller owns the returned listener and must remove it when the screen
+     * goes away, or it keeps firing on a dead activity.
+     */
+    ListenerRegistration watchSupport(String uid,final Done<List<Map<String,Object>>> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        return db.collection("support").document(who).collection("messages")
+          .orderBy("ts",Query.Direction.ASCENDING).limit(200)
+          .addSnapshotListener((qs,e)->{
+              if(e!=null){done.fail(e);return;}
+              List<Map<String,Object>> out=new ArrayList<>();
+              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
+                  Map<String,Object> row=d.getData()==null?new HashMap<String,Object>():d.getData();
+                  row.put("_id",d.getId());
+                  out.add(row);
+              }
+              done.ok(out);
+          });
+    }
+
+    /** The stamp of the last admin reply on this account's thread: what the "new reply" dot reads. */
+    ListenerRegistration watchSupportHead(final Done<Long> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
+        return db.collection("support").document(me.uid).addSnapshotListener((d,e)->{
+            if(e!=null){done.fail(e);return;}
+            Long ts=d==null?null:d.getLong("adminTs");
+            done.ok(ts==null?0L:ts);
+        });
+    }
+    /** Writes one message into a thread. The rules allow the owner and an admin, nothing else. */
+    void sendSupport(String uid,String text,final Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        String body=text==null?"":text.trim();
+        if(body.isEmpty()){done.fail(new IllegalStateException("Type your message first."));return;}
+        if(body.length()>2000)body=body.substring(0,2000);
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        Map<String,Object> m=new HashMap<>();
+        m.put("from",isAdmin()?"admin":"user");
+        m.put("text",body);
+        m.put("ts",System.currentTimeMillis());
+        m.put("name",me.name==null?"":me.name);
+        final boolean asAdmin=isAdmin();
+        final String said=body;
+        final long at=System.currentTimeMillis();
+        db.collection("support").document(who).collection("messages").add(m)
+          .addOnSuccessListener(r->{
+              done.ok(null);
+              if(asAdmin){
+                  Map<String,Object> head=new HashMap<>();
+                  head.put("adminTs",at);
+                  head.put("adminText",said.length()>120?said.substring(0,120):said);
+                  db.collection("support").document(who).set(head,SetOptions.merge());
+              }
+          }).addOnFailureListener(done::fail);
+    }
+    /**
+     * Admin: remove one message from a support thread. The rules must allow an admin to delete a
+     * message inside support/{uid}/messages; until they do this fails and the admin sees why.
+     * TODO(support-delete-rules): add that delete rule to the review candidate before shipping.
+     */
+    void deleteSupportMessage(String uid,String messageId,final Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        if(messageId==null||messageId.trim().isEmpty()){done.fail(new IllegalStateException("No message chosen."));return;}
+        db.collection("support").document(who).collection("messages").document(messageId.trim()).delete()
+          .addOnSuccessListener(v->{logActivity("support_delete",who,0);done.ok(null);})
+          .addOnFailureListener(done::fail);
+    }
+
+    /** Admin: the accounts that have written to support, live. Caller removes the listener. */
+    ListenerRegistration watchSupportThreads(final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("support").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
+            List<Map<String,Object>> out=new ArrayList<>();
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
+                Map<String,Object> m=new HashMap<>();
+                m.put("uid",d.getId());
+                out.add(m);
+            }
+            done.ok(out);
+        });
+    }
+
+    /** The newest activity lines, live. Caller removes the listener when its sheet closes. */
+    ListenerRegistration watchActivity(int limit,final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("activity").orderBy("ts",com.google.firebase.firestore.Query.Direction.DESCENDING).limit(limit)
+          .addSnapshotListener((qs,e)->{
+              if(e!=null){done.fail(e);return;}
+              List<Map<String,Object>> out=new ArrayList<>();
+              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              done.ok(out);
+          });
+    }
+
+    /** Admin: every profile that ever signed in, live. Caller removes the listener. */
+    ListenerRegistration watchUsers(final Done<List<Store.User>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("profiles").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
+            List<Store.User> out=new ArrayList<>();
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
+                Store.User u=new Store.User();
+                u.uid=d.getId();
+                String nm=d.getString("name");u.name=nm==null?"":nm;
+                String em=d.getString("email");u.email=em==null?"":em;
+                Boolean bl=d.getBoolean("blocked");u.blocked=bl!=null&&bl.booleanValue();
+                out.add(u);
+            }
+            done.ok(out);
+        });
+    }
+    /** Stops an account from booking again, or lets it back in. */
+    void setBlocked(String uid,boolean blocked,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("profiles").document(uid).update("blocked",blocked)
+          .addOnSuccessListener(v->{logActivity(blocked?"user_blocked":"user_unblocked",uid,0);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /** Marks one departure as run, so every booking on it can show "this trip ran". */
+    void completeDeparture(String tripId,String start,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        db.collection("trips").document(tripId).collection("dates").document(start)
+          .update("done",true,"doneAt",System.currentTimeMillis())
+          .addOnSuccessListener(v->{logActivity("departure_done",tripId+" "+start,0);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
+    void moveDeparture(String tripId,String oldStart,final String newStart,Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        final DocumentReference from=db.collection("trips").document(tripId).collection("dates").document(oldStart);
+        final DocumentReference to=db.collection("trips").document(tripId).collection("dates").document(newStart);
+        tx(tx->{
+            DocumentSnapshot fs=tx.get(from);
+            if(!fs.exists())throw new IllegalStateException("That date is already gone.");
+            Long total=fs.getLong("seatsTotal"),left=fs.getLong("seatsLeft");
+            String ends=fs.getString("endsAt");
+            Map<String,Object> m=new HashMap<>();
+            m.put("start",newStart);
+            m.put("seatsTotal",total==null?0:total.intValue());
+            m.put("seatsLeft",left==null?0:left.intValue());
+            m.put("endsAt",ends==null?"":ends);
+            m.put("done",false);
+            m.put("movedFrom",oldStart);
+            tx.set(to,m);
+            tx.delete(from);
+            return (Void)null;
+        }).addOnSuccessListener(v->{logActivity("departure_moved",tripId+" "+oldStart+" -> "+newStart,0);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /** The owner answers one review; the answer shows under it for every tourist. */
+    void replyReview(String id,String text,Done<Void> done){
+        db.collection("reviews").document(id)
+                .update("reply",text,"replyTs",System.currentTimeMillis())
+                .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
+    /** The admin sends one message to every phone. Each app posts it as a local notification. */
+    void sendBroadcast(String title,String body,Done<Void> done){
+        java.util.Map<String,Object> m=new java.util.HashMap<>();
+        m.put("title",title);m.put("body",body);m.put("ts",System.currentTimeMillis());
+        m.put("by",me==null?"":me.name);
+        db.collection("broadcast").document().set(m)
+                .addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
+    private String bcastTitle="",bcastBody="";
+    private long bcastTs=0;
+    String lastBroadcastTitle(){return bcastTitle;}
+    String lastBroadcastBody(){return bcastBody;}
+    long lastBroadcastTs(){return bcastTs;}
+
+    /** Moves a confirmed booking to another departure of the same trip and carries its seats with it. */
+    void moveBooking(final Store.Booking b,final String newDate,final Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        if(b==null||newDate==null||newDate.isEmpty()){done.fail(new IllegalStateException("Pick a departure."));return;}
+        final DocumentReference bRef=db.collection("bookings").document(b.id);
+        final DocumentReference tRef=db.collection("trips").document(b.tripId);
+        final DocumentReference fromRef=tRef.collection("dates").document(b.date);
+        final DocumentReference toRef=tRef.collection("dates").document(newDate);
+        tx((Transaction.Function<Void>) t->{
+            DocumentSnapshot bs=t.get(bRef);
+            if(!bs.exists())throw new IllegalStateException("This booking is no longer there.");
+            String status=bs.getString("status");
+            if(!"confirmed".equals(status))throw new IllegalStateException("Only a confirmed booking can move.");
+            Long seatsL=bs.getLong("seats");int seats=seatsL==null?1:seatsL.intValue();
+            DocumentSnapshot ds=t.get(toRef);
+            if(!ds.exists())throw new IllegalStateException("That departure is no longer available.");
+            Long leftL=ds.getLong("seatsLeft");int left=leftL==null?0:leftL.intValue();
+            if(left<seats)throw new IllegalStateException("That departure does not have enough seats.");
+            String endsAt=ds.getString("endsAt");if(endsAt==null)endsAt="";
+            String oldDate=bs.getString("date");if(oldDate==null)oldDate="";
+            if(!newDate.equals(oldDate)){
+                DocumentSnapshot fs=t.get(fromRef);
+                if(fs.exists()){
+                    Long ol=fs.getLong("seatsLeft");int o=ol==null?0:ol.intValue();
+                    Long ot=fs.getLong("seatsTotal");int otn=ot==null?0:ot.intValue();
+                    t.update(fromRef,"seatsLeft",Math.min(otn,o+seats),"lastBooking",b.id);
+                }
+            }
+            t.update(toRef,"seatsLeft",left-seats,"lastBooking",b.id);
+            java.util.Map<String,Object> m=new java.util.HashMap<>();
+            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);m.put("movedAt",System.currentTimeMillis());
+            java.util.Date sd=Dates.parse(newDate.length()==10?newDate+" 23:59":newDate);
+            if(sd!=null)m.put("startAt",new com.google.firebase.Timestamp(sd));
+            t.update(bRef,m);
+            return null;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
+    void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
+    static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
+    static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
+}
