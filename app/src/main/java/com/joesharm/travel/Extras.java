@@ -245,7 +245,7 @@ class Extras {
         String when = Dates.fmt(t.nextStart(), MainActivity.LN[m.li]);
         if (when != null && !when.isEmpty()) sb.append("\n").append(when);
         sb.append("\n").append(m.money(t.price)).append(" ").append(m.T("per_person"));
-        sb.append("\n").append(tripLink(t.id));
+        sb.append("\n").append(m.T("book_in_app"));
         sb.append("\nJoe Sharm Travel");
         return sb.toString();
     }
