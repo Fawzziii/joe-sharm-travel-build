@@ -253,7 +253,8 @@ class AdminExtra {
     /** Draws the user list into the open sheet, and redraws it whenever a profile changes. */
     static void fillUsers(final MainActivity m, LinearLayout f, final List<Store.User> users) {
         while (f.getChildCount() > 1) f.removeViewAt(f.getChildCount() - 1);
-        if (users.isEmpty()) f.addView(m.tv(m.T("no_users"), 13, MainActivity.MUTED, false), m.lp(10));
+        if (users.isEmpty()) f.addView(m.emptyState(R.drawable.ic_person, m.T("no_users"),
+                m.L4("New accounts will appear here.", "\u041d\u043e\u0432\u044b\u0435 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u044b \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.", "I nuovi account appariranno qui.", "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."), null, null), m.lp(10));
         for (final Store.User u : users) {
             int count = 0;
             long paid = 0;
@@ -298,7 +299,8 @@ class AdminExtra {
                     + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.money(k.amount),
                     11, "cancelled".equals(k.status) ? MainActivity.RED : MainActivity.GREENOK, false), m.lp(2));
         }
-        if (shown == 0) f.addView(m.tv(m.T("no_bookings"), 13, MainActivity.MUTED, false), m.lp(10));
+        if (shown == 0) f.addView(m.emptyState(R.drawable.ic_ticket, m.T("no_bookings"),
+                m.L4("Bookings will appear here as they come in.", "\u0411\u0440\u043e\u043d\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e \u043c\u0435\u0440\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f.", "Le prenotazioni appariranno qui man mano.", "\u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u064a\u062c\u064a."), null, null), m.lp(10));
         Button blk = m.btn(u.blocked ? m.T("unblock") : m.T("block"), u.blocked ? MainActivity.GREENOK : MainActivity.RED);
         final boolean next = !u.blocked;
         blk.setOnClickListener(new View.OnClickListener() {
