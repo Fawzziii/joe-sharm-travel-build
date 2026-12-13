@@ -428,14 +428,6 @@ abstract class UiHelpers extends UiWidgets {
 
 
     void openBooking(Store.Trip t) {
-        if (isGuest()) {
-            // Keep the choices and come straight back here once the account is ready.
-            saveBookDraft();
-            bkReturnAfterAuth = true;
-            toast(T("auth_need"));
-            promptSignIn();
-            return;
-        }
         curTrip = t.id;
         String first = firstOpenStart(t.id);
         bkDate = first.length() >= 10 ? first.substring(0, 10) : "";
@@ -506,7 +498,14 @@ abstract class UiHelpers extends UiWidgets {
 
     /** The same press, with the button that started it so it can say it is working. */
     void confirmBooking(final Store.Trip t, final android.widget.Button go) {
-        if (isGuest()) { toast(T("auth_need")); promptSignIn(); return; }
+        if (isGuest()) {
+            // Everything is chosen first; the account is the last step, and the draft brings the form back.
+            saveBookDraft();
+            bkReturnAfterAuth = true;
+            toast(T("auth_need"));
+            promptSignIn();
+            return;
+        }
         if (bkSlot().isEmpty()) { toast(T("pick_dep")); return; }
         Store.Departure d = store.departure(t.id, bkSlot());
         if (d == null || d.soldOut()) { toast(T("no_seats")); return; }
@@ -514,7 +513,7 @@ abstract class UiHelpers extends UiWidgets {
         final String place = bkPickup == null ? "" : bkPickup.getText().toString().trim();
         if (place.isEmpty()) { toast(T("pickup_need")); return; }
         final String selected = bkSlot();
-        requireVerified(new Runnable() {
+        ((Runnable) new Runnable() {
             public void run() {
                 if (busy) return;
                 busy = true;
@@ -524,6 +523,7 @@ abstract class UiHelpers extends UiWidgets {
                         busy = false;
                         setBusy(go, false, null);
                         showConfirm(t, b, count, place, selected);
+                        verifyAfterBooking();
                     }
                     public void fail(Exception e) {
                         busy = false;
@@ -532,9 +532,19 @@ abstract class UiHelpers extends UiWidgets {
                     }
                 });
             }
-        });
+        }).run();
     }
 
+
+
+    /** The email confirmation is asked for once the booking exists, never before it. */
+    void verifyAfterBooking() {
+        if (store.cloud == null || store.cloud.isVerified()) return;
+        store.cloud.sendVerification(new CloudStore.Done<Void>() {
+            public void ok(Void v) { toast(T("verify_sent")); }
+            public void fail(Exception e) { }
+        });
+    }
 
 
     List<String> slotList(Store.Trip t) {
@@ -612,6 +622,18 @@ abstract class UiHelpers extends UiWidgets {
         TextView cd = tv(code, 24, TEAL, true);
         cd.setGravity(Gravity.CENTER);
         f.addView(cd, lp(8));
+        Store.User me = store.session();
+        if (me != null && me.phone != null && !me.phone.trim().isEmpty()) {
+            TextView ph = tv(T("phone") + ": " + me.phone, 12, MUTED, false);
+            ph.setGravity(Gravity.CENTER);
+            f.addView(ph, lp(2));
+        }
+        final String waMsg = String.format(T("wa_msg"), t.title(li), when, "" + n, pk, code);
+        Button wa = btn(T("contact_wa"), GREENOK);
+        wa.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openWhatsApp(store.contacts().get("guide"), waMsg); }
+        });
+        f.addView(wa, lp(8));
         Button q = btn(T("show_qr"), NAVY);
         q.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { showQr(code, t.title(li), when, n); }
