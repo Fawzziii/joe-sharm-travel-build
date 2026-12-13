@@ -513,6 +513,8 @@ abstract class BookingScreens extends ExtraScreens {
         pendingTripPhotos = editing == null ? new ArrayList<String>() : new ArrayList<String>(editing.customPhotos);
         final String oldTitle = editing == null ? "" : editing.tEn;
         final String oldDesc = editing == null ? "" : editing.dEn;
+        final String oldInc = editing == null ? "" : editing.incEn;
+        final String oldEx = editing == null ? "" : editing.exEn;
 
         final EditText tEn = field(T("f_title_en"), false);
         tEn.setText(oldTitle);
@@ -520,6 +522,14 @@ abstract class BookingScreens extends ExtraScreens {
         dEn.setSingleLine(false);
         dEn.setMinLines(3);
         dEn.setText(oldDesc);
+        final EditText incEn = field("Included in the price, one per line", false);
+        incEn.setSingleLine(false);
+        incEn.setMinLines(3);
+        if (editing != null) incEn.setText(editing.incEn);
+        final EditText exEn = field("Paid extra in cash, one per line", false);
+        exEn.setSingleLine(false);
+        exEn.setMinLines(3);
+        if (editing != null) exEn.setText(editing.exEn);
         final EditText price = field(T("f_price"), false);
         price.setInputType(InputType.TYPE_CLASS_NUMBER);
         price.setText(editing == null ? "" : String.valueOf(editing.price));
@@ -560,6 +570,10 @@ abstract class BookingScreens extends ExtraScreens {
         b.addView(tEn, lp(4));
         b.addView(tv(T("f_desc"), 11, MUTED, false), lp(8));
         b.addView(dEn, lp(4));
+        b.addView(tv("Included in the price, one per line", 11, MUTED, false), lp(8));
+        b.addView(incEn, lp(4));
+        b.addView(tv("Paid extra in cash, one per line", 11, MUTED, false), lp(8));
+        b.addView(exEn, lp(4));
         final EditText childPrice = field("0", false);
         childPrice.setInputType(InputType.TYPE_CLASS_NUMBER);
         if (editing != null && editing.childPrice > 0) childPrice.setText(String.valueOf(editing.childPrice));
@@ -687,6 +701,8 @@ abstract class BookingScreens extends ExtraScreens {
                 final Store.Trip t = isNew ? new Store.Trip() : editing;
                 t.tEn = tEn.getText().toString().trim();
                 t.dEn = dEn.getText().toString().trim();
+                t.incEn = incEn.getText().toString().trim();
+                t.exEn = exEn.getText().toString().trim();
                 try { t.price = Long.parseLong(price.getText().toString().trim()); } catch (Exception e) { t.price = 0; }
                 try { t.childPrice = Long.parseLong(childPrice.getText().toString().trim()); } catch (Exception e) { t.childPrice = 0; }
                 try { t.seasonPercent = Integer.parseInt(seasonPct.getText().toString().trim()); } catch (Exception e) { t.seasonPercent = 0; }
@@ -729,7 +745,8 @@ abstract class BookingScreens extends ExtraScreens {
                 t.gallery = "";
                 t.endsAt = "";
                 if (isNew) t.companyId = store.session() == null ? "" : store.session().uid;
-                final boolean textChanged = isNew || !t.tEn.equals(oldTitle) || !t.dEn.equals(oldDesc);
+                final boolean textChanged = isNew || !t.tEn.equals(oldTitle) || !t.dEn.equals(oldDesc)
+                        || !t.incEn.equals(oldInc) || !t.exEn.equals(oldEx);
                 if (busy) return;
                 busy = true;
                 save.setEnabled(false);
@@ -974,4 +991,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-                             }
+}
