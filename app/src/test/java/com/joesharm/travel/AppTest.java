@@ -1834,4 +1834,27 @@ public class AppTest {
         shot(a.getWindow().getDecorView(), "w4_book_ar");
     }
 
+    /** Sign-in failures reach the user as plain language, one line per real Firebase code. */
+    @Test
+    public void authErrorsAreMapped() {
+        MainActivity a = polish(0);
+        String[][] cases = {
+            {"[ERROR_WRONG_PASSWORD] The password is invalid.", "err_wrong_pass"},
+            {"[ERROR_INVALID_LOGIN_CREDENTIALS] bad", "err_wrong_pass"},
+            {"[ERROR_USER_NOT_FOUND] no user", "err_no_account"},
+            {"[ERROR_EMAIL_ALREADY_IN_USE] taken", "err_email_used"},
+            {"[ERROR_TOO_MANY_REQUESTS] slow down", "err_too_many"},
+            {"[ERROR_NETWORK_REQUEST_FAILED] offline", "err_network"},
+            {"[ERROR_WEAK_PASSWORD] short", "err_weak"},
+            {"[ERROR_REQUIRES_RECENT_LOGIN] again", "err_reauth"},
+            {"[ERROR_SOMETHING_NEW] hmm", "err_generic"}};
+        for (int lang = 0; lang < 4; lang++) {
+            a.li = lang;
+            for (String[] c : cases) {
+                String got = a.errorText(new IllegalStateException(c[0]));
+                assertEquals("lang " + lang + " code " + c[0], Strings.TR.get(c[1])[lang], got);
+            }
+        }
+    }
+
 }
