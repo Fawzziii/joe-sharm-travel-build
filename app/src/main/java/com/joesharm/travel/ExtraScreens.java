@@ -645,10 +645,8 @@ abstract class ExtraScreens extends TouristScreens {
             // One line that is never clipped: the day and month always, the year only when it is not this year.
             String todayIso = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
             if (!yr.isEmpty() && day.length() >= 4 && !day.substring(0, 4).equals(todayIso.substring(0, 4))) dm = dm + " " + yr;
-            LinearLayout cell = new LinearLayout(this);
-            cell.setOrientation(LinearLayout.VERTICAL);
             TextView c = tv(dm, 12, full ? MUTED : (sel ? NAVY : MUTED), true);
-            c.setSingleLine(true);
+            c.setSingleLine(false);
             c.setGravity(Gravity.CENTER);
             c.setBackground(round(full ? 0xFFF2EEE6 : (sel ? CORAL : 0xFFEFE8D8), 14));
             c.setPadding(dp(12), dp(9), dp(12), dp(9));
@@ -656,13 +654,13 @@ abstract class ExtraScreens extends TouristScreens {
             String state = full ? L4("Full", "\u041c\u0435\u0441\u0442 \u043d\u0435\u0442", "Completo", "\u0645\u0643\u062a\u0645\u0644")
                     : (dLeft <= 2 ? L4("Last " + dLeft, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 " + dLeft, "Ultimi " + dLeft, "\u0622\u062e\u0631 " + dLeft)
                     : dLeft + " " + L4("left", "\u0441\u0432\u043e\u0431.", "liberi", "\u0645\u062a\u0627\u062d"));
-            TextView sl = tv(state, 9, full ? RED : (dLeft <= 2 ? CORAL : GREENOK), true);
-            sl.setSingleLine(true);
-            sl.setGravity(Gravity.CENTER);
-            cell.addView(c, new LinearLayout.LayoutParams(-2, -2));
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
-            slp.topMargin = dp(3);
-            cell.addView(sl, slp);
+            // The state rides inside the same chip on a second, smaller line: one view, so the
+            // horizontal row keeps measuring the way it always did.
+            android.text.SpannableString two = new android.text.SpannableString(dm + "\n" + state);
+            two.setSpan(new android.text.style.RelativeSizeSpan(0.74f), dm.length() + 1, two.length(), 0);
+            two.setSpan(new android.text.style.ForegroundColorSpan(full ? RED : (dLeft <= 2 ? (sel ? NAVY : CORAL) : GREENOK)),
+                    dm.length() + 1, two.length(), 0);
+            c.setText(two);
             if (!full) {
                 c.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
@@ -677,7 +675,7 @@ abstract class ExtraScreens extends TouristScreens {
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
             if (rtl()) cp.leftMargin = dp(6); else cp.rightMargin = dp(6);
             // Arabic reads the days from the right: the first date sits at the right edge.
-            if (rtl()) bkDatesRow.addView(cell, 0, cp); else bkDatesRow.addView(cell, cp);
+            if (rtl()) bkDatesRow.addView(c, 0, cp); else bkDatesRow.addView(c, cp);
         }
         if (rtl()) {
             final android.widget.HorizontalScrollView h = bkDatesScroll;
@@ -704,9 +702,16 @@ abstract class ExtraScreens extends TouristScreens {
         int left = d == null ? t.seatsTotal : d.seatsLeft;
         if (bkSeats < 1) bkSeats = 1;
         if (left > 0 && bkSeats > left) bkSeats = left;
-        bkLeftTxt.setText(bkSlot().isEmpty() ? T("no_departures")
-                : String.format(java.util.Locale.US, T("dep_left"), left, Math.max(1, t.seatsTotal)));
-        bkLeftTxt.setTextColor(left > 0 ? GREENOK : RED);
+        boolean noSlot = bkSlot().isEmpty();
+        if (noSlot) {
+            // A tourist never sees the admin wording about setting the schedule.
+            bkLeftTxt.setText(adminUi() ? T("no_departures")
+                    : L4("No departures available right now", "\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0445 \u0434\u0430\u0442 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442",
+                         "Nessuna data disponibile al momento", "\u0645\u0641\u064a\u0634 \u0645\u0648\u0627\u0639\u064a\u062f \u0645\u062a\u0627\u062d\u0629 \u062d\u0627\u0644\u064a\u064b\u0627"));
+        } else {
+            bkLeftTxt.setText(String.format(java.util.Locale.US, T("dep_left"), left, Math.max(1, t.seatsTotal)));
+        }
+        bkLeftTxt.setTextColor(noSlot ? MUTED : (left > 0 ? GREENOK : RED));
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
         if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
