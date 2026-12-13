@@ -548,6 +548,33 @@ abstract class UiBase extends Activity {
             {"This booking was cancelled.", "err_cancelled"}, {"This booking is already paid in full.", "err_paid_full"},
             {"That is more than the remaining amount.", "err_over_due"}, {"This booking cannot be cancelled.", "err_cannot_cancel"}};
         for (String[] k : known) if (k[0].equals(msg)) return T(k[1]);
+        // Firebase sign-in codes, wherever they sit in the cause chain or the message.
+        String code = "";
+        for (Throwable t = e; t != null && code.isEmpty(); t = t.getCause()) {
+            if (t instanceof com.google.firebase.auth.FirebaseAuthException) {
+                String c0 = ((com.google.firebase.auth.FirebaseAuthException) t).getErrorCode();
+                if (c0 != null) code = c0;
+            }
+        }
+        if (code.isEmpty()) {
+            java.util.regex.Matcher cm = java.util.regex.Pattern.compile("ERROR_[A-Z_]+").matcher(msg);
+            if (cm.find()) code = cm.group();
+        }
+        if (!code.isEmpty()) {
+            if (code.equals("ERROR_WRONG_PASSWORD") || code.equals("ERROR_INVALID_PASSWORD")
+                    || code.equals("ERROR_INVALID_LOGIN_CREDENTIALS") || code.equals("ERROR_INVALID_CREDENTIAL"))
+                return T("err_wrong_pass");
+            if (code.equals("ERROR_USER_NOT_FOUND")) return T("err_no_account");
+            if (code.equals("ERROR_EMAIL_ALREADY_IN_USE")) return T("err_email_used");
+            if (code.equals("ERROR_TOO_MANY_REQUESTS")) return T("err_too_many");
+            if (code.equals("ERROR_NETWORK_REQUEST_FAILED") || code.equals("ERROR_NETWORK_ERROR")) return T("err_network");
+            if (code.equals("ERROR_WEAK_PASSWORD")) return T("err_weak");
+            if (code.equals("ERROR_REQUIRES_RECENT_LOGIN")) return T("err_reauth");
+            if (code.equals("ERROR_INVALID_EMAIL")) return T("err_credentials");
+            // An unmapped code still reaches the log with its name, and the user gets a plain line.
+            android.util.Log.e("JSErr", "unmapped auth code " + code + ": " + msg);
+            return T("err_generic");
+        }
         if (msg.startsWith("A booking can carry at most")) return T("too_many_payments");
         if (cls.contains("InvalidCredentials") || cls.contains("InvalidUser")) return T("err_credentials");
         if (cls.contains("UserCollision")) return T("err_email_used");
