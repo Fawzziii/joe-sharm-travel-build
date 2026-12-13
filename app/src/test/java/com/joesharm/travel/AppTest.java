@@ -1903,4 +1903,65 @@ public class AppTest {
         assertNull("sign out then guest opens no watch either", a.supportHeadWatch);
     }
 
+
+    private android.widget.Button buttonWithText(android.view.View root, String label) {
+        if (root instanceof android.widget.Button && label.contentEquals(((android.widget.Button) root).getText()))
+            return (android.widget.Button) root;
+        if (root instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) root;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.widget.Button b = buttonWithText(g.getChildAt(i), label);
+                if (b != null) return b;
+            }
+        }
+        return null;
+    }
+
+    /** Nothing empty or malformed may reach Firebase: every sign-in field is checked first. */
+    @Test
+    public void signInFieldsAreCheckedBeforeFirebase() {
+        MainActivity a = open();
+
+        // the guard that sits right in front of the SDK
+        assertEquals("Enter your email.", CloudStore.authProblem("", "123456"));
+        assertEquals("Enter your email.", CloudStore.authProblem("   ", "123456"));
+        assertEquals("Enter your email.", CloudStore.authProblem(null, "123456"));
+        assertEquals("That email does not look right.", CloudStore.authProblem("fawzy", "123456"));
+        assertEquals("That email does not look right.", CloudStore.authProblem("fawzy@", "123456"));
+        assertEquals("That email does not look right.", CloudStore.authProblem("fawzy@joesharm", "123456"));
+        assertEquals("Enter your password.", CloudStore.authProblem("fawzy@joesharm.com", ""));
+        assertEquals("Enter your password.", CloudStore.authProblem("fawzy@joesharm.com", "   "));
+        assertEquals("Enter your password.", CloudStore.authProblem("fawzy@joesharm.com", null));
+        assertEquals("", CloudStore.authProblem("fawzy@joesharm.com", "123456"));
+
+        // the same rules in the forms
+        assertEquals("err_email_empty", a.emailProblem(""));
+        assertEquals("err_email_empty", a.emailProblem("   "));
+        assertEquals("err_email_bad", a.emailProblem("fawzy"));
+        assertEquals("err_email_bad", a.emailProblem("fawzy@joesharm"));
+        assertEquals("", a.emailProblem("fawzy@joesharm.com"));
+        assertEquals("err_pass_empty", a.passProblem(""));
+        assertEquals("err_pass_empty", a.passProblem("  "));
+        assertEquals("", a.passProblem("1"));
+        assertEquals("err_name_empty", a.nameProblem("  "));
+        assertEquals("", a.nameProblem("Fawzy"));
+        assertFalse(a.authFieldsOk("Fawzy Ali", "", "123456", true));
+        assertFalse(a.authFieldsOk("Fawzy Ali", "fawzy@joesharm.com", "", true));
+        assertFalse(a.authFieldsOk("", "fawzy@joesharm.com", "123456", true));
+        assertFalse("a short password is refused before sign up", a.authFieldsOk("Fawzy Ali", "fawzy@joesharm.com", "123", true));
+        assertTrue(a.authFieldsOk("Fawzy Ali", "fawzy@joesharm.com", "123456", true));
+        assertTrue("sign in does not ask for a name", a.authFieldsOk("", "fawzy@joesharm.com", "123456", false));
+
+        // a trip is refused before it is written
+        Store.Trip t = new Store.Trip();
+        assertEquals("Give the trip a name.", Store.tripProblem(t));
+        t.tEn = "Boat trip";
+        assertEquals("", Store.tripProblem(t));
+        t.price = -5;
+        assertEquals("The price cannot be negative.", Store.tripProblem(t));
+
+        // The form itself is a bottom sheet, so the JVM test stops at the guard the form calls first:
+        // authFieldsOk() is the single gate in front of every sign-in, sign-up and reset call.
+    }
+
 }
