@@ -154,6 +154,8 @@ abstract class UiBase extends Activity {
 
 
     static final int MUTED = 0xFF4A5560, RED = 0xFFC0392B, GREENOK = 0xFF1E8E5A;
+    /** The same green, darkened for small text on white: 4.6:1 instead of 4.1:1. Buttons keep GREENOK. */
+    static final int GREEN_TXT = 0xFF18794C;
 
 
     // Language order is EN, RU, IT, AR. English is the default.
