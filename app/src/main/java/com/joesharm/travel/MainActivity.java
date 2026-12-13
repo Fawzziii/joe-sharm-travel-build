@@ -158,13 +158,14 @@ public class MainActivity extends BookingScreens {
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF7F2E8, 0xFFF7F2E8, 0xFFF7F2E8}));
         if (!"support".equals(screen)) stopSupportWatch();
         String liveUid = store.session() == null ? "" : store.session().uid;
-        if (supportHeadWatch != null && (!supportHeadUid.equals(liveUid) || adminUi())) {
+        boolean liveIn = store.cloud != null && store.cloud.signedIn();
+        if (supportHeadWatch != null && (!supportHeadUid.equals(liveUid) || adminUi() || !liveIn)) {
             supportHeadWatch.remove();
             supportHeadWatch = null;
             supportHeadUid = "";
             supportHeadTs = 0;
         }
-        if (!adminUi() && store.cloud != null && store.session() != null && supportHeadWatch == null) {
+        if (!adminUi() && liveIn && supportHeadWatch == null) {
             supportHeadUid = liveUid;
             supportHeadWatch = store.cloud.watchSupportHead(new CloudStore.Done<Long>() {
                 public void ok(Long ts) {
