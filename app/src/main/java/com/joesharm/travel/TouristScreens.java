@@ -41,6 +41,57 @@ abstract class TouristScreens extends AuthScreens {
 
 
     /** Profile and account: who is signed in, the language, the currency and the way out. */
+    /** First of the two confirmations before an account is deleted. */
+    void confirmDeleteAccount() {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("delete_q1"), 17, NAVY, true));
+        f.addView(tv(T("delete_account_note"), 13, MUTED, false), lp(8));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("delete_yes"), RED, T("cancel"), new Runnable() {
+            public void run() { dlg.dismiss(); confirmDeleteAccountAgain(); }
+        }, dlg));
+        dlg.show();
+    }
+
+
+    /** The second confirmation: this is the press that deletes the account. */
+    void confirmDeleteAccountAgain() {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("delete_q2"), 17, RED, true));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("delete_yes"), RED, T("cancel"), new Runnable() {
+            public void run() { dlg.dismiss(); runDeleteAccount(); }
+        }, dlg));
+        dlg.show();
+    }
+
+
+    /** Runs the deletion, then leaves the app signed out with a plain confirmation. */
+    void runDeleteAccount() {
+        if (busy) return;
+        busy = true;
+        toast(T("deleting"));
+        store.deleteAccount(new CloudStore.Done<Void>() {
+            public void ok(Void v) {
+                busy = false;
+                store.logout();
+                authMode = "welcome";
+                screen = "login";
+                render();
+                toast(T("delete_done"));
+            }
+            public void fail(Exception e) {
+                busy = false;
+                showError(e, new Runnable() { public void run() { runDeleteAccount(); } });
+            }
+        });
+    }
+
+
     void settingsScreen(LinearLayout b) {
         Store.User u = store.session();
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
@@ -94,6 +145,14 @@ abstract class TouristScreens extends AuthScreens {
                 public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
             });
             idc.addView(out);
+            // Deleting the account is irreversible, so it asks twice and then really runs.
+            TextView del = tv(T("delete_account"), 13, RED, true);
+            del.setPadding(dp(2), dp(14), dp(2), dp(2));
+            del.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { confirmDeleteAccount(); }
+            });
+            idc.addView(del);
+            idc.addView(tv(T("delete_account_note"), 11, MUTED, false), lp(2));
         }
         b.addView(idc, lp(12));
 
