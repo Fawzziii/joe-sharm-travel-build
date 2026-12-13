@@ -173,10 +173,23 @@ class AdminExtra {
         Button open = m.btn(m.T("users"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                m.store.cloud.loadUsers(new CloudStore.Done<List<Store.User>>() {
-                    public void ok(List<Store.User> users) { showUsers(m, users); }
+                final LinearLayout f = new LinearLayout(m);
+                f.setOrientation(LinearLayout.VERTICAL);
+                f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+                f.addView(m.tv(m.T("users"), 17, MainActivity.NAVY, true));
+                ScrollView sc = new ScrollView(m);
+                sc.addView(f);
+                final android.app.Dialog dlg = m.sheet(sc);
+                final com.google.firebase.firestore.ListenerRegistration[] reg =
+                        new com.google.firebase.firestore.ListenerRegistration[1];
+                dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+                });
+                reg[0] = m.store.cloud.watchUsers(new CloudStore.Done<List<Store.User>>() {
+                    public void ok(List<Store.User> users) { fillUsers(m, f, users); }
                     public void fail(Exception e) { m.showError(e); }
                 });
+                dlg.show();
             }
         });
         c.addView(open, m.lp(10));
@@ -237,11 +250,9 @@ class AdminExtra {
     static void dlgCloseAndOpen(MainActivity m, String uid) { m.openSupport(uid); }
 
     /** The list: name, how many bookings, how much they paid, and whether the account is blocked. */
-    static void showUsers(final MainActivity m, final List<Store.User> users) {
-        LinearLayout f = new LinearLayout(m);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-        f.addView(m.tv(m.T("users"), 17, MainActivity.NAVY, true));
+    /** Draws the user list into the open sheet, and redraws it whenever a profile changes. */
+    static void fillUsers(final MainActivity m, LinearLayout f, final List<Store.User> users) {
+        while (f.getChildCount() > 1) f.removeViewAt(f.getChildCount() - 1);
         if (users.isEmpty()) f.addView(m.tv(m.T("no_users"), 13, MainActivity.MUTED, false), m.lp(10));
         for (final Store.User u : users) {
             int count = 0;
@@ -268,9 +279,6 @@ class AdminExtra {
             if (m.rtl()) m.mirrorRow(row);
             f.addView(row);
         }
-        ScrollView sc = new ScrollView(m);
-        sc.addView(f);
-        m.sheet(sc).show();
     }
 
     /** One customer: their bookings, and the switch that stops them booking again. */
@@ -319,21 +327,32 @@ class AdminExtra {
         Button open = m.btn(m.T("activity_log"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                m.store.cloud.loadActivity(60, new CloudStore.Done<List<Map<String, Object>>>() {
-                    public void ok(List<Map<String, Object>> rows) { showActivity(m, rows); }
+                final LinearLayout f = new LinearLayout(m);
+                f.setOrientation(LinearLayout.VERTICAL);
+                f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+                f.addView(m.tv(m.T("activity_log"), 17, MainActivity.NAVY, true));
+                ScrollView sc = new ScrollView(m);
+                sc.addView(f);
+                final android.app.Dialog dlg = m.sheet(sc);
+                final com.google.firebase.firestore.ListenerRegistration[] reg =
+                        new com.google.firebase.firestore.ListenerRegistration[1];
+                dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+                });
+                reg[0] = m.store.cloud.watchActivity(60, new CloudStore.Done<List<Map<String, Object>>>() {
+                    public void ok(List<Map<String, Object>> rows) { fillActivity(m, f, rows); }
                     public void fail(Exception e) { m.showError(e); }
                 });
+                dlg.show();
             }
         });
         c.addView(open, m.lp(10));
         b.addView(c, m.lp(10));
     }
 
-    static void showActivity(final MainActivity m, final List<Map<String, Object>> rows) {
-        LinearLayout f = new LinearLayout(m);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-        f.addView(m.tv(m.T("activity_log"), 17, MainActivity.NAVY, true));
+    /** Draws the activity log into the open sheet, and redraws it whenever a new line lands. */
+    static void fillActivity(final MainActivity m, LinearLayout f, final List<Map<String, Object>> rows) {
+        while (f.getChildCount() > 1) f.removeViewAt(f.getChildCount() - 1);
         if (rows.isEmpty()) f.addView(m.tv(m.T("no_activity"), 13, MainActivity.MUTED, false), m.lp(10));
         for (Map<String, Object> r : rows) {
             String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
@@ -349,9 +368,6 @@ class AdminExtra {
                     11, MainActivity.MUTED, false), m.lp(2));
             f.addView(row);
         }
-        ScrollView sc = new ScrollView(m);
-        sc.addView(f);
-        m.sheet(sc).show();
     }
 
     /** Plain words for the log codes, in the app language. */
@@ -508,21 +524,32 @@ class AdminExtra {
         Button open = m.btn(m.T("guides_title"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                m.store.cloud.loadGuides(new CloudStore.Done<List<Store.Guide>>() {
-                    public void ok(List<Store.Guide> rows) { showGuides(m, rows); }
+                final LinearLayout f = new LinearLayout(m);
+                f.setOrientation(LinearLayout.VERTICAL);
+                f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
+                f.addView(m.tv(m.T("guides_title"), 17, MainActivity.NAVY, true));
+                ScrollView sc = new ScrollView(m);
+                sc.addView(f);
+                final android.app.Dialog dlg = m.sheet(sc);
+                final com.google.firebase.firestore.ListenerRegistration[] reg =
+                        new com.google.firebase.firestore.ListenerRegistration[1];
+                dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+                });
+                reg[0] = m.store.cloud.watchGuides(new CloudStore.Done<List<Store.Guide>>() {
+                    public void ok(List<Store.Guide> rows) { fillGuides(m, f, rows); }
                     public void fail(Exception e) { m.showError(e); }
                 });
+                dlg.show();
             }
         });
         c.addView(open, m.lp(10));
         b.addView(c, m.lp(10));
     }
 
-    static void showGuides(final MainActivity m, final List<Store.Guide> rows) {
-        LinearLayout f = new LinearLayout(m);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-        f.addView(m.tv(m.T("guides_title"), 17, MainActivity.NAVY, true));
+    /** Draws the guide list into the open sheet, and redraws it whenever a guide changes. */
+    static void fillGuides(final MainActivity m, LinearLayout f, final List<Store.Guide> rows) {
+        while (f.getChildCount() > 1) f.removeViewAt(f.getChildCount() - 1);
         if (rows.isEmpty()) f.addView(m.tv(m.T("no_guides"), 13, MainActivity.MUTED, false), m.lp(10));
         for (final Store.Guide g : rows) {
             LinearLayout row = new LinearLayout(m);
@@ -547,9 +574,6 @@ class AdminExtra {
             public void onClick(View v) { guideDialog(m, null); }
         });
         f.addView(add, m.lp(14));
-        ScrollView sc = new ScrollView(m);
-        sc.addView(f);
-        m.sheet(sc).show();
     }
 
     /** Add or edit one guide or driver. */
