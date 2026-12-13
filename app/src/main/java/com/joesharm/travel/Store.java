@@ -44,19 +44,21 @@ public class Store {
 
     public static class User {
         public String uid = "", email = "", name = "", role = "tourist", pass = "";
+        /** Random per-user salt for the local password hash. Empty on accounts made before PBKDF2. */
+        public String salt = "";
         /** The number the guide calls about a booking. Empty until the tourist gives it. */
         public String phone = "";
         /** The admin stopped this account: it can read but not book. */
         public boolean blocked = false;
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); o.put("phone", phone); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("salt", salt); o.put("blocked", blocked); o.put("phone", phone); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
             return o;
         }
         static User from(JSONObject o) {
             User u = new User();
             u.uid = o.optString("uid"); u.email = o.optString("email"); u.name = o.optString("name");
-            u.role = o.optString("role", "tourist"); u.pass = o.optString("pass"); // offline demo only: a hash, never the password
+            u.role = o.optString("role", "tourist"); u.pass = o.optString("pass"); u.salt = o.optString("salt"); // offline demo only: a hash, never the password
             u.phone = o.optString("phone");
             return u;
         }
@@ -384,7 +386,7 @@ public class Store {
         if (email.trim().isEmpty() || pass.length() < 4 || name.trim().isEmpty()) return null;
         if (findUser(email) != null) return null;
         User u = new User();
-        u.name = name.trim(); u.email = email.trim().toLowerCase(); u.pass = hash(email.trim().toLowerCase() + ":" + pass);
+        u.name = name.trim(); u.email = email.trim().toLowerCase(); u.salt = newSalt(); u.pass = hash(pass, u.salt);
         u.role = users().isEmpty() ? "admin" : "tourist";   // first account owns the app
         List<User> all = users(); all.add(u); saveUsers(all);
         sp.edit().putString("session", u.email).apply();
@@ -393,7 +395,22 @@ public class Store {
 
     public User login(String email, String pass) {
         User u = findUser(email);
-        if (u == null || !u.pass.equals(hash(u.email + ":" + pass))) return null;
+        if (u == null) return null;
+        boolean ok;
+        if (u.salt == null || u.salt.isEmpty()) {
+            // An account from before PBKDF2: check the old hash, then rewrite it properly.
+            ok = u.pass.equals(legacyHash(u.email + ":" + pass));
+            if (ok) {
+                u.salt = newSalt();
+                u.pass = hash(pass, u.salt);
+                java.util.List<User> all = users();
+                for (int i = 0; i < all.size(); i++) if (all.get(i).email.equalsIgnoreCase(u.email)) all.set(i, u);
+                saveUsers(all);
+            }
+        } else {
+            ok = u.pass.equals(hash(pass, u.salt));
+        }
+        if (!ok) return null;
         sp.edit().putString("session", u.email).apply();
         return u;
     }
@@ -750,15 +767,44 @@ public class Store {
     // ---------- demo data ----------
     public boolean isEmpty() { return trips().isEmpty(); }
 
-    /** Salted hash for the offline demo account list: the app never keeps a password in clear. */
-    static String hash(String value) {
+    /** PBKDF2-HMAC-SHA256, 120k rounds, random salt per account. Never the password itself. */
+    static String hash(String password, String saltHex) {
+        try {
+            javax.crypto.SecretKeyFactory f = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+            javax.crypto.spec.PBEKeySpec spec = new javax.crypto.spec.PBEKeySpec(
+                    password == null ? new char[0] : password.toCharArray(), fromHex(saltHex), 120000, 256);
+            return toHex(f.generateSecret(spec).getEncoded());
+        } catch (Exception e) { return ""; }
+    }
+
+    /** The old single-round SHA-256 hash, kept only to migrate an existing local account once. */
+    static String legacyHash(String value) {
         try {
             java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
             byte[] d = md.digest(("joesharm-offline:" + value).getBytes("UTF-8"));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : d) sb.append(String.format("%02x", b));
-            return sb.toString();
+            return toHex(d);
         } catch (Exception e) { return ""; }
+    }
+
+    /** 16 random bytes as hex, one per account. */
+    static String newSalt() {
+        byte[] b = new byte[16];
+        new java.security.SecureRandom().nextBytes(b);
+        return toHex(b);
+    }
+
+    static String toHex(byte[] b) {
+        StringBuilder sb = new StringBuilder();
+        for (byte x : b) sb.append(String.format("%02x", x));
+        return sb.toString();
+    }
+
+    static byte[] fromHex(String hex) {
+        if (hex == null) return new byte[0];
+        int n = hex.length() / 2;
+        byte[] out = new byte[n];
+        for (int i = 0; i < n; i++) out[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        return out;
     }
 
     public void seedDemo(String companyId) {
