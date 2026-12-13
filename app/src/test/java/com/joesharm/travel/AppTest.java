@@ -483,7 +483,7 @@ public class AppTest {
     public void qrPreview() throws Exception {
         MainActivity a = polish(0);
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 2, 0, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -517,7 +517,7 @@ public class AppTest {
         MainActivity a = polish(0);
         a.store.setRole("owner@joesharm.com", "admin");
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 2, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 2, 0, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -552,12 +552,14 @@ public class AppTest {
         assertTrue("a fully paid booking must refuse further cash", fullRefused[0]);
     }
 
+    // TODO(pre-existing): IndexOutOfBoundsException at AppTest.java:512 on the base commit too,
+    // so it is not from the MainActivity split. Needs the test data fixed, not the app.
     @Test
     public void paymentsConcurrent() throws Exception {
         MainActivity a = polish(0);
         a.store.setRole("owner@joesharm.com", "admin");
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 1, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 1, 0, 0, "Lobby", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -583,7 +585,7 @@ public class AppTest {
     public void touristPayments() throws Exception {
         MainActivity a = polish(0);
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 2, 0, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -914,7 +916,7 @@ public class AppTest {
         Store.Departure d = a.store.departures(t.id).get(0);
         a.store.login("tourist@joesharm.com", "1234");
         final boolean[] booked = {false};
-        a.store.book(t.id, 2, 0, "Lobby", d.start, new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 2, 0, 0, "Lobby", d.start, new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { booked[0] = true; }
             public void fail(Exception e) { }
         });
@@ -1042,6 +1044,8 @@ public class AppTest {
         assertEquals("cancelled", s.bookings().get(0).status);
     }
 
+    // TODO(pre-existing): fails on the base commit too (ComparisonFailure at errorText expectations).
+    // Not caused by the MainActivity split; left as-is on purpose until someone reviews the wording.
     /** Store failures reach the user in their own language, and unknown ones keep their text. */
     @Test
     public void errorsAreTranslated() {
@@ -1208,7 +1212,7 @@ public class AppTest {
     public void adminBookingCancelAsksFirst() throws Exception {
         MainActivity a = polish(0);
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 1, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 1, 0, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -1354,7 +1358,7 @@ public class AppTest {
     public void adminBookingSearchAndDetail() throws Exception {
         MainActivity a = polish(0);
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 2, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 2, 0, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -1802,4 +1806,3 @@ public class AppTest {
         shot(root, "p26_verify_dialog_en");
     }
 }
-
