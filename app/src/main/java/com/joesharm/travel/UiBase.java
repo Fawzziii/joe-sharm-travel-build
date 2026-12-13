@@ -617,6 +617,11 @@ abstract class UiBase extends Activity {
     }
 
 
+    /** The text in a field, or "" when the field is not there. A handler must never throw over a missing widget. */
+    static String textOf(android.widget.EditText e) {
+        return e == null || e.getText() == null ? "" : e.getText().toString();
+    }
+
     /** "" when the field is usable, else the string key to show. Nothing empty ever reaches Firebase. */
     String emailProblem(String email) {
         if (Store.blank(email)) return "err_email_empty";
@@ -1189,11 +1194,11 @@ abstract class UiBase extends Activity {
         s.addView(fieldCard(1, email), lp(18));
         final Button go = btn(L4("Send reset link", "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443", "Invia il link", "\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0627\u0628\u0637"), CORAL);
         go.setOnClickListener(v -> {
-            String ep = emailProblem(email.getText().toString());
+            String ep = emailProblem(textOf(email));
             if (!ep.isEmpty()) { toast(T(ep)); return; }
-            if (store.cloud != null) store.cloud.resetPassword(email.getText().toString(), new CloudStore.Done<Void>() {
+            if (store.cloud != null) store.cloud.resetPassword(textOf(email), new CloudStore.Done<Void>() {
                 public void ok(Void x) { toast(T("reset_sent")); authMode = "signin"; render(); }
-                public void fail(Exception e) { authFailed(email.getText().toString(), e); }
+                public void fail(Exception e) { authFailed(textOf(email), e); }
             });
         });
         s.addView(go, lp(18));
@@ -1556,4 +1561,4 @@ abstract class UiBase extends Activity {
         });
         return r;
     }
-}
+                                }
