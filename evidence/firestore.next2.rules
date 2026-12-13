@@ -17,7 +17,7 @@ service cloud.firestore {
     function profileOk(d) {
       return d.keys().hasOnly(['name','email','phone']) && d.name is string && d.name.size() > 0
         && d.name.size() <= 80 && d.email == request.auth.token.email
-        && (!d.keys().hasAny(['phone']) || (d.phone is string && d.phone.size() <= 20));
+        && (!d.keys().hasAny(['phone']) || phoneOk(d.phone));
     }
     match /profiles/{uid} {
       allow get: if own(uid) || admin();
@@ -149,8 +149,10 @@ service cloud.firestore {
       let d = request.resource.data;
       let before = resource.data.payments;
       return admin()
-        && d.diff(resource.data).affectedKeys().hasOnly(['payments','lastPaymentTs'])
+        && d.diff(resource.data).affectedKeys().hasOnly(['payments','lastPaymentTs','usedAt','scannedBy'])
         && d.get('lastPaymentTs', 0) is int
+        && d.get('usedAt', 0) is int && d.get('usedAt', 0) > 0 && resource.data.get('usedAt', 0) == 0
+        && d.get('scannedBy', '') is string && d.get('scannedBy', '').size() <= 60
         && d.amount == resource.data.amount && d.uid == resource.data.uid && d.tripId == resource.data.tripId
         && d.payments is list && d.payments.size() == before.size() + 1 && d.payments.size() <= 10
         && paymentEntry(d.payments[d.payments.size() - 1])
@@ -176,6 +178,7 @@ service cloud.firestore {
         && dep.data.start == d.date
         && d.endsAt is string && d.endsAt.size() <= 30
         && d.endsAt == dep.data.endsAt
+        && (!d.keys().hasAny(['phone']) || phoneOk(d.phone))
         && d.amount is int && d.amount >= 0 && d.amount <= 1000000
         && d.amount == t.price * d.seats - d.get('discount', 0)
         && (d.get('coupon', '') == '' || couponOk(d, t))
