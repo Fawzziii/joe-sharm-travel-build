@@ -244,6 +244,9 @@ public class Store {
         public String pickup = "";
         /** Copied from the tourist's profile at booking time so the guide can reach them. */
         public String phone = "";
+        /** When the ticket was taken at boarding, and by which admin. 0 means not used yet. */
+        public long usedAt = 0;
+        public String scannedBy = "";
         /** Who cancelled the booking: the tourist themselves or the admin. Empty while confirmed. */
         public String cancelledBy = "";
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
@@ -281,7 +284,7 @@ public class Store {
             try {
                 o.put("id", id); o.put("code", code); o.put("tripId", tripId); o.put("title", title);
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
-                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("cancelledBy", cancelledBy);
+                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("usedAt", usedAt); o.put("scannedBy", scannedBy); o.put("cancelledBy", cancelledBy);
                 o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
                 o.put("refundAmount", refundAmount); o.put("refunded", refunded);
                 JSONArray pa = new JSONArray();
@@ -295,7 +298,7 @@ public class Store {
             b.id = o.optString("id"); b.code = o.optString("code"); b.tripId = o.optString("tripId");
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
-            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone");
+            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
             b.amount = o.optLong("amount"); b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
             b.discount = o.optLong("discount", 0);
