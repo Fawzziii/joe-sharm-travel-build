@@ -26,6 +26,8 @@ import java.util.List;
  */
 class Extras {
     static final int GOLD = 0xFFC8A24A;
+    /** The same gold, darkened for text: 4.5:1 on sand and white instead of 2.2:1. */
+    static final int GOLD_TEXT = 0xFF8A6A1E;
     static final int LINE = 0x220A1F33;
 
     private Extras() {}
@@ -136,7 +138,7 @@ class Extras {
         for (int i = 0; i < rows.length; i++) {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.TOP);
-            TextView dot = m.tv("\u25CF", 10, GOLD, true);
+            TextView dot = m.tv("\u25CF", 10, GOLD_TEXT, true);
             LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(m.dp(20),
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             dl.topMargin = m.dp(2);
@@ -144,7 +146,7 @@ class Extras {
             LinearLayout col = new LinearLayout(m);
             col.setOrientation(LinearLayout.VERTICAL);
             if (rows[i].length > 0 && !rows[i][0].isEmpty())
-                col.addView(m.tv(rows[i][0], 12, GOLD, true));
+                col.addView(m.tv(rows[i][0], 12, GOLD_TEXT, true));
             if (rows[i].length > 1) {
                 TextView tt = m.tv(rows[i][1], 14, MainActivity.INK, true);
                 tt.setLineSpacing(0, 0.9f);
@@ -276,7 +278,7 @@ class Extras {
             TextView q = m.tv(TripContent.faqQ(i, m.li), 15, MainActivity.INK, true);
             q.setLineSpacing(0, 0.9f);
             head.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            final TextView sign = m.tv("+", 20, GOLD, true);
+            final TextView sign = m.tv("+", 20, GOLD_TEXT, true);
             head.addView(sign, new LinearLayout.LayoutParams(m.dp(24), ViewGroup.LayoutParams.WRAP_CONTENT));
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
@@ -331,7 +333,7 @@ class Extras {
         for (String id : TripContent.ARTICLE_IDS) {
             final String fid = id;
             LinearLayout c = cardBox(m, 14);
-            c.addView(m.tv(TripContent.articleKicker(id, m.li), 11, GOLD, true));
+            c.addView(m.tv(TripContent.articleKicker(id, m.li), 11, GOLD_TEXT, true));
             TextView t = m.tv(TripContent.articleTitle(id, m.li), 17, MainActivity.INK, true);
             t.setLineSpacing(0, 0.9f);
             c.addView(t, m.lp(6));
@@ -342,7 +344,7 @@ class Extras {
     }
 
     static void article(MainActivity m, LinearLayout b, String id) {
-        b.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD, true), m.lp(4));
+        b.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD_TEXT, true), m.lp(4));
         TextView t = m.tv(TripContent.articleTitle(id, m.li), 23, MainActivity.INK, true);
         t.setLineSpacing(0, 0.9f);
         b.addView(t, m.lp(10));
