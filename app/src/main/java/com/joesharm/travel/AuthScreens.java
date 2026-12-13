@@ -203,9 +203,26 @@ abstract class AuthScreens extends UiHelpers {
      * One place for the sign-in and sign-up press. Every field is read through textOf, so a missing or
      * rebuilt form stops the press instead of throwing; a second press while busy does nothing.
      */
+    /** Shows one line of red text under a field; an empty message hides it again. */
+    void fieldError(android.widget.TextView v, String msg) {
+        if (v == null) return;
+        if (msg == null || msg.isEmpty()) { v.setVisibility(View.GONE); return; }
+        v.setText(msg);
+        v.setVisibility(View.VISIBLE);
+    }
+
+
     void submitAuth(final android.widget.EditText name, final android.widget.EditText email,
                     final android.widget.EditText pass, final boolean signup,
                     final android.widget.Button go, final android.widget.TextView nameErr) {
+        submitAuth(name, email, pass, signup, go, nameErr, null, null);
+    }
+
+
+    void submitAuth(final android.widget.EditText name, final android.widget.EditText email,
+                    final android.widget.EditText pass, final boolean signup,
+                    final android.widget.Button go, final android.widget.TextView nameErr,
+                    final android.widget.TextView emailErr, final android.widget.TextView passErr) {
         if (busy) return;
         if (email == null || pass == null) return;
         if (signup && name == null) return;
@@ -215,7 +232,14 @@ abstract class AuthScreens extends UiHelpers {
             return;
         }
         if (nameErr != null) nameErr.setVisibility(View.GONE);
-        if (!authFieldsOk(nm, textOf(email), textOf(pass), signup)) return;
+        fieldError(emailErr, "");
+        fieldError(passErr, "");
+        // The message sits under the field that is wrong, so an empty form is never a silent no-op.
+        String ep = emailProblem(textOf(email));
+        if (!ep.isEmpty()) { fieldError(emailErr, T(ep)); email.requestFocus(); return; }
+        String pp = passProblem(textOf(pass));
+        if (!pp.isEmpty()) { fieldError(passErr, T(pp)); pass.requestFocus(); return; }
+        if (signup && textOf(pass).trim().length() < 6) { fieldError(passErr, T("err_pass_short")); pass.requestFocus(); return; }
         busy = true;
         setBusy(go, true, T(signup ? "busy_signup" : "busy_signin"));
         CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
@@ -264,9 +288,15 @@ abstract class AuthScreens extends UiHelpers {
             pass.setSelection(pass.getText().length());
             eye.setText(T(shown[0] ? "hide_pw" : "show_pw"));
         });
+        final TextView emailErr = tv(L4("Enter your email.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 email.", "Inserisci la tua email.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0625\u064a\u0645\u064a\u0644"), 12, RED, false);
+        emailErr.setVisibility(View.GONE);
+        final TextView passErr = tv(L4("Enter your password.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043f\u0430\u0440\u043e\u043b\u044c.", "Inserisci la password.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f"), 12, RED, false);
+        passErr.setVisibility(View.GONE);
         if (signup) { s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
         s.addView(fieldCard(1, email), lp(signup ? 10 : 0));
+        s.addView(emailErr, lp(4));
         s.addView(fieldCard(2, pass, eye), lp(10));
+        s.addView(passErr, lp(4));
         if (!signup) {
             TextView fg = tv(T("auth_forgot"), 13, TEAL, true);
             fg.setPadding(dp(4), dp(8), dp(4), dp(2));
@@ -275,7 +305,7 @@ abstract class AuthScreens extends UiHelpers {
             s.addView(fg, lp(2));
         }
         final Button go = btn(T(signup ? "auth_signup" : "auth_signin"), CORAL);
-        go.setOnClickListener(v -> submitAuth(name, email, pass, signup, go, nameErr));
+        go.setOnClickListener(v -> submitAuth(name, email, pass, signup, go, nameErr, emailErr, passErr));
         pass.setOnEditorActionListener((v, actionId, ev) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { go.performClick(); return true; }
             return false;
