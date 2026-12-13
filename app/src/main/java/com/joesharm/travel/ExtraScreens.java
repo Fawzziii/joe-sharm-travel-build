@@ -583,8 +583,8 @@ abstract class ExtraScreens extends TouristScreens {
             need.setGravity(ga);
             b.addView(need, lp(14));
         }
-        Button okb = btn(T("confirm"), CORAL);
-        tap(okb, new Runnable() { public void run() { confirmBooking(t); } });
+        final Button okb = btn(T("confirm"), CORAL);
+        tap(okb, new Runnable() { public void run() { confirmBooking(t, okb); } });
         b.addView(okb, lp(18));
         TextView cash = tv(T("pay_cash"), 12, MUTED, false);
         cash.setGravity(Gravity.CENTER);
@@ -968,4 +968,4 @@ abstract class ExtraScreens extends TouristScreens {
         }
         if (shown == 0) b.addView(tv(T("no_bookings"), 15, MUTED, false), lp(20));
     }
-}
+                    }
