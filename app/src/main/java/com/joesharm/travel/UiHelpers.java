@@ -496,7 +496,11 @@ abstract class UiHelpers extends UiWidgets {
                         setBusy(go, false, null);
                         showConfirm(t, b, count, place, selected);
                     }
-                    public void fail(Exception e) { busy = false; setBusy(go, false, null); showError(e); }
+                    public void fail(Exception e) {
+                        busy = false;
+                        setBusy(go, false, null);
+                        showError(e, new Runnable() { public void run() { confirmBooking(t, go); } });
+                    }
                 });
             }
         });
