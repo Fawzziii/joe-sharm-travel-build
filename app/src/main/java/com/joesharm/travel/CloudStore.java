@@ -147,7 +147,9 @@ final class CloudStore {
     }
     boolean isGuest() { return me != null && "guest".equals(me.role); }
     /** A real account, tourist or admin. Guests never get a device token. */
-    boolean signedIn() { return me != null && me.uid != null && !me.uid.isEmpty(); }
+    boolean signedIn() { return Store.hasAccount(me); }
+    /** The account id to read or write, or "" when there is nobody signed in (a guest owns nothing). */
+    String uid() { return signedIn() ? me.uid.trim() : ""; }
     void sendVerification(Done<Void> done) {
         FirebaseUser u = auth.getCurrentUser();
         if (u == null) { done.fail(new IllegalStateException("Not signed in")); return; }
@@ -212,14 +214,14 @@ final class CloudStore {
     private void dropOld(String coll, String prefKey, String token) {
         try {
             String old = prefs.getString(prefKey, "");
-            if (old == null || old.isEmpty() || old.equals(token) || me == null) return;
-            db.collection(coll).document(me.uid + "_" + Integer.toHexString(old.hashCode())).delete();
+            if (old == null || old.isEmpty() || old.equals(token) || !signedIn()) return;
+            db.collection(coll).document(uid() + "_" + Integer.toHexString(old.hashCode())).delete();
         } catch (Throwable ignore) { }
     }
     void saveAdminToken(String token, Runnable ok) {
-        if (me == null || !isAdmin()) return;
+        if (!signedIn() || !isAdmin()) return;
         dropOld("adminTokens", "fcm_admin_sent", token);
-        String id = me.uid + "_" + deviceKey();
+        String id = uid() + "_" + deviceKey();
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
         db.collection("adminTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
@@ -230,9 +232,9 @@ final class CloudStore {
      * change to a trip they booked). Nothing is written for a guest session.
      */
     void saveUserToken(String token, String lang, Runnable ok) {
-        if (me == null || me.uid == null || me.uid.isEmpty()) return;
+        if (!signedIn()) return;
         dropOld("userTokens", "fcm_sent", token);
-        String id = me.uid + "_" + deviceKey();
+        String id = uid() + "_" + deviceKey();
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
         m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", me.uid);
@@ -789,8 +791,9 @@ final class CloudStore {
      * goes away, or it keeps firing on a dead activity.
      */
     ListenerRegistration watchSupport(String uid,final Done<List<Map<String,Object>>> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
-        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        if(!signedIn()){done.fail(new IllegalStateException("Sign in first."));return null;}
+        String who=(uid==null||uid.trim().isEmpty())?uid():uid.trim();
+        if(who.isEmpty()){done.fail(new IllegalStateException("Sign in first."));return null;}
         return db.collection("support").document(who).collection("messages")
           .orderBy("ts",Query.Direction.ASCENDING).limit(200)
           .addSnapshotListener((qs,e)->{
@@ -807,8 +810,8 @@ final class CloudStore {
 
     /** The stamp of the last admin reply on this account's thread: what the "new reply" dot reads. */
     ListenerRegistration watchSupportHead(final Done<Long> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
-        return db.collection("support").document(me.uid).addSnapshotListener((d,e)->{
+        if(!signedIn()){done.fail(new IllegalStateException("Sign in first."));return null;}
+        return db.collection("support").document(uid()).addSnapshotListener((d,e)->{
             if(e!=null){done.fail(e);return;}
             Long ts=d==null?null:d.getLong("adminTs");
             done.ok(ts==null?0L:ts);
@@ -816,11 +819,12 @@ final class CloudStore {
     }
     /** Writes one message into a thread. The rules allow the owner and an admin, nothing else. */
     void sendSupport(String uid,String text,final Done<Void> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(!signedIn()){done.fail(new IllegalStateException("Sign in first."));return;}
         String body=text==null?"":text.trim();
         if(body.isEmpty()){done.fail(new IllegalStateException("Type your message first."));return;}
         if(body.length()>2000)body=body.substring(0,2000);
-        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        String who=(uid==null||uid.trim().isEmpty())?uid():uid.trim();
+        if(who.isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         Map<String,Object> m=new HashMap<>();
         m.put("from",isAdmin()?"admin":"user");
         m.put("text",body);
@@ -846,9 +850,10 @@ final class CloudStore {
      * TODO(support-delete-rules): add that delete rule to the review candidate before shipping.
      */
     void deleteSupportMessage(String uid,String messageId,final Done<Void> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(!signedIn()){done.fail(new IllegalStateException("Sign in first."));return;}
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        String who=(uid==null||uid.trim().isEmpty())?uid():uid.trim();
+        if(who.isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         if(messageId==null||messageId.trim().isEmpty()){done.fail(new IllegalStateException("No message chosen."));return;}
         db.collection("support").document(who).collection("messages").document(messageId.trim()).delete()
           .addOnSuccessListener(v->{logActivity("support_delete",who,0);done.ok(null);})
