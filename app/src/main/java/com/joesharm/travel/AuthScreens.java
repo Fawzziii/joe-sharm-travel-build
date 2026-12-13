@@ -182,7 +182,7 @@ abstract class AuthScreens extends UiHelpers {
         GradientDrawable sg = glass(0x00000000, dp(30), 0x00000000);
         sg.setCornerRadii(new float[]{dp(30), dp(30), dp(30), dp(30), 0, 0, 0, 0});
         sheet.setBackground(sg);
-        if (welcome) buildWelcome(sheet); else if ("forgot".equals(authMode)) buildForgot(sheet); else buildAuthSheet(sheet, "signup".equals(authMode));
+        if (welcome) buildWelcome(sheet); else if ("forgot".equals(authMode)) buildForgot(sheet); else if ("phone".equals(authMode)) buildPhoneSheet(sheet); else buildAuthSheet(sheet, "signup".equals(authMode));
         if ("forgot".equals(authMode)) {
             final View gap = new View(this);
             b.addView(gap, 1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -211,18 +211,56 @@ abstract class AuthScreens extends UiHelpers {
         v.setVisibility(View.VISIBLE);
     }
 
+    /** "" when the number is usable, else the string key to show. A number is required to book. */
+    String phoneProblem(String phone) {
+        String d = phone == null ? "" : phone.replaceAll("[^0-9+]", "");
+        String digits = d.replace("+", "");
+        if (digits.isEmpty()) return "err_phone_empty";
+        if (digits.length() < 8 || digits.length() > 15) return "err_phone_short";
+        return "";
+    }
+
+    /** After a Google sign-in with no number on file: one field, then straight into the app. */
+    void buildPhoneSheet(LinearLayout s) {
+        s.addView(tv(T("phone_title"), 18, NAVY, true), lp(6));
+        s.addView(tv(T("phone_note"), 13, MUTED, false), lp(8));
+        final EditText phone = glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE);
+        final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
+        phoneErr.setVisibility(View.GONE);
+        s.addView(fieldCard(0, phone), lp(10));
+        s.addView(phoneErr, lp(4));
+        final Button go = btn(T("phone_save"), CORAL);
+        go.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (busy) return;
+                String ph = textOf(phone).trim();
+                String php = phoneProblem(ph);
+                if (!php.isEmpty()) { fieldError(phoneErr, T(php)); phone.requestFocus(); return; }
+                if (store.cloud == null) { screen = "home"; tab = 0; render(); maybeTour(); return; }
+                busy = true;
+                setBusy(go, true, T("busy_save"));
+                store.cloud.savePhone(ph, new CloudStore.Done<Void>() {
+                    public void ok(Void v) { busy = false; setBusy(go, false, null); screen = "home"; tab = 0; render(); maybeTour(); }
+                    public void fail(Exception e) { busy = false; setBusy(go, false, null); fieldError(phoneErr, T("err_phone_empty")); }
+                });
+            }
+        });
+        s.addView(go, lp(12));
+    }
+
 
     void submitAuth(final android.widget.EditText name, final android.widget.EditText email,
                     final android.widget.EditText pass, final boolean signup,
                     final android.widget.Button go, final android.widget.TextView nameErr) {
-        submitAuth(name, email, pass, signup, go, nameErr, null, null);
+        submitAuth(name, email, pass, signup, go, nameErr, null, null, null, null);
     }
 
 
     void submitAuth(final android.widget.EditText name, final android.widget.EditText email,
                     final android.widget.EditText pass, final boolean signup,
                     final android.widget.Button go, final android.widget.TextView nameErr,
-                    final android.widget.TextView emailErr, final android.widget.TextView passErr) {
+                    final android.widget.TextView emailErr, final android.widget.TextView passErr,
+                    final android.widget.EditText phone, final android.widget.TextView phoneErr) {
         if (busy) return;
         if (email == null || pass == null) return;
         if (signup && name == null) return;
@@ -240,12 +278,19 @@ abstract class AuthScreens extends UiHelpers {
         String pp = passProblem(textOf(pass));
         if (!pp.isEmpty()) { fieldError(passErr, T(pp)); pass.requestFocus(); return; }
         if (signup && textOf(pass).trim().length() < 6) { fieldError(passErr, T("err_pass_short")); pass.requestFocus(); return; }
+        String ph = textOf(phone).trim();
+        if (signup) {
+            String php = phoneProblem(ph);
+            if (!php.isEmpty()) { fieldError(phoneErr, T(php)); if (phone != null) phone.requestFocus(); return; }
+        }
         busy = true;
         setBusy(go, true, T(signup ? "busy_signup" : "busy_signin"));
         CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
             public void ok(Store.User u) {
                 busy = false;
                 if (u == null) { setBusy(go, false, null); toast(T("err_fill")); return; }
+                // A Google account has no number on file yet: ask for it once before the app opens.
+                if (u.phone == null || u.phone.trim().isEmpty()) { setBusy(go, false, null); authMode = "phone"; screen = "login"; render(); return; }
                 if (bkReturnAfterAuth) {
                     bkReturnAfterAuth = false;
                     String back = sp == null ? "" : sp.getString("bk_trip", "");
@@ -260,7 +305,7 @@ abstract class AuthScreens extends UiHelpers {
                 authFailed(textOf(email), e);
             }
         };
-        if (signup) store.register(nm, textOf(email), textOf(pass), d);
+        if (signup) store.register(nm, textOf(email), textOf(pass), ph, d);
         else store.login(textOf(email), textOf(pass), d);
     }
 
@@ -272,6 +317,9 @@ abstract class AuthScreens extends UiHelpers {
         final EditText email = glassField(T("email"), false, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
+        final EditText phone = signup ? glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE) : null;
+        final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
+        phoneErr.setVisibility(View.GONE);
         pass.setAutofillHints(android.view.View.AUTOFILL_HINT_PASSWORD);
         email.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
         pass.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
@@ -297,6 +345,7 @@ abstract class AuthScreens extends UiHelpers {
         s.addView(emailErr, lp(4));
         s.addView(fieldCard(2, pass, eye), lp(10));
         s.addView(passErr, lp(4));
+        if (signup) { s.addView(fieldCard(3, phone), lp(10)); s.addView(phoneErr, lp(4)); }
         if (!signup) {
             TextView fg = tv(T("auth_forgot"), 13, TEAL, true);
             fg.setPadding(dp(4), dp(8), dp(4), dp(2));
@@ -305,7 +354,7 @@ abstract class AuthScreens extends UiHelpers {
             s.addView(fg, lp(2));
         }
         final Button go = btn(T(signup ? "auth_signup" : "auth_signin"), CORAL);
-        go.setOnClickListener(v -> submitAuth(name, email, pass, signup, go, nameErr, emailErr, passErr));
+        go.setOnClickListener(v -> submitAuth(name, email, pass, signup, go, nameErr, emailErr, passErr, phone, phoneErr));
         pass.setOnEditorActionListener((v, actionId, ev) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { go.performClick(); return true; }
             return false;
