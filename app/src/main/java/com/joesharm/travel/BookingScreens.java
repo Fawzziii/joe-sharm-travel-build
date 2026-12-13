@@ -201,11 +201,98 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { scanTicketSheet(); }
             });
             b.addView(scan, lp(10));
+            b.addView(guestsCard(), lp(6));
         }
         b.addView(listBox);
         fillBookingCards(listBox, staff);
     }
 
+
+
+    /** Today's and tomorrow's guests, grouped by trip, in the order they get picked up. */
+    LinearLayout guestsCard() {
+        java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        final String today = df.format(cal.getTime());
+        cal.add(java.util.Calendar.DAY_OF_MONTH, 1);
+        final String tomorrow = df.format(cal.getTime());
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(round(0xFFFFFFFF, 16));
+        card.setPadding(dp(16), dp(14), dp(16), dp(14));
+        card.addView(tv(T("guests_title"), 14, INK, true));
+        String[] days = {today, tomorrow};
+        boolean any = false;
+        for (int d = 0; d < days.length; d++) {
+            final String day = days[d];
+            java.util.List<Store.Booking> list = new java.util.ArrayList<Store.Booking>();
+            for (Store.Booking k : store.bookings()) {
+                if (!"confirmed".equals(k.status)) continue;
+                if (k.date == null || !k.date.startsWith(day)) continue;
+                list.add(k);
+            }
+            if (list.isEmpty()) continue;
+            any = true;
+            java.util.Collections.sort(list, new java.util.Comparator<Store.Booking>() {
+                public int compare(Store.Booking a, Store.Booking c) {
+                    int x = pickupTime(a).compareTo(pickupTime(c));
+                    return x != 0 ? x : a.date.compareTo(c.date);
+                }
+            });
+            card.addView(tv(d == 0 ? T("guests_today") : T("guests_tomorrow"), 13, TEAL, true), lp(10));
+            String lastTrip = "";
+            for (Store.Booking k : list) {
+                if (!k.tripId.equals(lastTrip)) {
+                    lastTrip = k.tripId;
+                    Store.Trip t = store.trip(k.tripId);
+                    String head = (t == null ? k.tripId : t.title(li)) + "  \u00b7  " + k.date;
+                    card.addView(tv(head, 12, NAVY, true), lp(8));
+                }
+                card.addView(guestRow(k), lp(6));
+            }
+        }
+        if (!any) card.addView(tv(T("guests_none"), 12, MUTED, false), lp(6));
+        return card;
+    }
+
+    /** The time this guest is picked up, from the trip's pickup list; "" when the place is not listed. */
+    String pickupTime(Store.Booking k) {
+        Store.Trip t = store.trip(k.tripId);
+        if (t == null || k.pickup == null || k.pickup.isEmpty()) return "";
+        for (String line : t.pickups.split("\n")) {
+            String[] p = line.split("\\|");
+            if (p.length >= 2 && p[0].trim().equalsIgnoreCase(k.pickup.trim())) return p[1].trim();
+        }
+        return "";
+    }
+
+    LinearLayout guestRow(final Store.Booking k) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setBackground(round(0xFFF6F1E4, 10));
+        r.setPadding(dp(10), dp(8), dp(10), dp(8));
+        String who = (k.name == null || k.name.isEmpty() ? T("guest") : k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats);
+        r.addView(tv(who, 13, INK, true));
+        String pt = pickupTime(k);
+        String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
+        if (!where.isEmpty()) r.addView(tv(where, 12, MUTED, false), lp(2));
+        r.addView(tv(T("due_lbl") + ": " + money(k.due()), 12, k.due() > 0 ? RED : GREENOK, false), lp(2));
+        if (k.phone != null && !k.phone.isEmpty()) {
+            Button wa = btn(T("call_customer"), GREENOK);
+            wa.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    String digits = k.phone.replaceAll("[^0-9]", "");
+                    if (digits.isEmpty()) return;
+                    String msg = T("book") + ": " + k.title + " \u00b7 " + k.date;
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + digits + "?text=" + android.net.Uri.encode(msg)))); }
+                    catch (Exception e) { toast(T("call_customer")); }
+                }
+            });
+            r.addView(wa, lp(6));
+        }
+        return r;
+    }
 
     /** Changing the head count is a cancel plus a fresh booking: the seat counter and the rules stay as they are. */
     void changePeople(final Store.Booking k) {
@@ -1024,4 +1111,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-            }
+             }
