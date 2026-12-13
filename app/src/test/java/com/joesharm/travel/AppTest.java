@@ -2238,4 +2238,42 @@ public class AppTest {
         assertEquals(a.T("search_trips"), String.valueOf(e.getHint()));
     }
 
+    /** A shared trip link opens that trip; a link from any other host is ignored. */
+    @Test
+    public void tripLinkOpensTheTrip() {
+        MainActivity a = seeded(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.openTripLink(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://joe-sharm-travel-demo.web.app/trip/" + t.id)));
+        assertEquals("trip", a.screen);
+        assertEquals(t.id, a.curTrip);
+        a.screen = "home";
+        a.openTripLink(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://evil.example.com/trip/" + t.id)));
+        assertEquals("another host must not open the app", "home", a.screen);
+    }
+
+    /** Deleting the account removes the sign-in and leaves the booking as an anonymous record. */
+    @Test
+    public void deleteAccountRemovesTheUserAndAnonymisesBookings() {
+        MainActivity a = seeded(0);
+        Store.Trip t = a.store.trips().get(0);
+        a.store.book(t.id, 1, 0, 0, "Lobby 08:00", a.store.departures(t.id).get(0).start,
+                new CloudStore.Done<Store.Booking>() {
+                    public void ok(Store.Booking b) { }
+                    public void fail(Exception e) { }
+                });
+        assertEquals(1, a.store.bookings().size());
+        final boolean[] done = {false};
+        a.store.deleteAccount(new CloudStore.Done<Void>() {
+            public void ok(Void v) { done[0] = true; }
+            public void fail(Exception e) { }
+        });
+        assertTrue("the deletion must report success", done[0]);
+        assertNull("the sign-in is gone", a.store.login("owner@joesharm.com", "1234"));
+        assertEquals("the booking stays", 1, a.store.bookings().size());
+        assertEquals("", a.store.bookings().get(0).name);
+        assertEquals("", a.store.bookings().get(0).uid);
+    }
+
 }
