@@ -711,7 +711,6 @@ abstract class UiWidgets extends UiBase {
             enter(card, 60 * Math.min(shown, 4));
         }
         if (shown == 0) b.addView(tripsEmptyState(), lp(6));
-        seedBlock(b);
     }
 
 
@@ -1244,27 +1243,8 @@ abstract class UiWidgets extends UiBase {
         }
         homeSectionHead(b, L4("All trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u062c\u0645\u064a\u0639 \u0627\u0644\u0631\u062d\u0644\u0627\u062a"), 16);
         for (Store.Trip t : vis) b.addView(tripCardH(t), lp(10));
-        seedBlock(b);
     }
 
-
-
-    /** Seed button shown to an admin while the store has no trips. */
-    void seedBlock(LinearLayout b) {
-        if (!com.joesharm.travel.BuildConfig.DEBUG) return; // demo data never ships in a release build
-        if (store.isEmpty() && adminUi()) {
-            Button seed = btn(T("seed_trips"), CORAL);
-            seed.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    Store.User me = store.session();
-                    if(store.cloud==null){store.seedDemo(me==null?"":me.email);render();return;}
-                    if(busy)return;busy=true;
-                    store.cloud.seed(DemoData.trips(me.uid),new CloudStore.Done<Void>(){public void ok(Void x){busy=false;render();}public void fail(Exception e){busy=false;showError(e);}});
-                }
-            });
-            b.addView(seed, lp(16));
-        }
-    }
 
 
     int catIcon(String cat) {
