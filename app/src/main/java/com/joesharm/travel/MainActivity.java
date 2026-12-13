@@ -206,7 +206,11 @@ public class MainActivity extends BookingScreens {
         ScrollView sv = new ScrollView(this);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(14), dp(12), dp(14), dp(150));
+        // The trip page pins a price bar above the tabs, so its last card needs that much more room.
+        int padBottom = 150;
+        if ("trip".equals(screen) && !staffUi()) padBottom += 84;
+        else if ("book".equals(screen) && !staffUi()) padBottom += 40;
+        body.setPadding(dp(14), dp(12), dp(14), dp(padBottom));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
         else if ("login".equals(screen)) loginScreen(body);
         else if ("home".equals(screen)) homeScreen(body);
