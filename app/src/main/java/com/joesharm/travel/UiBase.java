@@ -1370,7 +1370,7 @@ abstract class UiBase extends Activity {
                     com.google.android.libraries.identity.googleid.GoogleIdTokenCredential gc =
                             com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(c.getData());
                     store.cloud.googleSignIn(gc.getIdToken(), new CloudStore.Done<Store.User>() {
-                        public void ok(Store.User u) { busy = false; if (u == null) { toast(T("google_err") + "0"); return; } screen = "home"; tab = 0; render(); maybeTour(); }
+                        public void ok(Store.User u) { busy = false; if (u == null) { toast(T("google_err") + "0"); return; } if (u.phone == null || u.phone.trim().isEmpty()) { authMode = "phone"; screen = "login"; render(); return; } screen = "home"; tab = 0; render(); maybeTour(); }
                         public void fail(Exception e) { busy = false; authFailed(null, e); }
                     });
                 } catch (Exception e) { busy = false; toast(T("google_err") + e.getClass().getSimpleName()); }
