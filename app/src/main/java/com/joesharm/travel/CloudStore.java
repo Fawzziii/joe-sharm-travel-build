@@ -103,16 +103,34 @@ final class CloudStore {
         if(!why.isEmpty()) { done.fail(new IllegalArgumentException(why)); return; }
         if(password.trim().length()<6) { done.fail(new IllegalArgumentException("Password must be at least 6 characters.")); return; }
         auth.createUserWithEmailAndPassword(email.trim(),password).addOnSuccessListener(r -> {
-            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail()); profile.put("phone", phone == null ? "" : phone.trim());
+            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail()); profile.put("phone", e164(phone));
             r.getUser().sendEmailVerification();
             db.collection("profiles").document(r.getUser().getUid()).set(profile)
                 .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
         }).addOnFailureListener(done::fail);
     }
+    /**
+     * The one shape every stored number takes: E.164, + and 8-15 digits. An Egyptian local number
+     * (01xxxxxxxxx) becomes +201xxxxxxxxx; anything else keeps its digits with a leading +.
+     */
+    static String e164(String raw) {
+        String d = raw == null ? "" : raw.trim();
+        String plus = d.startsWith("+") ? "+" : "";
+        d = d.replaceAll("[^0-9]", "");
+        if (d.isEmpty()) return "";
+        if (plus.isEmpty()) {
+            if (d.startsWith("00")) d = d.substring(2);
+            else if (d.startsWith("0") && d.length() == 11) d = "20" + d.substring(1);
+        }
+        if (d.length() < 8 || d.length() > 15) return "";
+        return "+" + d;
+    }
+
     /** Saves the tourist's number on their profile, the one field the phone step owns. */
     void savePhone(String phone, Done<Void> done) {
         if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
-        final String v = phone == null ? "" : phone.trim();
+        final String v = e164(phone);
+        if (v.isEmpty()) { done.fail(new IllegalArgumentException("Enter a phone number with a country code.")); return; }
         Map<String,Object> patch = new HashMap<String,Object>();
         patch.put("phone", v);
         db.collection("profiles").document(me.uid).update(patch)
@@ -741,6 +759,7 @@ final class CloudStore {
             Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
             if(!"confirmed".equals(bk.status))throw new IllegalStateException("This booking was cancelled.");
             if(bk.hasOp(opId))return (Void)null; // replay of the same confirm: already recorded
+            if(bk.usedAt>0)throw new IllegalStateException("This ticket was already used at boarding.");
             if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
             long due=bk.due();
             if(due<=0)throw new IllegalStateException("This booking is already paid in full.");
@@ -750,7 +769,9 @@ final class CloudStore {
             long now=System.currentTimeMillis();
             Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",by);m.put("opId",opId==null?"":opId);list.add(m);
             // lastPaymentTs is the marker the push worker reads: it is the only scalar that changes on a payment.
-            tx.update(b,"payments",list,"lastPaymentTs",now);
+            // The boarding mark lands in the same transaction as the cash, so two phones scanning
+            // the same ticket at once cannot both get through.
+            tx.update(b,"payments",list,"lastPaymentTs",now,"usedAt",now,"scannedBy",by==null?"":by);
             return (Void)null;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
@@ -1086,4 +1107,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-    }
+                    }
