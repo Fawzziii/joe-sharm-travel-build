@@ -96,19 +96,30 @@ final class CloudStore {
         if (Store.blank(password)) return "Enter your password.";
         return "";
     }
-    void register(String name, String email, String password, Done<Store.User> done) {
+    void register(String name, String email, String password, String phone, Done<Store.User> done) {
         if(Store.blank(name)) { done.fail(new IllegalArgumentException("Enter your name.")); return; }
         if(name.trim().length()>80) { done.fail(new IllegalArgumentException("That name is too long.")); return; }
         String why = authProblem(email, password);
         if(!why.isEmpty()) { done.fail(new IllegalArgumentException(why)); return; }
         if(password.trim().length()<6) { done.fail(new IllegalArgumentException("Password must be at least 6 characters.")); return; }
         auth.createUserWithEmailAndPassword(email.trim(),password).addOnSuccessListener(r -> {
-            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail());
+            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail()); profile.put("phone", phone == null ? "" : phone.trim());
             r.getUser().sendEmailVerification();
             db.collection("profiles").document(r.getUser().getUid()).set(profile)
                 .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
         }).addOnFailureListener(done::fail);
     }
+    /** Saves the tourist's number on their profile, the one field the phone step owns. */
+    void savePhone(String phone, Done<Void> done) {
+        if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        final String v = phone == null ? "" : phone.trim();
+        Map<String,Object> patch = new HashMap<String,Object>();
+        patch.put("phone", v);
+        db.collection("profiles").document(me.uid).update(patch)
+            .addOnSuccessListener(x -> { me.phone = v; done.ok(null); })
+            .addOnFailureListener(done::fail);
+    }
+
     void resetPassword(String email, Done<Void> done) {
         if(Store.blank(email)) { done.fail(new IllegalArgumentException("Enter your email.")); return; }
         if(!Store.looksLikeEmail(email)) { done.fail(new IllegalArgumentException("That email does not look right.")); return; }
@@ -122,6 +133,7 @@ final class CloudStore {
         Tasks.whenAll(p,a).addOnSuccessListener(v -> {
             Store.User user = new Store.User(); user.uid=u.getUid(); user.email=u.getEmail()==null?"":u.getEmail();
             String name=p.getResult().getString("name"); user.name=name==null?user.email:name;
+            String phone=p.getResult().getString("phone"); user.phone=phone==null?"":phone;
             user.role=a.getResult().exists()?"admin":"tourist";
             Boolean blocked=p.getResult().getBoolean("blocked");
             user.blocked=blocked!=null&&blocked.booleanValue();
@@ -303,7 +315,7 @@ final class CloudStore {
 
     private void finishDelete(final String uid, final Done<Void> done) {
         db.collection("profiles").document(uid).delete();
-        db.collection("userTokens").document(uid).delete();
+        db.collection("userTokens").document(uid + "_" + deviceKey()).delete();
         final FirebaseUser fu = auth.getCurrentUser();
         if (fu == null) { done.ok(null); return; }
         fu.delete()
@@ -680,7 +692,7 @@ final class CloudStore {
         final DocumentReference tRef=db.collection("trips").document(tripId);
         final DocumentReference dRef=tRef.collection("dates").document(date);
         final DocumentReference bRef=db.collection("bookings").document();
-        final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=user.uid;b.name=user.name;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
+        final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=user.uid;b.name=user.name;b.phone=user.phone;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
         java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));b.code=code.toString();
         tx(tx->{
             DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
@@ -1074,4 +1086,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-}
+    }
