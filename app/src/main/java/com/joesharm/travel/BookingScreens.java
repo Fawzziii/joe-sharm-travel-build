@@ -1109,4 +1109,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-            }
+}
