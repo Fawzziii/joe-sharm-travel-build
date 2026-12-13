@@ -810,8 +810,4 @@ public class Store {
         return out;
     }
 
-    public void seedDemo(String companyId) {
-        if (!isEmpty()) return;
-        for (Trip t : DemoData.trips(companyId)) addTrip(t);
-    }
 }
