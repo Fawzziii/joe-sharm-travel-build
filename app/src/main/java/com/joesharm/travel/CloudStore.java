@@ -263,6 +263,54 @@ final class CloudStore {
     /** True once a trips snapshot arrived; tripsFailed is true when the listener reported a failure. */
     boolean tripsLoaded = false, tripsFailed = false;
 
+    /**
+     * Deletes the signed-in account for real: the support thread, the profile, the device token and the
+     * sign-in itself. Bookings stay as anonymous records (amount and date, no name or pickup), exactly
+     * as the public deletion page says.
+     */
+    void deleteAccount(final Done<Void> done) {
+        final FirebaseUser fu = auth.getCurrentUser();
+        if (fu == null || me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        final String uid = fu.getUid();
+        db.collection("bookings").whereEqualTo("uid", uid).get(Source.SERVER)
+                .addOnSuccessListener(qs -> {
+                    final java.util.List<DocumentSnapshot> docs = new ArrayList<DocumentSnapshot>(qs.getDocuments());
+                    anonymiseBookings(docs, 0, uid, done);
+                })
+                .addOnFailureListener(done::fail);
+    }
+
+    private void anonymiseBookings(final java.util.List<DocumentSnapshot> docs, final int at,
+                                   final String uid, final Done<Void> done) {
+        if (at >= docs.size()) { deleteSupportThread(uid, done); return; }
+        Map<String, Object> patch = new HashMap<String, Object>();
+        patch.put("name", "");
+        patch.put("pickup", "");
+        docs.get(at).getReference().update(patch)
+                .addOnSuccessListener(v -> anonymiseBookings(docs, at + 1, uid, done))
+                .addOnFailureListener(done::fail);
+    }
+
+    private void deleteSupportThread(final String uid, final Done<Void> done) {
+        db.collection("support").document(uid).collection("messages").get(Source.SERVER)
+                .addOnSuccessListener(qs -> {
+                    for (DocumentSnapshot d : qs.getDocuments()) d.getReference().delete();
+                    db.collection("support").document(uid).delete();
+                    finishDelete(uid, done);
+                })
+                .addOnFailureListener(e -> finishDelete(uid, done));
+    }
+
+    private void finishDelete(final String uid, final Done<Void> done) {
+        db.collection("profiles").document(uid).delete();
+        db.collection("userTokens").document(uid).delete();
+        final FirebaseUser fu = auth.getCurrentUser();
+        if (fu == null) { done.ok(null); return; }
+        fu.delete()
+                .addOnSuccessListener(v -> { me = null; stop(); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
     void stop() {
         for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
         for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
@@ -1026,4 +1074,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-                    }
+}
