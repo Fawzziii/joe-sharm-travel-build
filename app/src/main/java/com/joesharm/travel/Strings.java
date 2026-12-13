@@ -319,6 +319,7 @@ public class Strings {
         P("support_empty", "No messages yet. Write the first one.", "Сообщений пока нет. Напишите первым.", "Nessun messaggio. Scrivi il primo.", "مفيش رسائل لسه. اكتب أول رسالة.");
         P("support_send", "Send", "Отправить", "Invia", "ابعت");
         P("support_new", "New reply from support", "Новый ответ поддержки", "Nuova risposta dall'assistenza", "فيه رد جديد من الدعم");
+        P("support_delete_ask", "Delete this message for both sides?", "Удалить это сообщение у обоих?", "Eliminare questo messaggio per entrambi?", "تحذف الرسالة دي للطرفين؟");
         P("support_hint", "Write your message", "Напишите сообщение", "Scrivi il tuo messaggio", "اكتب رسالتك");
         P("support_or", "or message us on WhatsApp", "или напишите нам в WhatsApp", "oppure scrivici su WhatsApp", "أو كلّمنا على واتساب");
         P("support_inbox", "Support messages", "Сообщения в поддержку", "Messaggi di supporto", "رسائل الدعم");
