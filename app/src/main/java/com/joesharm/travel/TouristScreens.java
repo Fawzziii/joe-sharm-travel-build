@@ -70,7 +70,9 @@ abstract class TouristScreens extends AuthScreens {
             LinearLayout tt = new LinearLayout(this);
             tt.setOrientation(LinearLayout.VERTICAL);
             String dnm = friendlyName(u.name);
-            if (dnm.isEmpty()) dnm = friendlyName(u.email);
+            // A name that is really an address, or carries digits, is not a name to greet.
+            if (dnm.contains("@") || dnm.matches(".*\\d.*")) dnm = "";
+            if (dnm.isEmpty()) dnm = T("home_hello");
             TextView nmv = tv(dnm, 16, NAVY, true);
             nmv.setMaxLines(2);
             nmv.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -130,7 +132,7 @@ abstract class TouristScreens extends AuthScreens {
         Extras.referralCard((MainActivity) this, b);
         LinearLayout sup = whiteCard(16);
         sup.addView(tv(T("support_chat"), 14, INK, true));
-        if (supportHasNew()) sup.addView(tv(T("support_new"), 12, CORAL, true), lp(4));
+        if (supportHasNew()) sup.addView(tv(T("support_new"), 12, GOLDTX, true), lp(4));
         Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
         supB.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { screen = "support"; render(); }
@@ -821,7 +823,7 @@ abstract class TouristScreens extends AuthScreens {
                 // The admin can take a message out of a thread; the tourist only ever writes.
                 if (adminUi() && m.get("_id") != null) {
                     final String mid = String.valueOf(m.get("_id"));
-                    TextView del = tv(T("delete"), 10, CORAL, true);
+                    TextView del = tv(T("delete"), 10, GOLDTX, true);
                     del.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
                     del.setPadding(0, dp(2), 0, dp(6));
                     del.setOnClickListener(new View.OnClickListener() {
