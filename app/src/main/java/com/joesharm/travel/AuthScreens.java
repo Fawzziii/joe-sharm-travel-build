@@ -781,7 +781,7 @@ abstract class AuthScreens extends UiHelpers {
             mid.addView(tv(when, 11, MUTED, false), lp(3));
             mid.addView(tv(T("departures") + ": " + deps.size(), 11, TEAL, false), lp(2));
             mid.addView(tv(t.active ? T("visible") : T("hidden_tag"), 11,
-                    t.active ? GREENOK : 0xFFB3412A, true), lp(3));
+                    t.active ? GREEN_TXT : 0xFFB3412A, true), lp(3));
             if (rtl()) for (int i = 0; i < mid.getChildCount(); i++) {
                 ((TextView) mid.getChildAt(i)).setGravity(Gravity.RIGHT);
             }
