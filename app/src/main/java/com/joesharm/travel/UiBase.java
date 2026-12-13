@@ -656,7 +656,19 @@ abstract class UiBase extends Activity {
 
 
     /** Same card style as the rest of the app, never the system dialog look. */
-    void showError(Exception e) {
+    void showError(Exception e) { showError(e, null); }
+
+    /** True when the failure was the connection, which is the case worth offering a retry for. */
+    boolean isNetwork(Exception e) {
+        String k = errorKey(e);
+        return "err_network".equals(k) || "no_connection".equals(k);
+    }
+
+    /**
+     * The error sheet. A network failure offers the retry that runs the same call again, and Close
+     * steps back; any other failure keeps the single Close it always had.
+     */
+    void showError(Exception e, final Runnable retry) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
@@ -664,14 +676,30 @@ abstract class UiBase extends Activity {
         f.addView(tv(headingFor(e), 17, NAVY, true));
         f.addView(tv(T(k), 13, MUTED, false), lp(8));
         final Dialog dlg = sheet(f);
-        Button ok = btn(T("close"), NAVY);
-        ok.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { dlg.dismiss(); }
-        });
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         bp.setMargins(0, dp(12), 0, dp(18));
-        f.addView(ok, bp);
+        if (retry != null && isNetwork(e)) {
+            Button again = btn(T("retry"), CORAL);
+            again.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); retry.run(); }
+            });
+            f.addView(again, bp);
+            TextView close = linkText(T("close"), NAVY);
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(10), 0, dp(16));
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); }
+            });
+            f.addView(close, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else {
+            Button ok = btn(T("close"), NAVY);
+            ok.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); }
+            });
+            f.addView(ok, bp);
+        }
         dlg.show();
     }
 
