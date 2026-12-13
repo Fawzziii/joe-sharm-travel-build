@@ -538,6 +538,11 @@ abstract class UiBase extends Activity {
 
     /** Maps known store and sign-in failures to the user's language; unknown ones keep their own text. */
     String errorText(Exception e) {
+        return T(errorKey(e));
+    }
+
+    /** The string key behind a failure, so the dialog heading and body agree. */
+    String errorKey(Exception e) {
         String msg = e.getMessage() == null ? "" : e.getMessage();
         String cls = e.getClass().getSimpleName();
         String[][] known = {
@@ -547,7 +552,7 @@ abstract class UiBase extends Activity {
             {"Enter the amount you received.", "err_amount"}, {"Booking not found.", "err_booking_gone"},
             {"This booking was cancelled.", "err_cancelled"}, {"This booking is already paid in full.", "err_paid_full"},
             {"That is more than the remaining amount.", "err_over_due"}, {"This booking cannot be cancelled.", "err_cannot_cancel"}};
-        for (String[] k : known) if (k[0].equals(msg)) return T(k[1]);
+        for (String[] k : known) if (k[0].equals(msg)) return k[1];
         // Firebase sign-in codes, wherever they sit in the cause chain or the message.
         String code = "";
         for (Throwable t = e; t != null && code.isEmpty(); t = t.getCause()) {
@@ -563,31 +568,43 @@ abstract class UiBase extends Activity {
         if (!code.isEmpty()) {
             if (code.equals("ERROR_WRONG_PASSWORD") || code.equals("ERROR_INVALID_PASSWORD")
                     || code.equals("ERROR_INVALID_LOGIN_CREDENTIALS") || code.equals("ERROR_INVALID_CREDENTIAL"))
-                return T("err_wrong_pass");
-            if (code.equals("ERROR_USER_NOT_FOUND")) return T("err_no_account");
-            if (code.equals("ERROR_EMAIL_ALREADY_IN_USE")) return T("err_email_used");
-            if (code.equals("ERROR_TOO_MANY_REQUESTS")) return T("err_too_many");
-            if (code.equals("ERROR_NETWORK_REQUEST_FAILED") || code.equals("ERROR_NETWORK_ERROR")) return T("err_network");
-            if (code.equals("ERROR_WEAK_PASSWORD")) return T("err_weak");
-            if (code.equals("ERROR_REQUIRES_RECENT_LOGIN")) return T("err_reauth");
-            if (code.equals("ERROR_INVALID_EMAIL")) return T("err_credentials");
+                return "err_wrong_pass";
+            if (code.equals("ERROR_USER_NOT_FOUND")) return "err_no_account";
+            if (code.equals("ERROR_EMAIL_ALREADY_IN_USE")) return "err_email_used";
+            if (code.equals("ERROR_TOO_MANY_REQUESTS")) return "err_too_many";
+            if (code.equals("ERROR_NETWORK_REQUEST_FAILED") || code.equals("ERROR_NETWORK_ERROR")) return "err_network";
+            if (code.equals("ERROR_WEAK_PASSWORD")) return "err_weak";
+            if (code.equals("ERROR_REQUIRES_RECENT_LOGIN")) return "err_reauth";
+            if (code.equals("ERROR_USER_DISABLED")) return "err_disabled";
+            if (code.equals("ERROR_INVALID_EMAIL")) return "err_credentials";
             // An unmapped code still reaches the log with its name, and the user gets a plain line.
             android.util.Log.e("JSErr", "unmapped auth code " + code + ": " + msg);
-            return T("err_generic");
+            return "err_generic";
         }
-        if (msg.startsWith("A booking can carry at most")) return T("too_many_payments");
-        if (cls.contains("InvalidCredentials") || cls.contains("InvalidUser")) return T("err_credentials");
-        if (cls.contains("UserCollision")) return T("err_email_used");
-        if (cls.contains("WeakPassword")) return T("err_weak");
-        if (cls.contains("RecentLogin")) return T("err_reauth");
-        if (cls.contains("Network") || msg.toLowerCase().contains("network error")) return T("err_network");
+        if (msg.startsWith("A booking can carry at most")) return "too_many_payments";
+        if (cls.contains("InvalidCredentials") || cls.contains("InvalidUser")) return "err_credentials";
+        if (cls.contains("UserCollision")) return "err_email_used";
+        if (cls.contains("WeakPassword")) return "err_weak";
+        if (cls.contains("RecentLogin")) return "err_reauth";
+        if (cls.contains("Network") || msg.toLowerCase().contains("network error")) return "err_network";
         if (cls.contains("Permission") || msg.contains("PERMISSION_DENIED")
                 || msg.toLowerCase().contains("insufficient permissions")
-                || msg.toLowerCase().contains("missing or insufficient")) return T("err_permission");
-        if (cls.contains("NotFound") || msg.toLowerCase().contains("not found")) return T("err_booking_gone");
+                || msg.toLowerCase().contains("missing or insufficient")) return "err_permission";
+        if (cls.contains("NotFound") || msg.toLowerCase().contains("not found")) return "err_booking_gone";
         // Anything else is a server or SDK message in English: the user gets a plain line instead.
         android.util.Log.e("JSErr", cls + ": " + msg);
-        return T("err_generic");
+        return "err_generic";
+    }
+
+
+    /** The dialog title: a sign-in failure says so instead of the old generic line. */
+    String headingFor(Exception e) {
+        String k = errorKey(e);
+        if (k.equals("err_wrong_pass") || k.equals("err_no_account") || k.equals("err_email_used")
+                || k.equals("err_too_many") || k.equals("err_weak") || k.equals("err_credentials")
+                || k.equals("err_reauth") || k.equals("err_disabled")) return T("could_not_sign_in");
+        if (k.equals("err_network")) return T("no_connection");
+        return T("could_not_save");
     }
 
 
@@ -596,8 +613,9 @@ abstract class UiBase extends Activity {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("could_not_save"), 17, NAVY, true));
-        f.addView(tv(errorText(e), 13, MUTED, false), lp(8));
+        String k = errorKey(e);
+        f.addView(tv(headingFor(e), 17, NAVY, true));
+        f.addView(tv(T(k), 13, MUTED, false), lp(8));
         final Dialog dlg = sheet(f);
         Button ok = btn(T("close"), NAVY);
         ok.setOnClickListener(new View.OnClickListener() {
