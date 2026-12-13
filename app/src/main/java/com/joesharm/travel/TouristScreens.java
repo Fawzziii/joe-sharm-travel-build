@@ -75,9 +75,10 @@ abstract class TouristScreens extends AuthScreens {
             nmv.setMaxLines(2);
             nmv.setEllipsize(android.text.TextUtils.TruncateAt.END);
             tt.addView(nmv);
+            // The address is the account: show all of it, on two lines if it needs them.
             TextView emv = tv(u.email, 12, MUTED, false);
-            emv.setMaxLines(1);
-            emv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            emv.setMaxLines(2);
+            emv.setEllipsize(null);
             tt.addView(emv, lp(3));
             LinearLayout.LayoutParams ttlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             if (rtl()) ttlp.rightMargin = dp(12); else ttlp.leftMargin = dp(12);
@@ -867,4 +868,4 @@ abstract class TouristScreens extends AuthScreens {
             contactBlock(b, "support", "");
         }
     }
-                                       }
+}
