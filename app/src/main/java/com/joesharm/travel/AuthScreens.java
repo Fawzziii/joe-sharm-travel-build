@@ -169,7 +169,7 @@ abstract class AuthScreens extends UiHelpers {
         final Button login = btn(T("login"), TEAL);
         login.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if(busy)return;busy=true;login.setEnabled(false);
+                if(busy)return;if(!authFieldsOk("",email.getText().toString(),pass.getText().toString(),false))return;busy=true;login.setEnabled(false);
                 store.login(email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
                     public void ok(Store.User u){busy=false;if(u==null){login.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
                     public void fail(Exception e){busy=false;login.setEnabled(true);authFailed(email.getText().toString(),e);}
@@ -181,7 +181,7 @@ abstract class AuthScreens extends UiHelpers {
         final Button reg = btn(T("register"), CORAL);
         reg.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if(busy)return;busy=true;reg.setEnabled(false);
+                if(busy)return;if(!authFieldsOk(name.getText().toString(),email.getText().toString(),pass.getText().toString(),true))return;busy=true;reg.setEnabled(false);
                 store.register(name.getText().toString(),email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
                     public void ok(Store.User u){busy=false;if(u==null){reg.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
                     public void fail(Exception e){busy=false;reg.setEnabled(true);authFailed(email.getText().toString(),e);}
@@ -189,7 +189,7 @@ abstract class AuthScreens extends UiHelpers {
             }
         });
         b.addView(reg, lp(10));
-        Button reset=btn(T("reset_pass"),MUTED);reset.setOnClickListener(v->{if(store.cloud!=null)store.cloud.resetPassword(email.getText().toString(),new CloudStore.Done<Void>(){public void ok(Void n){toast(T("reset_sent"));}public void fail(Exception e){authFailed(email.getText().toString(),e);}});});b.addView(reset,lp(8));
+        Button reset=btn(T("reset_pass"),MUTED);reset.setOnClickListener(v->{String ep=emailProblem(email.getText().toString());if(!ep.isEmpty()){toast(T(ep));return;}if(store.cloud!=null)store.cloud.resetPassword(email.getText().toString(),new CloudStore.Done<Void>(){public void ok(Void n){toast(T("reset_sent"));}public void fail(Exception e){authFailed(email.getText().toString(),e);}});});b.addView(reset,lp(8));
         b.addView(tv(T("password_note"),12,MUTED,false),lp(8));
         b.addView(tv(T("pay_cash"), 12, MUTED, false), lp(18));
     }
@@ -289,6 +289,7 @@ abstract class AuthScreens extends UiHelpers {
                 if (nm.isEmpty() || nm.split("\\s+").length < 2) { nameErr.setVisibility(View.VISIBLE); name.requestFocus(); return; }
                 nameErr.setVisibility(View.GONE);
             }
+            if (!authFieldsOk(name.getText().toString(), email.getText().toString(), pass.getText().toString(), signup)) return;
             busy = true; go.setEnabled(false);
             CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
                 public void ok(Store.User u) {
