@@ -602,6 +602,10 @@ public class Strings {
         P("keep_dates", "A date with bookings is never removed, and its booked seats are never reset.", "Дата с бронями не удаляется, а занятые места не сбрасываются.", "Una data con prenotazioni non viene rimossa e i posti occupati non si azzerano.", "أي موعد عليه حجز مش بيتشال، والمقاعد المحجوزة فيه مش بتترجع صفر.");
         P("no_departures", "No upcoming departures. Set the schedule below.", "Нет предстоящих выездов. Настройте расписание ниже.", "Nessuna partenza in arrivo. Imposta l'orario sotto.", "مفيش مواعيد جاية. حدد المواعيد تحت.");
         P("loading_trips", "Loading your trips...", "Загружаем ваши поездки...", "Carico le tue gite...", "جاري تحميل رحلاتك...");
+        P("busy_booking", "Confirming your booking...", "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u043c \u0431\u0440\u043e\u043d\u044c...", "Confermo la prenotazione...", "\u062c\u0627\u0631\u064a \u062a\u0623\u0643\u064a\u062f \u0627\u0644\u062d\u062c\u0632...");
+        P("busy_signin", "Signing you in...", "\u0412\u0445\u043e\u0434\u0438\u043c...", "Accesso in corso...", "\u062c\u0627\u0631\u064a \u0627\u0644\u062f\u062e\u0648\u0644...");
+        P("busy_signup", "Creating your account...", "\u0421\u043e\u0437\u0434\u0430\u0451\u043c \u0430\u043a\u043a\u0430\u0443\u043d\u0442...", "Creo l'account...", "\u062c\u0627\u0631\u064a \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628...");
+        P("busy_cancel", "Cancelling your booking...", "\u041e\u0442\u043c\u0435\u043d\u044f\u0435\u043c \u0431\u0440\u043e\u043d\u044c...", "Annullo la prenotazione...", "\u062c\u0627\u0631\u064a \u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u062d\u062c\u0632...");
         P("loading_now", "Loading...", "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430...", "Caricamento...", "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644");
         P("checking_access", "Checking access...", "Проверяем доступ...", "Verifico l'accesso...", "بنتأكد من الصلاحية...");
         P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الموعد");
