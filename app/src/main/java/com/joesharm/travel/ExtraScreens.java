@@ -38,6 +38,27 @@ import java.util.List;
  */
 abstract class ExtraScreens extends TouristScreens {
 
+    /** A titled card holding one item per line, with a coloured tick or cash mark in front. */
+    View priceList(String heading, String items, int colour) {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setBackground(round(Color.WHITE, 20));
+        c.setPadding(dp(14), dp(13), dp(14), dp(13));
+        int g = rtl() ? Gravity.RIGHT : Gravity.LEFT;
+        TextView h = tv(heading, 14, TEAL, true);
+        h.setGravity(g);
+        c.addView(h);
+        for (String line : items.split("\n")) {
+            String v = line.trim();
+            if (v.isEmpty()) continue;
+            TextView row = tv((colour == CORAL ? "\u2022 " : "\u2713 ") + v, 13, INK, false);
+            row.setGravity(g);
+            row.setLineSpacing(0, 1.1f);
+            c.addView(row, lp(6));
+        }
+        return c;
+    }
+
     void tripScreen(LinearLayout b) {
 
         final Store.Trip t = store.trip(curTrip);
@@ -106,6 +127,41 @@ abstract class ExtraScreens extends TouristScreens {
         title.setGravity(ga);
         b.addView(title, lp(14));
 
+        // A short summary right under the title: what it costs, what is left, and the way in.
+        LinearLayout sum = new LinearLayout(this);
+        sum.setOrientation(LinearLayout.VERTICAL);
+        sum.setBackground(round(Color.WHITE, 20));
+        sum.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout srow = new LinearLayout(this);
+        srow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout spcol = new LinearLayout(this);
+        spcol.setOrientation(LinearLayout.VERTICAL);
+        TextView spp = tv(cardMoney(t.price), 20, NAVY, true);
+        TextView sppl = tv(T("per_person"), 11, MUTED, false);
+        spcol.addView(spp);
+        spcol.addView(sppl);
+        srow.addView(spcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        Button sbook = btn(T("book"), CORAL);
+        tap(sbook, new Runnable() { public void run() { openBooking(t); } });
+        srow.addView(sbook, new LinearLayout.LayoutParams(-2, -2));
+        if (rtl()) mirrorRow(srow);
+        sum.addView(srow);
+        Store.Departure sdep = store.departure(t.id, t.nextStart());
+        int sleft = sdep == null ? t.seatsTotal : sdep.seatsLeft;
+        if (!t.nextStart().isEmpty()) {
+            TextView srem = tv(String.format(java.util.Locale.US, T("dep_left"), Math.max(0, sleft), Math.max(1, t.seatsTotal)),
+                    12, sleft > 0 ? GREENOK : RED, true);
+            srem.setGravity(ga);
+            sum.addView(srem, lp(8));
+        }
+        if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
+            TextView sfree = tv(L4("Free cancellation", "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430",
+                    "Cancellazione gratuita", "\u0625\u0644\u063a\u0627\u0621 \u0645\u062c\u0627\u0646\u064a"), 12, TEAL, true);
+            sfree.setGravity(ga);
+            sum.addView(sfree, lp(4));
+        }
+        b.addView(sum, lp(10));
+
         Flow chips = new Flow(this, rtl(), dp(6));
         String[] meta = {Dates.fmt(t.nextStart(), LN[li]), T(t.durKey), T(t.lvlKey)};
         for (int i = 0; i < meta.length; i++) {
@@ -142,6 +198,12 @@ abstract class ExtraScreens extends TouristScreens {
         b.addView(moreBtn);
 
         
+
+        // What the price covers, and what is paid extra in cash. Both come from the trip document.
+        String incTxt = t.inc(li) == null ? "" : t.inc(li).trim();
+        String exTxt = t.ex(li) == null ? "" : t.ex(li).trim();
+        if (!incTxt.isEmpty()) b.addView(priceList(L4("Included in the price", "\u0412 \u0446\u0435\u043d\u0443 \u0432\u0445\u043e\u0434\u0438\u0442", "Incluso nel prezzo", "\u062f\u0627\u062e\u0644 \u0627\u0644\u0633\u0639\u0631"), incTxt, GREENOK), lp(10));
+        if (!exTxt.isEmpty()) b.addView(priceList(L4("Paid extra, in cash", "\u0414\u043e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438", "Da pagare in contanti", "\u0645\u062f\u0641\u0648\u0639 \u0632\u064a\u0627\u062f\u0629 \u0643\u0627\u0634"), exTxt, CORAL), lp(10));
 
         LinearLayout info = (LinearLayout) card(16);
         info.setBackground(round(Color.WHITE, 20));
@@ -328,10 +390,10 @@ abstract class ExtraScreens extends TouristScreens {
                 tv(cardMoney(0), 14, MUTED, true)), lp(8));
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
                 tv(cardMoneyTimes(per, lastCount), 14, TEAL, true)), lp(6));
-        TextView note = tv(L4("Cash is paid to the guide by QR. The full amount is due before the trip ends.",
-                "\u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u043f\u043e QR. \u0412\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
-                "Si paga in contanti alla guida con QR. L'intero importo entro la fine del viaggio.",
-                "\u0627\u0644\u062f\u0641\u0639 \u0643\u0627\u0634 \u0644\u0644\u0645\u0631\u0634\u062f \u0639\u0628\u0631 QR\u060c \u0648\u0627\u0644\u0645\u0628\u0644\u063a \u0643\u0627\u0645\u0644 \u0642\u0628\u0644 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0631\u062d\u0644\u0629."), 12, MUTED, false);
+        TextView note = tv(L4("No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends.",
+                "\u0411\u0435\u0437 \u043e\u043d\u043b\u0430\u0439\u043d-\u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438, \u0432\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
+                "Nessun pagamento online. Si paga in contanti alla guida il giorno del viaggio, l'intero importo entro la fine del viaggio.",
+                "\u0645\u0641\u064a\u0634 \u062f\u0641\u0639 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u2014 \u0628\u062a\u062f\u0641\u0639 \u0643\u0627\u0634 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629\u060c \u0648\u0627\u0644\u0645\u0628\u0644\u063a \u0643\u0627\u0645\u0644 \u0642\u0628\u0644 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0631\u062d\u0644\u0629."), 12, MUTED, false);
         note.setGravity(ga);
         pc.addView(note, lp(12));
         b.addView(pc, lp(10));
@@ -415,10 +477,12 @@ abstract class ExtraScreens extends TouristScreens {
         TextView plus = tv("+", 20, NAVY, true);
         plus.setBackground(round(0xFFEFE8D8, 18));
         plus.setGravity(Gravity.CENTER);
+        bkPlusBtn = plus;
         tap(plus, new Runnable() { public void run() {
             Store.Departure d = store.departure(t.id, bkSlot());
             int left = d == null ? t.seatsTotal : d.seatsLeft;
             if (bkSeats < Math.max(1, left)) { bkSeats++; paintBooking(); }
+            else toast(L4("That is the most seats left on this departure.", "\u042d\u0442\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0445 \u043c\u0435\u0441\u0442.", "E' il massimo dei posti liberi.", "\u062f\u0647 \u0623\u0643\u0628\u0631 \u0639\u062f\u062f \u0645\u062a\u0627\u062d \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0639\u062f \u062f\u0647."));
         } });
         qrow.addView(minus, new LinearLayout.LayoutParams(dp(48), dp(48)));
         qrow.addView(bkSeatsTxt, new LinearLayout.LayoutParams(dp(36), dp(48)));
@@ -452,14 +516,10 @@ abstract class ExtraScreens extends TouristScreens {
         totalRow.addView(bkTotalTxt);
         if (rtl()) mirrorRow(totalRow);
         pc.addView(totalRow, lp(12));
-        pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
-                tv(cardMoney(0), 14, MUTED, true)), lp(8));
-        bkRemainTxt = tv("", 14, TEAL, true);
-        pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"), bkRemainTxt), lp(6));
-        TextView note = tv(L4("Cash is paid to the guide by QR. The full amount is due before the trip ends.",
-                "\u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u043f\u043e QR. \u0412\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
-                "Si paga in contanti alla guida con QR. L'intero importo entro la fine del viaggio.",
-                "\u0627\u0644\u062f\u0641\u0639 \u0643\u0627\u0634 \u0644\u0644\u0645\u0631\u0634\u062f \u0639\u0628\u0631 QR\u060c \u0648\u0627\u0644\u0645\u0628\u0644\u063a \u0643\u0627\u0645\u0644 \u0642\u0628\u0644 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0631\u062d\u0644\u0629."), 12, MUTED, false);
+        TextView note = tv(L4("No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends.",
+                "\u0411\u0435\u0437 \u043e\u043d\u043b\u0430\u0439\u043d-\u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438, \u0432\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
+                "Nessun pagamento online. Si paga in contanti alla guida il giorno del viaggio, l'intero importo entro la fine del viaggio.",
+                "\u0645\u0641\u064a\u0634 \u062f\u0641\u0639 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u2014 \u0628\u062a\u062f\u0641\u0639 \u0643\u0627\u0634 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629\u060c \u0648\u0627\u0644\u0645\u0628\u0644\u063a \u0643\u0627\u0645\u0644 \u0642\u0628\u0644 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0631\u062d\u0644\u0629."), 12, MUTED, false);
         note.setGravity(ga);
         pc.addView(note, lp(12));
         b.addView(pc, lp(10));
@@ -516,6 +576,15 @@ abstract class ExtraScreens extends TouristScreens {
         kc.addView(bkPickup, lp(8));
         b.addView(kc, lp(14));
 
+        if (isGuest()) {
+            // Said before the tap, not after it: the choices stay and the form comes back.
+            TextView need = tv(L4("You need an account to book. Sign in and these choices are kept.",
+                    "\u0414\u043b\u044f \u0431\u0440\u043e\u043d\u0438 \u043d\u0443\u0436\u0435\u043d \u0430\u043a\u043a\u0430\u0443\u043d\u0442. \u0412\u043e\u0439\u0434\u0438\u0442\u0435 \u2014 \u0432\u044b\u0431\u043e\u0440 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f.",
+                    "Serve un account per prenotare. Accedi e le scelte restano.",
+                    "\u0645\u062d\u062a\u0627\u062c \u062d\u0633\u0627\u0628 \u0639\u0634\u0627\u0646 \u062a\u062d\u062c\u0632. \u0627\u062f\u062e\u0644 \u0648\u0627\u062e\u062a\u064a\u0627\u0631\u0627\u062a\u0643 \u0645\u062d\u0641\u0648\u0638\u0629."), 12, TEAL, false);
+            need.setGravity(ga);
+            b.addView(need, lp(14));
+        }
         Button okb = btn(T("confirm"), CORAL);
         tap(okb, new Runnable() { public void run() { confirmBooking(t); } });
         b.addView(okb, lp(18));
@@ -533,9 +602,42 @@ abstract class ExtraScreens extends TouristScreens {
         Store.Trip t = store.trip(curTrip);
         if (t == null || bkDatesRow == null) return;
         final java.util.LinkedHashMap<String, List<String>> days = bkDays(t);
-        if (bkDate.isEmpty() && !days.isEmpty()) bkDate = days.keySet().iterator().next();
+        // Seats per day, so each date can say how it stands before it is tapped.
+        final java.util.HashMap<String, Integer> dayLeft = new java.util.HashMap<String, Integer>();
+        final java.util.HashMap<String, Integer> dayTotal = new java.util.HashMap<String, Integer>();
+        for (String day : days.keySet()) {
+            List<String> ts0 = days.get(day);
+            int l0 = 0, tot0 = 0;
+            if (ts0 == null || ts0.isEmpty()) {
+                Store.Departure d0 = store.departure(t.id, day);
+                if (d0 != null) { l0 += d0.seatsLeft; tot0 += d0.seatsTotal; }
+            } else {
+                for (String tm0 : ts0) {
+                    Store.Departure d0 = store.departure(t.id, day + " " + tm0);
+                    if (d0 != null) { l0 += d0.seatsLeft; tot0 += d0.seatsTotal; }
+                }
+            }
+            dayLeft.put(day, l0);
+            dayTotal.put(day, tot0);
+        }
+        // Start on the first day that still has seats, not on a closed one.
+        if (days.isEmpty()) {
+            bkDate = "";
+        } else if (bkDate.isEmpty() || !days.containsKey(bkDate) || dayLeft.get(bkDate) <= 0) {
+            String pick = "";
+            for (String day : days.keySet()) { if (dayLeft.get(day) > 0) { pick = day; break; } }
+            if (pick.isEmpty()) pick = days.keySet().iterator().next();
+            if (!pick.equals(bkDate)) {
+                bkDate = pick;
+                List<String> pts = days.get(pick);
+                bkTime = pts == null || pts.isEmpty() ? "" : pts.get(0);
+                bkSeats = 1;
+            }
+        }
         bkDatesRow.removeAllViews();
         for (final String day : days.keySet()) {
+            int dLeft = dayLeft.get(day) == null ? 0 : dayLeft.get(day);
+            boolean full = dLeft <= 0;
             boolean sel = day.equals(bkDate);
             java.util.Date dt = Dates.parse(day);
             String dm = dt == null ? day : new java.text.SimpleDateFormat("d MMMM", loc()).format(dt);
@@ -543,24 +645,39 @@ abstract class ExtraScreens extends TouristScreens {
             // One line that is never clipped: the day and month always, the year only when it is not this year.
             String todayIso = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
             if (!yr.isEmpty() && day.length() >= 4 && !day.substring(0, 4).equals(todayIso.substring(0, 4))) dm = dm + " " + yr;
-            TextView c = tv(dm, 12, sel ? NAVY : MUTED, true);
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            TextView c = tv(dm, 12, full ? MUTED : (sel ? NAVY : MUTED), true);
             c.setSingleLine(true);
             c.setGravity(Gravity.CENTER);
-            c.setBackground(round(sel ? CORAL : 0xFFEFE8D8, 14));
+            c.setBackground(round(full ? 0xFFF2EEE6 : (sel ? CORAL : 0xFFEFE8D8), 14));
             c.setPadding(dp(12), dp(9), dp(12), dp(9));
-            c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    bkDate = day;
-                    List<String> ts = bkDays(store.trip(curTrip)).get(day);
-                    bkTime = ts == null || ts.isEmpty() ? "" : ts.get(0);
-                    bkSeats = 1;
-                    paintBooking();
-                }
-            });
+            if (full) c.setAlpha(0.55f);
+            String state = full ? L4("Full", "\u041c\u0435\u0441\u0442 \u043d\u0435\u0442", "Completo", "\u0645\u0643\u062a\u0645\u0644")
+                    : (dLeft <= 2 ? L4("Last " + dLeft, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 " + dLeft, "Ultimi " + dLeft, "\u0622\u062e\u0631 " + dLeft)
+                    : dLeft + " " + L4("left", "\u0441\u0432\u043e\u0431.", "liberi", "\u0645\u062a\u0627\u062d"));
+            TextView sl = tv(state, 9, full ? RED : (dLeft <= 2 ? CORAL : GREENOK), true);
+            sl.setSingleLine(true);
+            sl.setGravity(Gravity.CENTER);
+            cell.addView(c, new LinearLayout.LayoutParams(-2, -2));
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+            slp.topMargin = dp(3);
+            cell.addView(sl, slp);
+            if (!full) {
+                c.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        bkDate = day;
+                        List<String> ts = bkDays(store.trip(curTrip)).get(day);
+                        bkTime = ts == null || ts.isEmpty() ? "" : ts.get(0);
+                        bkSeats = 1;
+                        paintBooking();
+                    }
+                });
+            }
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
             if (rtl()) cp.leftMargin = dp(6); else cp.rightMargin = dp(6);
             // Arabic reads the days from the right: the first date sits at the right edge.
-            if (rtl()) bkDatesRow.addView(c, 0, cp); else bkDatesRow.addView(c, cp);
+            if (rtl()) bkDatesRow.addView(cell, 0, cp); else bkDatesRow.addView(cell, cp);
         }
         if (rtl()) {
             final android.widget.HorizontalScrollView h = bkDatesScroll;
@@ -591,10 +708,10 @@ abstract class ExtraScreens extends TouristScreens {
                 : String.format(java.util.Locale.US, T("dep_left"), left, Math.max(1, t.seatsTotal)));
         bkLeftTxt.setTextColor(left > 0 ? GREENOK : RED);
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
+        if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
                 + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
         bkTotalTxt.setText(cardMoneyTimes(t.price, bkSeats));
-        bkRemainTxt.setText(cardMoneyTimes(t.price, bkSeats));
     }
 
 
