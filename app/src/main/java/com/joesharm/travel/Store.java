@@ -393,6 +393,30 @@ public class Store {
         return u;
     }
 
+    /**
+     * Deletes one account locally the way the cloud does: the user and their sign-in go, and their
+     * bookings stay as anonymous records with the money and the date kept.
+     */
+    public void deleteAccount(String email) {
+        if (email == null) return;
+        java.util.List<User> all = users();
+        for (int i = all.size() - 1; i >= 0; i--) {
+            User x = all.get(i);
+            if (x.email != null && x.email.equalsIgnoreCase(email)) all.remove(i);
+        }
+        saveUsers(all);
+        java.util.List<Booking> bs = bookings();
+        for (Booking b : bs) {
+            if (b.uid != null && b.uid.equalsIgnoreCase(email)) {
+                b.uid = "";
+                b.name = "";
+                b.pickup = "";
+            }
+        }
+        saveBookings(bs);
+        logout();
+    }
+
     public void logout() { sp.edit().remove("session").apply(); }
 
     /** Contact numbers for the guide, support and cancellations; each defaults until the admin changes it. */
@@ -737,4 +761,3 @@ public class Store {
         for (Trip t : DemoData.trips(companyId)) addTrip(t);
     }
 }
-
