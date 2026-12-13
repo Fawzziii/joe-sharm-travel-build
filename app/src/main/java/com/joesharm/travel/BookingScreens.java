@@ -88,6 +88,20 @@ abstract class BookingScreens extends ExtraScreens {
 
         LinearLayout who = section(f, T("sec_tourist"));
         kv(who, T("name_lbl"), k.name, INK);
+        if (adminUi() && !k.phone.isEmpty()) {
+            kv(who, T("phone"), k.phone, INK);
+            Button wa = btn(T("call_customer"), GREENOK);
+            wa.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    String digits = k.phone.replaceAll("[^0-9]", "");
+                    if (digits.isEmpty()) return;
+                    String msg = T("book") + ": " + k.title + " \u00b7 " + k.date;
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + digits + "?text=" + android.net.Uri.encode(msg)))); }
+                    catch (Exception e) { toast(T("call_customer")); }
+                }
+            });
+            who.addView(wa, lp(6));
+        }
         if (k.ts > 0) kv(who, T("booked_at"),
                 new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date(k.ts)), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
@@ -1010,4 +1024,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-}
+            }
