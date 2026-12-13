@@ -145,55 +145,6 @@ abstract class AuthScreens extends UiHelpers {
 
 
     // ---------- login ----------
-    void loginScreenOld(LinearLayout b) {
-        b.setPadding(dp(20), dp(40), dp(20), dp(20));
-        ImageView lg = new ImageView(this);
-        lg.setImageResource(R.drawable.js_logo);
-        lg.setAdjustViewBounds(true);
-        b.addView(lg, new LinearLayout.LayoutParams(dp(120), dp(85)));
-        b.addView(tv("Joe Sharm Travel", 28, NAVY, true), lp(6));
-        b.addView(tv(T("tagline"), 14, MUTED, false), lp(6));
-        b.addView(new Fx.Sea(this, motion), new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(110)));
-
-        final EditText name = field(T("name"), false);
-        final EditText email = field(T("email"), false);
-        final EditText pass = field(T("password"), true);
-        b.addView(label(T("name")), lp(22));
-        b.addView(name, lp(4));
-        b.addView(label(T("email")), lp(10));
-        b.addView(email, lp(4));
-        b.addView(label(T("password")), lp(10));
-        b.addView(pass, lp(4));
-
-        final Button login = btn(T("login"), TEAL);
-        login.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if(busy)return;if(!authFieldsOk("",email.getText().toString(),pass.getText().toString(),false))return;busy=true;login.setEnabled(false);
-                store.login(email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
-                    public void ok(Store.User u){busy=false;if(u==null){login.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
-                    public void fail(Exception e){busy=false;login.setEnabled(true);authFailed(email.getText().toString(),e);}
-                });
-            }
-        });
-        b.addView(login, lp(18));
-
-        final Button reg = btn(T("register"), CORAL);
-        reg.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if(busy)return;if(!authFieldsOk(name.getText().toString(),email.getText().toString(),pass.getText().toString(),true))return;busy=true;reg.setEnabled(false);
-                store.register(name.getText().toString(),email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
-                    public void ok(Store.User u){busy=false;if(u==null){reg.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
-                    public void fail(Exception e){busy=false;reg.setEnabled(true);authFailed(email.getText().toString(),e);}
-                });
-            }
-        });
-        b.addView(reg, lp(10));
-        Button reset=btn(T("reset_pass"),MUTED);reset.setOnClickListener(v->{String ep=emailProblem(email.getText().toString());if(!ep.isEmpty()){toast(T(ep));return;}if(store.cloud!=null)store.cloud.resetPassword(email.getText().toString(),new CloudStore.Done<Void>(){public void ok(Void n){toast(T("reset_sent"));}public void fail(Exception e){authFailed(email.getText().toString(),e);}});});b.addView(reset,lp(8));
-        b.addView(tv(T("password_note"),12,MUTED,false),lp(8));
-        b.addView(tv(T("pay_cash"), 12, MUTED, false), lp(18));
-    }
-
 
     void loginScreen(LinearLayout b) {
         b.setPadding(0, 0, 0, 0);
@@ -248,6 +199,48 @@ abstract class AuthScreens extends UiHelpers {
     }
 
 
+    /**
+     * One place for the sign-in and sign-up press. Every field is read through textOf, so a missing or
+     * rebuilt form stops the press instead of throwing; a second press while busy does nothing.
+     */
+    void submitAuth(final android.widget.EditText name, final android.widget.EditText email,
+                    final android.widget.EditText pass, final boolean signup,
+                    final android.widget.Button go, final android.widget.TextView nameErr) {
+        if (busy) return;
+        if (email == null || pass == null) return;
+        if (signup && name == null) return;
+        String nm = textOf(name).trim();
+        if (signup && (nm.isEmpty() || nm.split("\\s+").length < 2)) {
+            if (nameErr != null) { nameErr.setVisibility(View.VISIBLE); name.requestFocus(); }
+            return;
+        }
+        if (nameErr != null) nameErr.setVisibility(View.GONE);
+        if (!authFieldsOk(nm, textOf(email), textOf(pass), signup)) return;
+        busy = true;
+        if (go != null) go.setEnabled(false);
+        CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
+            public void ok(Store.User u) {
+                busy = false;
+                if (u == null) { if (go != null) go.setEnabled(true); toast(T("err_fill")); return; }
+                if (bkReturnAfterAuth) {
+                    bkReturnAfterAuth = false;
+                    String back = sp == null ? "" : sp.getString("bk_trip", "");
+                    Store.Trip bt = back.isEmpty() ? null : store.trip(back);
+                    if (bt != null) { openBooking(bt); return; }
+                }
+                screen = "home"; tab = 0; render(); maybeTour();
+            }
+            public void fail(Exception e) {
+                busy = false;
+                if (go != null) go.setEnabled(true);
+                authFailed(textOf(email), e);
+            }
+        };
+        if (signup) store.register(nm, textOf(email), textOf(pass), d);
+        else store.login(textOf(email), textOf(pass), d);
+    }
+
+
     void buildAuthSheet(LinearLayout s, final boolean signup) {
         final EditText name = signup ? glassField(L4("Full name", "\u041f\u043e\u043b\u043d\u043e\u0435 \u0438\u043c\u044f", "Nome completo", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644"), false, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME | InputType.TYPE_TEXT_FLAG_CAP_WORDS) : null;
         final TextView nameErr = tv(L4("Please enter your first and last name.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0438 \u0444\u0430\u043c\u0438\u043b\u0438\u044e.", "Inserisci nome e cognome.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 \u0648\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629."), 12, RED, false);
@@ -282,32 +275,7 @@ abstract class AuthScreens extends UiHelpers {
             s.addView(fg, lp(2));
         }
         final Button go = btn(T(signup ? "auth_signup" : "auth_signin"), CORAL);
-        go.setOnClickListener(v -> {
-            if (busy) return;
-            if (signup) {
-                String nm = name.getText().toString().trim();
-                if (nm.isEmpty() || nm.split("\\s+").length < 2) { nameErr.setVisibility(View.VISIBLE); name.requestFocus(); return; }
-                nameErr.setVisibility(View.GONE);
-            }
-            if (!authFieldsOk(name.getText().toString(), email.getText().toString(), pass.getText().toString(), signup)) return;
-            busy = true; go.setEnabled(false);
-            CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
-                public void ok(Store.User u) {
-                    busy = false;
-                    if (u == null) { go.setEnabled(true); toast(T("err_fill")); return; }
-                    if (bkReturnAfterAuth) {
-                        bkReturnAfterAuth = false;
-                        String back = sp == null ? "" : sp.getString("bk_trip", "");
-                        Store.Trip bt = back.isEmpty() ? null : store.trip(back);
-                        if (bt != null) { openBooking(bt); return; }
-                    }
-                    screen = "home"; tab = 0; render(); maybeTour();
-                }
-                public void fail(Exception e) { busy = false; go.setEnabled(true); authFailed(email.getText().toString(), e); }
-            };
-            if (signup) store.register(name.getText().toString(), email.getText().toString(), pass.getText().toString(), d);
-            else store.login(email.getText().toString(), pass.getText().toString(), d);
-        });
+        go.setOnClickListener(v -> submitAuth(name, email, pass, signup, go, nameErr));
         pass.setOnEditorActionListener((v, actionId, ev) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { go.performClick(); return true; }
             return false;
@@ -859,4 +827,4 @@ abstract class AuthScreens extends UiHelpers {
         sc.addView(f);
         sheet(sc).show();
     }
-}
+                }
