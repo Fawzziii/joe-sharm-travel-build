@@ -84,6 +84,12 @@ final class TrialStore {
     void addReview(String id,int rating,String text,List<String>photos,CloudStore.Done<Void>d){if(cloud==null){local.addReview(id,local.session(),rating,text,photos);d.ok(null);}else cloud.addReview(id,rating,text,photos,d);}
     void setReviewHidden(String id,boolean hidden,CloudStore.Done<Void>d){if(cloud==null){local.setReviewHidden(id,hidden);d.ok(null);}else cloud.hide(id,hidden,d);}
     List<Store.User> users(){return local==null?Collections.singletonList(session()):local.users();}
+    void deleteAccount(CloudStore.Done<Void> d){
+        if(cloud!=null){cloud.deleteAccount(d);return;}
+        Store.User u=local.session();
+        if(u==null){d.fail(new IllegalStateException("Sign in first."));return;}
+        local.deleteAccount(u.email);
+        d.ok(null);
+    }
     void setRole(String email,String role){if(local!=null)local.setRole(email,role);}
 }
-
