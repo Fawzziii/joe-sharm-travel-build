@@ -141,6 +141,7 @@ abstract class UiHelpers extends UiWidgets {
         android.widget.FrameLayout f = new android.widget.FrameLayout(this);
         if (radius > 0) f.setBackground(round(bgColor, radius));
         q.setBackground(null);
+        q.setHint(null);
         f.addView(q, new android.widget.FrameLayout.LayoutParams(-1, dp(46)));
         final TextView ph = tv(placeholder, 14, MUTED, false);
         ph.setPadding(dp(14), 0, dp(14), 0);
@@ -1265,4 +1266,4 @@ abstract class UiHelpers extends UiWidgets {
         wrap.addView(closeRow, lp(6));
         dlg.show();
     }
-}
+                                              }
