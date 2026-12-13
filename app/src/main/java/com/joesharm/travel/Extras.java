@@ -223,7 +223,7 @@ class Extras {
     static void openMap(MainActivity m, String where) {
         try {
             m.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(where))));
-        } catch (Exception e) { }
+        } catch (Exception e) { android.util.Log.w("JSExtras", "could not open the maps app for the pickup place", e); }
     }
 
     static void openWhatsApp(MainActivity m, String number, String msg) {
@@ -233,7 +233,7 @@ class Extras {
         String url = "https://wa.me/" + digits + (msg == null || msg.isEmpty() ? "" : "?text=" + Uri.encode(msg));
         try {
             m.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (Exception e) { }
+        } catch (Exception e) { android.util.Log.w("JSExtras", "could not open the link", e); }
     }
 
     /** The share text that goes out on WhatsApp: what the trip is, when, and the price. */
@@ -574,6 +574,8 @@ class Extras {
 
     // ---------- support ----------
 
+    // TODO(whatsapp-cancel): trips without free cancellation send the tourist to WhatsApp instead
+    // of a cancel button. That is a policy choice, left as is.
     static void support(MainActivity m, LinearLayout b) {
         if (!SUPPORT_ON) {
             LinearLayout c = cardBox(m, 16);
@@ -623,7 +625,7 @@ class Extras {
             if (fresh > 0) {
                 Notif.post(m, m.T("new_trip_title"), m.T("new_trip_body"), 4900, "jst_booking_v2");
             }
-        } catch (Exception e) { }
+        } catch (Exception e) { android.util.Log.w("JSExtras", "new trip alert could not be posted", e); }
     }
 
     // ---------- discount code: built and switched off ----------
