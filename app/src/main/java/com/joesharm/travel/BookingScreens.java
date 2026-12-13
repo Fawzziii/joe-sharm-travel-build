@@ -133,7 +133,7 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
             });
             f.addView(ep, lp(8));
-            Button cx = btnOutline(T("cancel_book"), RED);
+            Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
             cx.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
             });
@@ -293,7 +293,9 @@ abstract class BookingScreens extends ExtraScreens {
                 if (ltTitle != null && !ltTitle.trim().isEmpty()) liveTitle = ltTitle.trim();
                 break;
             }
-            c.addView(tv(liveTitle + "  \u00b7  " + k.code, 15, INK, true));
+            c.addView(tv(liveTitle, 15, INK, true));
+            // The code is a reference, not part of the title: its own line, smaller and lighter.
+            c.addView(tv(k.code, 11, MUTED, false), lp(2));
             if (!staff && "confirmed".equals(k.status)) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {
@@ -357,7 +359,7 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
                 });
                 row.addView(qr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                Button cx = btnOutline(T("cancel_book"), RED);
+                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, false); }
                 });
@@ -392,7 +394,7 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { collectSheet(k); }
                 });
                 c.addView(col, lp(8));
-                Button cx = btnOutline(T("cancel_book"), RED);
+                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, true); }
                 });
