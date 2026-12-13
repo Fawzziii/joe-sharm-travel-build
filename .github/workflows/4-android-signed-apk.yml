@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -64,6 +64,22 @@ jobs:
             exit 1
           fi
           echo "PASS: no demo seeding in the built APK"
+      - name: Publish the signed APK as a release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          tag="v1.20-qa"
+          file="out-release/JoeSharm-Travel-release.apk"
+          notes="Signed review build from $GITHUB_SHA"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --title "Joe Sharm Travel 1.20 QA" --notes "$notes" --prerelease
+          fi
+          echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/JoeSharm-Travel-release.apk"
+          sha256sum "$file"
+          ls -l "$file"
       - uses: actions/upload-artifact@v4
         with:
           name: joe-sharm-signed-apk-${{ github.sha }}
