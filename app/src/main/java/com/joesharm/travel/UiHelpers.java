@@ -912,6 +912,7 @@ abstract class UiHelpers extends UiWidgets {
         for (Store.Booking k : store.bookings()) if (!c.isEmpty() && k.code.equalsIgnoreCase(c)) found = k;
         if (found == null) { toast(T("code_not_found")); return false; }
         if (dlg != null) dlg.dismiss();
+        if (found.usedAt > 0) { toast(T("ticket_used")); return false; }
         collectSheet(found);
         return true;
     }
@@ -1266,4 +1267,4 @@ abstract class UiHelpers extends UiWidgets {
         wrap.addView(closeRow, lp(6));
         dlg.show();
     }
-                                              }
+}
