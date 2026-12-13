@@ -45,6 +45,10 @@ public class Store {
         public String dEn = "", dRu = "", dIt = "", dAr = "";
         public String mEn = "", mRu = "", mIt = "", mAr = "";
         public String iEn = "", iRu = "", iIt = "", iAr = "";
+        /** What the price already covers, one item per line. Translated like the description. */
+        public String incEn = "", incRu = "", incIt = "", incAr = "";
+        /** What is paid extra in cash on the day, one item per line. Translated like the description. */
+        public String exEn = "", exRu = "", exIt = "", exAr = "";
         public String date = "", companyId = "";
         /** Trip type, one of the joesharmtravel.com category slugs (see CATS). Empty means not set. */
         public String cat = "";
@@ -89,6 +93,8 @@ public class Store {
         public List<String> customPhotos = new ArrayList<String>();
 
         public String title(int li) { return pick(tEn, tRu, tIt, tAr, li); }        public String desc(int li) { return pick(dEn, dRu, dIt, dAr, li); }
+        public String inc(int li) { return pick(incEn, incRu, incIt, incAr, li); }
+        public String ex(int li) { return pick(exEn, exRu, exIt, exAr, li); }
         public String meet(int li) { return pick(mEn, mRu, mIt, mAr, li); }
         public String incl(int li) { return pick(iEn, iRu, iIt, iAr, li); }
 
@@ -135,6 +141,8 @@ public class Store {
             try {
                 o.put("id", id);
                 o.put("tEn", tEn); o.put("tRu", tRu); o.put("tIt", tIt); o.put("tAr", tAr);
+                o.put("incEn", incEn); o.put("incRu", incRu); o.put("incIt", incIt); o.put("incAr", incAr);
+                o.put("exEn", exEn); o.put("exRu", exRu); o.put("exIt", exIt); o.put("exAr", exAr);
                 o.put("dEn", dEn); o.put("dRu", dRu); o.put("dIt", dIt); o.put("dAr", dAr);
                 o.put("mEn", mEn); o.put("mRu", mRu); o.put("mIt", mIt); o.put("mAr", mAr);
                 o.put("iEn", iEn); o.put("iRu", iRu); o.put("iIt", iIt); o.put("iAr", iAr);
@@ -159,6 +167,8 @@ public class Store {
             t.dEn = o.optString("dEn"); t.dRu = o.optString("dRu"); t.dIt = o.optString("dIt"); t.dAr = o.optString("dAr");
             t.mEn = o.optString("mEn"); t.mRu = o.optString("mRu"); t.mIt = o.optString("mIt"); t.mAr = o.optString("mAr");
             t.iEn = o.optString("iEn"); t.iRu = o.optString("iRu"); t.iIt = o.optString("iIt"); t.iAr = o.optString("iAr");
+            t.incEn = o.optString("incEn"); t.incRu = o.optString("incRu"); t.incIt = o.optString("incIt"); t.incAr = o.optString("incAr");
+            t.exEn = o.optString("exEn"); t.exRu = o.optString("exRu"); t.exIt = o.optString("exIt"); t.exAr = o.optString("exAr");
             t.date = o.optString("date"); t.companyId = o.optString("companyId");
             t.cat = o.optString("cat");
             t.durKey = o.optString("durKey", "day_trip"); t.lvlKey = o.optString("lvlKey", "lvl_all");
