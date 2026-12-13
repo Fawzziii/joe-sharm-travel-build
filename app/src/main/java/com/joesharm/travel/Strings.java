@@ -101,11 +101,6 @@ public class Strings {
         P("err_phone_short", "That number looks too short.", "Номер слишком короткий.", "Il numero è troppo corto.", "الرقم قصير أوي");
         P("phone_save", "Save", "Сохранить", "Salva", "حفظ");
         P("ticket_used", "This ticket was already used.", "Этот билет уже использован.", "Questo biglietto è già stato usato.", "التذكرة دي اتستخدمت قبل كده");
-        P("guests_title", "Today and tomorrow", "Сегодня и завтра", "Oggi e domani", "ضيوف النهاردة وبكرة");
-        P("guests_today", "Today", "Сегодня", "Oggi", "النهاردة");
-        P("guests_tomorrow", "Tomorrow", "Завтра", "Domani", "بكرة");
-        P("guests_none", "No guests today or tomorrow.", "Сегодня и завтра гостей нет.", "Nessun ospite oggi o domani.", "مفيش ضيوف النهاردة ولا بكرة");
-        P("guest", "Guest", "Гость", "Ospite", "ضيف");
         P("busy_save", "Saving...", "Сохраняем...", "Salvo...", "جاري الحفظ...");
         P("no_seats", "Sold out", "Мест нет", "Esaurito", "مفيش مقاعد");
         P("stop_trip", "Stop this trip", "Остановить поездку", "Sospendi questa gita", "إيقاف الرحلة");
@@ -291,7 +286,6 @@ public class Strings {
         P("forgot", "Forgot password?", "Забыли пароль?", "Password dimenticata?", "نسيت كلمة السر؟");
         P("reset_sent", "Password reset email sent", "Письмо для сброса пароля отправлено", "Email di reimpostazione inviata", "بعتنالك إيميل لإعادة تعيين كلمة السر");
         P("err_email", "Enter your email first", "Сначала введите почту", "Inserisci prima la tua email", "اكتب الإيميل الأول");
-        P("tab_demo", "Load trips", "Загрузить поездки", "Carica gite", "تحميل الرحلات");
         P("seed_done", "3 trips added", "Добавлены 3 поездки", "3 gite aggiunte", "اتضافت 3 رحلات");
         P("role_change", "Change role", "Изменить роль", "Cambia ruolo", "تغيير الدور");
         P("role_ok", "Role updated", "Роль обновлена", "Ruolo aggiornato", "اتغير الدور");
@@ -637,7 +631,6 @@ public class Strings {
         P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الموعد");
         P("add_date", "+ Add date and time", "+ Добавить дату и время", "+ Aggiungi data e ora", "+ ضيف تاريخ وميعاد");
         P("set_time", "Set time", "Указать время", "Imposta ora", "حدد الميعاد");
-        P("seed_trips", "Add starter trips", "Добавить стартовые поездки", "Aggiungi gite di partenza", "ضيف رحلات جاهزة");
         P("edit_sched_hint", "Tap a mode, then set the time and the days.", "Выберите режим, затем время и дни.", "Scegli un modo, poi ora e giorni.", "اختار الطريقة، وبعدين الميعاد والأيام.");
   }
 }
