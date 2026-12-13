@@ -1111,6 +1111,56 @@ abstract class UiHelpers extends UiWidgets {
         msg.setGravity(Gravity.CENTER);
         brand.addView(msg, lp(14));
         b.addView(brand);
+        // Card skeletons in the shape of a trip card, so the first load already looks like the screen.
+        for (int i = 0; i < 2; i++) b.addView(skeletonCard(), lp(12));
+        final TextView slow = tv(T("slow_net"), 13, MUTED, false);
+        slow.setGravity(Gravity.CENTER);
+        slow.setVisibility(View.GONE);
+        b.addView(slow, lp(14));
+        final Button retry = btn(T("retry"), CORAL);
+        retry.setVisibility(View.GONE);
+        retry.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (store.cloud != null) store.cloud.reloadTrips();
+                render();
+            }
+        });
+        b.addView(retry, lp(10));
+        // Ten seconds with nothing on screen is long enough to say the network is the problem.
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            public void run() {
+                slow.setVisibility(View.VISIBLE);
+                retry.setVisibility(View.VISIBLE);
+            }
+        }, 10000);
+    }
+
+
+    /** One grey card in the shape of a trip card, pulsing while the real list loads. */
+    View skeletonCard() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(glass(Color.WHITE, dp(18), 0x22000000));
+        View photo = new View(this);
+        photo.setBackground(round(0xFFEDE6D8, dp(14)));
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(150));
+        pp.setMargins(dp(10), dp(10), dp(10), dp(10));
+        card.addView(photo, pp);
+        for (int i = 0; i < 2; i++) {
+            View line = new View(this);
+            line.setBackground(round(0xFFEDE6D8, dp(6)));
+            LinearLayout.LayoutParams lpx = new LinearLayout.LayoutParams(
+                    i == 0 ? dp(210) : dp(140), dp(12));
+            lpx.setMargins(dp(14), i == 0 ? 0 : dp(8), dp(14), i == 1 ? dp(14) : 0);
+            card.addView(line, lpx);
+        }
+        android.animation.ObjectAnimator pulse = android.animation.ObjectAnimator.ofFloat(card, "alpha", 1f, 0.55f);
+        pulse.setDuration(900);
+        pulse.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+        pulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+        pulse.start();
+        return card;
     }
 
 
