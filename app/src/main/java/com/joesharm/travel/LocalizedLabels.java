@@ -24,7 +24,8 @@ final class LocalizedLabels {
     static String priceWithCode(long amount, String code, boolean rtl) {
         String label = rtl && "EGP".equals(code) ? "\u062c.\u0645" : code;
         String price = String.format(Locale.US, "%,d", amount) + "\u00a0" + label;
-        return rtl ? "\u2067" + price + "\u2069" : price;
+        // Left-to-right isolate, so the number comes first and the currency after it, as Arabic prices read.
+        return rtl ? "\u2066" + price + "\u2069" : price;
     }
 
     /** Keep a seat count together when neighbors have their own text directions. */
