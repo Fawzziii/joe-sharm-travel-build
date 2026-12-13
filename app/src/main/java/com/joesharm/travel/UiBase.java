@@ -935,6 +935,68 @@ abstract class UiBase extends Activity {
 
 
 
+    /** A small rotating arc: the busy spinner, drawn instead of shipping another picture. */
+    static class Ring extends android.graphics.drawable.Drawable {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final int size;
+        Ring(int sizePx, int color) {
+            size = sizePx;
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            p.setColor(color);
+        }
+        public void draw(android.graphics.Canvas c) {
+            android.graphics.Rect b = getBounds();
+            p.setStrokeWidth(Math.max(2f, b.width() / 7f));
+            float h = p.getStrokeWidth() / 2f;
+            android.graphics.RectF r = new android.graphics.RectF(b.left + h, b.top + h, b.right - h, b.bottom - h);
+            c.drawArc(r, -90f, 250f, false, p);
+        }
+        public void setAlpha(int a) { p.setAlpha(a); }
+        public void setColorFilter(android.graphics.ColorFilter cf) { p.setColorFilter(cf); }
+        public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+        public int getIntrinsicWidth() { return size; }
+        public int getIntrinsicHeight() { return size; }
+    }
+
+
+    /**
+     * A pressed button says it is working: a small spinner, the busy label, dimmed and disabled.
+     * setBusy(b, false, null) puts the button back exactly as it was, so a failed call leaves no trace.
+     */
+    void setBusy(android.widget.Button b, boolean on, String busyLabel) {
+        if (b == null) return;
+        if (on) {
+            if (b.getTag() == null || !(b.getTag() instanceof Object[])) b.setTag(new Object[]{b.getText(), null});
+            b.setText(busyLabel);
+            b.setEnabled(false);
+            b.setAlpha(0.72f);
+            android.graphics.drawable.RotateDrawable rd = new android.graphics.drawable.RotateDrawable();
+            rd.setDrawable(new Ring(dp(16), 0xFFFFFFFF));
+            rd.setLevel(0);
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(rd, null, null, null);
+            b.setCompoundDrawablePadding(dp(8));
+            android.animation.ObjectAnimator an = android.animation.ObjectAnimator.ofInt(rd, "level", 0, 10000);
+            an.setDuration(900);
+            an.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            an.start();
+            b.setTag(new Object[]{b.getTag() instanceof Object[] ? ((Object[]) b.getTag())[0] : b.getText(), an});
+        } else {
+            Object idle = null;
+            if (b.getTag() instanceof Object[]) {
+                Object[] t = (Object[]) b.getTag();
+                idle = t[0];
+                if (t[1] instanceof android.animation.Animator) ((android.animation.Animator) t[1]).cancel();
+            }
+            b.setTag(null);
+            if (idle instanceof CharSequence) b.setText((CharSequence) idle);
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, null, null);
+            b.setEnabled(true);
+            b.setAlpha(1f);
+        }
+    }
+
+
     /** Press feedback plus the tap action. */
     void tap(View v, final Runnable action) {
         if (v.getLayoutParams() == null || v.getLayoutParams().height == ViewGroup.LayoutParams.WRAP_CONTENT) v.setMinimumHeight(dp(48));
