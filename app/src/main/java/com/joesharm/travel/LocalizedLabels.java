@@ -20,9 +20,11 @@ final class LocalizedLabels {
         return result == null ? text : result.toString();
     }
 
+    /** Arabic reads the pound as "\u062c.\u0645", and keeps the amount before it exactly like English. */
     static String priceWithCode(long amount, String code, boolean rtl) {
-        String price = String.format(Locale.US, "%,d", amount) + "\u00a0" + code;
-        return rtl ? "\u2066" + price + "\u2069" : price;
+        String label = rtl && "EGP".equals(code) ? "\u062c.\u0645" : code;
+        String price = String.format(Locale.US, "%,d", amount) + "\u00a0" + label;
+        return rtl ? "\u2067" + price + "\u2069" : price;
     }
 
     /** Keep a seat count together when neighbors have their own text directions. */
