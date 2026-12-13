@@ -84,12 +84,24 @@ final class CloudStore {
         loadProfile(done);
     }
     void login(String email, String password, Done<Store.User> done) {
+        String why = authProblem(email, password);
+        if (!why.isEmpty()) { done.fail(new IllegalArgumentException(why)); return; }
         auth.signInWithEmailAndPassword(email.trim(), password).addOnSuccessListener(r -> loadProfile(done)).addOnFailureListener(done::fail);
     }
+
+    /** Why a sign-in call must not leave, or "" when the fields are usable. Firebase throws on an empty field. */
+    static String authProblem(String email, String password) {
+        if (Store.blank(email)) return "Enter your email.";
+        if (!Store.looksLikeEmail(email)) return "That email does not look right.";
+        if (Store.blank(password)) return "Enter your password.";
+        return "";
+    }
     void register(String name, String email, String password, Done<Store.User> done) {
-        if(name.trim().isEmpty() || name.trim().length()>80 || password.length()<6) {
-            done.fail(new IllegalArgumentException("Enter a name and a password with at least 6 characters.")); return;
-        }
+        if(Store.blank(name)) { done.fail(new IllegalArgumentException("Enter your name.")); return; }
+        if(name.trim().length()>80) { done.fail(new IllegalArgumentException("That name is too long.")); return; }
+        String why = authProblem(email, password);
+        if(!why.isEmpty()) { done.fail(new IllegalArgumentException(why)); return; }
+        if(password.trim().length()<6) { done.fail(new IllegalArgumentException("Password must be at least 6 characters.")); return; }
         auth.createUserWithEmailAndPassword(email.trim(),password).addOnSuccessListener(r -> {
             Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail());
             r.getUser().sendEmailVerification();
@@ -98,6 +110,8 @@ final class CloudStore {
         }).addOnFailureListener(done::fail);
     }
     void resetPassword(String email, Done<Void> done) {
+        if(Store.blank(email)) { done.fail(new IllegalArgumentException("Enter your email.")); return; }
+        if(!Store.looksLikeEmail(email)) { done.fail(new IllegalArgumentException("That email does not look right.")); return; }
         auth.sendPasswordResetEmail(email.trim()).addOnSuccessListener(v->done.ok(null)).addOnFailureListener(done::fail);
     }
     private void loadProfile(Done<Store.User> done) {
@@ -444,6 +458,8 @@ final class CloudStore {
     /** Writes the trip, then makes sure its departures exist for the rolling window. */
     void saveTrip(Store.Trip t, boolean isNew, Done<Void> done) {
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String bad = Store.tripProblem(t);
+        if(!bad.isEmpty()){done.fail(new IllegalArgumentException(bad));return;}
         if(t.id==null||t.id.isEmpty())t.id=db.collection("trips").document().getId();
         if(t.seatsTotal<1)t.seatsTotal=1;
         if("dates".equals(Sched.mode(t))) t.date = Sched.next(Sched.explicit(t));
