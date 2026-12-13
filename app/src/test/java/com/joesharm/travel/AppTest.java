@@ -1805,4 +1805,33 @@ public class AppTest {
         View root = d.getWindow().getDecorView().findViewById(android.R.id.content);
         shot(root, "p26_verify_dialog_en");
     }
+
+    @Test
+    public void wave4Shots() throws Exception {
+        MainActivity a = seeded(0);
+        // Give the trip five future departures so the date chips are on screen with their state.
+        Store.Trip t = a.store.trips().get(0);
+        java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        StringBuilder sl = new StringBuilder();
+        for (int i = 1; i <= 5; i++) {
+            cal.add(java.util.Calendar.DAY_OF_MONTH, 1);
+            if (sl.length() > 0) sl.append("|");
+            sl.append(df.format(cal.getTime())).append(" 09:00");
+        }
+        t.mode = "dates";
+        t.slots = sl.toString();
+        a.store.saveTrip(t, false, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
+        a.curTrip = t.id;
+        a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "w4_trip_en");
+        a.li = 3; a.render();
+        shot(a.getWindow().getDecorView(), "w4_trip_ar");
+        a.li = 0;
+        a.openBooking(t);
+        shot(a.getWindow().getDecorView(), "w4_book_en");
+        a.li = 3; a.render();
+        shot(a.getWindow().getDecorView(), "w4_book_ar");
+    }
+
 }
