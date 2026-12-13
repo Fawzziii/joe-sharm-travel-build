@@ -741,12 +741,13 @@ final class CloudStore {
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
-    /** Guides and drivers, newest name order, for the admin list. */
-    void loadGuides(final Done<List<Store.Guide>> done){
-        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        db.collection("guides").get(Source.SERVER).addOnSuccessListener(qs->{
+    /** Guides and drivers, live. Caller removes the listener when its sheet closes. */
+    ListenerRegistration watchGuides(final Done<List<Store.Guide>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("guides").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
             List<Store.Guide> out=new ArrayList<>();
-            for(DocumentSnapshot d:qs.getDocuments()){
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
                 Store.Guide g=new Store.Guide();
                 g.id=d.getId();
                 String nm=d.getString("name");g.name=nm==null?"":nm;
@@ -756,7 +757,7 @@ final class CloudStore {
                 out.add(g);
             }
             done.ok(out);
-        }).addOnFailureListener(done::fail);
+        });
     }
     /** Adds or updates one guide. */
     void saveGuide(Store.Guide g,Done<Void> done){
@@ -795,7 +796,11 @@ final class CloudStore {
           .addSnapshotListener((qs,e)->{
               if(e!=null){done.fail(e);return;}
               List<Map<String,Object>> out=new ArrayList<>();
-              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
+                  Map<String,Object> row=d.getData()==null?new HashMap<String,Object>():d.getData();
+                  row.put("_id",d.getId());
+                  out.add(row);
+              }
               done.ok(out);
           });
     }
@@ -835,6 +840,21 @@ final class CloudStore {
               }
           }).addOnFailureListener(done::fail);
     }
+    /**
+     * Admin: remove one message from a support thread. The rules must allow an admin to delete a
+     * message inside support/{uid}/messages; until they do this fails and the admin sees why.
+     * TODO(support-delete-rules): add that delete rule to the review candidate before shipping.
+     */
+    void deleteSupportMessage(String uid,String messageId,final Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
+        if(messageId==null||messageId.trim().isEmpty()){done.fail(new IllegalStateException("No message chosen."));return;}
+        db.collection("support").document(who).collection("messages").document(messageId.trim()).delete()
+          .addOnSuccessListener(v->{logActivity("support_delete",who,0);done.ok(null);})
+          .addOnFailureListener(done::fail);
+    }
+
     /** Admin: the accounts that have written to support, live. Caller removes the listener. */
     ListenerRegistration watchSupportThreads(final Done<List<Map<String,Object>>> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
@@ -850,23 +870,25 @@ final class CloudStore {
         });
     }
 
-    /** The newest activity lines, for the admin log screen. */
-    void loadActivity(int limit,final Done<List<Map<String,Object>>> done){
-        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        db.collection("activity").orderBy("ts",com.google.firebase.firestore.Query.Direction.DESCENDING).limit(limit).get(Source.SERVER)
-          .addOnSuccessListener(qs->{
+    /** The newest activity lines, live. Caller removes the listener when its sheet closes. */
+    ListenerRegistration watchActivity(int limit,final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("activity").orderBy("ts",com.google.firebase.firestore.Query.Direction.DESCENDING).limit(limit)
+          .addSnapshotListener((qs,e)->{
+              if(e!=null){done.fail(e);return;}
               List<Map<String,Object>> out=new ArrayList<>();
-              for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
               done.ok(out);
-          }).addOnFailureListener(done::fail);
+          });
     }
 
-    /** Admin: every profile that ever signed in, with the block flag the rules read. */
-    void loadUsers(final Done<List<Store.User>> done){
-        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        db.collection("profiles").get(Source.SERVER).addOnSuccessListener(qs->{
+    /** Admin: every profile that ever signed in, live. Caller removes the listener. */
+    ListenerRegistration watchUsers(final Done<List<Store.User>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("profiles").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
             List<Store.User> out=new ArrayList<>();
-            for(DocumentSnapshot d:qs.getDocuments()){
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
                 Store.User u=new Store.User();
                 u.uid=d.getId();
                 String nm=d.getString("name");u.name=nm==null?"":nm;
@@ -875,7 +897,7 @@ final class CloudStore {
                 out.add(u);
             }
             done.ok(out);
-        }).addOnFailureListener(done::fail);
+        });
     }
     /** Stops an account from booking again, or lets it back in. */
     void setBlocked(String uid,boolean blocked,Done<Void> done){
