@@ -11,6 +11,14 @@
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
+      <!-- A shared trip opens the app on that trip. Verification needs /.well-known/assetlinks.json
+           on this host, which is not published yet, so for now the link opens the app or the page. -->
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https" android:host="joe-sharm-travel-demo.web.app" android:pathPrefix="/trip"/>
+      </intent-filter>
     </activity>
     <receiver android:name=".Reminder" android:exported="false"/>
     <service android:name=".PushService" android:exported="false">
@@ -18,5 +26,4 @@
     </service>
   </application>
 </manifest>
-
 
