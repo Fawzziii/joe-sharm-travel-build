@@ -2138,4 +2138,31 @@ public class AppTest {
         shotWrap(box, "w5_busy_button");
     }
 
+    /** A connection failure offers the retry that runs the same call again. */
+    @Test
+    public void networkErrorOffersRetry() {
+        MainActivity a = open();
+        a.li = 0;
+        final boolean[] retried = {false};
+        a.showError(new Exception("ERROR_NETWORK_ERROR"), new Runnable() { public void run() { retried[0] = true; } });
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull(d);
+        android.view.View r = findText(d.getWindow().getDecorView(), a.T("retry"));
+        assertNotNull("a network error needs a retry button", r);
+        ((android.widget.Button) r).performClick();
+        assertTrue("the retry must run the same call", retried[0]);
+    }
+
+    /** Any other failure keeps the single Close it always had. */
+    @Test
+    public void otherErrorKeepsOneClose() {
+        MainActivity a = open();
+        a.li = 0;
+        a.showError(new Exception("Something else"));
+        android.app.Dialog d = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull(d);
+        assertNull("only a network error offers a retry", findText(d.getWindow().getDecorView(), a.T("retry")));
+        assertNotNull(findText(d.getWindow().getDecorView(), a.T("close")));
+    }
+
 }
