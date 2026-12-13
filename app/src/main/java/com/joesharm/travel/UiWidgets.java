@@ -1064,7 +1064,11 @@ abstract class UiWidgets extends UiBase {
         f.setClipToOutline(true);
         FrameLayout ph = photo(t.photos().get(0), 150, 0, false);
         scrim(ph, 86, false);
-        TextView chip = tv(T(t.durKey) + "  \u00b7  " + cardMoney(t.price), 12, Color.WHITE, true);
+        // Arabic reads right to left, so the duration has to come last in the string to sit first on screen.
+        String chipText = rtl()
+                ? "\u2067" + cardMoney(t.price) + "  \u00b7  " + T(t.durKey) + "\u2069"
+                : T(t.durKey) + "  \u00b7  " + cardMoney(t.price);
+        TextView chip = tv(chipText, 12, Color.WHITE, true);
         GradientDrawable cg = new GradientDrawable();
         cg.setColor(0x990A1F33); cg.setCornerRadius(dp(14)); cg.setStroke(dp(1), 0x4DFFFFFF);
         chip.setBackground(cg);
@@ -1077,7 +1081,7 @@ abstract class UiWidgets extends UiBase {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), dp(12), dp(16), dp(14));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView lab = tv(L4("Most popular", "\u0421\u0430\u043c\u043e\u0435 \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u043e\u0435", "Pi\u00f9 richiesto", "\u0627\u0644\u0623\u0643\u062b\u0631 \u0637\u0644\u0628\u0627\u064b"), 11, 0xFFC8A24A, true);
+        TextView lab = tv(L4("Most popular", "\u0421\u0430\u043c\u043e\u0435 \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u043e\u0435", "Pi\u00f9 richiesto", "\u0627\u0644\u0623\u0643\u062b\u0631 \u0637\u0644\u0628\u0627\u064b"), 11, GOLDTX, true);
         lab.setGravity(ga);
         col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
         TextView nm = tv(t.title(li).trim(), 19, Color.WHITE, true);
