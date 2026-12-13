@@ -2183,4 +2183,59 @@ public class AppTest {
         shotWrap(box, "w5_loading_slow");
     }
 
+    /** The seven screens the store report needs, from the current build (1.19), in Arabic. */
+    @Test
+    @Config(sdk = 34, qualifiers = "xxhdpi")
+    public void report119Screens() throws Exception {
+        MainActivity a = seeded(3);
+        a.sp.edit().putString("cur", "EGP").apply();
+        Store.Trip t0 = a.store.trips().get(0);
+        // A tourist account, so the report shows the tourist navigation, not the admin one.
+        a.store.register("Fawzi Abdallatif", "tourist@joesharm.com", "1234");
+        a.store.login("tourist@joesharm.com", "1234");
+        java.util.List<Store.Departure> deps0 = a.store.departures(t0.id);
+        assertFalse("the seeded trip needs a departure for the booking shot", deps0.isEmpty());
+        a.store.book(t0.id, 2, 0, 3, "\u0644\u0648\u0628\u064a \u0627\u0644\u0641\u0646\u062f\u0642 08:00", deps0.get(0).start, new CloudStore.Done<Store.Booking>() {
+            public void ok(Store.Booking v) { }
+            public void fail(Exception e) { }
+        });
+        assertEquals("the booking must exist for the bookings screen", 1, a.store.bookings().size());
+        a.screen = "home"; a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "r119_1_home");
+        a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "r119_2_explore");
+        a.curTrip = t0.id; a.screen = "trip"; a.render();
+        shot(a.getWindow().getDecorView(), "r119_3_trip");
+        a.openBooking(t0);
+        shot(a.getWindow().getDecorView(), "r119_4_booking");
+        a.screen = "home"; a.tab = 2; a.render();
+        shot(a.getWindow().getDecorView(), "r119_5_bookings");
+        a.tab = 3; a.render();
+        shot(a.getWindow().getDecorView(), "r119_6_account");
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 1; a.render();
+        shot(a.getWindow().getDecorView(), "r119_7_admin");
+    }
+
+    /** Does the offscreen renderer draw an EditText hint at all? */
+    @Test
+    public void hintRenderCheck() throws Exception {
+        MainActivity a = open();
+        a.li = 3;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        box.setBackgroundColor(0xFFF7F2E8);
+        android.widget.EditText e = new android.widget.EditText(a);
+        e.setHint(a.T("search_trips"));
+        e.setTextSize(14);
+        e.setSingleLine(true);
+        e.setTextColor(0xFF1B2430);
+        e.setHintTextColor(0xFF5C6773);
+        e.setBackgroundColor(0xFFFFFFFF);
+        e.setPadding(30, 30, 30, 30);
+        box.addView(e, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        shotWrap(box, "hint_check");
+        assertEquals(a.T("search_trips"), String.valueOf(e.getHint()));
+    }
+
 }
