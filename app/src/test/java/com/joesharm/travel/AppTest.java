@@ -1872,4 +1872,35 @@ public class AppTest {
 
     }
 
+
+    /** A guest owns no documents: "continue as guest" must render without opening support/<uid>. */
+    @Test
+    public void guestSessionOpensNoAccountPaths() {
+        Store.User blank = new Store.User();
+        assertFalse("a new user has no account id", Store.hasAccount(blank));
+        Store.User spaces = new Store.User(); spaces.uid = "   ";
+        assertFalse("whitespace is not an account id", Store.hasAccount(spaces));
+        Store.User real = new Store.User(); real.uid = "uid123";
+        assertTrue(Store.hasAccount(real));
+        assertFalse(Store.hasAccount(null));
+
+        MainActivity a = seeded(0);
+        a.render();
+
+        a.enterGuest();
+        assertEquals("home", a.screen);
+        assertFalse("a guest has no account id", Store.hasAccount(a.store.session()));
+        assertNull("no support watch opens for a guest", a.supportHeadWatch);
+        a.render();
+        assertNull("still none after another render", a.supportHeadWatch);
+
+        a.store.logout();
+        a.screen = "login";
+        a.render();
+        a.enterGuest();
+        a.render();
+        assertEquals("home", a.screen);
+        assertNull("sign out then guest opens no watch either", a.supportHeadWatch);
+    }
+
 }
