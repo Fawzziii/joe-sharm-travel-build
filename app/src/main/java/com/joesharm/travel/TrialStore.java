@@ -54,7 +54,7 @@ final class TrialStore {
     Store.User login(String e,String p){if(local==null)throw new IllegalStateException("Use async sign in");return local.login(e,p);}
     void resume(CloudStore.Done<Store.User>d){if(cloud==null)d.ok(local.session());else cloud.resume(d);}
     void login(String e,String p,CloudStore.Done<Store.User>d){if(cloud==null)d.ok(local.login(e,p));else cloud.login(e,p,d);}
-    void register(String n,String e,String p,CloudStore.Done<Store.User>d){if(cloud==null)d.ok(local.register(n,e,p));else cloud.register(n,e,p,d);}
+    void register(String n,String e,String p,String ph,CloudStore.Done<Store.User>d){if(cloud==null)d.ok(local.register(n,e,p));else cloud.register(n,e,p,ph,d);}
     void seedDemo(String owner){if(cloud==null)local.seedDemo(owner);else throw new IllegalStateException("Use translated seed");}
     void updateTrip(Store.Trip t,CloudStore.Done<Void>d){if(cloud==null){local.updateTrip(t);d.ok(null);}else cloud.updateTrip(t,d);}
     void deleteTrip(String id,CloudStore.Done<Void>d){if(cloud==null){local.deleteTrip(id);d.ok(null);}else cloud.deleteTrip(id,d);}
