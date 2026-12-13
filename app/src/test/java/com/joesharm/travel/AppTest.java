@@ -1853,8 +1853,16 @@ public class AppTest {
             for (String[] c : cases) {
                 String got = a.errorText(new IllegalStateException(c[0]));
                 assertEquals("lang " + lang + " code " + c[0], Strings.TR.get(c[1])[lang], got);
+                assertEquals("key " + c[0], c[1], a.errorKey(new IllegalStateException(c[0])));
             }
         }
+        a.li = 0;
+        assertEquals("Sign-in didn't work", a.headingFor(new IllegalStateException("[ERROR_WRONG_PASSWORD] x")));
+        assertEquals("No connection", a.headingFor(new IllegalStateException("[ERROR_NETWORK_REQUEST_FAILED] x")));
+        assertEquals("Action could not finish", a.headingFor(new IllegalStateException("[ERROR_SOMETHING_NEW] x")));
+        assertEquals("err_admin", a.errorKey(new Exception("Admin access required.")));
+        assertEquals(Strings.TR.get("err_admin")[0], a.errorText(new Exception("Admin access required.")));
+
     }
 
 }
