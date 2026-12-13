@@ -129,6 +129,8 @@ public class MainActivity extends Activity {
         android.util.Log.e("JSLife", "onDestroy pid=" + android.os.Process.myPid()
                 + " finishing=" + isFinishing() + " configChange=" + isChangingConfigurations());
         super.onDestroy();
+        stopSupportWatch();
+        if (supportHeadWatch != null) { supportHeadWatch.remove(); supportHeadWatch = null; }
         if(store!=null && store.cloud!=null)store.cloud.stop();
     }
     /** A notification tap or any later intent lands on the running screen; the activity is never rebuilt. */
@@ -632,6 +634,27 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF7F2E8, 0xFFF7F2E8, 0xFFF7F2E8}));
+        if (!"support".equals(screen)) stopSupportWatch();
+        String liveUid = store.session() == null ? "" : store.session().uid;
+        if (supportHeadWatch != null && (!supportHeadUid.equals(liveUid) || adminUi())) {
+            supportHeadWatch.remove();
+            supportHeadWatch = null;
+            supportHeadUid = "";
+            supportHeadTs = 0;
+        }
+        if (!adminUi() && store.cloud != null && store.session() != null && supportHeadWatch == null) {
+            supportHeadUid = liveUid;
+            supportHeadWatch = store.cloud.watchSupportHead(new CloudStore.Done<Long>() {
+                public void ok(Long ts) {
+                    long v = ts == null ? 0L : ts;
+                    if (v == supportHeadTs) return;
+                    supportHeadTs = v;
+                    if ("support".equals(screen)) markSupportSeen();
+                    if ("home".equals(screen) || "account".equals(screen) || "support".equals(screen)) render();
+                }
+                public void fail(Exception e) { }
+            });
+        }
         boolean staffShell = staffUi() && "home".equals(screen);
         if (!"login".equals(screen) && !staffShell && !customerHome() && !customerTabs() && !customerTrip() && !customerBook() && !customerConfirm()) root.addView(header());
         final boolean firstLoad = store.cloud != null && store.session() != null
@@ -1671,7 +1694,8 @@ public class MainActivity extends Activity {
             item.setGravity(Gravity.CENTER_HORIZONTAL);
             ImageView pill = new ImageView(this);
             pill.setImageResource(icons[i]);
-            pill.setColorFilter(on ? NAVY : MUTED);
+            boolean newReply = !on && "nav_account".equals(keys[i]) && supportHasNew();
+            pill.setColorFilter(on ? NAVY : (newReply ? CORAL : MUTED));
             GradientDrawable pg = new GradientDrawable();
             pg.setColor(0x00000000);
             pg.setCornerRadius(dp(14));
@@ -2313,7 +2337,8 @@ public class MainActivity extends Activity {
         Extras.referralCard(this, b);
         LinearLayout sup = whiteCard(16);
         sup.addView(tv(T("support_chat"), 14, INK, true));
-        Button supB = btn(T("support_chat"), NAVY);
+        if (supportHasNew()) sup.addView(tv(T("support_new"), 12, CORAL, true), lp(4));
+        Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
         supB.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { screen = "support"; render(); }
         });
@@ -4123,26 +4148,61 @@ public class MainActivity extends Activity {
         Extras.support(this, b);
     }
 
-    /** Live support thread, one per user. Only used once its rules are deployed. */
     /** Which thread the support screen is showing: empty means the signed-in account's own. */
     String supportUid = "";
     List<java.util.Map<String, Object>> supportMsgs = null;
     boolean supportLoading = false;
+    /** Live listeners for the open thread and for this account's reply stamp. Removed, never leaked. */
+    com.google.firebase.firestore.ListenerRegistration supportWatch = null;
+    com.google.firebase.firestore.ListenerRegistration supportHeadWatch = null;
+    /** The account the reply stamp belongs to, so a sign-out never leaves the wrong dot behind. */
+    String supportHeadUid = "";
+    long supportHeadTs = 0;
 
     void openSupport(String uid) {
         supportUid = uid == null ? "" : uid;
         supportMsgs = null;
+        stopSupportWatch();
         screen = "support";
         render();
     }
 
+    /** Live thread. Attached once per visit; render() drops it when the support screen closes. */
     void loadSupportNow() {
-        if (supportLoading || store.cloud == null) return;
+        if (supportWatch != null || store.cloud == null) return;
         supportLoading = true;
-        store.cloud.loadSupport(supportUid, new CloudStore.Done<List<java.util.Map<String, Object>>>() {
-            public void ok(List<java.util.Map<String, Object>> v) { supportLoading = false; supportMsgs = v; render(); }
-            public void fail(Exception e) { supportLoading = false; supportMsgs = new ArrayList<java.util.Map<String, Object>>(); render(); }
+        supportWatch = store.cloud.watchSupport(supportUid, new CloudStore.Done<List<java.util.Map<String, Object>>>() {
+            public void ok(List<java.util.Map<String, Object>> v) {
+                supportLoading = false;
+                supportMsgs = v;
+                if ("support".equals(screen)) render();
+            }
+            public void fail(Exception e) {
+                supportLoading = false;
+                if (supportMsgs == null) supportMsgs = new ArrayList<java.util.Map<String, Object>>();
+                if ("support".equals(screen)) render();
+            }
         });
+        markSupportSeen();
+    }
+
+    void stopSupportWatch() {
+        if (supportWatch != null) { supportWatch.remove(); supportWatch = null; }
+    }
+
+    /** The last admin reply the tourist has already looked at, kept between launches. */
+    long supportSeenTs() { return sp.getLong("supportSeen", 0L); }
+
+    /** True when the admin answered after the tourist last opened the chat. */
+    boolean supportHasNew() { return !adminUi() && supportHeadTs > supportSeenTs(); }
+
+    void markSupportSeen() { if (supportHeadTs > 0) sp.edit().putLong("supportSeen", supportHeadTs).apply(); }
+
+    /** A message time in the reader's own language. */
+    String msgClock(long ts) {
+        String[] codes = {"en", "ru", "it", "ar"};
+        java.util.Locale loc = new java.util.Locale(li >= 0 && li < codes.length ? codes[li] : "en");
+        return new java.text.SimpleDateFormat("d MMM, HH:mm", loc).format(new java.util.Date(ts));
     }
 
     void supportChat(LinearLayout b) {
@@ -4168,6 +4228,13 @@ public class MainActivity extends Activity {
                 row.addView(line, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 card.addView(row, lp(6));
+                Object tsRaw = m.get("ts");
+                long sentAt = tsRaw instanceof Number ? ((Number) tsRaw).longValue() : 0L;
+                if (sentAt > 0) {
+                    TextView when = tv(msgClock(sentAt), 10, MUTED, false);
+                    when.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                    card.addView(when);
+                }
             }
         }
         b.addView(card, lp(10));
