@@ -1560,5 +1560,4 @@ abstract class UiBase extends Activity {
             }
         });
         return r;
-    }
-                                }
+    }}
