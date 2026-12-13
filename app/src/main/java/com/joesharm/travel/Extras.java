@@ -245,8 +245,16 @@ class Extras {
         String when = Dates.fmt(t.nextStart(), MainActivity.LN[m.li]);
         if (when != null && !when.isEmpty()) sb.append("\n").append(when);
         sb.append("\n").append(m.money(t.price)).append(" ").append(m.T("per_person"));
+        sb.append("\n").append(tripLink(t.id));
         sb.append("\nJoe Sharm Travel");
         return sb.toString();
+    }
+
+    /** The public link for one trip. The same host the app's App Link filter names. */
+    static final String WEB_HOST = "joe-sharm-travel-demo.web.app";
+
+    static String tripLink(String tripId) {
+        return "https://" + WEB_HOST + "/trip/" + tripId;
     }
 
     static Button shareButton(MainActivity m, final Store.Trip t) {
