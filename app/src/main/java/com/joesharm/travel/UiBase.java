@@ -857,6 +857,25 @@ abstract class UiBase extends Activity {
 
 
     /** Empty state: soft icon, a title, one line of help and an optional action. */
+    /**
+     * The browse empty state. A failed trip load says it could not load and offers the retry; a load
+     * still running says it is loading; only a finished, empty list says there are no trips.
+     */
+    View tripsEmptyState() {
+        if (store.cloud != null && store.cloud.tripsFailed) {
+            return emptyState(R.drawable.ic_globe, T("could_not_load"), T("could_not_load_sub"), T("retry"),
+                    new Runnable() { public void run() { if (store.cloud != null) store.cloud.reloadTrips(); } });
+        }
+        if (store.cloud != null && !store.cloud.tripsLoaded) {
+            return emptyState(R.drawable.ic_trips, T("loading_trips"),
+                    L4("Just a moment.", "\u041e\u0434\u043d\u0443 \u0441\u0435\u043a\u0443\u043d\u0434\u0443.", "Un momento.", "\u0644\u062d\u0637\u0629."), null, null);
+        }
+        return emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe,
+                T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"),
+                L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null);
+    }
+
+
     View emptyState(int iconRes, String title, String sub, String action, final Runnable run) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
