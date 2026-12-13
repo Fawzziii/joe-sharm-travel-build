@@ -446,12 +446,9 @@ abstract class ExtraScreens extends TouristScreens {
         TextView dl = tv(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"), 13, TEAL, true);
         dl.setGravity(ga);
         dc.addView(dl);
-        bkDatesRow = new LinearLayout(this);
-        bkDatesRow.setOrientation(LinearLayout.HORIZONTAL);
-        bkDatesScroll = new android.widget.HorizontalScrollView(this);
-        bkDatesScroll.setHorizontalScrollBarEnabled(false);
-        bkDatesScroll.addView(bkDatesRow);
-        dc.addView(bkDatesScroll, lp(10));
+        // Dates wrap onto a second line instead of scrolling, so no date is ever cut off.
+        bkDatesRow = new Flow(this, rtl(), dp(6));
+        dc.addView(bkDatesRow, lp(10));
         bkTimesBox = new Flow(this, rtl(), dp(6));
         dc.addView(bkTimesBox, lp(10));
         bkLeftTxt = tv("", 12, GREENOK, true);
@@ -652,7 +649,9 @@ abstract class ExtraScreens extends TouristScreens {
             c.setPadding(dp(12), dp(9), dp(12), dp(9));
             if (full) c.setAlpha(0.55f);
             String state = full ? L4("Full", "\u041c\u0435\u0441\u0442 \u043d\u0435\u0442", "Completo", "\u0645\u0643\u062a\u0645\u0644")
-                    : (dLeft <= 2 ? L4("Last " + dLeft, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 " + dLeft, "Ultimi " + dLeft, "\u0622\u062e\u0631 " + dLeft)
+                    : (dLeft <= 2 ? (dLeft == 1
+                        ? L4("Last seat", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435 \u043c\u0435\u0441\u0442\u043e", "Ultimo posto", "\u0622\u062e\u0631 \u0645\u0642\u0639\u062f")
+                        : L4("Last " + dLeft, "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 " + dLeft, "Ultimi " + dLeft, "\u0622\u062e\u0631 \u0645\u0642\u0639\u062f\u064a\u0646"))
                     : dLeft + " " + L4("left", "\u0441\u0432\u043e\u0431.", "liberi", "\u0645\u062a\u0627\u062d"));
             // The state rides inside the same chip on a second, smaller line: one view, so the
             // horizontal row keeps measuring the way it always did.
@@ -672,14 +671,8 @@ abstract class ExtraScreens extends TouristScreens {
                     }
                 });
             }
-            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
-            if (rtl()) cp.leftMargin = dp(6); else cp.rightMargin = dp(6);
-            // Arabic reads the days from the right: the first date sits at the right edge.
-            if (rtl()) bkDatesRow.addView(c, 0, cp); else bkDatesRow.addView(c, cp);
-        }
-        if (rtl()) {
-            final android.widget.HorizontalScrollView h = bkDatesScroll;
-            h.post(new Runnable() { public void run() { h.fullScroll(View.FOCUS_RIGHT); } });
+            // Arabic reads the days from the right: Flow handles the direction and the gap.
+            bkDatesRow.addView(c);
         }
         bkTimesBox.removeAllViews();
         List<String> ts = days.get(bkDate);
