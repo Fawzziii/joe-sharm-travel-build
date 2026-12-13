@@ -217,11 +217,11 @@ abstract class AuthScreens extends UiHelpers {
         if (nameErr != null) nameErr.setVisibility(View.GONE);
         if (!authFieldsOk(nm, textOf(email), textOf(pass), signup)) return;
         busy = true;
-        if (go != null) go.setEnabled(false);
+        setBusy(go, true, T(signup ? "busy_signup" : "busy_signin"));
         CloudStore.Done<Store.User> d = new CloudStore.Done<Store.User>() {
             public void ok(Store.User u) {
                 busy = false;
-                if (u == null) { if (go != null) go.setEnabled(true); toast(T("err_fill")); return; }
+                if (u == null) { setBusy(go, false, null); toast(T("err_fill")); return; }
                 if (bkReturnAfterAuth) {
                     bkReturnAfterAuth = false;
                     String back = sp == null ? "" : sp.getString("bk_trip", "");
@@ -232,7 +232,7 @@ abstract class AuthScreens extends UiHelpers {
             }
             public void fail(Exception e) {
                 busy = false;
-                if (go != null) go.setEnabled(true);
+                setBusy(go, false, null);
                 authFailed(textOf(email), e);
             }
         };
