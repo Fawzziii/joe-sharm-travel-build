@@ -172,7 +172,7 @@ abstract class AuthScreens extends UiHelpers {
                 if(busy)return;busy=true;login.setEnabled(false);
                 store.login(email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
                     public void ok(Store.User u){busy=false;if(u==null){login.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
-                    public void fail(Exception e){busy=false;login.setEnabled(true);showError(e);}
+                    public void fail(Exception e){busy=false;login.setEnabled(true);authFailed(email.getText().toString(),e);}
                 });
             }
         });
@@ -184,12 +184,12 @@ abstract class AuthScreens extends UiHelpers {
                 if(busy)return;busy=true;reg.setEnabled(false);
                 store.register(name.getText().toString(),email.getText().toString(),pass.getText().toString(),new CloudStore.Done<Store.User>(){
                     public void ok(Store.User u){busy=false;if(u==null){reg.setEnabled(true);toast(T("err_fill"));return;}screen="home";tab=0;render();}
-                    public void fail(Exception e){busy=false;reg.setEnabled(true);showError(e);}
+                    public void fail(Exception e){busy=false;reg.setEnabled(true);authFailed(email.getText().toString(),e);}
                 });
             }
         });
         b.addView(reg, lp(10));
-        Button reset=btn(T("reset_pass"),MUTED);reset.setOnClickListener(v->{if(store.cloud!=null)store.cloud.resetPassword(email.getText().toString(),new CloudStore.Done<Void>(){public void ok(Void n){toast(T("reset_sent"));}public void fail(Exception e){showError(e);}});});b.addView(reset,lp(8));
+        Button reset=btn(T("reset_pass"),MUTED);reset.setOnClickListener(v->{if(store.cloud!=null)store.cloud.resetPassword(email.getText().toString(),new CloudStore.Done<Void>(){public void ok(Void n){toast(T("reset_sent"));}public void fail(Exception e){authFailed(email.getText().toString(),e);}});});b.addView(reset,lp(8));
         b.addView(tv(T("password_note"),12,MUTED,false),lp(8));
         b.addView(tv(T("pay_cash"), 12, MUTED, false), lp(18));
     }
@@ -302,7 +302,7 @@ abstract class AuthScreens extends UiHelpers {
                     }
                     screen = "home"; tab = 0; render(); maybeTour();
                 }
-                public void fail(Exception e) { busy = false; go.setEnabled(true); showError(e); }
+                public void fail(Exception e) { busy = false; go.setEnabled(true); authFailed(email.getText().toString(), e); }
             };
             if (signup) store.register(name.getText().toString(), email.getText().toString(), pass.getText().toString(), d);
             else store.login(email.getText().toString(), pass.getText().toString(), d);
