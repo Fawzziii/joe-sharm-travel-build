@@ -473,7 +473,10 @@ abstract class UiHelpers extends UiWidgets {
 
 
 
-    void confirmBooking(final Store.Trip t) {
+    void confirmBooking(final Store.Trip t) { confirmBooking(t, null); }
+
+    /** The same press, with the button that started it so it can say it is working. */
+    void confirmBooking(final Store.Trip t, final android.widget.Button go) {
         if (isGuest()) { toast(T("auth_need")); promptSignIn(); return; }
         if (bkSlot().isEmpty()) { toast(T("pick_dep")); return; }
         Store.Departure d = store.departure(t.id, bkSlot());
@@ -486,12 +489,14 @@ abstract class UiHelpers extends UiWidgets {
             public void run() {
                 if (busy) return;
                 busy = true;
+                setBusy(go, true, T("busy_booking"));
                 store.book(t.id, count, 0, li, place, selected, new CloudStore.Done<Store.Booking>() {
                     public void ok(Store.Booking b) {
                         busy = false;
+                        setBusy(go, false, null);
                         showConfirm(t, b, count, place, selected);
                     }
-                    public void fail(Exception e) { busy = false; showError(e); }
+                    public void fail(Exception e) { busy = false; setBusy(go, false, null); showError(e); }
                 });
             }
         });
