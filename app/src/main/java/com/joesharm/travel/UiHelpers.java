@@ -133,6 +133,34 @@ abstract class UiHelpers extends UiWidgets {
 
     // ---------- build 18: search, filters, the articles and the FAQ, and the WhatsApp button ----------
 
+    /**
+     * A search field with its placeholder drawn as a label, because an EditText hint is not painted by
+     * every renderer (screenshots came out with an empty box). The label hides as soon as text is typed.
+     */
+    View searchField(final EditText q, String placeholder, int radius, int bgColor) {
+        android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+        if (radius > 0) f.setBackground(round(bgColor, radius));
+        q.setBackground(null);
+        f.addView(q, new android.widget.FrameLayout.LayoutParams(-1, dp(46)));
+        final TextView ph = tv(placeholder, 14, MUTED, false);
+        ph.setPadding(dp(14), 0, dp(14), 0);
+        ph.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+        ph.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { q.requestFocus(); }
+        });
+        f.addView(ph, new android.widget.FrameLayout.LayoutParams(-1, dp(46)));
+        q.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
+            public void onTextChanged(CharSequence s, int a, int c, int d) { }
+            public void afterTextChanged(android.text.Editable s) {
+                ph.setVisibility(s == null || s.length() == 0 ? View.VISIBLE : View.GONE);
+            }
+        });
+        ph.setVisibility(q.getText() == null || q.getText().length() == 0 ? View.VISIBLE : View.GONE);
+        return f;
+    }
+
+
     /** WhatsApp stays reachable without covering a title, a price or a card tap target. */
     void addWhatsAppHelp(LinearLayout b) {
         final String number = store.contacts().get("support");
