@@ -309,7 +309,7 @@ abstract class BookingScreens extends ExtraScreens {
                     } else {
                         for (Store.Departure d : dps) {
                             if (d.start == null || !d.start.equals(k.date) || !d.done) continue;
-                            TextView dn = tv(T("trip_done"), 12, GREENOK, true);
+                            TextView dn = tv(T("trip_done"), 12, GREEN_TXT, true);
                             dn.setPadding(0, dp(6), 0, dp(2));
                             c.addView(dn);
                             break;
@@ -335,7 +335,7 @@ abstract class BookingScreens extends ExtraScreens {
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
             c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
-                    "confirmed".equals(k.status) ? GREENOK : RED, true), lp(3));
+                    "confirmed".equals(k.status) ? GREEN_TXT : RED, true), lp(3));
             c.addView(moneyBlock(k), lp(8));
             if (staff) c.addView(tv(payLabel(k)
                     + (overdue(k) ? "  \u00b7  " + T("overdue_tag") : ""), 12, payColor(k), true), lp(2));
@@ -460,7 +460,7 @@ abstract class BookingScreens extends ExtraScreens {
         final Dialog dlg = sheet(f);
         final String opId = java.util.UUID.randomUUID().toString();
         if (k.fullyPaid()) {
-            f.addView(tv(T("paid_in_full"), 13, GREENOK, true), lp(10));
+            f.addView(tv(T("paid_in_full"), 13, GREEN_TXT, true), lp(10));
             f.addView(dialogActions(T("close"), MUTED, new Runnable() {
                 public void run() { dlg.dismiss(); }
             }, dlg), lp(10));
@@ -898,7 +898,7 @@ abstract class BookingScreens extends ExtraScreens {
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.addView(tv(Dates.fmt(s, LN[li]), 12, INK, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tv(total + " " + T("seats_left"), 11, GREENOK, true));
+            row.addView(tv(total + " " + T("seats_left"), 11, GREEN_TXT, true));
             LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rp.topMargin = dp(6);
