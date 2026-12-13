@@ -425,6 +425,11 @@ abstract class UiBase extends Activity {
 
 
     String bookingPayFilter = "";   // "", "unpaid", "deposit", "paid", "cancelled"
+    /** Date filter on the admin bookings list: "", "today" or "tomorrow". */
+    String bookingDateFilter = "";
+
+
+    java.util.Map<String, TextView> dateChipViews = new java.util.LinkedHashMap<String, TextView>();
     String bookingSearch = "";
 
 
