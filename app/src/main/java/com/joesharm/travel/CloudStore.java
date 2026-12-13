@@ -257,6 +257,12 @@ final class CloudStore {
     void logout() { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
         trips.clear();bookings.clear();reviews.clear();deps.clear();healed.clear();ready=false;
         prevReviews.clear(); reviewsPrimed=false; recounted=false; }
+    /** A trip load that failed says so on the browse screens, which offer this retry. */
+    void reloadTrips() { try { startListeners(); } catch (Throwable t) { android.util.Log.e("JSTrips", "reload threw " + t); } }
+
+    /** True once a trips snapshot arrived; tripsFailed is true when the listener reported a failure. */
+    boolean tripsLoaded = false, tripsFailed = false;
+
     void stop() {
         for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
         for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
@@ -266,8 +272,10 @@ final class CloudStore {
         stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
+        tripsLoaded = false; tripsFailed = false;
         listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
-            if(e!=null){error(e);return;} if(s==null)return;
+            if(e!=null){ tripsFailed = true; changed(); error(e); return; } if(s==null)return;
+            tripsFailed = false; tripsLoaded = true;
             trips.clear();for(DocumentSnapshot d:s.getDocuments())trips.add(Store.Trip.from(new JSONObject(d.getData())));
             trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
             syncDepartureListeners();
@@ -1018,4 +1026,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-}
+                    }
