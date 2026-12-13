@@ -121,7 +121,7 @@ abstract class UiHelpers extends UiWidgets {
                 shown++;
             }
         }
-        if (shown == 0) b.addView(emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe, T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"), L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null), lp(6));
+        if (shown == 0) b.addView(tripsEmptyState(), lp(6));
         seedBlock(b);
     }
 
