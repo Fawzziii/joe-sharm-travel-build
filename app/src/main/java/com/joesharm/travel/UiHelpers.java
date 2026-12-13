@@ -399,7 +399,14 @@ abstract class UiHelpers extends UiWidgets {
 
 
     void openBooking(Store.Trip t) {
-        if (isGuest()) { toast(T("auth_need")); promptSignIn(); return; }
+        if (isGuest()) {
+            // Keep the choices and come straight back here once the account is ready.
+            saveBookDraft();
+            bkReturnAfterAuth = true;
+            toast(T("auth_need"));
+            promptSignIn();
+            return;
+        }
         curTrip = t.id;
         String first = firstOpenStart(t.id);
         bkDate = first.length() >= 10 ? first.substring(0, 10) : "";
