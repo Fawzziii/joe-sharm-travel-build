@@ -832,7 +832,8 @@ abstract class ExtraScreens extends TouristScreens {
                 return Long.compare(y.ts, x.ts);
             }
         });
-        if (rs.isEmpty()) b.addView(tv(T("no_reviews"), 13, MUTED, false), lp(6));
+        if (rs.isEmpty()) b.addView(emptyState(R.drawable.ic_star, T("no_reviews"),
+                L4("Reviews will appear here once tourists write them.", "\u041e\u0442\u0437\u044b\u0432\u044b \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c, \u043a\u043e\u0433\u0434\u0430 \u0442\u0443\u0440\u0438\u0441\u0442\u044b \u0438\u0445 \u043d\u0430\u043f\u0438\u0448\u0443\u0442.", "Le recensioni appariranno qui quando i turisti le scrivono.", "\u0627\u0644\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0644\u0645\u0627 \u0627\u0644\u0632\u0648\u0627\u0631 \u064a\u0643\u062a\u0628\u0648\u0647\u0627."), null, null), lp(6));
         for (final Store.Review r : rs) {
             LinearLayout c = (LinearLayout) card(12);
             c.addView(tv(r.name + "  " + stars(r.rating) + (r.hidden ? "  [" + T("hidden_tag") + "]" : ""),
@@ -966,6 +967,7 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(row, lp(10));
             b.addView(c, lp(12));
         }
-        if (shown == 0) b.addView(tv(T("no_bookings"), 15, MUTED, false), lp(20));
+        if (shown == 0) b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"),
+                L4("Bookings will appear here as they come in.", "\u0411\u0440\u043e\u043d\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e \u043c\u0435\u0440\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f.", "Le prenotazioni appariranno qui man mano.", "\u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u064a\u062c\u064a."), null, null), lp(20));
     }
                     }
