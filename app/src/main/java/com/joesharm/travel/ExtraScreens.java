@@ -576,10 +576,10 @@ abstract class ExtraScreens extends TouristScreens {
 
         if (isGuest()) {
             // Said before the tap, not after it: the choices stay and the form comes back.
-            TextView need = tv(L4("You need an account to book. Sign in and these choices are kept.",
-                    "\u0414\u043b\u044f \u0431\u0440\u043e\u043d\u0438 \u043d\u0443\u0436\u0435\u043d \u0430\u043a\u043a\u0430\u0443\u043d\u0442. \u0412\u043e\u0439\u0434\u0438\u0442\u0435 \u2014 \u0432\u044b\u0431\u043e\u0440 \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0441\u044f.",
-                    "Serve un account per prenotare. Accedi e le scelte restano.",
-                    "\u0645\u062d\u062a\u0627\u062c \u062d\u0633\u0627\u0628 \u0639\u0634\u0627\u0646 \u062a\u062d\u062c\u0632. \u0627\u062f\u062e\u0644 \u0648\u0627\u062e\u062a\u064a\u0627\u0631\u0627\u062a\u0643 \u0645\u062d\u0641\u0648\u0638\u0629."), 12, TEAL, false);
+            TextView need = tv(L4("Sign-in comes at the last step: fill this in, then confirm.",
+                    "\u0412\u0445\u043e\u0434 \u043d\u0443\u0436\u0435\u043d \u0432 \u043a\u043e\u043d\u0446\u0435: \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u0442\u0435 \u0438 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435.",
+                    "L'accesso arriva all'ultimo passo: compila e conferma.",
+                    "\u0627\u0644\u062f\u062e\u0648\u0644 \u0641\u064a \u0622\u062e\u0631 \u062e\u0637\u0648\u0629: \u0627\u0645\u0644\u0627 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0628\u0639\u062f\u064a\u0646 \u0623\u0643\u062f."), 12, TEAL, false);
             need.setGravity(ga);
             b.addView(need, lp(14));
         }
