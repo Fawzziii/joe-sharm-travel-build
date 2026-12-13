@@ -122,7 +122,6 @@ abstract class UiHelpers extends UiWidgets {
             }
         }
         if (shown == 0) b.addView(tripsEmptyState(), lp(6));
-        seedBlock(b);
     }
 
 
@@ -1289,4 +1288,4 @@ abstract class UiHelpers extends UiWidgets {
         wrap.addView(closeRow, lp(6));
         dlg.show();
     }
-}
+    }
