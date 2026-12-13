@@ -28,7 +28,7 @@ public class Reminder extends BroadcastReceiver {
             if (title == null || title.isEmpty()) return;
             int id = 4400 + Math.abs((i.getStringExtra("code") == null ? "" : i.getStringExtra("code")).hashCode() % 500);
             Notif.post(c, title, body == null ? "" : body, id, CHANNEL);
-        } catch (Exception e) { }
+        } catch (Exception e) { android.util.Log.w("JSReminder", "reminder notification could not be posted", e); }
     }
 
     static long at(String when) {
@@ -61,6 +61,6 @@ public class Reminder extends BroadcastReceiver {
                 am.set(AlarmManager.RTC_WAKEUP, fire, pi);
                 sp.edit().putBoolean(k.code, true).apply();
             }
-        } catch (Exception e) { }
+        } catch (Exception e) { android.util.Log.w("JSReminder", "reminder state could not be saved", e); }
     }
 }
