@@ -318,6 +318,7 @@ public class Strings {
         P("edit_pickup_note", "The new point shows on the tourist's booking the next time they open it.", "Турист увидит новое место в брони, когда откроет её.", "Il turista vede il nuovo punto nella prenotazione la prossima volta che la apre.", "السائح هيشوف المكان الجديد في حجزه أول ما يفتحه.");
         P("support_empty", "No messages yet. Write the first one.", "Сообщений пока нет. Напишите первым.", "Nessun messaggio. Scrivi il primo.", "مفيش رسائل لسه. اكتب أول رسالة.");
         P("support_send", "Send", "Отправить", "Invia", "ابعت");
+        P("support_new", "New reply from support", "Новый ответ поддержки", "Nuova risposta dall'assistenza", "فيه رد جديد من الدعم");
         P("support_hint", "Write your message", "Напишите сообщение", "Scrivi il tuo messaggio", "اكتب رسالتك");
         P("support_or", "or message us on WhatsApp", "или напишите нам в WhatsApp", "oppure scrivici su WhatsApp", "أو كلّمنا على واتساب");
         P("support_inbox", "Support messages", "Сообщения в поддержку", "Messaggi di supporto", "رسائل الدعم");
@@ -595,4 +596,3 @@ public class Strings {
         P("edit_sched_hint", "Tap a mode, then set the time and the days.", "Выберите режим, затем время и дни.", "Scegli un modo, poi ora e giorni.", "اختار الطريقة، وبعدين الميعاد والأيام.");
   }
 }
-
