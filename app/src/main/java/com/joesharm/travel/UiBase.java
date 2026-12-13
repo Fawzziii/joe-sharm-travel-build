@@ -368,7 +368,7 @@ abstract class UiBase extends Activity {
     String bkPickupText = "";
 
 
-    LinearLayout bkDatesRow;
+    Flow bkDatesRow;
 
 
     android.widget.HorizontalScrollView bkDatesScroll;
