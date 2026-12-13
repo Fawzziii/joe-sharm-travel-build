@@ -1861,6 +1861,13 @@ public class AppTest {
         assertEquals("No connection", a.headingFor(new IllegalStateException("[ERROR_NETWORK_REQUEST_FAILED] x")));
         assertEquals("Action could not finish", a.headingFor(new IllegalStateException("[ERROR_SOMETHING_NEW] x")));
         assertEquals("err_admin", a.errorKey(new Exception("Admin access required.")));
+        org.robolectric.shadows.ShadowLog.clear();
+        a.authFailed("someone@example.com", new IllegalStateException("[ERROR_WRONG_PASSWORD] bad"));
+        boolean logged = false;
+        for (org.robolectric.shadows.ShadowLog.LogItem it : org.robolectric.shadows.ShadowLog.getLogs())
+            if ("JSErr".equals(it.tag) && it.msg.contains("ERROR_WRONG_PASSWORD") && it.msg.contains("someone@example.com")) logged = true;
+        assertTrue("auth log carries the code and the email tried", logged);
+
         assertEquals(Strings.TR.get("err_admin")[0], a.errorText(new Exception("Admin access required.")));
 
     }
