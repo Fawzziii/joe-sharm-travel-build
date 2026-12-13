@@ -367,6 +367,9 @@ abstract class UiWidgets extends UiBase {
         c.setPadding(dp(14), dp(8), dp(14), dp(8));
         c.setSingleLine(true);
         c.setGravity(Gravity.CENTER);
+        // A chip is a target: 44dp minimum, same as every other control.
+        c.setMinHeight(dp(44));
+        c.setMinWidth(dp(44));
         return c;
     }
 
@@ -1404,4 +1407,4 @@ abstract class UiWidgets extends UiBase {
         });
         b.addView(hs, lp(10));
     }
-                               }
+}
