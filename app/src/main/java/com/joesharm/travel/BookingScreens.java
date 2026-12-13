@@ -196,6 +196,7 @@ abstract class BookingScreens extends ExtraScreens {
             });
             b.addView(search, lp(8));
             b.addView(payFilterChips(), lp(6));
+            b.addView(dateFilterChips(), lp(6));
             Button scan = btn(T("scan_ticket"), NAVY);
             scan.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { scanTicketSheet(); }
@@ -363,6 +364,60 @@ abstract class BookingScreens extends ExtraScreens {
     }
 
 
+    /** yyyy-MM-dd for today plus the given number of days, in the phone's own timezone. */
+    static String dayString(int add) {
+        java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.add(java.util.Calendar.DAY_OF_MONTH, add);
+        return df.format(cal.getTime());
+    }
+
+
+    /** True when the booking falls on the day the date filter asks for. */
+    boolean dateMatches(Store.Booking k, String f) {
+        if (f == null || f.isEmpty()) return true;
+        if (k.date == null || k.date.isEmpty()) return false;
+        if ("today".equals(f)) return k.date.startsWith(dayString(0));
+        if ("tomorrow".equals(f)) return k.date.startsWith(dayString(1));
+        return true;
+    }
+
+
+    /** Date filter chips for the admin bookings list: all, today, tomorrow. */
+    View dateFilterChips() {
+        android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final String[] keys = {"", "today", "tomorrow"};
+        String[] labels = {T("all"), T("today_bookings"), T("tomorrow_bookings")};
+        dateChipViews.clear();
+        for (int i = 0; i < keys.length; i++) {
+            final String key = keys[i];
+            boolean sel = bookingDateFilter.equals(key);
+            TextView c = tv(labels[i], 11, sel ? Color.WHITE : TEAL, true);
+            c.setBackground(round(sel ? TEAL : 0x1FC8A24A, 12));
+            c.setPadding(dp(8), dp(6), dp(8), dp(6));
+            dateChipViews.put(key, c);
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (bookingDateFilter.equals(key)) return;
+                    bookingDateFilter = key; bookingLimit = 20;
+                    for (java.util.Map.Entry<String, TextView> en : dateChipViews.entrySet())
+                        styleChip(en.getValue(), bookingDateFilter.equals(en.getKey()), 0x1FC8A24A);
+                    softSwap(bookingListBox, new Runnable() { public void run() { fillBookingCards(bookingListBox, true); } });
+                }
+            });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.rightMargin = dp(6); p.leftMargin = 0;
+            row.addView(c, p);
+        }
+        scroll.addView(row);
+        return scroll;
+    }
+
+
     void fillBookingCards(LinearLayout b, final boolean staff) {
         b.removeAllViews();
         List<Store.Booking> scoped = store.bookings();
@@ -387,6 +442,7 @@ abstract class BookingScreens extends ExtraScreens {
         List<Store.Booking> all = new ArrayList<Store.Booking>();
         for (Store.Booking b2 : scoped) {
             if (staff && isTestBooking(b2)) continue;
+            if (staff && !dateMatches(b2, bookingDateFilter)) continue;
             if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "")) all.add(b2);
         }
         if (all.isEmpty()) {
@@ -1109,4 +1165,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-}
+                    }
