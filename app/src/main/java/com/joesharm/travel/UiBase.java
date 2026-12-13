@@ -554,17 +554,7 @@ abstract class UiBase extends Activity {
             {"That is more than the remaining amount.", "err_over_due"}, {"This booking cannot be cancelled.", "err_cannot_cancel"}};
         for (String[] k : known) if (k[0].equals(msg)) return k[1];
         // Firebase sign-in codes, wherever they sit in the cause chain or the message.
-        String code = "";
-        for (Throwable t = e; t != null && code.isEmpty(); t = t.getCause()) {
-            if (t instanceof com.google.firebase.auth.FirebaseAuthException) {
-                String c0 = ((com.google.firebase.auth.FirebaseAuthException) t).getErrorCode();
-                if (c0 != null) code = c0;
-            }
-        }
-        if (code.isEmpty()) {
-            java.util.regex.Matcher cm = java.util.regex.Pattern.compile("ERROR_[A-Z_]+").matcher(msg);
-            if (cm.find()) code = cm.group();
-        }
+        String code = authCode(e);
         if (!code.isEmpty()) {
             if (code.equals("ERROR_WRONG_PASSWORD") || code.equals("ERROR_INVALID_PASSWORD")
                     || code.equals("ERROR_INVALID_LOGIN_CREDENTIALS") || code.equals("ERROR_INVALID_CREDENTIAL"))
@@ -594,6 +584,29 @@ abstract class UiBase extends Activity {
         // Anything else is a server or SDK message in English: the user gets a plain line instead.
         android.util.Log.e("JSErr", cls + ": " + msg);
         return "err_generic";
+    }
+
+
+    /** The Firebase code behind a failure: the exception's own code, else the ERROR_ name inside the message. */
+    String authCode(Exception e) {
+        for (Throwable t = e; t != null; t = t.getCause()) {
+            if (t instanceof com.google.firebase.auth.FirebaseAuthException) {
+                String c = ((com.google.firebase.auth.FirebaseAuthException) t).getErrorCode();
+                if (c != null && !c.isEmpty()) return c;
+            }
+        }
+        String msg = e.getMessage() == null ? "" : e.getMessage();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("ERROR_[A-Z_]+").matcher(msg);
+        return m.find() ? m.group() : "";
+    }
+
+
+    /** A sign-in failure is logged with its code and the email that was tried, never the password. */
+    void authFailed(String email, Exception e) {
+        String code = authCode(e);
+        android.util.Log.e("JSErr", "auth " + (code.isEmpty() ? errorKey(e) : code)
+                + " for " + (email == null ? "" : email.trim()) + ": " + e.getMessage());
+        showError(e);
     }
 
 
@@ -1149,7 +1162,7 @@ abstract class UiBase extends Activity {
         go.setOnClickListener(v -> {
             if (store.cloud != null) store.cloud.resetPassword(email.getText().toString(), new CloudStore.Done<Void>() {
                 public void ok(Void x) { toast(T("reset_sent")); authMode = "signin"; render(); }
-                public void fail(Exception e) { showError(e); }
+                public void fail(Exception e) { authFailed(email.getText().toString(), e); }
             });
         });
         s.addView(go, lp(18));
@@ -1202,7 +1215,7 @@ abstract class UiBase extends Activity {
                             com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(c.getData());
                     store.cloud.googleSignIn(gc.getIdToken(), new CloudStore.Done<Store.User>() {
                         public void ok(Store.User u) { busy = false; if (u == null) { toast(T("google_err") + "0"); return; } screen = "home"; tab = 0; render(); maybeTour(); }
-                        public void fail(Exception e) { busy = false; showError(e); }
+                        public void fail(Exception e) { busy = false; authFailed(null, e); }
                     });
                 } catch (Exception e) { busy = false; toast(T("google_err") + e.getClass().getSimpleName()); }
             }
