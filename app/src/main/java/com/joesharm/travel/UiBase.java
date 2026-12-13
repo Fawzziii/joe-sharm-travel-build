@@ -453,10 +453,12 @@ abstract class UiBase extends Activity {
     /** First launch speaks the phone's own language; nothing opens in English for an Arabic phone. */
     static String deviceLang() {
         String l = java.util.Locale.getDefault().getLanguage();
-        if (l.startsWith("ar")) return "ar";
         if (l.startsWith("ru")) return "ru";
         if (l.startsWith("it")) return "it";
-        return "en";
+        if (l.startsWith("en")) return "en";
+        // Arabic unless the phone is set to one of the three other languages: an Egyptian app must not
+        // open on an English sign-in screen just because the device language is unknown to us.
+        return "ar";
     }
 
 
@@ -1301,10 +1303,19 @@ abstract class UiBase extends Activity {
         info.setGravity(Gravity.CENTER);
         s.addView(info, lp(4));
         s.addView(fieldCard(1, email), lp(18));
+        final TextView emailErr = tv(L4("Enter your email.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 email.", "Inserisci la tua email.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0625\u064a\u0645\u064a\u0644"), 12, RED, false);
+        emailErr.setVisibility(View.GONE);
+        s.addView(emailErr, lp(4));
         final Button go = btn(L4("Send reset link", "\u041e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443", "Invia il link", "\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0627\u0628\u0637"), CORAL);
         go.setOnClickListener(v -> {
             String ep = emailProblem(textOf(email));
-            if (!ep.isEmpty()) { toast(T(ep)); return; }
+            if (!ep.isEmpty()) {
+                emailErr.setText(T(ep));
+                emailErr.setVisibility(View.VISIBLE);
+                email.requestFocus();
+                return;
+            }
+            emailErr.setVisibility(View.GONE);
             if (store.cloud != null) store.cloud.resetPassword(textOf(email), new CloudStore.Done<Void>() {
                 public void ok(Void x) { toast(T("reset_sent")); authMode = "signin"; render(); }
                 public void fail(Exception e) { authFailed(textOf(email), e); }
