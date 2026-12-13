@@ -222,14 +222,19 @@ abstract class BookingScreens extends ExtraScreens {
         row.addView(plus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         f.addView(row, lp(12));
         final Dialog dlg = sheet(f);
-        f.addView(dialogActions(T("cancel_and_rebook"), RED, T("keep_booking"), new Runnable() {
+        // The dialog stays open while the cancel runs, so the button that was pressed can say so.
+        final android.widget.Button[] go = new android.widget.Button[1];
+        final Runnable[] press = new Runnable[1];
+        press[0] = new Runnable() {
             public void run() {
-                dlg.dismiss();
                 if (busy) return;
                 busy = true;
+                setBusy(go[0], true, T("busy_cancel"));
                 CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
                     public void ok(Void x) {
                         busy = false;
+                        setBusy(go[0], false, null);
+                        dlg.dismiss();
                         toast(T("cancel_done"));
                         Store.Trip t = store.trip(k.tripId);
                         if (t != null) {
@@ -238,11 +243,23 @@ abstract class BookingScreens extends ExtraScreens {
                             render();
                         }
                     }
-                    public void fail(Exception e) { busy = false; showError(e); }
+                    public void fail(Exception e) {
+                        busy = false;
+                        setBusy(go[0], false, null);
+                        showError(e, press[0]);
+                    }
                 };
                 store.cancel(k.id, d);
             }
-        }, dlg));
+        };
+        android.view.View actions = dialogActions(T("cancel_and_rebook"), RED, T("keep_booking"), press[0], dlg);
+        if (actions instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) actions;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                if (g.getChildAt(i) instanceof android.widget.Button) go[0] = (android.widget.Button) g.getChildAt(i);
+            }
+        }
+        f.addView(actions);
         dlg.show();
     }
 
