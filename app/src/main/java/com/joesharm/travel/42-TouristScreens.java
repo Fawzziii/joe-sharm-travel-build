@@ -1,0 +1,870 @@
+package com.joesharm.travel;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.view.Window;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.CalendarContract;
+import android.graphics.BitmapFactory;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The tourist side: home, explore and filters, trip cards, the trip page and the custom date and time pickers.
+ */
+abstract class TouristScreens extends AuthScreens {
+    abstract void render();
+
+
+    /** Profile and account: who is signed in, the language, the currency and the way out. */
+    void settingsScreen(LinearLayout b) {
+        Store.User u = store.session();
+        final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
+        if (customerSettings()) tabWordmark(b);
+        TextView stt = tv(navLabel("nav_account"), 26, NAVY, true);
+        stt.setGravity(ga);
+        b.addView(stt, lp(customerSettings() ? 14 : 2));
+
+        LinearLayout idc = whiteCard(16);
+        if (isGuest()) {
+            idc.addView(tv(T("guest_card_t"), 15, NAVY, true));
+            TextView gs = tv(T("guest_card_s"), 12, MUTED, false);
+            gs.setGravity(ga);
+            idc.addView(gs, lp(4));
+            Button si = btn(T("auth_signin"), CORAL);
+            tap(si, new Runnable() { public void run() { promptSignIn(); } });
+            idc.addView(si, lp(12));
+        } else if (u != null) {
+            LinearLayout top = new LinearLayout(this);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            String initial = u.name == null || u.name.trim().isEmpty() ? "J"
+                    : u.name.trim().substring(0, 1).toUpperCase(loc());
+            TextView av = tv(initial, 20, NAVY, true);
+            av.setGravity(Gravity.CENTER);
+            av.setBackground(round(CORAL, 26));
+            top.addView(av, new LinearLayout.LayoutParams(dp(52), dp(52)));
+            LinearLayout tt = new LinearLayout(this);
+            tt.setOrientation(LinearLayout.VERTICAL);
+            String dnm = friendlyName(u.name);
+            if (dnm.isEmpty()) dnm = friendlyName(u.email);
+            TextView nmv = tv(dnm, 16, NAVY, true);
+            nmv.setMaxLines(2);
+            nmv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            tt.addView(nmv);
+            TextView emv = tv(u.email, 12, MUTED, false);
+            emv.setMaxLines(1);
+            emv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            tt.addView(emv, lp(3));
+            LinearLayout.LayoutParams ttlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (rtl()) ttlp.rightMargin = dp(12); else ttlp.leftMargin = dp(12);
+            top.addView(tt, ttlp);
+            top.addView(chip(T("r_" + u.role), 0x1AC8A24A, NAVY, 11));
+            if (rtl()) mirrorRow(top);
+            idc.addView(top);
+            TextView out = tv(T("sign_out"), 13, RED, true);
+            out.setPadding(dp(2), dp(12), dp(2), dp(2));
+            out.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
+            });
+            idc.addView(out);
+        }
+        b.addView(idc, lp(12));
+
+        LinearLayout lc = whiteCard(16);
+        lc.addView(tv(L4("Language", "\u042f\u0437\u044b\u043a", "Lingua", "\u0627\u0644\u0644\u063a\u0629"), 13, TEAL, true));
+        langRow(lc);
+        b.addView(lc, lp(10));
+
+        if (!staffUi()) currencyCard(b);
+
+        LinearLayout rc = whiteCard(16);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout txt = new LinearLayout(this);
+        txt.setOrientation(LinearLayout.VERTICAL);
+        txt.addView(tv(T("set_reminders"), 14, INK, true));
+        txt.addView(tv(T("set_reminder_sub"), 11, MUTED, false), lp(3));
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final boolean[] on = {sp.getBoolean("reminders", true)};
+        final TextView tog = tv(on[0] ? T("on") : T("off"), 12, Color.WHITE, true);
+        tog.setBackground(round(on[0] ? TEAL : 0xFFB8C4CA, 18));
+        tog.setPadding(dp(14), dp(7), dp(14), dp(7));
+        tog.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                on[0] = !on[0];
+                sp.edit().putBoolean("reminders", on[0]).apply();
+                tog.setText(on[0] ? T("on") : T("off"));
+                tog.setBackground(round(on[0] ? TEAL : 0xFFB8C4CA, 18));
+            }
+        });
+        row.addView(tog);
+        if (rtl()) mirrorRow(row);
+        rc.addView(row);
+        b.addView(rc, lp(10));
+
+        Extras.referralCard((MainActivity) this, b);
+        LinearLayout sup = whiteCard(16);
+        sup.addView(tv(T("support_chat"), 14, INK, true));
+        if (supportHasNew()) sup.addView(tv(T("support_new"), 12, CORAL, true), lp(4));
+        Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
+        supB.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "support"; render(); }
+        });
+        sup.addView(supB, lp(10));
+        b.addView(sup, lp(10));
+        b.addView(tourCard(), lp(10));
+        LinearLayout ac = whiteCard(16);
+        ac.addView(tv(T("set_app"), 14, INK, true));
+        ac.addView(tv("Joe Sharm Travel \u00b7 v" + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")", 12, MUTED, false), lp(4));
+        legalLinks(ac);
+        b.addView(ac, lp(10));
+    }
+
+
+    void profileScreen(LinearLayout b) {
+        Store.User u = store.session();
+        if (u == null) { screen = "login"; render(); return; }
+        TextView pttl = tv(T("nav_profile"), 26, NAVY, true);
+        pttl.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        b.addView(pttl, lp(14));
+        LinearLayout c1 = (LinearLayout) card(16);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        String pn = friendlyName(u.name);
+        if (pn.isEmpty()) pn = friendlyName(u.email);
+        if (pn.isEmpty()) pn = u.email;
+        String initial = pn.trim().isEmpty() ? "J" : pn.trim().substring(0, 1).toUpperCase(loc());
+        TextView av = tv(initial, 20, Color.WHITE, true);
+        av.setGravity(Gravity.CENTER);
+        av.setBackground(round(TEAL, 28));
+        top.addView(av, new LinearLayout.LayoutParams(dp(56), dp(56)));
+        LinearLayout tt = new LinearLayout(this);
+        tt.setOrientation(LinearLayout.VERTICAL);
+        tt.setPadding(dp(14), 0, 0, 0);
+        TextView pnv = tv(pn, 16, INK, true);
+        pnv.setSingleLine(true);
+        pnv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        tt.addView(pnv);
+        TextView pev = tv(u.email, 12, MUTED, false);
+        pev.setSingleLine(true);
+        pev.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        tt.addView(pev, lp(2));
+        tt.addView(chip(T("r_" + u.role), 0x1AC8A24A, NAVY, 11), lp(6));
+        top.addView(tt);
+        c1.addView(top);
+        b.addView(c1, lp(12));
+
+        if (u.blocked) {
+            LinearLayout cb = (LinearLayout) card(16);
+            cb.addView(tv(T("blocked_note"), 13, RED, true));
+            b.addView(cb, lp(10));
+        }
+        LinearLayout c2 = (LinearLayout) card(16);
+        c2.addView(tv(T("set_lang"), 14, INK, true));
+        langRow(c2);
+        b.addView(c2, lp(10));
+
+        if (adminUi()) statsCard(b);
+        if (adminUi()) AdminExtra.usersCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.activityCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.guidesCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.broadcastCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.moneyCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.bestSellers((MainActivity) this, b);
+
+        quickLinksCard(b);
+        pushDiagCard(b);
+        notifCard(b);
+
+        if (!staffUi()) {
+            LinearLayout cs = (LinearLayout) card(16);
+            cs.addView(tv(T("support_title"), 14, INK, true));
+            contactBlock(cs, "support", "");
+            contactBlock(cs, "guide", "");
+            b.addView(cs, lp(10));
+        }
+        if (adminUi()) AdminExtra.supportInbox((MainActivity) this, b);
+        if (adminUi()) contactsEditor(b);
+        securityCard(b);
+        aboutCard(b);
+
+        LinearLayout c3 = (LinearLayout) card(16);
+        TextView out = tv(T("sign_out"), 14, RED, true);
+        out.setPadding(0, dp(6), 0, dp(6));
+        out.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { store.logout(); screen = "login"; render(); }
+        });
+        c3.addView(out);
+        b.addView(tourCard(), lp(10));
+        b.addView(c3, lp(10));
+    }
+
+
+    /** One card that tells the user, and support, whether pushes can reach this phone. */
+    void pushDiagCard(LinearLayout b) {
+        LinearLayout c = (LinearLayout) card(16);
+        c.addView(tv(L4("Notification check", "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Controllo notifiche", "\u0641\u062d\u0635 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), 14, INK, true));
+        boolean perm = Notif.canPost((MainActivity) this);
+        boolean sysOn = perm;
+        boolean chanOn = true;
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) {
+                sysOn = nm.areNotificationsEnabled();
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    android.app.NotificationChannel ch = nm.getNotificationChannel(Notif.CH_BOOKING);
+                    if (ch != null && ch.getImportance() == android.app.NotificationManager.IMPORTANCE_NONE) chanOn = false;
+                }
+            }
+        } catch (Throwable ignore) { }
+        boolean on = perm && sysOn && chanOn;
+        boolean tok = !sp.getString("fcm_sent", "").isEmpty();
+        String role = sp.getString("role", "");
+        String roleTxt = "admin".equals(role) ? "admin" : "tourist".equals(role) ? "tourist" : "-";
+        c.addView(tv(L4("Notifications: ", "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f: ", "Notifiche: ", "\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a: ")
+                + (on ? L4("on", "\u0432\u043a\u043b\u044e\u0447\u0435\u043d\u044b", "attive", "\u0645\u0641\u0639\u0651\u0644\u0629")
+                      : L4("off", "\u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u044b", "disattivate", "\u0645\u0642\u0641\u0648\u0644\u0629")), 13, on ? INK : RED, false), lp(6));
+        c.addView(tv(L4("Token: ", "\u0422\u043e\u043a\u0435\u043d: ", "Token: ", "\u0627\u0644\u062a\u0648\u0643\u0646: ")
+                + (tok ? L4("registered", "\u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "registrato", "\u0645\u0633\u062c\u0651\u0644")
+                       : L4("not registered", "\u043d\u0435 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d", "non registrato", "\u0644\u0627")), 13, tok ? INK : RED, false), lp(2));
+        c.addView(tv(L4("Account type: ", "\u0422\u0438\u043f: ", "Tipo account: ", "\u0646\u0648\u0639 \u0627\u0644\u062d\u0633\u0627\u0628: ") + roleTxt, 13, MUTED, false), lp(2));
+        String crash = sp.getString("last_crash", "");
+        String restart = crash.isEmpty() ? sp.getString("last_launch", "") : crash;
+        if (restart.length() > 170) restart = restart.substring(0, 170);
+        if (restart.isEmpty()) restart = L4("none", "\u043d\u0435\u0442", "nessuna", "\u0644\u0627 \u064a\u0648\u062c\u062f");
+        c.addView(tv(L4("Last restart: ", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u043a: ", "Ultimo riavvio: ", "\u0622\u062e\u0631 \u0625\u0639\u0627\u062f\u0629 \u062a\u0634\u063a\u064a\u0644: ") + restart, 11, MUTED, false), lp(2));
+        if (!perm) c.addView(tv(L4("Permission is off.", "\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e.", "Permesso disattivato.", "\u0627\u0644\u0625\u0630\u0646 \u0645\u0642\u0641\u0648\u0644."), 12, MUTED, false), lp(2));
+        else if (!sysOn) c.addView(tv(L4("Blocked in phone settings.", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445.", "Bloccate nelle impostazioni.", "\u0645\u062d\u0638\u0648\u0631\u0629 \u0645\u0646 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0647\u0627\u062a\u0641."), 12, MUTED, false), lp(2));
+        else if (!chanOn) c.addView(tv(L4("Booking channel is off.", "\u041a\u0430\u043d\u0430\u043b \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d.", "Canale prenotazioni disattivato.", "\u0642\u0646\u0627\u0629 \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0645\u0642\u0641\u0648\u0644\u0629."), 12, MUTED, false), lp(2));
+        Button open = btn(L4("Open notification settings", "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Apri impostazioni notifiche", "\u0641\u062a\u062d \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), NAVY);
+        open.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    android.content.Intent i = new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                            .putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                    startActivity(i);
+                } catch (Throwable e) {
+                    try {
+                        startActivity(new android.content.Intent("android.settings.APPLICATION_DETAILS_SETTINGS",
+                                android.net.Uri.parse("package:" + getPackageName())));
+                    } catch (Throwable ignore) { }
+                }
+            }
+        });
+        c.addView(open, lp(8));
+        b.addView(c, lp(10));
+    }
+
+
+    void reviewsAdmin(LinearLayout b) {
+        List<Store.Review> all = store.reviewsAll();
+        int shown = 0;
+        for (final Store.Review r : all) {
+            Store.Trip t = store.trip(r.tripId);
+            LinearLayout c = (LinearLayout) card(14);
+            // Part 1: who and how many stars.
+            c.addView(tv(r.name, 14, INK, true));
+            c.addView(tv(stars(r.rating), 16, GOLDTX, true), lp(2));
+            hairline(c);
+            // Part 2: which trip.
+            c.addView(tv(t == null ? "" : t.title(li), 12, TEAL, true), lp(6));
+            // Part 3: the comment itself, dark enough to read comfortably.
+            if (!r.comment.isEmpty()) c.addView(tv(r.comment, 13, INK, false), lp(4));
+            if (!r.photos.isEmpty()) c.addView(reviewPhotos(r), lp(6));
+            if (r.reply != null && !r.reply.isEmpty()) c.addView(replyBox(r), lp(6));
+            hairline(c);
+            // Part 4: state and the hide/show action.
+            LinearLayout bot = new LinearLayout(this);
+            bot.setGravity(Gravity.CENTER_VERTICAL);
+            bot.addView(tv(r.hidden ? "[" + T("hidden_tag") + "]" : "", 11, MUTED, false),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView rp = tv(r.reply == null || r.reply.isEmpty() ? T("reply_btn") : T("reply_edit"), 12, TEAL, true);
+            rp.setPadding(dp(8), dp(4), dp(8), dp(4));
+            rp.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { replyDialog(r); }
+            });
+            bot.addView(rp);
+            TextView hb = tv(r.hidden ? T("unhide") : T("hide"), 12, r.hidden ? GREENOK : RED, true);
+            hb.setPadding(dp(8), dp(4), dp(8), dp(4));
+            hb.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.setReviewHidden(r.id, !r.hidden, saved()); }
+            });
+            bot.addView(hb);
+            c.addView(bot, lp(6));
+            b.addView(c, lp(10));
+            shown++;
+        }
+        if (shown == 0) b.addView(emptyState(R.drawable.ic_star, T("no_reviews"), L4("Reviews from tourists will show up here.", "\u041e\u0442\u0437\u044b\u0432\u044b \u0442\u0443\u0440\u0438\u0441\u0442\u043e\u0432 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.", "Le recensioni dei turisti appariranno qui.", "\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0627\u0644\u0632\u0648\u0627\u0631 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."), null, null), lp(6));
+    }
+
+
+    /** Pick another departure of the same trip: the seats move with the booking. */
+    void moveDialog(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.addView(tv(T("move_title"), 18, NAVY, true));
+        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 12, MUTED, false), lp(4));
+        f.addView(tv(T("move_note"), 11, MUTED, false), lp(4));
+        final Dialog dlg = sheet(f);
+        List<Store.Departure> ds = store.departures(k.tripId);
+        int shown = 0;
+        for (final Store.Departure d : ds) {
+            if (d.start.equals(k.date) || d.seatsLeft < k.seats) continue;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(14), dp(12), dp(14), dp(12));
+            row.setBackground(round(0xFFF7F2E8, 14));
+            row.addView(tv(Dates.fmt(d.start, LN[li]), 14, INK, true),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tv(d.seatsLeft + " " + T("seats_left"), 12, TEAL, true));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (busy) return;
+                    if (store.cloud == null) { dlg.dismiss(); return; }
+                    busy = true;
+                    store.cloud.moveBooking(k, d.start, new CloudStore.Done<Void>() {
+                        public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("move_ok")); render(); }
+                        public void fail(Exception e) { busy = false; showError(e); }
+                    });
+                }
+            });
+            f.addView(row, lp(8));
+            shown++;
+        }
+        if (shown == 0) f.addView(tv(T("move_none"), 13, MUTED, false), lp(10));
+        f.addView(dialogActions(T("close"), MUTED, new Runnable() {
+            public void run() { dlg.dismiss(); }
+        }, dlg), lp(10));
+        dlg.show();
+    }
+
+
+    /** Month calendar plus time chips, in place of the system date and time dialogs. */
+    void openPicker(String mode, Store.Trip trip, final CloudStore.Done<String> cb) {
+        pMode = mode;
+        pTrip = trip;
+        pDay = "";
+        pTime = "";
+        pMonth = java.util.Calendar.getInstance();
+        pMonth.set(java.util.Calendar.DAY_OF_MONTH, 1);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(18), dp(18), dp(4));
+        TextView head = tv(T("pick_date"), 18, NAVY, true);
+        box.addView(head, lp(2));
+        LinearLayout mh = new LinearLayout(this);
+        mh.setGravity(Gravity.CENTER_VERTICAL);
+        TextView prev = tv(rtl() ? "\u203A" : "\u2039", 22, TEAL, true);
+        TextView next = tv(rtl() ? "\u2039" : "\u203A", 22, TEAL, true);
+        pMonthLbl = tv("", 15, NAVY, true);
+        pMonthLbl.setGravity(Gravity.CENTER);
+        mh.addView(prev, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        mh.addView(pMonthLbl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        mh.addView(next, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        box.addView(mh);
+        pGrid = new LinearLayout(this);
+        pGrid.setOrientation(LinearLayout.VERTICAL);
+        box.addView(pGrid, lp(4));
+        box.addView(tv(T("pick_time"), 13, INK, true), lp(12));
+        pTimes = new LinearLayout(this);
+        pTimes.setOrientation(LinearLayout.VERTICAL);
+        box.addView(pTimes, lp(4));
+        pSummary = tv("", 13, TEAL, true);
+        box.addView(pSummary, lp(12));
+        prev.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { pMonth.add(java.util.Calendar.MONTH, -1); paintPicker(); }
+        });
+        next.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { pMonth.add(java.util.Calendar.MONTH, 1); paintPicker(); }
+        });
+        paintPicker();
+        ScrollView sc = new ScrollView(this);
+        sc.addView(box);
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.addView(sc);
+        final Dialog dlg = sheet(content);
+        content.addView(dialogActions(T("confirm"), CORAL, new Runnable() {
+            public void run() {
+                if (pDay.isEmpty()) { toast(T("pick_day")); return; }
+                String tm = pTime.isEmpty() ? "09:00" : pTime;
+                dlg.dismiss();
+                cb.ok(pDay + " " + tm);
+            }
+        }, dlg));
+        dlg.show();
+    }
+
+
+    void paintPicker() {
+        if (pGrid == null) return;
+        java.util.Locale lo = loc();
+        pGrid.removeAllViews();
+        pMonthLbl.setText(new java.text.SimpleDateFormat("LLLL yyyy", lo).format(pMonth.getTime()));
+        java.util.Calendar first = (java.util.Calendar) pMonth.clone();
+        first.set(java.util.Calendar.DAY_OF_MONTH, 1);
+        int fw = first.getFirstDayOfWeek();
+        java.util.Calendar w = (java.util.Calendar) first.clone();
+        while (w.get(java.util.Calendar.DAY_OF_WEEK) != fw) w.add(java.util.Calendar.DAY_OF_MONTH, -1);
+        String[] wdn = WD[li];
+        LinearLayout head = newRow();
+        for (int i = 0; i < 7; i++) {
+            String wn = wdn[w.get(java.util.Calendar.DAY_OF_WEEK) - 1];
+            TextView d = tv(wn, 10, MUTED, true);
+            d.setGravity(Gravity.CENTER);
+            head.addView(d, cellLp());
+            w.add(java.util.Calendar.DAY_OF_MONTH, 1);
+        }
+        pGrid.addView(head, lp(4));
+
+        int lead = 0;
+        java.util.Calendar c = (java.util.Calendar) first.clone();
+        while (c.get(java.util.Calendar.DAY_OF_WEEK) != fw) { c.add(java.util.Calendar.DAY_OF_MONTH, -1); lead++; }
+        int days = first.getActualMaximum(java.util.Calendar.DAY_OF_MONTH);
+        long today = todayStart();
+        LinearLayout row = newRow();
+        for (int i = 0; i < lead; i++) row.addView(new View(this), cellLp());
+        int col = lead;
+        for (int d = 1; d <= days; d++) {
+            java.util.Calendar day = (java.util.Calendar) first.clone();
+            day.set(java.util.Calendar.DAY_OF_MONTH, d);
+            final String iso = String.format(java.util.Locale.US, "%04d-%02d-%02d",
+                    day.get(java.util.Calendar.YEAR), day.get(java.util.Calendar.MONTH) + 1, d);
+            boolean past = day.getTimeInMillis() < today;
+            boolean avail = !past && ("book".equals(pMode) ? dayHasSlots(pTrip, iso) : true);
+            boolean sel = iso.equals(pDay);
+            TextView cell = tv(String.valueOf(d), 13, sel ? NAVY : (avail ? NAVY : 0xFFB0BEC5), true);
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(sel ? CORAL : (avail ? 0x1AC8A24A : 0x00000000));
+            g.setCornerRadius(dp(10));
+            cell.setBackground(g);
+            cell.setGravity(Gravity.CENTER);
+            if (avail) cell.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    pDay = iso;
+                    pTime = "";
+                    if ("book".equals(pMode)) {
+                        for (String sl : slotList(pTrip)) {
+                            if (sl.startsWith(iso) && sl.length() > 11) { pTime = sl.substring(11).trim(); break; }
+                        }
+                    }
+                    paintPicker();
+                }
+            });
+            row.addView(cell, cellLp());
+            col++;
+            if (col == 7 && d < days) { pGrid.addView(row); row = newRow(); col = 0; }
+        }
+        if (col > 0) {
+            while (col < 7) { row.addView(new View(this), cellLp()); col++; }
+            pGrid.addView(row);
+        }
+        paintTimes();
+        pSummary.setText(pDay.isEmpty() ? ""
+                : T("pick_summary") + ": " + Dates.fmt(pDay + " " + (pTime.isEmpty() ? "09:00" : pTime), LN[li]));
+    }
+
+
+    void paintTimes() {
+        if (pTimes == null) return;
+        pTimes.removeAllViews();
+        if (pDay.isEmpty()) {
+            pTimes.addView(tv(T("pick_day"), 12, MUTED, false));
+            return;
+        }
+        List<String> ts = new ArrayList<String>();
+        if ("book".equals(pMode)) {
+            for (String sl : slotList(pTrip)) {
+                if (sl.startsWith(pDay) && sl.length() > 11) ts.add(sl.substring(11).trim());
+            }
+        } else {
+            for (int h = 8; h <= 18; h++) ts.add(String.format(java.util.Locale.US, "%02d:00", h));
+        }
+        if (ts.isEmpty()) {
+            pTimes.addView(tv(T("no_seats"), 12, MUTED, false));
+            return;
+        }
+        LinearLayout row = newRow();
+        int n = 0;
+        for (final String tm : ts) {
+            boolean sel = tm.equals(pTime);
+            TextView ch = tv(Dates.time(tm, LN[li]), 13, sel ? NAVY : NAVY, true);
+            ch.setBackground(round(sel ? CORAL : 0xFFEFE8D8, 16));
+            ch.setPadding(dp(14), dp(8), dp(14), dp(8));
+            ch.setGravity(Gravity.CENTER);
+            ch.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { pTime = tm; paintPicker(); }
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cp.rightMargin = dp(6);
+            cp.bottomMargin = dp(6);
+            row.addView(ch, cp);
+            n++;
+            if (n % 3 == 0) { pTimes.addView(row); row = newRow(); }
+        }
+        if (n % 3 != 0) pTimes.addView(row);
+    }
+
+
+    /** Full-width trip card: photo with price and seats chips, title, description, meta. */
+    View tripCard(final Store.Trip t) {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout ph = photo(t.photos().get(0), 230, 24, false);
+        scrim(ph, 88, true);
+        scrim(ph, 88, false);
+        TextView priceChip = badge(cardMoney(t.price), CORAL, NAVY);
+        FrameLayout.LayoutParams pc = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
+        pc.topMargin = dp(12); pc.rightMargin = dp(12); pc.leftMargin = dp(12);
+        ph.addView(priceChip, pc);
+        List<Store.Departure> cardDeps = store.departures(t.id);
+        Store.Departure firstDep = cardDeps.isEmpty() ? null : cardDeps.get(0);
+        int depLeft = firstDep == null ? 0 : firstDep.seatsLeft;
+        TextView seatsChip = chip(depLeft > 0
+                ? depLeft + " " + T("seats_left") : T("no_seats"),
+                depLeft > 0 ? 0xE6C8A24A : 0xE6C0392B, depLeft > 0 ? NAVY : Color.WHITE, 12);
+        FrameLayout.LayoutParams sc = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+        sc.bottomMargin = dp(12); sc.leftMargin = dp(12); sc.rightMargin = dp(12);
+        ph.addView(seatsChip, sc);
+        c.addView(ph);
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(dp(4), dp(10), dp(4), dp(6));
+        body.addView(tv(t.title(li), 21, INK, true));
+        LinearLayout meta = new LinearLayout(this);
+        meta.setGravity(Gravity.CENTER_VERTICAL);
+        String rt = store.reviewCount(t.id) > 0
+                ? String.format(java.util.Locale.US, "\u2605 %.1f (%d)  \u00b7  ", store.avgRating(t.id), store.reviewCount(t.id)) : "";
+        meta.addView(tv(rt + Dates.fmt(firstDep == null ? t.date : firstDep.start, LN[li]) + "  \u00b7  " + T(t.durKey), 12, MUTED, false));
+        body.addView(meta, lp(4));
+        c.addView(body);
+        tap(c, new Runnable() {
+            public void run() { curTrip = t.id; screen = "trip"; render(); }
+        });
+        return c;
+    }
+
+
+    /** Explore row: one chip per trip type from the Joe Sharm site. A tap filters the groups below. */
+    void homeExplore(LinearLayout b) {
+        Store.User u = store.session();
+        final java.util.List<String> present = new java.util.ArrayList<String>();
+        for (String cat : Store.CATS)
+            for (Store.Trip t : store.trips())
+                if (tripVisible(t, u) && Store.catOf(t).equals(cat) && !present.contains(cat)) {
+                    present.add(cat);
+                    break;
+                }
+        if (present.isEmpty()) return;
+        b.addView(tv(T("home_explore"), 16, NAVY, true), lp(10));
+        java.util.List<String> chips = new java.util.ArrayList<String>();
+        chips.add("");
+        chips.addAll(present);
+        if (rtl()) java.util.Collections.reverse(chips);
+        final android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        homeCircles.clear();
+        for (final String cat : chips) {
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER_HORIZONTAL);
+            ImageView ic = new ImageView(this);
+            ic.setImageResource(catIcon(cat));
+            ic.setPadding(dp(15), dp(15), dp(15), dp(15));
+            col.addView(ic, new LinearLayout.LayoutParams(dp(56), dp(56)));
+            TextView lb = tv(cat.isEmpty() ? T("all") : T(Store.catKey(cat)), 11, INK, false);
+            lb.setGravity(Gravity.CENTER);
+            lb.setMaxLines(2);
+            LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(dp(74), ViewGroup.LayoutParams.WRAP_CONTENT);
+            ll.topMargin = dp(6);
+            col.addView(lb, ll);
+            homeCircles.put(cat, new View[]{ic, lb});
+            styleCircle(cat);
+            col.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (homeCat.equals(cat)) return;
+                    homeCat = cat;
+                    for (String k : homeCircles.keySet()) styleCircle(k);
+                    softSwap(homeListBox, new Runnable() { public void run() { fillHome(homeListBox); } });
+                }
+            });
+            row.addView(col, new LinearLayout.LayoutParams(dp(78), ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        hs.addView(row);
+        if (rtl()) hs.post(new Runnable() {
+            public void run() { hs.fullScroll(View.FOCUS_RIGHT); }
+        });
+        b.addView(hs, lp(6));
+    }
+
+    void homeHeader(LinearLayout b) {
+        Store.User u = store.session();
+        boolean guest = isGuest();
+        String nm = u == null ? "" : friendlyName(u.name);
+        if (nm.isEmpty() && u != null) nm = friendlyName(u.email);
+        String first = guest || nm.isEmpty() ? T("guest_name") : nm.split("\\s+")[0];
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView av = tv(guest || nm.isEmpty() ? "J" : nm.substring(0, 1).toUpperCase(loc()), 18, Color.WHITE, true);
+        av.setGravity(Gravity.CENTER);
+        GradientDrawable ag = new GradientDrawable();
+        ag.setShape(GradientDrawable.OVAL);
+        ag.setColors(new int[]{TEAL, NAVY});
+        av.setBackground(ag);
+        LinearLayout txt = new LinearLayout(this);
+        txt.setOrientation(LinearLayout.VERTICAL);
+        txt.setPadding(dp(12), 0, dp(12), 0);
+        TextView hi = tv(String.format(T("home_hi"), first), 18, NAVY, true);
+        hi.setSingleLine(true);
+        hi.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        TextView sub = tv(T("home_where"), 12, MUTED, false);
+        txt.addView(hi);
+        txt.addView(sub, lp(1));
+        ImageView bell = new ImageView(this);
+        bell.setImageResource(R.drawable.ic_bell);
+        bell.setColorFilter(NAVY);
+        bell.setPadding(dp(11), dp(11), dp(11), dp(11));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setShape(GradientDrawable.OVAL);
+        bg.setColor(Color.WHITE);
+        bell.setBackground(bg);
+        bell.setElevation(dp(2));
+        bell.setContentDescription(T("a11y_notifications"));
+        bell.setOnClickListener(v -> { if (isGuest()) promptSignIn(); else { tab = 2; render(); } });
+        txt.setPadding(0, 0, dp(12), 0);
+        ImageView srch = new ImageView(this);
+        srch.setImageResource(R.drawable.ic_search);
+        srch.setColorFilter(NAVY);
+        srch.setPadding(dp(11), dp(11), dp(11), dp(11));
+        srch.setContentDescription(T("a11y_search"));
+        srch.setOnClickListener(v -> { homeSearchOpen = !homeSearchOpen; render(); });
+        bell.setBackground(null);
+        bell.setElevation(0);
+        row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(srch, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        row.addView(bell, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        if (rtl()) mirrorRow(row);
+        b.addView(row, lp(2));
+    }
+
+
+    void homeSearch(LinearLayout b) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout box = new LinearLayout(this);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        final boolean cust = customerHome();
+        if (cust) { box.setBackground(round(0xFFEFE6D2, 23)); } else { box.setBackground(glass(Color.WHITE, dp(26), 0x22C8A24A)); box.setElevation(dp(2)); }
+        box.setPadding(dp(14), 0, dp(14), 0);
+        ImageView si = new ImageView(this);
+        si.setImageResource(R.drawable.ic_search);
+        si.setColorFilter(MUTED);
+        final EditText q = new EditText(this);
+        q.setHint(cust ? L4("Search trips or islands", "Поиск поездок или островов", "Cerca gite o isole", "دور على رحلة أو جزيرة") : T("home_search"));
+        if (cust && rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        q.setHintTextColor(0xFF7C8D99);
+        q.setTextColor(INK);
+        q.setTextSize(14);
+        q.setSingleLine(true);
+        q.setTypeface(fontR());
+        q.setBackground(null);
+        q.setText(homeQuery);
+        q.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
+            public void onTextChanged(CharSequence s, int a, int c, int d) { }
+            public void afterTextChanged(android.text.Editable s) {
+                String n = s.toString();
+                if (n.equals(homeQuery)) return;
+                homeQuery = n;
+                if (homeListBox != null) fillHome(homeListBox);
+            }
+        });
+        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        ql.leftMargin = dp(8); ql.rightMargin = dp(8);
+        if (cust && rtl()) { box.addView(q, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
+        else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(q, ql); }
+        ImageView fb = new ImageView(this);
+        fb.setImageResource(R.drawable.ic_filter);
+        fb.setColorFilter(NAVY);
+        fb.setPadding(dp(11), dp(11), dp(11), dp(11));
+        fb.setBackground(round(CORAL, 16));
+        fb.setContentDescription(T("sort_t"));
+        fb.setOnClickListener(v -> sortDialog());
+        row.addView(box, new LinearLayout.LayoutParams(0, dp(46), 1f));
+        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(dp(46), dp(46));
+        fl.leftMargin = dp(10); fl.rightMargin = dp(10);
+        if (staffUi()) row.addView(fb, fl);
+        if (rtl()) mirrorRow(row);
+        b.addView(row, lp(14));
+    }
+
+
+    /** Search box, the three filter chips and the two content shortcuts at the top of Explore. */
+    void exploreTop(LinearLayout b) {
+        EditText e = new EditText(this);
+        e.setHint(T("search_trips"));
+        e.setText(exploreQuery);
+        e.setTextSize(14);
+        e.setSingleLine(true);
+        e.setTextColor(INK);
+        e.setHintTextColor(MUTED);
+        e.setBackground(round(Color.WHITE, 18));
+        e.setPadding(dp(14), dp(10), dp(14), dp(10));
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable s2) { exploreQuery = s2.toString().trim(); fillResults(); }
+            public void beforeTextChanged(CharSequence s2, int a, int c, int d) { }
+            public void onTextChanged(CharSequence s2, int a, int c, int d) { }
+        });
+        b.addView(e, lp(12));
+        Flow chips = new Flow(this, rtl(), dp(6));
+        String[] keys = {"filter_fav", "filter_cheap", "filter_soon", "near_me"};
+        String[] vals = {"fav", "cheap", "soon", "near"};
+        for (int i = 0; i < keys.length; i++) {
+            final String v = vals[i];
+            boolean on = v.equals(exploreFilter);
+            TextView c = chip(T(keys[i]), on ? 0xFFC8A24A : 0x140A1F33, NAVY, 12);
+            tap(c, new Runnable() { public void run() {
+                if ("near".equals(v)) { toggleNearMe(); return; }
+                exploreFilter = exploreFilter.equals(v) ? "" : v;
+                render();
+            } });
+            chips.addView(c);
+        }
+        b.addView(chips, lp(10));
+        LinearLayout row = new LinearLayout(this);
+        Button art = btn(T("articles"), NAVY);
+        art.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "articles"; render(); }
+        });
+        Button fq = btn(T("faq"), 0xFFC8A24A);
+        fq.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "faq"; render(); }
+        });
+        LinearLayout.LayoutParams a1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams a2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        a2.leftMargin = dp(8); a2.rightMargin = dp(8);
+        row.addView(art, a1);
+        row.addView(fq, a2);
+        b.addView(row, lp(12));
+        exploreResults = new LinearLayout(this);
+        exploreResults.setOrientation(LinearLayout.VERTICAL);
+        b.addView(exploreResults);
+        fillResults();
+    }
+
+
+    // TODO(support-unread-count): the dot is a flag, not a number; a count needs its own read.
+    void supportChat(LinearLayout b) {
+        if (store.session() == null) { b.addView(tv(T("auth_need"), 13, MUTED, false), lp(10)); return; }
+        if (supportMsgs == null) {
+            b.addView(tv(T("loading_now"), 13, MUTED, false), lp(10));
+            loadSupportNow();
+            return;
+        }
+        LinearLayout card = whiteCard(12);
+        if (supportMsgs.isEmpty()) {
+            card.addView(tv(T("support_empty"), 13, MUTED, false));
+        } else {
+            for (java.util.Map<String, Object> m : supportMsgs) {
+                String from = String.valueOf(m.get("from"));
+                String text = String.valueOf(m.get("text"));
+                boolean mine = "admin".equals(from) == adminUi();
+                TextView line = tv(text, 14, mine ? 0xFFFFFFFF : INK, false);
+                line.setPadding(dp(12), dp(9), dp(12), dp(9));
+                line.setBackground(round(mine ? TEAL : 0xFFF3ECDC, 14));
+                LinearLayout row = new LinearLayout(this);
+                row.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                row.addView(line, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                card.addView(row, lp(6));
+                Object tsRaw = m.get("ts");
+                long sentAt = tsRaw instanceof Number ? ((Number) tsRaw).longValue() : 0L;
+                if (sentAt > 0) {
+                    TextView when = tv(msgClock(sentAt), 10, MUTED, false);
+                    when.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                    card.addView(when);
+                }
+                // The admin can take a message out of a thread; the tourist only ever writes.
+                if (adminUi() && m.get("_id") != null) {
+                    final String mid = String.valueOf(m.get("_id"));
+                    TextView del = tv(T("delete"), 10, CORAL, true);
+                    del.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                    del.setPadding(0, dp(2), 0, dp(6));
+                    del.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) {
+                            new android.app.AlertDialog.Builder(TouristScreens.this)
+                                    .setMessage(T("support_delete_ask"))
+                                    .setNegativeButton(T("cancel"), null)
+                                    .setPositiveButton(T("delete"), (d2, w) ->
+                                            store.cloud.deleteSupportMessage(supportUid, mid, new CloudStore.Done<Void>() {
+                                                public void ok(Void x) { }
+                                                public void fail(Exception e) { showError(e); }
+                                            }))
+                                    .show();
+                        }
+                    });
+                    card.addView(del);
+                }
+            }
+        }
+        b.addView(card, lp(10));
+
+        final EditText input = field(T("support_hint"), false);
+        input.setSingleLine(false);
+        input.setMinLines(2);
+        b.addView(input, lp(8));
+        Button send = btn(T("support_send"), TEAL);
+        send.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String text = input.getText().toString().trim();
+                if (text.isEmpty()) { toast(T("support_hint")); return; }
+                send.setEnabled(false);
+                store.cloud.sendSupport(supportUid, text, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { input.setText(""); supportMsgs = null; render(); }
+                    public void fail(Exception e) { send.setEnabled(true); showError(e); }
+                });
+            }
+        });
+        b.addView(send, lp(10));
+
+        if (!adminUi()) {
+            TextView or = tv(T("support_or"), 12, MUTED, false);
+            or.setGravity(Gravity.CENTER);
+            b.addView(or, lp(8));
+            contactBlock(b, "support", "");
+        }
+    }
+}
