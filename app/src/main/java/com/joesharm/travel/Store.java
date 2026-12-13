@@ -22,6 +22,23 @@ public class Store {
     public Store(Context c) { sp = c.getSharedPreferences("jst_data", Context.MODE_PRIVATE); }
 
     // ---------- models ----------
+    /** Blank after trimming: what Firebase refuses, and what every form must refuse first. */
+    public static boolean blank(String s) { return s == null || s.trim().isEmpty(); }
+
+    /** Good enough to send: one @, text either side, a dot in the domain, no spaces. */
+    public static boolean looksLikeEmail(String s) {
+        String e = s == null ? "" : s.trim();
+        return e.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
+    }
+
+    /** The reason a trip cannot be saved, or "" when it can. Firebase stores anything, so the app decides. */
+    public static String tripProblem(Trip t) {
+        if (t == null) return "Enter the trip details.";
+        if (blank(t.tEn) && blank(t.tRu) && blank(t.tIt) && blank(t.tAr)) return "Give the trip a name.";
+        if (t.price < 0) return "The price cannot be negative.";
+        return "";
+    }
+
     /** A real account has an id; a guest session has none, so it owns no documents. */
     public static boolean hasAccount(User u) { return u != null && u.uid != null && !u.uid.trim().isEmpty(); }
 
