@@ -118,8 +118,28 @@ public class MainActivity extends BookingScreens {
      * state: only the tab and the focus change. An id that is not in this account's list simply shows
      * the normal list, so an admin push about someone else's booking never breaks the screen.
      */
+    /**
+     * A shared trip link (https://<host>/trip/<id>) opens the app on that trip. Nothing else in the
+     * intent is trusted: only a link to our own host with a trip id we actually have.
+     */
+    void openTripLink(android.content.Intent i) {
+        if (i == null || i.getData() == null) return;
+        android.net.Uri u = i.getData();
+        if (!"https".equals(u.getScheme()) || !Extras.WEB_HOST.equals(u.getHost())) return;
+        java.util.List<String> seg = u.getPathSegments();
+        if (seg.size() < 2 || !"trip".equals(seg.get(0))) return;
+        String id = seg.get(1);
+        if (store == null || store.trip(id) == null) { toast(T("err_trip_gone")); return; }
+        curTrip = id;
+        screen = "trip";
+        draftOpen = false;
+        android.util.Log.e("JSLife", "trip link opened id=" + id);
+    }
+
+
     void openFromNotification(android.content.Intent i) {
         if (i == null) return;
+        openTripLink(i);
         String bk = i.getStringExtra("jst_bk");
         if (bk == null || bk.trim().isEmpty()) return;
         focusBooking = bk.trim();
