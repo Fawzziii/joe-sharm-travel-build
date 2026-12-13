@@ -28,7 +28,7 @@ public class Store {
         public boolean blocked = false;
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); } catch (Exception e) {}
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
             return o;
         }
         static User from(JSONObject o) {
@@ -82,6 +82,8 @@ public class Store {
         public String guideName = "", guidePhone = "";
         /** The day's programme, one stop per line as "time|title|detail". Empty falls back to the built-in text. */
         public String plan = "";
+        // TODO(translate-plan): plan and pickups are structured (times, pipes, phone numbers) and are
+        // deliberately not machine translated; they need their own field-by-field shape first.
         /** Pickup points, one per line as "place|time". Empty means the single meeting note is used. */
         public String pickups = "";
         public List<String> customPhotos = new ArrayList<String>();
@@ -147,7 +149,7 @@ public class Store {
                 o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups); o.put("plan", plan);
                 o.put("childPrice", childPrice); o.put("seasonPercent", seasonPercent);
                 o.put("seasonFrom", seasonFrom); o.put("seasonTo", seasonTo);
-            } catch (Exception e) {}
+            } catch (Exception e) { android.util.Log.w("JSStore", "trip could not be written", e); }
             return o;
         }
         static Trip from(JSONObject o) {
@@ -248,7 +250,7 @@ public class Store {
                 JSONArray pa = new JSONArray();
                 for (Payment p : payments) pa.put(p.j());
                 o.put("payments", pa);
-            } catch (Exception e) {}
+            } catch (Exception e) { android.util.Log.w("JSStore", "booking could not be written", e); }
             return o;
         }
         static Booking from(JSONObject o) {
@@ -279,7 +281,7 @@ public class Store {
         public String opId = "";
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId); } catch (Exception e) {}
+            try { o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId); } catch (Exception e) { android.util.Log.w("JSStore", "payment could not be written", e); }
             return o;
         }
         static Payment from(JSONObject o) {
@@ -307,7 +309,7 @@ public class Store {
                 o.put("comment", comment); o.put("rating", rating); o.put("hidden", hidden); o.put("ts", ts);
                 o.put("reply", reply); o.put("replyTs", replyTs);
                 JSONArray a = new JSONArray(); for (String p : photos) a.put(p); o.put("photos", a);
-            } catch (Exception e) {}
+            } catch (Exception e) { android.util.Log.w("JSStore", "review could not be written", e); }
             return o;
         }
         static Review from(JSONObject o) {
@@ -328,7 +330,7 @@ public class Store {
         try {
             JSONArray a = new JSONArray(sp.getString("users", "[]"));
             for (int i = 0; i < a.length(); i++) out.add(User.from(a.getJSONObject(i)));
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved users could not be read", e); }
         return out;
     }
 
@@ -402,13 +404,13 @@ public class Store {
             JSONObject o = new JSONObject(sp.getString("contacts", "{}"));
             for (String r : CONTACT_ROLES) raw.put(r, o.optString(r, ""));
             raw.put("business", o.optString("business", ""));
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved contacts could not be read", e); }
         return contactsFrom(raw);
     }
     public void setContacts(Map<String, String> m) {
         JSONObject o = new JSONObject();
         try { for (String r : CONTACT_ROLES) o.put(r, m.get(r));
-            String bz = m.get("business"); o.put("business", bz == null ? "" : bz); } catch (Exception e) {}
+            String bz = m.get("business"); o.put("business", bz == null ? "" : bz); } catch (Exception e) { android.util.Log.w("JSStore", "contacts could not be written", e); }
         sp.edit().putString("contacts", o.toString()).apply();
     }
 
@@ -447,7 +449,7 @@ public class Store {
         try {
             JSONArray a = new JSONArray(sp.getString("trips", "[]"));
             for (int i = 0; i < a.length(); i++) out.add(Trip.from(a.getJSONObject(i)));
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved trips could not be read", e); }
         return out;
     }
 
@@ -533,7 +535,7 @@ public class Store {
         try {
             JSONArray a = new JSONArray(sp.getString("bookings", "[]"));
             for (int i = 0; i < a.length(); i++) out.add(Booking.from(a.getJSONObject(i)));
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved bookings could not be read", e); }
         return out;
     }
 
@@ -635,7 +637,7 @@ public class Store {
                 if (r.hidden && !includeHidden) continue;
                 out.add(r);
             }
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved list could not be read", e); }
         return out;
     }
 
@@ -646,7 +648,7 @@ public class Store {
         try {
             JSONArray a = new JSONArray(sp.getString("reviews", "[]"));
             for (int i = 0; i < a.length(); i++) out.add(Review.from(a.getJSONObject(i)));
-        } catch (Exception e) {}
+        } catch (Exception e) { android.util.Log.w("JSStore", "saved reviews could not be read", e); }
         return out;
     }
 
@@ -705,4 +707,3 @@ public class Store {
         for (Trip t : DemoData.trips(companyId)) addTrip(t);
     }
 }
-
