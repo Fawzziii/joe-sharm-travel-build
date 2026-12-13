@@ -382,7 +382,8 @@ abstract class ExtraScreens extends TouristScreens {
         pc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                 tv(cardMoneyTimes(per, lastCount), 15, NAVY, true)), lp(8));
         if (fxStale()) {
-            TextView fx = tv(fxNote(), 11, CORAL, false);
+            // 11sp gold on a white card is 2.2:1: too light to read, so it uses the text gold.
+            TextView fx = tv(fxNote(), 11, GOLDTX, false);
             fx.setGravity(ga);
             pc.addView(fx, lp(6));
         }
