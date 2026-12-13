@@ -826,4 +826,5 @@ abstract class AuthScreens extends UiHelpers {
         ScrollView sc = new ScrollView(this);
         sc.addView(f);
         sheet(sc).show();
-    }}
+    }
+}
