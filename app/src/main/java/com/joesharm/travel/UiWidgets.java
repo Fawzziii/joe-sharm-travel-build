@@ -1033,8 +1033,11 @@ abstract class UiWidgets extends UiBase {
         TextView av = tv(nm.substring(0, 1).toUpperCase(), 20, Color.WHITE, true);
         av.setGravity(Gravity.CENTER);
         av.setBackground(round(NAVY, 15));
-        row.addView(av, new LinearLayout.LayoutParams(dp(46), dp(46)));
-        if (rtl()) mirrorRow(row);
+        LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        // A gap, so the name never touches the avatar in either direction.
+        if (rtl()) avlp.leftMargin = dp(12); else avlp.rightMargin = dp(12);
+        row.addView(av, avlp);
+        // No mirror here: the avatar is the last child, which RTL puts on the right, beside the name.
         b.addView(row, lp(14));
     }
 
@@ -1411,4 +1414,4 @@ abstract class UiWidgets extends UiBase {
         });
         b.addView(hs, lp(10));
     }
-            }
+}
