@@ -660,6 +660,20 @@ abstract class AuthScreens extends UiHelpers {
     }
 
 
+    /** The support inbox card. It belongs to Manage: an admin answers messages there, not in Profile. */
+    void supportInboxCard(LinearLayout b) {
+        LinearLayout sup = whiteCard(16);
+        sup.addView(tv(T("support_chat"), 14, INK, true));
+        if (supportHasNew()) sup.addView(tv(T("support_new"), 12, GOLDTX, true), lp(4));
+        Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
+        supB.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "support"; render(); }
+        });
+        sup.addView(supB, lp(10));
+        b.addView(sup, lp(10));
+    }
+
+
     // ---------- home ----------
     void homeScreen(LinearLayout b) {
         Store.User u = store.session();
@@ -692,6 +706,7 @@ abstract class AuthScreens extends UiHelpers {
         } else if (tab == 1) {
             tabWordmark(b);
             tabTitle(b, T("manage_t"));
+            supportInboxCard(b);
             manageList(b);
             addTripButton(b);
         } else if (tab == 2) {
