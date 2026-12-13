@@ -1,0 +1,977 @@
+package com.joesharm.travel;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.view.Window;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.CalendarContract;
+import android.graphics.BitmapFactory;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Booking, confirmation, the booking sheets, reviews, the guide cash collection, publishing a trip and the QR ticket.
+ */
+abstract class BookingScreens extends ExtraScreens {
+
+    void bookingDetailSheet(final Store.Booking k) {
+        Store.User u = store.session();
+        final boolean live = "confirmed".equals(k.status);
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(18), dp(16), dp(18), dp(6));
+        f.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        // Header: trip title, then code and status chips.
+        f.addView(tv(k.title, 19, NAVY, true));
+        LinearLayout chips = new LinearLayout(this);
+        chips.setGravity(Gravity.CENTER_VERTICAL);
+        TextView code = tv(k.code, 12, Color.WHITE, true);
+        code.setBackground(round(TEAL, 12));
+        code.setPadding(dp(10), dp(4), dp(10), dp(4));
+        chips.addView(code);
+        TextView st = tv(live ? T("st_booked") : T("cancelled_tag"), 12, Color.WHITE, true);
+        st.setBackground(round(live ? GREENOK : RED, 12));
+        st.setPadding(dp(10), dp(4), dp(10), dp(4));
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
+        sl.leftMargin = dp(6); sl.rightMargin = dp(6);
+        chips.addView(st, sl);
+        if (live) {
+            TextView ps = tv(payLabel(k), 12, Color.WHITE, true);
+            ps.setBackground(round(k.fullyPaid() ? GREENOK : payColor(k), 12));
+            ps.setPadding(dp(10), dp(4), dp(10), dp(4));
+            chips.addView(ps);
+        }
+        if (rtl()) {
+            mirrorRow(chips);
+            chips.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        }
+        f.addView(chips, lp(8));
+
+        LinearLayout trip = section(f, T("sec_trip"));
+        if (!k.date.isEmpty()) kv(trip, T("date_lbl"), Dates.fmt(k.date, LN[li]), INK);
+        kv(trip, seatsWord(k.seats), String.valueOf(k.seats), INK);
+        if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
+        if (!k.pickup.isEmpty()) {
+            Button dm = btn(T("directions"), TEAL);
+            dm.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMaps(k.pickup); } });
+            trip.addView(dm, lp(6));
+        }
+        if (live && !k.date.isEmpty()) {
+            Button ac = btn(T("add_calendar"), NAVY);
+            ac.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addToCalendar(k); } });
+            trip.addView(ac, lp(6));
+        }
+
+        LinearLayout who = section(f, T("sec_tourist"));
+        kv(who, T("name_lbl"), k.name, INK);
+        if (k.ts > 0) kv(who, T("booked_at"),
+                new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date(k.ts)), INK);
+        if (!live && !k.cancelledBy.isEmpty()) {
+            String by = k.cancelledBy.equals(k.uid) ? k.name
+                    : (u != null && u.uid.equals(k.cancelledBy)) ? T("you") : k.cancelledBy;
+            kv(who, T("cancelled_by"), by, RED);
+        }
+
+        LinearLayout pay = section(f, T("sec_payment"));
+        kv(pay, T("total_lbl"), money(k.amount), INK);
+        kv(pay, T("paid_lbl"), money(k.paidTotal()), GREENOK);
+        kv(pay, T("due_lbl"), money(k.due()), k.fullyPaid() ? GREENOK : RED);
+        FrameLayout bar = new FrameLayout(this);
+        bar.setBackground(round(0x22C8A24A, 4));
+        final int pct = k.amount <= 0 ? 0 : (int) Math.min(100, k.paidTotal() * 100 / k.amount);
+        View fill = new View(this);
+        fill.setBackground(round(k.fullyPaid() ? GREENOK : TEAL, 4));
+        bar.addView(fill, new FrameLayout.LayoutParams(0, -1));
+        pay.addView(bar, lp(6));
+        bar.getLayoutParams().height = dp(8);
+        final View fillF = fill; final FrameLayout barF = bar;
+        bar.post(new Runnable() { public void run() {
+            fillF.getLayoutParams().width = barF.getWidth() * pct / 100; fillF.requestLayout(); } });
+        if (!k.payments.isEmpty()) {
+            LinearLayout log = section(f, T("pay_history"));
+            for (Store.Payment p : k.payments)
+                kv(log, Dates.ts(p.ts, LN[li]) + "  \u00b7  " + p.by, "+ " + money(p.amount), GREENOK);
+        }
+
+        android.widget.ScrollView sc = new android.widget.ScrollView(this);
+        sc.addView(f);
+        final Dialog dlg = sheet(sc);
+        if (staffUi() && live) {
+            if (!k.fullyPaid()) {
+                Button col = btn(T("collect_cash"), GREENOK);
+                col.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { dlg.dismiss(); collectSheet(k); }
+                });
+                f.addView(col, lp(10));
+            }
+            Button ep = btn(T("edit_pickup"), TEAL);
+            ep.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
+            });
+            f.addView(ep, lp(8));
+            Button cx = btnOutline(T("cancel_book"), RED);
+            cx.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
+            });
+            f.addView(cx, lp(8));
+        }
+        Button close = btn(T("close"), NAVY);
+        close.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(close, lp(8));
+        dlg.show();
+    }
+
+
+    void bookingsList(LinearLayout b) {
+        Store.User bu = store.session();
+        boolean staff = bu != null && "admin".equals(bu.role);
+        if (!bookingTripFilter.isEmpty()) {
+            Store.Trip only = store.trip(bookingTripFilter);
+            LinearLayout chipRow = new LinearLayout(this);
+            chipRow.setGravity(Gravity.CENTER_VERTICAL);
+            TextView chip = tv((only == null ? "" : only.title(li)) + "  \u00d7", 12, TEAL, true);
+            chip.setBackground(round(0x1FC8A24A, 12));
+            chip.setPadding(dp(10), dp(7), dp(10), dp(7));
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { bookingTripFilter = ""; render(); }
+            });
+            chipRow.addView(chip);
+            b.addView(chipRow, lp(10));
+        }
+        final boolean staffF = staff;
+        final LinearLayout listBox = new LinearLayout(this);
+        listBox.setOrientation(LinearLayout.VERTICAL);
+        bookingListBox = listBox;
+        if (staff) {
+            final EditText search = field(T("search_bookings"), false);
+            search.setText(bookingSearch);
+            search.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            search.addTextChangedListener(new android.text.TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b2, int c) { }
+                public void onTextChanged(CharSequence s, int a, int b2, int c) {
+                    bookingSearch = s.toString(); bookingLimit = 20;
+                    fillBookingCards(listBox, staffF);
+                }
+                public void afterTextChanged(android.text.Editable e) { }
+            });
+            b.addView(search, lp(8));
+            b.addView(payFilterChips(), lp(6));
+            Button scan = btn(T("scan_ticket"), NAVY);
+            scan.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { scanTicketSheet(); }
+            });
+            b.addView(scan, lp(10));
+        }
+        b.addView(listBox);
+        fillBookingCards(listBox, staff);
+    }
+
+
+    /** Changing the head count is a cancel plus a fresh booking: the seat counter and the rules stay as they are. */
+    void changePeople(final Store.Booking k) {
+        final int[] n = {Math.max(1, k.seats)};
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), 0);
+        f.addView(tv(T("change_people"), 17, NAVY, true));
+        TextView note = tv(T("change_people_note"), 13, MUTED, false);
+        note.setLineSpacing(0, 1.15f);
+        f.addView(note, lp(6));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView val = tv("" + n[0], 20, INK, true);
+        val.setGravity(Gravity.CENTER);
+        Button minus = btn("\u2212", MUTED);
+        minus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            n[0] = Math.max(1, n[0] - 1);
+            val.setText("" + n[0]);
+        } });
+        Button plus = btn("+", NAVY);
+        plus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            n[0] = Math.min(12, n[0] + 1);
+            val.setText("" + n[0]);
+        } });
+        row.addView(minus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(val, new LinearLayout.LayoutParams(dp(60), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(plus, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        f.addView(row, lp(12));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("cancel_and_rebook"), RED, T("keep_booking"), new Runnable() {
+            public void run() {
+                dlg.dismiss();
+                if (busy) return;
+                busy = true;
+                CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
+                    public void ok(Void x) {
+                        busy = false;
+                        toast(T("cancel_done"));
+                        Store.Trip t = store.trip(k.tripId);
+                        if (t != null) {
+                            openBooking(t);
+                            bkSeats = n[0];
+                            render();
+                        }
+                    }
+                    public void fail(Exception e) { busy = false; showError(e); }
+                };
+                store.cancel(k.id, d);
+            }
+        }, dlg));
+        dlg.show();
+    }
+
+
+    void fillBookingCards(LinearLayout b, final boolean staff) {
+        b.removeAllViews();
+        List<Store.Booking> scoped = store.bookings();
+        if (!bookingTripFilter.isEmpty()) {
+            List<Store.Booking> keep = new ArrayList<Store.Booking>();
+            for (Store.Booking b2 : scoped) if (b2.tripId.equals(bookingTripFilter)) keep.add(b2);
+            scoped = keep;
+        }
+        if (!staff) {
+            // A tourist only sees live bookings: once a booking is cancelled it leaves the list
+            // at once, which is what "cancel from the phone" has to look like.
+            List<Store.Booking> live = new ArrayList<Store.Booking>();
+            for (Store.Booking b2 : scoped) if ("confirmed".equals(b2.status)) live.add(b2);
+            scoped = live;
+        }
+        if (!staff && sp.getBoolean("reminders", true)) Reminder.sync((MainActivity) this, scoped);
+        if (scoped.isEmpty()) {
+            b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"), T("no_bookings_sub"),
+                    T("nav_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));
+            return;
+        }
+        List<Store.Booking> all = new ArrayList<Store.Booking>();
+        for (Store.Booking b2 : scoped) {
+            if (staff && isTestBooking(b2)) continue;
+            if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "")) all.add(b2);
+        }
+        if (all.isEmpty()) {
+            b.addView(tv(T("no_match"), 15, MUTED, false), lp(20));
+            return;
+        }
+        java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() { public int compare(Store.Booking x, Store.Booking y) { if (x.ts != y.ts) return x.ts > y.ts ? -1 : 1; return y.code.compareTo(x.code); } });
+        final int total = all.size();
+        int fIdx = -1;
+        for (int fi = 0; fi < total; fi++) if (all.get(fi).id.equals(focusBooking)) { fIdx = fi; break; }
+        if (fIdx >= bookingLimit) bookingLimit = fIdx + 1;
+        final int shown = Math.min(total, bookingLimit);
+        final LinearLayout host = b;
+        for (final Store.Booking k : all.subList(0, shown)) {
+            LinearLayout c = (LinearLayout) card(12);
+            String liveTitle = k.title;
+            for (Store.Trip lt : store.trips()) {
+                if (!lt.id.equals(k.tripId)) continue;
+                String ltTitle = lt.title(li);
+                if (ltTitle != null && !ltTitle.trim().isEmpty()) liveTitle = ltTitle.trim();
+                break;
+            }
+            c.addView(tv(liveTitle + "  \u00b7  " + k.code, 15, INK, true));
+            if (!staff && "confirmed".equals(k.status)) {
+                Store.Trip mt = store.trip(k.tripId);
+                if (mt != null) {
+                    List<Store.Departure> dps = store.departures(k.tripId);
+                    boolean found = false;
+                    for (Store.Departure d : dps) if (d.start != null && d.start.equals(k.date)) { found = true; break; }
+                    if (!dps.isEmpty() && !found) {
+                        TextView mv = tv(T("trip_moved"), 12, GOLDTX, true);
+                        mv.setPadding(0, dp(6), 0, dp(2));
+                        c.addView(mv);
+                    } else {
+                        for (Store.Departure d : dps) {
+                            if (d.start == null || !d.start.equals(k.date) || !d.done) continue;
+                            TextView dn = tv(T("trip_done"), 12, GREENOK, true);
+                            dn.setPadding(0, dp(6), 0, dp(2));
+                            c.addView(dn);
+                            break;
+                        }
+                    }
+                }
+            }
+            if (rtl()) {
+                TextView party = tv("\u2068" + friendlyName(k.name) + "\u2069  \u00b7  " + seatCount(k.seats), 12, MUTED, false);
+                party.setTextDirection(View.TEXT_DIRECTION_RTL);
+                party.setGravity(Gravity.RIGHT);
+                c.addView(party, lp(3));
+                String when = Dates.fmt(k.date, LN[li]);
+                int dot = when.lastIndexOf('\u00b7');
+                String day = dot < 0 ? when : when.substring(0, dot).trim();
+                String clock = dot < 0 ? "" : when.substring(dot + 1).trim();
+                if (!day.isEmpty()) addArabicBookingDateLine(c, day, 3, View.TEXT_DIRECTION_RTL);
+                if (!clock.isEmpty()) addArabicBookingDateLine(c, clock, 2, View.TEXT_DIRECTION_LTR);
+            } else {
+                c.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
+                        12, MUTED, false), lp(3));
+            }
+            if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
+            if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
+            c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
+                    "confirmed".equals(k.status) ? GREENOK : RED, true), lp(3));
+            c.addView(moneyBlock(k), lp(8));
+            if (staff) c.addView(tv(payLabel(k)
+                    + (overdue(k) ? "  \u00b7  " + T("overdue_tag") : ""), 12, payColor(k), true), lp(2));
+            if (!k.payments.isEmpty()) {
+                StringBuilder ph = new StringBuilder();
+                for (Store.Payment p : k.payments) {
+                    if (ph.length() > 0) ph.append("    ");
+                    ph.append("+").append(money(p.amount));
+                }
+                c.addView(tv(T("pay_history") + ":  " + ph, 12, MUTED, false), lp(2));
+            }
+            if (staff) c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { bookingDetailSheet(k); }
+            });
+            if (!staff && "confirmed".equals(k.status)) {
+                // The tourist cancels from here: QR and cancel side by side, the same action the
+                // dead ticketsList() used to carry, so a booking can be given up from the phone.
+                LinearLayout row = new LinearLayout(this);
+                Button qr = btn(T("show_qr"), NAVY);
+                qr.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
+                });
+                row.addView(qr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                Button cx = btnOutline(T("cancel_book"), RED);
+                cx.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { confirmCancelBooking(k, false); }
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                cp.leftMargin = dp(8);
+                row.addView(cx, cp);
+                c.addView(row, lp(8));
+                Button again = btn(T("rebook"), GREENOK);
+                again.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { rebook(k); }
+                });
+                c.addView(again, lp(8));
+                Button chg = btn(T("change_people"), MUTED);
+                chg.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { changePeople(k); }
+                });
+                c.addView(chg, lp(8));
+                Store.Trip rt = store.trip(k.tripId);
+                if (rt != null && tripEnded(k) && !reviewed(k.tripId)) {
+                    Button rv = btn(T("review_prompt"), 0xFFC8A24A);
+                    rv.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { reviewDialog(rt); }
+                    });
+                    c.addView(rv, lp(8));
+                }
+            }
+            if (staff && "confirmed".equals(k.status)) {
+                Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
+                        k.fullyPaid() ? MUTED : GREENOK);
+                if (!k.fullyPaid()) col.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { collectSheet(k); }
+                });
+                c.addView(col, lp(8));
+                Button cx = btnOutline(T("cancel_book"), RED);
+                cx.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { confirmCancelBooking(k, true); }
+                });
+                c.addView(cx, lp(8));
+            }
+            if (!focusBooking.isEmpty() && k.id.equals(focusBooking)) {
+                GradientDrawable gd = round(0xFFFFFFFF, 14);
+                gd.setStroke(dp(2), 0xFFC8A24A);
+                c.setBackground(gd);
+                final View fv = c;
+                final LinearLayout host0 = b;
+                c.post(new Runnable() { public void run() {
+                    if (svRef != null) svRef.smoothScrollTo(0, fv.getTop() + host0.getTop());
+                } });
+            }
+            b.addView(c, lp(10));
+        }
+        if (total > shown) {
+            Button more = btn(T("show_more") + " (" + (total - shown) + ")", NAVY);
+            more.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { bookingLimit += 20; fillBookingCards(host, staff); }
+            });
+            b.addView(more, lp(8));
+        }
+    }
+
+
+    /** Booking, party and money on one sheet. Confirming here is the only way a payment gets recorded. */
+    void collectSheet(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.addView(tv(k.title, 18, NAVY, true));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats), 13, INK, false), lp(4));
+        f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
+
+        LinearLayout money = new LinearLayout(this);
+        money.setOrientation(LinearLayout.VERTICAL);
+        money.setBackground(round(0xFFF3EEE2, 18));
+        money.setPadding(dp(16), dp(14), dp(16), dp(14));
+        money.addView(moneyRow(T("total_lbl"), money(k.amount), NAVY));
+        money.addView(moneyRow(T("paid_lbl"), money(k.paidTotal()), TEAL), lp(6));
+        money.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
+        f.addView(money, lp(14));
+
+        if (adminUi() && "confirmed".equals(k.status)) {
+            Button mv = btn(T("move_btn"), 0xFF2F6F8F);
+            mv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { moveDialog(k); }
+            });
+            f.addView(mv, lp(10));
+        }
+        if (overdue(k)) f.addView(tv(T("overdue_tag"), 12, RED, true), lp(8));
+        if (!k.payments.isEmpty()) {
+            f.addView(tv(T("payments_lbl"), 13, TEAL, true), lp(12));
+            java.text.SimpleDateFormat raw = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US);
+            for (Store.Payment p : k.payments) {
+                String when = p.ts > 0 ? Dates.fmt(raw.format(new java.util.Date(p.ts)), LN[li]) : "";
+                f.addView(tv(money(p.amount) + "  \u00b7  " + when + "  \u00b7  " + p.by, 12, MUTED, false), lp(4));
+            }
+        }
+
+        final Dialog dlg = sheet(f);
+        final String opId = java.util.UUID.randomUUID().toString();
+        if (k.fullyPaid()) {
+            f.addView(tv(T("paid_in_full"), 13, GREENOK, true), lp(10));
+            f.addView(dialogActions(T("close"), MUTED, new Runnable() {
+                public void run() { dlg.dismiss(); }
+            }, dlg), lp(10));
+        } else {
+            final EditText got = field(T("amount_received"), false);
+            got.setInputType(InputType.TYPE_CLASS_NUMBER);
+            got.setText("" + k.due());
+            f.addView(got, lp(10));
+            f.addView(tv(T("collect_confirm_q"), 12, MUTED, false), lp(4));
+            f.addView(dialogActions(T("confirm_collect"), GREENOK, new Runnable() {
+                public void run() {
+                    if (busy) return;
+                    long amt;
+                    try { amt = Long.parseLong(got.getText().toString().trim()); }
+                    catch (Exception e) { toast(T("over_remaining")); return; }
+                    if (amt <= 0) { toast(T("amount_received")); return; }
+                    if (amt > k.due()) { toast(T("over_remaining")); return; }
+                    if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
+                    busy = true;
+                    Store.User me = store.session();
+                    String by = me == null ? "" : me.name;
+                    if (store.cloud != null) {
+                        store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
+                            public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("payment_added")); render(); }
+                            public void fail(Exception e) { busy = false; showError(e); }
+                        });
+                    } else {
+                        Store.Payment pay = new Store.Payment();
+                        pay.amount = amt;
+                        pay.ts = System.currentTimeMillis();
+                        pay.by = by;
+                        pay.opId = opId;
+                        if (!k.hasOp(opId)) k.payments.add(pay);
+                        store.saveBooking(k);
+                        busy = false;
+                        dlg.dismiss();
+                        toast(T("payment_added"));
+                        render();
+                    }
+                }
+            }, dlg), lp(10));
+        }
+        dlg.show();
+    }
+
+
+    /** One form for adding and for editing a trip. Editing keeps every booking and its seats. */
+    void tripForm(LinearLayout b) {
+        draftOpen = true;
+        final Store.Trip editing = editTripId == null || editTripId.isEmpty() ? null : store.trip(editTripId);
+        final boolean isNew = editing == null;
+        pendingTripPhotos = editing == null ? new ArrayList<String>() : new ArrayList<String>(editing.customPhotos);
+        final String oldTitle = editing == null ? "" : editing.tEn;
+        final String oldDesc = editing == null ? "" : editing.dEn;
+
+        final EditText tEn = field(T("f_title_en"), false);
+        tEn.setText(oldTitle);
+        final EditText dEn = field(T("f_desc"), false);
+        dEn.setSingleLine(false);
+        dEn.setMinLines(3);
+        dEn.setText(oldDesc);
+        final EditText price = field(T("f_price"), false);
+        price.setInputType(InputType.TYPE_CLASS_NUMBER);
+        price.setText(editing == null ? "" : String.valueOf(editing.price));
+        final EditText seats = field(T("seats_per_dep"), false);
+        seats.setInputType(InputType.TYPE_CLASS_NUMBER);
+        seats.setText(editing == null ? "12" : String.valueOf(Math.max(1, editing.seatsTotal)));
+        final EditText hours = field(T("trip_len"), false);
+        hours.setInputType(InputType.TYPE_CLASS_NUMBER);
+        hours.setText(editing == null ? "8" : String.valueOf(Math.max(1, editing.durationMin() / 60)));
+        final EditText meet = field(T("pickup_hint"), false);
+        meet.setText(editing == null ? "" : editing.mEn);
+        final EditText guideName = field(T("f_guide"), false);
+        guideName.setText(editing == null ? "" : editing.guideName);
+        final EditText guidePhone = field(T("f_guide_phone"), false);
+        guidePhone.setInputType(InputType.TYPE_CLASS_PHONE);
+        guidePhone.setText(editing == null ? "" : editing.guidePhone);
+        final EditText planField = field(T("f_plan_hint"), false);
+        planField.setSingleLine(false);
+        planField.setMinLines(4);
+        planField.setText(editing == null ? "" : editing.plan);
+        final EditText pickups = field(T("f_pickups_hint"), false);
+        pickups.setSingleLine(false);
+        pickups.setMinLines(2);
+        pickups.setText(editing == null ? "" : editing.pickups);
+
+        final String[] cat = {editing == null ? "all-excursions" : Store.catOf(editing)};
+        final String[] mode = {editing == null ? "dates" : Sched.mode(editing)};
+        final String[] weekdays = {editing == null ? "" : editing.weekdays};
+        final String[] time = {editing == null || editing.time.isEmpty() ? "09:00" : editing.time};
+        final String[] until = {editing == null ? "" : editing.repeatUntil};
+        newSlots = new ArrayList<String>();
+        if (editing != null && "dates".equals(mode[0])) newSlots.addAll(Sched.explicit(editing));
+
+        b.addView(tv(isNew ? T("new_trip") : T("edit_trip"), 18, NAVY, true));
+        b.addView(tv(isNew ? T("f_en_only") : T("keep_bookings"), 12, MUTED, false), lp(4));
+        b.addView(tv(T("times_tz"), 12, MUTED, false), lp(4));
+        b.addView(tv(T("f_title_en"), 11, MUTED, false), lp(10));
+        b.addView(tEn, lp(4));
+        b.addView(tv(T("f_desc"), 11, MUTED, false), lp(8));
+        b.addView(dEn, lp(4));
+        final EditText childPrice = field("0", false);
+        childPrice.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (editing != null && editing.childPrice > 0) childPrice.setText(String.valueOf(editing.childPrice));
+        final EditText seasonPct = field("0", false);
+        seasonPct.setInputType(InputType.TYPE_CLASS_NUMBER);
+        if (editing != null && editing.seasonPercent > 0) seasonPct.setText(String.valueOf(editing.seasonPercent));
+        final EditText seasonFrom = field("2026-01-01", false);
+        if (editing != null) seasonFrom.setText(editing.seasonFrom);
+        final EditText seasonTo = field("2026-01-01", false);
+        if (editing != null) seasonTo.setText(editing.seasonTo);
+        LinearLayout priceRow = new LinearLayout(this);
+        priceRow.setGravity(Gravity.TOP);
+        LinearLayout col1 = new LinearLayout(this);
+        col1.setOrientation(LinearLayout.VERTICAL);
+        col1.addView(tv(T("f_price"), 11, MUTED, false));
+        col1.addView(price, lp(4));
+        LinearLayout col2 = new LinearLayout(this);
+        col2.setOrientation(LinearLayout.VERTICAL);
+        col2.addView(tv(T("seats_per_dep"), 11, MUTED, false));
+        col2.addView(seats, lp(4));
+        LinearLayout col3 = new LinearLayout(this);
+        col3.setOrientation(LinearLayout.VERTICAL);
+        col3.addView(tv(T("trip_len"), 11, MUTED, false));
+        col3.addView(hours, lp(4));
+        LinearLayout.LayoutParams cp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        cp1.rightMargin = dp(5);
+        LinearLayout.LayoutParams cp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        cp2.rightMargin = dp(5);
+        LinearLayout.LayoutParams cp3 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        priceRow.addView(col1, cp1);
+        priceRow.addView(col2, cp2);
+        priceRow.addView(col3, cp3);
+        b.addView(priceRow, lp(8));
+        String[] lbls = {T("child_price"), T("season_pct"), T("season_from"), T("season_to")};
+        EditText[] inps = {childPrice, seasonPct, seasonFrom, seasonTo};
+        for (int i = 0; i < lbls.length; i++) {
+            b.addView(tv(lbls[i], 11, MUTED, false), lp(8));
+            b.addView(inps[i], lp(4));
+        }
+        b.addView(tv(T("pickup"), 11, MUTED, false), lp(10));
+        b.addView(meet, lp(4));
+        b.addView(tv(T("f_guide"), 11, MUTED, false), lp(10));
+        b.addView(guideName, lp(4));
+        b.addView(tv(T("f_guide_phone"), 11, MUTED, false), lp(8));
+        b.addView(guidePhone, lp(4));
+        b.addView(tv(T("f_pickups"), 11, MUTED, false), lp(10));
+        b.addView(pickups, lp(4));
+
+        b.addView(tv(T("f_cat"), 11, MUTED, false), lp(10));
+        final LinearLayout catBox = new LinearLayout(this);
+        catBox.setOrientation(LinearLayout.VERTICAL);
+        b.addView(catBox, lp(4));
+        final Runnable[] catPaint = new Runnable[1];
+        catPaint[0] = new Runnable() {
+            public void run() {
+                catBox.removeAllViews();
+                LinearLayout line = null;
+                for (int i = 0; i < Store.CATS.length; i++) {
+                    if (i % 2 == 0) {
+                        line = new LinearLayout(BookingScreens.this);
+                        line.setOrientation(LinearLayout.HORIZONTAL);
+                        catBox.addView(line);
+                    }
+                    final String c = Store.CATS[i];
+                    boolean sel = cat[0].equals(c);
+                    TextView chip = tv(T(Store.catKey(c)), 12, sel ? Color.WHITE : TEAL, true);
+                    chip.setBackground(round(sel ? TEAL : 0xFFEFE8D8, 18));
+                    chip.setPadding(dp(14), dp(7), dp(14), dp(7));
+                    chip.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { cat[0] = c; catPaint[0].run(); }
+                    });
+                    LinearLayout.LayoutParams m = new LinearLayout.LayoutParams(
+                            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    m.leftMargin = dp(4); m.rightMargin = dp(4); m.topMargin = dp(4);
+                    line.addView(chip, m);
+                }
+            }
+        };
+        catPaint[0].run();
+
+        b.addView(tv(T("sched"), 14, INK, true), lp(16));
+        b.addView(tv(T("edit_sched_hint"), 11, MUTED, false), lp(4));
+        LinearLayout seg = new LinearLayout(this);
+        seg.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout schedBox = new LinearLayout(this);
+        schedBox.setOrientation(LinearLayout.VERTICAL);
+        b.addView(seg, lp(8));
+        b.addView(schedBox, lp(4));
+        paintSchedule(seg, schedBox, mode, weekdays, time, until, newSlots, seats);
+
+        b.addView(tv(T("f_plan"), 11, MUTED, false), lp(12));
+        b.addView(tv(T("f_plan_hint"), 10, MUTED, false), lp(2));
+        b.addView(planField, lp(4));
+
+        b.addView(tv(T("amen"), 14, INK, true), lp(16));
+        final List<android.widget.CheckBox> boxes = new ArrayList<android.widget.CheckBox>();
+        for (String k : AMEN) {
+            android.widget.CheckBox cb = new android.widget.CheckBox(this);
+            cb.setText(T("am_" + k));
+            cb.setTextColor(INK);
+            cb.setTag(k);
+            cb.setChecked(editing != null && ("," + editing.am + ",").contains("," + k + ","));
+            boxes.add(cb);
+            b.addView(cb, lp(0));
+        }
+
+        final TextView tripPhotoCount = tv(pendingTripPhotos.size() + "/3", 12, MUTED, false);
+        photoCount = tripPhotoCount;
+        Button pickPhotos = btn(T("trip_photos"), NAVY);
+        pickPhotos.setOnClickListener(v -> {
+            if (pendingTripPhotos.size() >= 3) { toast(T("photo_max")); return; }
+            Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+            pick.setType("image/*");
+            startActivityForResult(pick, 42);
+        });
+        b.addView(pickPhotos, lp(14));
+        b.addView(tripPhotoCount, lp(4));
+
+        final Button save = btn(isNew ? T("save") : T("save_changes"), TEAL);
+        save.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (tEn.getText().toString().trim().isEmpty() || price.getText().toString().trim().isEmpty()) {
+                    toast(T("fill_trip")); return;
+                }
+                final Store.Trip t = isNew ? new Store.Trip() : editing;
+                t.tEn = tEn.getText().toString().trim();
+                t.dEn = dEn.getText().toString().trim();
+                try { t.price = Long.parseLong(price.getText().toString().trim()); } catch (Exception e) { t.price = 0; }
+                try { t.childPrice = Long.parseLong(childPrice.getText().toString().trim()); } catch (Exception e) { t.childPrice = 0; }
+                try { t.seasonPercent = Integer.parseInt(seasonPct.getText().toString().trim()); } catch (Exception e) { t.seasonPercent = 0; }
+                if (t.seasonPercent < 0) t.seasonPercent = 0;
+                if (t.seasonPercent > 60) t.seasonPercent = 60;
+                t.seasonFrom = seasonFrom.getText().toString().trim();
+                t.seasonTo = seasonTo.getText().toString().trim();
+                try { t.seatsTotal = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception e) { t.seatsTotal = 10; }
+                try { t.durMin = Math.max(1, Integer.parseInt(hours.getText().toString().trim())) * 60; }
+                catch (Exception e) { t.durMin = 480; }
+                t.mEn = meet.getText().toString().trim();
+                t.guideName = guideName.getText().toString().trim();
+                t.guidePhone = guidePhone.getText().toString().trim();
+                t.pickups = pickups.getText().toString().trim();
+                t.plan = planField.getText().toString().trim();
+                t.cat = cat[0];
+                t.mode = mode[0];
+                t.weekdays = weekdays[0];
+                t.time = time[0];
+                t.repeatUntil = until[0];
+                if ("dates".equals(mode[0])) {
+                    StringBuilder sl = new StringBuilder();
+                    for (String x : newSlots) { if (sl.length() > 0) sl.append("|"); sl.append(x); }
+                    t.slots = sl.toString();
+                } else {
+                    t.slots = "";
+                }
+                t.date = "dates".equals(mode[0]) ? Sched.next(Sched.explicit(t)) : Sched.next(t.upcomingStarts());
+                StringBuilder am = new StringBuilder();
+                for (android.widget.CheckBox cb : boxes) if (cb.isChecked()) {
+                    if (am.length() > 0) am.append(",");
+                    am.append((String) cb.getTag());
+                }
+                t.am = am.toString();
+                if (t.price <= 0 || t.seatsTotal < 1) { toast(T("fill_trip")); return; }
+                if ("dates".equals(mode[0]) && newSlots.isEmpty()) { toast(T("trip_required")); return; }
+                if (pendingTripPhotos.isEmpty()) { toast(T("trip_required")); return; }
+                t.customPhotos = new ArrayList<String>(pendingTripPhotos);
+                t.img = "";
+                t.gallery = "";
+                t.endsAt = "";
+                if (isNew) t.companyId = store.session() == null ? "" : store.session().uid;
+                final boolean textChanged = isNew || !t.tEn.equals(oldTitle) || !t.dEn.equals(oldDesc);
+                if (busy) return;
+                busy = true;
+                save.setEnabled(false);
+                final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
+                    public void ok(Void n) {
+                        busy = false; draftOpen = false; editTripId = ""; tab = 1; screen = "home";
+                        toast(T("saved")); render();
+                    }
+                    public void fail(Exception e) { busy = false; save.setEnabled(true); showError(e); }
+                };
+                // No translation on the phone any more: the trip is saved exactly as the admin wrote
+                // it, in one language, until the server side translation lands.
+                // TODO(trip-translation): save through the worker /translate once its Firestore field
+                // `lang` is allowed by the deployed rules.
+                store.saveTrip(t, isNew, after);
+            }
+        });
+        b.addView(save, lp(14));
+    }
+
+
+    /** Rebuilds the schedule controls for the selected mode: specific dates, daily or weekdays. */
+    void paintSchedule(LinearLayout seg, LinearLayout box, final String[] mode, final String[] weekdays,
+                       final String[] time, final String[] until, final List<String> slots,
+                       final EditText seatsField) {
+        seg.removeAllViews();
+        String[] values = {"dates", "daily", "weekly"};
+        String[] keys = {"mode_dates", "mode_daily", "mode_weekly"};
+        for (int i = 0; i < 3; i++) {
+            final String value = values[i];
+            boolean on = mode[0].equals(value);
+            TextView chip = tv(T(keys[i]), 11, on ? Color.WHITE : MUTED, true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setBackground(round(on ? TEAL : 0xFFEFE8D8, 12));
+            chip.setPadding(dp(4), dp(9), dp(4), dp(9));
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    mode[0] = value;
+                    paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                }
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            cp.rightMargin = dp(3);
+            cp.leftMargin = dp(3);
+            seg.addView(chip, cp);
+        }
+        box.removeAllViews();
+        if ("weekly".equals(mode[0])) {
+            LinearLayout wd = new LinearLayout(this);
+            for (int iso = 1; iso <= 7; iso++) {
+                final int day = iso;
+                boolean on = Sched.weekdaySelected(weekdays[0], iso);
+                TextView chip = tv(WD[li][iso % 7], 10, on ? NAVY : MUTED, true);
+                chip.setGravity(Gravity.CENTER);
+                chip.setBackground(round(on ? 0x33C8A24A : 0xFFEFE8D8, 11));
+                chip.setPadding(dp(2), dp(8), dp(2), dp(8));
+                chip.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        weekdays[0] = toggleWeekday(weekdays[0], day);
+                        paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                    }
+                });
+                LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                wp.rightMargin = dp(2);
+                wp.leftMargin = dp(2);
+                wd.addView(chip, wp);
+            }
+            LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            wlp.topMargin = dp(10);
+            box.addView(wd, wlp);
+        }
+        box.addView(schedRow(T("dep_time"), Dates.time(time[0], LN[li]), new Runnable() {
+            public void run() {
+                openTimePicker(new CloudStore.Done<String>() {
+                    public void ok(String v) {
+                        time[0] = v;
+                        paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                    }
+                    public void fail(Exception e) { }
+                });
+            }
+        }), lp(8));
+        if (!"dates".equals(mode[0])) {
+            box.addView(schedRow(T("repeat_until"),
+                    until[0] == null || until[0].isEmpty() ? T("no_end") : Dates.day(until[0], LN[li]),
+                    new Runnable() {
+                        public void run() {
+                            openPicker("until", null, new CloudStore.Done<String>() {
+                                public void ok(String v) {
+                                    until[0] = v == null ? "" : (v.length() >= 10 ? v.substring(0, 10) : v);
+                                    paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                                }
+                                public void fail(Exception e) { }
+                            });
+                        }
+                    }), lp(4));
+        }
+        if ("dates".equals(mode[0])) {
+            Button addSlot = btn(T("add_date"), NAVY);
+            addSlot.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    openPicker("publish", null, new CloudStore.Done<String>() {
+                        public void ok(String picked) {
+                            if (!newSlots.contains(picked)) newSlots.add(picked);
+                            java.util.Collections.sort(newSlots);
+                            paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                        }
+                        public void fail(Exception e) { }
+                    });
+                }
+            });
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            alp.topMargin = dp(10);
+            box.addView(addSlot, alp);
+            for (final String s : new ArrayList<String>(slots)) {
+                LinearLayout row = new LinearLayout(this);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.addView(tv(Dates.fmt(s, LN[li]), 12, INK, false),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                TextView rm = tv("\u00d7", 16, RED, true);
+                rm.setPadding(dp(10), 0, dp(10), 0);
+                rm.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        newSlots.remove(s);
+                        paintSchedule(seg, box, mode, weekdays, time, until, slots, seatsField);
+                    }
+                });
+                row.addView(rm);
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rp.topMargin = dp(6);
+                box.addView(row, rp);
+            }
+        }
+        Store.Trip draft = draft(mode[0], weekdays[0], time[0], until[0], slots);
+        int total = 1;
+        try { total = Math.max(1, Integer.parseInt(seatsField.getText().toString().trim())); } catch (Exception e) { android.util.Log.w("JSTripForm", "seat count is not a number, using 1", e); }
+        List<String> starts = Sched.starts(draft, java.util.Calendar.getInstance(), Sched.HORIZON_DAYS);
+        box.addView(tv(T("upcoming_dep"), 13, INK, true), lp(16));
+        box.addView(tv(T("upcoming_note"), 11, MUTED, false), lp(2));
+        int shown = 0;
+        for (String s : starts) {
+            if (shown++ >= 4) break;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(tv(Dates.fmt(s, LN[li]), 12, INK, false),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tv(total + " " + T("seats_left"), 11, GREENOK, true));
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rp.topMargin = dp(6);
+            box.addView(row, rp);
+        }
+        if (starts.isEmpty()) box.addView(tv(T("no_departures"), 12, MUTED, false), lp(6));
+        else box.addView(tv(T("keep_dates"), 10, MUTED, false), lp(8));
+    }
+
+
+    /** Custom time sheet: hours, then quarter hours. No system dialog. */
+    void openTimePicker(final CloudStore.Done<String> cb) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(6), dp(20), dp(0));
+        f.addView(tv(T("set_time"), 17, NAVY, true));
+        final String[] sel = {"09:00"};
+        final TextView chosen = tv(Dates.time("09:00", LN[li]), 15, TEAL, true);
+        f.addView(chosen, lp(4));
+        final TextView[] hourChips = new TextView[24];
+        final TextView[] minChips = new TextView[4];
+        final String[] mins = {"00", "15", "30", "45"};
+        final Runnable[] paint = new Runnable[1];
+        paint[0] = new Runnable() {
+            public void run() {
+                String hh = sel[0].substring(0, 2), mm = sel[0].substring(3);
+                for (int i = 0; i < 24; i++) {
+                    boolean on = hh.equals(String.format(java.util.Locale.US, "%02d", i));
+                    hourChips[i].setTextColor(on ? Color.WHITE : NAVY);
+                    hourChips[i].setBackground(round(on ? TEAL : 0xFFEFE8D8, 10));
+                }
+                for (int i = 0; i < 4; i++) {
+                    boolean on = mm.equals(mins[i]);
+                    minChips[i].setTextColor(on ? Color.WHITE : NAVY);
+                    minChips[i].setBackground(round(on ? TEAL : 0xFFEFE8D8, 10));
+                }
+                chosen.setText(Dates.time(sel[0], LN[li]));
+            }
+        };
+        for (int h = 0; h < 24; h += 6) {
+            LinearLayout row = new LinearLayout(this);
+            for (int k = 0; k < 6; k++) {
+                final int hh = h + k;
+                final TextView chip = tv(String.format(java.util.Locale.US, "%02d", hh), 13, NAVY, true);
+                chip.setGravity(Gravity.CENTER);
+                chip.setPadding(dp(2), dp(10), dp(2), dp(10));
+                hourChips[hh] = chip;
+                chip.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        sel[0] = String.format(java.util.Locale.US, "%02d", hh) + ":" + sel[0].substring(3);
+                        paint[0].run();
+                    }
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                cp.rightMargin = dp(3);
+                cp.leftMargin = dp(3);
+                row.addView(chip, cp);
+            }
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rp.topMargin = dp(6);
+            f.addView(row, rp);
+        }
+        LinearLayout mrow = new LinearLayout(this);
+        for (int i = 0; i < 4; i++) {
+            final String mm = mins[i];
+            final TextView chip = tv(mm, 13, NAVY, true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(2), dp(10), dp(2), dp(10));
+            minChips[i] = chip;
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    sel[0] = sel[0].substring(0, 3) + mm;
+                    paint[0].run();
+                }
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            cp.rightMargin = dp(3);
+            cp.leftMargin = dp(3);
+            mrow.addView(chip, cp);
+        }
+        LinearLayout.LayoutParams mrp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mrp.topMargin = dp(10);
+        f.addView(mrow, mrp);
+        ScrollView sc = new ScrollView(this);
+        sc.addView(f);
+        final Dialog dlg = sheet(sc);
+        f.addView(dialogActions(T("save"), TEAL, new Runnable() {
+            public void run() { dlg.dismiss(); cb.ok(sel[0]); }
+        }, dlg));
+        paint[0].run();
+        dlg.show();
+    }
+                             }
