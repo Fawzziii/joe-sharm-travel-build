@@ -11,7 +11,8 @@ import android.net.Uri;
 import android.os.Build;
 
 /**
- * Local notifications. There is no server push on the free plan: these fire on the
+ * Local notifications: these fire on the phone while the app is running. Closed-app push is
+ * sent by the Cloudflare worker jsv-notifier and arrives through PushService, not here. These
  * device from the app's own Firestore listeners, so they arrive while the app is
  * installed and the listener is live, with no paid service.
  *
