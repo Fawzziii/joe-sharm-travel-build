@@ -782,17 +782,32 @@ final class CloudStore {
         m.put("amount",amount);
         db.collection("activity").add(m);
     }
-    /** The support thread of one account, oldest first. A user reads their own; an admin reads any. */
-    void loadSupport(String uid,final Done<List<Map<String,Object>>> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+    /**
+     * The support thread of one account, oldest first, live. A user reads their own thread; an
+     * admin reads any. The caller owns the returned listener and must remove it when the screen
+     * goes away, or it keeps firing on a dead activity.
+     */
+    ListenerRegistration watchSupport(String uid,final Done<List<Map<String,Object>>> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
         String who=(uid==null||uid.trim().isEmpty())?me.uid:uid.trim();
-        db.collection("support").document(who).collection("messages")
-          .orderBy("ts",Query.Direction.ASCENDING).limit(200).get(Source.SERVER)
-          .addOnSuccessListener(qs->{
+        return db.collection("support").document(who).collection("messages")
+          .orderBy("ts",Query.Direction.ASCENDING).limit(200)
+          .addSnapshotListener((qs,e)->{
+              if(e!=null){done.fail(e);return;}
               List<Map<String,Object>> out=new ArrayList<>();
-              for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
+              if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()) out.add(d.getData()==null?new HashMap<String,Object>():d.getData());
               done.ok(out);
-          }).addOnFailureListener(done::fail);
+          });
+    }
+
+    /** The stamp of the last admin reply on this account's thread: what the "new reply" dot reads. */
+    ListenerRegistration watchSupportHead(final Done<Long> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return null;}
+        return db.collection("support").document(me.uid).addSnapshotListener((d,e)->{
+            if(e!=null){done.fail(e);return;}
+            Long ts=d==null?null:d.getLong("adminTs");
+            done.ok(ts==null?0L:ts);
+        });
     }
     /** Writes one message into a thread. The rules allow the owner and an admin, nothing else. */
     void sendSupport(String uid,String text,final Done<Void> done){
@@ -820,18 +835,19 @@ final class CloudStore {
               }
           }).addOnFailureListener(done::fail);
     }
-    /** Admin: the accounts that have written to support, newest thread first. */
-    void loadSupportThreads(final Done<List<Map<String,Object>>> done){
-        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        db.collection("support").get(Source.SERVER).addOnSuccessListener(qs->{
+    /** Admin: the accounts that have written to support, live. Caller removes the listener. */
+    ListenerRegistration watchSupportThreads(final Done<List<Map<String,Object>>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("support").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
             List<Map<String,Object>> out=new ArrayList<>();
-            for(DocumentSnapshot d:qs.getDocuments()){
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments()){
                 Map<String,Object> m=new HashMap<>();
                 m.put("uid",d.getId());
                 out.add(m);
             }
             done.ok(out);
-        }).addOnFailureListener(done::fail);
+        });
     }
 
     /** The newest activity lines, for the admin log screen. */
@@ -960,4 +976,3 @@ final class CloudStore {
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
 }
-
