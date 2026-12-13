@@ -183,6 +183,8 @@ abstract class UiBase extends Activity {
 
 
     boolean draftOpen = false;
+    /** A guest started a booking: after signing in, reopen that booking with their choices. */
+    boolean bkReturnAfterAuth = false;
 
 
 
@@ -375,7 +377,7 @@ abstract class UiBase extends Activity {
     Flow bkTimesBox;
 
 
-    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt;
+    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt, bkPlusBtn;
 
 
 
@@ -1465,4 +1467,4 @@ abstract class UiBase extends Activity {
         });
         return r;
     }
-          }
+}
