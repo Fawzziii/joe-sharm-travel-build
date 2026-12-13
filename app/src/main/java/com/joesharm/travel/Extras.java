@@ -358,7 +358,7 @@ class Extras {
 
     // ---------- build 18 part 2: near me, compare, the guide card, referral, support ----------
 
-    /** The support chat stays off until its Firestore rules are deployed. */
+    /** On: the chat reads and writes support/{uid}/messages, live. Off falls back to WhatsApp only. */
     static final boolean SUPPORT_ON = true;
 
     static double[] destOf(Store.Trip t) {
