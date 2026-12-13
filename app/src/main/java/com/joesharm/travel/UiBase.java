@@ -1567,9 +1567,9 @@ abstract class UiBase extends Activity {
             return;
         }
         tabTitle(b, navLabel("nav_explore"));
-        addWhatsAppHelp(b);
         exploreTop(b);
         catGrid(b, false);
+        addWhatsAppHelp(b);
     }
 
 
