@@ -44,17 +44,20 @@ public class Store {
 
     public static class User {
         public String uid = "", email = "", name = "", role = "tourist", pass = "";
+        /** The number the guide calls about a booking. Empty until the tourist gives it. */
+        public String phone = "";
         /** The admin stopped this account: it can read but not book. */
         public boolean blocked = false;
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("blocked", blocked); o.put("phone", phone); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
             return o;
         }
         static User from(JSONObject o) {
             User u = new User();
             u.uid = o.optString("uid"); u.email = o.optString("email"); u.name = o.optString("name");
             u.role = o.optString("role", "tourist"); u.pass = o.optString("pass"); // offline demo only: a hash, never the password
+            u.phone = o.optString("phone");
             return u;
         }
     }
@@ -237,6 +240,8 @@ public class Store {
     public static class Booking {
         public String id = "", code = "", tripId = "", title = "", date = "", uid = "", name = "", status = "confirmed";
         public String pickup = "";
+        /** Copied from the tourist's profile at booking time so the guide can reach them. */
+        public String phone = "";
         /** Who cancelled the booking: the tourist themselves or the admin. Empty while confirmed. */
         public String cancelledBy = "";
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
@@ -274,7 +279,7 @@ public class Store {
             try {
                 o.put("id", id); o.put("code", code); o.put("tripId", tripId); o.put("title", title);
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
-                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("cancelledBy", cancelledBy);
+                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("cancelledBy", cancelledBy);
                 o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
                 o.put("refundAmount", refundAmount); o.put("refunded", refunded);
                 JSONArray pa = new JSONArray();
@@ -288,7 +293,7 @@ public class Store {
             b.id = o.optString("id"); b.code = o.optString("code"); b.tripId = o.optString("tripId");
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
-            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup");
+            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone");
             b.amount = o.optLong("amount"); b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
             b.discount = o.optLong("discount", 0);
