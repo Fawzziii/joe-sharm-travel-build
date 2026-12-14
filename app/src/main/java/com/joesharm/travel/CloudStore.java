@@ -103,7 +103,11 @@ final class CloudStore {
         if(!why.isEmpty()) { done.fail(new IllegalArgumentException(why)); return; }
         if(password.trim().length()<6) { done.fail(new IllegalArgumentException("Password must be at least 6 characters.")); return; }
         auth.createUserWithEmailAndPassword(email.trim(),password).addOnSuccessListener(r -> {
-            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail()); profile.put("phone", e164(phone));
+            Map<String,Object> profile = new HashMap<>(); profile.put("name",name.trim()); profile.put("email",r.getUser().getEmail());
+            // The number is optional here: an empty key would be rejected by the profile rules,
+            // and the phone step fills it in after the account exists.
+            String ph0 = e164(phone);
+            if (!ph0.isEmpty()) profile.put("phone", ph0);
             r.getUser().sendEmailVerification();
             db.collection("profiles").document(r.getUser().getUid()).set(profile)
                 .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
@@ -1107,4 +1111,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-                    }
+            }
