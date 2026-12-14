@@ -1,0 +1,3 @@
+release v1.20-qa2
+size: 6748056
+ea1042542cd6ff40bdfff2fc1482d3f28f6770e944e82837e818bc8611912930  /tmp/apk/app-release.apk
