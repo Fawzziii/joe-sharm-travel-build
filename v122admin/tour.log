@@ -1,0 +1,42 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the admin account #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+ foreground after sign in: com.joesharmtravel.app
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+##### STAGE B: find the admin entry #####
+MISS text among: Account
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+MISS text among: Admin
+MISS text among: Admin panel
+MISS text among: لوحة التحكم
+MISS text among: Dashboard
+MISS text among: Manage
+MISS text among: Manage trips
+##### STAGE C: capture every admin screen that is one tap away #####
+MISS text among: Guests today
+MISS text among: Guests tomorrow
+MISS text among: Collection
+MISS text among: Users
+MISS text among: Activity log
+MISS text among: Stats
+MISS text among: Support messages
+MISS text among: Trips
+MISS text among: Money
+MISS text among: Tickets
+##### STAGE D: support inbox (scroll down if needed) #####
+MISS scroll 'Support messages'
+no crash
+--- done ---
+total 2976
+-rw-r--r-- 1 runner runner 3045067 Dec 14 18:01 lc.txt
