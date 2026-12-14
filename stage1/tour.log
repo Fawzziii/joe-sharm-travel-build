@@ -1,0 +1,262 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+362020197707ec0d
+##### helpers v3 #####
+##### STAGE 1a: first launch, guest, home, explore #####
+ == s1-00-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml s1-00-welcome
+shot s1-00-welcome
+tap 'Continue as guest' at [360 1138]
+ == s1-01-tour
+ ON SCREEN: Skip | Find your trip | Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates. | Next
+saved xml s1-01-tour
+shot s1-01-tour
+skip tour at [614 146]
+ == s1-02-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml s1-02-home
+shot s1-02-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,856 || [-T] Half day  ·  38 USD  @186,825 || [-T] Most popular  @360,934 || [-T] Bedouin dinner with camel ride  @334,1046 || [-T] ›  @634,1057 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ -- scroll home
+ == s1-03-home-scrolled
+ ON SCREEN: Bedouin dinner with camel ride | › | Top rated | See all | Tiran Island boat trip | 54 USD | Full day | Sharm El Sheikh city tour | 27 USD | Half day | Nearby trips | Home | Explore | Bookings | Account
+saved xml s1-03-home-scrolled
+shot s1-03-home-scrolled
+tap 'Explore' at [273 1226]
+ == s1-04-explore
+ ON SCREEN: Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical & city tours | 1 trip | Adventure trips | Home | Bookings | Account
+saved xml s1-04-explore
+shot s1-04-explore
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Explore  @360,201 || [C]   @360,322 || [CT] Search trips  @360,322 || [CT] Favourites  @111,436 || [CT] Cheapest  @282,436 || [CT] Soonest  @437,436 || [CT] Near me  @589,436 || [CT] Egypt guide  @186,565 || [CT] Questions  @518,565 || [C]   @188,841 || [-T] Historical & city tours  @188,885 || [-T] 1 trip  @188,978 || [C]   @532,807 || [-T] Adventure trips  @532,851 || [-T] 1 trip  @532,910 || [C]   @188,1093 || [C]   @532,1093 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ -- explore scrolled
+ == s1-05-explore-scrolled
+ ON SCREEN: Safari excursions | 2 trips | Sea excursions | 4 trips | Spa & Turkish bath | 0 trips | Activities | WhatsApp us | Home | Explore | Bookings | Account
+saved xml s1-05-explore-scrolled
+shot s1-05-explore-scrolled
+##### STAGE 1b: search with and without results #####
+MISS text among: Search
+MISS field 0
+ == s1-06-search-tiran
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-06-search-tiran
+shot s1-06-search-tiran
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS field 0
+ == s1-07-search-none
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-07-search-none
+shot s1-07-search-none
+##### STAGE 1c: filters #####
+MISS text among: Home
+MISS text among: Favourites
+ == s1-08-filter-fav
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-08-filter-fav
+shot s1-08-filter-fav
+MISS text among: Favourites
+MISS text among: 4 stars
+ == s1-09-filter-stars
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-09-filter-stars
+shot s1-09-filter-stars
+MISS text among: 4 stars
+MISS text among: Any price price
+ == s1-10-filter-price
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-10-filter-price
+shot s1-10-filter-price
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+no crash
+##### STAGE 1d: trip card and trip page #####
+MISS text among: Home
+MISS text among: Bedouin Most popular trip
+ == s1-11-trip-top
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-11-trip-top
+shot s1-11-trip-top
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+ == s1-12-trip-scroll-1
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-1
+shot s1-12-trip-scroll-1
+ == s1-12-trip-scroll-2
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-2
+shot s1-12-trip-scroll-2
+ == s1-12-trip-scroll-3
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-3
+shot s1-12-trip-scroll-3
+ == s1-12-trip-scroll-4
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-4
+shot s1-12-trip-scroll-4
+ == s1-12-trip-scroll-5
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-5
+shot s1-12-trip-scroll-5
+ == s1-12-trip-scroll-6
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml s1-12-trip-scroll-6
+shot s1-12-trip-scroll-6
+ NODES: [CT] Calendar Calendar @96,427 || [CT] Camera Camera @228,427 || [CT] Chrome Chrome @360,427 || [CT] Clock Clock @492,427 || [CT] Contacts Contacts @624,427 || [CT] Drive Drive @96,657 || [CT] Files Files @228,657 || [CT] Gmail Gmail @360,657 || [CT] Google Google @492,657 || [CT] Joe Sharm Travel Joe Sharm Travel @624,657 || [CT] Maps Maps @96,887 || [CT] Messages Messages @228,887 || [CT] Phone Phone @360,887 || [CT] Photos Photos @492,887 || [CT] Settings Settings @624,887 || [CT] TMoble TMoble @96,1117 || [CT] YouTube YouTube @228,1117 || [CT] YT Music YT Music @360,1117 || [CT] Settings Settings @96,177 || [CT] Photos Photos @228,177 || [CT] Clock Clock @360,177 || [CT] Gmail Gmail @492,177 || [CT] YouTube YouTube @624,177 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+##### STAGE 1e: FAQ, articles, legal #####
+MISS text among: Explore
+MISS text among: FAQ Frequently
+ == s1-13-faq
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-13-faq
+shot s1-13-faq
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS text among: Articles
+ == s1-14-articles
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-14-articles
+shot s1-14-articles
+MISS text among: Account
+ == s1-15-account-guest
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s1-15-account-guest
+shot s1-15-account-guest
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS text among: Privacy
+MISS text among: Terms
+MISS text among: Conditions
+no crash
+--- done ---
+total 17000
+-rw-r--r-- 1 runner runner 8610703 Dec 14 13:20 lc.txt
+-rw-r--r-- 1 runner runner   66822 Dec 14 13:15 s1-00-welcome.png
+-rw-r--r-- 1 runner runner    6847 Dec 14 13:15 s1-00-welcome.xml
+-rw-r--r-- 1 runner runner  226711 Dec 14 13:15 s1-01-tour.png
+-rw-r--r-- 1 runner runner    7790 Dec 14 13:15 s1-01-tour.xml
+-rw-r--r-- 1 runner runner  342856 Dec 14 13:15 s1-02-home.png
+-rw-r--r-- 1 runner runner   17214 Dec 14 13:15 s1-02-home.xml
+-rw-r--r-- 1 runner runner  451883 Dec 14 13:16 s1-03-home-scrolled.png
+-rw-r--r-- 1 runner runner   20784 Dec 14 13:16 s1-03-home-scrolled.xml
+-rw-r--r-- 1 runner runner   85041 Dec 14 13:16 s1-04-explore.png
+-rw-r--r-- 1 runner runner   15819 Dec 14 13:16 s1-04-explore.xml
+-rw-r--r-- 1 runner runner   73230 Dec 14 13:16 s1-05-explore-scrolled.png
+-rw-r--r-- 1 runner runner   13799 Dec 14 13:16 s1-05-explore-scrolled.xml
+-rw-r--r-- 1 runner runner  701034 Dec 14 13:16 s1-06-search-tiran.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 13:16 s1-06-search-tiran.xml
+-rw-r--r-- 1 runner runner  700962 Dec 14 13:17 s1-07-search-none.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 13:17 s1-07-search-none.xml
+-rw-r--r-- 1 runner runner  697308 Dec 14 13:17 s1-08-filter-fav.png
+-rw-r--r-- 1 runner runner   11904 Dec 14 13:17 s1-08-filter-fav.xml
+-rw-r--r-- 1 runner runner  697192 Dec 14 13:17 s1-09-filter-stars.png
+-rw-r--r-- 1 runner runner   11904 Dec 14 13:17 s1-09-filter-stars.xml
+-rw-r--r-- 1 runner runner  697530 Dec 14 13:18 s1-10-filter-price.png
+-rw-r--r-- 1 runner runner   11904 Dec 14 13:18 s1-10-filter-price.xml
+-rw-r--r-- 1 runner runner  697530 Dec 14 13:18 s1-11-trip-top.png
+-rw-r--r-- 1 runner runner   11904 Dec 14 13:18 s1-11-trip-top.xml
+-rw-r--r-- 1 runner runner  165791 Dec 14 13:18 s1-12-trip-scroll-1.png
+-rw-r--r-- 1 runner runner   18212 Dec 14 13:18 s1-12-trip-scroll-1.xml
+-rw-r--r-- 1 runner runner  140050 Dec 14 13:18 s1-12-trip-scroll-2.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 13:18 s1-12-trip-scroll-2.xml
+-rw-r--r-- 1 runner runner  140050 Dec 14 13:18 s1-12-trip-scroll-3.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 13:18 s1-12-trip-scroll-3.xml
+-rw-r--r-- 1 runner runner  140052 Dec 14 13:19 s1-12-trip-scroll-4.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 13:19 s1-12-trip-scroll-4.xml
+-rw-r--r-- 1 runner runner  140052 Dec 14 13:19 s1-12-trip-scroll-5.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 13:19 s1-12-trip-scroll-5.xml
+-rw-r--r-- 1 runner runner  140052 Dec 14 13:19 s1-12-trip-scroll-6.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 13:19 s1-12-trip-scroll-6.xml
+-rw-r--r-- 1 runner runner  701250 Dec 14 13:19 s1-13-faq.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 13:19 s1-13-faq.xml
+-rw-r--r-- 1 runner runner  701135 Dec 14 13:19 s1-14-articles.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 13:19 s1-14-articles.xml
+-rw-r--r-- 1 runner runner  701346 Dec 14 13:20 s1-15-account-guest.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 13:20 s1-15-account-guest.xml
