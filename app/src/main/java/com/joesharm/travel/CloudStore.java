@@ -130,35 +130,46 @@ final class CloudStore {
         return "+" + d;
     }
 
-    /** Saves the tourist's number on their profile, the one field the phone step owns. */
+    /** The name to store for an account: the display name, else the part of the email before the @. */
+    static String nameFor(String displayName, String email) {
+        String nm = displayName == null ? "" : displayName.trim();
+        if (nm.isEmpty()) {
+            String em = email == null ? "" : email.trim();
+            int at = em.indexOf('@');
+            nm = at > 0 ? em.substring(0, at) : em;
+        }
+        if (nm.isEmpty()) nm = "Traveler";
+        return nm.length() > 80 ? nm.substring(0, 80) : nm;
+    }
+    /** The document a phone save writes: exactly the keys the profile rules accept, and no others. */
+    static Map<String,Object> phoneProfile(String name, String email, String phone) {
+        Map<String,Object> m = new HashMap<String,Object>();
+        m.put("name", nameFor(name, email));
+        m.put("email", email == null ? "" : email);
+        m.put("phone", phone);
+        return m;
+    }
+    /**
+     * Saves the tourist's number on their profile, the one field the phone step owns. It merges, so
+     * an account whose profile document is missing gets one created here instead of failing: an
+     * update on a document that does not exist is refused by the rules, not by the server.
+     */
     void savePhone(String phone, Done<Void> done) {
         if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
         final String v = e164(phone);
         if (v.isEmpty()) { done.fail(new IllegalArgumentException("Enter a phone number with a country code.")); return; }
         final String uid = writeUid();
-        if (uid.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
-        Map<String,Object> patch = new HashMap<String,Object>();
-        patch.put("phone", v);
-        db.collection("profiles").document(uid).update(patch)
-            .addOnSuccessListener(x -> { me.phone = v; done.ok(null); })
-            .addOnFailureListener(err -> {
-                // An account with no profile document yet cannot be updated. Create the minimal
-                // profile the rules expect instead; never overwrite an existing one.
-                String msg = err.getMessage() == null ? "" : err.getMessage();
-                if (!msg.contains("No document to update")) { done.fail(err); return; }
-                FirebaseUser u = auth.getCurrentUser();
-                if (u == null) { done.fail(err); return; }
-                Map<String,Object> fresh = new HashMap<String,Object>();
-                String nm = me.name == null || me.name.trim().isEmpty() ? "Traveler" : me.name.trim();
-                fresh.put("name", nm);
-                fresh.put("email", u.getEmail() == null ? "" : u.getEmail());
-                fresh.put("phone", v);
-                db.collection("profiles").document(uid).set(fresh)
-                    .addOnSuccessListener(x -> { me.name = nm; me.phone = v; done.ok(null); })
-                    .addOnFailureListener(done::fail);
-            });
+        final FirebaseUser fu = auth.getCurrentUser();
+        if (uid.isEmpty() || fu == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        Map<String,Object> patch = phoneProfile(me.name, fu.getEmail(), v);
+        db.collection("profiles").document(uid).set(patch, SetOptions.merge())
+            .addOnSuccessListener(x -> {
+                me.phone = v;
+                me.name = (String) patch.get("name");
+                done.ok(null);
+            })
+            .addOnFailureListener(done::fail);
     }
-
     void resetPassword(String email, Done<Void> done) {
         if(Store.blank(email)) { done.fail(new IllegalArgumentException("Enter your email.")); return; }
         if(!Store.looksLikeEmail(email)) { done.fail(new IllegalArgumentException("That email does not look right.")); return; }
@@ -179,6 +190,10 @@ final class CloudStore {
             me=user;
             cachedRole = user.role;
             fromCache = false;
+            // An account that signed in but never got a profile document (made before the app wrote
+            // one, or made from another client) gets one now, so every later write has a document
+            // the rules accept. Without it the phone step could only fail.
+            if (!p.getResult().exists()) ensureProfile(u);
             prefs.edit().putString("role", user.role).putString("uid", user.uid)
                     .putString("name", user.name).putString("email", user.email).apply();
             startListeners(); done.ok(me);
@@ -193,6 +208,15 @@ final class CloudStore {
         });
     }
 
+    /** Creates the profile document a signed-in account is missing. Fire and forget. */
+    private void ensureProfile(FirebaseUser u) {
+        if (u == null) return;
+        Map<String,Object> m = new HashMap<String,Object>();
+        m.put("name", nameFor(u.getDisplayName(), u.getEmail()));
+        m.put("email", u.getEmail() == null ? "" : u.getEmail());
+        db.collection("profiles").document(u.getUid()).set(m, SetOptions.merge())
+            .addOnFailureListener(e -> android.util.Log.e("JSProfile", "ensureProfile failed: " + e));
+    }
     /** The profile saved on this device by the last successful server read, or null when there is none. */
     private Store.User cachedUser(FirebaseUser u) {
         String role = prefs.getString("role", "");
@@ -1140,4 +1164,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-                                          }
+                                                                                                                             }
