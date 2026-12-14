@@ -269,7 +269,14 @@ abstract class TouristScreens extends AuthScreens {
         TextView out = tv(T("sign_out"), 14, RED, true);
         out.setPadding(0, dp(6), 0, dp(6));
         out.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { store.logout(); screen = "login"; render(); }
+            public void onClick(View v) {
+                store.logout();
+                // Signing out always lands on the welcome step: never a field that needs a session.
+                authMode = "welcome";
+                bkReturnAfterAuth = false;
+                screen = "login";
+                render();
+            }
         });
         c3.addView(out);
         b.addView(tourCard(), lp(10));
