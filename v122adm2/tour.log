@@ -1,0 +1,83 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the admin account #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: still on the form
+ retrying
+tap field 0 at [400 710]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 710]
+ email still empty, typing in parts
+tap field 0 at [400 710]
+ EMAIL DID NOT LAND
+MISS field 1
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 1+N2.N66 | Save
+MISS tap_row 'Sign in' (click)
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: still on the form
+MISS text among: Skip Next تخطي
+ == ad2-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 1+N2.N66 | Save
+saved xml ad2-00-home
+shot ad2-00-home
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] 1+N2.N66  @400,710 || [CT] Save  @360,852
+##### STAGE B: the account screen #####
+ NOT ON ACCOUNT - relaunching
+ == ad2-01-account-top
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 1+N2.N66 | Save
+saved xml ad2-01-account-top
+shot ad2-01-account-top
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] 1+N2.N66  @400,710 || [CT] Save  @360,852
+ == ad2-02-account-bottom
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 1+N2.N66 | Save
+saved xml ad2-02-account-bottom
+shot ad2-02-account-bottom
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] 1+N2.N66  @400,710 || [CT] Save  @360,852
+##### STAGE C: the admin entry #####
+MISS text among: Admin
+MISS text among: Admin panel
+MISS text among: لوحة التحكم
+MISS text among: Dashboard
+MISS text among: Manage
+MISS text among: Guests
+MISS text among: Support messages
+##### STAGE D: capture admin screens one tap away #####
+MISS text among: Guests today
+MISS text among: Guests tomorrow
+MISS text among: Collection
+MISS text among: Users
+MISS text among: Activity log
+MISS text among: Stats
+MISS text among: Support messages
+MISS text among: Trips
+MISS text among: Money
+MISS text among: Tickets
+MISS text among: Guests
+no crash
+--- done ---
+total 840
+-rw-r--r-- 1 runner runner  57945 Dec 14 19:48 ad2-00-home.png
+-rw-r--r-- 1 runner runner   7170 Dec 14 19:48 ad2-00-home.xml
+-rw-r--r-- 1 runner runner  57945 Dec 14 19:48 ad2-01-account-top.png
+-rw-r--r-- 1 runner runner   7170 Dec 14 19:48 ad2-01-account-top.xml
+-rw-r--r-- 1 runner runner  57996 Dec 14 19:48 ad2-02-account-bottom.png
+-rw-r--r-- 1 runner runner   7170 Dec 14 19:48 ad2-02-account-bottom.xml
+-rw-r--r-- 1 runner runner 649615 Dec 14 19:49 lc.txt
