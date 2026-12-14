@@ -1,0 +1,51 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+ VERSIONCODE OK 23
+##### STAGE A: sign in with the test account #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+ foreground after sign in: com.joesharmtravel.app
+MISS text among: Skip
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+ GATE: no phone screen after sign in
+##### STAGE B: open the Tiran trip from the home list #####
+MISS text among: Tiran Island boat trip
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+MISS tap_row 'Book now' (click)
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+-- tap a departure chip
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+-- fill the visible fields
+tap field 0 at [400 450]
+tap field 1 at [351 651]
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+tap_row 'Continue' (click) at [360 1010]
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+ ---- booking log ----
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+##### STAGE C: bookings tab and the booking detail #####
+MISS text among: Bookings
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+MISS text among: ZZTEST
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+##### STAGE D: account screen bottom and sign out #####
+MISS text among: Account
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+MISS tap_row 'Sign out' (click)
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+no crash
+--- done ---
+total 644
+-rw-r--r-- 1 runner runner 141641 Dec 14 18:00 lc-booking.txt
+-rw-r--r-- 1 runner runner 514422 Dec 14 18:02 lc.txt
