@@ -1,0 +1,86 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the admin account #####
+MISS text among: Sign in تسجيل الدخول
+ == ad-00-signin-form
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml ad-00-signin-form
+shot ad-00-signin-form
+MISS field 0
+ email empty after input text, retrying with clipboard
+MISS field 0
+ email still empty, typing in parts
+MISS field 0
+ EMAIL DID NOT LAND
+ EMAIL PROBLEM
+MISS field 1
+ form before submit:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+MISS tap_row 'Sign in' (click)
+ foreground after submit: com.google.android.apps.nexuslauncher
+ SIGN-IN: form gone, signed in
+MISS text among: Skip Next تخطي
+ == ad-01-home
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml ad-01-home
+shot ad-01-home
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+ GATE: no phone screen after sign in
+##### STAGE B: the account screen and any admin entry #####
+MISS text among: Account
+ == ad-02-account-top
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml ad-02-account-top
+shot ad-02-account-top
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+ == ad-03-account-bottom
+ ON SCREEN: zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip60 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip61 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip62 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip63 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip64 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip65 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip66 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip67 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip68 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip69 | zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBqAlwT6Ip6
+saved xml ad-03-account-bottom
+shot ad-03-account-bottom
+ NODES: [C]   @360,176 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,172 || [C]   @360,280 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,280 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,279 || [C]   @360,392 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,392 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,391 || [C]   @360,504 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,504 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,503 || [C]   @360,616 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,616 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,615 || [C]   @360,728 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,728 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,727 || [C]   @360,840 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,840 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,839 || [C]   @360,952 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,952 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,951 || [C]   @360,1064 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,1064 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,1063 || [C]   @360,1176 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @94,1176 || [-T] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq Search null @416,1175 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzadmin@gmail.comJsfSxKTnFGBq  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+tap 'Admin' at [94 172]
+ tapped admin entry: Admin
+ == ad-04-admin-entry
+ ON SCREEN: Search… | You aren't signed in | Sign in to start using Discover | Sign in | Discover | Snapshot | Search | Collections | More
+saved xml ad-04-admin-entry
+shot ad-04-admin-entry
+ NODES: [C]  Open account menu @648,104 || [C]  Search… @360,384 || [-T] Search…  @308,384 || [C]  Voice search @528,384 || [C]  Camera search @632,384 || [-T] You aren't signed in  @360,756 || [-T] Sign in to start using Discover  @360,811 || [CT] Sign in  @360,930 || [-]  Discover @91,1224 || [-T] Discover  @91,1251 || [C]  Snapshot @226,1224 || [-T] Snapshot  @226,1251 || [C]  Search @361,1224 || [-T] Search  @361,1251 || [C]  Collections Button @495,1224 || [-T] Collections  @494,1251 || [C]  More @629,1224 || [-T] More  @628,1251
+##### STAGE C: capture admin screens one tap away #####
+MISS text among: Guests today
+MISS text among: Guests tomorrow
+tap 'Collection' at [494 1251]
+ == ad-05-Collection
+ ON SCREEN: Search… | You aren't signed in | Sign in to start using Discover | Sign in | Discover | Snapshot | Search | Collections | More
+saved xml ad-05-Collection
+shot ad-05-Collection
+ ---- admin screen: Collection
+ NODES: [C]  Open account menu @648,104 || [C]  Search… @360,384 || [-T] Search…  @308,384 || [C]  Voice search @528,384 || [C]  Camera search @632,384 || [-T] You aren't signed in  @360,756 || [-T] Sign in to start using Discover  @360,811 || [CT] Sign in  @360,930 || [C]  Discover @91,1224 || [-T] Discover  @91,1251 || [C]  Snapshot @226,1224 || [-T] Snapshot  @226,1251 || [C]  Search @361,1224 || [-T] Search  @361,1251 || [-]  Collections Button @495,1224 || [-T] Collections  @494,1251 || [C]  More @629,1224 || [-T] More  @628,1251
+MISS text among: Users
+MISS text among: Activity log
+MISS text among: Stats
+MISS text among: Support messages
+MISS text among: Trips
+MISS text among: Money
+MISS text among: Tickets
+no crash
+--- done ---
+total 3376
+-rw-r--r-- 1 runner runner 701923 Dec 14 18:59 ad-00-signin-form.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 18:59 ad-00-signin-form.xml
+-rw-r--r-- 1 runner runner 701215 Dec 14 19:01 ad-01-home.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 19:01 ad-01-home.xml
+-rw-r--r-- 1 runner runner 701215 Dec 14 19:01 ad-02-account-top.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 19:01 ad-02-account-top.xml
+-rw-r--r-- 1 runner runner 115968 Dec 14 19:01 ad-03-account-bottom.png
+-rw-r--r-- 1 runner runner  22579 Dec 14 19:01 ad-03-account-bottom.xml
+-rw-r--r-- 1 runner runner  69737 Dec 14 19:01 ad-04-admin-entry.png
+-rw-r--r-- 1 runner runner  26410 Dec 14 19:01 ad-04-admin-entry.xml
+-rw-r--r-- 1 runner runner  70432 Dec 14 19:02 ad-05-Collection.png
+-rw-r--r-- 1 runner runner  26410 Dec 14 19:02 ad-05-Collection.xml
+-rw-r--r-- 1 runner runner 957453 Dec 14 19:02 lc.txt
