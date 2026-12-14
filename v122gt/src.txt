@@ -1,0 +1,4 @@
+v1.22 only
+sizes:
+/tmp/apk/v122.apk 6748056
+fe96c826b29cedfc58332435c8d8c4cca8657adcb43d1b316356a35476cec76d  /tmp/apk/v122.apk

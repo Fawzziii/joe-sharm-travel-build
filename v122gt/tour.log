@@ -1,0 +1,72 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the admin account, then the phone gate #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+ == gt-00-signin-form
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml gt-00-signin-form
+shot gt-00-signin-form
+tap_row 'Sign in' (click) at [360 817]
+ == gt-01-after-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml gt-01-after-signin
+shot gt-01-after-signin
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+ GATE: phone screen shown
+tap field 0 at [400 710]
+ field after typing:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+ == gt-02-gate-typed
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml gt-02-gate-typed
+shot gt-02-gate-typed
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,826
+tap_row 'Save' (click) at [360 826]
+ == gt-03-gate-after-save
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Enter your phone number. | Save
+saved xml gt-03-gate-after-save
+shot gt-03-gate-after-save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [-T] Enter your phone number.  @360,804 || [CT] Save  @360,856
+ ---- gate log ----
+ GATE RESULT: still on the phone screen
+##### STAGE B: what opened after the gate #####
+ == gt-04-account
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Enter your phone number. | Save
+saved xml gt-04-account
+shot gt-04-account
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [-T] Enter your phone number.  @360,804 || [CT] Save  @360,911
+ == gt-05-account-bottom
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Enter your phone number. | Save
+saved xml gt-05-account-bottom
+shot gt-05-account-bottom
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [-T] Enter your phone number.  @360,804 || [CT] Save  @360,911
+no crash
+--- done ---
+total 856
+-rw-r--r-- 1 runner runner  78954 Dec 14 20:18 gt-00-signin-form.png
+-rw-r--r-- 1 runner runner  10549 Dec 14 20:18 gt-00-signin-form.xml
+-rw-r--r-- 1 runner runner  58969 Dec 14 20:19 gt-01-after-signin.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 20:19 gt-01-after-signin.xml
+-rw-r--r-- 1 runner runner  96774 Dec 14 20:19 gt-02-gate-typed.png
+-rw-r--r-- 1 runner runner   7169 Dec 14 20:19 gt-02-gate-typed.xml
+-rw-r--r-- 1 runner runner  98383 Dec 14 20:20 gt-03-gate-after-save.png
+-rw-r--r-- 1 runner runner   7519 Dec 14 20:20 gt-03-gate-after-save.xml
+-rw-r--r-- 1 runner runner  63192 Dec 14 20:20 gt-04-account.png
+-rw-r--r-- 1 runner runner   7524 Dec 14 20:20 gt-04-account.xml
+-rw-r--r-- 1 runner runner  63129 Dec 14 20:20 gt-05-account-bottom.png
+-rw-r--r-- 1 runner runner   7524 Dec 14 20:20 gt-05-account-bottom.xml
+-rw-r--r-- 1 runner runner 104828 Dec 14 20:20 lc-gate.txt
+-rw-r--r-- 1 runner runner 238709 Dec 14 20:20 lc.txt
