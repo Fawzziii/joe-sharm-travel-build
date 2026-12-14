@@ -202,7 +202,8 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { scanTicketSheet(); }
             });
             b.addView(scan, lp(10));
-            b.addView(guestsCard(), lp(6));
+            LinearLayout guests = guestsCard();
+            if (guests != null) b.addView(guests, lp(6));
         }
         b.addView(listBox);
         fillBookingCards(listBox, staff);
@@ -252,7 +253,8 @@ abstract class BookingScreens extends ExtraScreens {
                 card.addView(guestRow(k), lp(6));
             }
         }
-        return card;
+        // No guests today and none tomorrow: the card is not drawn at all, not left blank.
+        return any ? card : null;
     }
 
     /** The time this guest is picked up, from the trip's pickup list; "" when the place is not listed. */
@@ -390,7 +392,8 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         final String[] keys = {"", "today", "tomorrow"};
-        String[] labels = {T("all"), T("today_bookings"), T("tomorrow_bookings")};
+        // The pay row already has an "All": this one says what it clears, the date.
+        String[] labels = {T("any_date"), T("today_bookings"), T("tomorrow_bookings")};
         dateChipViews.clear();
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
@@ -1165,4 +1168,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-}
+                    }
