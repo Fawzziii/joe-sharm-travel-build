@@ -18,7 +18,16 @@ public class Dates {
         else if ("it".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
         else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "EEE, d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
-        return new SimpleDateFormat(pat, loc).format(d);
+        return withYear(new SimpleDateFormat(pat, loc).format(d), d);
+    }
+
+    /** A date in another year says so: "Mon, 14 Dec 2027" is never mistaken for this year's date. */
+    static String withYear(String out, Date d) {
+        java.util.Calendar now = java.util.Calendar.getInstance();
+        java.util.Calendar then = java.util.Calendar.getInstance();
+        then.setTime(d);
+        if (then.get(java.util.Calendar.YEAR) == now.get(java.util.Calendar.YEAR)) return out;
+        return out + " " + new java.text.SimpleDateFormat("yyyy", java.util.Locale.US).format(d);
     }
 
     /** Formats a stored date-only string ("yyyy-MM-dd") without a time. */
@@ -74,4 +83,3 @@ public class Dates {
         return new SimpleDateFormat(pat, loc).format(d);
     }
 }
-
