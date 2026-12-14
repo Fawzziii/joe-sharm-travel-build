@@ -155,7 +155,25 @@ public class MainActivity extends BookingScreens {
     /** System back leaves an inner screen for Home instead of closing the app. */
     @Override
     public void onBackPressed() {
-        if (!"home".equals(screen) && !"login".equals(screen)) { go("home"); return; }
+        // The login screen carries the sign-up, forgot-password and phone steps. Back moves one step
+        // inside that flow instead of closing the app, and a booking started before sign-in comes
+        // back with its saved choices.
+        if ("login".equals(screen)) {
+            if ("phone".equals(authMode) || "signup".equals(authMode) || "forgot".equals(authMode)) {
+                if ("phone".equals(authMode) && bkReturnAfterAuth) {
+                    bkReturnAfterAuth = false;
+                    String back = sp == null ? "" : sp.getString("bk_trip", "");
+                    Store.Trip bt = back.isEmpty() ? null : store.trip(back);
+                    if (bt != null) { openBooking(bt); return; }
+                }
+                authMode = "welcome";
+                render();
+                return;
+            }
+            super.onBackPressed();
+            return;
+        }
+        if (!"home".equals(screen)) { go("home"); return; }
         super.onBackPressed();
     }
 
