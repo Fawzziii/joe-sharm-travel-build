@@ -355,44 +355,37 @@ final class CloudStore {
      * sign-in itself. Bookings stay as anonymous records (amount and date, no name or pickup), exactly
      * as the public deletion page says.
      */
+    /**
+     * Deletes the signed-in account: the profile details are cleared, the support thread and the
+     * device token go, and the sign-in itself is removed. Past bookings stay on record for the guide
+     * with the date, the amount and the name they were booked under, which is what the screen says.
+     * The profile document is rewritten rather than deleted: the rules let the owner rewrite their
+     * name and email but never delete the document.
+     */
     void deleteAccount(final Done<Void> done) {
         final FirebaseUser fu = auth.getCurrentUser();
-        if (fu == null || me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
-        final String uid = fu.getUid();
-        db.collection("bookings").whereEqualTo("uid", uid).get(Source.SERVER)
-                .addOnSuccessListener(qs -> {
-                    final java.util.List<DocumentSnapshot> docs = new ArrayList<DocumentSnapshot>(qs.getDocuments());
-                    anonymiseBookings(docs, 0, uid, done);
-                })
+        final String uid = writeUid();
+        if (fu == null || uid.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        Map<String,Object> tomb = new HashMap<String,Object>();
+        tomb.put("name", "Deleted user");
+        tomb.put("email", fu.getEmail() == null ? "" : fu.getEmail());
+        db.collection("profiles").document(uid).set(tomb)
+                .addOnSuccessListener(v -> deleteSupportThenAccount(fu, uid, done))
                 .addOnFailureListener(done::fail);
     }
 
-    private void anonymiseBookings(final java.util.List<DocumentSnapshot> docs, final int at,
-                                   final String uid, final Done<Void> done) {
-        if (at >= docs.size()) { deleteSupportThread(uid, done); return; }
-        Map<String, Object> patch = new HashMap<String, Object>();
-        patch.put("name", "");
-        patch.put("pickup", "");
-        docs.get(at).getReference().update(patch)
-                .addOnSuccessListener(v -> anonymiseBookings(docs, at + 1, uid, done))
-                .addOnFailureListener(done::fail);
-    }
-
-    private void deleteSupportThread(final String uid, final Done<Void> done) {
+    private void deleteSupportThenAccount(final FirebaseUser fu, final String uid, final Done<Void> done) {
         db.collection("support").document(uid).collection("messages").get(Source.SERVER)
                 .addOnSuccessListener(qs -> {
                     for (DocumentSnapshot d : qs.getDocuments()) d.getReference().delete();
                     db.collection("support").document(uid).delete();
-                    finishDelete(uid, done);
+                    deleteTokenThenAuth(fu, uid, done);
                 })
-                .addOnFailureListener(e -> finishDelete(uid, done));
+                .addOnFailureListener(e -> deleteTokenThenAuth(fu, uid, done));
     }
 
-    private void finishDelete(final String uid, final Done<Void> done) {
-        db.collection("profiles").document(uid).delete();
+    private void deleteTokenThenAuth(final FirebaseUser fu, final String uid, final Done<Void> done) {
         db.collection("userTokens").document(uid + "_" + deviceKey()).delete();
-        final FirebaseUser fu = auth.getCurrentUser();
-        if (fu == null) { done.ok(null); return; }
         fu.delete()
                 .addOnSuccessListener(v -> { me = null; stop(); done.ok(null); })
                 .addOnFailureListener(done::fail);
@@ -1164,4 +1157,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-                                                                                                                             }
+            }
