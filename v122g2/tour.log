@@ -1,0 +1,55 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the admin account #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+ == g2-01-gate
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml g2-01-gate
+shot g2-01-gate
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+##### STAGE B: type the number and save #####
+tap field 0 at [400 710]
+ == g2-02-typed
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 201000000001 | Save
+saved xml g2-02-typed
+shot g2-02-typed
+tap field 0 at [400 710]
+ == g2-03-typed-paste
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 201000000001 | Save
+saved xml g2-03-typed-paste
+shot g2-03-typed-paste
+tap_row 'Save' (click) at [360 826]
+ == g2-04-after-save
+ ON SCREEN: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+saved xml g2-04-after-save
+shot g2-04-after-save
+ NODES: [CT] Skip  @614,146 || [-T] Manage trips  @360,759 || [-T] Add or edit trips, photos, prices and de  @360,911 || [CT] Next  @360,1151
+ ---- gate log ----
+ GATE RESULT: phone screen gone
+no crash
+--- done ---
+total 712
+-rw-r--r-- 1 runner runner  59170 Dec 14 20:50 g2-01-gate.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 20:50 g2-01-gate.xml
+-rw-r--r-- 1 runner runner  95366 Dec 14 20:50 g2-02-typed.png
+-rw-r--r-- 1 runner runner   7169 Dec 14 20:50 g2-02-typed.xml
+-rw-r--r-- 1 runner runner  95269 Dec 14 20:50 g2-03-typed-paste.png
+-rw-r--r-- 1 runner runner   7169 Dec 14 20:50 g2-03-typed-paste.xml
+-rw-r--r-- 1 runner runner 216424 Dec 14 20:51 g2-04-after-save.png
+-rw-r--r-- 1 runner runner   7734 Dec 14 20:51 g2-04-after-save.xml
+-rw-r--r-- 1 runner runner 109385 Dec 14 20:51 lc-gate.txt
+-rw-r--r-- 1 runner runner 109511 Dec 14 20:51 lc.txt
