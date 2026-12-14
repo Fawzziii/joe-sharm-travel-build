@@ -1,0 +1,241 @@
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=36
+    versionName=1.19
+##### helpers v2 #####
+##### 1. new account without a phone number #####
+ welcome:
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+tap 'Sign Up' at [360 819]
+ signup form:
+ NODES: [-T] Joe Sharm Travel  @360,242 || [CT] Full name  @400,378 || [CT] Email  @400,520 || [CT] Password  @351,662 || [CT] Show  @603,661 || [CT] Phone number  @400,804 || [CT] Sign Up  @360,946 || [CT] G   Continue with Google  @360,1080 || [-T] Already have an account?   @312,1194 || [CT] Sign in  @529,1194 || [CT] Continue as guest  @360,1254
+saved xml t1-signup-form
+shot t1-signup-form
+ new test email: zezofawzi1+zz1201797247512@gmail.com
+tap field 0 at [400 378]
+tap field 1 at [400 520]
+tap field 2 at [351 662]
+ filled signup:
+ ON SCREEN: Joe Sharm Travel | QA OneTwenty | zezofawzi1+zz1201797247512@gmail.com | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml t1-signup-filled
+shot t1-signup-filled
+tap_row 'Sign Up' (click) at [360 946]
+ after signup:
+ ON SCREEN: Joe Sharm Travel | QA OneTwenty | zezofawzi1+zz1201797247512@gmail.com | •••••••••••••••••••• | Show | Phone number | Enter your phone number. | Sign Up | G   Continue with Google | Already have an account?  | Sign in
+ NODES: [-T] Joe Sharm Travel  @360,242 || [CT] QA OneTwenty  @400,378 || [CT] zezofawzi1+zz1201797247512@gmail.com  @400,520 || [CT] ••••••••••••••••••••  @351,662 || [CT] Show  @603,661 || [CT] Phone number  @400,804 || [-T] Enter your phone number.  @360,898 || [CT] Sign Up  @360,1005 || [CT] G   Continue with Google  @360,1139 || [-T] Already have an account?   @312,1252 || [CT] Sign in  @529,1252
+saved xml t1-after-signup
+shot t1-after-signup
+ after back:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+saved xml t1-after-back
+shot t1-after-back
+no crash
+##### 2 + 5. booking chips and bottom spacing #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email not in the field, retrying
+tap field 0 at [400 450]
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ home:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+shot t2-home
+MISS text among: Tiran trip
+ trip details:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t2-trip-top
+shot t2-trip-top
+ trip bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t5-trip-bottom
+shot t5-trip-bottom
+MISS tap_row 'Book now' (click)
+ booking screen:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+saved xml t2-booking-before
+shot t2-booking-before
+MISS tap_row 'Tomorrow' (click)
+ after Tomorrow:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t2-booking-tomorrow
+shot t2-booking-tomorrow
+MISS tap_row 'Today' (click)
+ after Today:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t2-booking-today
+shot t2-booking-today
+ booking bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t5-booking-bottom
+shot t5-booking-bottom
+no crash
+##### 4. guest reaches the booking form #####
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+ guest home:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | No trips right now. | Try another category or search. | WhatsApp us | Home | Explore | Bookings | Account
+shot t4-guest-home
+tap 'trip' at [380 393]
+ guest trip:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | No trips right now. | Try another category or search. | WhatsApp us | Home | Explore | Bookings | Account
+saved xml t4-guest-trip
+shot t4-guest-trip
+MISS tap_row 'Book now' (click)
+ guest booking:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | No trips right now. | Try another category or search. | WhatsApp us | Home | Explore | Bookings | Account
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [-T] No trips right now.  @360,907 || [-T] Try another category or search.  @360,982 || [CT] WhatsApp us  @143,1095 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+saved xml t4-guest-booking
+shot t4-guest-booking
+no crash
+##### 6 + 7. admin manage / profile / guests #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Action could not finish | Something went wrong. Try again. | Close
+ generic error dialog, retrying once
+tap_row 'Close' (click) at [360 747]
+tap_row 'Sign in' (click) at [360 817]
+ post-login retry:
+ ON SCREEN: Action could not finish | Something went wrong. Try again. | Close
+MISS text among: Manage
+ manage tab:
+ ON SCREEN: Action could not finish | Something went wrong. Try again. | Close
+saved xml t6-manage
+shot t6-manage
+ manage bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t6-manage-bottom
+shot t6-manage-bottom
+MISS text among: Profile
+ profile bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t6-profile-bottom
+shot t6-profile-bottom
+MISS text among: Home
+ admin home:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t7-home
+shot t7-home
+MISS tap_row 'Today' (click)
+ today:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] zezofawzi1+zzadmin@gmail.com  @400,450 || [CT] ••••••••••••••••••••  @351,592 || [CT] Show  @603,591 || [CT] Forgot password?  @360,696 || [CT] Sign in  @360,817 || [CT] G   Continue with Google  @360,951 || [-T] New here?   @306,1065 || [CT] Sign Up  @432,1065 || [CT] Continue as guest  @360,1148
+saved xml t7-today
+shot t7-today
+MISS tap_row 'Tomorrow' (click)
+ tomorrow:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+saved xml t7-tomorrow
+shot t7-tomorrow
+no crash
+##### 3. one ZZTEST booking and the confirmation screen #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email not in the field, retrying
+tap field 0 at [400 450]
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+MISS text among: Tiran trip
+ trip:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+MISS tap_row 'Book now' (click)
+ booking:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Enter your email. | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+saved xml t3-booking-empty
+shot t3-booking-empty
+tap field 0 at [400 450]
+tap field 1 at [351 651]
+MISS field 2
+MISS field 3
+ booking filled:
+ ON SCREEN: Joe Sharm Travel | Welcome back | ZZTEST QA | Enter your email. | ••••••••••••••••••••••••••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] ZZTEST QA  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+saved xml t3-booking-filled
+shot t3-booking-filled
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+tap_row 'Continue' (click) at [360 1010]
+ confirmation:
+ ON SCREEN: Joe Sharm Travel | Welcome back | ZZTEST QA | Enter your email. | ••••••••••••••••••••••••••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] ZZTEST QA  @400,450 || [-T] Enter your email.  @360,544 || [CT] ••••••••••••••••••••••••••••••••••••••••  @351,651 || [CT] Show  @603,650 || [CT] Forgot password?  @360,755 || [CT] Sign in  @360,876 || [CT] G   Continue with Google  @360,1010 || [-T] New here?   @306,1124 || [CT] Sign Up  @432,1124 || [CT] Continue as guest  @360,1207
+saved xml t3-confirmation
+shot t3-confirmation
+ confirmation bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | ZZTEST QA | Enter your email. | ••••••••••••••••••••••••••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml t3-confirmation-bottom
+shot t3-confirmation-bottom
+no crash
+##### 8. summary #####
+    versionCode=20 minSdk=24 targetSdk=36
+    versionName=1.19
+ FATAL count: 0
+ PERMISSION_DENIED total: 2
+ firestore permission lines: 0
+12-14 11:34:28.897  8919  8959 W Firebase-Installations:     "status": "PERMISSION_DENIED",
+12-14 11:34:28.909  8919  8958 W Firebase-Installations:     "status": "PERMISSION_DENIED",
+--- done ---
+total 5044
+-rw-r--r-- 1 runner runner 847996 Dec 14 11:37 lc-final.txt
+-rw-r--r-- 1 runner runner 847110 Dec 14 11:37 lc.txt
+-rw-r--r-- 1 runner runner 701416 Dec 14 11:26 t1-after-back.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 11:26 t1-after-back.xml
+-rw-r--r-- 1 runner runner  92905 Dec 14 11:26 t1-after-signup.png
+-rw-r--r-- 1 runner runner  13229 Dec 14 11:26 t1-after-signup.xml
+-rw-r--r-- 1 runner runner  91408 Dec 14 11:25 t1-signup-filled.png
+-rw-r--r-- 1 runner runner  13222 Dec 14 11:25 t1-signup-filled.xml
+-rw-r--r-- 1 runner runner  84716 Dec 14 11:25 t1-signup-form.png
+-rw-r--r-- 1 runner runner  13137 Dec 14 11:25 t1-signup-form.xml
+-rw-r--r-- 1 runner runner  75924 Dec 14 11:28 t2-booking-before.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:28 t2-booking-before.xml
+-rw-r--r-- 1 runner runner  75862 Dec 14 11:28 t2-booking-today.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:28 t2-booking-today.xml
+-rw-r--r-- 1 runner runner  75862 Dec 14 11:28 t2-booking-tomorrow.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:28 t2-booking-tomorrow.xml
+-rw-r--r-- 1 runner runner  75646 Dec 14 11:27 t2-home.png
+-rw-r--r-- 1 runner runner  75924 Dec 14 11:28 t2-trip-top.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:28 t2-trip-top.xml
+-rw-r--r-- 1 runner runner  76043 Dec 14 11:36 t3-booking-empty.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:36 t3-booking-empty.xml
+-rw-r--r-- 1 runner runner  77974 Dec 14 11:36 t3-booking-filled.png
+-rw-r--r-- 1 runner runner  10942 Dec 14 11:36 t3-booking-filled.xml
+-rw-r--r-- 1 runner runner  77615 Dec 14 11:37 t3-confirmation-bottom.png
+-rw-r--r-- 1 runner runner  10942 Dec 14 11:37 t3-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner  77723 Dec 14 11:37 t3-confirmation.png
+-rw-r--r-- 1 runner runner  10942 Dec 14 11:37 t3-confirmation.xml
+-rw-r--r-- 1 runner runner  75367 Dec 14 11:30 t4-guest-booking.png
+-rw-r--r-- 1 runner runner  15897 Dec 14 11:30 t4-guest-booking.xml
+-rw-r--r-- 1 runner runner  79394 Dec 14 11:29 t4-guest-home.png
+-rw-r--r-- 1 runner runner  75367 Dec 14 11:30 t4-guest-trip.png
+-rw-r--r-- 1 runner runner  15897 Dec 14 11:30 t4-guest-trip.xml
+-rw-r--r-- 1 runner runner  75961 Dec 14 11:29 t5-booking-bottom.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:29 t5-booking-bottom.xml
+-rw-r--r-- 1 runner runner  75924 Dec 14 11:28 t5-trip-bottom.png
+-rw-r--r-- 1 runner runner  10869 Dec 14 11:28 t5-trip-bottom.xml
+-rw-r--r-- 1 runner runner  78938 Dec 14 11:33 t6-manage-bottom.png
+-rw-r--r-- 1 runner runner  10549 Dec 14 11:33 t6-manage-bottom.xml
+-rw-r--r-- 1 runner runner  72822 Dec 14 11:33 t6-manage.png
+-rw-r--r-- 1 runner runner   2811 Dec 14 11:33 t6-manage.xml
+-rw-r--r-- 1 runner runner  78938 Dec 14 11:33 t6-profile-bottom.png
+-rw-r--r-- 1 runner runner  10549 Dec 14 11:33 t6-profile-bottom.xml
+-rw-r--r-- 1 runner runner  78968 Dec 14 11:33 t7-home.png
+-rw-r--r-- 1 runner runner  10549 Dec 14 11:33 t7-home.xml
+-rw-r--r-- 1 runner runner  79174 Dec 14 11:34 t7-today.png
+-rw-r--r-- 1 runner runner  10549 Dec 14 11:34 t7-today.xml
+-rw-r--r-- 1 runner runner 701363 Dec 14 11:34 t7-tomorrow.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 11:34 t7-tomorrow.xml

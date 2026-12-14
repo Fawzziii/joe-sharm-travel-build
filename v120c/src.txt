@@ -1,0 +1,3 @@
+release v1.20-qa run 49172723466 commit bc13940
+size: 6748056
+bcafbe5cc5945938ca15dac96b3f2ca0ea108eeb2c263a8f3b97a3edf28b35c2  /tmp/apk/app-release.apk
