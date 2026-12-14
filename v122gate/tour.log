@@ -1,0 +1,207 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+43112b47bf098786
+##### helpers v3 #####
+##### STAGE 0: upgrade path 1.20 -> 1.22 #####
+-- install v1.20 first
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+ == v122-00-home-on-120
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml v122-00-home-on-120
+shot v122-00-home-on-120
+-- upgrade install over the top
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+ VERSIONCODE OK 23
+ == v122-01-after-upgrade
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml v122-01-after-upgrade
+shot v122-01-after-upgrade
+ NODES: [-T] Joe Sharm Travel  @360,507 || [-T] All kinds of trips, booked in a tap  @360,604 || [CT] Sign Up  @360,819 || [CT] Continue with Google  @360,957 || [-T] Already have an account?   @312,1059 || [CT] Sign in  @529,1059 || [CT] Continue as guest  @360,1138
+##### STAGE A: sign in with the tourist test account #####
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+tap 'Account' at [621 1226]
+tap 'Sign in' at [360 409]
+MISS field 0
+MISS field 1
+ == v122-02-signin-form
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml v122-02-signin-form
+shot v122-02-signin-form
+MISS tap_row 'Sign in' (click)
+ == v122-03-after-signin
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml v122-03-after-signin
+shot v122-03-after-signin
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+##### STAGE B: phone gate with +201000000001 #####
+MISS field 0
+ typed field check:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+ == v122-04-gate-typed
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml v122-04-gate-typed
+shot v122-04-gate-typed
+MISS tap_row 'Save' (click)
+ == v122-05-gate-after-save
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml v122-05-gate-after-save
+shot v122-05-gate-after-save
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+ ---- gate log lines ----
+ GATE RESULT: phone screen gone
+ GATE LOG: no PERMISSION_DENIED
+##### STAGE C: post-gate screens #####
+ == v122-06-post-gate
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml v122-06-post-gate
+shot v122-06-post-gate
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS text among: Account
+MISS scroll 'Joe Sharm Travel ·'
+ == v122-07-account-signedin
+ ON SCREEN: +2010000000010 | +2010000000011 | +2010000000012 | +2010000000013 | +2010000000014 | +2010000000015 | +2010000000016 | +2010000000017 | +2010000000018 | +2010000000019 | +201000000001
+saved xml v122-07-account-signedin
+shot v122-07-account-signedin
+ NODES: [C]   @360,176 || [-T] +2010000000010  @94,172 || [C]   @360,280 || [-T] +2010000000011  @94,280 || [-T] +2010000000011 Search null @288,279 || [C]   @360,392 || [-T] +2010000000012  @94,392 || [-T] +2010000000012 Search null @288,391 || [C]   @360,504 || [-T] +2010000000013  @94,504 || [-T] +2010000000013 Search null @288,503 || [C]   @360,616 || [-T] +2010000000014  @94,616 || [-T] +2010000000014 Search null @288,615 || [C]   @360,728 || [-T] +2010000000015  @94,728 || [-T] +2010000000015 Search null @288,727 || [C]   @360,840 || [-T] +2010000000016  @94,840 || [-T] +2010000000016 Search null @288,839 || [C]   @360,952 || [-T] +2010000000017  @94,952 || [-T] +2010000000017 Search null @288,951 || [C]   @360,1064 || [-T] +2010000000018  @94,1064 || [-T] +2010000000018 Search null @288,1063 || [C]   @360,1176 || [-T] +2010000000019  @94,1176 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] +201000000001  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+MISS text among: My bookings حجوزاتي
+ == v122-08-my-bookings
+ ON SCREEN: +2010000000010 | +2010000000011 | +2010000000012 | +2010000000013 | +2010000000014 | +2010000000015 | +2010000000016 | +2010000000017 | +2010000000018 | +2010000000019 | +201000000001
+saved xml v122-08-my-bookings
+shot v122-08-my-bookings
+ NODES: [C]   @360,256 || [-T] +2010000000010  @94,256 || [-T] +2010000000010 Search null @288,255 || [C]   @360,368 || [-T] +2010000000011  @94,368 || [-T] +2010000000011 Search null @288,367 || [C]   @360,480 || [-T] +2010000000012  @94,480 || [-T] +2010000000012 Search null @288,479 || [C]   @360,592 || [-T] +2010000000013  @94,592 || [-T] +2010000000013 Search null @288,591 || [C]   @360,704 || [-T] +2010000000014  @94,704 || [-T] +2010000000014 Search null @288,703 || [C]   @360,816 || [-T] +2010000000015  @94,816 || [-T] +2010000000015 Search null @288,815 || [C]   @360,928 || [-T] +2010000000016  @94,928 || [-T] +2010000000016 Search null @288,927 || [C]   @360,1040 || [-T] +2010000000017  @94,1040 || [-T] +2010000000017 Search null @288,1039 || [C]   @360,1152 || [-T] +2010000000018  @94,1152 || [-T] +2010000000018 Search null @288,1151 || [C]   @360,1244 || [-T] +2010000000019  @94,1248 || [-T] +2010000000019 Search null @288,1261 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] +201000000001  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+MISS text among: Back رجوع
+ no Back label, tapping top-left
+MISS text among: Account
+MISS scroll 'Sign out'
+MISS tap_row 'Sign out' (click)
+ == v122-09-after-signout
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml v122-09-after-signout
+shot v122-09-after-signout
+ NODES: [C]  Open account menu @648,104 || [C]  Search… @360,384 || [-T] Search…  @308,384 || [C]  Voice search @528,384 || [C]  Camera search @632,384 || [-]  Discover @91,1224 || [-T] Discover  @91,1251 || [C]  Snapshot @226,1224 || [-T] Snapshot  @226,1251 || [C]  Search @361,1224 || [-T] Search  @361,1251 || [C]  Collections Button @495,1224 || [-T] Collections  @494,1251 || [C]  More @629,1224 || [-T] More  @628,1251
+no crash
+--- done ---
+total 5648
+-rw-r--r-- 1 runner runner  105466 Dec 14 17:20 lc-gate.txt
+-rw-r--r-- 1 runner runner 1476219 Dec 14 17:22 lc.txt
+-rw-r--r-- 1 runner runner  264141 Dec 14 17:16 v122-00-home-on-120.png
+-rw-r--r-- 1 runner runner   18213 Dec 14 17:16 v122-00-home-on-120.xml
+-rw-r--r-- 1 runner runner   67279 Dec 14 17:16 v122-01-after-upgrade.png
+-rw-r--r-- 1 runner runner    6847 Dec 14 17:16 v122-01-after-upgrade.xml
+-rw-r--r-- 1 runner runner  701485 Dec 14 17:18 v122-02-signin-form.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 17:18 v122-02-signin-form.xml
+-rw-r--r-- 1 runner runner  701481 Dec 14 17:19 v122-03-after-signin.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 17:19 v122-03-after-signin.xml
+-rw-r--r-- 1 runner runner  701481 Dec 14 17:19 v122-04-gate-typed.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 17:19 v122-04-gate-typed.xml
+-rw-r--r-- 1 runner runner  701713 Dec 14 17:20 v122-05-gate-after-save.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 17:20 v122-05-gate-after-save.xml
+-rw-r--r-- 1 runner runner  701713 Dec 14 17:20 v122-06-post-gate.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 17:20 v122-06-post-gate.xml
+-rw-r--r-- 1 runner runner   60468 Dec 14 17:21 v122-07-account-signedin.png
+-rw-r--r-- 1 runner runner   21879 Dec 14 17:21 v122-07-account-signedin.xml
+-rw-r--r-- 1 runner runner   64351 Dec 14 17:21 v122-08-my-bookings.png
+-rw-r--r-- 1 runner runner   22698 Dec 14 17:21 v122-08-my-bookings.xml
+-rw-r--r-- 1 runner runner   45819 Dec 14 17:22 v122-09-after-signout.png
+-rw-r--r-- 1 runner runner   23487 Dec 14 17:22 v122-09-after-signout.xml

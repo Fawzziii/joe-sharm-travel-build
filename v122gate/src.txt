@@ -1,0 +1,6 @@
+v1.20-qa2 and v1.22
+sizes:
+/tmp/apk/v120.apk 6748056
+/tmp/apk/v122.apk 6748056
+e29f15ffd24ce0057207f35dd36190df3e8d28323477fa47826adc2f10bc77ac  /tmp/apk/v120.apk
+fe96c826b29cedfc58332435c8d8c4cca8657adcb43d1b316356a35476cec76d  /tmp/apk/v122.apk
