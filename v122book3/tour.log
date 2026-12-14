@@ -1,0 +1,148 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as the tourist test account #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == b3-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml b3-00-home
+shot b3-00-home
+##### STAGE B: the trip that already has a booking (Boat trip to Ras Mohammed) #####
+found 'Boat trip to Ras Mohammed' at [532 624]
+tap 'Boat trip to Ras Mohammed and White Island' at [532 624]
+ == b3-01-trip
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Boat trip to Ras Mohammed and White Island | 59 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml b3-01-trip
+shot b3-01-trip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Boat trip to Ras Mohammed and White Isla  @360,838 || [-T] 59 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [538 1039]
+ == b3-02-booking-form
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-02-booking-form
+shot b3-02-booking-form
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ NO DEPARTURES on this trip, going back and trying Bedouin through search
+MISS text among: Search trips or islands
+MISS field 0
+ == b3-03-search
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-03-search
+shot b3-03-search
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: Bedouin dinner with camel ride
+ == b3-04-trip
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-04-trip
+shot b3-04-trip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Book now' (click)
+ == b3-05-booking-form
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-05-booking-form
+shot b3-05-booking-form
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE C: pick a departure, name it Test Instinct, confirm #####
+tap chip at [448 761]
+ == b3-06-after-chip
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-06-after-chip
+shot b3-06-after-chip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS field 0
+ == b3-07-filled
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-07-filled
+shot b3-07-filled
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Confirm' (click)
+ == b3-08-after-confirm
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-08-after-confirm
+shot b3-08-after-confirm
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == b3-10-confirmation
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Boat trip to Ras Mohammed and White Island | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 59 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml b3-10-confirmation
+shot b3-10-confirmation
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Boat trip to Ras Mohammed and White Isla  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 59 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 59 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == b3-11-confirmation-bottom
+ ON SCREEN: Total · 1 person | 59 USD | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point | Hotel name or address | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+saved xml b3-11-confirmation-bottom
+shot b3-11-confirmation-bottom
+ NODES: [-T] Total · 1 person  @291,77 || [-T] 59 USD  @595,84 || [-T] No online payment. Pay the guide in cash  @360,199 || [-T] Pickup point  @360,367 || [CT] Hotel name or address  @360,457 || [CT] Confirm booking  @360,623 || [-T] Pay cash to the guide  @360,721 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ---- booking log ----
+12-14 22:10:21.309  7696  7696 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cad86; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:23.339  7712  7712 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cad8f; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:43.386  7731  7731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cad9a; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:45.488  7749  7749 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cada1; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:47.491  7767  7767 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadab; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:49.508  7784  7784 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadb4; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:51.687  7804  7804 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadbc; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:53.716  7821  7821 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadc5; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:55.754  7840  7840 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadd0; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-14 22:10:57.975  7864  7864 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cadd8; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 1604 - 692, 1127); boundsInWindow: Rect(28, 1604 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+##### STAGE D: the booking in the bookings tab #####
+ == b3-12-bookings
+ ON SCREEN: Joe Sharm Travel | Bookings | No bookings yet. | Your booked trips will appear here. | Trips | Home | Explore | Account
+saved xml b3-12-bookings
+shot b3-12-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == b3-13-booking-detail
+ ON SCREEN: Joe Sharm Travel | Bookings | No bookings yet. | Your booked trips will appear here. | Trips | Home | Explore | Account
+saved xml b3-13-booking-detail
+shot b3-13-booking-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == b3-14-booking-detail-bottom
+ ON SCREEN: Joe Sharm Travel | Bookings | No bookings yet. | Your booked trips will appear here. | Trips | Home | Explore | Account
+saved xml b3-14-booking-detail-bottom
+shot b3-14-booking-detail-bottom
+ NODES: [-T] Joe Sharm Travel  @360,62 || [-T] Bookings  @360,155 || [-T] No bookings yet.  @360,532 || [-T] Your booked trips will appear here.  @360,607 || [CT] Trips  @360,730 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 3264
+-rw-r--r-- 1 runner runner  267565 Dec 14 22:07 b3-00-home.png
+-rw-r--r-- 1 runner runner   17195 Dec 14 22:07 b3-00-home.xml
+-rw-r--r-- 1 runner runner  493504 Dec 14 22:08 b3-01-trip.png
+-rw-r--r-- 1 runner runner   13125 Dec 14 22:08 b3-01-trip.xml
+-rw-r--r-- 1 runner runner   86455 Dec 14 22:08 b3-02-booking-form.png
+-rw-r--r-- 1 runner runner   15540 Dec 14 22:08 b3-02-booking-form.xml
+-rw-r--r-- 1 runner runner   82582 Dec 14 22:09 b3-03-search.png
+-rw-r--r-- 1 runner runner   15539 Dec 14 22:09 b3-03-search.xml
+-rw-r--r-- 1 runner runner   82582 Dec 14 22:09 b3-04-trip.png
+-rw-r--r-- 1 runner runner   15539 Dec 14 22:09 b3-04-trip.xml
+-rw-r--r-- 1 runner runner   82582 Dec 14 22:09 b3-05-booking-form.png
+-rw-r--r-- 1 runner runner   15539 Dec 14 22:09 b3-05-booking-form.xml
+-rw-r--r-- 1 runner runner   85948 Dec 14 22:10 b3-06-after-chip.png
+-rw-r--r-- 1 runner runner   15540 Dec 14 22:10 b3-06-after-chip.xml
+-rw-r--r-- 1 runner runner   85948 Dec 14 22:10 b3-07-filled.png
+-rw-r--r-- 1 runner runner   15540 Dec 14 22:10 b3-07-filled.xml
+-rw-r--r-- 1 runner runner   85921 Dec 14 22:10 b3-08-after-confirm.png
+-rw-r--r-- 1 runner runner   15540 Dec 14 22:10 b3-08-after-confirm.xml
+-rw-r--r-- 1 runner runner   85921 Dec 14 22:10 b3-10-confirmation.png
+-rw-r--r-- 1 runner runner   15540 Dec 14 22:10 b3-10-confirmation.xml
+-rw-r--r-- 1 runner runner   67623 Dec 14 22:11 b3-11-confirmation-bottom.png
+-rw-r--r-- 1 runner runner   10263 Dec 14 22:11 b3-11-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner   51090 Dec 14 22:11 b3-12-bookings.png
+-rw-r--r-- 1 runner runner    9831 Dec 14 22:11 b3-12-bookings.xml
+-rw-r--r-- 1 runner runner   51090 Dec 14 22:11 b3-13-booking-detail.png
+-rw-r--r-- 1 runner runner    9831 Dec 14 22:11 b3-13-booking-detail.xml
+-rw-r--r-- 1 runner runner   50098 Dec 14 22:11 b3-14-booking-detail-bottom.png
+-rw-r--r-- 1 runner runner    9830 Dec 14 22:11 b3-14-booking-detail-bottom.xml
+-rw-r--r-- 1 runner runner  350729 Dec 14 22:11 lc-booking.txt
+-rw-r--r-- 1 runner runner 1085267 Dec 14 22:11 lc.txt
