@@ -436,7 +436,7 @@ abstract class BookingScreens extends ExtraScreens {
         if (!staff && sp.getBoolean("reminders", true)) Reminder.sync((MainActivity) this, scoped);
         if (scoped.isEmpty()) {
             b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"), T("no_bookings_sub"),
-                    T("nav_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));
+                    T("explore_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));
             return;
         }
         List<Store.Booking> all = new ArrayList<Store.Booking>();
@@ -1165,4 +1165,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-                    }
+}
