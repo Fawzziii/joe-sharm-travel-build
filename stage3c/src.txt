@@ -1,0 +1,3 @@
+release v1.20-qa2 commit c97d7e1
+size: 6748056
+e29f15ffd24ce0057207f35dd36190df3e8d28323477fa47826adc2f10bc77ac  /tmp/apk/app-release.apk

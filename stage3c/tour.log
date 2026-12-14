@@ -1,0 +1,165 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+87dbf42a257030fa
+##### helpers v3 #####
+##### STAGE 3d: guest booking, date, form, confirm #####
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+ == s3c-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml s3c-00-home
+shot s3c-00-home
+tap first card at [360 832]
+ == s3c-01-trip
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 54 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3c-01-trip
+shot s3c-01-trip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 54 USD  @249,913 || [CT] Book now  @553,919 || [-T] 54 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [553 919]
+ == s3c-02-dates
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 54 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml s3c-02-dates
+shot s3c-02-dates
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 54 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 54 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS first card
+ == s3c-03-after-date
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 54 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml s3c-03-after-date
+shot s3c-03-after-date
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 54 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 54 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ -- form fields
+MISS field 0
+MISS field 1
+MISS field 2
+MISS field 3
+ == s3c-04-filled
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml s3c-04-filled
+shot s3c-04-filled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,832 || [-T] Full day  ·  54 USD  @183,825 || [-T] Most popular  @360,934 || [-T] Tiran Island boat trip  @334,1008 || [-T] ›  @634,1008 || [-T] Top rated  @314,1119 || [CT] See all  @646,1125 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Reserve' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Pay' (click)
+ == s3c-05-after-confirm
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml s3c-05-after-confirm
+shot s3c-05-after-confirm
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,832 || [-T] Full day  ·  54 USD  @183,825 || [-T] Most popular  @360,934 || [-T] Tiran Island boat trip  @334,1008 || [-T] ›  @634,1008 || [-T] Top rated  @314,1119 || [CT] See all  @646,1125 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ---- booking log lines ----
+ == s3c-06-bottom
+ ON SCREEN: Top rated | See all | Sharm El Sheikh city tour | 27 USD | › | Half day | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Nearby trips | Speed boat adventure | 43 USD | Super Safari | 65 USD | Home | Explore | Bookings | Account
+saved xml s3c-06-bottom
+shot s3c-06-bottom
+ NODES: [-T] Top rated  @314,88 || [CT] See all  @646,85 || [C]   @188,395 || [-T] Sharm El Sheikh city tour  @188,443 || [-T] 27 USD  @162,553 || [-T] ›  @322,553 || [-T] Half day  @188,621 || [C]   @532,395 || [-T] Boat trip to Ras Mohammed and White Isla  @532,443 || [-T] 59 USD  @506,553 || [-T] ›  @666,553 || [-T] Full day  @532,621 || [-T] Nearby trips  @314,721 || [CT] See all  @646,721 || [C]   @188,953 || [-T] Speed boat adventure  @188,1045 || [-T] 43 USD  @162,1111 || [-T] ›  @322,1103 || [C]   @532,953 || [-T] Super Safari  @532,1045 || [-T] 65 USD  @506,1111 || [-T] ›  @666,1103 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 2820
+-rw-r--r-- 1 runner runner 357909 Dec 14 16:20 lc-booking.txt
+-rw-r--r-- 1 runner runner 504844 Dec 14 16:20 lc.txt
+-rw-r--r-- 1 runner runner 264141 Dec 14 16:18 s3c-00-home.png
+-rw-r--r-- 1 runner runner  18213 Dec 14 16:18 s3c-00-home.xml
+-rw-r--r-- 1 runner runner 352562 Dec 14 16:19 s3c-01-trip.png
+-rw-r--r-- 1 runner runner  14444 Dec 14 16:19 s3c-01-trip.xml
+-rw-r--r-- 1 runner runner  81827 Dec 14 16:19 s3c-02-dates.png
+-rw-r--r-- 1 runner runner  15520 Dec 14 16:19 s3c-02-dates.xml
+-rw-r--r-- 1 runner runner  81827 Dec 14 16:19 s3c-03-after-date.png
+-rw-r--r-- 1 runner runner  15520 Dec 14 16:19 s3c-03-after-date.xml
+-rw-r--r-- 1 runner runner 264247 Dec 14 16:20 s3c-04-filled.png
+-rw-r--r-- 1 runner runner  18213 Dec 14 16:20 s3c-04-filled.xml
+-rw-r--r-- 1 runner runner 264280 Dec 14 16:20 s3c-05-after-confirm.png
+-rw-r--r-- 1 runner runner  18213 Dec 14 16:20 s3c-05-after-confirm.xml
+-rw-r--r-- 1 runner runner 563406 Dec 14 16:20 s3c-06-bottom.png
+-rw-r--r-- 1 runner runner  21814 Dec 14 16:20 s3c-06-bottom.xml
