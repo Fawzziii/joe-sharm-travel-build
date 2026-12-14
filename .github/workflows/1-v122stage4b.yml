@@ -2,7 +2,7 @@ name: "v1.22 stage4b booking retry"
 on:
   push:
     branches: [vis-run1]
-    paths: ['.github/workflows/*v122stage4bb.yml']
+    paths: ['.github/workflows/*v122stage4b.yml']
   workflow_dispatch:
 permissions:
   contents: write
