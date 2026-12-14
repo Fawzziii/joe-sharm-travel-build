@@ -132,13 +132,7 @@ jobs:
           size="$(stat -c %s "out-release/$asset")"
           echo "sha256 = $sha"
           echo "bytes = $size"
-          notes="إصدار 1.21 (versionCode 22)
-
-إصلاح: بعد تسجيل الخروج كان التطبيق يفتح على شاشة «رقم تليفونك» وهو مش مسجل دخول، فأي حفظ يفشل بـ«Sign in first.». دلوقتي الخروج بيرجع دايمًا لشاشة الترحيب/تسجيل الدخول، وأي خطوة محتاجة حساب بتوجّه لتسجيل الدخول بدل ديالوج خطأ.
-
-sha256: $sha
-bytes: $size
-commit: $GITHUB_SHA"
+          notes="Joe Sharm Travel 1.21 (versionCode 22) - after sign-out the app returns to the welcome screen, and a step that needs an account sends the user to sign in instead of an error dialog. sha256: $sha bytes: $size commit: $GITHUB_SHA"
           gh release create "$tag" "out-release/$asset" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
