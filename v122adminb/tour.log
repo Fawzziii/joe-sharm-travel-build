@@ -1,0 +1,53 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in three chunks
+tap field 0 at [400 450]
+ email landed (chunks)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: form gone, signed in
+skip tour at [614 146]
+MISS text among: Skip Next تخطي
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ GATE: no phone screen after sign in
+##### STAGE B: find the admin entry #####
+tap 'Account' at [621 1226]
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] Q  @112,400 || [-T] QA OneTwenty  @362,342 || [-T] zezofawzi1+zz1201797259903@gmail.com  @362,437 || [-T] Tourist  @598,399 || [CT] Sign out  @360,535 || [CT] Delete my account  @360,624 || [-T] Deletes your profile, your support messa  @360,758 || [-T] Language  @360,956 || [CT] EN  @104,1046 || [CT] RU  @206,1046 || [CT] IT  @307,1046 || [CT] AR  @407,1046 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ NODES: [-T] Share the code with a friend. They write  @360,107 || [CT] Share on WhatsApp  @360,243 || [C]   @360,409 || [-T] Replay app tour  @360,409 || [-T] App  @360,552 || [-T] Joe Sharm Travel · v1.22 (23)  @360,615 || [CT] Privacy  @360,682 || [CT] Terms  @360,759 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: Admin
+MISS text among: Admin panel
+MISS text among: لوحة التحكم
+MISS text among: Dashboard
+MISS text among: Manage
+MISS text among: Manage trips
+##### STAGE C: capture every admin screen that is one tap away #####
+MISS text among: Guests today
+MISS text among: Guests tomorrow
+MISS text among: Collection
+MISS text among: Users
+MISS text among: Activity log
+MISS text among: Stats
+MISS text among: Support messages
+MISS text among: Trips
+MISS text among: Money
+MISS text among: Tickets
+##### STAGE D: support inbox (scroll down if needed) #####
+MISS scroll 'Support messages'
+no crash
+--- done ---
+total 1508
+-rw-r--r-- 1 runner runner 1540429 Dec 14 18:35 lc.txt
