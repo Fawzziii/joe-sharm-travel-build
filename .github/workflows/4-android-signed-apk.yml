@@ -64,25 +64,81 @@ jobs:
             exit 1
           fi
           echo "PASS: no demo seeding in the built APK"
-      - name: Publish the signed APK as a release asset
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          tag="v1.20-qa2"
-          file="out-release/JoeSharm-Travel-release.apk"
-          notes="Signed review build from $GITHUB_SHA"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "$file" --clobber
-          else
-            gh release create "$tag" "$file" --title "Joe Sharm Travel 1.20 QA" --notes "$notes" --prerelease
-          fi
-          echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/JoeSharm-Travel-release.apk"
-          sha256sum "$file"
-          ls -l "$file"
       - uses: actions/upload-artifact@v4
         with:
           name: joe-sharm-signed-apk-${{ github.sha }}
           path: out-release/
           retention-days: 7
           if-no-files-found: error
+
+  signout:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-${{ github.sha }}
+          path: out-release
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Sign in, sign out, and check the screen that follows
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/signout-check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joe-sharm-signout-check-${{ github.sha }}
+          path: |
+            out-release/signout-check.txt
+            out-release/so*.png
+            out-release/signout-logcat.txt
+          retention-days: 7
+          if-no-files-found: warn
+
+  publish:
+    needs: [apk, signout]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-${{ github.sha }}
+          path: out-release
+      - name: Publish the signed APK as the latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          tag="v1.21"
+          asset="JoeSharm-Travel-1.21.apk"
+          file="out-release/JoeSharm-Travel-release.apk"
+          cp "$file" "out-release/$asset"
+          sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
+          size="$(stat -c %s "out-release/$asset")"
+          echo "sha256 = $sha"
+          echo "bytes = $size"
+          notes="إصدار 1.21 (versionCode 22)
+
+إصلاح: بعد تسجيل الخروج كان التطبيق يفتح على شاشة «رقم تليفونك» وهو مش مسجل دخول، فأي حفظ يفشل بـ«Sign in first.». دلوقتي الخروج بيرجع دايمًا لشاشة الترحيب/تسجيل الدخول، وأي خطوة محتاجة حساب بتوجّه لتسجيل الدخول بدل ديالوج خطأ.
+
+sha256: $sha
+bytes: $size
+commit: $GITHUB_SHA"
+          gh release create "$tag" "out-release/$asset" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
+          echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
