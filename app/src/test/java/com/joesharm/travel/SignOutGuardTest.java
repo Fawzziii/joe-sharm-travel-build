@@ -62,4 +62,15 @@ public class SignOutGuardTest {
         assertEquals("login", a.screen);
         assertEquals("signin", a.authMode);
     }
+
+    /**
+     * A write belongs to the session that exists at that moment, never to the profile object a
+     * screen was built with: sign in as A, sign out, sign in as B, and the write goes to B.
+     */
+    @Test
+    public void writesFollowTheLiveSession() {
+        assertEquals("uid-B", CloudStore.writeUidOf("uid-B", "uid-A"));
+        assertEquals("", CloudStore.writeUidOf(null, "uid-A"));
+        assertEquals("uid-B", CloudStore.writeUidOf(" uid-B ", "uid-A"));
+    }
 }
