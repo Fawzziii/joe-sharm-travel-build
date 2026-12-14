@@ -693,7 +693,11 @@ abstract class AuthScreens extends UiHelpers {
         if (supportHasNew()) sup.addView(tv(T("support_new"), 12, GOLDTX, true), lp(4));
         Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
         supB.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { screen = "support"; render(); }
+            public void onClick(View v) {
+                // Staff land on the inbox they actually answer; a tourist on their own thread.
+                if (staffUi()) AdminExtra.openSupportInbox((MainActivity) AuthScreens.this);
+                else { screen = "support"; render(); }
+            }
         });
         sup.addView(supB, lp(10));
         b.addView(sup, lp(10));
