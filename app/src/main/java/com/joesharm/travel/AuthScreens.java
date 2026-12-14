@@ -251,7 +251,13 @@ abstract class AuthScreens extends UiHelpers {
                         }
                         screen = "home"; tab = 0; render(); maybeTour();
                     }
-                    public void fail(Exception e) { busy = false; setBusy(go, false, null); fieldError(phoneErr, T("err_phone_empty")); }
+                    public void fail(Exception e) {
+                        busy = false; setBusy(go, false, null);
+                        // Never blame the field for a server failure: the number passed the local
+                        // check, so show what actually went wrong and keep the typed value.
+                        android.util.Log.e("JSErr", "savePhone failed: " + e);
+                        showError(e);
+                    }
                 });
             }
         });
