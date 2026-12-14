@@ -133,8 +133,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          tag="v1.21"
-          asset="JoeSharm-Travel-1.21.apk"
+          tag="v1.22"
+          asset="JoeSharm-Travel-1.22.apk"
           file="out-release/JoeSharm-Travel-release.apk"
           cp "$file" "out-release/$asset"
           sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
@@ -142,12 +142,12 @@ jobs:
           echo "emulator check: ${{ needs.signout.result }}"
           echo "sha256 = $sha"
           echo "bytes = $size"
-          notes="Joe Sharm Travel 1.21 (versionCode 22) - after sign-out the app returns to the welcome screen, and a step that needs an account sends the user to sign in instead of an error dialog. sha256: $sha bytes: $size commit: $GITHUB_SHA"
+          notes="Joe Sharm Travel 1.22 (versionCode 23). Sign-out returns to the welcome screen and a step that needs an account sends the user to sign in instead of an error dialog. An account with no profile document gets one created on sign-in, and the phone save merges, so it can never be refused for a document that is missing. sha256: $sha bytes: $size commit: $GITHUB_SHA"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "out-release/$asset" --clobber
-            gh release edit "$tag" --notes "$notes" --title "Joe Sharm Travel 1.21" --latest
+            gh release edit "$tag" --notes "$notes" --title "Joe Sharm Travel 1.22" --latest
           else
-            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
+            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.22" --notes "$notes" --latest
           fi
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
