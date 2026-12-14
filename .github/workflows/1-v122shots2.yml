@@ -2,7 +2,7 @@ name: "v1.22 screens walkthrough v2"
 on:
   push:
     branches: [vis-run1]
-    paths: ['.github/workflows/*v122shots22.yml']
+    paths: ['.github/workflows/*v122shots2.yml']
   workflow_dispatch:
 permissions:
   contents: write
