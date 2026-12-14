@@ -1,0 +1,84 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: launch the app in arabic #####
+ == arx-00-welcome
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-00-welcome
+shot arx-00-welcome
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+MISS text among: تخطي Skip
+MISS text among: متابعة كزائر كزائر Continue as guest
+ MISS guest
+ == arx-01-home
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-01-home
+shot arx-01-home
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+##### STAGE B: arabic tabs #####
+ == arx-02-tab1
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-02-tab1
+shot arx-02-tab1
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+ == arx-03-tab2
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-03-tab2
+shot arx-03-tab2
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+ == arx-04-tab3
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-04-tab3
+shot arx-04-tab3
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+ == arx-05-tab4
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-05-tab4
+shot arx-05-tab4
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+##### STAGE C: trip page and booking form in arabic #####
+ == arx-06-trip
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-06-trip
+shot arx-06-trip
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+MISS tap_row 'احجز' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'احجز الآن' (click)
+ == arx-07-booking-form
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-07-booking-form
+shot arx-07-booking-form
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+ == arx-08-booking-form-scrolled
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml arx-08-booking-form-scrolled
+shot arx-08-booking-form-scrolled
+ NODES: [-T] Joe Sharm Travel  @360,509 || [-T] كل أنواع الرحلات بلمسة واحدة  @360,606 || [CT] إنشاء حساب  @360,820 || [CT] المتابعة عبر جوجل  @360,957 || [CT] تسجيل الدخول  @276,1059 || [-T] عندك حساب؟   @451,1059 || [CT] تصفح كضيف  @360,1138
+no crash
+--- done ---
+total 8644
+-rw-r--r-- 1 runner runner   69868 Dec 14 20:17 arx-00-welcome.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:17 arx-00-welcome.xml
+-rw-r--r-- 1 runner runner   69711 Dec 14 20:18 arx-01-home.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:18 arx-01-home.xml
+-rw-r--r-- 1 runner runner   69711 Dec 14 20:18 arx-02-tab1.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:18 arx-02-tab1.xml
+-rw-r--r-- 1 runner runner   69685 Dec 14 20:18 arx-03-tab2.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:18 arx-03-tab2.xml
+-rw-r--r-- 1 runner runner   69685 Dec 14 20:18 arx-04-tab3.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:18 arx-04-tab3.xml
+-rw-r--r-- 1 runner runner   70144 Dec 14 20:19 arx-05-tab4.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:19 arx-05-tab4.xml
+-rw-r--r-- 1 runner runner   70144 Dec 14 20:19 arx-06-trip.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:19 arx-06-trip.xml
+-rw-r--r-- 1 runner runner   70144 Dec 14 20:19 arx-07-booking-form.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:19 arx-07-booking-form.xml
+-rw-r--r-- 1 runner runner   70273 Dec 14 20:20 arx-08-booking-form-scrolled.png
+-rw-r--r-- 1 runner runner    6899 Dec 14 20:20 arx-08-booking-form-scrolled.xml
+-rw-r--r-- 1 runner runner 8110184 Dec 14 20:20 lc.txt
