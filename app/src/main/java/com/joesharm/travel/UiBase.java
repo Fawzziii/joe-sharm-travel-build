@@ -676,6 +676,9 @@ abstract class UiBase extends Activity {
      * steps back; any other failure keeps the single Close it always had.
      */
     void showError(Exception e, final Runnable retry) {
+        // A call that needs a session and has none sends the user to sign in; it never shows a
+        // dialog they cannot act on.
+        if ("err_signin".equals(errorKey(e))) { promptSignIn(); return; }
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
@@ -1686,4 +1689,4 @@ abstract class UiBase extends Activity {
         });
         return r;
     }
-}
+                }
