@@ -1,0 +1,240 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+f4cbdf62729364e8
+##### helpers v3 #####
+##### STAGE 2a: sign up without a phone #####
+ == s2-00-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml s2-00-welcome
+shot s2-00-welcome
+tap 'Sign Up' at [360 819]
+ == s2-01-signup-form
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml s2-01-signup-form
+shot s2-01-signup-form
+ NODES: [-T] Joe Sharm Travel  @360,242 || [CT] Full name  @400,378 || [CT] Email  @400,520 || [CT] Password  @351,662 || [CT] Show  @603,661 || [CT] Phone number  @400,804 || [CT] Sign Up  @360,946 || [CT] G   Continue with Google  @360,1080 || [-T] Already have an account?   @312,1194 || [CT] Sign in  @529,1194 || [CT] Continue as guest  @360,1254
+ NEW TEST ACCOUNT: zezofawzi1+zz1201797259903@gmail.com
+tap field 0 at [400 378]
+tap field 1 at [400 520]
+tap field 2 at [351 662]
+ == s2-02-signup-filled
+ ON SCREEN: Joe Sharm Travel | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml s2-02-signup-filled
+shot s2-02-signup-filled
+tap_row 'Sign Up' (click) at [360 946]
+ == s2-03-after-signup
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml s2-03-after-signup
+shot s2-03-after-signup
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+ -- pressing back from here
+ == s2-04-after-back
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml s2-04-after-back
+shot s2-04-after-back
+ NODES: [-T] Joe Sharm Travel  @360,507 || [-T] All kinds of trips, booked in a tap  @360,604 || [CT] Sign Up  @360,819 || [CT] Continue with Google  @360,957 || [-T] Already have an account?   @312,1059 || [CT] Sign in  @529,1059 || [CT] Continue as guest  @360,1138
+no crash
+##### STAGE 2b: existing account sign in and the phone gate #####
+ method 1 for zezofawzi1+zzbook@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzbook@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ == s2-05-after-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml s2-05-after-signin
+shot s2-05-after-signin
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+ -- fill phone and save
+tap field 0 at [400 710]
+ == s2-06-phone-typed
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Save
+saved xml s2-06-phone-typed
+shot s2-06-phone-typed
+tap_row 'Save' (click) at [360 826]
+ == s2-07-after-save
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+saved xml s2-07-after-save
+shot s2-07-after-save
+ NODES: [-T] Action could not finish  @360,557 || [-T] You are not allowed to do this.  @360,636 || [CT] Close  @360,747
+ save errors:
+12-14 14:55:10.341  7122  7534 W Firestore: (27.2.0) [I]: (4664054) Stream closed with status: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+12-14 14:55:10.347  7122  7534 W Firestore: (27.2.0) [Firestore]: Write failed at profiles/5fr23QEvhzeVEOKihtmOTDuqkhP2: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-14 14:55:10.347  7122  7122 E JSErr   : savePhone failed: O1.v: PERMISSION_DENIED: Missing or insufficient permissions.
+no crash
+##### STAGE 2c: forgot password #####
+tap 'Sign in' at [529 1059]
+tap 'Forgot password' at [360 696]
+ == s2-08-forgot
+ ON SCREEN: Joe Sharm Travel | Reset your password | Enter your email and we will send you a link to choose a new password. | Email | Send reset link | ←  Sign in
+saved xml s2-08-forgot
+shot s2-08-forgot
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Reset your password  @360,323 || [-T] Enter your email and we will send you a   @360,697 || [CT] Email  @400,858 || [CT] Send reset link  @360,1012 || [CT] ←  Sign in  @360,1138
+MISS text among: Back رجوع
+ no Back label, tapping top-left
+ == s2-09-after-forgot-back
+ ON SCREEN: Joe Sharm Travel | Reset your password | Enter your email and we will send you a link to choose a new password. | Email | Send reset link | ←  Sign in
+saved xml s2-09-after-forgot-back
+shot s2-09-after-forgot-back
+no crash
+##### STAGE 2d: sign out and back in #####
+ method 1 for zezofawzi1+zzadmin@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ == s2-10-admin-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml s2-10-admin-signin
+shot s2-10-admin-signin
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+MISS text among: Account
+ == s2-11-account
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml s2-11-account
+shot s2-11-account
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+ == s2-12-account-scrolled
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml s2-12-account-scrolled
+shot s2-12-account-scrolled
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+MISS text among: Sign out Log out
+no crash
+--- done ---
+total 1460
+-rw-r--r-- 1 runner runner  99410 Dec 14 14:55 lc-s2-save.txt
+-rw-r--r-- 1 runner runner 298496 Dec 14 14:59 lc.txt
+-rw-r--r-- 1 runner runner  67268 Dec 14 14:51 s2-00-welcome.png
+-rw-r--r-- 1 runner runner   6847 Dec 14 14:51 s2-00-welcome.xml
+-rw-r--r-- 1 runner runner  84680 Dec 14 14:51 s2-01-signup-form.png
+-rw-r--r-- 1 runner runner  13137 Dec 14 14:51 s2-01-signup-form.xml
+-rw-r--r-- 1 runner runner  91612 Dec 14 14:52 s2-02-signup-filled.png
+-rw-r--r-- 1 runner runner  13222 Dec 14 14:52 s2-02-signup-filled.xml
+-rw-r--r-- 1 runner runner  58693 Dec 14 14:52 s2-03-after-signup.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:52 s2-03-after-signup.xml
+-rw-r--r-- 1 runner runner  67172 Dec 14 14:52 s2-04-after-back.png
+-rw-r--r-- 1 runner runner   6847 Dec 14 14:52 s2-04-after-back.xml
+-rw-r--r-- 1 runner runner  58983 Dec 14 14:54 s2-05-after-signin.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:54 s2-05-after-signin.xml
+-rw-r--r-- 1 runner runner  94244 Dec 14 14:55 s2-06-phone-typed.png
+-rw-r--r-- 1 runner runner   7168 Dec 14 14:55 s2-06-phone-typed.xml
+-rw-r--r-- 1 runner runner  53505 Dec 14 14:55 s2-07-after-save.png
+-rw-r--r-- 1 runner runner   2810 Dec 14 14:55 s2-07-after-save.xml
+-rw-r--r-- 1 runner runner  59816 Dec 14 14:56 s2-08-forgot.png
+-rw-r--r-- 1 runner runner   7520 Dec 14 14:56 s2-08-forgot.xml
+-rw-r--r-- 1 runner runner  59816 Dec 14 14:56 s2-09-after-forgot-back.png
+-rw-r--r-- 1 runner runner   7520 Dec 14 14:56 s2-09-after-forgot-back.xml
+-rw-r--r-- 1 runner runner  59166 Dec 14 14:58 s2-10-admin-signin.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:58 s2-10-admin-signin.xml
+-rw-r--r-- 1 runner runner  59166 Dec 14 14:58 s2-11-account.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:58 s2-11-account.xml
+-rw-r--r-- 1 runner runner  59169 Dec 14 14:59 s2-12-account-scrolled.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:59 s2-12-account-scrolled.xml
+-rw-r--r-- 1 runner runner  59166 Dec 14 14:58 signin-m1-result.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 14:58 signin-m1-result.xml
