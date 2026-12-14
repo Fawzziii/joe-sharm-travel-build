@@ -261,14 +261,14 @@ public class MainActivity extends BookingScreens {
                 bar.setPadding(dp(16), dp(10), dp(16), dp(10));
                 LinearLayout col = new LinearLayout(this);
                 col.setOrientation(LinearLayout.VERTICAL);
-                col.addView(tv(money(barTrip.price), 18, NAVY, true));
-                col.addView(tv(T("per_person"), 11, MUTED, false));
+                col.addView(tv(money(barTrip.price) + "  \u00b7  " + T("per_person"), 16, NAVY, true));
                 bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                boolean barOpen = !firstOpenStart(barTrip.id).isEmpty();
-                Button bb = btn(barOpen ? T("book") : T("no_seats"), barOpen ? CORAL : MUTED);
+                final boolean barOpen = hasBookableDeparture(barTrip.id);
+                Button bb = btn(barOpen ? T("book") : T("no_departures_btn"), barOpen ? CORAL : MUTED);
+                bb.setEnabled(barOpen);
                 bb.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        if (!firstOpenStart(barTrip.id).isEmpty()) openBooking(barTrip);
+                        if (hasBookableDeparture(barTrip.id)) openBooking(barTrip);
                     }
                 });
                 bar.addView(bb, new LinearLayout.LayoutParams(dp(150), ViewGroup.LayoutParams.WRAP_CONTENT));
