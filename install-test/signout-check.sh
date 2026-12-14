@@ -88,6 +88,10 @@ adb install "$APK" > "$OUTD/signout-install.log" 2>&1
 say "adb install exit: $?"
 say "apk sha256: $(sha256sum "$APK" | awk '{print $1}')"
 say "installed: $(adb shell pm path "$PKG" | tr -d '\r')"
+# Android 13+ puts a POST_NOTIFICATIONS dialog over the app at first launch: it swallowed every
+# tap in the earlier runs. Grant it up front, and dismiss it if it still appears.
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+say "notification permission: $(adb shell dumpsys package "$PKG" | grep -m1 POST_NOTIFICATIONS | tr -d '\r')"
 say "$(adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName' | head -2 | tr '\n' ' ')"
 
 # 1) The app opens on the welcome step.
@@ -96,6 +100,7 @@ adb shell am start -W -n "$ACT" --es jst_lang en > "$OUTD/signout-start.log" 2>&
 say "am start: $(grep -m1 -E 'Status|Error' "$OUTD/signout-start.log" | tr -d '\r')"
 say "pid: $(adb shell pidof "$PKG" | tr -d '\r')"
 say "focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r')"
+tap_text "Allow"; tap_text "While using the app"; tap_text "OK"
 if wait_text "All kinds of trips" 90; then
   pass "welcome step on launch"
 else
