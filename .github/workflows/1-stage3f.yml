@@ -1,0 +1,558 @@
+name: "v1.20 final stage3f booking confirm"
+on:
+  push:
+    branches: [vis-run1]
+    paths: ['.github/workflows/*stage3f.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Download the signed release APK
+        run: |
+          set -eu
+          mkdir -p /tmp/apk
+          curl -sfL -o /tmp/apk/app-release.apk "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.20-qa2/JoeSharm-Travel-release.apk"
+          { echo "release v1.20-qa2 commit c97d7e1"; echo "size: $(stat -c%s /tmp/apk/app-release.apk)"; sha256sum /tmp/apk/app-release.apk; } | tee /tmp/src.txt
+          test "$(sha256sum /tmp/apk/app-release.apk | cut -d' ' -f1)" = "e29f15ffd24ce0057207f35dd36190df3e8d28323477fa47826adc2f10bc77ac"
+          echo "sha256 matches the release"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Write the script
+        run: |
+          cat > /tmp/tour.sh <<'SH'
+          set +e
+          PKG=com.joesharmtravel.app
+          ACT=$PKG/com.joesharm.travel.MainActivity
+          OUT=/tmp/shots
+          mkdir -p "$OUT"
+          LOG=/tmp/tour.log
+          : > "$LOG"
+          EMAIL_A=zezofawzi1+zzadmin@gmail.com
+          EMAIL_DEL=zezofawzi1+zzdel1797190355@gmail.com
+          say() { echo "$@" | tee -a "$LOG"; }
+          shot() { adb exec-out screencap -p > "$OUT/$1.png"; say "shot $1"; }
+          dump() {
+            for i in 1 2 3; do
+              adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1 && adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1 && return 0
+              sleep 1
+            done
+            return 1
+          }
+          save_xml() { dump && cp /tmp/u.xml "$OUT/$1.xml" && say "saved xml $1"; }
+          nodes() {
+            dump
+            python3 - /tmp/u.xml <<'PY' 2>/dev/null | tee -a "$LOG"
+          import re, sys, html
+          try:
+              x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          except Exception:
+              print(" (no dump)"); raise SystemExit
+          out = []
+          for m in re.finditer(r'<node[^>]*>', x):
+              tag = m.group(0)
+              t = re.search(r'text="([^"]*)"', tag)
+              d = re.search(r'content-desc="([^"]*)"', tag)
+              txt = html.unescape(t.group(1)) if t else ''
+              des = html.unescape(d.group(1)) if d else ''
+              clk = 'clickable="true"' in tag
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+              if not (txt or des or clk) or not b:
+                  continue
+              a, bb, c, dd = map(int, b.groups())
+              out.append("[%s%s] %s %s @%d,%d" % ('C' if clk else '-', 'T' if txt else '', txt[:40], des[:40], (a + c) // 2, (bb + dd) // 2))
+          print(" NODES:", " || ".join(out[:60]))
+          PY
+          }
+          screen_text() {
+            dump
+            python3 - /tmp/u.xml <<'PY' 2>/dev/null | tee -a "$LOG"
+          import re, sys, html
+          try:
+              t = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          except Exception:
+              print(" (no dump)"); raise SystemExit
+          vals = [html.unescape(x) for x in re.findall(r'text="([^"]+)"', t)]
+          print(" ON SCREEN:", " | ".join(dict.fromkeys(vals))[:800])
+          PY
+          }
+          tap_row() {
+            q="$1"; mode="$2"
+            dump
+            xy=$(python3 - /tmp/u.xml "$q" "$mode" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          mode = sys.argv[3]
+          try:
+              x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          except Exception:
+              raise SystemExit
+          cands = []
+          for m in re.finditer(r'<node[^>]*>', x):
+              tag = m.group(0)
+              t = re.search(r'text="([^"]*)"', tag)
+              d = re.search(r'content-desc="([^"]*)"', tag)
+              txt = (t.group(1) if t else '') + ' ' + (d.group(1) if d else '')
+              if q not in " ".join(txt.split()).lower():
+                  continue
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+              if not b:
+                  continue
+              a, bb, c, dd = map(int, b.groups())
+              cands.append(('clickable="true"' in tag, (a + c) // 2, (bb + dd) // 2))
+          if not cands:
+              raise SystemExit
+          if mode in ('click', 'clicklast'):
+              cl = [c for c in cands if c[0]] or cands
+          else:
+              cl = cands
+          pick = cl[-1] if mode in ('last', 'clicklast') else cl[0]
+          print(pick[1], pick[2])
+          PY
+            )
+            if [ -n "$xy" ]; then say "tap_row '$q' ($mode) at [$xy]"; adb shell input tap $xy; sleep 3; return 0; fi
+            say "MISS tap_row '$q' ($mode)"; return 1
+          }
+          tap_text_like() {
+            for want in "$@"; do
+              dump
+              xy=$(python3 - /tmp/u.xml "$want" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          try:
+              x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          except Exception:
+              raise SystemExit
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              t = " ".join(m.group(1).split()).lower()
+              if q not in t:
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+              )
+              if [ -n "$xy" ]; then say "tap '$want' at [$xy]"; adb shell input tap $xy; sleep 2; return 0; fi
+            done
+            say "MISS text among: $*"; return 1
+          }
+          tap_field() {
+            dump
+            xy=$(python3 - /tmp/u.xml "$1" <<'PY'
+          import re, sys
+          n = int(sys.argv[2])
+          try:
+              x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          except Exception:
+              raise SystemExit
+          fields = []
+          for m in re.finditer(r'<node[^>]*>', x):
+              tag = m.group(0)
+              if 'android.widget.EditText' not in tag:
+                  continue
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+              if not b:
+                  continue
+              a, bb, c, d = map(int, b.groups())
+              fields.append(((a + c) // 2, (bb + d) // 2))
+          if len(fields) > n:
+              print(fields[n][0], fields[n][1])
+          PY
+          )
+            if [ -n "$xy" ]; then say "tap field $1 at [$xy]"; adb shell input tap $xy; sleep 1; return 0; fi
+            say "MISS field $1"; return 1
+          }
+          clear_dialogs() {
+            for i in 1 2 3; do
+              hit=""
+              dump
+              for t in "Wait" "Close app" "Allow" "OK"; do
+                xy=$(python3 - /tmp/u.xml "$t" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              if " ".join(m.group(1).split()).lower() != q:
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+                )
+                if [ -n "$xy" ]; then adb shell input tap $xy; hit=1; sleep 2; break; fi
+              done
+              [ -z "$hit" ] && return 0
+            done
+          }
+          skip_all() {
+            for i in 1 2 3 4 5 6; do
+              dump
+              xy=$(python3 - /tmp/u.xml "Skip" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              if " ".join(m.group(1).split()).lower() != q:
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+              )
+              if [ -z "$xy" ]; then return 0; fi
+              say "skip tour at [$xy]"; adb shell input tap $xy; sleep 3
+            done
+          }
+          scroll_to() {
+            arg="$1"
+            for i in 1 2 3 4 5 6 7 8; do
+              dump
+              xy=$(python3 - /tmp/u.xml "$arg" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              if q not in " ".join(m.group(1).split()).lower():
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+              )
+              if [ -n "$xy" ]; then say "found '$arg' at [$xy]"; return 0; fi
+              adb shell input swipe 360 950 360 400 300
+              sleep 2
+            done
+            say "MISS scroll '$arg'"; return 1
+          }
+          fg() {
+            adb shell dumpsys activity activities 2>/dev/null | grep -m1 'topResumedActivity' | sed -E 's/.*u0 ([^\/ ]+).*/\1/' | tr -d '\r'
+          }
+          fresh_start() {
+            adb shell am force-stop "$PKG"; sleep 1
+            adb shell pm clear "$PKG" > /dev/null 2>&1
+            adb shell logcat -c
+            adb shell am start -n "$ACT" --es jst_lang en > /dev/null 2>&1
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              f=$(fg)
+              if [ "$f" = "$PKG" ]; then break; fi
+              sleep 3
+            done
+            sleep 5
+            clear_dialogs; dump; skip_all; sleep 2
+          }
+          signin() {
+            tap_text_like "Sign in" || { sleep 4; tap_text_like "Sign in"; }
+            sleep 4
+            tap_field 0; adb shell input text "$1"; sleep 1
+            tap_field 1
+            q=$(python3 -c 'import shlex,sys;print(shlex.quote(sys.argv[1]))' "$ZZ_PASS")
+            adb shell "input text $q"; sleep 1
+            adb shell input keyevent 4; sleep 2
+            tap_text_like "Sign in"; sleep 15
+            clear_dialogs; dump
+            say " post-login:"; screen_text
+            skip_all; sleep 3; dump
+          }
+          fresh_start_ar() {
+            adb shell am force-stop "$PKG"; sleep 1
+            adb shell pm clear "$PKG" > /dev/null 2>&1
+            adb shell logcat -c
+            adb shell am start -n "$ACT" --es jst_lang ar > /dev/null 2>&1
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              f=$(fg)
+              if [ "$f" = "$PKG" ]; then break; fi
+              sleep 3
+            done
+            sleep 5
+            clear_dialogs; dump; skip_all; sleep 2
+            xy=$(python3 - /tmp/u.xml "تخطي" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              if " ".join(m.group(1).split()).lower() != q:
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+            )
+            if [ -n "$xy" ]; then say "skip ar tour at [$xy]"; adb shell input tap $xy; sleep 3; fi
+          }
+          signin_ar() {
+            tap_text_like "تسجيل الدخول" "Sign in"; sleep 4
+            tap_field 0; adb shell input text "$1"; sleep 1
+            tap_field 1
+            q=$(python3 -c 'import shlex,sys;print(shlex.quote(sys.argv[1]))' "$ZZ_PASS")
+            adb shell "input text $q"; sleep 1
+            adb shell input keyevent 4; sleep 2
+            tap_text_like "تسجيل الدخول" "Sign in"; sleep 15
+            clear_dialogs; dump
+            say " ar post-login:"; screen_text
+            xy=$(python3 - /tmp/u.xml "تخطي" <<'PY'
+          import re, sys
+          q = " ".join(sys.argv[2].split()).lower()
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x):
+              if " ".join(m.group(1).split()).lower() != q:
+                  continue
+              a, b, c, d = map(int, m.groups()[1:])
+              print((a + c) // 2, (b + d) // 2)
+              break
+          PY
+            )
+            if [ -n "$xy" ]; then say "skip ar tour at [$xy]"; adb shell input tap $xy; sleep 3; fi
+            sleep 2
+          }
+          crash_note() {
+            adb shell logcat -d > /tmp/lc.txt 2>&1
+            if grep -q "FATAL EXCEPTION" /tmp/lc.txt && grep -q "Process: $PKG" /tmp/lc.txt; then
+              say "CRASH DETECTED"; grep -A 6 -m1 "FATAL EXCEPTION" /tmp/lc.txt | tee -a "$LOG"
+            else
+              say "no crash"
+            fi
+            cp /tmp/lc.txt "$OUT/lc.txt"
+          }
+          adb wait-for-device
+          adb shell wm size 720x1280
+          adb shell wm density 320
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          sleep 3
+          adb install -r /tmp/apk/app-release.apk >> "$LOG" 2>&1
+          adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
+
+
+
+
+
+
+          say "##### 0. installed build check #####"
+          adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
+          if adb shell dumpsys package "$PKG" | grep -q 'versionName=1.20'; then say " VERSION OK 1.20"; else say " VERSION MISMATCH - not 1.20"; fi
+          say "##### 0b. emulator google services #####"
+          adb shell pm list packages | grep -iE 'vending|gms|google' | tee -a "$LOG"
+          adb shell dumpsys package com.google.android.gms 2>/dev/null | grep -m2 -E 'versionName|versionCode' | tee -a "$LOG"
+          adb shell dumpsys package com.google.android.gsf 2>/dev/null | grep -m2 -E 'versionName' | tee -a "$LOG"
+          adb shell settings get secure android_id | tee -a "$LOG"
+
+          EMAIL_B=zezofawzi1+zzbook@gmail.com
+          say "##### helpers v3 #####"
+          itext() { s=$(printf '%s' "$1" | sed 's/ /%s/g'); adb shell input text "$s"; sleep 1; }
+          mail_ok() { dump; grep -q "@" /tmp/u.xml; }
+          try_signin() {
+            say " method $1 for $2"
+            if dump && grep -q "android.widget.EditText" /tmp/u.xml; then say " already on a form"; else tap_text_like "Sign in" "تسجيل الدخول"; sleep 6; fi
+            tap_field 0; sleep 2
+            case "$1" in
+              1) itext "$2" ;;
+              2) adb shell input tap 400 450; sleep 1; adb shell input text "$2" ;;
+              3) adb shell cmd clipboard set text "$2" > /dev/null 2>&1; sleep 1; adb shell input tap 400 450; sleep 1; adb shell input keyevent 279 ;;
+            esac
+            sleep 2
+            if mail_ok; then say " email landed with method $1"; else say " email still empty with method $1"; shot "signin-m$1-empty"; return 1; fi
+            tap_field 1; sleep 2
+            q=$(python3 -c 'import shlex,sys;print(shlex.quote(sys.argv[1]))' "$ZZ_PASS")
+            adb shell "input text $q"; sleep 2
+            adb shell input keyevent 4; sleep 2
+            say " before submit:"; screen_text
+            adb shell logcat -c
+            tap_row "Sign in" click; sleep 18
+            clear_dialogs; dump
+            say " post-login:"; screen_text
+            save_xml "signin-m$1-result"
+            shot "signin-m$1-result"
+            if grep -q "Action could not finish" /tmp/u.xml; then
+              adb shell logcat -d > /tmp/lc_auth.txt 2>&1
+              say " ---- auth failure log ----"
+              grep -iE "FirebaseAuth|Firebase-|Auth|PERMISSION_DENIED|Exception|Error|error" /tmp/lc_auth.txt | tail -40 | tee -a "$LOG"
+              cp /tmp/lc_auth.txt "$OUT/lc-auth-fail-$1.txt"
+              return 2
+            fi
+            return 0
+          }
+
+
+
+          gate_pass() {
+            say " phone field before typing:"; nodes
+            tap_field 0; sleep 2; itext "$1"; sleep 2
+            say " field after typing:"; screen_text
+            shot "gate-typed-$2"
+            adb shell logcat -c
+            tap_row "Save" click; sleep 16
+            clear_dialogs; dump
+            say " after Save ($2):"; screen_text
+            nodes
+            save_xml "gate-after-save-$2"
+            shot "gate-after-save-$2"
+            adb shell logcat -d > /tmp/lc_gate_$2.txt 2>&1
+            say " gate save errors:"; grep -iE "PERMISSION_DENIED|Missing or insufficient|Exception|phone" /tmp/lc_gate_$2.txt | tail -15 | tee -a "$LOG"
+            cp /tmp/lc_gate_$2.txt "$OUT/lc-gate-$2.txt"
+          }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+          ensure_app() {
+            if [ "$(fg)" != "$PKG" ]; then say " app not in front, relaunching"; adb shell am start -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 8; clear_dialogs; dump; fi
+          }
+          safe_back() { adb shell input keyevent 4; sleep 3; ensure_app; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+          inapp_back() {
+            if tap_text_like "Back" "رجوع"; then sleep 3; return 0; fi
+            say " no Back label, tapping top-left"; adb shell input tap 70 130; sleep 3
+          }
+          clearq() { for i in 1 2 3 4 5 6 7 8 9 10 11 12; do adb shell input keyevent 67; done; sleep 1; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+          tap_first_card() {
+            dump
+            xy=$(python3 - /tmp/u.xml <<'PY2'
+          import re, sys
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          best = None
+          for m in re.finditer(r'<node[^>]*>', x):
+              tag = m.group(0)
+              if 'clickable="true"' not in tag:
+                  continue
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+              if not b:
+                  continue
+              a, bb, c, d = map(int, b.groups())
+              cy = (bb + d) // 2
+              if cy < 600 or cy > 1160:
+                  continue
+              if (c - a) < 200:
+                  continue
+              if best is None or cy < best[1]:
+                  best = ((a + c) // 2, cy)
+          if best:
+              print(best[0], best[1])
+          PY2
+            )
+            if [ -n "$xy" ]; then say "tap first card at [$xy]"; adb shell input tap $xy; sleep 9; return 0; fi
+            say "MISS first card"; return 1
+          }
+
+          snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
+          tap_first_card() {
+            dump
+            xy=$(python3 - /tmp/u.xml <<'PY2'
+          import re, sys
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          best = None
+          for m in re.finditer(r'<node[^>]*>', x):
+              tag = m.group(0)
+              if 'clickable="true"' not in tag:
+                  continue
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+              if not b:
+                  continue
+              a, bb, c, d = map(int, b.groups())
+              cy = (bb + d) // 2
+              if cy < 500 or cy > 1200:
+                  continue
+              if (c - a) < 200:
+                  continue
+              if best is None or cy < best[1]:
+                  best = ((a + c) // 2, cy)
+          if best:
+              print(best[0], best[1])
+          PY2
+            )
+            if [ -n "$xy" ]; then say "tap first card at [$xy]"; adb shell input tap $xy; sleep 9; return 0; fi
+            say "MISS first card"; return 1
+          }
+          say "##### STAGE 3e: Bedouin trip with departures, guest booking to confirmation #####"
+          fresh_start
+          sleep 6
+          tap_text_like "Continue as guest" "guest"; sleep 10
+          skip_all; sleep 3; dump
+          tap_text_like "Search trips or islands" "Search trips"; sleep 2
+          tap_field 0; sleep 2; itext "Bedouin"; sleep 5
+          adb shell input keyevent 4; sleep 3
+          snap "s3e-00-search-bedouin"
+          nodes
+          tap_first_card
+          snap "s3e-01-trip"
+          nodes
+          tap_row "Book now" click; sleep 9
+          snap "s3e-02-dates"
+          nodes
+          say " -- pick the first departure chip"
+          tap_first_card
+          snap "s3e-03-after-date"
+          nodes
+          say " -- fill whatever fields exist"
+          tap_field 0; sleep 1; itext "ZZTEST QA"
+          tap_field 1; sleep 1; itext "01000000000"
+          tap_field 2; sleep 1; itext "ZZTEST"
+          adb shell input keyevent 4; sleep 3
+          snap "s3e-04-filled"
+          nodes
+          adb shell logcat -c
+          tap_row "Confirm" click || tap_row "Book now" click || tap_row "Reserve" click || tap_row "Continue" click || tap_row "Pay" click || tap_row "Send" click
+          sleep 20
+          clear_dialogs; dump
+          snap "s3e-05-after-confirm"
+          nodes
+          adb shell logcat -d > /tmp/lc_bk.txt 2>&1
+          say " ---- booking log lines ----"
+          grep -iE "PERMISSION_DENIED|bookings|JSErr" /tmp/lc_bk.txt | tail -20 | tee -a "$LOG"
+          cp /tmp/lc_bk.txt "$OUT/lc-booking.txt"
+          adb shell input swipe 360 1000 360 400 250; sleep 2
+          snap "s3e-06-bottom"
+          nodes
+          crash_note
+
+          say "--- done ---"
+          ls -l "$OUT" | tee -a "$LOG"
+          SH
+      - name: Run the round
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash /tmp/tour.sh
+      - name: Publish the evidence
+        if: always()
+        run: |
+          set -eu
+          mkdir -p /tmp/ev/stage3f
+          cp /tmp/shots/* /tmp/ev/stage3f/ 2>/dev/null || true
+          cp /tmp/src.txt /tmp/tour.log /tmp/cert.txt /tmp/ev/stage3f/ 2>/dev/null || true
+          cd /tmp/ev
+          git init -q
+          git config user.name vis-bot
+          git config user.email vis-bot@users.noreply.github.com
+          git add -A
+          git commit -qm "v120 device round evidence"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/vis-stage3f
