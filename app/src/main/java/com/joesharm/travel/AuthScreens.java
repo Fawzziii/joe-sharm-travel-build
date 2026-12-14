@@ -240,7 +240,17 @@ abstract class AuthScreens extends UiHelpers {
                 busy = true;
                 setBusy(go, true, T("busy_save"));
                 store.cloud.savePhone(ph, new CloudStore.Done<Void>() {
-                    public void ok(Void v) { busy = false; setBusy(go, false, null); screen = "home"; tab = 0; render(); maybeTour(); }
+                    public void ok(Void v) {
+                        busy = false; setBusy(go, false, null);
+                        // A booking started before sign-in comes back with its choices, not on Home.
+                        if (bkReturnAfterAuth) {
+                            bkReturnAfterAuth = false;
+                            String back = sp == null ? "" : sp.getString("bk_trip", "");
+                            Store.Trip bt = back.isEmpty() ? null : store.trip(back);
+                            if (bt != null) { openBooking(bt); return; }
+                        }
+                        screen = "home"; tab = 0; render(); maybeTour();
+                    }
                     public void fail(Exception e) { busy = false; setBusy(go, false, null); fieldError(phoneErr, T("err_phone_empty")); }
                 });
             }
@@ -279,7 +289,9 @@ abstract class AuthScreens extends UiHelpers {
         if (!pp.isEmpty()) { fieldError(passErr, T(pp)); pass.requestFocus(); return; }
         if (signup && textOf(pass).trim().length() < 6) { fieldError(passErr, T("err_pass_short")); pass.requestFocus(); return; }
         String ph = textOf(phone).trim();
-        if (signup) {
+        // Optional on purpose: an empty field is not an error, the phone step asks once the
+        // account exists. A number that was typed still has to be a real one.
+        if (signup && !ph.isEmpty()) {
             String php = phoneProblem(ph);
             if (!php.isEmpty()) { fieldError(phoneErr, T(php)); if (phone != null) phone.requestFocus(); return; }
         }
@@ -866,8 +878,13 @@ abstract class AuthScreens extends UiHelpers {
             b.addView(c, lp(10));
             shown++;
         }
-        if (shown == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"),
-                T("tagline"), null, null), lp(10));
+        if (shown == 0) {
+            // An empty list and a failed read look the same on screen; never blame the catalogue
+            // for a read that never arrived.
+            boolean failed = store.cloud != null && store.cloud.tripsFailed;
+            b.addView(emptyState(R.drawable.ic_trips, T(failed ? "err_network" : "no_trips"),
+                    T(failed ? "no_connection" : "tagline"), null, null), lp(10));
+        }
     }
 
 
