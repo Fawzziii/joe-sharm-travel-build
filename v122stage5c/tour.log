@@ -1,0 +1,126 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in and open a trip that has departures #####
+tap 'Sign in' at [529 1059]
+ == s5-00-signin-form
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml s5-00-signin-form
+shot s5-00-signin-form
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: form gone, signed in
+skip tour at [614 146]
+MISS text among: Skip Next تخطي
+ == s5-01-home
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml s5-01-home
+shot s5-01-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ GATE: no phone screen after sign in
+##### STAGE B: search Bedouin, open the trip, open the booking form #####
+tap 'Search trips or islands' at [380 393]
+tap field 0 at [380 393]
+ == s5-02-search
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s5-02-search
+shot s5-02-search
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS text among: Bedouin dinner with camel ride
+ == s5-03-trip
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s5-03-trip
+shot s5-03-trip
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS tap_row 'Book now' (click)
+ == s5-04-form
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml s5-04-form
+shot s5-04-form
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+-- pick a departure chip
+tap chip at [96 966]
+ == s5-05-after-chip
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-05-after-chip
+shot s5-05-after-chip
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+-- scroll to the bottom of the form
+ == s5-06-scrolled
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-06-scrolled
+shot s5-06-scrolled
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Reserve' (click)
+MISS tap_row 'Request booking' (click)
+MISS tap_row 'Send request' (click)
+MISS tap_row 'Pay cash' (click)
+ == s5-07-after-confirm
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-07-after-confirm
+shot s5-07-after-confirm
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+ ---- booking log ----
+ == s5-08-confirm-bottom
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-08-confirm-bottom
+shot s5-08-confirm-bottom
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+##### STAGE C: bookings tab and the detail #####
+MISS text among: Bookings
+ == s5-09-bookings-tab
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-09-bookings-tab
+shot s5-09-bookings-tab
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+MISS text among: ZZTEST
+ == s5-10-booking-detail
+ ON SCREEN: Call your favorite contacts with just one tap | Add a favorite | Search contacts & places | Favorites | Recents | Contacts | Voicemail
+saved xml s5-10-booking-detail
+shot s5-10-booking-detail
+ NODES: [-T] Call your favorite contacts with just on  @360,765 || [CT] Add a favorite  @360,879 || [C]  key pad @616,1012 || [CT] Search contacts & places  @360,112 || [-T] Search contacts & places  @315,111 || [C]  Start voice search @544,112 || [C]  More options @640,112 || [-]  Favorites @90,1200 || [-T] Favorites  @89,1238 || [C]  Recents @270,1200 || [-T] Recents  @269,1238 || [C]  Contacts @450,1200 || [-T] Contacts  @450,1238 || [C]  Voicemail @630,1200 || [-T] Voicemail  @630,1238
+no crash
+--- done ---
+total 4208
+-rw-r--r-- 1 runner runner 412200 Dec 14 19:03 lc-booking.txt
+-rw-r--r-- 1 runner runner 672079 Dec 14 19:03 lc.txt
+-rw-r--r-- 1 runner runner  76228 Dec 14 18:59 s5-00-signin-form.png
+-rw-r--r-- 1 runner runner  10475 Dec 14 18:59 s5-00-signin-form.xml
+-rw-r--r-- 1 runner runner 267449 Dec 14 19:00 s5-01-home.png
+-rw-r--r-- 1 runner runner  17195 Dec 14 19:00 s5-01-home.xml
+-rw-r--r-- 1 runner runner 701215 Dec 14 19:01 s5-02-search.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 19:01 s5-02-search.xml
+-rw-r--r-- 1 runner runner 701308 Dec 14 19:01 s5-03-trip.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 19:01 s5-03-trip.xml
+-rw-r--r-- 1 runner runner 701215 Dec 14 19:01 s5-04-form.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 19:01 s5-04-form.xml
+-rw-r--r-- 1 runner runner  93468 Dec 14 19:02 s5-05-after-chip.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:02 s5-05-after-chip.xml
+-rw-r--r-- 1 runner runner  93468 Dec 14 19:02 s5-06-scrolled.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:02 s5-06-scrolled.xml
+-rw-r--r-- 1 runner runner  93468 Dec 14 19:02 s5-07-after-confirm.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:02 s5-07-after-confirm.xml
+-rw-r--r-- 1 runner runner  93586 Dec 14 19:03 s5-08-confirm-bottom.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:03 s5-08-confirm-bottom.xml
+-rw-r--r-- 1 runner runner  93641 Dec 14 19:03 s5-09-bookings-tab.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:03 s5-09-bookings-tab.xml
+-rw-r--r-- 1 runner runner  93641 Dec 14 19:03 s5-10-booking-detail.png
+-rw-r--r-- 1 runner runner  20308 Dec 14 19:03 s5-10-booking-detail.xml
