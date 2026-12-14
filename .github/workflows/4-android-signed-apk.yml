@@ -2,6 +2,8 @@ name: Android signed APK (review)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [qa-1.20]
 
 permissions:
   contents: write
@@ -133,6 +135,11 @@ jobs:
           echo "sha256 = $sha"
           echo "bytes = $size"
           notes="Joe Sharm Travel 1.21 (versionCode 22) - after sign-out the app returns to the welcome screen, and a step that needs an account sends the user to sign in instead of an error dialog. sha256: $sha bytes: $size commit: $GITHUB_SHA"
-          gh release create "$tag" "out-release/$asset" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "out-release/$asset" --clobber
+            gh release edit "$tag" --notes "$notes" --title "Joe Sharm Travel 1.21" --latest
+          else
+            gh release create "$tag" "out-release/$asset" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
+          fi
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
