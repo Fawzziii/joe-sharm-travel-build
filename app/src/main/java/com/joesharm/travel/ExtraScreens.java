@@ -132,20 +132,8 @@ abstract class ExtraScreens extends TouristScreens {
         sum.setOrientation(LinearLayout.VERTICAL);
         sum.setBackground(round(Color.WHITE, 20));
         sum.setPadding(dp(14), dp(12), dp(14), dp(12));
-        LinearLayout srow = new LinearLayout(this);
-        srow.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout spcol = new LinearLayout(this);
-        spcol.setOrientation(LinearLayout.VERTICAL);
-        TextView spp = tv(cardMoney(t.price), 20, NAVY, true);
-        TextView sppl = tv(T("per_person"), 11, MUTED, false);
-        spcol.addView(spp);
-        spcol.addView(sppl);
-        srow.addView(spcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        Button sbook = btn(T("book"), CORAL);
-        tap(sbook, new Runnable() { public void run() { openBooking(t); } });
-        srow.addView(sbook, new LinearLayout.LayoutParams(-2, -2));
-        if (rtl()) mirrorRow(srow);
-        sum.addView(srow);
+        // The price and the way to book live in the pinned bar under the page, once. This card says
+        // only what the bar cannot: how the next departure stands and how cancellation works.
         Store.Departure sdep = store.departure(t.id, t.nextStart());
         int sleft = sdep == null ? t.seatsTotal : sdep.seatsLeft;
         if (!t.nextStart().isEmpty()) {
@@ -155,8 +143,7 @@ abstract class ExtraScreens extends TouristScreens {
             sum.addView(srem, lp(8));
         }
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
-            TextView sfree = tv(L4("Free cancellation", "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430",
-                    "Cancellazione gratuita", "\u0625\u0644\u063a\u0627\u0621 \u0645\u062c\u0627\u0646\u064a"), 12, TEAL, true);
+            TextView sfree = tv(T("free_cancel_12"), 12, TEAL, true);
             sfree.setGravity(ga);
             sum.addView(sfree, lp(4));
         }
@@ -441,6 +428,25 @@ abstract class ExtraScreens extends TouristScreens {
         sub.setGravity(ga);
         b.addView(sub, lp(4));
 
+        // A trip with nothing bookable gets an honest empty state instead of a live confirm button.
+        if (!staffUi() && !hasBookableDeparture(t.id)) {
+            LinearLayout ec = (LinearLayout) card(16);
+            TextView eh = tv(T("no_departures_now"), 15, INK, true);
+            eh.setGravity(ga);
+            ec.addView(eh);
+            TextView eb = tv(T("check_back_later"), 13, MUTED, false);
+            eb.setGravity(ga);
+            ec.addView(eb, lp(6));
+            if (!isGuest()) {
+                TextView sup = tv(T("support_title"), 13, TEAL, true);
+                sup.setGravity(ga);
+                tap(sup, new Runnable() { public void run() { screen = "support"; render(); } });
+                ec.addView(sup, lp(10));
+            }
+            b.addView(ec, lp(14));
+            return;
+        }
+
         // 1. the day and the departure, straight from the trip schedule
         LinearLayout dc = (LinearLayout) card(14);
         dc.setBackground(round(Color.WHITE, 20));
@@ -495,7 +501,7 @@ abstract class ExtraScreens extends TouristScreens {
         TextView pl = tv(L4("Price", "\u0426\u0435\u043d\u0430", "Prezzo", "\u0627\u0644\u0633\u0639\u0631"), 13, TEAL, true);
         pl.setGravity(ga);
         pc.addView(pl);
-        pc.addView(kvRow(T("per_person"), tv(cardMoney(t.price), 14, NAVY, true)), lp(10));
+        pc.addView(kvRow(T("per_person"), tv(cardMoney(t.price), 13, MUTED, true)), lp(10));
         if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(cardMoney(t.childPrice), 14, NAVY, true)), lp(6));
         if (t.seasonPercent > 0) {
             String win = t.seasonFrom + "  -  " + t.seasonTo;
@@ -525,7 +531,7 @@ abstract class ExtraScreens extends TouristScreens {
         // 4. where the guide picks them up
         LinearLayout kc = (LinearLayout) card(14);
         kc.setBackground(round(Color.WHITE, 20));
-        TextView kl = tv(T("pickup"), 13, TEAL, true);
+        TextView kl = tv(T("pickup") + "  \u00b7  " + T("required_lbl"), 13, TEAL, true);
         kl.setGravity(ga);
         kc.addView(kl);
         // The office already runs a fixed set of pickup places for this trip, so the tourist taps
