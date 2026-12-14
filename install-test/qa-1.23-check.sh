@@ -122,40 +122,57 @@ for i in 1 2 3; do [ "$(has_text Skip)" = "yes" ] && { tap_text "Skip"; sleep 4;
 if wait_text "Account" 45; then pass "signed in"; else fail "never reached the signed-in tabs"; fi
 adb exec-out screencap -p > "$OUTD/q2-signed-in.png"
 
-# 3. language: four choices, each one visible, and the choice survives a restart
-# The Account screen stays on screen while the language changes, so the chips are tapped in place.
-switch_lang() {
-  if ! scroll_to "$1"; then fail "language row '$1' not found"; return 1; fi
-  tap_text "$1"; sleep 6
-  return 0
+# 3. language: the four chips (EN/RU/IT/AR) on the Account screen, and the choice survives a restart
+# The chips are labelled with the language codes, not the language names.
+switch_lang() {  # $1 = chip label, $2 = a word only that language shows
+  if ! scroll_to "=$1"; then fail "language chip '$1' not found"; return 1; fi
+  tap_text "=$1"; sleep 6
+  if wait_text "$2" 25; then pass "language chip '$1' shows '$2'"; else fail "language did not switch: '$2' missing"; fi
 }
-check_lang() {  # $1 = a word that only that language shows
-  if wait_text "$1" 25; then pass "language shows '$1'"; else fail "language did not switch: '$1' missing"; fi
-}
-tap_text "=Account"; sleep 5
+tap_text "=Account"; sleep 6
 adb exec-out screencap -p > "$OUTD/q2b-account.png"
-switch_lang "Русский" && check_lang "Аккаунт" && adb exec-out screencap -p > "$OUTD/q3-ru.png"
-switch_lang "Italiano" && check_lang "Account" && adb exec-out screencap -p > "$OUTD/q4-it.png"
-switch_lang "العربية" && check_lang "حسابي" && adb exec-out screencap -p > "$OUTD/q5-ar.png"
-switch_lang "English" && check_lang "Account" && adb exec-out screencap -p > "$OUTD/q6-en.png"
+switch_lang "RU" "Аккаунт" && adb exec-out screencap -p > "$OUTD/q3-ru.png"
+switch_lang "IT" "Account" && adb exec-out screencap -p > "$OUTD/q4-it.png"
+switch_lang "AR" "حسابي" && adb exec-out screencap -p > "$OUTD/q5-ar.png"
+switch_lang "EN" "Account" && adb exec-out screencap -p > "$OUTD/q6-en.png"
 adb shell am force-stop $PKG; sleep 2
 adb shell am start -W -n "$ACT" > /dev/null 2>&1; sleep 10
 if wait_text "Account" 30; then pass "the chosen language survived a restart"; else fail "language did not survive a restart"; fi
 adb exec-out screencap -p > "$OUTD/q7-after-restart.png"
 
-# 4. the booking form opens with its departure, price and pickup, and is not submitted
-tap_text "Explore"; sleep 5
-tap_text "Details"; sleep 5
-if wait_text "Book" 25; then pass "trip page offers Book"; else fail "trip page has no Book"; fi
-tap_text "Book"; sleep 5
-if wait_text "Date and departure" 25; then pass "booking form opened"; else fail "booking form did not open"; fi
-say "booking form -- 'Required' present: $(has_text 'Required')"
-say "booking form -- pickup field present: $(has_text 'Hotel name')"
-say "booking form -- confirm button present: $(has_text 'Confirm booking')"
-[ "$(has_text 'Confirm booking')" = "yes" ] || fail "the booking form has no confirm button"
+# 4. the booking form opens from the trip page and is not submitted by this check
+tap_text "=Explore"; sleep 7
+adb exec-out screencap -p > "$OUTD/q7b-explore.png"
+say "-- explore text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
+xy=$(dump; python3 - <<'PYCARD'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+best=None
+for m in re.finditer(r'<node[^>]*?text="([^"]{8,})"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    t=m.group(1); a,b,c,d=map(int,m.groups()[1:])
+    if b>1500 or (d-b)<30: continue
+    best=((a+c)//2,(b+d)//2); break
+print((str(best[0])+' '+str(best[1])) if best else '')
+PYCARD
+)
+say "trip card tap at: [$xy]"
+[ -n "$xy" ] && adb shell input tap $xy
+sleep 7
+adb exec-out screencap -p > "$OUTD/q7c-trip.png"
+if wait_text "Book now" 25; then pass "trip page opened"; else fail "trip page did not open"; fi
+tap_text "=Book now"; sleep 6
 adb exec-out screencap -p > "$OUTD/q8-booking-form.png"
-say "note: the booking is deliberately not submitted, so no test booking lands in the live database"
-adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
+if wait_text "Confirm booking" 25; then pass "booking form opened"; else fail "booking form did not open"; fi
+say "booking form -- pickup field present: $(has_edit)"
+say "booking form -- departure shown: $(has_text '8:30')"
+say "note: this check does not submit the booking"
+adb shell input keyevent 4; sleep 2
+adb shell input keyevent 4; sleep 2
 
 # 5. the admin account sees the admin tabs
 adb shell am force-stop $PKG; sleep 2
