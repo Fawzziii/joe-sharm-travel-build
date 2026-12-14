@@ -1,0 +1,224 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+b6556efdf8ec888b
+##### helpers v3 #####
+##### STAGE 3a: trip page as a guest #####
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+ == s3-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml s3-00-home
+shot s3-00-home
+tap 'Bedouin' at [334 1046]
+ == s3-01-trip-top
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-01-trip-top
+shot s3-01-trip-top
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Bedouin dinner with camel ride  @360,789 || [-T] 38 USD  @249,913 || [CT] Book now  @553,919 || [-T] 38 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == s3-02-trip-scroll-1
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-1
+shot s3-02-trip-scroll-1
+ == s3-02-trip-scroll-2
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-2
+shot s3-02-trip-scroll-2
+ == s3-02-trip-scroll-3
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-3
+shot s3-02-trip-scroll-3
+ == s3-02-trip-scroll-4
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-4
+shot s3-02-trip-scroll-4
+ == s3-02-trip-scroll-5
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-5
+shot s3-02-trip-scroll-5
+ == s3-02-trip-scroll-6
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-6
+shot s3-02-trip-scroll-6
+ == s3-02-trip-scroll-7
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-7
+shot s3-02-trip-scroll-7
+ == s3-02-trip-scroll-8
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Bedouin dinner with camel ride | 38 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml s3-02-trip-scroll-8
+shot s3-02-trip-scroll-8
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Bedouin dinner with camel ride  @360,789 || [-T] 38 USD  @249,913 || [CT] Book now  @553,919 || [-T] 38 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ -- looking for share, compare, reviews
+MISS text among: Share
+MISS text among: Compare
+MISS text among: Reviews
+MISS text among: See all
+ -- book now as a guest
+tap_row 'Book now' (click) at [553 919]
+ == s3-04-guest-booknow
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Bedouin dinner with camel ride | Date and departure | 14 December
+20 left | 19 December
+20 left | 21 December
+20 left | 26 December
+20 left | 28 December
+20 left | 2 January 2027
+20 left | 4 January 2027
+20 left | 9 January 2027
+20 left | 11 January 2027
+20 left | 16 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml s3-04-guest-booknow
+shot s3-04-guest-booknow
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Bedouin dinner with camel ride  @360,334 || [-T] Date and departure  @360,449 || [CT] 14 December
+20 left  @158,565 || [CT] 19 December
+20 left  @374,565 || [CT] 21 December
+20 left  @158,709 || [CT] 26 December
+20 left  @374,709 || [CT] 28 December
+20 left  @158,853 || [CT] 2 January 2027
+20 left  @384,853 || [CT] 4 January 2027
+20 left  @168,997 || [CT] 9 January 2027
+20 left  @405,997 || [CT] 11 January 2027
+20 left  @175,1101 || [CT] 16 January 2027
+20 left  @426,1101 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+##### STAGE 3b: booking form fields #####
+MISS field 0
+MISS field 1
+MISS field 2
+ == s3-05-form-filled
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml s3-05-form-filled
+shot s3-05-form-filled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,856 || [-T] Half day  ·  38 USD  @186,825 || [-T] Most popular  @360,934 || [-T] Bedouin dinner with camel ride  @334,1046 || [-T] ›  @634,1057 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: Tomorrow
+MISS text among: Today
+MISS text among: +
+MISS text among: Confirm
+MISS text among: Book now
+MISS text among: Continue
+ == s3-07-final
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml s3-07-final
+shot s3-07-final
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,856 || [-T] Half day  ·  38 USD  @186,825 || [-T] Most popular  @360,934 || [-T] Bedouin dinner with camel ride  @334,1046 || [-T] ›  @634,1057 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 15376
+-rw-r--r-- 1 runner runner 9862578 Dec 14 15:19 lc.txt
+-rw-r--r-- 1 runner runner  343224 Dec 14 15:17 s3-00-home.png
+-rw-r--r-- 1 runner runner   17214 Dec 14 15:17 s3-00-home.xml
+-rw-r--r-- 1 runner runner  502214 Dec 14 15:17 s3-01-trip-top.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:17 s3-01-trip-top.xml
+-rw-r--r-- 1 runner runner  502185 Dec 14 15:17 s3-02-trip-scroll-1.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:17 s3-02-trip-scroll-1.xml
+-rw-r--r-- 1 runner runner  502185 Dec 14 15:17 s3-02-trip-scroll-2.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:17 s3-02-trip-scroll-2.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-3.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-3.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-4.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-4.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-5.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-5.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-6.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-6.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-7.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-7.xml
+-rw-r--r-- 1 runner runner  502443 Dec 14 15:18 s3-02-trip-scroll-8.png
+-rw-r--r-- 1 runner runner   14452 Dec 14 15:18 s3-02-trip-scroll-8.xml
+-rw-r--r-- 1 runner runner   86461 Dec 14 15:19 s3-04-guest-booknow.png
+-rw-r--r-- 1 runner runner   13325 Dec 14 15:19 s3-04-guest-booknow.xml
+-rw-r--r-- 1 runner runner  343610 Dec 14 15:19 s3-05-form-filled.png
+-rw-r--r-- 1 runner runner   17214 Dec 14 15:19 s3-05-form-filled.xml
+-rw-r--r-- 1 runner runner  343610 Dec 14 15:19 s3-07-final.png
+-rw-r--r-- 1 runner runner   17214 Dec 14 15:19 s3-07-final.xml
