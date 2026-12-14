@@ -13,11 +13,13 @@ fail(){ echo "FAIL: $*" | tee -a "$SUM"; FAILS=$((FAILS+1)); }
 pass(){ echo "PASS: $*" | tee -a "$SUM"; }
 if [ -z "$ZZ_PASS" ]; then say "ZZ_PASS is not set - the test account password must come from a repository secret"; exit 1; fi
 APK="$OUTD/JoeSharm-Travel-release.apk"
-adb shell settings put global animator_duration_scale 0 > /dev/null 2>&1
+for k in animator_duration_scale transition_animation_scale window_animation_scale; do
+  adb shell settings put global $k 0 > /dev/null 2>&1
+done
 
 # A dump can fail while the app is animating ("could not get idle state"), so every read retries.
 dump(){ for i in 1 2 3 4 5 6; do
-          adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1
+          adb shell uiautomator dump --compressed /sdcard/u.xml > /dev/null 2>&1
           if adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi
           sleep 2
         done
@@ -74,7 +76,7 @@ PY
   echo "tap_edit[$n] at: [$xy]" | tee -a "$SUM"
   [ -n "$xy" ] && adb shell input tap $xy
 }
-fg(){ adb shell dumpsys activity activities 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | grep -q "$PKG"; }
+fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
 scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe 540 1500 540 500 500; sleep 2; i=$((i+1)); done; return 1; }
@@ -91,7 +93,20 @@ say "$(adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName' | he
 # 1) The app opens on the welcome step.
 adb shell am force-stop $PKG; sleep 1
 adb shell am start -W -n "$ACT" --es jst_lang en > "$OUTD/signout-start.log" 2>&1
-if wait_text "All kinds of trips" 90; then pass "welcome step on launch"; else fail "the welcome step never appeared on launch"; fi
+say "am start: $(grep -m1 -E 'Status|Error' "$OUTD/signout-start.log" | tr -d '\r')"
+say "pid: $(adb shell pidof "$PKG" | tr -d '\r')"
+say "focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r')"
+if wait_text "All kinds of trips" 90; then
+  pass "welcome step on launch"
+else
+  fail "the welcome step never appeared on launch"
+  say "diag focus: $(adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r')"
+  say "diag dump: $(adb shell uiautomator dump --compressed /sdcard/d.xml 2>&1 | tr -d '\r' | head -2)"
+  say "diag nodes: $(adb shell cat /sdcard/d.xml 2>/dev/null | grep -c '<node')"
+  adb exec-out screencap -p > "$OUTD/so0-diag.png"
+  adb logcat -d > "$OUTD/diag-logcat.txt" 2>&1
+  say "diag logcat tail: $(grep -E "FATAL|AndroidRuntime|JSLife|ActivityManager: Start proc" "$OUTD/diag-logcat.txt" | tail -5 | tr '\n' ' ')"
+fi
 adb exec-out screencap -p > "$OUTD/so1-welcome.png"
 
 # 2) Sign in with the test account.
