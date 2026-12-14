@@ -1,0 +1,256 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+3ebf63ac8b3a71ab
+##### helpers v3 #####
+##### 1 + 2. tourist sign-in, three input methods #####
+ welcome:
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ method 1 for zezofawzi1+zzbook@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzbook@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ signed in with method 1
+ SIGNED=1
+ home:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t2-home
+shot t2-home
+MISS text among: Tiran trip
+ trip details:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t2-trip-top
+shot t2-trip-top
+ trip bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t5-trip-bottom
+shot t5-trip-bottom
+MISS tap_row 'Book now' (click)
+ booking screen:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+saved xml t2-booking-before
+shot t2-booking-before
+MISS tap_row 'Tomorrow' (click)
+ after Tomorrow:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t2-booking-tomorrow
+shot t2-booking-tomorrow
+MISS tap_row 'Today' (click)
+ after Today:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t2-booking-today
+shot t2-booking-today
+ booking bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t5-booking-bottom
+shot t5-booking-bottom
+no crash
+##### 3. ZZTEST booking #####
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Confirm' (click)
+ before filling:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+tap field 0 at [400 710]
+MISS field 1
+MISS field 2
+MISS field 3
+ booking filled:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. |  01000000000 | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT]  01000000000  @400,710 || [CT] Save  @360,852
+saved xml t3-booking-filled
+shot t3-booking-filled
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Pay' (click)
+ confirmation:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. |  01000000000 | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT]  01000000000  @400,710 || [CT] Save  @360,852
+saved xml t3-confirmation
+shot t3-confirmation
+ confirmation bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. |  01000000000 | Save
+saved xml t3-confirmation-bottom
+shot t3-confirmation-bottom
+no crash
+##### admin sign-in with logcat #####
+ method 1 for zezofawzi1+zzadmin@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ admin rc=0
+MISS text among: Manage
+ manage tab:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t6-manage
+shot t6-manage
+ manage bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t6-manage-bottom
+shot t6-manage-bottom
+MISS text among: Profile
+ profile bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t6-profile-bottom
+shot t6-profile-bottom
+MISS text among: Home
+ admin home:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml t7-home
+shot t7-home
+MISS tap_row 'Today' (click)
+ today:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+saved xml t7-today
+shot t7-today
+##### summary #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ FATAL count: 0
+ PERMISSION_DENIED total: 0
+--- done ---
+total 3192
+-rw-r--r-- 1 runner runner  369344 Dec 14 12:32 lc-final.txt
+-rw-r--r-- 1 runner runner 1792234 Dec 14 12:29 lc.txt
+-rw-r--r-- 1 runner runner   58817 Dec 14 12:31 signin-m1-result.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:31 signin-m1-result.xml
+-rw-r--r-- 1 runner runner   58537 Dec 14 12:27 t2-booking-before.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:27 t2-booking-before.xml
+-rw-r--r-- 1 runner runner   58537 Dec 14 12:27 t2-booking-today.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:27 t2-booking-today.xml
+-rw-r--r-- 1 runner runner   58537 Dec 14 12:27 t2-booking-tomorrow.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:27 t2-booking-tomorrow.xml
+-rw-r--r-- 1 runner runner   58844 Dec 14 12:26 t2-home.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:26 t2-home.xml
+-rw-r--r-- 1 runner runner   58844 Dec 14 12:26 t2-trip-top.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:26 t2-trip-top.xml
+-rw-r--r-- 1 runner runner   56694 Dec 14 12:28 t3-booking-filled.png
+-rw-r--r-- 1 runner runner    7174 Dec 14 12:28 t3-booking-filled.xml
+-rw-r--r-- 1 runner runner   56605 Dec 14 12:29 t3-confirmation-bottom.png
+-rw-r--r-- 1 runner runner    7174 Dec 14 12:29 t3-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner   56711 Dec 14 12:29 t3-confirmation.png
+-rw-r--r-- 1 runner runner    7174 Dec 14 12:29 t3-confirmation.xml
+-rw-r--r-- 1 runner runner   58566 Dec 14 12:27 t5-booking-bottom.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:27 t5-booking-bottom.xml
+-rw-r--r-- 1 runner runner   58537 Dec 14 12:27 t5-trip-bottom.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:27 t5-trip-bottom.xml
+-rw-r--r-- 1 runner runner   58817 Dec 14 12:31 t6-manage-bottom.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:31 t6-manage-bottom.xml
+-rw-r--r-- 1 runner runner   58817 Dec 14 12:31 t6-manage.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:31 t6-manage.xml
+-rw-r--r-- 1 runner runner   58817 Dec 14 12:31 t6-profile-bottom.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:31 t6-profile-bottom.xml
+-rw-r--r-- 1 runner runner   58868 Dec 14 12:32 t7-home.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:32 t7-home.xml
+-rw-r--r-- 1 runner runner   58868 Dec 14 12:32 t7-today.png
+-rw-r--r-- 1 runner runner    7175 Dec 14 12:32 t7-today.xml
