@@ -55,9 +55,13 @@ class AdminExtra {
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
         c.addView(m.tv(m.T("today_panel"), 14, MainActivity.INK, true));
-        line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount));
-        line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.seatsWord(tomorrowCount));
-        line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed) + "  \u00b7  " + m.money(owedAmount));
+        // Every row that looks tappable opens the booking list it counts, already filtered.
+        line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount),
+                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = "today"; m.bookingPayFilter = ""; m.screen = "home"; m.render(); } });
+        line(m, c, m.T("tomorrow_bookings"), m.nd(String.valueOf(tomorrowCount)) + " " + m.seatsWord(tomorrowCount),
+                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = "tomorrow"; m.bookingPayFilter = ""; m.screen = "home"; m.render(); } });
+        line(m, c, m.T("owed"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed) + "  \u00b7  " + m.money(owedAmount),
+                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
         if (!todayTrips.isEmpty()) {
             StringBuilder todayList = new StringBuilder();
             int shown = 0;
@@ -74,6 +78,13 @@ class AdminExtra {
         b.addView(c, m.lp(10));
     }
 
+    /** A row of the summary: plain when there is nowhere to go, a way in when there is. */
+    static void line(MainActivity m, LinearLayout c, String label, String value, final Runnable go) {
+        line(m, c, label, value);
+        if (go == null) return;
+        View last = c.getChildAt(c.getChildCount() - 1);
+        last.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go.run(); } });
+    }
     static void line(MainActivity m, LinearLayout c, String label, String value) {
         LinearLayout r = new LinearLayout(m);
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -206,26 +217,29 @@ class AdminExtra {
         c.addView(m.tv(m.T("support_inbox"), 14, MainActivity.INK, true));
         Button open = m.btn(m.T("support_inbox"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                final LinearLayout f = new LinearLayout(m);
-                f.setOrientation(LinearLayout.VERTICAL);
-                f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
-                f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
-                final android.app.Dialog dlg = m.sheet(f);
-                final com.google.firebase.firestore.ListenerRegistration[] reg =
-                        new com.google.firebase.firestore.ListenerRegistration[1];
-                dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
-                });
-                reg[0] = m.store.cloud.watchSupportThreads(new CloudStore.Done<List<Map<String, Object>>>() {
-                    public void ok(List<Map<String, Object>> threads) { fillThreads(m, f, dlg, threads); }
-                    public void fail(Exception e) { m.showError(e); }
-                });
-                dlg.show();
-            }
+            public void onClick(View v) { openSupportInbox(m); }
         });
         c.addView(open, m.lp(10));
         b.addView(c, m.lp(10));
+    }
+
+    /** The staff support inbox, opened from the Manage tab and from its own card. */
+    static void openSupportInbox(final MainActivity m) {
+        final LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
+        f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
+        final android.app.Dialog dlg = m.sheet(f);
+        final com.google.firebase.firestore.ListenerRegistration[] reg =
+                new com.google.firebase.firestore.ListenerRegistration[1];
+        dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+            public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+        });
+        reg[0] = m.store.cloud.watchSupportThreads(new CloudStore.Done<List<Map<String, Object>>>() {
+            public void ok(List<Map<String, Object>> threads) { fillThreads(m, f, dlg, threads); }
+            public void fail(Exception e) { m.showError(e); }
+        });
+        dlg.show();
     }
 
     /** Draws the thread list into the open sheet, and redraws it whenever the list changes. */
