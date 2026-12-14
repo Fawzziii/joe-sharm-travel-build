@@ -145,7 +145,14 @@ abstract class TouristScreens extends AuthScreens {
                 public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
             });
             idc.addView(out);
-            // Deleting the account is irreversible, so it asks twice and then really runs.
+            // Deleting the account is irreversible: a rule and a gap keep it away from Sign out, so
+            // a thumb aiming for one never lands on the other.
+            View cut = new View(this);
+            cut.setBackgroundColor(0x140A1F33);
+            LinearLayout.LayoutParams cutlp = new LinearLayout.LayoutParams(-1, dp(1));
+            cutlp.topMargin = dp(16);
+            cutlp.bottomMargin = dp(6);
+            idc.addView(cut, cutlp);
             TextView del = tv(T("delete_account"), 13, RED, true);
             del.setPadding(dp(2), dp(14), dp(2), dp(2));
             del.setOnClickListener(new View.OnClickListener() {
@@ -222,9 +229,11 @@ abstract class TouristScreens extends AuthScreens {
         pnv.setSingleLine(true);
         pnv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tt.addView(pnv);
-        TextView pev = tv(u.email, 12, MUTED, false);
-        pev.setSingleLine(true);
-        pev.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        // The address wraps at the @ instead of being cut: a half-shown email is not an address.
+        TextView pev = tv(u.email == null ? "" : u.email.replace("@", "@\u200B"), 12, MUTED, false);
+        pev.setSingleLine(false);
+        pev.setMaxLines(2);
+        pev.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
         tt.addView(pev, lp(2));
         tt.addView(chip(T("r_" + u.role), 0x1AC8A24A, NAVY, 11), lp(6));
         top.addView(tt);
@@ -928,4 +937,4 @@ abstract class TouristScreens extends AuthScreens {
             contactBlock(b, "support", "");
         }
     }
-}
+                    }
