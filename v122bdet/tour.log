@@ -1,0 +1,71 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as admin and pass the gate #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE B: admin bookings list and the booking detail #####
+ == bd-00-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | Home | Manage | Bookings | Reviews | Profile
+saved xml bd-00-all-bookings
+shot bd-00-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [C]   @360,940 || [-T] Boat trip to Ras Mohammed and White Isla  @360,850 || [-T] GXBQAO  @360,952 || [-T] Fawzi Abdallatif  ·  1 seat  ·  Sat, 13   @360,1009 || [-T] Pickup point: El sinblawin  @360,1066 || [-T] Booked on: 14 Dec 2026 · 13:35  @360,1112 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'GXBQAO' at [360 952]
+ == bd-01-booking-detail
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | GXBQAO | Booked | Cash on the day | Trip | Date | Sat, 13 Mar · 9:00 AM | seat | 1 | Pickup point | El sinblawin | Directions | Add to calendar | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Payment
+saved xml bd-01-booking-detail
+shot bd-01-booking-detail
+ NODES: [-T] Boat trip to Ras Mohammed and White Isla  @360,171 || [-T] GXBQAO  @108,312 || [-T] Booked  @257,312 || [-T] Cash on the day  @449,312 || [-T] Trip  @360,395 || [-T] Date  @91,484 || [-T] Sat, 13 Mar · 9:00 AM  @391,484 || [-T] seat  @87,553 || [-T] 1  @387,553 || [-T] Pickup point  @140,622 || [-T] El sinblawin  @440,622 || [CT] Directions  @360,721 || [CT] Add to calendar  @360,847 || [-T] Tourist  @360,969 || [-T] Name  @99,1058 || [-T] Fawzi Abdallatif  @399,1058 || [-T] Booked on  @130,1127 || [-T] 2026-12-14 13:35  @430,1127 || [-T] Payment  @360,1222
+ == bd-02-booking-detail-scrolled
+ ON SCREEN: Add to calendar | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Payment | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml bd-02-booking-detail-scrolled
+shot bd-02-booking-detail-scrolled
+ NODES: [CT] Add to calendar  @360,92 || [-T] Tourist  @360,202 || [-T] Name  @99,291 || [-T] Fawzi Abdallatif  @399,291 || [-T] Booked on  @130,360 || [-T] 2026-12-14 13:35  @430,360 || [-T] Payment  @360,455 || [-T] Booking total  @147,544 || [-T] 55 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 55 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+ == bd-03-booking-detail-bottom
+ ON SCREEN: Add to calendar | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Payment | Booking total | 55 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml bd-03-booking-detail-bottom
+shot bd-03-booking-detail-bottom
+ NODES: [CT] Add to calendar  @360,92 || [-T] Tourist  @360,202 || [-T] Name  @99,291 || [-T] Fawzi Abdallatif  @399,291 || [-T] Booked on  @130,360 || [-T] 2026-12-14 13:35  @430,360 || [-T] Payment  @360,455 || [-T] Booking total  @147,544 || [-T] 55 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 55 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+##### STAGE C: the unpaid and cancelled filters #####
+tap 'Unpaid' at [162 406]
+ == bd-04-unpaid
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | Home | Manage | Bookings | Reviews | Profile
+saved xml bd-04-unpaid
+shot bd-04-unpaid
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [C]   @360,940 || [-T] Boat trip to Ras Mohammed and White Isla  @360,850 || [-T] GXBQAO  @360,952 || [-T] Fawzi Abdallatif  ·  1 seat  ·  Sat, 13   @360,1009 || [-T] Pickup point: El sinblawin  @360,1066 || [-T] Booked on: 14 Dec 2026 · 13:35  @360,1112 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Cancelled' at [537 406]
+ == bd-05-cancelled
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Nothing matches | Home | Manage | Bookings | Reviews | Profile
+saved xml bd-05-cancelled
+shot bd-05-cancelled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Nothing matches  @360,807 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+no crash
+--- done ---
+total 8148
+-rw-r--r-- 1 runner runner  100409 Dec 14 22:09 bd-00-all-bookings.png
+-rw-r--r-- 1 runner runner   15962 Dec 14 22:09 bd-00-all-bookings.xml
+-rw-r--r-- 1 runner runner   86364 Dec 14 22:09 bd-01-booking-detail.png
+-rw-r--r-- 1 runner runner   11539 Dec 14 22:09 bd-01-booking-detail.xml
+-rw-r--r-- 1 runner runner   77436 Dec 14 22:09 bd-02-booking-detail-scrolled.png
+-rw-r--r-- 1 runner runner   10823 Dec 14 22:09 bd-02-booking-detail-scrolled.xml
+-rw-r--r-- 1 runner runner   77402 Dec 14 22:09 bd-03-booking-detail-bottom.png
+-rw-r--r-- 1 runner runner   10823 Dec 14 22:09 bd-03-booking-detail-bottom.xml
+-rw-r--r-- 1 runner runner  101026 Dec 14 22:10 bd-04-unpaid.png
+-rw-r--r-- 1 runner runner   15962 Dec 14 22:10 bd-04-unpaid.xml
+-rw-r--r-- 1 runner runner   68235 Dec 14 22:10 bd-05-cancelled.png
+-rw-r--r-- 1 runner runner   14172 Dec 14 22:10 bd-05-cancelled.xml
+-rw-r--r-- 1 runner runner 7733939 Dec 14 22:10 lc.txt
