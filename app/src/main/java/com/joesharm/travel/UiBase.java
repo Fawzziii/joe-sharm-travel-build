@@ -1138,6 +1138,25 @@ abstract class UiBase extends Activity {
         return "";
     }
 
+    /** True when a trip actually carries a review. No star, average or "top rated" appears before it. */
+    boolean hasRatings() {
+        for (Store.Trip t : store.trips()) if (store.avgRating(t.id) > 0) return true;
+        return false;
+    }
+
+    /**
+     * True when the trip still has a departure a tourist can book: today or later, with a free seat.
+     * Every screen that offers booking asks this, so no screen can offer a trip that cannot be booked.
+     */
+    boolean hasBookableDeparture(String tripId) {
+        String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
+        for (Store.Departure d : store.departures(tripId)) {
+            if (d.seatsLeft <= 0 || d.start == null || d.start.length() < 10) continue;
+            if (d.start.substring(0, 10).compareTo(today) >= 0) return true;
+        }
+        return false;
+    }
+
 
 
     /** Dark status-bar icons on the light background. Needs the decor view, so call it after setContentView. */
@@ -1596,7 +1615,11 @@ abstract class UiBase extends Activity {
     void catGrid(LinearLayout b, final boolean fromHome) {
         Store.User u = store.session();
         java.util.List<String> cats = new java.util.ArrayList<String>();
-        for (String c : Store.CATS) if (!c.equals("offers")) cats.add(c);
+        // A category with nothing in it is not a destination: it is left out until it has a trip.
+        for (String c : Store.CATS) {
+            if (c.equals("offers")) continue;
+            for (Store.Trip t : store.trips()) if (tripVisible(t, u) && Store.catOf(t).equals(c)) { cats.add(c); break; }
+        }
         for (int k = 0; k < cats.size(); k += 2) {
             LinearLayout r2 = new LinearLayout(this);
             for (int m = 0; m < 2; m++) {
@@ -1689,4 +1712,4 @@ abstract class UiBase extends Activity {
         });
         return r;
     }
-                }
+}
