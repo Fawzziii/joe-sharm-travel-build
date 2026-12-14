@@ -1,0 +1,186 @@
+Performing Streamed Install
+Success
+    versionCode=20 minSdk=24 targetSdk=36
+    versionName=1.19
+##### 0. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+8e500dc4ea8add98
+##### helpers v3 #####
+##### 1 + 2. tourist sign-in, three input methods #####
+ welcome:
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ method 1 for 
+MISS field 0
+ email still empty with method 1
+shot signin-m1-empty
+ method 2 for 
+MISS field 0
+ email still empty with method 2
+shot signin-m2-empty
+ method 3 for 
+MISS field 0
+ email still empty with method 3
+shot signin-m3-empty
+ SIGNED=0
+##### admin sign-in with logcat #####
+ method 1 for zezofawzi1+zzadmin@gmail.com
+MISS field 0
+ email still empty with method 1
+shot signin-m1-empty
+ admin rc=1
+ ---- admin failure log ----
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:     "details": [
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:       {
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "reason": "ACCESS_DENIED",
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "domain": "googleapis.com",
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "metadata": {
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:           "service": "firebaseinstallations.googleapis.com"
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         }
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:       },
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:       {
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "locale": "en-US",
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:         "message": "Permission denied on the service."
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:       }
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:     ]
+12-14 11:56:46.962  6576  6596 W Firebase-Installations:   }
+12-14 11:56:46.962  6576  6596 W Firebase-Installations: }
+12-14 11:56:46.962  6576  6596 W Firebase-Installations: ]
+12-14 11:56:46.962  6576  6596 W Firebase-Installations: Firebase options used while communicating with Firebase server APIs: AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8, joe-sharm-travel-demo, 1:135256327080:android:d5364d44fd8174ae97939d
+12-14 11:56:46.962  6576  6596 E Firebase-Installations: Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.
+12-14 11:56:47.066  6576  6650 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":156025,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-14 11:56:48.244  6576  6619 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: FCM Registration failed!. Won't retry the operation.
+12-14 11:56:48.246  6576  6619 E FirebaseMessaging: java.util.concurrent.ExecutionException: d2.f: Firebase Installations Service is unavailable. Please try again later.
+12-14 11:56:48.246  6576  6619 E FirebaseMessaging: 	at com.google.firebase.messaging.FirebaseMessaging.a(SourceFile:99)
+12-14 11:56:48.294  6576  6619 E FirebaseMessaging: Topic sync or token retrieval failed on hard failure exceptions: FCM Registration failed!. Won't retry the operation.
+12-14 11:56:57.947  1771  6353 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@e668a74} with executor MoreExecutors.directExecutor()
+12-14 11:56:57.947  1771  6353 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 11:56:58.324  1771  6353 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@8afcd6e} with executor MoreExecutors.directExecutor()
+12-14 11:56:58.324  1771  6353 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-14 11:56:58.931  5592  6683 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 11:56:58.931  5592  6683 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 11:56:58.931  5592  6683 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 11:56:58.931  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 11:56:58.931  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 11:56:58.931  5592  6683 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-14 11:56:58.933  5592  6683 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 11:56:58.933  5592  6683 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 11:56:58.933  5592  6683 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 11:56:58.933  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 11:56:58.933  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 11:56:58.934  5592  6683 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 11:56:58.934  5592  6683 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-14 11:56:58.934  5592  6683 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-14 11:56:58.934  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-14 11:56:58.934  5592  6683 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-14 11:56:58.940  5640  6668 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-14 11:56:59.088  5592  6703 W GmsPipelineLogger: java.lang.NullPointerException
+12-14 11:56:59.173  5640  6698 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 11:56:59.173  5640  6698 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 11:56:59.178  5640  6698 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-14 11:56:59.178  5640  6698 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-14 11:57:07.131  1771  2276 E cr_CronetUrlRequestContext: Exception in upload method
+12-14 11:57:16.740  1771  1771 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-14 11:57:16.746  1771  3034 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-14 11:57:16.786  1771  1771 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-14 11:57:16.794  1771  2171 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-14 11:57:43.026  5592  5592 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-14 11:57:43.026  5592  5592 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-14 11:57:43.382  1512  1770 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-14 11:57:44.450  5640  6699 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+##### summary #####
+    versionCode=20 minSdk=24 targetSdk=36
+    versionName=1.19
+ FATAL count: 0
+ PERMISSION_DENIED total: 2
+--- done ---
+total 2988
+-rw-r--r-- 1 runner runner 576100 Dec 14 11:57 lc-admin-fail.txt
+-rw-r--r-- 1 runner runner 576986 Dec 14 11:57 lc-final.txt
+-rw-r--r-- 1 runner runner 495475 Dec 14 11:57 signin-m1-empty.png
+-rw-r--r-- 1 runner runner 701383 Dec 14 11:56 signin-m2-empty.png
+-rw-r--r-- 1 runner runner 701383 Dec 14 11:56 signin-m3-empty.png
