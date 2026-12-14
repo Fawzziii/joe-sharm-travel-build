@@ -1,0 +1,318 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+5483148663f17e2f
+##### helpers v3 #####
+##### A. tourist: phone gate, back behaviour, then save #####
+ method 1 for zezofawzi1+zzbook@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzbook@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ at gate:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml g-gate
+shot g-gate
+ after back from gate:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+saved xml g-after-back
+shot g-after-back
+no crash
+##### A2. sign in again, fill the phone, save #####
+ method 1 for zezofawzi1+zzbook@gmail.com
+MISS text among: Sign in تسجيل الدخول
+MISS field 0
+ email still empty with method 1
+shot signin-m1-empty
+ gate again:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+MISS field 0
+ phone filled:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml g-phone-filled
+shot g-phone-filled
+MISS tap_row 'Save' (click)
+ after save:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+saved xml g-after-save
+shot g-after-save
+no crash
+##### 2 + 5. trip and booking chips #####
+MISS text among: Tiran trip
+ trip details:
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml t2-trip-top
+shot t2-trip-top
+ trip bottom:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com010000000000 | zezofawzi1+zzbook@gmail.com010000000001 | zezofawzi1+zzbook@gmail.com010000000002 | zezofawzi1+zzbook@gmail.com010000000003 | zezofawzi1+zzbook@gmail.com010000000004 | zezofawzi1+zzbook@gmail.com010000000005 | zezofawzi1+zzbook@gmail.com010000000006 | zezofawzi1+zzbook@gmail.com010000000007 | zezofawzi1+zzbook@gmail.com010000000008 | zezofawzi1+zzbook@gmail.com010000000009 | zezofawzi1+zzbook@gmail.com01000000000
+saved xml t5-trip-bottom
+shot t5-trip-bottom
+MISS tap_row 'Book now' (click)
+ booking screen:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com010000000000 | zezofawzi1+zzbook@gmail.com010000000001 | zezofawzi1+zzbook@gmail.com010000000002 | zezofawzi1+zzbook@gmail.com010000000003 | zezofawzi1+zzbook@gmail.com010000000004 | zezofawzi1+zzbook@gmail.com010000000005 | zezofawzi1+zzbook@gmail.com010000000006 | zezofawzi1+zzbook@gmail.com010000000007 | zezofawzi1+zzbook@gmail.com010000000008 | zezofawzi1+zzbook@gmail.com010000000009 | zezofawzi1+zzbook@gmail.com01000000000
+ NODES: [C]   @360,176 || [-T] zezofawzi1+zzbook@gmail.com010000000000  @94,172 || [C]   @360,280 || [-T] zezofawzi1+zzbook@gmail.com010000000001  @94,280 || [-T] zezofawzi1+zzbook@gmail.com010000000001 Search null @416,279 || [C]   @360,392 || [-T] zezofawzi1+zzbook@gmail.com010000000002  @94,392 || [-T] zezofawzi1+zzbook@gmail.com010000000002 Search null @416,391 || [C]   @360,504 || [-T] zezofawzi1+zzbook@gmail.com010000000003  @94,504 || [-T] zezofawzi1+zzbook@gmail.com010000000003 Search null @416,503 || [C]   @360,616 || [-T] zezofawzi1+zzbook@gmail.com010000000004  @94,616 || [-T] zezofawzi1+zzbook@gmail.com010000000004 Search null @416,615 || [C]   @360,728 || [-T] zezofawzi1+zzbook@gmail.com010000000005  @94,728 || [-T] zezofawzi1+zzbook@gmail.com010000000005 Search null @416,727 || [C]   @360,840 || [-T] zezofawzi1+zzbook@gmail.com010000000006  @94,840 || [-T] zezofawzi1+zzbook@gmail.com010000000006 Search null @416,839 || [C]   @360,952 || [-T] zezofawzi1+zzbook@gmail.com010000000007  @94,952 || [-T] zezofawzi1+zzbook@gmail.com010000000007 Search null @416,951 || [C]   @360,1064 || [-T] zezofawzi1+zzbook@gmail.com010000000008  @94,1064 || [-T] zezofawzi1+zzbook@gmail.com010000000008 Search null @416,1063 || [C]   @360,1176 || [-T] zezofawzi1+zzbook@gmail.com010000000009  @94,1176 || [-T] zezofawzi1+zzbook@gmail.com010000000009 Search null @416,1175 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzbook@gmail.com01000000000  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+saved xml t2-booking-before
+shot t2-booking-before
+MISS tap_row 'Tomorrow' (click)
+ after Tomorrow:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com010000000000 | zezofawzi1+zzbook@gmail.com010000000001 | zezofawzi1+zzbook@gmail.com010000000002 | zezofawzi1+zzbook@gmail.com010000000003 | zezofawzi1+zzbook@gmail.com010000000004 | zezofawzi1+zzbook@gmail.com010000000005 | zezofawzi1+zzbook@gmail.com010000000006 | zezofawzi1+zzbook@gmail.com010000000007 | zezofawzi1+zzbook@gmail.com010000000008 | zezofawzi1+zzbook@gmail.com010000000009 | zezofawzi1+zzbook@gmail.com01000000000
+saved xml t2-booking-tomorrow
+shot t2-booking-tomorrow
+MISS tap_row 'Today' (click)
+ after Today:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com010000000000 | zezofawzi1+zzbook@gmail.com010000000001 | zezofawzi1+zzbook@gmail.com010000000002 | zezofawzi1+zzbook@gmail.com010000000003 | zezofawzi1+zzbook@gmail.com010000000004 | zezofawzi1+zzbook@gmail.com010000000005 | zezofawzi1+zzbook@gmail.com010000000006 | zezofawzi1+zzbook@gmail.com010000000007 | zezofawzi1+zzbook@gmail.com010000000008 | zezofawzi1+zzbook@gmail.com010000000009 | zezofawzi1+zzbook@gmail.com01000000000
+saved xml t2-booking-today
+shot t2-booking-today
+ booking bottom:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com010000000000 | zezofawzi1+zzbook@gmail.com010000000001 | zezofawzi1+zzbook@gmail.com010000000002 | zezofawzi1+zzbook@gmail.com010000000003 | zezofawzi1+zzbook@gmail.com010000000004 | zezofawzi1+zzbook@gmail.com010000000005 | zezofawzi1+zzbook@gmail.com010000000006 | zezofawzi1+zzbook@gmail.com010000000007 | zezofawzi1+zzbook@gmail.com010000000008 | zezofawzi1+zzbook@gmail.com010000000009 | zezofawzi1+zzbook@gmail.com01000000000
+saved xml t5-booking-bottom
+shot t5-booking-bottom
+no crash
+##### 3. ZZTEST booking #####
+ NODES: [C]   @360,176 || [-T] zezofawzi1+zzbook@gmail.com010000000000  @94,172 || [C]   @360,280 || [-T] zezofawzi1+zzbook@gmail.com010000000001  @94,280 || [-T] zezofawzi1+zzbook@gmail.com010000000001 Search null @416,279 || [C]   @360,392 || [-T] zezofawzi1+zzbook@gmail.com010000000002  @94,392 || [-T] zezofawzi1+zzbook@gmail.com010000000002 Search null @416,391 || [C]   @360,504 || [-T] zezofawzi1+zzbook@gmail.com010000000003  @94,504 || [-T] zezofawzi1+zzbook@gmail.com010000000003 Search null @416,503 || [C]   @360,616 || [-T] zezofawzi1+zzbook@gmail.com010000000004  @94,616 || [-T] zezofawzi1+zzbook@gmail.com010000000004 Search null @416,615 || [C]   @360,728 || [-T] zezofawzi1+zzbook@gmail.com010000000005  @94,728 || [-T] zezofawzi1+zzbook@gmail.com010000000005 Search null @416,727 || [C]   @360,840 || [-T] zezofawzi1+zzbook@gmail.com010000000006  @94,840 || [-T] zezofawzi1+zzbook@gmail.com010000000006 Search null @416,839 || [C]   @360,952 || [-T] zezofawzi1+zzbook@gmail.com010000000007  @94,952 || [-T] zezofawzi1+zzbook@gmail.com010000000007 Search null @416,951 || [C]   @360,1064 || [-T] zezofawzi1+zzbook@gmail.com010000000008  @94,1064 || [-T] zezofawzi1+zzbook@gmail.com010000000008 Search null @416,1063 || [C]   @360,1176 || [-T] zezofawzi1+zzbook@gmail.com010000000009  @94,1176 || [-T] zezofawzi1+zzbook@gmail.com010000000009 Search null @416,1175 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzbook@gmail.com01000000000  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+tap field 0 at [368 125]
+MISS field 1
+MISS field 2
+MISS field 3
+ booking filled:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000000 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000001 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000002 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000003 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000004 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000005 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000006 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000007 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000008 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000009 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST
+ NODES: [C]   @360,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,255 || [C]   @360,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,367 || [C]   @360,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,479 || [C]   @360,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,591 || [C]   @360,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,703 || [C]   @360,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,815 || [C]   @360,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,927 || [C]   @360,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1039 || [C]   @360,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1151 || [C]   @360,1244 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1248 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1261 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+saved xml t3-booking-filled
+shot t3-booking-filled
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Pay' (click)
+ confirmation:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000000 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000001 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000002 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000003 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000004 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000005 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000006 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000007 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000008 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000009 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST
+ NODES: [C]   @360,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,255 || [C]   @360,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,367 || [C]   @360,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,479 || [C]   @360,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,591 || [C]   @360,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,703 || [C]   @360,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,815 || [C]   @360,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,927 || [C]   @360,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1039 || [C]   @360,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1151 || [C]   @360,1244 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1248 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1261 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+saved xml t3-confirmation
+shot t3-confirmation
+ confirmation bottom:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000000 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000001 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000002 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000003 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000004 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000005 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000006 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000007 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000008 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000009 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST
+saved xml t3-confirmation-bottom
+shot t3-confirmation-bottom
+no crash
+##### 4. guest path #####
+tap 'Continue as guest' at [360 1138]
+skip tour at [614 146]
+ guest home:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml t4-guest-home
+shot t4-guest-home
+tap 'trip' at [380 393]
+ guest trip:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+saved xml t4-guest-trip
+shot t4-guest-trip
+MISS tap_row 'Book now' (click)
+ guest booking:
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Half day  ·  38 USD | Most popular | Bedouin dinner with camel ride | › | Home | Explore | Bookings | Account
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,856 || [-T] Half day  ·  38 USD  @186,825 || [-T] Most popular  @360,934 || [-T] Bedouin dinner with camel ride  @334,1046 || [-T] ›  @634,1057 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+saved xml t4-guest-booking
+shot t4-guest-booking
+no crash
+##### 6 + 7. admin: phone, manage, profile, guests #####
+ method 1 for zezofawzi1+zzadmin@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ admin gate:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+tap field 0 at [400 710]
+tap_row 'Save' (click) at [360 852]
+ admin after save:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+shot t6-admin-after-save
+saved xml t6-admin-after-save
+MISS text among: Manage
+ manage tab:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+saved xml t6-manage
+shot t6-manage
+ manage bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+saved xml t6-manage-bottom
+shot t6-manage-bottom
+MISS text among: Profile
+ profile bottom:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+saved xml t6-profile-bottom
+shot t6-profile-bottom
+MISS text among: Home
+ admin home:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+saved xml t7-home
+shot t7-home
+MISS tap_row 'Today' (click)
+ today:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | 01000000001 | Enter your phone number. | Save
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] 01000000001  @400,710 || [-T] Enter your phone number.  @360,804 || [CT] Save  @360,911
+saved xml t7-today
+shot t7-today
+MISS tap_row 'Tomorrow' (click)
+ tomorrow:
+ ON SCREEN: zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000000 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000001 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000002 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000003 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000004 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000005 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000006 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000007 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000008 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST10000000009 | zezofawzi1+zzbook@gmail.com0ZZTEST QA01000000000ZZTESTZZTEST
+ NODES: [C]   @360,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,256 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,255 || [C]   @360,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,368 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,367 || [C]   @360,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,480 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,479 || [C]   @360,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,592 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,591 || [C]   @360,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,704 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,703 || [C]   @360,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,816 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,815 || [C]   @360,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,928 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,927 || [C]   @360,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1040 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1039 || [C]   @360,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1152 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1151 || [C]   @360,1244 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @94,1248 || [-T] zezofawzi1+zzbook@gmail.com0ZZTEST QA010 Search null @416,1261 || [-]  Search @360,125 || [C]  Google app @74,125 || [CT] zezofawzi1+zzbook@gmail.com0ZZTEST QA010  @368,125 || [C]  Clear search box @650,125 || [-]  Home @360,640
+saved xml t7-tomorrow
+shot t7-tomorrow
+no crash
+--- done ---
+total 6812
+-rw-r--r-- 1 runner runner 701556 Dec 14 12:40 g-after-back.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 12:40 g-after-back.xml
+-rw-r--r-- 1 runner runner 701188 Dec 14 12:41 g-after-save.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 12:41 g-after-save.xml
+-rw-r--r-- 1 runner runner  59026 Dec 14 12:40 g-gate.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 12:40 g-gate.xml
+-rw-r--r-- 1 runner runner 701294 Dec 14 12:41 g-phone-filled.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 12:41 g-phone-filled.xml
+-rw-r--r-- 1 runner runner 625799 Dec 14 12:50 lc.txt
+-rw-r--r-- 1 runner runner 495556 Dec 14 12:41 signin-m1-empty.png
+-rw-r--r-- 1 runner runner  59189 Dec 14 12:48 signin-m1-result.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 12:48 signin-m1-result.xml
+-rw-r--r-- 1 runner runner 119008 Dec 14 12:42 t2-booking-before.png
+-rw-r--r-- 1 runner runner  21979 Dec 14 12:42 t2-booking-before.xml
+-rw-r--r-- 1 runner runner 119670 Dec 14 12:43 t2-booking-today.png
+-rw-r--r-- 1 runner runner  21979 Dec 14 12:43 t2-booking-today.xml
+-rw-r--r-- 1 runner runner 119008 Dec 14 12:42 t2-booking-tomorrow.png
+-rw-r--r-- 1 runner runner  21979 Dec 14 12:42 t2-booking-tomorrow.xml
+-rw-r--r-- 1 runner runner 701342 Dec 14 12:42 t2-trip-top.png
+-rw-r--r-- 1 runner runner  11905 Dec 14 12:42 t2-trip-top.xml
+-rw-r--r-- 1 runner runner 126903 Dec 14 12:43 t3-booking-filled.png
+-rw-r--r-- 1 runner runner  23495 Dec 14 12:43 t3-booking-filled.xml
+-rw-r--r-- 1 runner runner 115818 Dec 14 12:44 t3-confirmation-bottom.png
+-rw-r--r-- 1 runner runner  22619 Dec 14 12:44 t3-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner 126339 Dec 14 12:44 t3-confirmation.png
+-rw-r--r-- 1 runner runner  23495 Dec 14 12:44 t3-confirmation.xml
+-rw-r--r-- 1 runner runner 339811 Dec 14 12:46 t4-guest-booking.png
+-rw-r--r-- 1 runner runner  17213 Dec 14 12:46 t4-guest-booking.xml
+-rw-r--r-- 1 runner runner 343747 Dec 14 12:45 t4-guest-home.png
+-rw-r--r-- 1 runner runner  17214 Dec 14 12:45 t4-guest-home.xml
+-rw-r--r-- 1 runner runner 339840 Dec 14 12:46 t4-guest-trip.png
+-rw-r--r-- 1 runner runner  17213 Dec 14 12:46 t4-guest-trip.xml
+-rw-r--r-- 1 runner runner 119670 Dec 14 12:43 t5-booking-bottom.png
+-rw-r--r-- 1 runner runner  21979 Dec 14 12:43 t5-booking-bottom.xml
+-rw-r--r-- 1 runner runner 119008 Dec 14 12:42 t5-trip-bottom.png
+-rw-r--r-- 1 runner runner  21979 Dec 14 12:42 t5-trip-bottom.xml
+-rw-r--r-- 1 runner runner  61140 Dec 14 12:48 t6-admin-after-save.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:48 t6-admin-after-save.xml
+-rw-r--r-- 1 runner runner  61109 Dec 14 12:49 t6-manage-bottom.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:49 t6-manage-bottom.xml
+-rw-r--r-- 1 runner runner  61109 Dec 14 12:49 t6-manage.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:49 t6-manage.xml
+-rw-r--r-- 1 runner runner  61109 Dec 14 12:49 t6-profile-bottom.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:49 t6-profile-bottom.xml
+-rw-r--r-- 1 runner runner  61109 Dec 14 12:49 t7-home.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:49 t7-home.xml
+-rw-r--r-- 1 runner runner  61166 Dec 14 12:50 t7-today.png
+-rw-r--r-- 1 runner runner   7523 Dec 14 12:50 t7-today.xml
+-rw-r--r-- 1 runner runner 133370 Dec 14 12:50 t7-tomorrow.png
+-rw-r--r-- 1 runner runner  23501 Dec 14 12:50 t7-tomorrow.xml
