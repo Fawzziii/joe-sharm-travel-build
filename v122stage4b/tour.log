@@ -1,0 +1,62 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+ VERSIONCODE OK 23
+##### STAGE A: sign in #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in three chunks
+tap field 0 at [400 450]
+ email landed (chunks)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: form gone, signed in
+skip tour at [614 146]
+MISS text among: Skip Next تخطي
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ GATE: no phone screen after sign in
+##### STAGE B: open the Tiran trip from the home list #####
+tap 'Tiran Island boat trip' at [334 945]
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 54 USD  @249,913 || [CT] Book now  @553,919 || [-T] 54 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [553 919]
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 54 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 54 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+-- tap a departure chip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 54 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 54 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+-- fill the visible fields
+MISS field 0
+MISS field 1
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Confirm' (click)
+MISS tap_row 'Book now' (click)
+MISS tap_row 'Continue' (click)
+MISS tap_row 'Reserve' (click)
+MISS tap_row 'Send request' (click)
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ---- booking log ----
+ NODES: [-T] Top rated  @314,58 || [CT] See all  @646,52 || [C]   @188,336 || [-T] Sharm El Sheikh city tour  @188,384 || [-T] 27 USD  @162,494 || [-T] ›  @322,494 || [-T] Half day  @188,562 || [C]   @532,336 || [-T] Boat trip to Ras Mohammed and White Isla  @532,384 || [-T] 59 USD  @506,494 || [-T] ›  @666,494 || [-T] Full day  @532,562 || [-T] Nearby trips  @314,662 || [CT] See all  @646,662 || [C]   @188,924 || [-T] Speed boat adventure  @188,986 || [-T] 43 USD  @162,1062 || [-T] ›  @322,1062 || [-T] Half day  @188,1116 || [C]   @532,924 || [-T] Super Safari  @532,986 || [-T] 65 USD  @506,1062 || [-T] ›  @666,1062 || [-T] Half day  @532,1116 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE C: bookings tab and the booking detail #####
+tap 'Bookings' at [447 1226]
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: ZZTEST
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE D: account screen bottom and sign out #####
+tap 'Account' at [621 1226]
+ NODES: [-T] Share the code with a friend. They write  @360,107 || [CT] Share on WhatsApp  @360,243 || [C]   @360,409 || [-T] Replay app tour  @360,409 || [-T] App  @360,552 || [-T] Joe Sharm Travel · v1.22 (23)  @360,615 || [CT] Privacy  @360,682 || [CT] Terms  @360,759 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Sign out' (click)
+ NODES: [-T] Share the code with a friend. They write  @360,107 || [CT] Share on WhatsApp  @360,243 || [C]   @360,409 || [-T] Replay app tour  @360,409 || [-T] App  @360,552 || [-T] Joe Sharm Travel · v1.22 (23)  @360,615 || [CT] Privacy  @360,682 || [CT] Terms  @360,759 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 1164
+-rw-r--r-- 1 runner runner 324711 Dec 14 18:35 lc-booking.txt
+-rw-r--r-- 1 runner runner 862306 Dec 14 18:36 lc.txt
