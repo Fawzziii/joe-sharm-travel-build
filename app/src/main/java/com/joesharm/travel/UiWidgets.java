@@ -877,6 +877,17 @@ abstract class UiWidgets extends UiBase {
     String nd(String x) { return LocalizedLabels.latinDigits(x); }
 
 
+    /** A trip price as the tourist sees it, in the currency on screen. */
+    long shownPrice(long eur) {
+        double rate = rateOf(curCode());
+        return rate <= 0 ? eur : Math.round(eur * rate);
+    }
+    /** A euro limit, in the currency on screen, so the filter and the prices agree. */
+    long bandLimit(int eur) {
+        double rate = rateOf(curCode());
+        return rate <= 0 ? eur : Math.round(eur * rate);
+    }
+
     /** One amount format across trip cards, details and booking screens. */
     String money(long eur) { return moneyTimes(eur, 1); }
 
@@ -1083,9 +1094,12 @@ abstract class UiWidgets extends UiBase {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), dp(12), dp(16), dp(14));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView lab = tv(L4("Most popular", "\u0421\u0430\u043c\u043e\u0435 \u043f\u043e\u043f\u0443\u043b\u044f\u0440\u043d\u043e\u0435", "Pi\u00f9 richiesto", "\u0627\u0644\u0623\u0643\u062b\u0631 \u0637\u0644\u0628\u0627\u064b"), 11, GOLDTX, true);
-        lab.setGravity(ga);
-        col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
+        // "Top rated" only once a review exists; before that the card carries no claim at all.
+        if (hasRatings()) {
+            TextView lab = tv(T("home_top_rated"), 11, GOLDTX, true);
+            lab.setGravity(ga);
+            col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
+        }
         TextView nm = tv(t.title(li).trim(), 19, Color.WHITE, true);
         nm.setGravity(ga); nm.setMaxLines(3);
         col.addView(tripOpenHint(nm, 0xFFC8A24A), lp(3));
@@ -1178,9 +1192,12 @@ abstract class UiWidgets extends UiBase {
     boolean matchesFilters(Store.Trip t) {
         if (onlyFavs && !isFav(t.id)) return false;
         if (onlyTopRated && store.avgRating(t.id) < 4.0) return false;
-        if (priceBand == 1 && t.price >= 25) return false;
-        if (priceBand == 2 && (t.price < 25 || t.price > 50)) return false;
-        if (priceBand == 3 && t.price <= 50) return false;
+        // The band is a limit in the currency on screen, converted with the same rate the prices use,
+        // so a chip can never say one currency while the list shows another.
+        long shown = shownPrice(t.price);
+        if (priceBand == 1 && shown >= bandLimit(25)) return false;
+        if (priceBand == 2 && (shown < bandLimit(25) || shown > bandLimit(50))) return false;
+        if (priceBand == 3 && shown <= bandLimit(50)) return false;
         return true;
     }
 
@@ -1192,16 +1209,33 @@ abstract class UiWidgets extends UiBase {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         TextView fv = chip("\u2665  " + T("favs"), onlyFavs ? NAVY : 0x14000000, onlyFavs ? Color.WHITE : INK, 12);
-        fv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyFavs = !onlyFavs; render(); } });
+        if (isGuest()) {
+            // A guest has nowhere to keep a favourite: the tap asks for the account instead of
+            // showing an empty list that looks like the app has no trips.
+            fv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { toast(T("signin_to_save")); promptSignIn(); }
+            });
+        } else {
+            fv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyFavs = !onlyFavs; render(); } });
+        }
+        final boolean rated = hasRatings();
+        if (!rated) onlyTopRated = false;
         TextView tr = chip("\u2605  " + T("top_rated_4"), onlyTopRated ? NAVY : 0x14000000, onlyTopRated ? Color.WHITE : INK, 12);
         tr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyTopRated = !onlyTopRated; render(); } });
-        final String[] bands = {T("any_price"), T("price_lt25"), T("price_25_50"), T("price_gt50")};
+        // A band nobody can read is worse than no band: the euro limit is converted to the currency
+        // the tourist is actually shown, and that currency is named in the chip.
+        String code = curCode();
+        if (rateOf(code) <= 0) code = "EUR";
+        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
+        final String[] bands = {T("any_price"), "\u2264 " + lo, lo + " \u2013 " + hi, "\u2265 " + hi};
         TextView pr = chip(bands[priceBand], priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);
         pr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { priceBand = (priceBand + 1) % 4; render(); } });
         row.addView(fv);
-        LinearLayout.LayoutParams g1 = new LinearLayout.LayoutParams(-2, -2);
-        g1.leftMargin = dp(6);
-        row.addView(tr, g1);
+        if (rated) {
+            LinearLayout.LayoutParams g1 = new LinearLayout.LayoutParams(-2, -2);
+            g1.leftMargin = dp(6);
+            row.addView(tr, g1);
+        }
         LinearLayout.LayoutParams g2 = new LinearLayout.LayoutParams(-2, -2);
         g2.leftMargin = dp(6);
         row.addView(pr, g2);
@@ -1224,14 +1258,15 @@ abstract class UiWidgets extends UiBase {
             for (Store.Trip t : vis) b.addView(tripCardH(t), lp(12));
             return;
         }
+        final boolean rated = hasRatings();
         java.util.List<Store.Trip> top = new java.util.ArrayList<Store.Trip>(vis);
-        java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
+        if (rated) java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
             public int compare(Store.Trip a, Store.Trip c) { return Double.compare(store.avgRating(c.id), store.avgRating(a.id)); }
         });
         b.addView(heroCard(top.get(0)), lp(2));
         java.util.List<Store.Trip> rest = new java.util.ArrayList<Store.Trip>(top.subList(1, top.size()));
         if (!rest.isEmpty()) {
-            homeSectionHead(b, L4("Top rated", "\u041b\u0443\u0447\u0448\u0438\u0435 \u043f\u043e \u0440\u0435\u0439\u0442\u0438\u043d\u0433\u0443", "I pi\u00f9 votati", "\u0627\u0644\u0623\u0639\u0644\u0649 \u062a\u0642\u064a\u064a\u0645\u0627\u064b"), 16);
+            homeSectionHead(b, rated ? T("home_top_rated") : T("more_trips"), 16);
             cardRow(b, rest.subList(0, Math.min(6, rest.size())), 8);
             java.util.List<Store.Trip> soon = new java.util.ArrayList<Store.Trip>(rest.subList(Math.min(2, rest.size()), rest.size()));
             if (soon.isEmpty()) soon.addAll(rest);
