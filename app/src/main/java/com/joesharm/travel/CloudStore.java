@@ -139,7 +139,22 @@ final class CloudStore {
         patch.put("phone", v);
         db.collection("profiles").document(me.uid).update(patch)
             .addOnSuccessListener(x -> { me.phone = v; done.ok(null); })
-            .addOnFailureListener(done::fail);
+            .addOnFailureListener(err -> {
+                // An account with no profile document yet cannot be updated. Create the minimal
+                // profile the rules expect instead; never overwrite an existing one.
+                String msg = err.getMessage() == null ? "" : err.getMessage();
+                if (!msg.contains("No document to update")) { done.fail(err); return; }
+                FirebaseUser u = auth.getCurrentUser();
+                if (u == null) { done.fail(err); return; }
+                Map<String,Object> fresh = new HashMap<String,Object>();
+                String nm = me.name == null || me.name.trim().isEmpty() ? "Traveler" : me.name.trim();
+                fresh.put("name", nm);
+                fresh.put("email", u.getEmail() == null ? "" : u.getEmail());
+                fresh.put("phone", v);
+                db.collection("profiles").document(me.uid).set(fresh)
+                    .addOnSuccessListener(x -> { me.name = nm; me.phone = v; done.ok(null); })
+                    .addOnFailureListener(done::fail);
+            });
     }
 
     void resetPassword(String email, Done<Void> done) {
@@ -1111,4 +1126,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-            }
+                                                                                                                   }
