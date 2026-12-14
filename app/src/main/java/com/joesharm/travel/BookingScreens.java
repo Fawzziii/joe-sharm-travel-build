@@ -72,8 +72,8 @@ abstract class BookingScreens extends ExtraScreens {
         f.addView(chips, lp(8));
 
         LinearLayout trip = section(f, T("sec_trip"));
-        if (!k.date.isEmpty()) kv(trip, T("date_lbl"), Dates.fmt(k.date, LN[li]), INK);
-        kv(trip, seatsWord(k.seats), String.valueOf(k.seats), INK);
+        if (!k.date.isEmpty()) kv(trip, T("date_time_lbl"), Dates.fmt(k.date, LN[li]), INK);
+        kv(trip, T("seats"), String.valueOf(k.seats), INK);
         if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
         if (!k.pickup.isEmpty()) {
             Button dm = btn(T("directions"), TEAL);
@@ -111,6 +111,8 @@ abstract class BookingScreens extends ExtraScreens {
         }
 
         LinearLayout pay = section(f, T("sec_payment"));
+        // The state in words as well as in colour: an empty bar alone reads as "no information".
+        kv(pay, T("status_lbl"), payLabel(k), k.fullyPaid() ? GREENOK : (k.depositOnly() ? GOLDTX : RED));
         kv(pay, T("total_lbl"), money(k.amount), INK);
         kv(pay, T("paid_lbl"), money(k.paidTotal()), GREENOK);
         kv(pay, T("due_lbl"), money(k.due()), k.fullyPaid() ? GREENOK : RED);
@@ -147,11 +149,16 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
             });
             f.addView(ep, lp(8));
-            Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
-            cx.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
-            });
-            f.addView(cx, lp(8));
+            if ("confirmed".equals(k.status)) {
+                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
+                cx.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
+                });
+                f.addView(cx, lp(8));
+            } else {
+                // A cancelled booking offers nothing to cancel: say so instead of a dead-looking button.
+                f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(8));
+            }
         }
         Button close = btn(T("close"), NAVY);
         close.setOnClickListener(new View.OnClickListener() {
@@ -449,7 +456,7 @@ abstract class BookingScreens extends ExtraScreens {
             if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "")) all.add(b2);
         }
         if (all.isEmpty()) {
-            b.addView(tv(T("no_match"), 15, MUTED, false), lp(20));
+            b.addView(tv(T("no_booking_match"), 15, MUTED, false), lp(20));
             return;
         }
         java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() { public int compare(Store.Booking x, Store.Booking y) { if (x.ts != y.ts) return x.ts > y.ts ? -1 : 1; return y.code.compareTo(x.code); } });
@@ -654,12 +661,34 @@ abstract class BookingScreens extends ExtraScreens {
                     if (amt <= 0) { toast(T("amount_received")); return; }
                     if (amt > k.due()) { toast(T("over_remaining")); return; }
                     if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
-                    busy = true;
+                    // Editing what a booking has paid is an admin act: show the new numbers and ask once more.
                     Store.User me = store.session();
                     String by = me == null ? "" : me.name;
+                    confirmCollect(k, amt, by, opId, dlg);
+                }
+            }, dlg), lp(10));
+        }
+        dlg.show();
+    }
+
+
+    /** Last look at a payment edit before it is written: the amount, and what the booking owes after it. */
+    void confirmCollect(final Store.Booking k, final long amt, final String by, final String opId, final Dialog parent) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.addView(tv(T("confirm_collect"), 17, NAVY, true));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
+        f.addView(tv(String.format(T("collect_confirm_body"), money(amt), money(k.paidTotal() + amt),
+                money(Math.max(0, k.due() - amt))), 13, INK, false), lp(10));
+        final Dialog dlg = sheet(f);
+        f.addView(dialogActions(T("confirm_collect"), GREENOK, new Runnable() {
+            public void run() {
+                if (busy) return;
+                busy = true;
                     if (store.cloud != null) {
                         store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
-                            public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("payment_added")); render(); }
+                            public void ok(Void x) { busy = false; dlg.dismiss(); parent.dismiss(); toast(T("payment_added")); render(); }
                             public void fail(Exception e) { busy = false; showError(e); }
                         });
                     } else {
@@ -672,12 +701,12 @@ abstract class BookingScreens extends ExtraScreens {
                         store.saveBooking(k);
                         busy = false;
                         dlg.dismiss();
+                        parent.dismiss();
                         toast(T("payment_added"));
                         render();
                     }
                 }
             }, dlg), lp(10));
-        }
         dlg.show();
     }
 
@@ -1168,4 +1197,4 @@ abstract class BookingScreens extends ExtraScreens {
         paint[0].run();
         dlg.show();
     }
-                    }
+            }
