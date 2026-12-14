@@ -135,9 +135,11 @@ final class CloudStore {
         if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
         final String v = e164(phone);
         if (v.isEmpty()) { done.fail(new IllegalArgumentException("Enter a phone number with a country code.")); return; }
+        final String uid = writeUid();
+        if (uid.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
         Map<String,Object> patch = new HashMap<String,Object>();
         patch.put("phone", v);
-        db.collection("profiles").document(me.uid).update(patch)
+        db.collection("profiles").document(uid).update(patch)
             .addOnSuccessListener(x -> { me.phone = v; done.ok(null); })
             .addOnFailureListener(err -> {
                 // An account with no profile document yet cannot be updated. Create the minimal
@@ -151,7 +153,7 @@ final class CloudStore {
                 fresh.put("name", nm);
                 fresh.put("email", u.getEmail() == null ? "" : u.getEmail());
                 fresh.put("phone", v);
-                db.collection("profiles").document(me.uid).set(fresh)
+                db.collection("profiles").document(uid).set(fresh)
                     .addOnSuccessListener(x -> { me.name = nm; me.phone = v; done.ok(null); })
                     .addOnFailureListener(done::fail);
             });
@@ -211,8 +213,20 @@ final class CloudStore {
     boolean isGuest() { return me != null && "guest".equals(me.role); }
     /** A real account, tourist or admin. Guests never get a device token. */
     boolean signedIn() { return Store.hasAccount(me); }
+    /**
+     * The account a write belongs to. The live session always wins over the profile object a screen
+     * was built with, so a write can never land on the account that was signed in before it.
+     */
+    static String writeUidOf(String liveUid, String heldUid) {
+        return liveUid == null ? "" : liveUid.trim();
+    }
+    /** The uid of the session that exists right now, or "" when there is none. */
+    private String writeUid() {
+        FirebaseUser u = auth.getCurrentUser();
+        return writeUidOf(u == null ? null : u.getUid(), me == null ? null : me.uid);
+    }
     /** The account id to read or write, or "" when there is nobody signed in (a guest owns nothing). */
-    String uid() { return signedIn() ? me.uid.trim() : ""; }
+    String uid() { return signedIn() ? writeUid() : ""; }
     void sendVerification(Done<Void> done) {
         FirebaseUser u = auth.getCurrentUser();
         if (u == null) { done.fail(new IllegalStateException("Not signed in")); return; }
@@ -300,7 +314,7 @@ final class CloudStore {
         String id = uid() + "_" + deviceKey();
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
-        m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", me.uid);
+        m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", uid());
         db.collection("userTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
     }
     void logout() { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
@@ -383,7 +397,7 @@ final class CloudStore {
         android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
                 + " role=" + (me == null ? "null" : me.role) + " adminQuery=" + adminQuery
                 + " fromCacheProfile=" + fromCache);
-        listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",me.uid)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
+        listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",writeUid())).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ android.util.Log.e("JSBook", "bookings ERROR: " + e); error(e);return;} if(s==null)return;
             android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
                     + " fromCache=" + s.getMetadata().isFromCache()
@@ -724,12 +738,12 @@ final class CloudStore {
         });
     }
     void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
-        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         final Store.User user=me;
         final DocumentReference tRef=db.collection("trips").document(tripId);
         final DocumentReference dRef=tRef.collection("dates").document(date);
         final DocumentReference bRef=db.collection("bookings").document();
-        final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=user.uid;b.name=user.name;b.phone=user.phone;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
+        final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=writeUid();b.name=user.name;b.phone=user.phone;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
         java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));b.code=code.toString();
         tx(tx->{
             DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
@@ -809,7 +823,7 @@ final class CloudStore {
             DocumentSnapshot bs=tx.get(b);
             if(!bs.exists())return (Void)null;            // already gone: the result the user asked for
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
-            if(me==null||!me.uid.equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
+            if(me==null||!writeUid().equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
             if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
             if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 12 hours before the trip.");
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
@@ -819,7 +833,7 @@ final class CloudStore {
             long paid=booking.paidTotal();
             long refund=free?paid:0;
             // Only these three keys: the booking rules reject any other field on a cancel.
-            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
+            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis());
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -834,7 +848,7 @@ final class CloudStore {
     /** The card turns to cancelled the moment the server takes it; the next snapshot confirms it. */
     private void markCancelledLocal(String id) {
         for (Store.Booking b : bookings)
-            if (b.id.equals(id)) { b.status = "cancelled"; if (me != null) b.cancelledBy = me.uid; }
+            if (b.id.equals(id)) { b.status = "cancelled"; if (me != null) b.cancelledBy = writeUid(); }
         changed();
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
@@ -850,7 +864,7 @@ final class CloudStore {
             DocumentSnapshot ds=tx.get(dr);
             long paid=booking.paidTotal();
             // Only these three keys: the booking rules reject any other field on a cancel.
-            tx.update(b,"status","cancelled","cancelledBy",me.uid,"cancelledAt",System.currentTimeMillis());
+            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis());
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -864,7 +878,7 @@ final class CloudStore {
     }
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
-        Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=me.uid;r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
+        Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=writeUid();r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
     /** Guides and drivers, live. Caller removes the listener when its sheet closes. */
@@ -902,7 +916,7 @@ final class CloudStore {
         if(me==null||!isAdmin())return;
         Map<String,Object> m=new HashMap<>();
         m.put("ts",System.currentTimeMillis());
-        m.put("uid",me.uid==null?"":me.uid);
+        m.put("uid",uid());
         m.put("email",me.email==null?"":me.email);
         m.put("action",action==null?"":action);
         m.put("ref",ref==null?"":ref);
@@ -1126,4 +1140,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-                                                                                                                   }
+                                          }
