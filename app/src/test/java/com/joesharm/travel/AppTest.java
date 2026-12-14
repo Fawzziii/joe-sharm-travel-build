@@ -119,7 +119,7 @@ public class AppTest {
         assertEquals("tourist", second.role);
         assertNull("wrong password must fail", s.login("a@b.com", "bad"));
 
-        s.seedDemo("a@b.com");
+        TestSeed.seed(s, "a@b.com");
         assertEquals(8, s.trips().size());
         for (Store.Trip t : s.trips()) {
             for (int li = 0; li < 4; li++) {
@@ -163,7 +163,7 @@ public class AppTest {
     public void reviewsAndPickup() {
         Store s = new Store(org.robolectric.RuntimeEnvironment.getApplication());
         Store.User u = s.register("Anna", "anna@x.com", "1234");
-        s.seedDemo("anna@x.com");
+        TestSeed.seed(s, "anna@x.com");
         Store.Trip t = s.trips().get(0);
         assertEquals(0.0, s.avgRating(t.id), 0.001);
         java.util.List<String> ph = new java.util.ArrayList<String>();
@@ -195,7 +195,7 @@ public class AppTest {
     private MainActivity seeded(int langIndex) {
         MainActivity a = open();
         a.store.register("Fawzy", "owner@joesharm.com", "1234");
-        a.store.seedDemo("owner@joesharm.com");
+        TestSeed.seed(a.store, "owner@joesharm.com");
         a.li = langIndex;
         a.screen = "home";
         a.tab = 0;
@@ -328,7 +328,7 @@ public class AppTest {
     private MainActivity polish(int lang) {
         MainActivity a = open();
         a.store.register("Fawzy", "owner@joesharm.com", "1234");
-        a.store.seedDemo("owner@joesharm.com");
+        TestSeed.seed(a.store, "owner@joesharm.com");
         a.store.register("Sara", "tourist@joesharm.com", "1234");
         a.li = lang;
         a.screen = "home";
@@ -459,7 +459,7 @@ public class AppTest {
     public void animationFrames() throws Exception {
         MainActivity a = open();
         a.store.register("Fawzy", "owner@joesharm.com", "1234");
-        a.store.seedDemo("owner@joesharm.com");
+        TestSeed.seed(a.store, "owner@joesharm.com");
         a.li = 0; a.screen = "home"; a.tab = 0;
         a.motion = true;
         a.render();
@@ -2294,6 +2294,31 @@ public class AppTest {
         assertEquals(android.view.View.VISIBLE, err.getVisibility());
         assertFalse(a.busy);
         shotWrap(box, "w7_empty_signin_message");
+    }
+
+    /** A signed-out login screen never shows the phone step: that field cannot be saved. */
+    @Test
+    public void signedOutLoginStartsAtTheWelcomeStep() throws Exception {
+        MainActivity a = open();
+        a.screen = "login";
+        a.authMode = "phone";
+        android.widget.LinearLayout box = new android.widget.LinearLayout(a);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        a.loginScreen(box);
+        assertEquals("welcome", a.authMode);
+        assertNull("a signed-out screen must not offer the phone field",
+                findText(box, a.T("phone_save")));
+    }
+
+    /** A save that needs a session sends the user to sign in, not an "Sign in first." dialog. */
+    @Test
+    public void signInFirstGoesToTheLoginScreen() throws Exception {
+        MainActivity a = open();
+        a.screen = "home";
+        a.authMode = "phone";
+        a.showError(new IllegalStateException("Sign in first."));
+        assertEquals("login", a.screen);
+        assertEquals("signin", a.authMode);
     }
 
 }
