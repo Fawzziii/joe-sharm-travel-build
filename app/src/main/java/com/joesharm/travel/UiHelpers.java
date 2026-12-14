@@ -460,7 +460,12 @@ abstract class UiHelpers extends UiWidgets {
     java.util.LinkedHashMap<String, List<String>> bkDays(Store.Trip t) {
         java.util.LinkedHashMap<String, List<String>> m = new java.util.LinkedHashMap<String, List<String>>();
         String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
-        for (String s : slotList(t)) {
+        // The departures the app actually sells, not the schedule string on the trip: the trip page,
+        // Manage and this form must all read the same list, or a trip can look bookable and be empty.
+        java.util.List<String> slots = new java.util.ArrayList<String>();
+        for (Store.Departure d : store.departures(t.id)) if (d != null && d.start != null) slots.add(d.start);
+        if (slots.isEmpty()) slots = slotList(t);
+        for (String s : slots) {
             String day = s.length() >= 10 ? s.substring(0, 10) : s;
             if (day.compareTo(today) < 0) continue;
             String tm = s.length() > 11 ? s.substring(11).trim() : "";
@@ -1288,4 +1293,4 @@ abstract class UiHelpers extends UiWidgets {
         wrap.addView(closeRow, lp(6));
         dlg.show();
     }
-    }
+}
