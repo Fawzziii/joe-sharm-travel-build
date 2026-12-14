@@ -1,0 +1,176 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: welcome and sign in #####
+ == ph-00-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml ph-00-welcome
+shot ph-00-welcome
+tap 'Sign in' at [529 1059]
+ == ph-01-signin-form
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml ph-01-signin-form
+shot ph-01-signin-form
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: form gone, signed in
+skip tour at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE B: english screens #####
+ == ph-02-home
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml ph-02-home
+shot ph-02-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-03-home-scrolled
+ ON SCREEN: Tiran Island boat trip | › | Top rated | See all | Sharm El Sheikh city tour | 27 USD | Half day | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Nearby trips | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml ph-03-home-scrolled
+shot ph-03-home-scrolled
+ == ph-04-explore
+ ON SCREEN: Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical & city tours | 1 trip | Adventure trips | Home | Bookings | Account
+saved xml ph-04-explore
+shot ph-04-explore
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Explore  @360,201 || [C]   @360,322 || [CT] Search trips  @360,322 || [CT] Favourites  @111,436 || [CT] Cheapest  @282,436 || [CT] Soonest  @437,436 || [CT] Near me  @589,436 || [CT] Egypt guide  @186,565 || [CT] Questions  @518,565 || [C]   @188,841 || [-T] Historical & city tours  @188,885 || [-T] 1 trip  @188,978 || [C]   @532,807 || [-T] Adventure trips  @532,851 || [-T] 1 trip  @532,910 || [C]   @188,1093 || [C]   @532,1093 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-05-explore-scrolled
+ ON SCREEN: 1 trip | Safari excursions | 2 trips | Sea excursions | 4 trips | Spa & Turkish bath | 0 trips | Activities | WhatsApp us | Home | Explore | Bookings | Account
+saved xml ph-05-explore-scrolled
+shot ph-05-explore-scrolled
+tap 'Search trips or islands' at [380 393]
+tap field 0 at [380 393]
+ == ph-06-search-results
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml ph-06-search-results
+shot ph-06-search-results
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+MISS text among: Bedouin dinner with camel ride
+ == ph-07-trip-page
+ ON SCREEN: Mon, Dec 14 | Phone | Messages | Joe Sharm Travel | Chrome | Camera
+saved xml ph-07-trip-page
+shot ph-07-trip-page
+ NODES: [C]   @376,123 || [C]   @376,123 || [CT] Mon, Dec 14 Mon, Dec 14 @376,103 || [-]  Home @360,640 || [CT] Phone Phone @96,966 || [CT] Messages Messages @228,966 || [CT] Joe Sharm Travel Predicted app: Joe Sharm Travel @360,966 || [CT] Chrome Chrome @492,966 || [CT] Camera Camera @624,966 || [C]  Search @360,1133 || [C]  Google app @102,1133 || [C]  Voice search @522,1133 || [C]  Google Lens @618,1133
+ == ph-08-trip-page-scrolled
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-08-trip-page-scrolled
+shot ph-08-trip-page-scrolled
+MISS tap_row 'Book now' (click)
+ == ph-09-booking-form
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-09-booking-form
+shot ph-09-booking-form
+ NODES: [CT] Calendar Calendar @96,579 || [CT] Camera Camera @228,579 || [CT] Chrome Chrome @360,579 || [CT] Clock Clock @492,579 || [CT] Contacts Contacts @624,579 || [CT] Drive Drive @96,809 || [CT] Files Files @228,809 || [CT] Gmail Gmail @360,809 || [CT] Google Google @492,809 || [CT] Joe Sharm Travel Joe Sharm Travel @624,809 || [CT] Maps Maps @96,1039 || [CT] Messages Messages @228,1039 || [CT] Phone Phone @360,1039 || [CT] Photos Photos @492,1039 || [CT] Settings Settings @624,1039 || [CT] TMoble TMoble @96,1217 || [CT] YouTube YouTube @228,1217 || [CT] YT Music YT Music @360,1217 || [CT] Settings Settings @96,289 || [CT] Photos Photos @228,289 || [CT] Clock Clock @360,289 || [CT] Gmail Gmail @492,289 || [CT] YouTube YouTube @624,289 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+ == ph-10-booking-form-scrolled
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-10-booking-form-scrolled
+shot ph-10-booking-form-scrolled
+ NODES: [CT] Calendar Calendar @96,427 || [CT] Camera Camera @228,427 || [CT] Chrome Chrome @360,427 || [CT] Clock Clock @492,427 || [CT] Contacts Contacts @624,427 || [CT] Drive Drive @96,657 || [CT] Files Files @228,657 || [CT] Gmail Gmail @360,657 || [CT] Google Google @492,657 || [CT] Joe Sharm Travel Joe Sharm Travel @624,657 || [CT] Maps Maps @96,887 || [CT] Messages Messages @228,887 || [CT] Phone Phone @360,887 || [CT] Photos Photos @492,887 || [CT] Settings Settings @624,887 || [CT] TMoble TMoble @96,1117 || [CT] YouTube YouTube @228,1117 || [CT] YT Music YT Music @360,1117 || [CT] Settings Settings @96,177 || [CT] Photos Photos @228,177 || [CT] Clock Clock @360,177 || [CT] Gmail Gmail @492,177 || [CT] YouTube YouTube @624,177 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+MISS text among: Bookings
+ == ph-11-bookings
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-11-bookings
+shot ph-11-bookings
+ NODES: [CT] Calendar Calendar @96,427 || [CT] Camera Camera @228,427 || [CT] Chrome Chrome @360,427 || [CT] Clock Clock @492,427 || [CT] Contacts Contacts @624,427 || [CT] Drive Drive @96,657 || [CT] Files Files @228,657 || [CT] Gmail Gmail @360,657 || [CT] Google Google @492,657 || [CT] Joe Sharm Travel Joe Sharm Travel @624,657 || [CT] Maps Maps @96,887 || [CT] Messages Messages @228,887 || [CT] Phone Phone @360,887 || [CT] Photos Photos @492,887 || [CT] Settings Settings @624,887 || [CT] TMoble TMoble @96,1117 || [CT] YouTube YouTube @228,1117 || [CT] YT Music YT Music @360,1117 || [CT] Settings Settings @96,177 || [CT] Photos Photos @228,177 || [CT] Clock Clock @360,177 || [CT] Gmail Gmail @492,177 || [CT] YouTube YouTube @624,177 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+MISS text among: Account
+ == ph-12-account-top
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-12-account-top
+shot ph-12-account-top
+ NODES: [CT] Calendar Calendar @96,427 || [CT] Camera Camera @228,427 || [CT] Chrome Chrome @360,427 || [CT] Clock Clock @492,427 || [CT] Contacts Contacts @624,427 || [CT] Drive Drive @96,657 || [CT] Files Files @228,657 || [CT] Gmail Gmail @360,657 || [CT] Google Google @492,657 || [CT] Joe Sharm Travel Joe Sharm Travel @624,657 || [CT] Maps Maps @96,887 || [CT] Messages Messages @228,887 || [CT] Phone Phone @360,887 || [CT] Photos Photos @492,887 || [CT] Settings Settings @624,887 || [CT] TMoble TMoble @96,1117 || [CT] YouTube YouTube @228,1117 || [CT] YT Music YT Music @360,1117 || [CT] Settings Settings @96,177 || [CT] Photos Photos @228,177 || [CT] Clock Clock @360,177 || [CT] Gmail Gmail @492,177 || [CT] YouTube YouTube @624,177 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+ == ph-13-account-bottom
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml ph-13-account-bottom
+shot ph-13-account-bottom
+ NODES: [CT] Calendar Calendar @96,427 || [CT] Camera Camera @228,427 || [CT] Chrome Chrome @360,427 || [CT] Clock Clock @492,427 || [CT] Contacts Contacts @624,427 || [CT] Drive Drive @96,657 || [CT] Files Files @228,657 || [CT] Gmail Gmail @360,657 || [CT] Google Google @492,657 || [CT] Joe Sharm Travel Joe Sharm Travel @624,657 || [CT] Maps Maps @96,887 || [CT] Messages Messages @228,887 || [CT] Phone Phone @360,887 || [CT] Photos Photos @492,887 || [CT] Settings Settings @624,887 || [CT] TMoble TMoble @96,1117 || [CT] YouTube YouTube @228,1117 || [CT] YT Music YT Music @360,1117 || [CT] Settings Settings @96,177 || [CT] Photos Photos @228,177 || [CT] Clock Clock @360,177 || [CT] Gmail Gmail @492,177 || [CT] YouTube YouTube @624,177 || [-]  Search @360,125 || [C]  Google app @106,125 || [CT] Search apps, web and more  @360,125 || [C]  Voice search @518,125 || [C]  Google Lens @614,125 || [-]  Home @360,640
+MISS text among: Privacy
+MISS text among: Account
+MISS text among: Terms
+##### STAGE C: arabic RTL screens #####
+MISS text among: Account
+tap 'AR' at [96 427]
+ == ph-16-ar-home
+ ON SCREEN: Google Calendar | Make the most of every day.
+saved xml ph-16-ar-home
+shot ph-16-ar-home
+ NODES: [-T] Google Calendar Welcome to Google Calendar @359,825 || [-T] Make the most of every day.  @359,909 || [C]  next page @664,1216
+ == ph-17-ar-explore
+ ON SCREEN: Google Calendar | Make the most of every day.
+saved xml ph-17-ar-explore
+shot ph-17-ar-explore
+ NODES: [-T] Google Calendar Welcome to Google Calendar @359,825 || [-T] Make the most of every day.  @359,909 || [C]  next page @664,1216
+ == ph-18-ar-trip-page
+ ON SCREEN: Google Calendar | Make the most of every day.
+saved xml ph-18-ar-trip-page
+shot ph-18-ar-trip-page
+ NODES: [-T] Google Calendar Welcome to Google Calendar @359,825 || [-T] Make the most of every day.  @359,909 || [C]  next page @664,1216
+ == ph-19-ar-bookings
+ ON SCREEN: Google Calendar | Make the most of every day.
+saved xml ph-19-ar-bookings
+shot ph-19-ar-bookings
+ NODES: [-T] Google Calendar Welcome to Google Calendar @359,825 || [-T] Make the most of every day.  @359,909 || [C]  next page @664,1216
+ == ph-20-ar-account
+ ON SCREEN: Easy to scan and lovely to look at | Schedule View puts images and maps on your calendar. | Uses device location. | Got it
+saved xml ph-20-ar-account
+shot ph-20-ar-account
+ NODES: [-T] Easy to scan and lovely to look at  @360,777 || [-T] Schedule View puts images and maps on yo  @360,921 || [-T] Uses device location.  @360,998 || [CT] Got it  @360,1156
+ == ph-21-ar-account-bottom
+ ON SCREEN: Easy to scan and lovely to look at | Schedule View puts images and maps on your calendar. | Uses device location. | Got it
+saved xml ph-21-ar-account-bottom
+shot ph-21-ar-account-bottom
+ NODES: [-T] Easy to scan and lovely to look at  @360,777 || [-T] Schedule View puts images and maps on yo  @360,921 || [-T] Uses device location.  @360,998 || [CT] Got it  @360,1156
+no crash
+--- done ---
+total 6804
+-rw-r--r-- 1 runner runner 2841749 Dec 14 19:19 lc.txt
+-rw-r--r-- 1 runner runner   67024 Dec 14 19:12 ph-00-welcome.png
+-rw-r--r-- 1 runner runner    6847 Dec 14 19:12 ph-00-welcome.xml
+-rw-r--r-- 1 runner runner   75578 Dec 14 19:12 ph-01-signin-form.png
+-rw-r--r-- 1 runner runner   10475 Dec 14 19:12 ph-01-signin-form.xml
+-rw-r--r-- 1 runner runner  267704 Dec 14 19:14 ph-02-home.png
+-rw-r--r-- 1 runner runner   17195 Dec 14 19:13 ph-02-home.xml
+-rw-r--r-- 1 runner runner  559617 Dec 14 19:14 ph-03-home-scrolled.png
+-rw-r--r-- 1 runner runner   21478 Dec 14 19:14 ph-03-home-scrolled.xml
+-rw-r--r-- 1 runner runner   85083 Dec 14 19:14 ph-04-explore.png
+-rw-r--r-- 1 runner runner   15819 Dec 14 19:14 ph-04-explore.xml
+-rw-r--r-- 1 runner runner   75033 Dec 14 19:14 ph-05-explore-scrolled.png
+-rw-r--r-- 1 runner runner   14139 Dec 14 19:14 ph-05-explore-scrolled.xml
+-rw-r--r-- 1 runner runner  701117 Dec 14 19:15 ph-06-search-results.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 19:15 ph-06-search-results.xml
+-rw-r--r-- 1 runner runner  701117 Dec 14 19:15 ph-07-trip-page.png
+-rw-r--r-- 1 runner runner   11905 Dec 14 19:15 ph-07-trip-page.xml
+-rw-r--r-- 1 runner runner  164699 Dec 14 19:15 ph-08-trip-page-scrolled.png
+-rw-r--r-- 1 runner runner   18212 Dec 14 19:15 ph-08-trip-page-scrolled.xml
+-rw-r--r-- 1 runner runner  164699 Dec 14 19:15 ph-09-booking-form.png
+-rw-r--r-- 1 runner runner   18212 Dec 14 19:15 ph-09-booking-form.xml
+-rw-r--r-- 1 runner runner  139577 Dec 14 19:15 ph-10-booking-form-scrolled.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 19:15 ph-10-booking-form-scrolled.xml
+-rw-r--r-- 1 runner runner  139640 Dec 14 19:16 ph-11-bookings.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 19:16 ph-11-bookings.xml
+-rw-r--r-- 1 runner runner  140055 Dec 14 19:16 ph-12-account-top.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 19:16 ph-12-account-top.xml
+-rw-r--r-- 1 runner runner  140055 Dec 14 19:16 ph-13-account-bottom.png
+-rw-r--r-- 1 runner runner   18210 Dec 14 19:16 ph-13-account-bottom.xml
+-rw-r--r-- 1 runner runner   29436 Dec 14 19:17 ph-16-ar-home.png
+-rw-r--r-- 1 runner runner    7404 Dec 14 19:17 ph-16-ar-home.xml
+-rw-r--r-- 1 runner runner   29436 Dec 14 19:17 ph-17-ar-explore.png
+-rw-r--r-- 1 runner runner    7404 Dec 14 19:17 ph-17-ar-explore.xml
+-rw-r--r-- 1 runner runner   30069 Dec 14 19:18 ph-18-ar-trip-page.png
+-rw-r--r-- 1 runner runner    7404 Dec 14 19:18 ph-18-ar-trip-page.xml
+-rw-r--r-- 1 runner runner   30106 Dec 14 19:18 ph-19-ar-bookings.png
+-rw-r--r-- 1 runner runner    7404 Dec 14 19:18 ph-19-ar-bookings.xml
+-rw-r--r-- 1 runner runner  118563 Dec 14 19:18 ph-20-ar-account.png
+-rw-r--r-- 1 runner runner    7111 Dec 14 19:18 ph-20-ar-account.xml
+-rw-r--r-- 1 runner runner  118492 Dec 14 19:19 ph-21-ar-account-bottom.png
+-rw-r--r-- 1 runner runner    7111 Dec 14 19:19 ph-21-ar-account-bottom.xml
