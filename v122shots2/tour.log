@@ -1,0 +1,184 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: welcome and sign in #####
+ == ph-00-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml ph-00-welcome
+shot ph-00-welcome
+tap 'Sign in' at [529 1059]
+ == ph-01-signin-form
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml ph-01-signin-form
+shot ph-01-signin-form
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+ form before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zz1201797259903@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ foreground after submit: com.joesharmtravel.app
+ SIGN-IN: form gone, signed in
+skip tour at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE B: english screens #####
+ HOME CONFIRMED
+ == ph-02-home
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml ph-02-home
+shot ph-02-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-03-home-scrolled
+ ON SCREEN: Tiran Island boat trip | › | Top rated | See all | Sharm El Sheikh city tour | 27 USD | Half day | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Nearby trips | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml ph-03-home-scrolled
+shot ph-03-home-scrolled
+ == ph-04-explore
+ ON SCREEN: Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical & city tours | 1 trip | Adventure trips | Home | Bookings | Account
+saved xml ph-04-explore
+shot ph-04-explore
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Explore  @360,201 || [C]   @360,322 || [CT] Search trips  @360,322 || [CT] Favourites  @111,436 || [CT] Cheapest  @282,436 || [CT] Soonest  @437,436 || [CT] Near me  @589,436 || [CT] Egypt guide  @186,565 || [CT] Questions  @518,565 || [C]   @188,841 || [-T] Historical & city tours  @188,885 || [-T] 1 trip  @188,978 || [C]   @532,807 || [-T] Adventure trips  @532,851 || [-T] 1 trip  @532,910 || [C]   @188,1093 || [C]   @532,1093 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-05-explore-scrolled
+ ON SCREEN: 1 trip | Safari excursions | 2 trips | Sea excursions | 4 trips | Spa & Turkish bath | 0 trips | Activities | WhatsApp us | Home | Explore | Bookings | Account
+saved xml ph-05-explore-scrolled
+shot ph-05-explore-scrolled
+tap 'Search trips or islands' at [380 393]
+tap field 0 at [380 393]
+ == ph-06-search-results
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml ph-06-search-results
+shot ph-06-search-results
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: Bedouin dinner with camel ride
+ == ph-07-trip-page
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml ph-07-trip-page
+shot ph-07-trip-page
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-08-trip-page-scrolled
+ ON SCREEN: Tiran Island boat trip | › | Top rated | See all | Sharm El Sheikh city tour | 27 USD | Half day | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Nearby trips | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml ph-08-trip-page-scrolled
+shot ph-08-trip-page-scrolled
+MISS tap_row 'Book now' (click)
+ == ph-09-booking-form
+ ON SCREEN: Tiran Island boat trip | › | Top rated | See all | Sharm El Sheikh city tour | 27 USD | Half day | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Nearby trips | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml ph-09-booking-form
+shot ph-09-booking-form
+ NODES: [C]   @360,67 || [-T] Tiran Island boat trip  @334,53 || [-T] ›  @634,53 || [-T] Top rated  @314,160 || [CT] See all  @646,160 || [C]   @188,470 || [-T] Sharm El Sheikh city tour  @188,518 || [-T] 27 USD  @162,628 || [-T] ›  @322,628 || [-T] Half day  @188,696 || [C]   @532,470 || [-T] Boat trip to Ras Mohammed and White Isla  @532,518 || [-T] 59 USD  @506,628 || [-T] ›  @666,628 || [-T] Full day  @532,696 || [-T] Nearby trips  @314,796 || [CT] See all  @646,796 || [C]   @188,991 || [-T] Speed boat adventure  @188,1109 || [C]   @532,991 || [-T] Super Safari  @532,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-10-booking-form-scrolled
+ ON SCREEN: Speed boat adventure | 43 USD | › | Half day | Super Safari | 65 USD | All trips | See all | Tiran Island boat trip | Sea excursions | 54 USD | Sharm El Sheikh city tour | Historical & city tours | 27 USD | Home | Explore | Bookings | Account
+saved xml ph-10-booking-form-scrolled
+shot ph-10-booking-form-scrolled
+ NODES: [C]   @188,208 || [-T] Speed boat adventure  @188,199 || [-T] 43 USD  @162,275 || [-T] ›  @322,275 || [-T] Half day  @188,343 || [C]   @532,208 || [-T] Super Safari  @532,199 || [-T] 65 USD  @506,275 || [-T] ›  @666,275 || [-T] Half day  @532,343 || [-T] All trips  @314,511 || [CT] See all  @646,511 || [C]   @360,721 || [-T] Tiran Island boat trip  @452,644 || [-T] Sea excursions  @452,707 || [-T] 54 USD  @334,810 || [-T] ›  @650,810 || [C]   @360,1008 || [-T] Sharm El Sheikh city tour  @452,959 || [-T] Historical & city tours  @452,1022 || [-T] 27 USD  @334,1111 || [-T] ›  @650,1105 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Bookings' at [447 1226]
+ == ph-11-bookings
+ ON SCREEN: Joe Sharm Travel | Bookings | No bookings yet. | Your booked trips will appear here. | Trips | Home | Explore | Account
+saved xml ph-11-bookings
+shot ph-11-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Account' at [621 1226]
+ == ph-12-account-top
+ ON SCREEN: Joe Sharm Travel | Account | Q | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Tourist | Sign out | Delete my account | Deletes your profile, your support messages and your sign-in. Your bookings stay as anonymous records (amount and date only). | Language | EN | RU | IT | AR | Home | Explore | Bookings
+saved xml ph-12-account-top
+shot ph-12-account-top
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] Q  @112,400 || [-T] QA OneTwenty  @362,342 || [-T] zezofawzi1+zz1201797259903@gmail.com  @362,437 || [-T] Tourist  @598,399 || [CT] Sign out  @360,535 || [CT] Delete my account  @360,624 || [-T] Deletes your profile, your support messa  @360,758 || [-T] Language  @360,956 || [CT] EN  @104,1046 || [CT] RU  @206,1046 || [CT] IT  @307,1046 || [CT] AR  @407,1046 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-13-account-bottom
+ ON SCREEN: Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | App | Joe Sharm Travel · v1.22 (23) | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml ph-13-account-bottom
+shot ph-13-account-bottom
+ NODES: [-T] Share the code with a friend. They write  @360,107 || [CT] Share on WhatsApp  @360,243 || [C]   @360,409 || [-T] Replay app tour  @360,409 || [-T] App  @360,552 || [-T] Joe Sharm Travel · v1.22 (23)  @360,615 || [CT] Privacy  @360,682 || [CT] Terms  @360,759 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Privacy' at [360 682]
+ == ph-14-privacy
+ ON SCREEN: Joe Sharm Travel | Privacy | What we keep | Your name, phone number, email and the trips you book. Nothing else, and no location tracking. | Why we keep it | To confirm your seat, to call you about pickup, and to show your bookings when you open the app. | Who sees it | Home | Explore | Bookings | Account
+saved xml ph-14-privacy
+shot ph-14-privacy
+ NODES: [-T] Joe Sharm Travel  @334,108 || [C]  Synced @588,108 || [C]  Language @658,108 || [-T] Privacy  @360,270 || [-T] What we keep  @360,398 || [-T] Your name, phone number, email and the t  @360,541 || [-T] Why we keep it  @360,744 || [-T] To confirm your seat, to call you about   @360,887 || [-T] Who sees it  @360,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Account' at [621 1226]
+MISS text among: Terms
+##### STAGE C: arabic RTL screens #####
+tap 'Account' at [360 389]
+tap 'AR' at [334 108]
+ == ph-16-ar-home
+ ON SCREEN: Joe Sharm Travel | The staff of the travel company that runs your trip. We do not sell or share your details with advertisers. | Your choice | Ask us on WhatsApp to delete your account and we remove your profile and bookings. | Sign in | Signing in with Google gives the app your name and email only. We never see your password. | Home | Explore | Bookings | Account
+saved xml ph-16-ar-home
+shot ph-16-ar-home
+ NODES: [-T] Joe Sharm Travel  @334,108 || [C]  Synced @588,108 || [C]  Language @658,108 || [-T] The staff of the travel company that run  @360,171 || [-T] Your choice  @360,280 || [-T] Ask us on WhatsApp to delete your accoun  @360,389 || [-T] Sign in  @360,558 || [-T] Signing in with Google gives the app you  @360,701 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-17-ar-explore
+ ON SCREEN: Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical & city tours | 1 trip | Adventure trips | Home | Bookings | Account
+saved xml ph-17-ar-explore
+shot ph-17-ar-explore
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Explore  @360,201 || [C]   @360,322 || [CT] Search trips  @360,322 || [CT] Favourites  @111,436 || [CT] Cheapest  @282,436 || [CT] Soonest  @437,436 || [CT] Near me  @589,436 || [CT] Egypt guide  @186,565 || [CT] Questions  @518,565 || [C]   @188,841 || [-T] Historical & city tours  @188,885 || [-T] 1 trip  @188,978 || [C]   @532,807 || [-T] Adventure trips  @532,851 || [-T] 1 trip  @532,910 || [C]   @188,1093 || [C]   @532,1093 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-18-ar-trip-page
+ ON SCREEN: Joe Sharm Travel | Welcome | QA OneTwenty | Q | Search trips or islands | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml ph-18-ar-trip-page
+shot ph-18-ar-trip-page
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] QA OneTwenty  @302,268 || [-T] Q  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [CT] ♥  Favourites  @132,482 || [CT] ★  4 stars and up  @370,482 || [CT] Any price  @579,482 || [C]   @360,769 || [-T] Full day  ·  54 USD  @183,762 || [-T] Most popular  @360,871 || [-T] Tiran Island boat trip  @334,945 || [-T] ›  @634,945 || [-T] Top rated  @314,1087 || [CT] See all  @646,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-19-ar-bookings
+ ON SCREEN: Joe Sharm Travel | Bookings | No bookings yet. | Your booked trips will appear here. | Trips | Home | Explore | Account
+saved xml ph-19-ar-bookings
+shot ph-19-ar-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] No bookings yet.  @360,578 || [-T] Your booked trips will appear here.  @360,653 || [CT] Trips  @360,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-20-ar-account
+ ON SCREEN: Joe Sharm Travel | Account | Q | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Tourist | Sign out | Delete my account | Deletes your profile, your support messages and your sign-in. Your bookings stay as anonymous records (amount and date only). | Language | EN | RU | IT | AR | Home | Explore | Bookings
+saved xml ph-20-ar-account
+shot ph-20-ar-account
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] Q  @112,400 || [-T] QA OneTwenty  @362,342 || [-T] zezofawzi1+zz1201797259903@gmail.com  @362,437 || [-T] Tourist  @598,399 || [CT] Sign out  @360,535 || [CT] Delete my account  @360,624 || [-T] Deletes your profile, your support messa  @360,758 || [-T] Language  @360,956 || [CT] EN  @104,1046 || [CT] RU  @206,1046 || [CT] IT  @307,1046 || [CT] AR  @407,1046 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == ph-21-ar-account-bottom
+ ON SCREEN: Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | App | Joe Sharm Travel · v1.22 (23) | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml ph-21-ar-account-bottom
+shot ph-21-ar-account-bottom
+ NODES: [-T] Share the code with a friend. They write  @360,107 || [CT] Share on WhatsApp  @360,243 || [C]   @360,409 || [-T] Replay app tour  @360,409 || [-T] App  @360,552 || [-T] Joe Sharm Travel · v1.22 (23)  @360,615 || [CT] Privacy  @360,682 || [CT] Terms  @360,759 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 7580
+-rw-r--r-- 1 runner runner 3331877 Dec 14 19:22 lc.txt
+-rw-r--r-- 1 runner runner   67045 Dec 14 19:15 ph-00-welcome.png
+-rw-r--r-- 1 runner runner    6847 Dec 14 19:15 ph-00-welcome.xml
+-rw-r--r-- 1 runner runner   75577 Dec 14 19:15 ph-01-signin-form.png
+-rw-r--r-- 1 runner runner   10475 Dec 14 19:15 ph-01-signin-form.xml
+-rw-r--r-- 1 runner runner  267152 Dec 14 19:17 ph-02-home.png
+-rw-r--r-- 1 runner runner   17195 Dec 14 19:17 ph-02-home.xml
+-rw-r--r-- 1 runner runner  557781 Dec 14 19:17 ph-03-home-scrolled.png
+-rw-r--r-- 1 runner runner   21478 Dec 14 19:17 ph-03-home-scrolled.xml
+-rw-r--r-- 1 runner runner   84794 Dec 14 19:17 ph-04-explore.png
+-rw-r--r-- 1 runner runner   15819 Dec 14 19:17 ph-04-explore.xml
+-rw-r--r-- 1 runner runner   74495 Dec 14 19:17 ph-05-explore-scrolled.png
+-rw-r--r-- 1 runner runner   14137 Dec 14 19:17 ph-05-explore-scrolled.xml
+-rw-r--r-- 1 runner runner  264304 Dec 14 19:18 ph-06-search-results.png
+-rw-r--r-- 1 runner runner   17194 Dec 14 19:18 ph-06-search-results.xml
+-rw-r--r-- 1 runner runner  264197 Dec 14 19:18 ph-07-trip-page.png
+-rw-r--r-- 1 runner runner   17194 Dec 14 19:18 ph-07-trip-page.xml
+-rw-r--r-- 1 runner runner  559698 Dec 14 19:18 ph-08-trip-page-scrolled.png
+-rw-r--r-- 1 runner runner   21478 Dec 14 19:18 ph-08-trip-page-scrolled.xml
+-rw-r--r-- 1 runner runner  559698 Dec 14 19:18 ph-09-booking-form.png
+-rw-r--r-- 1 runner runner   21478 Dec 14 19:18 ph-09-booking-form.xml
+-rw-r--r-- 1 runner runner  304082 Dec 14 19:19 ph-10-booking-form-scrolled.png
+-rw-r--r-- 1 runner runner   21484 Dec 14 19:19 ph-10-booking-form-scrolled.xml
+-rw-r--r-- 1 runner runner   51448 Dec 14 19:19 ph-11-bookings.png
+-rw-r--r-- 1 runner runner    9831 Dec 14 19:19 ph-11-bookings.xml
+-rw-r--r-- 1 runner runner   91064 Dec 14 19:19 ph-12-account-top.png
+-rw-r--r-- 1 runner runner   13279 Dec 14 19:19 ph-12-account-top.xml
+-rw-r--r-- 1 runner runner   62212 Dec 14 19:19 ph-13-account-bottom.png
+-rw-r--r-- 1 runner runner   10202 Dec 14 19:19 ph-13-account-bottom.xml
+-rw-r--r-- 1 runner runner   96454 Dec 14 19:20 ph-14-privacy.png
+-rw-r--r-- 1 runner runner   11984 Dec 14 19:20 ph-14-privacy.xml
+-rw-r--r-- 1 runner runner   84896 Dec 14 19:21 ph-16-ar-home.png
+-rw-r--r-- 1 runner runner   11716 Dec 14 19:21 ph-16-ar-home.xml
+-rw-r--r-- 1 runner runner   85209 Dec 14 19:21 ph-17-ar-explore.png
+-rw-r--r-- 1 runner runner   15819 Dec 14 19:21 ph-17-ar-explore.xml
+-rw-r--r-- 1 runner runner  267602 Dec 14 19:21 ph-18-ar-trip-page.png
+-rw-r--r-- 1 runner runner   17195 Dec 14 19:21 ph-18-ar-trip-page.xml
+-rw-r--r-- 1 runner runner   51223 Dec 14 19:22 ph-19-ar-bookings.png
+-rw-r--r-- 1 runner runner    9831 Dec 14 19:22 ph-19-ar-bookings.xml
+-rw-r--r-- 1 runner runner   90835 Dec 14 19:22 ph-20-ar-account.png
+-rw-r--r-- 1 runner runner   13279 Dec 14 19:22 ph-20-ar-account.xml
+-rw-r--r-- 1 runner runner   62019 Dec 14 19:22 ph-21-ar-account-bottom.png
+-rw-r--r-- 1 runner runner   10202 Dec 14 19:22 ph-21-ar-account-bottom.xml
