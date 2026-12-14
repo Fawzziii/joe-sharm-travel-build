@@ -73,4 +73,24 @@ public class SignOutGuardTest {
         assertEquals("", CloudStore.writeUidOf(null, "uid-A"));
         assertEquals("uid-B", CloudStore.writeUidOf(" uid-B ", "uid-A"));
     }
+
+    /**
+     * The phone save must carry exactly the keys the profile rules accept, and it must fill in a
+     * name for an account that has none, so a missing document can be created by the same write.
+     */
+    @Test
+    public void thePhoneWriteCarriesWhatTheProfileRulesNeed() {
+        java.util.Map<String,Object> p = CloudStore.phoneProfile("", "qa1201@example.com", "+201000000000");
+        assertEquals("qa1201", p.get("name"));
+        assertEquals("qa1201@example.com", p.get("email"));
+        assertEquals("+201000000000", p.get("phone"));
+        assertEquals(3, p.size());
+        // A display name wins, and a very long one is cut to the rule's 80 characters.
+        assertEquals("QA One", CloudStore.phoneProfile("QA One", "x@y.com", "+2010").get("name"));
+        StringBuilder longName = new StringBuilder();
+        for (int i = 0; i < 120; i++) longName.append('a');
+        assertEquals(80, ((String) CloudStore.phoneProfile(longName.toString(), "x@y.com", "+2010").get("name")).length());
+        // No name and no email still produces something the rules accept.
+        assertEquals("Traveler", CloudStore.phoneProfile(null, null, "+2010").get("name"));
+    }
 }
