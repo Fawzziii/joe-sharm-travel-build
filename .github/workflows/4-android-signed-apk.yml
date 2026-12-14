@@ -147,7 +147,7 @@ jobs:
             gh release upload "$tag" "out-release/$asset" --clobber
             gh release edit "$tag" --notes "$notes" --title "Joe Sharm Travel 1.21" --latest
           else
-            gh release create "$tag" "out-release/$asset" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
+            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.21" --notes "$notes" --latest
           fi
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
