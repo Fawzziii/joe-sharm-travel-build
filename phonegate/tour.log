@@ -1,0 +1,146 @@
+Performing Streamed Install
+Success
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+##### 0. installed build check #####
+    versionCode=21 minSdk=24 targetSdk=36
+    versionName=1.20
+ VERSION OK 1.20
+##### 0b. emulator google services #####
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.google.android.cellbroadcastreceiver
+package:com.google.android.printservice.recommendation
+package:com.google.android.captiveportallogin
+package:com.google.android.networkstack
+package:com.google.android.overlay.googleconfig
+package:com.google.android.tag
+package:com.google.android.apps.wellbeing
+package:com.google.android.adservices.api
+package:com.google.android.wifi.dialog
+package:com.google.android.apps.wallpaper.nexus
+package:com.google.android.ondevicepersonalization.services
+package:com.google.android.apps.customization.pixel
+package:com.google.android.onetimeinitializer
+package:com.google.android.permissioncontroller
+package:com.google.android.overlay.largescreenconfig
+package:com.google.android.documentsui
+package:com.google.android.googlesdksetup
+package:com.google.android.devicelockcontroller
+package:com.google.android.telephony.satellite
+package:com.google.android.gm
+package:com.google.android.hotspot2.osulogin
+package:com.google.android.deskclock
+package:com.google.android.gsf
+package:com.google.android.overlay.pixelconfigcommon
+package:com.google.android.health.connect.backuprestore
+package:com.google.android.settings.intelligence
+package:com.google.android.dialer
+package:com.google.android.apps.nexuslauncher
+package:com.google.mainline.adservices
+package:com.google.android.apps.wallpaper
+package:com.google.android.federatedcompute
+package:com.google.android.webview
+package:com.google.android.sdksandbox
+package:com.google.android.cellbroadcastservice
+package:com.google.android.soundpicker
+package:com.google.android.packageinstaller
+package:com.google.android.connectivity.resources.goldfish.overlay
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.safetycenter.resources
+package:com.google.android.apps.youtube.music
+package:com.google.android.partnersetup
+package:com.google.android.networkstack.tethering
+package:com.google.android.projection.gearhead
+package:com.google.android.odad
+package:com.google.android.ext.shared
+package:com.google.android.feedback
+package:com.google.android.apps.maps
+package:com.google.android.as
+package:com.google.android.inputmethod.latin
+package:com.google.android.marvin.talkback
+package:com.google.android.systemui.gxoverlay
+package:com.google.android.uwb.resources
+package:com.google.android.wifi.resources
+package:com.google.android.healthconnect.controller
+package:com.google.android.apps.docs
+package:com.google.android.nearby.halfsheet
+package:com.google.android.apps.restore
+package:com.google.android.rkpdapp
+package:com.google.android.as.oss
+package:com.google.android.apps.messaging
+package:com.google.android.tts
+package:com.google.android.googlequicksearchbox
+package:com.google.android.modulemetadata
+package:com.android.vending
+package:com.google.android.ext.services
+package:com.google.android.overlay.largescreensettingsprovider
+package:com.google.android.configupdater
+package:com.google.android.gms.supervision
+package:com.google.android.apps.photos
+package:com.google.android.markup
+package:com.google.android.gms
+package:com.google.mainline.telemetry
+package:com.google.android.bluetooth
+package:com.google.android.connectivity.resources
+package:com.google.android.youtube
+    versionCode=231818047 minSdk=31 targetSdk=33
+    versionName=23.18.18 (190800-535401451)
+    versionName=14
+754649cf9788c3f3
+##### helpers v3 #####
+##### phone gate retest with an international number #####
+ method 1 for zezofawzi1+zzbook@gmail.com
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email landed with method 1
+tap field 1 at [351 592]
+ before submit:
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzbook@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+tap_row 'Sign in' (click) at [360 817]
+ post-login:
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml signin-m1-result
+shot signin-m1-result
+ == pg-00-gate
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | Phone number | Save
+saved xml pg-00-gate
+shot pg-00-gate
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] Phone number  @400,710 || [CT] Save  @360,852
+ -- typing +201000000001
+tap field 0 at [400 710]
+ == pg-01-typed
+ ON SCREEN: Joe Sharm Travel | Welcome back | Your phone number | The guide uses it only to reach you about a booking. | +201000000001 | Save
+saved xml pg-01-typed
+shot pg-01-typed
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [-T] Your phone number  @360,443 || [-T] The guide uses it only to reach you abou  @360,565 || [CT] +201000000001  @400,710 || [CT] Save  @360,826
+tap_row 'Save' (click) at [360 826]
+ == pg-02-after-save
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+saved xml pg-02-after-save
+shot pg-02-after-save
+ NODES: [-T] Action could not finish  @360,557 || [-T] You are not allowed to do this.  @360,636 || [CT] Close  @360,747
+ ---- full firestore / savePhone lines ----
+12-14 15:24:55.934  3700  6586 W Firestore: (27.2.0) [I]: (5706cc0) Stream closed with status: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}.
+12-14 15:24:55.938  3700  6586 W Firestore: (27.2.0) [Firestore]: Write failed at profiles/5fr23QEvhzeVEOKihtmOTDuqkhP2: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-14 15:24:55.939  3700  3700 E JSErr   : savePhone failed: O1.v: PERMISSION_DENIED: Missing or insufficient permissions.
+no crash
+ -- second attempt with a plain 12 digit number if still on the gate
+MISS field 0
+no crash
+--- done ---
+total 556
+-rw-r--r-- 1 runner runner 121295 Dec 14 15:25 lc-phone-gate.txt
+-rw-r--r-- 1 runner runner 136847 Dec 14 15:25 lc.txt
+-rw-r--r-- 1 runner runner  59056 Dec 14 15:24 pg-00-gate.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 15:24 pg-00-gate.xml
+-rw-r--r-- 1 runner runner  95492 Dec 14 15:24 pg-01-typed.png
+-rw-r--r-- 1 runner runner   7170 Dec 14 15:24 pg-01-typed.xml
+-rw-r--r-- 1 runner runner  53953 Dec 14 15:25 pg-02-after-save.png
+-rw-r--r-- 1 runner runner   2810 Dec 14 15:25 pg-02-after-save.xml
+-rw-r--r-- 1 runner runner  59056 Dec 14 15:24 signin-m1-result.png
+-rw-r--r-- 1 runner runner   7175 Dec 14 15:24 signin-m1-result.xml
