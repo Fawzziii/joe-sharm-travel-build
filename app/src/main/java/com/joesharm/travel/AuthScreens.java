@@ -148,6 +148,9 @@ abstract class AuthScreens extends UiHelpers {
 
     void loginScreen(LinearLayout b) {
         b.setPadding(0, 0, 0, 0);
+        // The phone step only exists for a signed-in account that has no number on file. Signed out
+        // it can never be saved, so the login screen always starts at the welcome step instead.
+        if ("phone".equals(authMode) && (store.cloud == null || !store.cloud.signedIn())) authMode = "welcome";
         GradientDrawable bgd = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{0xFFF7F2E8, 0xFFF7F2E8, 0xFFF7F2E8});
         b.setBackground(bgd);
@@ -237,11 +240,16 @@ abstract class AuthScreens extends UiHelpers {
                 String php = phoneProblem(ph);
                 if (!php.isEmpty()) { fieldError(phoneErr, T(php)); phone.requestFocus(); return; }
                 if (store.cloud == null) { screen = "home"; tab = 0; render(); maybeTour(); return; }
+                // No session: this field cannot be saved, so send the user to sign in instead of a
+                // dialog that only says "Sign in first."
+                if (!store.cloud.signedIn()) { authMode = "welcome"; render(); return; }
                 busy = true;
                 setBusy(go, true, T("busy_save"));
                 store.cloud.savePhone(ph, new CloudStore.Done<Void>() {
                     public void ok(Void v) {
                         busy = false; setBusy(go, false, null);
+                        // The step is done: leave it, so a later sign-out cannot reopen this field.
+                        authMode = "welcome";
                         // A booking started before sign-in comes back with its choices, not on Home.
                         if (bkReturnAfterAuth) {
                             bkReturnAfterAuth = false;
@@ -944,4 +952,4 @@ abstract class AuthScreens extends UiHelpers {
         sc.addView(f);
         sheet(sc).show();
     }
-}
+                }
