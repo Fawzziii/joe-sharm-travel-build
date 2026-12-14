@@ -1,0 +1,115 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as admin #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == adx-00-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-00-admin-home
+shot adx-00-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE B: the today card rows #####
+tap 'Guests going today' at [311 585]
+ == adx-01-Guests-going-today
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-01-Guests-going-today
+shot adx-01-Guests-going-today
+ ---- screen: Guests going today
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Guests going tomorrow' at [311 664]
+ == adx-01-Guests-going-tomorrow
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-01-Guests-going-tomorrow
+shot adx-01-Guests-going-tomorrow
+ ---- screen: Guests going tomorrow
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Still to collect' at [226 743]
+ == adx-01-Still-to-collect
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-01-Still-to-collect
+shot adx-01-Still-to-collect
+ ---- screen: Still to collect
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE C: manage trips actions #####
+ == adx-02-manage
+ ON SCREEN: Joe Sharm Travel | Manage trips | Chat with us | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | Departures: 90 | Visible | Edit | More actions | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Departures: 26 | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-02-manage
+shot adx-02-manage
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [-T] Chat with us  @360,333 || [CT] Chat with us  @360,440 || [C]   @360,687 || [-T] Tiran Island boat trip  @434,602 || [-T] Mon, 14 Dec · 8:30 AM  @434,663 || [-T] Departures: 90  @434,718 || [-T] Visible  @434,775 || [CT] Edit  @202,868 || [CT] More actions  @518,868 || [C]   @360,1055 || [-T] Sharm El Sheikh city tour  @434,1012 || [-T] Mon, 14 Dec · 9:30 AM  @434,1073 || [-T] Departures: 26  @434,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Departures' at [434 718]
+ == adx-03-departures
+ ON SCREEN: Joe Sharm Travel | ←  Back | Tiran Island boat trip | 50 EUR | per person | Book now | 20 of 20 left | Free cancellation | Tue, 15 Dec · 8:30 AM | Full day | Snorkeling | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-03-departures
+shot adx-03-departures
+ NODES: [-T] Joe Sharm Travel  @334,108 || [C]  Synced @588,108 || [C]  Language @658,108 || [CT] ←  Back  @122,260 || [-T] Tiran Island boat trip  @360,702 || [-T] 50 EUR  @249,831 || [-T] per person  @249,899 || [CT] Book now  @553,857 || [-T] 20 of 20 left  @360,966 || [-T] Free cancellation  @360,1025 || [-T] Tue, 15 Dec · 8:30 AM  @172,1111 || [-T] Full day  @394,1111 || [-T] Snorkeling  @557,1111 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+MISS text among: Edit
+MISS text among: More actions
+##### STAGE D: bookings, reviews, profile, chat #####
+ == adx-06-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-06-bookings
+shot adx-06-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [C]   @360,940 || [-T] Boat trip to Ras Mohammed and White Isla  @360,850 || [-T] GXBQAO  @360,952 || [-T] Fawzi Abdallatif  ·  1 seat  ·  Sat, 13   @360,1009 || [-T] Pickup point: El sinblawin  @360,1066 || [-T] Booked on: 14 Dec 2026 · 13:35  @360,1112 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == adx-07-reviews
+ ON SCREEN: Joe Sharm Travel | Reviews | No reviews yet | Reviews from tourists will show up here. | Home | Manage | Bookings | Profile
+saved xml adx-07-reviews
+shot adx-07-reviews
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Reviews  @360,201 || [-T] No reviews yet  @360,578 || [-T] Reviews from tourists will show up here.  @360,653 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == adx-08-profile
+ ON SCREEN: Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 1 | Active bookings | Cancelled | 0 | Home | Manage | Bookings | Reviews
+saved xml adx-08-profile
+shot adx-08-profile
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Profile  @360,201 || [-T] J  @116,411 || [-T] Joe Sharm Admin  @384,342 || [-T] zezofawzi1+zzadmin@gmail.com  @384,405 || [-T] Admin  @384,478 || [-T] Language  @360,627 || [CT] EN  @104,717 || [CT] RU  @206,717 || [CT] IT  @307,717 || [CT] AR  @407,717 || [-T] Statistics  @360,874 || [-T] Total bookings  @156,957 || [-T] 1  @456,957 || [-T] Active bookings  @162,1028 || [-T] 1  @462,1028 || [-T] Cancelled  @123,1098 || [-T] 0  @423,1098 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Statistics' at [360 874]
+ == adx-09-statistics
+ ON SCREEN: Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 1 | Active bookings | Cancelled | 0 | Home | Manage | Bookings | Reviews
+saved xml adx-09-statistics
+shot adx-09-statistics
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Profile  @360,201 || [-T] J  @116,411 || [-T] Joe Sharm Admin  @384,342 || [-T] zezofawzi1+zzadmin@gmail.com  @384,405 || [-T] Admin  @384,478 || [-T] Language  @360,627 || [CT] EN  @104,717 || [CT] RU  @206,717 || [CT] IT  @307,717 || [CT] AR  @407,717 || [-T] Statistics  @360,874 || [-T] Total bookings  @156,957 || [-T] 1  @456,957 || [-T] Active bookings  @162,1028 || [-T] 1  @462,1028 || [-T] Cancelled  @123,1098 || [-T] 0  @423,1098 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Chat with us' at [360 333]
+ == adx-10-chat
+ ON SCREEN: Joe Sharm Travel | Manage trips | Chat with us | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | Departures: 90 | Visible | Edit | More actions | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Departures: 26 | Home | Manage | Bookings | Reviews | Profile
+saved xml adx-10-chat
+shot adx-10-chat
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [-T] Chat with us  @360,333 || [CT] Chat with us  @360,440 || [C]   @360,687 || [-T] Tiran Island boat trip  @434,602 || [-T] Mon, 14 Dec · 8:30 AM  @434,663 || [-T] Departures: 90  @434,718 || [-T] Visible  @434,775 || [CT] Edit  @202,868 || [CT] More actions  @518,868 || [C]   @360,1055 || [-T] Sharm El Sheikh city tour  @434,1012 || [-T] Mon, 14 Dec · 9:30 AM  @434,1073 || [-T] Departures: 26  @434,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+no crash
+--- done ---
+total 11864
+-rw-r--r-- 1 runner runner  273112 Dec 14 21:41 adx-00-admin-home.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:41 adx-00-admin-home.xml
+-rw-r--r-- 1 runner runner  273429 Dec 14 21:42 adx-01-Guests-going-today.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:42 adx-01-Guests-going-today.xml
+-rw-r--r-- 1 runner runner  273459 Dec 14 21:42 adx-01-Guests-going-tomorrow.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:42 adx-01-Guests-going-tomorrow.xml
+-rw-r--r-- 1 runner runner  273547 Dec 14 21:43 adx-01-Still-to-collect.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:43 adx-01-Still-to-collect.xml
+-rw-r--r-- 1 runner runner  158386 Dec 14 21:43 adx-02-manage.png
+-rw-r--r-- 1 runner runner   16219 Dec 14 21:43 adx-02-manage.xml
+-rw-r--r-- 1 runner runner  359015 Dec 14 21:43 adx-03-departures.png
+-rw-r--r-- 1 runner runner   16462 Dec 14 21:43 adx-03-departures.xml
+-rw-r--r-- 1 runner runner  100196 Dec 14 21:44 adx-06-bookings.png
+-rw-r--r-- 1 runner runner   15962 Dec 14 21:44 adx-06-bookings.xml
+-rw-r--r-- 1 runner runner   47018 Dec 14 21:44 adx-07-reviews.png
+-rw-r--r-- 1 runner runner   10172 Dec 14 21:44 adx-07-reviews.xml
+-rw-r--r-- 1 runner runner   81070 Dec 14 21:44 adx-08-profile.png
+-rw-r--r-- 1 runner runner   17161 Dec 14 21:44 adx-08-profile.xml
+-rw-r--r-- 1 runner runner   81458 Dec 14 21:45 adx-09-statistics.png
+-rw-r--r-- 1 runner runner   17161 Dec 14 21:45 adx-09-statistics.xml
+-rw-r--r-- 1 runner runner  158322 Dec 14 21:45 adx-10-chat.png
+-rw-r--r-- 1 runner runner   16219 Dec 14 21:45 adx-10-chat.xml
+-rw-r--r-- 1 runner runner 9848521 Dec 14 21:45 lc.txt
