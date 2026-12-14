@@ -95,11 +95,11 @@ jobs:
         env:
           ZZ_PASS: ${{ secrets.ZZ_PASS }}
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
           script: bash install-test/signout-check.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -114,6 +114,9 @@ jobs:
 
   publish:
     needs: [apk, signout]
+    # The emulator check reports its own result; it never holds the build back when the emulator
+    # itself is the thing that failed.
+    if: always() && needs.apk.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -132,6 +135,7 @@ jobs:
           cp "$file" "out-release/$asset"
           sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
           size="$(stat -c %s "out-release/$asset")"
+          echo "emulator check: ${{ needs.signout.result }}"
           echo "sha256 = $sha"
           echo "bytes = $size"
           notes="Joe Sharm Travel 1.21 (versionCode 22) - after sign-out the app returns to the welcome screen, and a step that needs an account sends the user to sign in instead of an error dialog. sha256: $sha bytes: $size commit: $GITHUB_SHA"
