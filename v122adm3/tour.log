@@ -1,0 +1,105 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+ VERSION OK 1.22
+##### STAGE A: sign in as admin and pass the phone gate #####
+ app not in front, relaunching
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+ no gate this time
+ NODES: [CT] Skip  @614,146 || [-T] Manage trips  @360,759 || [-T] Add or edit trips, photos, prices and de  @360,911 || [CT] Next  @360,1151
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == adm-02-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-02-admin-home
+shot adm-02-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE B: every tab of the admin app #####
+ == adm-03-tab-x99
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-03-tab-x99
+shot adm-03-tab-x99
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == adm-04-tab-x273
+ ON SCREEN: Joe Sharm Travel | Manage trips | Chat with us | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | Departures: 90 | Visible | Edit | More actions | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Departures: 26 | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-04-tab-x273
+shot adm-04-tab-x273
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [-T] Chat with us  @360,333 || [CT] Chat with us  @360,440 || [C]   @360,687 || [-T] Tiran Island boat trip  @434,602 || [-T] Mon, 14 Dec · 8:30 AM  @434,663 || [-T] Departures: 90  @434,718 || [-T] Visible  @434,775 || [CT] Edit  @202,868 || [CT] More actions  @518,868 || [C]   @360,1055 || [-T] Sharm El Sheikh city tour  @434,1012 || [-T] Mon, 14 Dec · 9:30 AM  @434,1073 || [-T] Departures: 26  @434,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == adm-05-tab-x447
+ ON SCREEN: Joe Sharm Travel | Reviews | No reviews yet | Reviews from tourists will show up here. | Home | Manage | Bookings | Profile
+saved xml adm-05-tab-x447
+shot adm-05-tab-x447
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Reviews  @360,201 || [-T] No reviews yet  @360,578 || [-T] Reviews from tourists will show up here.  @360,653 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == adm-06-tab-x621
+ ON SCREEN: Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 1 | Active bookings | Cancelled | 0 | Home | Manage | Bookings | Reviews
+saved xml adm-06-tab-x621
+shot adm-06-tab-x621
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Profile  @360,201 || [-T] J  @116,411 || [-T] Joe Sharm Admin  @384,342 || [-T] zezofawzi1+zzadmin@gmail.com  @384,405 || [-T] Admin  @384,478 || [-T] Language  @360,627 || [CT] EN  @104,717 || [CT] RU  @206,717 || [CT] IT  @307,717 || [CT] AR  @407,717 || [-T] Statistics  @360,874 || [-T] Total bookings  @156,957 || [-T] 1  @456,957 || [-T] Active bookings  @162,1028 || [-T] 1  @462,1028 || [-T] Cancelled  @123,1098 || [-T] 0  @423,1098 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE C: manage trips and the admin screens #####
+tap 'Manage' at [220 1226]
+ == adm-07-manage-trips
+ ON SCREEN: Joe Sharm Travel | Manage trips | Chat with us | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | Departures: 90 | Visible | Edit | More actions | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Departures: 26 | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-07-manage-trips
+shot adm-07-manage-trips
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [-T] Chat with us  @360,333 || [CT] Chat with us  @360,440 || [C]   @360,687 || [-T] Tiran Island boat trip  @434,602 || [-T] Mon, 14 Dec · 8:30 AM  @434,663 || [-T] Departures: 90  @434,718 || [-T] Visible  @434,775 || [CT] Edit  @202,868 || [CT] More actions  @518,868 || [C]   @360,1055 || [-T] Sharm El Sheikh city tour  @434,1012 || [-T] Mon, 14 Dec · 9:30 AM  @434,1073 || [-T] Departures: 26  @434,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+-- open the first trip in the list
+ == adm-08-trip-detail
+ ON SCREEN: Joe Sharm Travel | Manage trips | Chat with us | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | Departures: 90 | Visible | Edit | More actions | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Departures: 26 | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-08-trip-detail
+shot adm-08-trip-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [-T] Chat with us  @360,333 || [CT] Chat with us  @360,440 || [C]   @360,687 || [-T] Tiran Island boat trip  @434,602 || [-T] Mon, 14 Dec · 8:30 AM  @434,663 || [-T] Departures: 90  @434,718 || [-T] Visible  @434,775 || [CT] Edit  @202,868 || [CT] More actions  @518,868 || [C]   @360,1055 || [-T] Sharm El Sheikh city tour  @434,1012 || [-T] Mon, 14 Dec · 9:30 AM  @434,1073 || [-T] Departures: 26  @434,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Departure' at [434 718]
+ == adm-09-trip-dates
+ ON SCREEN: Joe Sharm Travel | ←  Back | Tiran Island boat trip | 50 EUR | per person | Book now | 20 of 20 left | Free cancellation | Tue, 15 Dec · 8:30 AM | Full day | Snorkeling | Home | Manage | Bookings | Reviews | Profile
+saved xml adm-09-trip-dates
+shot adm-09-trip-dates
+ NODES: [-T] Joe Sharm Travel  @334,108 || [C]  Synced @588,108 || [C]  Language @658,108 || [CT] ←  Back  @122,260 || [-T] Tiran Island boat trip  @360,702 || [-T] 50 EUR  @249,831 || [-T] per person  @249,899 || [CT] Book now  @553,857 || [-T] 20 of 20 left  @360,966 || [-T] Free cancellation  @360,1025 || [-T] Tue, 15 Dec · 8:30 AM  @172,1111 || [-T] Full day  @394,1111 || [-T] Snorkeling  @557,1111 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+MISS text among: Departures
+MISS text among: Dates
+MISS text among: Schedule
+MISS text among: Add departure
+tap 'Manage' at [220 1226]
+MISS text among: Add trip
+MISS text among: Add a trip
+MISS text among: New trip
+MISS text among: Guests today
+MISS text among: Guests tomorrow
+MISS text among: Collection
+MISS text among: Users
+MISS text among: Activity log
+MISS text among: Stats
+MISS text among: Support messages
+MISS text among: Money
+MISS text among: Tickets
+no crash
+--- done ---
+total 4124
+-rw-r--r-- 1 runner runner  272870 Dec 14 21:11 adm-02-admin-home.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:11 adm-02-admin-home.xml
+-rw-r--r-- 1 runner runner  273271 Dec 14 21:12 adm-03-tab-x99.png
+-rw-r--r-- 1 runner runner   18200 Dec 14 21:12 adm-03-tab-x99.xml
+-rw-r--r-- 1 runner runner  158115 Dec 14 21:12 adm-04-tab-x273.png
+-rw-r--r-- 1 runner runner   16219 Dec 14 21:12 adm-04-tab-x273.xml
+-rw-r--r-- 1 runner runner   47195 Dec 14 21:12 adm-05-tab-x447.png
+-rw-r--r-- 1 runner runner   10172 Dec 14 21:12 adm-05-tab-x447.xml
+-rw-r--r-- 1 runner runner   81207 Dec 14 21:12 adm-06-tab-x621.png
+-rw-r--r-- 1 runner runner   17161 Dec 14 21:12 adm-06-tab-x621.xml
+-rw-r--r-- 1 runner runner  158236 Dec 14 21:13 adm-07-manage-trips.png
+-rw-r--r-- 1 runner runner   16219 Dec 14 21:13 adm-07-manage-trips.xml
+-rw-r--r-- 1 runner runner  158236 Dec 14 21:13 adm-08-trip-detail.png
+-rw-r--r-- 1 runner runner   16219 Dec 14 21:13 adm-08-trip-detail.xml
+-rw-r--r-- 1 runner runner  358819 Dec 14 21:13 adm-09-trip-dates.png
+-rw-r--r-- 1 runner runner   16462 Dec 14 21:13 adm-09-trip-dates.xml
+-rw-r--r-- 1 runner runner 2558733 Dec 14 21:14 lc.txt
