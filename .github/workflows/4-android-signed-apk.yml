@@ -1,9 +1,8 @@
 name: Android signed APK (review)
 
 on:
+  # Manual only: a push must never rebuild and silently replace a published release asset.
   workflow_dispatch:
-  push:
-    branches: [qa-1.20]
 
 permissions:
   contents: write
@@ -144,8 +143,10 @@ jobs:
           echo "bytes = $size"
           notes="Joe Sharm Travel 1.22 (versionCode 23). Sign-out returns to the welcome screen and a step that needs an account sends the user to sign in instead of an error dialog. An account with no profile document gets one created on sign-in, and the phone save merges, so it can never be refused for a document that is missing. sha256: $sha bytes: $size commit: $GITHUB_SHA"
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "out-release/$asset" --clobber
-            gh release edit "$tag" --notes "$notes" --title "Joe Sharm Travel 1.22" --latest
+            # A release that already exists keeps the bytes it was published with: re-uploading
+            # would change the sha256 people were given for it.
+            echo "release $tag already exists - nothing uploaded"
+            gh release view "$tag" --json assets --jq '.assets[].name'
           else
             gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.22" --notes "$notes" --latest
           fi
