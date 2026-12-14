@@ -626,6 +626,14 @@ abstract class UiWidgets extends UiBase {
         root.setBackground(g);
         root.addView(content);
         d.setContentView(root);
+        // The sheet hugs the bottom edge: lift its last button clear of the system navigation bar.
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                int b = in.getSystemWindowInsetBottom();
+                if (b != v.getPaddingBottom()) { v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), b); }
+                return in;
+            }
+        });
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
