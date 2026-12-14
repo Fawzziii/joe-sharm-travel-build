@@ -732,9 +732,10 @@ abstract class AuthScreens extends UiHelpers {
         } else if (tab == 1) {
             tabWordmark(b);
             tabTitle(b, T("manage_t"));
-            supportInboxCard(b);
+            // The trips are the work; support sits under them, not in front of them.
             manageList(b);
             addTripButton(b);
+            supportInboxCard(b);
         } else if (tab == 2) {
             tabWordmark(b);
             tabTitle(b, adminUi() ? T("all_bookings") : T("nav_bookings"));
@@ -867,7 +868,13 @@ abstract class AuthScreens extends UiHelpers {
             int dot = when.lastIndexOf("\u00b7");
             if (dot >= 0) when = when.substring(0, dot + 1) + " " + when.substring(dot + 1).trim().replace(' ', '\u00a0');
             mid.addView(tv(when, 11, MUTED, false), lp(3));
-            mid.addView(tv(T("departures") + ": " + deps.size(), 11, TEAL, false), lp(2));
+            // The same number the trip page shows for the next departure: seats, never a count of
+            // departures dressed up as capacity.
+            Store.Departure nd = null;
+            for (Store.Departure d : deps) { if (nd == null || d.start.compareTo(nd.start) < 0) nd = d; }
+            mid.addView(tv(nd == null ? T("no_departures_btn")
+                    : String.format(java.util.Locale.US, T("dep_left"), nd.seatsLeft, Math.max(1, nd.seatsTotal)),
+                    11, nd == null || nd.seatsLeft <= 0 ? MUTED : TEAL, false), lp(2));
             mid.addView(tv(t.active ? T("visible") : T("hidden_tag"), 11,
                     t.active ? GREEN_TXT : 0xFFB3412A, true), lp(3));
             if (rtl()) for (int i = 0; i < mid.getChildCount(); i++) {
@@ -952,4 +959,4 @@ abstract class AuthScreens extends UiHelpers {
         sc.addView(f);
         sheet(sc).show();
     }
-                }
+}
