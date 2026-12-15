@@ -1,0 +1,228 @@
+Performing Streamed Install
+Success
+    versionCode=37 minSdk=24 targetSdk=36
+    versionName=1.35
+##### STAGE 0: version check #####
+    versionCode=37 minSdk=24 targetSdk=36
+    versionName=1.35
+ VERSION OK 1.35
+ VERSIONCODE OK 37
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == h-01-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml h-01-home
+shot h-01-home
+##### STEP 1: sheet footer full height #####
+ desc miss -> tap 640,320
+ == h-02-sheet
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+saved xml h-02-sheet
+shot h-02-sheet
+ NODES: [-T] Filters  @336,174 || [CT] ×  @660,174 || [-T] Sort by  @360,269 || [CT] Recommended  @173,347 || [CT] Cheapest  @411,347 || [CT] Shortest  @598,347 || [-T] Price  @360,440 || [C]   @360,524 || [-T] ☑  @68,524 || [-T] Any price  @380,524 || [-T] 8  @672,524 || [C]   @360,621 || [-T] ☐  @68,621 || [-T] ≤ 27 USD  @380,621 || [-T] 0  @672,621 || [C]   @360,718 || [-T] ☐  @68,718 || [-T] 27 USD – 54 USD  @380,718 || [-T] 6  @672,718 || [C]   @360,815 || [-T] ☐  @68,815 || [-T] ≥ 54 USD  @380,815 || [-T] 2  @672,815 || [-T] Trip type  @360,915 || [CT] Full day  @110,993 || [CT] Half day  @270,993 || [CT] Sunset  @427,993 || [CT] More than a day  @160,1074 || [CT] Clear all  @110,1201 || [CT] Show 8 trips  @434,1195
+ FOOTER: ['Show 8 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 8 trips' h=90px bounds=[180,1150][688,1240]
+ TYPECHIPS(4/4): Full day@[40,957][181,1029] | Half day@[197,957][344,1029] | Sunset@[360,957][494,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ ---- sheet text ----
+ STXT: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+ MORETHAN: ['More than a day']
+##### STEP 2: tap Show with no filter change #####
+ SHOW button at [434 1195]
+ SHEET STILL OPEN after Show
+ == h-03-show-closed
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+saved xml h-03-show-closed
+shot h-03-show-closed
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: YES
+##### STEP 3: price band only #####
+ desc miss -> tap 640,320
+ price band at [380 718]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ SHOW button at [434 1195]
+ SHEET STILL OPEN after Show
+ == h-04-A-price-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 6 trips
+saved xml h-04-A-price-home
+shot h-04-A-price-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: YES
+ TR clk=True text='×' desc='' bounds=[633,132][688,217] size=55x85
+ TR clk=True text='Shortest' desc='' bounds=[491,311][654,383] size=163x72
+ TR clk=False text='8' desc='' bounds=[664,495][680,554] size=16x59
+ ---- HOME TEXT A ----
+ HTXT-A: Filters
+ HTXT-A: ×
+ HTXT-A: Sort by
+ HTXT-A: Recommended
+ HTXT-A: Cheapest
+ HTXT-A: Shortest
+ HTXT-A: Price
+ HTXT-A: ☑
+ HTXT-A: Any price
+ HTXT-A: 8
+ HTXT-A: ☐
+ HTXT-A: ≤ 27 USD
+ HTXT-A: 0
+ HTXT-A: 27 USD – 54 USD
+ HTXT-A: 6
+ HTXT-A: ≥ 54 USD
+ HTXT-A: 2
+ HTXT-A: Trip type
+ HTXT-A: Full day
+ HTXT-A: Half day
+ HTXT-A: Sunset
+ HTXT-A: More than a day
+ HTXT-A: Clear all
+ HTXT-A: Show 6 trips
+##### STEP 4: Full day only #####
+ desc miss -> tap 640,320
+ price OFF at [380 718]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ Full day at [110 993]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ == h-05-B-sheet-type
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-05-B-sheet-type
+shot h-05-B-sheet-type
+ TYPECHIPS(4/4): Full day@[40,957][181,1029] | Half day@[197,957][344,1029] | Sunset@[360,957][494,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ SHOW button at [434 1195]
+ SHEET STILL OPEN after Show
+ == h-06-B-type-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-06-B-type-home
+shot h-06-B-type-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: YES
+ TR clk=True text='×' desc='' bounds=[633,132][688,217] size=55x85
+ TR clk=True text='Shortest' desc='' bounds=[491,311][654,383] size=163x72
+ TR clk=False text='8' desc='' bounds=[664,495][680,554] size=16x59
+ ---- HOME TEXT B ----
+ HTXT-B: Filters
+ HTXT-B: ×
+ HTXT-B: Sort by
+ HTXT-B: Recommended
+ HTXT-B: Cheapest
+ HTXT-B: Shortest
+ HTXT-B: Price
+ HTXT-B: ☑
+ HTXT-B: Any price
+ HTXT-B: 8
+ HTXT-B: ☐
+ HTXT-B: ≤ 27 USD
+ HTXT-B: 0
+ HTXT-B: 27 USD – 54 USD
+ HTXT-B: 6
+ HTXT-B: ≥ 54 USD
+ HTXT-B: 2
+ HTXT-B: Trip type
+ HTXT-B: Full day
+ HTXT-B: Half day
+ HTXT-B: Sunset
+ HTXT-B: More than a day
+ HTXT-B: Clear all
+ HTXT-B: Show 1 trips
+##### STEP 5: price + Full day #####
+ desc miss -> tap 640,320
+ price ON at [380 718]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ == h-07-C-sheet-both
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-07-C-sheet-both
+shot h-07-C-sheet-both
+ TYPECHIPS(4/4): Full day@[40,957][181,1029] | Half day@[197,957][344,1029] | Sunset@[360,957][494,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ SHOW button at [434 1195]
+ SHEET STILL OPEN after Show
+ == h-08-C-both-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-08-C-both-home
+shot h-08-C-both-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: YES
+ TR clk=True text='×' desc='' bounds=[633,132][688,217] size=55x85
+ TR clk=True text='Shortest' desc='' bounds=[491,311][654,383] size=163x72
+ TR clk=False text='8' desc='' bounds=[664,495][680,554] size=16x59
+ ---- HOME TEXT C ----
+ HTXT-C: Filters
+ HTXT-C: ×
+ HTXT-C: Sort by
+ HTXT-C: Recommended
+ HTXT-C: Cheapest
+ HTXT-C: Shortest
+ HTXT-C: Price
+ HTXT-C: ☑
+ HTXT-C: Any price
+ HTXT-C: 8
+ HTXT-C: ☐
+ HTXT-C: ≤ 27 USD
+ HTXT-C: 0
+ HTXT-C: 27 USD – 54 USD
+ HTXT-C: 6
+ HTXT-C: ≥ 54 USD
+ HTXT-C: 2
+ HTXT-C: Trip type
+ HTXT-C: Full day
+ HTXT-C: Half day
+ HTXT-C: Sunset
+ HTXT-C: More than a day
+ HTXT-C: Clear all
+ HTXT-C: Show 1 trips
+ ---- FINAL BADGE AREA ----
+ TR clk=True text='×' desc='' bounds=[633,132][688,217] size=55x85
+ TR clk=True text='Shortest' desc='' bounds=[491,311][654,383] size=163x72
+ TR clk=False text='8' desc='' bounds=[664,495][680,554] size=16x59
+no crash
+--- done ---
+total 9384
+-rw-r--r-- 1 runner runner  408218 Dec 15 22:47 h-01-home.png
+-rw-r--r-- 1 runner runner   20803 Dec 15 22:47 h-01-home.xml
+-rw-r--r-- 1 runner runner   63545 Dec 15 22:47 h-02-sheet.png
+-rw-r--r-- 1 runner runner   14762 Dec 15 22:47 h-02-sheet.xml
+-rw-r--r-- 1 runner runner   63949 Dec 15 22:48 h-03-show-closed.png
+-rw-r--r-- 1 runner runner   14762 Dec 15 22:48 h-03-show-closed.xml
+-rw-r--r-- 1 runner runner   64682 Dec 15 22:49 h-04-A-price-home.png
+-rw-r--r-- 1 runner runner   14763 Dec 15 22:49 h-04-A-price-home.xml
+-rw-r--r-- 1 runner runner   67040 Dec 15 22:49 h-05-B-sheet-type.png
+-rw-r--r-- 1 runner runner   14763 Dec 15 22:49 h-05-B-sheet-type.xml
+-rw-r--r-- 1 runner runner   67040 Dec 15 22:49 h-06-B-type-home.png
+-rw-r--r-- 1 runner runner   14763 Dec 15 22:49 h-06-B-type-home.xml
+-rw-r--r-- 1 runner runner   66635 Dec 15 22:50 h-07-C-sheet-both.png
+-rw-r--r-- 1 runner runner   14763 Dec 15 22:50 h-07-C-sheet-both.xml
+-rw-r--r-- 1 runner runner   66635 Dec 15 22:50 h-08-C-both-home.png
+-rw-r--r-- 1 runner runner   14763 Dec 15 22:50 h-08-C-both-home.xml
+-rw-r--r-- 1 runner runner 8583497 Dec 15 22:50 lc.txt
