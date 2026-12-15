@@ -1,0 +1,85 @@
+Performing Streamed Install
+Success
+    versionCode=26 minSdk=24 targetSdk=36
+    versionName=1.25
+##### STAGE 0: version check #####
+    versionCode=26 minSdk=24 targetSdk=36
+    versionName=1.25
+ VERSION OK 1.25
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: guest english visual check #####
+ == v-01-home
+ ON SCREEN: Welcome | Guest | ♥ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml v-01-home
+shot v-01-home
+ NODES: [-T] Welcome  @260,113 || [-T] Guest  @260,189 || [C]  Favourites @532,158 || [-T] ♥  @532,158 || [-T] G  @628,158 || [C]   @332,300 || [CT] Search trips or islands  @332,300 || [C]  Filters @640,300 || [-T] Browsing as a guest    @152,385 || [CT] Sign in  @313,385 || [C]   @360,636 || [-T] Full day  ·  54 USD  @187,655 || [-T] Tiran Island boat trip  @334,787 || [-T] ›  @630,787 || [-T] More trips  @314,932 || [CT] See all  @642,932 || [C]   @192,1059 || [C]   @532,1059 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Welcome | Guest | ♥ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+tap 'Explore' at [273 1226]
+ == v-02-explore
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | WhatsApp us | Home | Explore | Bookings | Account
+saved xml v-02-explore
+shot v-02-explore
+ NODES: [C]   @332,140 || [CT] Search trips or islands  @332,140 || [C]  Filters @640,140 || [C]   @190,403 || [-T] Historical & city tours  @190,427 || [-T] 1 trip  @190,540 || [C]   @530,353 || [-T] Adventure trips  @530,378 || [-T] 1 trip  @530,441 || [C]   @190,809 || [-T] Safari excursions  @190,833 || [-T] 2 trips  @190,946 || [C]   @530,759 || [-T] Sea excursions  @530,784 || [-T] 4 trips  @530,847 || [CT] WhatsApp us  @147,1063 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | WhatsApp us | Home | Explore | Bookings | Account
+tap 'Account' at [621 1226]
+ == v-03-account-top
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Home | Explore | Bookings | Account
+saved xml v-03-account-top
+shot v-03-account-top
+ NODES: [-T] You are browsing as a guest  @360,162 || [-T] Sign in to book trips and see your booki  @360,229 || [CT] Sign in  @360,336 || [-T] Language  @360,506 || [CT] EN  @132,597 || [CT] RU  @284,597 || [CT] IT  @436,597 || [CT] AR  @588,597 || [-T] Currency  @360,760 || [CT] USD  @120,855 || [CT] EUR  @244,855 || [CT] GBP  @368,855 || [CT] EGP  @492,855 || [-T] Prices are shown in the currency you pic  @360,946 || [-T] Trip reminders  @313,1085 || [-T] Remind me 1 day before the trip  @313,1124 || [C]   @609,1107 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Home | Explore | Bookings | Account
+ == v-04-account-mid
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.25 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml v-04-account-mid
+shot v-04-account-mid
+ NODES: [-T] Trip reminders  @313,101 || [-T] Remind me 1 day before the trip  @313,162 || [C]   @609,130 || [C]   @360,301 || [-T] Replay app tour  @360,301 || [-T] Help  @360,448 || [C]   @360,558 || [-T] Chat with us  @394,558 || [-T] ›  @618,557 || [C]   @360,688 || [-T] Frequently asked  @370,688 || [-T] ›  @618,687 || [-T] App  @360,865 || [-T] Version 1.25  @360,928 || [C]   @360,1018 || [-T] Privacy  @394,1018 || [-T] ›  @618,1017 || [C]   @360,1105 || [-T] Terms  @394,1120 || [-T] ›  @618,1116 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.25 | Privacy | Terms | Home | Explore | Bookings | Account
+ == v-05-account-bottom
+ ON SCREEN: Help | Chat with us | › | Frequently asked | App | Version 1.25 | Privacy | Terms | Replay app tour | Home | Explore | Bookings | Account
+saved xml v-05-account-bottom
+shot v-05-account-bottom
+ NODES: [-T] Help  @360,51 || [C]   @360,135 || [-T] Chat with us  @394,135 || [-T] ›  @618,134 || [C]   @360,265 || [-T] Frequently asked  @370,265 || [-T] ›  @618,264 || [-T] App  @360,442 || [-T] Version 1.25  @360,505 || [C]   @360,595 || [-T] Privacy  @394,595 || [-T] ›  @618,594 || [C]   @360,725 || [-T] Terms  @394,725 || [-T] ›  @618,724 || [C]   @360,855 || [-T] Replay app tour  @370,855 || [-T] ›  @618,854 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Help | Chat with us | › | Frequently asked | App | Version 1.25 | Privacy | Terms | Replay app tour | Home | Explore | Bookings | Account
+tap 'Home' at [99 1226]
+tap_row 'Tiran Island boat trip' (click) at [334 787]
+ == v-06-trip-top
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-06-trip-top
+shot v-06-trip-top
+ NODES: [CT] ← Back @76,128 || [-T] Back  @158,128 || [CT] ♡ Favourites @621,286 || [CT] ♡  Save  @107,708 || [-T] Tiran Island boat trip  @360,822 || [-T] 20 of 20 left  @360,937 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ == v-07-trip-mid
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-07-trip-mid
+shot v-07-trip-mid
+ NODES: [CT] ← Back @76,128 || [-T] Back  @158,128 || [CT] ♡ Favourites @621,286 || [CT] ♡  Save  @107,708 || [-T] Tiran Island boat trip  @360,822 || [-T] 20 of 20 left  @360,937 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ == v-08-trip-bottom
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-08-trip-bottom
+shot v-08-trip-bottom
+ NODES: [CT] ← Back @76,128 || [-T] Back  @158,128 || [CT] ♡ Favourites @621,286 || [CT] ♡  Save  @107,708 || [-T] Tiran Island boat trip  @360,822 || [-T] 20 of 20 left  @360,937 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+no crash
+--- done ---
+total 10136
+-rw-r--r-- 1 runner runner 8492006 Dec 15 16:17 lc.txt
+-rw-r--r-- 1 runner runner  402750 Dec 15 16:15 v-01-home.png
+-rw-r--r-- 1 runner runner   20802 Dec 15 16:15 v-01-home.xml
+-rw-r--r-- 1 runner runner   90611 Dec 15 16:15 v-02-explore.png
+-rw-r--r-- 1 runner runner   15831 Dec 15 16:15 v-02-explore.xml
+-rw-r--r-- 1 runner runner   83939 Dec 15 16:16 v-03-account-top.png
+-rw-r--r-- 1 runner runner   15218 Dec 15 16:16 v-03-account-top.xml
+-rw-r--r-- 1 runner runner   69732 Dec 15 16:16 v-04-account-mid.png
+-rw-r--r-- 1 runner runner   18481 Dec 15 16:16 v-04-account-mid.xml
+-rw-r--r-- 1 runner runner   54147 Dec 15 16:16 v-05-account-bottom.png
+-rw-r--r-- 1 runner runner   17414 Dec 15 16:16 v-05-account-bottom.xml
+-rw-r--r-- 1 runner runner  339316 Dec 15 16:17 v-06-trip-top.png
+-rw-r--r-- 1 runner runner   13433 Dec 15 16:17 v-06-trip-top.xml
+-rw-r--r-- 1 runner runner  339316 Dec 15 16:17 v-07-trip-mid.png
+-rw-r--r-- 1 runner runner   13433 Dec 15 16:17 v-07-trip-mid.xml
+-rw-r--r-- 1 runner runner  339316 Dec 15 16:17 v-08-trip-bottom.png
+-rw-r--r-- 1 runner runner   13433 Dec 15 16:17 v-08-trip-bottom.xml
