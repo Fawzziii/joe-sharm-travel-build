@@ -666,7 +666,6 @@ abstract class AuthScreens extends UiHelpers {
                 homeSearch(b);
                 if (isGuest()) b.addView(guestLine(), lp(6));
                 homeListSection(b);
-                addWhatsAppHelp(b);
             } else if (tab == 1) {
                 exploreScreen(b);
             } else if (tab == 2) {

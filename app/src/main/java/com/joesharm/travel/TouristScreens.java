@@ -815,10 +815,11 @@ abstract class TouristScreens extends AuthScreens {
         View qf = searchField(q, qHint, 0, 0);
         if (rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
         else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(qf, ql); }
+        row.setClipChildren(false);
         row.addView(box, new LinearLayout.LayoutParams(0, dp(48), 1f));
         row.addView(filterButton(), new LinearLayout.LayoutParams(dp(48), dp(48)));
         if (rtl()) mirrorRow(row);
-        b.addView(row, lp(10));
+        b.addView(row, lp(12));
         activeFilterChips(b);
     }
 
@@ -838,10 +839,12 @@ abstract class TouristScreens extends AuthScreens {
         wrap.addView(fb, new android.widget.FrameLayout.LayoutParams(dp(48), dp(48)));
         int n = activeFilterCount();
         if (n > 0) {
-            TextView badge = tv(String.valueOf(n), 11, Color.WHITE, true);
+            TextView badge = tv(String.valueOf(n), 11, NAVY, true);
             badge.setGravity(Gravity.CENTER);
-            badge.setBackground(round(CORAL, 8));
-            android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(16), dp(16), Gravity.TOP | Gravity.RIGHT);
+            badge.setBackground(round(0xFFC8A24A, 9));
+            android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18), Gravity.TOP | Gravity.RIGHT);
+            bl.topMargin = -dp(4); bl.rightMargin = -dp(4);
+            wrap.setClipChildren(false);
             wrap.addView(badge, bl);
         }
         wrap.setOnClickListener(v -> filtersSheet());

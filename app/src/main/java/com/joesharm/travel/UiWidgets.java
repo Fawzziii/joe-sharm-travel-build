@@ -840,37 +840,38 @@ abstract class UiWidgets extends UiBase {
 
 
 
-    /** Horizontal list card: photo on one side, name, rating and price on the other. */
+    /** The wide card in the All trips list: 72dp photo, name, duration and seats, then price and rating. */
     View tripCardH(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
+        c.setMinimumHeight(dp(88));
         LinearLayout summary = new LinearLayout(this);
         summary.setGravity(Gravity.CENTER_VERTICAL);
-        c.setPadding(dp(4), dp(4), dp(4), dp(4));
-        c.setMinimumHeight(dp(96));
-        c.setBackground(glassBg(22));
-        c.setElevation(dp(1));
-        FrameLayout ph = photo(t.photos().get(0), 88, 16, false);
-        Extras.seatsBadge((MainActivity) this, ph, t);
-        summary.addView(ph, new LinearLayout.LayoutParams(dp(88), dp(88)));
+        FrameLayout ph = photo(t.photos().get(0), 72, 14, false);
+        summary.addView(ph, new LinearLayout.LayoutParams(dp(72), dp(72)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(10), 0, dp(2), 0);
+        col.setPadding(dp(8), 0, dp(2), 0);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView nm = tv(t.title(li).trim(), 14, INK, true);
-        nm.setMaxLines(3); nm.setGravity(ga);
+        TextView nm = tv(t.title(li).trim(), 15, INK, true);
+        nm.setMaxLines(2); nm.setGravity(ga);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(nm, new LinearLayout.LayoutParams(-1, -2));
-        TextView ty = tv(T(Store.catKey(Store.catOf(t))), 11, MUTED, false);
-        ty.setGravity(ga); ty.setMaxLines(2);
-        col.addView(ty, lp(4));
+        TextView ty = tv(T(t.durKey) + "  \u00b7  " + seatsLeftLine(t), 12, MUTED, false);
+        ty.setGravity(ga); ty.setMaxLines(1);
+        ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        col.addView(ty, lp(3));
+        LinearLayout last = new LinearLayout(this);
+        last.setGravity(Gravity.CENTER_VERTICAL);
+        TextView price = tv(cardMoney(t.price), 13, NAVY, true);
+        price.setGravity(ga);
+        last.addView(price, new LinearLayout.LayoutParams(0, -2, 1f));
+        last.addView(ratingBadge(t));
+        if (rtl()) mirrorRow(last);
+        col.addView(last, lp(4));
         summary.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        col.addView(metaLine(t), lp(3));
         if (rtl()) mirrorRow(summary);
         c.addView(summary, lp(0));
-        TextView price = tv(cardMoney(t.price), 14, NAVY, true);
-        price.setGravity(ga);
-        c.addView(tripOpenHint(price, GOLDTX), lp(5));
         tap(c, () -> { curTrip = t.id; screen = "trip"; render(); });
         return c;
     }
@@ -1027,14 +1028,16 @@ abstract class UiWidgets extends UiBase {
         if (fSunset) row.addView(filterChip(T("sunset"), new Runnable() { public void run() { fSunset = false; render(); } }), chipLp());
         if (fMultiDay) row.addView(filterChip(T("multi_day"), new Runnable() { public void run() { fMultiDay = false; render(); } }), chipLp());
         if (fSeatsOnly) row.addView(filterChip(T("seats_available"), new Runnable() { public void run() { fSeatsOnly = false; render(); } }), chipLp());
-        TextView clear = tv(T("clear_all"), 13, GOLDTX, true);
-        clear.setPadding(dp(8), dp(8), dp(8), dp(8));
-        clear.setOnClickListener(v -> { clearAllFilters(); render(); });
-        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
-        clp.leftMargin = dp(6);
-        row.addView(clear, clp);
         hs.addView(row);
-        b.addView(hs, lp(8));
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.addView(hs, new LinearLayout.LayoutParams(0, dp(36), 1f));
+        TextView clear = tv(T("clear_all"), 13, GOLDTX, true);
+        clear.setPadding(dp(8), 0, dp(4), 0);
+        clear.setOnClickListener(v -> { clearAllFilters(); render(); });
+        line.addView(clear);
+        if (rtl()) mirrorRow(line);
+        b.addView(line, lp(12));
     }
 
     LinearLayout.LayoutParams chipLp() {
@@ -1048,13 +1051,13 @@ abstract class UiWidgets extends UiBase {
         LinearLayout c = new LinearLayout(this);
         c.setGravity(Gravity.CENTER_VERTICAL);
         GradientDrawable g = new GradientDrawable();
-        g.setColor(Color.WHITE);
+        g.setColor(Color.TRANSPARENT);
         g.setCornerRadius(dp(18));
         g.setStroke(dp(1), 0xFFEDE6D6);
         c.setBackground(g);
-        c.setPadding(dp(14), 0, dp(12), 0);
+        c.setPadding(dp(12), 0, dp(12), 0);
         c.addView(tv(label, 13, NAVY, false));
-        TextView x = tv("\u00d7", 15, 0xFF8A94A0, false);
+        TextView x = tv("\u00d7", 14, 0xFF4A5560, false);
         LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(-2, -2);
         xl.leftMargin = dp(8);
         c.addView(x, xl);
@@ -1473,7 +1476,7 @@ abstract class UiWidgets extends UiBase {
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView hi = tv(L4("Welcome", "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c", "Benvenuto", "\u0623\u0647\u0644\u0627 \u0628\u064a\u0643"), 13, 0xFF4A5560, false);
         hi.setGravity(ga);
-        TextView name = tv(nm, 20, NAVY, true);
+        TextView name = tv(nm, 24, NAVY, true);
         name.setGravity(ga);
         name.setMaxLines(1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -1532,7 +1535,7 @@ abstract class UiWidgets extends UiBase {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setBackground(round(NAVY, 26));
         f.setClipToOutline(true);
-        FrameLayout ph = photo(t.photos().get(0), 150, 0, false);
+        FrameLayout ph = photo(t.photos().get(0), 124, 0, false);
         scrim(ph, 86, false);
         // Arabic reads right to left, so the duration has to come last in the string to sit first on screen.
         String chipText = rtl()
@@ -1544,9 +1547,9 @@ abstract class UiWidgets extends UiBase {
         chip.setBackground(cg);
         chip.setPadding(dp(12), dp(5), dp(12), dp(5));
         FrameLayout.LayoutParams chl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
-        chl.leftMargin = dp(14); chl.rightMargin = dp(14); chl.bottomMargin = dp(12);
+        chl.leftMargin = dp(16); chl.rightMargin = dp(16); chl.bottomMargin = dp(16);
         ph.addView(chip, chl);
-        f.addView(ph, new LinearLayout.LayoutParams(-1, dp(150)));
+        f.addView(ph, new LinearLayout.LayoutParams(-1, dp(124)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), dp(12), dp(16), dp(14));
@@ -1569,7 +1572,24 @@ abstract class UiWidgets extends UiBase {
 
     int rowCardW() {
         int sw = getResources().getDisplayMetrics().widthPixels;
-        return (sw - dp(28) - dp(12)) / 2;
+        // 158dp is the grid card on a 360dp phone: two of them plus the 12dp gap fill the row.
+        return Math.min(dp(158), (sw - dp(28) - dp(12)) / 2);
+    }
+
+    /** "\u2605 0.0 (0)": the star, the average and the count, exactly as Fawzi asked for it. */
+    LinearLayout ratingBadge(Store.Trip t) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.addView(tv("\u2605", 12, GOLDTX, false));
+        TextView avg = tv(String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 12, NAVY, true);
+        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(-2, -2);
+        al.leftMargin = dp(3);
+        r.addView(avg, al);
+        TextView cnt = tv("(" + store.reviewCount(t.id) + ")", 12, MUTED, false);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-2, -2);
+        cl.leftMargin = dp(4);
+        r.addView(cnt, cl);
+        return r;
     }
 
 
@@ -1583,25 +1603,32 @@ abstract class UiWidgets extends UiBase {
         scrim(ph, 64, false);
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView nm = tv(t.title(li).trim(), 14, INK, true);
+        c.setMinimumHeight(dp(196));
+        TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);
         // Two lines are reserved on every card, so price and meta start on the same line everywhere.
         nm.setMaxLines(2);
         nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(w, -2);
-        nl.topMargin = dp(6);
+        nl.topMargin = dp(8);
         c.addView(nm, nl);
-        TextView price = tv(cardMoney(t.price), 12, NAVY, true);
-        price.setGravity(ga);
-        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(w, -2);
-        pp.topMargin = dp(2);
-        c.addView(tripOpenHint(price, GOLDTX), pp);
-        String rt = ratingText(t);
-        TextView meta = tv(T(t.durKey) + (rt.isEmpty() ? "" : "  \u00b7  \u2605 " + rt), 12, MUTED, false);
+        TextView meta = tv(T(t.durKey) + "  \u00b7  " + seatsLeftLine(t), 12, MUTED, false);
         meta.setMaxLines(1); meta.setGravity(ga);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        c.addView(meta, new LinearLayout.LayoutParams(w, -2));
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(w, -2);
+        ml.topMargin = dp(4);
+        c.addView(meta, ml);
+        LinearLayout last = new LinearLayout(this);
+        last.setGravity(Gravity.CENTER_VERTICAL);
+        TextView price = tv(cardMoney(t.price), 14, NAVY, true);
+        price.setGravity(ga);
+        last.addView(price, new LinearLayout.LayoutParams(0, -2, 1f));
+        last.addView(ratingBadge(t));
+        if (rtl()) mirrorRow(last);
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(w, -2);
+        pl.topMargin = dp(6);
+        c.addView(last, pl);
         tap(c, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return c;
     }
