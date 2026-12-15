@@ -1,0 +1,149 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+ VERSIONCODE OK 24
+##### STAGE A: sign in as admin and pass the phone gate #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == cy-00-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 1 seat | Guests going tomorrow | 0 seats | Still to collect | 2 bookings  ·  105 EUR | Tiran Island boat trip ×1 | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-00-admin-home
+shot cy-00-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [C]   @360,585 || [-T] Guests going today  @318,585 || [-T] 1 seat  @618,585 || [C]   @360,664 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [C]   @360,743 || [-T] Still to collect  @211,743 || [-T] 2 bookings  ·  105 EUR  @511,743 || [-T] Tiran Island boat trip ×1  @360,824 || [-T] Historical & city tours  @360,932 || [C]   @360,1054 || [-T] 25 EUR  @597,1049 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == cy-01-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-01-all-bookings
+shot cy-01-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+===== cancelling JJ3BXZ =====
+tap 'Search name or code' at [360 312]
+tap field 0 at [360 312]
+ == cy-JJ3BXZ-filtered
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-filtered
+shot cy-JJ3BXZ-filtered
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+-- open the row by its trip title
+tap 'Tiran Island boat trip' at [360 825]
+ == cy-JJ3BXZ-detail
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-detail
+shot cy-JJ3BXZ-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ detail not open yet, scrolling
+ == cy-JJ3BXZ-detail-scrolled
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-detail-scrolled
+shot cy-JJ3BXZ-detail-scrolled
+ NODES: [C]   @360,450 || [-T] Tiran Island boat trip  @360,131 || [-T] JJ3BXZ  @360,194 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,251 || [-T] Pickup point: Test  @360,308 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,365 || [-T] Cancelled  @360,422 || [-T] Booking total  @306,525 || [-T] 50 EUR  @582,526 || [-T] Paid so far  @315,605 || [-T] 0 EUR  @591,606 || [-T] Remaining  @306,685 || [-T] 50 EUR  @582,686 || [-T] Cash on the day  @360,777 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ NO Cancel booking on screen for JJ3BXZ
+===== cancelling SJA539 =====
+MISS text among: Search name or code
+MISS field 0
+ == cy-SJA539-filtered
+ ON SCREEN: SJA539 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-filtered
+shot cy-SJA539-filtered
+ NODES: [CT] SJA539  @360,92 || [CT] All  @59,186 || [CT] Unpaid  @162,186 || [CT] Deposit  @294,186 || [CT] Paid  @410,186 || [CT] Cancelled  @537,186 || [CT] Any date  @97,273 || [CT] Guests going today  @310,273 || [CT] Guests going tomorrow  @572,273 || [CT] Scan ticket  @360,388 || [-T] Guests going today  @360,534 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,605 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,688 || [-T] Test Instinct  @360,747 || [-T] Remaining: 50 EUR  @360,802 || [C]   @360,1009 || [-T] Tiran Island boat trip  @360,950 || [-T] SJA539  @360,1013 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,1070 || [-T] Pickup point: Test Instinct  @360,1114 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+-- open the row by its trip title
+tap 'Tiran Island boat trip' at [360 605]
+ == cy-SJA539-detail
+ ON SCREEN: SJA539 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-detail
+shot cy-SJA539-detail
+ NODES: [CT] SJA539  @360,92 || [CT] All  @59,186 || [CT] Unpaid  @162,186 || [CT] Deposit  @294,186 || [CT] Paid  @410,186 || [CT] Cancelled  @537,186 || [CT] Any date  @97,273 || [CT] Guests going today  @310,273 || [CT] Guests going tomorrow  @572,273 || [CT] Scan ticket  @360,388 || [-T] Guests going today  @360,534 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,605 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,688 || [-T] Test Instinct  @360,747 || [-T] Remaining: 50 EUR  @360,802 || [C]   @360,1009 || [-T] Tiran Island boat trip  @360,950 || [-T] SJA539  @360,1013 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,1070 || [-T] Pickup point: Test Instinct  @360,1114 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ detail not open yet, scrolling
+ == cy-SJA539-detail-scrolled
+ ON SCREEN: Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Booked | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-detail-scrolled
+shot cy-SJA539-detail-scrolled
+ NODES: [C]   @360,439 || [-T] Pickup point: Test Instinct  @360,69 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,121 || [-T] Booked  @360,178 || [-T] Booking total  @306,281 || [-T] 50 EUR  @582,282 || [-T] Paid so far  @315,361 || [-T] 0 EUR  @591,362 || [-T] Remaining  @306,441 || [-T] 50 EUR  @582,442 || [-T] Cash on the day  @360,533 || [CT] Collect cash  @360,632 || [CT] Cancel booking  @360,756 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap_row 'Cancel booking' (click) at [360 756]
+ == cy-SJA539-after-cancel-tap
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Keep booking
+saved xml cy-SJA539-after-cancel-tap
+shot cy-SJA539-after-cancel-tap
+ NODES: [-T] Cancel booking  @360,535 || [-T] Cancel this booking? Its seats go back o  @360,610 || [CT] Keep booking  @194,739 || [CT] Cancel booking  @477,739
+ accepting the confirm dialog
+tap_row 'Cancel booking' (click) at [477 739]
+ == cy-SJA539-after-confirm
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-after-confirm
+shot cy-SJA539-after-confirm
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [C]   @360,906 || [-T] Tiran Island boat trip  @360,743 || [-T] SJA539  @360,806 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,863 || [-T] Pickup point: Test Instinct  @360,920 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,977 || [-T] Cancelled  @360,1034 || [-T] Booking total  @306,1117 || [-T] 50 EUR  @582,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ---- cancel log SJA539 ----
+12-15 03:02:39.326  7855  7855 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@86909; boundsInParent: Rect(0, 0 - 664, 101); boundsInScreen: Rect(28, 48 - 692, -1031); boundsInWindow: Rect(28, 48 - 692, -1031); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: All bookings; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:02:40.299   522  1973 I ImeTracker: com.joesharmtravel.app:28de1b61: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 03:03:00.482  3484  3484 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@76d5457
+12-15 03:03:00.834   522  1805 I ImeTracker: com.joesharmtravel.app:bc8a6a14: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 03:03:00.841  3484  3484 E JSBook  : bookings snapshot docs=3 fromCache=false pending=false
+ == cy-SJA539-final
+ ON SCREEN: Scan ticket | Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-final
+shot cy-SJA539-final
+ NODES: [CT] Scan ticket  @360,50 || [C]   @360,450 || [-T] Tiran Island boat trip  @360,131 || [-T] SJA539  @360,194 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,251 || [-T] Pickup point: Test Instinct  @360,308 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,365 || [-T] Cancelled  @360,422 || [-T] Booking total  @306,525 || [-T] 50 EUR  @582,526 || [-T] Paid so far  @315,605 || [-T] 0 EUR  @591,606 || [-T] Remaining  @306,685 || [-T] 50 EUR  @582,686 || [-T] Cash on the day  @360,777 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+MISS tap_row 'Close' (click)
+##### STAGE B: state afterwards #####
+ == cy-02-all-after
+ ON SCREEN: Scan ticket | Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-02-all-after
+shot cy-02-all-after
+ NODES: [CT] Scan ticket  @360,50 || [C]   @360,450 || [-T] Tiran Island boat trip  @360,131 || [-T] SJA539  @360,194 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,251 || [-T] Pickup point: Test Instinct  @360,308 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,365 || [-T] Cancelled  @360,422 || [-T] Booking total  @306,525 || [-T] 50 EUR  @582,526 || [-T] Paid so far  @315,605 || [-T] 0 EUR  @591,606 || [-T] Remaining  @306,685 || [-T] 50 EUR  @582,686 || [-T] Cash on the day  @360,777 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Cancelled' at [360 422]
+ == cy-03-cancelled-filter
+ ON SCREEN: Tiran Island boat trip | SJA539 | Cancelled | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 01:52 | Cancelled by | You | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR
+saved xml cy-03-cancelled-filter
+shot cy-03-cancelled-filter
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] SJA539  @96,214 || [-T] Cancelled  @245,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [-T] Tourist  @360,745 || [-T] Name  @99,834 || [-T] zezofawzi1+zzbook  @399,834 || [-T] Booked on  @130,903 || [-T] 2026-12-15 01:52  @430,903 || [-T] Cancelled by  @142,972 || [-T] You  @442,972 || [-T] Payment  @360,1067 || [-T] Payment status  @161,1156 || [-T] Cash on the day  @461,1156 || [-T] Booking total  @147,1225 || [-T] 50 EUR  @447,1225 || [-T] Paid so far  @129,1272 || [-T] 0 EUR  @429,1272
+ == cy-04-home-after
+ ON SCREEN: Tiran Island boat trip | SJA539 | Cancelled | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 01:52 | Cancelled by | You | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR
+saved xml cy-04-home-after
+shot cy-04-home-after
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] SJA539  @96,214 || [-T] Cancelled  @245,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [-T] Tourist  @360,745 || [-T] Name  @99,834 || [-T] zezofawzi1+zzbook  @399,834 || [-T] Booked on  @130,903 || [-T] 2026-12-15 01:52  @430,903 || [-T] Cancelled by  @142,972 || [-T] You  @442,972 || [-T] Payment  @360,1067 || [-T] Payment status  @161,1156 || [-T] Cash on the day  @461,1156 || [-T] Booking total  @147,1225 || [-T] 50 EUR  @447,1225 || [-T] Paid so far  @129,1272 || [-T] 0 EUR  @429,1272
+no crash
+--- done ---
+total 2676
+-rw-r--r-- 1 runner runner 193528 Dec 15 03:00 cy-00-admin-home.png
+-rw-r--r-- 1 runner runner  18548 Dec 15 03:00 cy-00-admin-home.xml
+-rw-r--r-- 1 runner runner  94260 Dec 15 03:00 cy-01-all-bookings.png
+-rw-r--r-- 1 runner runner  16264 Dec 15 03:00 cy-01-all-bookings.xml
+-rw-r--r-- 1 runner runner  78712 Dec 15 03:03 cy-02-all-after.png
+-rw-r--r-- 1 runner runner  14589 Dec 15 03:03 cy-02-all-after.xml
+-rw-r--r-- 1 runner runner  88228 Dec 15 03:04 cy-03-cancelled-filter.png
+-rw-r--r-- 1 runner runner  14911 Dec 15 03:04 cy-03-cancelled-filter.xml
+-rw-r--r-- 1 runner runner  88228 Dec 15 03:04 cy-04-home-after.png
+-rw-r--r-- 1 runner runner  14911 Dec 15 03:04 cy-04-home-after.xml
+-rw-r--r-- 1 runner runner  77824 Dec 15 03:01 cy-JJ3BXZ-detail-scrolled.png
+-rw-r--r-- 1 runner runner  14577 Dec 15 03:01 cy-JJ3BXZ-detail-scrolled.xml
+-rw-r--r-- 1 runner runner  92525 Dec 15 03:01 cy-JJ3BXZ-detail.png
+-rw-r--r-- 1 runner runner  16250 Dec 15 03:01 cy-JJ3BXZ-detail.xml
+-rw-r--r-- 1 runner runner  87092 Dec 15 03:01 cy-JJ3BXZ-filtered.png
+-rw-r--r-- 1 runner runner  16250 Dec 15 03:01 cy-JJ3BXZ-filtered.xml
+-rw-r--r-- 1 runner runner  71615 Dec 15 03:02 cy-SJA539-after-cancel-tap.png
+-rw-r--r-- 1 runner runner   3498 Dec 15 03:02 cy-SJA539-after-cancel-tap.xml
+-rw-r--r-- 1 runner runner  97943 Dec 15 03:03 cy-SJA539-after-confirm.png
+-rw-r--r-- 1 runner runner  17291 Dec 15 03:03 cy-SJA539-after-confirm.xml
+-rw-r--r-- 1 runner runner  74406 Dec 15 03:02 cy-SJA539-detail-scrolled.png
+-rw-r--r-- 1 runner runner  13860 Dec 15 03:02 cy-SJA539-detail-scrolled.xml
+-rw-r--r-- 1 runner runner  97781 Dec 15 03:02 cy-SJA539-detail.png
+-rw-r--r-- 1 runner runner  16991 Dec 15 03:02 cy-SJA539-detail.xml
+-rw-r--r-- 1 runner runner 104249 Dec 15 03:02 cy-SJA539-filtered.png
+-rw-r--r-- 1 runner runner  16991 Dec 15 03:02 cy-SJA539-filtered.xml
+-rw-r--r-- 1 runner runner  78712 Dec 15 03:03 cy-SJA539-final.png
+-rw-r--r-- 1 runner runner  14589 Dec 15 03:03 cy-SJA539-final.xml
+-rw-r--r-- 1 runner runner 217865 Dec 15 03:03 lc-cancel-SJA539.txt
+-rw-r--r-- 1 runner runner 929395 Dec 15 03:04 lc.txt
