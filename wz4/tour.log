@@ -1,0 +1,93 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### READ-ONLY CHECK: GXBQAO state and activity log #####
+##### A: all bookings list #####
+ == g-01-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml g-01-all-bookings
+shot g-01-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ LIST: GXBQAO not visible in the default list
+##### B: cancelled filter #####
+tap 'Cancelled' at [537 406]
+ == g-02-filter-cancelled
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml g-02-filter-cancelled
+shot g-02-filter-cancelled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ CANCELLED FILTER: GXBQAO absent
+##### C: open GXBQAO detail #####
+MISS text among: GXBQAO
+ DETAIL: GXBQAO row not tappable on the current screen
+##### D: activity log #####
+tap 'Activity log' at [360 616]
+ == g-06-activity-log
+ ON SCREEN: Trips | 8 | Reviews | 0 | Users | Every account that signed in, with its bookings and a block switch. | Activity log | Who changed what, newest first. Only an admin sees it. | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+saved xml g-06-activity-log
+shot g-06-activity-log
+ NODES: [-T] Trips  @92,49 || [-T] 8  @392,49 || [-T] Reviews  @112,92 || [-T] 0  @412,92 || [-T] Users  @360,231 || [-T] Every account that signed in, with its b  @360,322 || [CT] Users  @360,454 || [-T] Activity log  @360,616 || [-T] Who changed what, newest first. Only an   @360,707 || [CT] Activity log  @360,839 || [-T] Guides and drivers  @360,1001 || [-T] Who works with you: name, number, and wh  @360,1082 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Trips | 8 | Reviews | 0 | Users | Every account that signed in, with its bookings and a block switch. | Activity log | Who changed what, newest first. Only an admin sees it. | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+ == g-07-activity-log-2
+ ON SCREEN: Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Home | Manage | Bookings | Reviews | Profile
+saved xml g-07-activity-log-2
+shot g-07-activity-log-2
+ NODES: [-T] Guides and drivers  @360,56 || [-T] Who works with you: name, number, and wh  @360,125 || [CT] Guides and drivers  @360,257 || [-T] Broadcast message  @360,419 || [-T] One message to every phone that has the   @360,480 || [CT] Joe Sharm Travel  @360,566 || [CT] Message  @360,702 || [CT] New trip  @132,835 || [CT] Reminder  @294,835 || [CT] Offer  @436,835 || [CT] Send to everyone  @360,950 || [-T] Last sent: Joe Sharm Travel  @360,1048 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Home | Manage | Bookings | Reviews | Profile
+ == g-08-activity-log-3
+ ON SCREEN: Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 50 EUR | Still owed: 50 EUR | To hand back: 0 EUR | Open the log | Best selling trips | Tiran Island boat trip | 1 seats  ·  50 EUR | Quick links | Manage trips | › | Home | Manage | Bookings | Reviews | Profile
+saved xml g-08-activity-log-3
+shot g-08-activity-log-3
+ NODES: [CT] Send to everyone  @360,76 || [-T] Last sent: Joe Sharm Travel  @360,146 || [-T] Money movement  @360,277 || [-T] Collected: 50 EUR  @360,352 || [-T] Still owed: 50 EUR  @360,419 || [-T] To hand back: 0 EUR  @360,486 || [CT] Open the log  @360,593 || [-T] Best selling trips  @360,755 || [-T] Tiran Island boat trip  @246,824 || [-T] 1 seats  ·  50 EUR  @546,824 || [-T] Quick links  @360,973 || [C]   @360,1061 || [-T] Manage trips  @352,1061 || [-T] ›  @652,1061 || [C]   @360,1123 || [-T] ›  @652,1123 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 50 EUR | Still owed: 50 EUR | To hand back: 0 EUR | Open the log | Best selling trips | Tiran Island boat trip | 1 seats  ·  50 EUR | Quick links | Manage trips | › | Home | Manage | Bookings | Reviews | Profile
+ ---- ACTIVITY LOG LINES ----
+ LOGTXT: Send to everyone
+ LOGTXT: Last sent: Joe Sharm Travel
+ LOGTXT: Money movement
+ LOGTXT: Collected: 50 EUR
+ LOGTXT: Still owed: 50 EUR
+ LOGTXT: To hand back: 0 EUR
+ LOGTXT: Open the log
+ LOGTXT: Best selling trips
+ LOGTXT: Tiran Island boat trip
+ LOGTXT: 1 seats  ·  50 EUR
+ LOGTXT: Quick links
+ LOGTXT: Manage trips
+ LOGTXT: ›
+ LOGTXT: Home
+ LOGTXT: Manage
+ LOGTXT: Bookings
+ LOGTXT: Reviews
+ LOGTXT: Profile
+no crash
+--- done ---
+total 8144
+-rw-r--r-- 1 runner runner   94224 Dec 15 11:05 g-01-all-bookings.png
+-rw-r--r-- 1 runner runner   16264 Dec 15 11:05 g-01-all-bookings.xml
+-rw-r--r-- 1 runner runner   95355 Dec 15 11:06 g-02-filter-cancelled.png
+-rw-r--r-- 1 runner runner   16264 Dec 15 11:06 g-02-filter-cancelled.xml
+-rw-r--r-- 1 runner runner   87242 Dec 15 11:07 g-06-activity-log.png
+-rw-r--r-- 1 runner runner   14285 Dec 15 11:07 g-06-activity-log.xml
+-rw-r--r-- 1 runner runner   87584 Dec 15 11:07 g-07-activity-log-2.png
+-rw-r--r-- 1 runner runner   13269 Dec 15 11:07 g-07-activity-log-2.xml
+-rw-r--r-- 1 runner runner   86995 Dec 15 11:07 g-08-activity-log-3.png
+-rw-r--r-- 1 runner runner   14919 Dec 15 11:07 g-08-activity-log-3.xml
+-rw-r--r-- 1 runner runner 7789884 Dec 15 11:07 lc.txt
