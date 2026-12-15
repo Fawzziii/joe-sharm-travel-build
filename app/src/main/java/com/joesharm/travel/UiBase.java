@@ -47,13 +47,22 @@ abstract class UiBase extends Activity {
 
     static class Flow extends ViewGroup {
         boolean rtl; int gap;
+        /** 0 wraps each child; n>0 gives every child the same cell and packs n per row. */
+        int cols = 0;
         Flow(android.content.Context c, boolean rtl, int gap) { super(c); this.rtl = rtl; this.gap = gap; }
+        int cellWidth(int w) {
+            if (cols <= 0) return 0;
+            int cw = (w - gap * (cols - 1)) / cols;
+            return cw < 0 ? 0 : cw;
+        }
         @Override protected void onMeasure(int wms, int hms) {
             int w = MeasureSpec.getSize(wms), x = 0, y = 0, lh = 0;
+            int cell = cellWidth(w);
             for (int i = 0; i < getChildCount(); i++) {
                 View v = getChildAt(i);
-                v.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.AT_MOST), MeasureSpec.UNSPECIFIED);
-                int cw = v.getMeasuredWidth(), ch = v.getMeasuredHeight();
+                if (cell > 0) v.measure(MeasureSpec.makeMeasureSpec(cell, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED);
+                else v.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.AT_MOST), MeasureSpec.UNSPECIFIED);
+                int cw = cell > 0 ? cell : v.getMeasuredWidth(), ch = v.getMeasuredHeight();
                 if (x > 0 && x + cw > w) { x = 0; y += lh + gap; lh = 0; }
                 x += cw + gap; lh = Math.max(lh, ch);
             }
@@ -63,7 +72,8 @@ abstract class UiBase extends Activity {
             int w = r - l, x = 0, y = 0, lh = 0;
             for (int i = 0; i < getChildCount(); i++) {
                 View v = getChildAt(i);
-                int cw = v.getMeasuredWidth(), chh = v.getMeasuredHeight();
+                int cell = cellWidth(w);
+                int cw = cell > 0 ? cell : v.getMeasuredWidth(), chh = v.getMeasuredHeight();
                 if (x > 0 && x + cw > w) { x = 0; y += lh + gap; lh = 0; }
                 int left = rtl ? w - x - cw : x;
                 v.layout(left, y, left + cw, y + chh);
@@ -148,14 +158,16 @@ abstract class UiBase extends Activity {
     static final int NAVY = 0xFF0A1F33, TEAL = 0xFF0A1F33, AQUA = 0xFFC8A24A;
 
 
+    /** WhatsApp own green: the contact buttons wear the brand, not the app green. */
+    static final int WA = 0xFF25D366;
     static final int SAND = 0xFFF7F2E8, CORAL = 0xFFC8A24A, INK = 0xFF0A1F33;
 
 
 
 
     static final int MUTED = 0xFF4A5560, RED = 0xFFC0392B, GREENOK = 0xFF1E8E5A;
-    /** The same green, darkened for small text on white: 4.6:1 instead of 4.1:1. Buttons keep GREENOK. */
-    static final int GREEN_TXT = 0xFF18794C;
+    /** The green for small text on white or cream: 4.7:1. Buttons keep GREENOK. */
+    static final int GREEN_TXT = 0xFF157347;
 
 
     // Language order is EN, RU, IT, AR. English is the default.
@@ -371,6 +383,8 @@ abstract class UiBase extends Activity {
 
 
     Flow bkDatesRow;
+    /** The date chips show fourteen days; this flips when the month picker is used. */
+    boolean datesExpanded = false;
 
 
     android.widget.HorizontalScrollView bkDatesScroll;
@@ -400,6 +414,10 @@ abstract class UiBase extends Activity {
 
 
     String editTripId = "";
+    /** The trip form puts its save here so the bar under the form can fire it. */
+    Runnable tripSaveAction = null;
+    /** The today/tomorrow summary above the booking list, hidden while a filter is on. */
+    View guestsCardView = null;
 
 
     /** Explore filter on Home: empty shows every group, a site category shows only that one. */
@@ -769,7 +787,7 @@ abstract class UiBase extends Activity {
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
         // Arabic needs room between lines: 0.85 used to cut the tails off.
-        t.setLineSpacing(0, 1.15f);
+        t.setLineSpacing(0, 1.45f);
         return t;
     }
 
@@ -893,8 +911,9 @@ abstract class UiBase extends Activity {
         c.setPadding(dp(20), dp(44), dp(20), dp(20));
         LinearLayout circle = new LinearLayout(this);
         circle.setGravity(Gravity.CENTER);
-        circle.setBackground(round(0x14C8A24A, 40));
-        circle.addView(vicon(iconRes, TEAL, 30), new LinearLayout.LayoutParams(dp(30), dp(30)));
+        // A sand disc with a gold icon: the old 8% gold tint vanished on cream and white cards.
+        circle.setBackground(round(0xFFF1E8D6, 40));
+        circle.addView(vicon(iconRes, 0xFF8A6A1F, 30), new LinearLayout.LayoutParams(dp(30), dp(30)));
         c.addView(circle, new LinearLayout.LayoutParams(dp(80), dp(80)));
         TextView t = tv(title, 17, NAVY, true);
         t.setGravity(Gravity.CENTER);
@@ -928,8 +947,11 @@ abstract class UiBase extends Activity {
 
     TextView chip(String s, int bg, int fg, int size) {
         TextView t = tv(s, size, fg, true);
-        t.setBackground(round(bg, 20));
-        t.setPadding(dp(10), dp(5), dp(10), dp(5));
+        t.setBackground(round(bg, 12));
+        // G5: a 44dp tap target on every chip, 16dp of side padding.
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(dp(44));
+        t.setPadding(dp(16), dp(8), dp(16), dp(8));
         return t;
     }
 
@@ -1106,6 +1128,17 @@ abstract class UiBase extends Activity {
     }
 
 
+
+    /** True while the admin has narrowed the booking list in any way. */
+    boolean bookingFilterActive() {
+        return !bookingPayFilter.isEmpty() || !bookingDateFilter.isEmpty()
+                || (bookingSearch != null && !bookingSearch.trim().isEmpty());
+    }
+
+    /** A filtered list must start with its results, not with an unfiltered summary above them. */
+    void updateGuestsVisibility() {
+        if (guestsCardView != null) guestsCardView.setVisibility(bookingFilterActive() ? View.GONE : View.VISIBLE);
+    }
 
     void go(String s) { draftOpen=false;screen = s; render(); }
 
@@ -1424,9 +1457,8 @@ abstract class UiBase extends Activity {
     View guestLine() {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
-        TextView a = tv(T("guest_card_t") + "  ", 12, MUTED, false);
+        TextView a = tv(T("guest_browsing") + "  ", 12, MUTED, false);
         TextView l = tv(T("auth_signin"), 12, NAVY, true);
-        l.setPaintFlags(l.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         l.setOnClickListener(v -> promptSignIn());
         r.addView(a); r.addView(l);
         if (rtl()) mirrorRow(r);
@@ -1550,20 +1582,35 @@ abstract class UiBase extends Activity {
 
 
 
+    /** A form section heading: 14sp navy bold, with room above it from the caller. */
+    TextView sectionHead(String text) {
+        TextView t = tv(text, 14, NAVY, true);
+        t.setPadding(0, 0, 0, dp(10));
+        return t;
+    }
+
+    /** The label above a field: 14sp, semibold, navy, 8dp off the box. */
+    TextView fieldLabel(String text) {
+        TextView t = tv(text, 14, NAVY, true);
+        t.setPadding(0, 0, 0, dp(8));
+        return t;
+    }
+
     EditText field(String hint, boolean password) {
         EditText e = new EditText(this);
         e.setHint(hint);
-        e.setHintTextColor(0xFF7C8D99);
+        e.setHintTextColor(0xFF8A94A0);
         e.setTextColor(INK);
-        e.setTextSize(15);
+        e.setTextSize(16);
         e.setSingleLine(true);
+        e.setMinHeight(dp(56));
         if (password) e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         GradientDrawable g = new GradientDrawable();
         g.setColor(Color.WHITE);
-        g.setCornerRadius(dp(12));
-        g.setStroke(dp(1), 0x33000000);
+        g.setCornerRadius(dp(14));
+        g.setStroke(dp(1), 0xFFEDE6D6);
         e.setBackground(g);
-        e.setPadding(dp(14), dp(12), dp(14), dp(12));
+        e.setPadding(dp(16), dp(14), dp(16), dp(14));
         return e;
     }
 

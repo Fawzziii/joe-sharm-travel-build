@@ -45,7 +45,7 @@ abstract class UiWidgets extends UiBase {
     abstract void departuresDialog( Store.Trip t);
     abstract void loadSupportNow();
     /** The brand gold is 2.2:1 on sand, so gold text that carries meaning uses this darker tone (4.8:1). */
-    static final int GOLDTX = 0xFF8A6414;
+    static final int GOLDTX = 0xFF8A6A1F;
     QRE qre = new QRE();
     final android.os.Handler uiH = new android.os.Handler(android.os.Looper.getMainLooper());
     /** Listener snapshots arrive in bursts (one per write). Redraw at most about 3 times a second, never once per snapshot. */
@@ -169,7 +169,7 @@ abstract class UiWidgets extends UiBase {
         c.addView(num, lp(2));
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        Button wa = btn(T("contact_wa"), GREENOK);
+        Button wa = btn(T("contact_wa"), WA);
         wa.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openWhatsApp(number, msg); }
         });
@@ -337,9 +337,10 @@ abstract class UiWidgets extends UiBase {
                     render();
                 }
             });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (rtl()) p.leftMargin = dp(6); else p.rightMargin = dp(6);
+            // The chips share the row evenly: four equal cells with an 8dp gap, no dead space.
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i > 0) { if (rtl()) p.rightMargin = dp(8); else p.leftMargin = dp(8); }
+            c.setGravity(Gravity.CENTER);
             lr.addView(c, p);
         }
         if (rtl()) { lr.setGravity(Gravity.RIGHT); mirrorRow(lr); }
@@ -390,7 +391,7 @@ abstract class UiWidgets extends UiBase {
         linkRow(c, T("manage_t"), 1);
         linkRow(c, T("nav_bookings"), 2);
         if (adminUi()) linkRow(c, T("nav_reviews"), 3);
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -420,7 +421,7 @@ abstract class UiWidgets extends UiBase {
         notifRow(c, T("notif_new_t"), Notif.CH_BOOKING);
         notifRow(c, T("notif_review_t"), Notif.CH_REVIEW);
         notifRow(c, T("notif_cancel"), Notif.CH_CANCEL);
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -465,7 +466,7 @@ abstract class UiWidgets extends UiBase {
             public void onClick(View v) { changePasswordDialog(); }
         });
         c.addView(cp, lp(8));
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -489,16 +490,67 @@ abstract class UiWidgets extends UiBase {
 
 
 
+    /** One row in a list of ways out of a screen: 64dp, icon, title, chevron, hairline under it. */
+    LinearLayout navRow(int icon, String title, final Runnable onTap) {
+        return navRow(icon, title, null, false, onTap);
+    }
+
+    LinearLayout navRow(int icon, String title, String subtitle, boolean badge, final Runnable onTap) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(64));
+        r.setPadding(dp(16), dp(10), dp(16), dp(10));
+        if (icon != 0) {
+            ImageView ic = new ImageView(this);
+            ic.setImageResource(icon);
+            ic.setColorFilter(NAVY);
+            r.addView(ic, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        }
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        TextView t = tv(title, 16, NAVY, false);
+        col.addView(t);
+        if (subtitle != null && !subtitle.isEmpty()) col.addView(tv(subtitle, 12, 0xFF8A94A0, false));
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tp.leftMargin = dp(16);
+        r.addView(col, tp);
+        if (badge) {
+            View dot = new View(this);
+            dot.setBackground(round(CORAL, 5));
+            LinearLayout.LayoutParams dp2 = new LinearLayout.LayoutParams(dp(10), dp(10));
+            dp2.rightMargin = dp(8);
+            r.addView(dot, dp2);
+        }
+        TextView chev = tv(rtl() ? "\u2039" : "\u203a", 18, 0xFF8A94A0, false);
+        r.addView(chev);
+        r.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { onTap.run(); }
+        });
+        return r;
+    }
+
+    /** A hairline between rows, the way the rest of the app separates list items. */
+    View hairline() {
+        View v = new View(this);
+        v.setBackgroundColor(0xFFEDE6D6);
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+        return v;
+    }
+
     /** Privacy and terms links, shown wherever the app shows its version. */
     void legalLinks(LinearLayout c) {
-        TextView pv = tv(T("privacy_title"), 13, TEAL, true);
-        pv.setPadding(0, dp(8), 0, dp(4));
-        pv.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "privacy"; render(); } });
-        c.addView(pv);
-        TextView tm = tv(T("terms_title"), 13, TEAL, true);
-        tm.setPadding(0, dp(4), 0, dp(2));
-        tm.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { screen = "terms"; render(); } });
-        c.addView(tm);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(round(Color.WHITE, 16));
+        card.addView(navRow(R.drawable.ic_settings, T("privacy_title"), new Runnable() {
+            public void run() { screen = "privacy"; render(); }
+        }));
+        card.addView(hairline());
+        card.addView(navRow(R.drawable.ic_stat, T("terms_title"), new Runnable() {
+            public void run() { screen = "terms"; render(); }
+        }));
+        c.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
 
@@ -515,7 +567,7 @@ abstract class UiWidgets extends UiBase {
         if (dash > 0) v = v.substring(0, dash);
         c.addView(tv(Store.DEFAULT_BUSINESS + " \u00B7 v" + v, 12, MUTED, false), lp(4));
         legalLinks(c);
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -547,7 +599,7 @@ abstract class UiWidgets extends UiBase {
         statRow(g, T("stat_reviews"), rv.isEmpty() ? "0"
                 : String.format(java.util.Locale.US, "%d \u00B7 \u2605 %.1f", rv.size(), avg));
         c.addView(g, lp(6));
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -820,10 +872,7 @@ abstract class UiWidgets extends UiBase {
 
 
     void tabWordmark(LinearLayout b) {
-        TextView wm = tv("Joe Sharm Travel", 11, NAVY, true);
-        wm.setLetterSpacing(0.03f);
-        wm.setGravity(Gravity.LEFT);
-        b.addView(wm, new LinearLayout.LayoutParams(-1, -2));
+        // The app icon already says the name; a second wordmark on every tab was noise.
     }
 
 
@@ -969,7 +1018,7 @@ abstract class UiWidgets extends UiBase {
             fx.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
             c.addView(fx, lp(4));
         }
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -1216,7 +1265,7 @@ abstract class UiWidgets extends UiBase {
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        TextView fv = chip("\u2665  " + T("favs"), onlyFavs ? NAVY : 0x14000000, onlyFavs ? Color.WHITE : INK, 12);
+        TextView fv = chip("\u2665  " + T("favs"), onlyFavs ? NAVY : 0x14000000, onlyFavs ? Color.WHITE : NAVY, 12);
         if (isGuest()) {
             // A guest has nowhere to keep a favourite: the tap asks for the account instead of
             // showing an empty list that looks like the app has no trips.
@@ -1236,7 +1285,8 @@ abstract class UiWidgets extends UiBase {
         if (rateOf(code) <= 0) code = "EUR";
         String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
         final String[] bands = {T("any_price"), "\u2264 " + lo, lo + " \u2013 " + hi, "\u2265 " + hi};
-        TextView pr = chip(bands[priceBand], priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);
+        // The caret says "this opens a choice" instead of looking like one more filter.
+        TextView pr = chip(bands[priceBand] + "  \u25be", priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);
         pr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { priceBand = (priceBand + 1) % 4; render(); } });
         row.addView(fv);
         if (rated) {

@@ -4,6 +4,11 @@
   <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/js_cream</item>
     <item name="android:colorBackground">@color/js_cream</item>
+    <!-- G1: the bars are the same cream as the screen, with dark icons. -->
+    <item name="android:statusBarColor">@color/js_cream</item>
+    <item name="android:navigationBarColor">@color/js_cream</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightNavigationBar">true</item>
   </style>
 </resources>
 

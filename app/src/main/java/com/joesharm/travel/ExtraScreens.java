@@ -70,18 +70,14 @@ abstract class ExtraScreens extends TouristScreens {
         if (cu) {
             LinearLayout top = new LinearLayout(this);
             top.setGravity(Gravity.CENTER_VERTICAL);
-            TextView bk = tv((rtl() ? "\u2192" : "\u2190") + "  " + T("back"), 13, NAVY, true);
-            bk.setBackground(round(Color.WHITE, 20));
-            bk.setPadding(dp(14), dp(8), dp(14), dp(8));
-            bk.setElevation(dp(1));
+            top.setMinimumHeight(dp(56));
+            TextView bk = tv((rtl() ? "\u2192" : "\u2190"), 22, NAVY, false);
+            bk.setGravity(Gravity.CENTER);
+            bk.setContentDescription(T("back"));
             tap(bk, new Runnable() { public void run() { go("home"); } });
-            top.addView(bk, new LinearLayout.LayoutParams(-2, -2));
-            View sp1 = new View(this);
-            top.addView(sp1, new LinearLayout.LayoutParams(0, 1, 1f));
-            TextView wm = tv("Joe Sharm Travel", 11, NAVY, true);
-            wm.setLetterSpacing(0.03f);
-            top.addView(wm, new LinearLayout.LayoutParams(-2, -2));
-            if (rtl()) mirrorRow(top);
+            top.addView(bk, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            TextView bkLabel = tv(T("back"), 16, NAVY, true);
+            top.addView(bkLabel, new LinearLayout.LayoutParams(-2, -2));
             b.addView(top, new LinearLayout.LayoutParams(-1, -2));
         }
         FrameLayout hero = new FrameLayout(this);
@@ -123,7 +119,7 @@ abstract class ExtraScreens extends TouristScreens {
         }
 
         TextView title = tv(t.title(li), 22, NAVY, true);
-        title.setLineSpacing(0, 1.15f);
+        title.setLineSpacing(0, 1.45f);
         title.setGravity(ga);
         b.addView(title, lp(14));
 
@@ -169,7 +165,7 @@ abstract class ExtraScreens extends TouristScreens {
         if (longDesc == null || longDesc.trim().isEmpty()) longDesc = TripContent.desc(t.id, li);
         final TextView body = tv(longDesc, 15, INK, false);
         body.setGravity(ga);
-        body.setLineSpacing(0, 1.15f);
+        body.setLineSpacing(0, 1.45f);
         body.setMaxLines(6);
         body.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(body, lp(6));
@@ -229,8 +225,7 @@ abstract class ExtraScreens extends TouristScreens {
         priceCol.setOrientation(LinearLayout.VERTICAL);
         priceCol.addView(tv(money(t.price), 22, NAVY, true));
         if (fxStale()) priceCol.addView(tv(fxNote(), 11, MUTED, false), lp(2));
-        String egpLine = Extras.egpLine((MainActivity) this, t.price);
-        if (!egpLine.isEmpty()) priceCol.addView(tv(egpLine, 12, MUTED, true), lp(2));
+        // One currency only: the tourist never sees a second, approximate amount beside the price.
         priceCol.addView(tv(T("per_person") + " \u00B7 " + T("pay_cash"), 12, MUTED, false), lp(1));
         List<Store.Departure> tDeps = store.departures(t.id);
         Store.Departure tNext = tDeps.isEmpty() ? null : tDeps.get(0);
@@ -251,7 +246,7 @@ abstract class ExtraScreens extends TouristScreens {
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
             boolean freeCancel = ("," + t.am + ",").contains(",cancel,");
             TextView pol = tv(T(freeCancel ? "cancel_policy" : "cancel_no_free"), 12, MUTED, false);
-            pol.setLineSpacing(0, 1.15f);
+            pol.setLineSpacing(0, 1.45f);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
             Button book = btn(open ? T("book") : T("no_seats"), open ? CORAL : MUTED);
@@ -408,17 +403,13 @@ abstract class ExtraScreens extends TouristScreens {
 
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView bk = tv((rtl() ? "\u2192" : "\u2190") + "  " + T("back"), 13, NAVY, true);
-        bk.setBackground(round(Color.WHITE, 20));
-        bk.setPadding(dp(14), dp(8), dp(14), dp(8));
-        bk.setElevation(dp(1));
+        top.setMinimumHeight(dp(56));
+        TextView bk = tv((rtl() ? "\u2192" : "\u2190"), 22, NAVY, false);
+        bk.setGravity(Gravity.CENTER);
+        bk.setContentDescription(T("back"));
         tap(bk, new Runnable() { public void run() { screen = "trip"; render(); } });
-        top.addView(bk, new LinearLayout.LayoutParams(-2, -2));
-        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        TextView wm = tv("Joe Sharm Travel", 11, NAVY, true);
-        wm.setLetterSpacing(0.03f);
-        top.addView(wm, new LinearLayout.LayoutParams(-2, -2));
-        if (rtl()) mirrorRow(top);
+        top.addView(bk, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        top.addView(tv(T("back"), 16, NAVY, true), new LinearLayout.LayoutParams(-2, -2));
         b.addView(top, new LinearLayout.LayoutParams(-1, -2));
 
         TextView title = tv(L4("Book your trip", "\u0411\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435", "Prenota il viaggio", "\u0627\u062d\u062c\u0632 \u0631\u062d\u0644\u062a\u0643"), 24, NAVY, true);
@@ -454,7 +445,8 @@ abstract class ExtraScreens extends TouristScreens {
         dl.setGravity(ga);
         dc.addView(dl);
         // Dates wrap onto a second line instead of scrolling, so no date is ever cut off.
-        bkDatesRow = new Flow(this, rtl(), dp(6));
+        bkDatesRow = new Flow(this, rtl(), dp(8));
+        bkDatesRow.cols = 3;
         dc.addView(bkDatesRow, lp(10));
         bkTimesBox = new Flow(this, rtl(), dp(6));
         dc.addView(bkTimesBox, lp(10));
@@ -600,6 +592,29 @@ abstract class ExtraScreens extends TouristScreens {
     }
 
 
+    /** The month picker behind "Show more dates": pick any day, jump straight to its departures. */
+    void monthPicker(final java.util.LinkedHashMap<String, List<String>> days) {
+        java.util.Date start = Dates.parse(bkDate);
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        if (start != null) c.setTime(start);
+        android.app.DatePickerDialog d = new android.app.DatePickerDialog(this, new android.app.DatePickerDialog.OnDateSetListener() {
+            public void onDateSet(android.widget.DatePicker view, int y, int m, int d2) {
+                String iso = String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d2);
+                if (!days.containsKey(iso)) {
+                    toast(L4("No departures that day.", "\u0412 \u044d\u0442\u043e\u0442 \u0434\u0435\u043d\u044c \u0432\u044b\u0435\u0437\u0434\u043e\u0432 \u043d\u0435\u0442.", "Nessuna partenza quel giorno.", "\u0645\u0641\u064a\u0634 \u0645\u063a\u0627\u062f\u0631\u0627\u062a \u0627\u0644\u064a\u0648\u0645 \u062f\u0647."));
+                    return;
+                }
+                bkDate = iso;
+                List<String> ts = days.get(iso);
+                bkTime = ts == null || ts.isEmpty() ? "" : ts.get(0);
+                bkSeats = 1;
+                paintBooking();
+            }
+        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH));
+        d.show();
+    }
+
+
     /** Repaints the day chips, the departure chips and the money, without rebuilding the screen. */
     void paintBooking() {
         saveBookDraft();
@@ -639,7 +654,11 @@ abstract class ExtraScreens extends TouristScreens {
             }
         }
         bkDatesRow.removeAllViews();
-        for (final String day : days.keySet()) {
+        // Fourteen dates fit without a wall of chips; the rest sit behind one month picker.
+        java.util.List<String> dayKeys = new java.util.ArrayList<String>(days.keySet());
+        final boolean more = dayKeys.size() > 14;
+        if (more && !datesExpanded) dayKeys = dayKeys.subList(0, 14);
+        for (final String day : dayKeys) {
             int dLeft = dayLeft.get(day) == null ? 0 : dayLeft.get(day);
             boolean full = dLeft <= 0;
             boolean sel = day.equals(bkDate);
@@ -680,6 +699,16 @@ abstract class ExtraScreens extends TouristScreens {
             }
             // Arabic reads the days from the right: Flow handles the direction and the gap.
             bkDatesRow.addView(c);
+        }
+        if (more && !datesExpanded) {
+            TextView sm = tv(L4("Show more dates", "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0434\u0430\u0442\u044b", "Mostra altre date", "\u0627\u0639\u0631\u0636 \u062a\u0648\u0627\u0631\u064a\u062e \u0623\u0643\u062a\u0631"), 12, NAVY, true);
+            sm.setGravity(Gravity.CENTER);
+            sm.setBackground(round(0xFFFFFFFF, 14));
+            sm.setPadding(dp(8), dp(9), dp(8), dp(9));
+            sm.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { monthPicker(days); }
+            });
+            bkDatesRow.addView(sm);
         }
         bkTimesBox.removeAllViews();
         List<String> ts = days.get(bkDate);
@@ -977,3 +1006,4 @@ abstract class ExtraScreens extends TouristScreens {
                 L4("Bookings will appear here as they come in.", "\u0411\u0440\u043e\u043d\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e \u043c\u0435\u0440\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f.", "Le prenotazioni appariranno qui man mano.", "\u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u064a\u062c\u064a."), null, null), lp(20));
     }
                     }
+

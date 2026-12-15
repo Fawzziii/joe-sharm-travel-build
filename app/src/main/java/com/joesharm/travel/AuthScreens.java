@@ -49,98 +49,49 @@ abstract class AuthScreens extends UiHelpers {
 
     abstract void render();
 
+    /** The one bar every inner screen wears: 56dp, back arrow and a 20sp title. No navy, no logo. */
     View header() {
-        boolean light = false;
         LinearLayout h = new LinearLayout(this);
         h.setOrientation(LinearLayout.HORIZONTAL);
         h.setGravity(Gravity.CENTER_VERTICAL);
-        h.setPadding(dp(14), dp(11), dp(12), dp(11));
-        if (light) {
-            GradientDrawable g = new GradientDrawable();
-            g.setColor(0xFFFFFFFF);
-            h.setBackground(g);
-            h.setElevation(dp(1));
-        } else {
-            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{NAVY, NAVY, NAVY});
-            g.setCornerRadii(new float[]{0, 0, 0, 0, dp(18), dp(18), dp(18), dp(18)});
-            h.setBackground(g);
-            h.setElevation(dp(3));
-        }
-
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.js_logo);
-        logo.setAdjustViewBounds(true);
-        LinearLayout.LayoutParams logoLp;
-        LinearLayout chipBox = null;
-        if (light) {
-            logoLp = new LinearLayout.LayoutParams(dp(30), dp(22));
-        } else {
-            chipBox = new LinearLayout(this);
-            chipBox.setGravity(Gravity.CENTER);
-            chipBox.setBackground(round(0xFFFFFFFF, 10));
-            chipBox.setPadding(dp(5), dp(4), dp(5), dp(4));
-            chipBox.addView(logo, new LinearLayout.LayoutParams(dp(26), dp(19)));
-            logoLp = new LinearLayout.LayoutParams(dp(36), dp(27));
-        }
-
-        TextView title = tv(business(), light ? 15 : 16, light ? NAVY : Color.WHITE, true);
-        title.setLetterSpacing(0.02f);
-        title.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        h.setBackgroundColor(SAND);
+        h.setPadding(dp(10), dp(6), dp(12), dp(6));
+        h.setMinimumHeight(dp(56));
+        TextView back = tv(rtl() ? "\u2192" : "\u2190", 22, NAVY, false);
+        back.setGravity(Gravity.CENTER);
+        back.setContentDescription(T("back"));
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { barBack(); }
+        });
+        h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        TextView title = tv(barTitle(), 20, NAVY, true);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        tp.leftMargin = dp(10);
-        tp.rightMargin = dp(8);
-
-        ImageView globe = new ImageView(this);
-        globe.setImageResource(R.drawable.ic_globe);
-        globe.setColorFilter(light ? NAVY : Color.WHITE);
-        GradientDrawable gb = new GradientDrawable();
-        if (light) {
-            gb.setColor(0x0F0A1F33);
-            gb.setStroke(dp(1), 0x1A0A1F33);
-        } else {
-            gb.setColor(0x26FFFFFF);
-            gb.setStroke(dp(1), 0x33FFFFFF);
-        }
-        gb.setCornerRadius(dp(19));
-        globe.setBackground(gb);
-        globe.setPadding(dp(9), dp(9), dp(9), dp(9));
-        globe.setContentDescription(T("set_lang"));
-        globe.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { showLangMenu(v); }
-        });
-        LinearLayout.LayoutParams globeLp = new LinearLayout.LayoutParams(dp(38), dp(38));
-
-        View dot = null;
-        if ((store.cloud != null && store.session() != null) || dotForTest >= 0) {
-            final boolean off = dotForTest >= 0 ? dotForTest == 2 : store.cloud.offline;
-            final boolean syncing = dotForTest >= 0 ? dotForTest == 1 : !store.cloud.ready;
-            dot = new View(this);
-            dot.setBackground(round(off ? 0xFFD64545 : syncing ? 0xFFE8B02E : 0xFF2FB36D, 6));
-            final String note = off ? T("offline_note") : syncing ? T("syncing_note") : T("synced_note");
-            dot.setContentDescription(note);
-            dot.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { toast(note); }
-            });
-        }
-        View logoView = chipBox != null ? chipBox : logo;
-        // Arabic mirrors the bar: globe first, then the title, then the logo on the far side.
-        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(12), dp(12));
-        dotLp.leftMargin = dp(6); dotLp.rightMargin = dp(10);
-        if (rtl()) {
-            if (dot != null) h.addView(dot, dotLp);
-            h.addView(globe, globeLp);
-            h.addView(title, tp);
-            h.addView(logoView, logoLp);
-        } else {
-            h.addView(logoView, logoLp);
-            h.addView(title, tp);
-            if (dot != null) h.addView(dot, dotLp);
-            h.addView(globe, globeLp);
-        }
+        tp.leftMargin = dp(12);
+        h.addView(title, tp);
         h.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         return h;
+    }
+
+    /** What the bar says: the screen's own name, in the reader's language. */
+    String barTitle() {
+        if ("publish".equals(screen)) return L4("Publish", "\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f", "Pubblica", "\u0646\u0634\u0631");
+        if ("users".equals(screen)) return L4("Users", "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438", "Utenti", "\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646");
+        if ("articles".equals(screen)) return L4("Articles", "\u0421\u0442\u0430\u0442\u044c\u0438", "Articoli", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a");
+        if ("article".equals(screen)) return L4("Article", "\u0421\u0442\u0430\u0442\u044c\u044f", "Articolo", "\u0627\u0644\u0645\u0642\u0627\u0644");
+        if ("faq".equals(screen)) return L4("FAQ", "\u0412\u043e\u043f\u0440\u043e\u0441\u044b", "Domande frequenti", "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629");
+        if ("privacy".equals(screen)) return L4("Privacy", "\u041a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c", "Privacy", "\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629");
+        if ("terms".equals(screen)) return L4("Terms", "\u0423\u0441\u043b\u043e\u0432\u0438\u044f", "Termini", "\u0627\u0644\u0634\u0631\u0648\u0637");
+        if ("compare".equals(screen)) return L4("Compare", "\u0421\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435", "Confronta", "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629");
+        if ("support".equals(screen)) return L4("Support", "\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430", "Supporto", "\u0627\u0644\u062f\u0639\u0645");
+        return "";
+    }
+
+    /** Back from the bar goes to the screen that opened it, not always to Home. */
+    void barBack() {
+        if ("article".equals(screen)) { go("articles"); return; }
+        if ("privacy".equals(screen) || "terms".equals(screen)) { go("account"); return; }
+        go("home");
     }
 
 
@@ -439,7 +390,7 @@ abstract class AuthScreens extends UiHelpers {
 
         TextView body = tv(T("verify_msg"), 13, MUTED, false);
         body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 1.15f);
+        body.setLineSpacing(0, 1.45f);
         LinearLayout.LayoutParams mlp = lp(8);
         mlp.leftMargin = dp(6); mlp.rightMargin = dp(6);
         card.addView(body, mlp);
@@ -564,7 +515,7 @@ abstract class AuthScreens extends UiHelpers {
         final TextView ttl = tv("", 28, NAVY, true);
         final TextView body = tv("", 16, MUTED, false);
         ttl.setGravity(Gravity.CENTER); body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 1.15f);
+        body.setLineSpacing(0, 1.45f);
         txt.addView(ttl, lp(0));
         txt.addView(body, lp(14));
         col.addView(txt, new LinearLayout.LayoutParams(-1, -2));
@@ -795,7 +746,7 @@ abstract class AuthScreens extends UiHelpers {
             }
         });
         c.addView(save, lp(14));
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -867,7 +818,17 @@ abstract class AuthScreens extends UiHelpers {
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             mid.addView(name, lp(0));
             List<Store.Departure> deps = store.departures(t.id);
-            String when = Dates.fmt(deps.isEmpty() ? t.date : deps.get(0).start, LN[li]);
+            // The line answers "when does this trip next leave", not "when did the list start".
+            long nowMs = System.currentTimeMillis();
+            Store.Departure nextDep = null;
+            long nextMs = Long.MAX_VALUE;
+            for (Store.Departure d : deps) {
+                java.util.Date dd = Dates.parse(d.start);
+                if (dd == null) continue;
+                if (dd.getTime() < nowMs) continue;
+                if (dd.getTime() < nextMs) { nextMs = dd.getTime(); nextDep = d; }
+            }
+            String when = Dates.fmt(nextDep != null ? nextDep.start : (deps.isEmpty() ? t.date : deps.get(0).start), LN[li]);
             // On narrow screens allow the date to wrap, but keep the hour and AM/PM together.
             int dot = when.lastIndexOf("\u00b7");
             if (dot >= 0) when = when.substring(0, dot + 1) + " " + when.substring(dot + 1).trim().replace(' ', '\u00a0');
@@ -892,15 +853,18 @@ abstract class AuthScreens extends UiHelpers {
             LinearLayout actions = new LinearLayout(this);
             Button edit = btnOutline(T("edit"), TEAL);
             edit.setOnClickListener(v -> { draftOpen = false; editTripId = t.id; screen = "publish"; render(); });
-            Button more = btnOutline(T("trip_actions"), NAVY);
+            // More actions is one quiet glyph, not a second button fighting the first.
+            TextView more = tv("\u22ef", 24, NAVY, true);
+            more.setGravity(Gravity.CENTER);
+            more.setContentDescription(T("trip_actions"));
             more.setOnClickListener(v -> showTripActions(t));
             actions.addView(edit, new LinearLayout.LayoutParams(0, -2, 1f));
-            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(0, -2, 1f);
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(44), dp(44));
             if (rtl()) mp.rightMargin = dp(8); else mp.leftMargin = dp(8);
             actions.addView(more, mp);
             if (rtl()) mirrorRow(actions);
             c.addView(actions, lp(8));
-            b.addView(c, lp(10));
+            b.addView(c, lp(12));
             shown++;
         }
         if (shown == 0) {

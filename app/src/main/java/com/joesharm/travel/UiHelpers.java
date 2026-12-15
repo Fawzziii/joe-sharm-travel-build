@@ -88,7 +88,7 @@ abstract class UiHelpers extends UiWidgets {
         });
         if (rated.isEmpty()) { b.addView(emptyState(R.drawable.ic_star, T("no_reviews"), L4("Reviews from tourists will show up here.", "\u041e\u0442\u0437\u044b\u0432\u044b \u0442\u0443\u0440\u0438\u0441\u0442\u043e\u0432 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.", "Le recensioni dei turisti appariranno qui.", "\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0627\u0644\u0632\u0648\u0627\u0631 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."), null, null), lp(6)); return; }
         int n = 0;
-        for (Store.Trip t : rated) { View c = tripCard(t); b.addView(c, lp(10)); enter(c, 60 * Math.min(++n, 4)); }
+        for (Store.Trip t : rated) { View c = tripCard(t); b.addView(c, lp(12)); enter(c, 60 * Math.min(++n, 4)); }
     }
 
 
@@ -734,6 +734,7 @@ abstract class UiHelpers extends UiWidgets {
                 public void onClick(View v) {
                     if (bookingPayFilter.equals(key)) return;
                     bookingPayFilter = key; bookingLimit = 20;
+                    updateGuestsVisibility();
                     for (java.util.Map.Entry<String, TextView> en : payChipViews.entrySet())
                         styleChip(en.getValue(), bookingPayFilter.equals(en.getKey()), 0x1FC8A24A);
                     softSwap(bookingListBox, new Runnable() { public void run() { fillBookingCards(bookingListBox, true); } });
@@ -1022,7 +1023,7 @@ abstract class UiHelpers extends UiWidgets {
                 }
             });
             c.addView(ch, lp(8));
-            b.addView(c, lp(10));
+            b.addView(c, lp(12));
         }
     }
 
@@ -1293,4 +1294,4 @@ abstract class UiHelpers extends UiWidgets {
         wrap.addView(closeRow, lp(6));
         dlg.show();
     }
-}
+                                              }

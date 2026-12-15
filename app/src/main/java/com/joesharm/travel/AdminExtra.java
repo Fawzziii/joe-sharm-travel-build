@@ -72,7 +72,7 @@ class AdminExtra {
                 shown++;
             }
             TextView tl = m.tv(todayList.toString(), 12, MainActivity.MUTED, false);
-            tl.setLineSpacing(0, 1.15f);
+            tl.setLineSpacing(0, 1.45f);
             c.addView(tl, m.lp(8));
         }
         b.addView(c, m.lp(10));
@@ -176,14 +176,13 @@ class AdminExtra {
     static void usersCard(final MainActivity m, LinearLayout b) {
         LinearLayout c = new LinearLayout(m);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("users"), 14, MainActivity.INK, true));
-        c.addView(m.tv(m.T("users_note"), 11, MainActivity.MUTED, false), m.lp(3));
-        Button open = m.btn(m.T("users"), MainActivity.NAVY);
-        open.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        TextView usersNote = m.tv(m.T("users_note"), 11, MainActivity.MUTED, false);
+        usersNote.setPadding(m.dp(16), 0, m.dp(16), m.dp(12));
+        c.addView(usersNote);
+        c.addView(m.navRow(R.drawable.ic_person, m.T("users"), new Runnable() {
+            public void run() {
                 final LinearLayout f = new LinearLayout(m);
                 f.setOrientation(LinearLayout.VERTICAL);
                 f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
@@ -202,25 +201,22 @@ class AdminExtra {
                 });
                 dlg.show();
             }
-        });
-        c.addView(open, m.lp(10));
-        b.addView(c, m.lp(10));
+        }));
+        b.addView(c, m.lp(12));
     }
 
     /** Admin: every account that wrote to support, one tap from its thread. */
     static void supportInbox(final MainActivity m, LinearLayout b) {
         LinearLayout c = new LinearLayout(m);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("support_inbox"), 14, MainActivity.INK, true));
-        Button open = m.btn(m.T("support_inbox"), MainActivity.NAVY);
-        open.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { openSupportInbox(m); }
-        });
-        c.addView(open, m.lp(10));
-        b.addView(c, m.lp(10));
+        c.addView(m.navRow(R.drawable.ic_mail, m.T("support_inbox"),
+                m.supportHeadTs > 0 ? m.msgClock(m.supportHeadTs) : "", m.supportHasNew(),
+                new Runnable() {
+            public void run() { openSupportInbox(m); }
+        }));
+        b.addView(c, m.lp(12));
     }
 
     /** The staff support inbox, opened from the Manage tab and from its own card. */
@@ -335,14 +331,13 @@ class AdminExtra {
     static void activityCard(final MainActivity m, LinearLayout b) {
         LinearLayout c = new LinearLayout(m);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("activity_log"), 14, MainActivity.INK, true));
-        c.addView(m.tv(m.T("activity_note"), 11, MainActivity.MUTED, false), m.lp(3));
-        Button open = m.btn(m.T("activity_log"), MainActivity.NAVY);
-        open.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        TextView actNote = m.tv(m.T("activity_note"), 11, MainActivity.MUTED, false);
+        actNote.setPadding(m.dp(16), 0, m.dp(16), m.dp(12));
+        c.addView(actNote);
+        c.addView(m.navRow(R.drawable.ic_stat, m.T("activity_log"), new Runnable() {
+            public void run() {
                 final LinearLayout f = new LinearLayout(m);
                 f.setOrientation(LinearLayout.VERTICAL);
                 f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
@@ -361,9 +356,8 @@ class AdminExtra {
                 });
                 dlg.show();
             }
-        });
-        c.addView(open, m.lp(10));
-        b.addView(c, m.lp(10));
+        }));
+        b.addView(c, m.lp(12));
     }
 
     /** Draws the activity log into the open sheet, and redraws it whenever a new line lands. */
@@ -651,3 +645,4 @@ class AdminExtra {
         dlg.show();
     }
 }
+

@@ -197,6 +197,7 @@ abstract class BookingScreens extends ExtraScreens {
                 public void beforeTextChanged(CharSequence s, int a, int b2, int c) { }
                 public void onTextChanged(CharSequence s, int a, int b2, int c) {
                     bookingSearch = s.toString(); bookingLimit = 20;
+                    updateGuestsVisibility();
                     fillBookingCards(listBox, staffF);
                 }
                 public void afterTextChanged(android.text.Editable e) { }
@@ -210,7 +211,11 @@ abstract class BookingScreens extends ExtraScreens {
             });
             b.addView(scan, lp(10));
             LinearLayout guests = guestsCard();
-            if (guests != null) b.addView(guests, lp(6));
+            if (guests != null) {
+                guestsCardView = guests;
+                b.addView(guests, lp(6));
+                updateGuestsVisibility();
+            }
         }
         b.addView(listBox);
         fillBookingCards(listBox, staff);
@@ -310,7 +315,7 @@ abstract class BookingScreens extends ExtraScreens {
         f.setPadding(dp(20), dp(18), dp(20), 0);
         f.addView(tv(T("change_people"), 17, NAVY, true));
         TextView note = tv(T("change_people_note"), 13, MUTED, false);
-        note.setLineSpacing(0, 1.15f);
+        note.setLineSpacing(0, 1.45f);
         f.addView(note, lp(6));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -413,6 +418,7 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) {
                     if (bookingDateFilter.equals(key)) return;
                     bookingDateFilter = key; bookingLimit = 20;
+                    updateGuestsVisibility();
                     for (java.util.Map.Entry<String, TextView> en : dateChipViews.entrySet())
                         styleChip(en.getValue(), bookingDateFilter.equals(en.getKey()), 0x1FC8A24A);
                     softSwap(bookingListBox, new Runnable() { public void run() { fillBookingCards(bookingListBox, true); } });
@@ -592,7 +598,7 @@ abstract class BookingScreens extends ExtraScreens {
                     if (svRef != null) svRef.smoothScrollTo(0, fv.getTop() + host0.getTop());
                 } });
             }
-            b.addView(c, lp(10));
+            b.addView(c, lp(12));
         }
         if (total > shown) {
             Button more = btn(T("show_more") + " (" + (total - shown) + ")", NAVY);
@@ -770,15 +776,16 @@ abstract class BookingScreens extends ExtraScreens {
         if (editing != null && "dates".equals(mode[0])) newSlots.addAll(Sched.explicit(editing));
 
         b.addView(tv(isNew ? T("new_trip") : T("edit_trip"), 18, NAVY, true));
+        b.addView(sectionHead(L4("Details", "\u0414\u0435\u0442\u0430\u043b\u0438", "Dettagli", "\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644")), lp(24));
         b.addView(tv(isNew ? T("f_en_only") : T("keep_bookings"), 12, MUTED, false), lp(4));
         b.addView(tv(T("times_tz"), 12, MUTED, false), lp(4));
-        b.addView(tv(T("f_title_en"), 11, MUTED, false), lp(10));
+        b.addView(fieldLabel(T("f_title_en")), lp(10));
         b.addView(tEn, lp(4));
-        b.addView(tv(T("f_desc"), 11, MUTED, false), lp(8));
+        b.addView(fieldLabel(T("f_desc")), lp(8));
         b.addView(dEn, lp(4));
-        b.addView(tv("Included in the price, one per line", 11, MUTED, false), lp(8));
+        b.addView(fieldLabel("Included in the price, one per line"), lp(8));
         b.addView(incEn, lp(4));
-        b.addView(tv("Paid extra in cash, one per line", 11, MUTED, false), lp(8));
+        b.addView(fieldLabel("Paid extra in cash, one per line"), lp(8));
         b.addView(exEn, lp(4));
         final EditText childPrice = field("0", false);
         childPrice.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -794,15 +801,15 @@ abstract class BookingScreens extends ExtraScreens {
         priceRow.setGravity(Gravity.TOP);
         LinearLayout col1 = new LinearLayout(this);
         col1.setOrientation(LinearLayout.VERTICAL);
-        col1.addView(tv(T("f_price"), 11, MUTED, false));
+        col1.addView(fieldLabel(T("f_price")));
         col1.addView(price, lp(4));
         LinearLayout col2 = new LinearLayout(this);
         col2.setOrientation(LinearLayout.VERTICAL);
-        col2.addView(tv(T("seats_per_dep"), 11, MUTED, false));
+        col2.addView(fieldLabel(T("seats_per_dep")));
         col2.addView(seats, lp(4));
         LinearLayout col3 = new LinearLayout(this);
         col3.setOrientation(LinearLayout.VERTICAL);
-        col3.addView(tv(T("trip_len"), 11, MUTED, false));
+        col3.addView(fieldLabel(T("trip_len")));
         col3.addView(hours, lp(4));
         LinearLayout.LayoutParams cp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         cp1.rightMargin = dp(5);
@@ -812,23 +819,24 @@ abstract class BookingScreens extends ExtraScreens {
         priceRow.addView(col1, cp1);
         priceRow.addView(col2, cp2);
         priceRow.addView(col3, cp3);
+        b.addView(sectionHead(L4("Price and schedule", "\u0426\u0435\u043d\u0430 \u0438 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435", "Prezzo e orari", "\u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f")), lp(24));
         b.addView(priceRow, lp(8));
         String[] lbls = {T("child_price"), T("season_pct"), T("season_from"), T("season_to")};
         EditText[] inps = {childPrice, seasonPct, seasonFrom, seasonTo};
         for (int i = 0; i < lbls.length; i++) {
-            b.addView(tv(lbls[i], 11, MUTED, false), lp(8));
+            b.addView(fieldLabel(lbls[i]), lp(8));
             b.addView(inps[i], lp(4));
         }
-        b.addView(tv(T("pickup"), 11, MUTED, false), lp(10));
+        b.addView(fieldLabel(T("pickup")), lp(10));
         b.addView(meet, lp(4));
-        b.addView(tv(T("f_guide"), 11, MUTED, false), lp(10));
+        b.addView(fieldLabel(T("f_guide")), lp(10));
         b.addView(guideName, lp(4));
-        b.addView(tv(T("f_guide_phone"), 11, MUTED, false), lp(8));
+        b.addView(fieldLabel(T("f_guide_phone")), lp(8));
         b.addView(guidePhone, lp(4));
-        b.addView(tv(T("f_pickups"), 11, MUTED, false), lp(10));
+        b.addView(fieldLabel(T("f_pickups")), lp(10));
         b.addView(pickups, lp(4));
 
-        b.addView(tv(T("f_cat"), 11, MUTED, false), lp(10));
+        b.addView(fieldLabel(T("f_cat")), lp(10));
         final LinearLayout catBox = new LinearLayout(this);
         catBox.setOrientation(LinearLayout.VERTICAL);
         b.addView(catBox, lp(4));
@@ -861,7 +869,7 @@ abstract class BookingScreens extends ExtraScreens {
         catPaint[0].run();
 
         b.addView(tv(T("sched"), 14, INK, true), lp(16));
-        b.addView(tv(T("edit_sched_hint"), 11, MUTED, false), lp(4));
+        b.addView(fieldLabel(T("edit_sched_hint")), lp(4));
         LinearLayout seg = new LinearLayout(this);
         seg.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout schedBox = new LinearLayout(this);
@@ -870,7 +878,7 @@ abstract class BookingScreens extends ExtraScreens {
         b.addView(schedBox, lp(4));
         paintSchedule(seg, schedBox, mode, weekdays, time, until, newSlots, seats);
 
-        b.addView(tv(T("f_plan"), 11, MUTED, false), lp(12));
+        b.addView(fieldLabel(T("f_plan")), lp(12));
         b.addView(tv(T("f_plan_hint"), 10, MUTED, false), lp(2));
         b.addView(planField, lp(4));
 
@@ -970,7 +978,8 @@ abstract class BookingScreens extends ExtraScreens {
                 store.saveTrip(t, isNew, after);
             }
         });
-        b.addView(save, lp(14));
+        // The save lives in the sticky bar under the form, not at the end of a long scroll.
+        tripSaveAction = new Runnable() { public void run() { save.performClick(); } };
     }
 
 

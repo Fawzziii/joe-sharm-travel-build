@@ -39,6 +39,7 @@ public class Strings {
   P("verify_sent_to", "Sent to", "Отправлено на", "Inviata a", "اتبعت على");
   P("verify_hint", "Can\u0027t find the email? Check Spam.", "Нет письма? Проверьте «Спам».", "Non trovi l\u0027email? Controlla lo Spam.", "مش لاقي الرسالة؟ شوف الـ Spam");
   P("guest_card_t", "You are browsing as a guest", "Вы просматриваете как гость", "Stai navigando come ospite", "أنت بتتصفح كضيف");
+  P("guest_browsing", "Browsing as a guest", "Вы как гость", "Come ospite", "بتتصفح كضيف");
   P("guest_card_s", "Sign in to book trips and see your bookings.", "Войдите, чтобы бронировать и видеть брони.", "Accedi per prenotare e vedere le prenotazioni.", "سجّل دخولك علشان تحجز وتشوف حجوزاتك.");
   P("guest_bookings", "Sign in to see your bookings", "Войдите, чтобы видеть брони", "Accedi per vedere le prenotazioni", "سجّل دخولك علشان تشوف حجوزاتك");
   P("tour_t1", "Find your trip", "Найдите поездку", "Trova la tua gita", "اختار رحلتك");
@@ -58,6 +59,7 @@ public class Strings {
   P("tour_skip", "Skip", "Пропустить", "Salta", "تخطي");
   P("tour_replay", "Replay app tour", "Показать обзор снова", "Rivedi il tour", "شوف الجولة التعريفية تاني");
   P("home_hi", "Hi, %s", "Привет, %s", "Ciao, %s", "أهلاً يا %s");
+  P("home_welcome", "Welcome", "Добро пожаловать", "Benvenuto", "أهلاً");
   P("home_where", "Where to next?", "Куда дальше?", "Dove andiamo?", "رايح فين المرة الجاية؟");
   P("home_search", "Search trips", "Поиск поездок", "Cerca gite", "دوّر على رحلة");
   P("seg_trips", "Trips", "Поездки", "Gite", "الرحلات");
@@ -595,6 +597,7 @@ public class Strings {
         P("dep_gone", "No dates left on this trip", "\u0414\u0430\u0442 \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0435\u0442", "Nessuna data", "\u0645\u0641\u064a\u0634 \u0645\u0648\u0627\u0639\u064a\u062f \u0641\u064a \u0627\u0644\u0631\u062d\u0644\u0629 \u062f\u064a");
         P("required_lbl", "Required", "\u041e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e", "Obbligatorio", "\u0645\u0637\u0644\u0648\u0628");
         P("collect_confirm_body", "Add %s to this booking? Paid after this: %s \u00b7 Still due: %s", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c %s \u043a \u044d\u0442\u043e\u0439 \u0431\u0440\u043e\u043d\u0438? \u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u043f\u043e\u0441\u043b\u0435: %s \u00b7 \u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c: %s", "Aggiungere %s a questa prenotazione? Pagato dopo: %s \u00b7 Ancora dovuto: %s", "\u0625\u0636\u0627\u0641\u0629 %s \u0644\u0647\u0630\u0627 \u0627\u0644\u062d\u062c\u0632\u061f \u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0628\u0639\u062f\u0647: %s \u00b7 \u0627\u0644\u0645\u062a\u0628\u0642\u064a: %s");
+        P("version_lbl", "Version %s", "\u0412\u0435\u0440\u0441\u0438\u044f %s", "Versione %s", "\u0627\u0644\u0625\u0635\u062f\u0627\u0631 %s");
         P("date_time_lbl", "Date and time", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e ora", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0648\u0642\u062a");
         P("status_lbl", "Payment status", "\u0421\u0442\u0430\u0442\u0443\u0441 \u043e\u043f\u043b\u0430\u0442\u044b", "Stato del pagamento", "\u062d\u0627\u0644\u0629 \u0627\u0644\u062f\u0641\u0639");
         P("no_booking_match", "No bookings match these filters.", "\u041d\u0435\u0442 \u0431\u0440\u043e\u043d\u0435\u0439 \u043f\u043e \u044d\u0442\u0438\u043c \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u043c.", "Nessuna prenotazione con questi filtri.", "\u0644\u0627 \u062a\u0648\u062c\u062f \u062d\u062c\u0648\u0632\u0627\u062a \u062a\u0637\u0627\u0628\u0642 \u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062a\u0635\u0641\u064a\u0629.");

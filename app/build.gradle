@@ -134,3 +134,4 @@ tasks.register('fetchDemoAssets') {
 tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAssets' }
 
 
+

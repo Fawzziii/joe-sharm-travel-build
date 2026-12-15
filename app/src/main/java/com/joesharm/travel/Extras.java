@@ -525,7 +525,7 @@ class Extras {
         }
         final String number = m.store.contacts().get("guide");
         if (number != null && !number.isEmpty()) {
-            Button wa = m.btn(m.T("contact_wa"), MainActivity.GREENOK);
+            Button wa = m.btn(m.T("contact_wa"), MainActivity.WA);
             wa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 openWhatsApp(m, number, "");
             } });
@@ -592,7 +592,7 @@ class Extras {
             c.addView(m.tv(m.T("support_soon"), 14, MainActivity.INK, false));
             final String number = m.store.contacts().get("support");
             if (number != null && !number.isEmpty()) {
-                Button wa = m.btn(m.T("wa_help"), MainActivity.GREENOK);
+                Button wa = m.btn(m.T("wa_help"), MainActivity.WA);
                 wa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                     openWhatsApp(m, number, "");
                 } });

@@ -199,7 +199,9 @@ abstract class TouristScreens extends AuthScreens {
         b.addView(tourCard(), lp(10));
         LinearLayout ac = whiteCard(16);
         ac.addView(tv(T("set_app"), 14, INK, true));
-        ac.addView(tv("Joe Sharm Travel \u00b7 v" + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")", 12, MUTED, false), lp(4));
+        TextView ver = tv(String.format(T("version_lbl"), BuildConfig.VERSION_NAME), 12, 0xFF8A94A0, false);
+        ver.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        ac.addView(ver, lp(4));
         legalLinks(ac);
         b.addView(ac, lp(10));
     }
@@ -345,7 +347,7 @@ abstract class TouristScreens extends AuthScreens {
             }
         });
         c.addView(open, lp(8));
-        b.addView(c, lp(10));
+        b.addView(c, lp(12));
     }
 
 
@@ -384,7 +386,7 @@ abstract class TouristScreens extends AuthScreens {
             });
             bot.addView(hb);
             c.addView(bot, lp(6));
-            b.addView(c, lp(10));
+            b.addView(c, lp(12));
             shown++;
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_star, T("no_reviews"), L4("Reviews from tourists will show up here.", "\u041e\u0442\u0437\u044b\u0432\u044b \u0442\u0443\u0440\u0438\u0441\u0442\u043e\u0432 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.", "Le recensioni dei turisti appariranno qui.", "\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0627\u0644\u0632\u0648\u0627\u0631 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."), null, null), lp(6));
@@ -707,21 +709,24 @@ abstract class TouristScreens extends AuthScreens {
         String first = guest || nm.isEmpty() ? T("guest_name") : nm.split("\\s+")[0];
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView av = tv(guest || nm.isEmpty() ? "J" : nm.substring(0, 1).toUpperCase(loc()), 18, Color.WHITE, true);
-        av.setGravity(Gravity.CENTER);
+        // The avatar is a person, not an initial: a letter says nothing about who is signed in.
+        ImageView av = new ImageView(this);
+        av.setImageResource(R.drawable.ic_person);
+        av.setColorFilter(Color.WHITE);
+        av.setPadding(dp(12), dp(12), dp(12), dp(12));
         GradientDrawable ag = new GradientDrawable();
         ag.setShape(GradientDrawable.OVAL);
-        ag.setColors(new int[]{TEAL, NAVY});
+        ag.setColor(NAVY);
         av.setBackground(ag);
         LinearLayout txt = new LinearLayout(this);
         txt.setOrientation(LinearLayout.VERTICAL);
-        txt.setPadding(dp(12), 0, dp(12), 0);
-        TextView hi = tv(String.format(T("home_hi"), first), 18, NAVY, true);
-        hi.setSingleLine(true);
-        hi.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        TextView sub = tv(T("home_where"), 12, MUTED, false);
+        txt.setPadding(dp(16), 0, dp(16), 0);
+        TextView hi = tv(T("home_welcome"), 14, MUTED, false);
+        TextView nmBig = tv(first, 24, NAVY, true);
+        nmBig.setSingleLine(true);
+        nmBig.setEllipsize(android.text.TextUtils.TruncateAt.END);
         txt.addView(hi);
-        txt.addView(sub, lp(1));
+        txt.addView(nmBig, lp(2));
         ImageView bell = new ImageView(this);
         bell.setImageResource(R.drawable.ic_bell);
         bell.setColorFilter(NAVY);
@@ -745,6 +750,7 @@ abstract class TouristScreens extends AuthScreens {
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(srch, new LinearLayout.LayoutParams(dp(44), dp(44)));
         row.addView(bell, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        row.setMinimumHeight(dp(56));
         if (rtl()) mirrorRow(row);
         b.addView(row, lp(2));
     }
@@ -765,7 +771,7 @@ abstract class TouristScreens extends AuthScreens {
         final String qHint = cust ? L4("Search trips or islands", "Поиск поездок или островов", "Cerca gite o isole", "دور على رحلة أو جزيرة") : T("home_search");
         q.setHint(qHint);
         if (cust && rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        q.setHintTextColor(0xFF7C8D99);
+        q.setHintTextColor(0xFF8A94A0);
         q.setTextColor(INK);
         q.setTextSize(14);
         q.setSingleLine(true);
@@ -811,7 +817,7 @@ abstract class TouristScreens extends AuthScreens {
         e.setTextSize(14);
         e.setSingleLine(true);
         e.setTextColor(INK);
-        e.setHintTextColor(MUTED);
+        e.setHintTextColor(0xFF8A94A0);
         e.setPadding(dp(14), dp(10), dp(14), dp(10));
         e.addTextChangedListener(new android.text.TextWatcher() {
             public void afterTextChanged(android.text.Editable s2) { exploreQuery = s2.toString().trim(); fillResults(); }
@@ -937,4 +943,4 @@ abstract class TouristScreens extends AuthScreens {
             contactBlock(b, "support", "");
         }
     }
-                    }
+}

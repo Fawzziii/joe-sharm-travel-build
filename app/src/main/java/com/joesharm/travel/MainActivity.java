@@ -225,10 +225,12 @@ public class MainActivity extends BookingScreens {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         // The trip page pins a price bar above the tabs, so its last card needs that much more room.
-        int padBottom = 150;
+        // The nav bar is 64dp tall: content stops 24dp above it instead of running under it.
+        int padBottom = 88;
         if ("trip".equals(screen) && !staffUi()) padBottom += 84;
         else if ("book".equals(screen) && !staffUi()) padBottom += 40;
-        body.setPadding(dp(14), dp(12), dp(14), dp(padBottom));
+        else if ("publish".equals(screen)) padBottom += 72;
+        body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
         else if ("login".equals(screen)) loginScreen(body);
         else if ("home".equals(screen)) homeScreen(body);
@@ -249,19 +251,42 @@ public class MainActivity extends BookingScreens {
         sv.addView(body);
         root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        // The trip form keeps its save on screen: 72dp bar, 56dp button, 8dp above and below.
+        if ("publish".equals(screen) && tripSaveAction != null) {
+            LinearLayout saveBar = new LinearLayout(this);
+            saveBar.setGravity(Gravity.CENTER_VERTICAL);
+            saveBar.setBackgroundColor(0xFFFFFFFF);
+            saveBar.setElevation(dp(10));
+            saveBar.setPadding(dp(16), dp(8), dp(16), dp(8));
+            Button saveBtn = btn(editTripId == null || editTripId.isEmpty() ? T("save") : T("save_changes"), TEAL);
+            final Runnable act = tripSaveAction;
+            saveBtn.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { act.run(); }
+            });
+            saveBar.addView(saveBtn, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+            root.addView(saveBar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         // The price and the way to book stay on screen: the trip page is long, and the money
         // question is the one thing a tourist must never have to hunt for.
         if ("trip".equals(screen) && !staffUi()) {
             final Store.Trip barTrip = store.trip(curTrip);
             if (barTrip != null) {
+                View hairline = new View(this);
+                hairline.setBackgroundColor(0xFFEDE6D6);
+                root.addView(hairline, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
                 LinearLayout bar = new LinearLayout(this);
                 bar.setGravity(Gravity.CENTER_VERTICAL);
                 bar.setBackground(round(0xFFFFFFFF, 0));
                 bar.setElevation(dp(10));
-                bar.setPadding(dp(16), dp(10), dp(16), dp(10));
+                bar.setMinimumHeight(dp(72));
+                bar.setPadding(dp(16), dp(8), dp(16), dp(8));
                 LinearLayout col = new LinearLayout(this);
                 col.setOrientation(LinearLayout.VERTICAL);
-                col.addView(tv(money(barTrip.price) + "  \u00b7  " + T("per_person"), 16, NAVY, true));
+                col.addView(tv(money(barTrip.price), 20, NAVY, true));
+                col.addView(tv(T("per_person"), 14, MUTED, false));
                 bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 final boolean barOpen = hasBookableDeparture(barTrip.id);
                 Button bb = btn(barOpen ? T("book") : T("no_departures_btn"), barOpen ? CORAL : MUTED);
@@ -271,7 +296,7 @@ public class MainActivity extends BookingScreens {
                         if (hasBookableDeparture(barTrip.id)) openBooking(barTrip);
                     }
                 });
-                bar.addView(bb, new LinearLayout.LayoutParams(dp(150), ViewGroup.LayoutParams.WRAP_CONTENT));
+                bar.addView(bb, new LinearLayout.LayoutParams(dp(150), dp(56)));
                 if (rtl()) mirrorRow(bar);
                 root.addView(bar, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
