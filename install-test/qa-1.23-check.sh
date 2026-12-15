@@ -113,19 +113,21 @@ if tap_text "=Sign in"; then
   tap_text "=Sign in"; sleep 14
 fi
 if [ "$(has_text 'Your phone number')" = "yes" ]; then
-  say "note: the test account has no phone on file; leaving the step and relaunching"
+  # A number is required to book, so the test account gets the owner's test number here.
+  say "note: the test account has no phone on file; saving the test number 201000000001"
+  tap_edit 0; sleep 1; adb shell input text "201000000001"; sleep 1
   adb shell input keyevent 4; sleep 2
-  adb shell am force-stop $PKG; sleep 2
-  adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
+  tap_text "=Save"; sleep 12
+  adb exec-out screencap -p > "$OUTD/q2a-phone-saved.png"
 fi
 for i in 1 2 3; do [ "$(has_text Skip)" = "yes" ] && { tap_text "Skip"; sleep 4; }; done
 if wait_text "Account" 45; then pass "signed in"; else fail "never reached the signed-in tabs"; fi
 adb exec-out screencap -p > "$OUTD/q2-signed-in.png"
 
 # 3. language: the four chips (EN/RU/IT/AR) on the Account screen, and the choice survives a restart
-# The chips are labelled with the language codes, not the language names.
+# The chips carry the language codes, not the language names.
 switch_lang() {  # $1 = chip label, $2 = a word only that language shows
-  if ! scroll_to "=$1"; then fail "language chip '$1' not found"; return 1; fi
+  if ! scroll_to "$1"; then fail "language chip '$1' not found"; return 1; fi
   tap_text "=$1"; sleep 6
   if wait_text "$2" 25; then pass "language chip '$1' shows '$2'"; else fail "language did not switch: '$2' missing"; fi
 }
@@ -140,39 +142,55 @@ adb shell am start -W -n "$ACT" > /dev/null 2>&1; sleep 10
 if wait_text "Account" 30; then pass "the chosen language survived a restart"; else fail "language did not survive a restart"; fi
 adb exec-out screencap -p > "$OUTD/q7-after-restart.png"
 
-# 4. the booking form opens from the trip page and is not submitted by this check
+# 4. the trip page, the booking form, and ONE test booking that is cancelled again in step 6
 tap_text "=Explore"; sleep 7
-adb exec-out screencap -p > "$OUTD/q7b-explore.png"
-say "-- explore text: $(dump; python3 - <<'PYTXT'
+if scroll_to "Tiran"; then pass "the trip list shows the Tiran trip"; else fail "the Tiran trip is not in the list"; fi
+tap_text "Tiran"; sleep 8
+adb exec-out screencap -p > "$OUTD/q8-trip.png"
+say "-- trip page text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
-xy=$(dump; python3 - <<'PYCARD'
+if wait_text "Book now" 25; then pass "trip page opened with Book now"; else fail "trip page did not open"; fi
+tap_text "=Book now"; sleep 7
+adb exec-out screencap -p > "$OUTD/q8b-booking-form.png"
+say "-- booking form text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
-best=None
-for m in re.finditer(r'<node[^>]*?text="([^"]{8,})"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
-    t=m.group(1); a,b,c,d=map(int,m.groups()[1:])
-    if b>1500 or (d-b)<30: continue
-    best=((a+c)//2,(b+d)//2); break
-print((str(best[0])+' '+str(best[1])) if best else '')
-PYCARD
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
+PYTXT
+)"
+if wait_text "Confirm booking" 20 || scroll_to "Confirm booking"; then pass "booking form opened"; else fail "booking form did not open"; fi
+# The pickup point is required before the booking can be sent.
+tap_edit 0; sleep 1; adb shell input text "Test pickup"; sleep 1
+adb shell input keyevent 4; sleep 2
+adb exec-out screencap -p > "$OUTD/q8c-form-filled.png"
+if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
+adb exec-out screencap -p > "$OUTD/q9-confirm.png"
+say "-- confirmation text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
+PYTXT
+)"
+CODE=$(dump; python3 - <<'PYCODE'
+import re
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print(''); raise SystemExit
+for c in re.findall(r'text="([^"]+)"',x):
+    c=c.strip()
+    if re.fullmatch(r'[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}', c): print(c); break
+PYCODE
 )
-say "trip card tap at: [$xy]"
-[ -n "$xy" ] && adb shell input tap $xy
-sleep 7
-adb exec-out screencap -p > "$OUTD/q7c-trip.png"
-if wait_text "Book now" 25; then pass "trip page opened"; else fail "trip page did not open"; fi
-tap_text "=Book now"; sleep 6
-adb exec-out screencap -p > "$OUTD/q8-booking-form.png"
-if wait_text "Confirm booking" 25; then pass "booking form opened"; else fail "booking form did not open"; fi
-say "booking form -- pickup field present: $(has_edit)"
-say "booking form -- departure shown: $(has_text '8:30')"
-say "note: this check does not submit the booking"
-adb shell input keyevent 4; sleep 2
-adb shell input keyevent 4; sleep 2
+say "booking code: [$CODE]"
+if [ -n "$CODE" ]; then pass "confirmation screen shows the booking code $CODE"; else fail "no booking code on the confirmation screen"; fi
+adb shell input keyevent 4; sleep 3
+tap_text "=Bookings"; sleep 8
+adb exec-out screencap -p > "$OUTD/q10-tourist-bookings.png"
+say "the tourist's bookings list shows the code: $(has_text "$CODE")"
+[ -z "$CODE" ] || [ "$(has_text "$CODE")" = "yes" ] || fail "the new booking is not in the tourist's list"
 
 # 5. the admin account sees the admin tabs
 adb shell am force-stop $PKG; sleep 2
@@ -190,6 +208,47 @@ if wait_text "Manage" 40; then pass "the admin account reaches the admin tabs"; 
 adb exec-out screencap -p > "$OUTD/q9-admin.png"
 tap_text "Manage"; sleep 5
 adb exec-out screencap -p > "$OUTD/q10-manage.png"
+
+tap_text "=Bookings"; sleep 8
+adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
+say "-- admin bookings text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
+# Find the booking by its code, then cancel it and read the state back.
+if [ -n "$CODE" ]; then
+  tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 3
+  adb shell input keyevent 4; sleep 3
+  adb exec-out screencap -p > "$OUTD/q11-admin-search.png"
+  if tap_text "$CODE"; then sleep 7; else fail "the booking card for $CODE was not tappable"; fi
+  adb exec-out screencap -p > "$OUTD/q12-admin-booking.png"
+  say "-- admin booking detail text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
+  if scroll_to "Cancel booking"; then
+    tap_text "=Cancel booking"; sleep 6
+    adb exec-out screencap -p > "$OUTD/q13-cancel-dialog.png"
+    if tap_text "=Cancel booking"; then sleep 14; else fail "the cancel confirmation was not reachable"; fi
+    adb exec-out screencap -p > "$OUTD/q14-after-cancel.png"
+    if wait_text "Cancelled" 25; then pass "the booking shows as cancelled"; else fail "the booking does not show as cancelled"; fi
+    say "final state text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
+  else
+    fail "the booking detail has no Cancel booking action"
+  fi
+else
+  fail "no booking code, so nothing was cancelled"
+fi
+
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account"; sleep 4
