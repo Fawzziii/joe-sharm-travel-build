@@ -1,0 +1,93 @@
+name: release 1.30 final (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-131.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.30 final patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDA1ODIwZDkzLi43ZWZjYTcwOCAxMDA2NDQKLS0tIGEvYXBwL2J1aWxkLmdyYWRsZQorKysgYi9hcHAvYnVpbGQuZ3JhZGxlCkBAIC02LDcgKzYsNyBAQCBhbmRyb2lkIHsKICAgICBhcHBsaWNhdGlvbklkICdjb20uam9lc2hhcm10cmF2ZWwuYXBwJwogICAgIG1pblNkayAyNAogICAgIHRhcmdldFNkayAzNgotICAgIHZlcnNpb25Db2RlIDMxCisgICAgdmVyc2lvbkNvZGUgMzIKICAgICB2ZXJzaW9uTmFtZSAnMS4zMCcKICAgICAvLyAzMi1iaXQgeDg2IGlzIGVtdWxhdG9yLW9ubHkgYW5kIGRlYWQgb24gcGhvbmVzOiBkcm9wcGluZyBpdCB0YWtlcyB0aGUgQVBLIGZyb20gfjY5IE1CIHRvIH41MCBNQi4KICAgICAvLyBFdmVyeSByZWFsIHBob25lIGlzIGFybTY0LXY4YSAob3IgdGhlIG9sZGVyIGFybWVhYmktdjdhKSwgYW5kIHRoZSB0ZXN0IGVtdWxhdG9yIGlzIHg4Nl82NC4KZGlmZiAtLWdpdCBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlXaWRnZXRzLmphdmEgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhCmluZGV4IDFlYWE3NDYzLi4xNjYwZTk4YiAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQorKysgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhCkBAIC04NTQsNiArODU0LDcgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgY29sLnNldFBhZGRpbmcoZHAoOCksIDAsIGRwKDIpLCAwKTsKICAgICAgICAgaW50IGdhID0gcnRsKCkgPyBHcmF2aXR5LlJJR0hUIDogR3Jhdml0eS5MRUZUOwogICAgICAgICBUZXh0VmlldyBubSA9IHR2KHQudGl0bGUobGkpLnRyaW0oKSwgMTUsIElOSywgdHJ1ZSk7CisgICAgICAgIG5tLnNldExpbmVTcGFjaW5nKDAsIDEuMWYpOwogICAgICAgICBubS5zZXRNYXhMaW5lcygyKTsgbm0uc2V0R3Jhdml0eShnYSk7CiAgICAgICAgIG5tLnNldEVsbGlwc2l6ZShhbmRyb2lkLnRleHQuVGV4dFV0aWxzLlRydW5jYXRlQXQuRU5EKTsKICAgICAgICAgY29sLmFkZFZpZXcobm0sIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCAtMikpOwpAQCAtMTYwNSw2ICsxNjA2LDcgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgaW50IGdhID0gcnRsKCkgPyBHcmF2aXR5LlJJR0hUIDogR3Jhdml0eS5MRUZUOwogICAgICAgICBjLnNldE1pbmltdW1IZWlnaHQoZHAoMTk2KSk7CiAgICAgICAgIFRleHRWaWV3IG5tID0gdHYodC50aXRsZShsaSkudHJpbSgpLCAxNSwgSU5LLCB0cnVlKTsKKyAgICAgICAgbm0uc2V0TGluZVNwYWNpbmcoMCwgMS4xZik7CiAgICAgICAgIG5tLnNldEdyYXZpdHkoZ2EpOwogICAgICAgICAvLyBUd28gbGluZXMgYXJlIHJlc2VydmVkIG9uIGV2ZXJ5IGNhcmQsIHNvIHByaWNlIGFuZCBtZXRhIHN0YXJ0IG9uIHRoZSBzYW1lIGxpbmUgZXZlcnl3aGVyZS4KICAgICAgICAgbm0uc2V0TWF4TGluZXMoMik7CkBAIC0xNzY4LDggKzE3NzAsMTUgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgamF2YS51dGlsLkxpc3Q8U3RvcmUuVHJpcD4gcmVzdCA9IG5ldyBqYXZhLnV0aWwuQXJyYXlMaXN0PFN0b3JlLlRyaXA+KHRvcC5zdWJMaXN0KDEsIHRvcC5zaXplKCkpKTsKICAgICAgICAgaWYgKCFyZXN0LmlzRW1wdHkoKSkgewogICAgICAgICAgICAgaG9tZVNlY3Rpb25IZWFkKGIsIHJhdGVkID8gVCgiaG9tZV90b3BfcmF0ZWQiKSA6IFQoIm1vcmVfdHJpcHMiKSwgMTYpOwotICAgICAgICAgICAgY2FyZFJvdyhiLCByZXN0LnN1Ykxpc3QoMCwgTWF0aC5taW4oNiwgcmVzdC5zaXplKCkpKSwgOCk7Ci0gICAgICAgICAgICBqYXZhLnV0aWwuTGlzdDxTdG9yZS5UcmlwPiBzb29uID0gbmV3IGphdmEudXRpbC5BcnJheUxpc3Q8U3RvcmUuVHJpcD4ocmVzdC5zdWJMaXN0KE1hdGgubWluKDIsIHJlc3Quc2l6ZSgpKSwgcmVzdC5zaXplKCkpKTsKKyAgICAgICAgICAgIC8vIFRoZSBtb2NrdXAgY2xvc2VzIHRoZSByb3cgd2l0aCBvbmUgd2lkZSBjYXJkIHVuZGVyIHRoZSB0d28gZ3JpZCBjYXJkcy4KKyAgICAgICAgICAgIGludCByb3dOID0gTWF0aC5taW4oMiwgcmVzdC5zaXplKCkpOworICAgICAgICAgICAgY2FyZFJvdyhiLCByZXN0LnN1Ykxpc3QoMCwgcm93TiksIDgpOworICAgICAgICAgICAgaW50IGZyb20gPSByb3dOOworICAgICAgICAgICAgaWYgKHJlc3Quc2l6ZSgpID4gcm93TikgeworICAgICAgICAgICAgICAgIGIuYWRkVmlldyh0cmlwQ2FyZEgocmVzdC5nZXQocm93TikpLCBscCgxMikpOworICAgICAgICAgICAgICAgIGZyb20gPSByb3dOICsgMTsKKyAgICAgICAgICAgIH0KKyAgICAgICAgICAgIGphdmEudXRpbC5MaXN0PFN0b3JlLlRyaXA+IHNvb24gPSBuZXcgamF2YS51dGlsLkFycmF5TGlzdDxTdG9yZS5UcmlwPihyZXN0LnN1Ykxpc3QoTWF0aC5taW4oZnJvbSwgcmVzdC5zaXplKCkpLCByZXN0LnNpemUoKSkpOwogICAgICAgICAgICAgaWYgKHNvb24uaXNFbXB0eSgpKSBzb29uLmFkZEFsbChyZXN0KTsKICAgICAgICAgICAgIGphdmEudXRpbC5Db2xsZWN0aW9ucy5zb3J0KHNvb24sIG5ldyBqYXZhLnV0aWwuQ29tcGFyYXRvcjxTdG9yZS5UcmlwPigpIHsKICAgICAgICAgICAgICAgICBwdWJsaWMgaW50IGNvbXBhcmUoU3RvcmUuVHJpcCBhLCBTdG9yZS5UcmlwIGMpIHsgcmV0dXJuIGEuZGF0ZS5jb21wYXJlVG8oYy5kYXRlKTsgfQo=' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'home 1.30: card titles at 1.1 line spacing and one wide card closing the More trips row; version 1.30 (32)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.30.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='32' versionName='1.30'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.30 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.30.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.30 (32)
+
+          Home in 1.30:
+          - Active filter chips under the search row, 36dp, transparent with a 1dp outline, and Clear all on the far side.
+          - The filter button carries an 18dp gold count badge pulled 4dp into the corner, hidden when nothing is filtered.
+          - 12dp between the search row and everything under it.
+          - Trip cards sit on the cream background: no white card, no border, no shadow.
+          - Grid cards 158x196: 112dp photo, two-line title at 1.1 line spacing, "Full day . 20 seats left", then the price on the left and the rating on the right, no arrow.
+          - The More trips row closes with one wide card under the two grid cards, exactly like the approved mockup.
+          - Wide cards 88dp for All trips: 72dp photo, title, meta, price and rating on the last line, no arrow.
+          - Hero photo 124dp with the badge 16dp from the left and 16dp above the navy strip.
+          - Avatar is the navy circle with a white letter; the Google photo still wins when the account has one.
+          - The WhatsApp button is gone from Home.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.30 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.30" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.30/JoeSharm-Travel-1.30.apk"
