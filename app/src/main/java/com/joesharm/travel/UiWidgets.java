@@ -1086,21 +1086,21 @@ abstract class UiWidgets extends UiBase {
 
     /** The filter sheet: sort, price, type, seats, and one gold button that says how many trips are left. */
     void filtersSheet() {
-        LinearLayout f = new LinearLayout(this);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(10), dp(20), 0);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(20), dp(10), dp(20), 0);
         View handle = new View(this);
         handle.setBackground(round(0xFFE3DCCB, 3));
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(dp(40), dp(4));
         hp.gravity = Gravity.CENTER_HORIZONTAL;
-        f.addView(handle, hp);
+        root.addView(handle, hp);
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(tv(T("filters"), 18, NAVY, true), new LinearLayout.LayoutParams(0, -2, 1f));
         TextView close = tv("\u00d7", 22, NAVY, false);
         close.setPadding(dp(8), 0, dp(8), 0);
         head.addView(close);
-        f.addView(head, lp(12));
+        root.addView(head, lp(10));
 
         final TextView count = tv("", 15, NAVY, true);
         final Button show = btn("", CORAL);
@@ -1109,7 +1109,13 @@ abstract class UiWidgets extends UiBase {
             count.setText(label);
             show.setText(label);
         } };
-        f.addView(tv(T("sort_by"), 14, NAVY, true), lp(12));
+
+        // Everything above the footer lives in the scroller, so a longer sheet can never push the one
+        // button that applies the filters off the bottom of the screen.
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+
+        body.addView(tv(T("sort_by"), 14, NAVY, true), lp(8));
         LinearLayout sortRow = new LinearLayout(this);
         final String[] sorts = {T("recommended"), T("cheapest"), T("shortest")};
         final java.util.List<TextView> sortChips = new java.util.ArrayList<TextView>();
@@ -1137,9 +1143,9 @@ abstract class UiWidgets extends UiBase {
             sortRow.addView(c, p);
             sortChips.add(c);
         }
-        f.addView(chipScroll(sortRow), lp(8));
+        body.addView(chipScroll(sortRow), lp(6));
 
-        f.addView(tv(T("price_range"), 14, NAVY, true), lp(16));
+        body.addView(tv(T("price_range"), 14, NAVY, true), lp(14));
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
         String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
@@ -1158,10 +1164,10 @@ abstract class UiWidgets extends UiBase {
                 refresh.run();
                 render();
             } });
-            f.addView(row, lp(8));
+            body.addView(row, lp(6));
         }
 
-        f.addView(tv(T("trip_type"), 14, NAVY, true), lp(16));
+        body.addView(tv(T("trip_type"), 14, NAVY, true), lp(14));
         Flow types = new Flow(this, rtl(), dp(8));
         final String[] tNames = {T("full_day"), T("half_day"), T("sunset"), T("multi_day")};
         final boolean[] tState = {fFullDay, fHalfDay, fSunset, fMultiDay};
@@ -1186,7 +1192,7 @@ abstract class UiWidgets extends UiBase {
             } });
             types.addView(c);
         }
-        f.addView(types, lp(8));
+        body.addView(types, lp(6));
 
         LinearLayout seats = new LinearLayout(this);
         seats.setGravity(Gravity.CENTER_VERTICAL);
@@ -1201,7 +1207,18 @@ abstract class UiWidgets extends UiBase {
             }
         });
         seats.addView(sw);
-        f.addView(seats, lp(16));
+        body.addView(seats, lp(14));
+
+        android.widget.ScrollView sc = new android.widget.ScrollView(this);
+        sc.setFillViewport(false);
+        sc.addView(body);
+        // Cap the scroller at the height the content needs, and never more than most of the screen,
+        // so the footer keeps its full height whatever the content does.
+        int wpx = getResources().getDisplayMetrics().widthPixels - dp(40);
+        body.measure(View.MeasureSpec.makeMeasureSpec(wpx, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int maxBody = (int) (getResources().getDisplayMetrics().heightPixels * 0.58f);
+        root.addView(sc, new LinearLayout.LayoutParams(-1, Math.min(body.getMeasuredHeight(), maxBody)));
 
         LinearLayout footer = new LinearLayout(this);
         footer.setGravity(Gravity.CENTER_VERTICAL);
@@ -1214,15 +1231,14 @@ abstract class UiWidgets extends UiBase {
         } });
         footer.addView(clear);
         show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(52), 1f);
-        footer.addView(show, slp);
+        footer.addView(show, new LinearLayout.LayoutParams(0, dp(52), 1f));
         LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
-        flp.topMargin = dp(16);
+        flp.topMargin = dp(10);
         flp.rightMargin = dp(16);
         flp.bottomMargin = dp(16);
-        f.addView(footer, flp);
+        root.addView(footer, flp);
 
-        final android.app.Dialog dlg = sheet(f);
+        final Dialog dlg = sheet(root);
         refresh.run();
         close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); render(); } });
         dlg.show();
