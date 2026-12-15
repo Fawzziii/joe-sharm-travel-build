@@ -165,6 +165,7 @@ public class Strings {
         P("amount_lbl", "Amount to collect", "Сумма к получению", "Importo da incassare", "المبلغ المطلوب تحصيله");
         P("collect_cash", "Collect cash", "Получить наличные", "Incassa contanti", "تحصيل الكاش");
         P("confirm_collect", "Confirm cash received", "Подтвердить получение", "Conferma incasso", "تأكيد التحصيل");
+        P("saving", "Saving...", "Сохранение...", "Salvataggio...", "جاري الحفظ...");
         P("collect_done", "Paid and confirmed", "Оплачено и подтверждено", "Pagato e confermato", "تم الدفع وتأكيد الحجز");
         P("already_collected", "Cash was already collected for this booking.", "По этой брони наличные уже получены.", "I contanti per questa prenotazione sono già stati incassati.", "تم تحصيل كاش هذا الحجز بالفعل.");
         P("collected_on", "Collected %1$s by %2$s", "Получено %1$s, %2$s", "Incassato %1$s da %2$s", "تم التحصيل %1$s بواسطة %2$s");

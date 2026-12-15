@@ -647,7 +647,14 @@ abstract class BookingScreens extends ExtraScreens {
 
         final Dialog dlg = sheet(f);
         final String opId = java.util.UUID.randomUUID().toString();
-        if (k.fullyPaid()) {
+        // A cancelled booking takes no money: the store refuses it too, but say it here instead of
+        // letting the admin type an amount and meet a failure.
+        if (!"confirmed".equals(k.status)) {
+            f.addView(tv(T("err_cancelled"), 13, RED, true), lp(10));
+            f.addView(dialogActions(T("close"), MUTED, new Runnable() {
+                public void run() { dlg.dismiss(); }
+            }, dlg), lp(10));
+        } else if (k.fullyPaid()) {
             f.addView(tv(T("paid_in_full"), 13, GREEN_TXT, true), lp(10));
             f.addView(dialogActions(T("close"), MUTED, new Runnable() {
                 public void run() { dlg.dismiss(); }
@@ -688,31 +695,56 @@ abstract class BookingScreens extends ExtraScreens {
         f.addView(tv(String.format(T("collect_confirm_body"), money(amt), money(k.paidTotal() + amt),
                 money(Math.max(0, k.due() - amt))), 13, INK, false), lp(10));
         final Dialog dlg = sheet(f);
-        f.addView(dialogActions(T("confirm_collect"), GREENOK, new Runnable() {
-            public void run() {
+        final Button go = btn(T("confirm_collect"), GREENOK);
+        go.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
                 if (busy) return;
                 busy = true;
-                    if (store.cloud != null) {
-                        store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
-                            public void ok(Void x) { busy = false; dlg.dismiss(); parent.dismiss(); toast(T("payment_added")); render(); }
-                            public void fail(Exception e) { busy = false; showError(e); }
-                        });
-                    } else {
-                        Store.Payment pay = new Store.Payment();
-                        pay.amount = amt;
-                        pay.ts = System.currentTimeMillis();
-                        pay.by = by;
-                        pay.opId = opId;
-                        if (!k.hasOp(opId)) k.payments.add(pay);
-                        store.saveBooking(k);
-                        busy = false;
-                        dlg.dismiss();
-                        parent.dismiss();
-                        toast(T("payment_added"));
-                        render();
-                    }
+                // One tap, one write: the button goes flat and says what it is doing until the server
+                // answers. A retry reuses the same opId, so a lost reply can never pay twice.
+                go.setEnabled(false);
+                go.setAlpha(0.55f);
+                go.setText(T("saving"));
+                if (store.cloud != null) {
+                    store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
+                        public void ok(Void x) { busy = false; dlg.dismiss(); parent.dismiss(); toast(T("payment_added")); render(); }
+                        public void fail(Exception e) {
+                            busy = false;
+                            go.setEnabled(true);
+                            go.setAlpha(1f);
+                            go.setText(T("confirm_collect"));
+                            showError(e);
+                        }
+                    });
+                } else {
+                    Store.Payment pay = new Store.Payment();
+                    pay.amount = amt;
+                    pay.ts = System.currentTimeMillis();
+                    pay.by = by;
+                    pay.opId = opId;
+                    if (!k.hasOp(opId)) k.payments.add(pay);
+                    store.saveBooking(k);
+                    busy = false;
+                    dlg.dismiss();
+                    parent.dismiss();
+                    toast(T("payment_added"));
+                    render();
                 }
-            }, dlg), lp(10));
+            }
+        });
+        LinearLayout arow = new LinearLayout(this);
+        arow.setOrientation(LinearLayout.HORIZONTAL);
+        arow.setGravity(Gravity.CENTER_VERTICAL);
+        arow.setPadding(dp(18), dp(6), dp(18), dp(18));
+        TextView back = tv(T("cancel"), 14, MUTED, true);
+        back.setGravity(Gravity.CENTER);
+        back.setPadding(dp(16), dp(12), dp(16), dp(12));
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        arow.addView(back, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        arow.addView(go, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+        f.addView(arow, lp(10));
         dlg.show();
     }
 
