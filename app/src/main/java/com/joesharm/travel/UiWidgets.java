@@ -1090,9 +1090,6 @@ abstract class UiWidgets extends UiBase {
         // and a footer of its own height under it. Nothing overlaps anything.
         int screenH = getResources().getDisplayMetrics().heightPixels;
         int sheetH = (int) (screenH * 0.90f);
-        int headH = dp(60);
-        int footH = dp(78);
-        int scH = Math.max(dp(160), sheetH - headH - footH);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -1112,9 +1109,10 @@ abstract class UiWidgets extends UiBase {
         close.setPadding(dp(8), 0, dp(8), 0);
         head.addView(close);
         header.addView(head, lp(8));
-        root.addView(header, new LinearLayout.LayoutParams(-1, headH));
+        root.addView(header, new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         final TextView count = tv("", 15, NAVY, true);
+        final Dialog[] dlgRef = new Dialog[1];
         final Button show = btn("", CORAL);
         show.setClickable(true);
         show.setFocusable(true);
@@ -1226,7 +1224,8 @@ abstract class UiWidgets extends UiBase {
         sc.setFillViewport(true);
         sc.setClipToPadding(false);
         sc.addView(body, new android.widget.FrameLayout.LayoutParams(-1, -2));
-        root.addView(sc, new LinearLayout.LayoutParams(-1, scH));
+        // 0dp + weight 1: the scroller takes exactly what the header and footer leave, never more.
+        root.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout footer = new LinearLayout(this);
         footer.setGravity(Gravity.CENTER_VERTICAL);
@@ -1238,9 +1237,13 @@ abstract class UiWidgets extends UiBase {
             render();
         } });
         footer.addView(clear);
-        show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
+        // Applying the filters closes the sheet: the button does both, so a tap always lands.
+        show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (dlgRef[0] != null) dlgRef[0].dismiss();
+            render();
+        } });
         footer.addView(show, new LinearLayout.LayoutParams(0, dp(52), 1f));
-        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, footH);
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT, 0f);
         flp.topMargin = dp(10);
         flp.bottomMargin = dp(16);
         root.addView(footer, flp);
@@ -1248,6 +1251,7 @@ abstract class UiWidgets extends UiBase {
         root.setLayoutParams(new LinearLayout.LayoutParams(-1, sheetH));
 
         final Dialog dlg = sheet(root);
+        dlgRef[0] = dlg;
         refresh.run();
         close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); render(); } });
         dlg.show();
