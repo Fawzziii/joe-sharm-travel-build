@@ -817,14 +817,53 @@ final class CloudStore {
     /** Guide records the cash they actually took. Refuses a payment once the booking is fully paid. */
     void collect(String id,long amount,String by,String opId,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        // The rules cap these two strings; a long name or id must not sink the whole write.
+        final String byName = by == null ? "" : (by.length() > 80 ? by.substring(0, 80) : by);
+        final String opKey = opId == null ? "" : (opId.length() > 64 ? opId.substring(0, 64) : opId);
         if(amount<=0){done.fail(new IllegalStateException("Enter the amount you received."));return;}
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
             DocumentSnapshot bs=tx.get(b);
             if(!bs.exists())throw new IllegalStateException("Booking not found.");
+            // What the rules actually read, logged as it is in the document, so a rejection can be
+            // traced to a field instead of guessed at. Types matter: the rules demand int, not double.
+            java.util.Map<String,Object> raw = bs.getData();
+            Object pay = raw.get("payments");
+            Object amt = raw.get("amount");
+            Object uidv = raw.get("uid");
+            Object tidv = raw.get("tripId");
+            int payCount = pay instanceof java.util.List ? ((java.util.List) pay).size() : -1;
+            android.util.Log.d("JSPay", "payments=" + (pay == null ? "null" : pay.getClass().getName() + " size=" + payCount)
+                    + " amount=" + (amt == null ? "null" : amt.getClass().getName())
+                    + " uid=" + (uidv == null ? "null" : uidv.getClass().getName())
+                    + " tripId=" + (tidv == null ? "null" : tidv.getClass().getName()));
+            if (pay instanceof java.util.List && payCount > 0) {
+                Object last = ((java.util.List) pay).get(payCount - 1);
+                if (last instanceof java.util.Map) {
+                    java.util.Map lm = (java.util.Map) last;
+                    StringBuilder sb = new StringBuilder();
+                    for (Object kk : lm.keySet()) {
+                        Object vv = lm.get(kk);
+                        sb.append(kk).append("=").append(vv == null ? "null" : vv.getClass().getSimpleName()).append(" ");
+                    }
+                    android.util.Log.d("JSPay", "lastPayment keys: " + sb);
+                }
+            }
+            if (!(pay instanceof java.util.List)) {
+                android.util.Log.d("JSPay", "BLOCKED: payments is not a list on this booking");
+                throw new IllegalStateException("This booking has no payment list yet. Report this to the admin.");
+            }
+            if (!(amt instanceof Long) && !(amt instanceof Integer)) {
+                android.util.Log.d("JSPay", "BLOCKED: amount is not an integer in the document");
+                throw new IllegalStateException("The booking total is stored in the wrong type. Report this to the admin.");
+            }
+            if (uidv == null || tidv == null) {
+                android.util.Log.d("JSPay", "BLOCKED: uid or tripId missing on this booking");
+                throw new IllegalStateException("This booking is missing an owner or a trip. Report this to the admin.");
+            }
             Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
             if(!"confirmed".equals(bk.status))throw new IllegalStateException("This booking was cancelled.");
-            if(bk.hasOp(opId))return (Void)null; // replay of the same confirm: already recorded
+            if(bk.hasOp(opKey))return (Void)null; // replay of the same confirm: already recorded
             if(bk.usedAt>0)throw new IllegalStateException("This ticket was already used at boarding.");
             if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
             long due=bk.due();
@@ -833,10 +872,13 @@ final class CloudStore {
             List<Map<String,Object>> list=new ArrayList<>();
             for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);list.add(m);}
             long now=System.currentTimeMillis();
-            Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",by);m.put("opId",opId==null?"":opId);list.add(m);
+            Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",byName);m.put("opId",opKey);list.add(m);
             // The booking rules allow exactly two keys on a payment write (payments, lastPaymentTs);
             // any extra key — the boarding marks included — makes the whole write fail, which is what
             // "Action could not finish" was.
+            android.util.Log.d("JSPay", "writing: payments size " + list.size()
+                    + " last(amount=" + (Object) (Long) amount + " ts=" + (Object) (Long) now
+                    + " by=String len " + byName.length() + " opId=String len " + opKey.length() + ")");
             tx.update(b,"payments",list,"lastPaymentTs",now);
             return (Void)null;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
