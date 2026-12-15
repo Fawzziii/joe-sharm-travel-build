@@ -1,0 +1,831 @@
+--------- beginning of main
+12-15 02:30:36.004  7603  7603 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 02:30:36.007  7603  7603 I AndroidRuntime: Using default boot image
+12-15 02:30:36.007  7603  7603 I AndroidRuntime: Leaving lock profiling enabled
+12-15 02:30:36.009  7603  7603 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 02:30:36.009  7603  7603 I app_process: Using CollectorTypeCC GC.
+12-15 02:30:36.051  7603  7603 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-15 02:30:36.058  7603  7603 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 02:30:36.058  7603  7603 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-15 02:30:36.062  7603  7603 W app_process: Unexpected CPU variant for x86: x86_64.
+12-15 02:30:36.062  7603  7603 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 02:30:36.063  7603  7603 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-15 02:30:36.063  7603  7603 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-15 02:30:36.073  7603  7603 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-15 02:30:36.073  7603  7603 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-15 02:30:36.073  7603  7603 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-15 02:30:36.075  7603  7603 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 02:30:36.077  7603  7603 D UiAutomationConnection: Created on user UserHandle{0}
+12-15 02:30:36.077  7603  7603 I UiAutomation: Initialized for user 0 on display 0
+12-15 02:30:36.077  7603  7603 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-15 02:30:36.073  7603  7603 W main    : type=1400 audit(0.0:184): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+--------- beginning of system
+12-15 02:30:36.078   517  2557 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-15 02:30:36.078   517  2557 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-15 02:30:36.080   517  2557 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:36.084   517   517 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-15 02:30:36.084  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:36.084  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:36.084  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:36.084  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:36.084  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:36.085  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:36.085  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:36.085  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:36.085  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:36.085  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:36.085  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:36.086  1671  2191 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 02:30:36.086  1671  2191 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-15 02:30:36.086   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:36.086  7603  7617 V UiAutomation: Init UiAutomation@e976e43[id=46, displayId=0, flags=0]
+12-15 02:30:36.073  7603  7603 W main    : type=1400 audit(0.0:185): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:36.086   517  2740 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:36.087  1649  7435 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:36.087  1649  7435 I A       : [Memory] eligibility: StashEligibility{4}
+12-15 02:30:36.088  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:36.088  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:36.089  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:36.090  1649  2327 I A       : Unsubscribed to apa or classic variant change.
+12-15 02:30:36.091   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:36.073  7603  7603 W main    : type=1400 audit(0.0:186): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:36.361  3710  3887 D EGL_emulation: app_time_stats: avg=499.86ms min=494.48ms max=505.08ms count=3
+12-15 02:30:36.849   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:37.091  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8a0ce; boundsInParent: Rect(0, 0 - 664, 628); boundsInScreen: Rect(28, 677 - 692, 617); boundsInWindow: Rect(28, 677 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.091  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ca19; boundsInParent: Rect(0, 0 - 664, 108); boundsInScreen: Rect(28, 1305 - 692, 617); boundsInWindow: Rect(28, 1305 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.091  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9be1a; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(65, 748 - 97, 754); boundsInWindow: Rect(65, 748 - 97, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.091  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9cd1e; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(204, 748 - 236, 754); boundsInWindow: Rect(204, 748 - 236, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.092  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9dc22; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(343, 748 - 375, 754); boundsInWindow: Rect(343, 748 - 375, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.093  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9eb26; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(482, 748 - 514, 754); boundsInWindow: Rect(482, 748 - 514, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.094  7603  7603 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fa2a; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(622, 748 - 654, 754); boundsInWindow: Rect(622, 748 - 654, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:37.094  7603  7603 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-15 02:30:37.095   517  2557 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:37.095   517  2557 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-15 02:30:37.095  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:37.096  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:37.096  1671  2191 I A       : NGA enabled in interactor.
+12-15 02:30:37.096  1671  2191 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-15 02:30:37.097  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:37.097  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:37.098  7603  7603 D AndroidRuntime: Shutting down VM
+12-15 02:30:37.100  1649  7435 I A       : Initializing all components
+12-15 02:30:37.100  1649  7435 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:37.101  1649  7435 I A       : [Memory] eligibility: StashEligibility{6}
+12-15 02:30:37.101  1649  2309 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-15 02:30:37.101  1649  2309 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-15 02:30:37.102  1649  2309 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-15 02:30:37.102  1649  2309 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-15 02:30:37.102  1649  2327 I A       : onIsEnabledChanged, isEnabled: false
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 I A       : onOpaVisibilityChanged: false
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.102  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 I A       : Setting session to type: NO_SESSION
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.103  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:37.104  1649  2327 I A       : onDisabled. Registered: false
+12-15 02:30:37.104  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:37.104  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:37.104  1649  2327 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-15 02:30:37.104  1649  2309 I A       : Initialize
+12-15 02:30:37.105  1649  2309 I NgaEntryPointEventSendr: setupConnection
+12-15 02:30:37.105   517   533 D OomAdjuster: Not killing cached processes
+12-15 02:30:37.106  1671  1671 I A       : Creating pss binder().
+12-15 02:30:37.106  1649  2309 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-15 02:30:37.108  1649  2327 I NgaEntryPointEventSendr: onServiceConnected
+12-15 02:30:37.108  1671  4880 I A       : Calling beginBinderSession().
+12-15 02:30:37.108  1671  4880 I A       : beginBinderSession(): calling binder
+12-15 02:30:37.108  1649  2327 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-15 02:30:37.109  1649  2309 I A       : Successfully initialized all components
+12-15 02:30:37.113   517  2782 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-15 02:30:37.115   517   517 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-15 02:30:37.119  1671  2821 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-15 02:30:37.119  1649  2309 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-15 02:30:37.119  1671  4065 I PBSessionCacheImpl: Deleted sessionId[7350933021639099] from persistence.
+12-15 02:30:37.119  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:37.366  3710  3887 D EGL_emulation: app_time_stats: avg=502.45ms min=500.07ms max=504.84ms count=2
+12-15 02:30:38.378  3710  3887 D EGL_emulation: app_time_stats: avg=505.91ms min=495.24ms max=516.58ms count=2
+12-15 02:30:39.782   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:39.878  3710  3887 D EGL_emulation: app_time_stats: avg=499.95ms min=499.64ms max=500.16ms count=3
+12-15 02:30:40.854   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:40.878  3710  3887 D EGL_emulation: app_time_stats: avg=500.03ms min=499.73ms max=500.33ms count=2
+12-15 02:30:41.856   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:42.378  3710  3887 D EGL_emulation: app_time_stats: avg=499.94ms min=498.14ms max=501.67ms count=3
+12-15 02:30:42.405  1671  2340 I BistoDBWrapper: Close DB
+12-15 02:30:43.860   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:43.878  3710  3887 D EGL_emulation: app_time_stats: avg=499.97ms min=499.60ms max=500.24ms count=3
+12-15 02:30:44.003  7620  7620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 02:30:44.006  7620  7620 I AndroidRuntime: Using default boot image
+12-15 02:30:44.006  7620  7620 I AndroidRuntime: Leaving lock profiling enabled
+12-15 02:30:44.007  7620  7620 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 02:30:44.007  7620  7620 I app_process: Using CollectorTypeCC GC.
+12-15 02:30:44.049  7620  7620 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-15 02:30:44.055  7620  7620 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 02:30:44.055  7620  7620 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-15 02:30:44.059  7620  7620 W app_process: Unexpected CPU variant for x86: x86_64.
+12-15 02:30:44.059  7620  7620 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 02:30:44.060  7620  7620 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-15 02:30:44.060  7620  7620 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-15 02:30:44.070  7620  7620 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-15 02:30:44.069  7620  7620 W main    : type=1400 audit(0.0:187): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:44.073  7620  7620 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-15 02:30:44.073  7620  7620 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-15 02:30:44.074  7620  7620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 02:30:44.076  7620  7620 D UiAutomationConnection: Created on user UserHandle{0}
+12-15 02:30:44.076  7620  7620 I UiAutomation: Initialized for user 0 on display 0
+12-15 02:30:44.076  7620  7620 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-15 02:30:44.078   517  2740 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-15 02:30:44.078   517  2740 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-15 02:30:44.073  7620  7620 W main    : type=1400 audit(0.0:188): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:44.079   517  2740 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:44.080   517   517 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-15 02:30:44.081  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:44.081  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:44.082  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:44.082   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:44.083  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:44.085  7620  7633 V UiAutomation: Init UiAutomation@3ac418b[id=47, displayId=0, flags=0]
+12-15 02:30:44.073  7620  7620 W main    : type=1400 audit(0.0:189): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:44.088  1671  2232 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 02:30:44.088  1671  2232 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-15 02:30:44.088   517   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:44.088  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:44.089  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:44.089  1649  6190 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:44.089  1649  6190 I A       : [Memory] eligibility: StashEligibility{4}
+12-15 02:30:44.089  1649  2327 I A       : Unsubscribed to apa or classic variant change.
+12-15 02:30:44.089  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:44.090   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:44.090  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:44.861   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:45.093  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8a0cf; boundsInParent: Rect(0, 0 - 664, 628); boundsInScreen: Rect(28, 677 - 692, 617); boundsInWindow: Rect(28, 677 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.093  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ca1a; boundsInParent: Rect(0, 0 - 664, 108); boundsInScreen: Rect(28, 1305 - 692, 617); boundsInWindow: Rect(28, 1305 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.093  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9be1b; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(65, 748 - 97, 754); boundsInWindow: Rect(65, 748 - 97, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.094  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9cd1f; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(204, 748 - 236, 754); boundsInWindow: Rect(204, 748 - 236, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.095  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9dc23; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(343, 748 - 375, 754); boundsInWindow: Rect(343, 748 - 375, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.096  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9eb27; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(482, 748 - 514, 754); boundsInWindow: Rect(482, 748 - 514, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.097  7620  7620 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fa2b; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(622, 748 - 654, 754); boundsInWindow: Rect(622, 748 - 654, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:45.097  7620  7620 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-15 02:30:45.098   517  2298 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:45.098   517  2298 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-15 02:30:45.099  7620  7620 D AndroidRuntime: Shutting down VM
+12-15 02:30:45.099  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:45.099  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:45.099  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:45.099  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:45.099  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:45.100  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:45.101  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:45.101  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:45.101  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:45.102  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:45.102  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:45.102  1671  2191 I A       : NGA enabled in interactor.
+12-15 02:30:45.102  1671  2191 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-15 02:30:45.103  1649  6190 I A       : Initializing all components
+12-15 02:30:45.103  1649  2327 I A       : onIsEnabledChanged, isEnabled: false
+12-15 02:30:45.103  1649  6190 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:45.104  1649  6190 I A       : [Memory] eligibility: StashEligibility{6}
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.104   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:45.104  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.105  1649  2327 I A       : onOpaVisibilityChanged: false
+12-15 02:30:45.105  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.105  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.105  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.105  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.105   517   517 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 I A       : Setting session to type: NO_SESSION
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.106  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.107  1649  2327 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-15 02:30:45.108  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.108  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.109  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.109  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.109  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.109  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:45.109  1649  2327 I A       : onDisabled. Registered: false
+12-15 02:30:45.109  1649  2309 I A       : Initialize
+12-15 02:30:45.109  1649  2309 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-15 02:30:45.114  1649  2309 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-15 02:30:45.114  1649  2309 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-15 02:30:45.114  1649  2309 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-15 02:30:45.114  1649  2327 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-15 02:30:45.114  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:45.114  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:45.117  1649  2309 I NgaEntryPointEventSendr: setupConnection
+12-15 02:30:45.117   517  2782 D OomAdjuster: Not killing cached processes
+12-15 02:30:45.118   517  2782 W ProcessStats: Tracking association SourceState{871ac82 com.google.android.googlequicksearchbox:interactor/10132 BFgs #12489} whose proc state 4 is better than process ProcessState{3c77503 com.google.android.googlequicksearchbox:search/10132 pkg=com.google.android.googlequicksearchbox} proc state 14 (176 skipped)
+12-15 02:30:45.118  1671  1671 I A       : Creating pss binder().
+12-15 02:30:45.118  1649  2309 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-15 02:30:45.119  1649  2309 I NgaEntryPointEventSendr: onServiceConnected
+12-15 02:30:45.119  1671  5003 I A       : Calling beginBinderSession().
+12-15 02:30:45.119  1671  5003 I A       : beginBinderSession(): calling binder
+12-15 02:30:45.119  1649  2309 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-15 02:30:45.119  1649  2309 I A       : Successfully initialized all components
+12-15 02:30:45.120   517  2782 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-15 02:30:45.124  1649  2309 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-15 02:30:45.124  1671  2821 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-15 02:30:45.125  1671  4065 I PBSessionCacheImpl: Deleted sessionId[7350933021639102] from persistence.
+12-15 02:30:45.125  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:45.383  3710  3887 D EGL_emulation: app_time_stats: avg=501.62ms min=499.71ms max=505.26ms count=3
+12-15 02:30:45.626   977  7639 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-15 02:30:45.626   977  7640 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-15 02:30:45.626   977  7640 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-15 02:30:45.626   977  7639 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-15 02:30:45.627   336  7641 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-15 02:30:45.627   336  7641 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-15 02:30:45.627   336  7642 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-15 02:30:45.627   336  7641 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.627   336  7641 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.628   336  7642 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-15 02:30:45.628   336  7642 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.628   336  7642 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.629   977   977 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-15 02:30:45.629   977  7640 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 3ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-15 02:30:45.630   977   977 W DnsResolver: resNetworkResult:android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-15 02:30:45.630   336  7643 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-15 02:30:45.630   336  7644 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-15 02:30:45.630   336  7644 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-15 02:30:45.631   336  7644 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.631   336  7644 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.631   336  7644 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-15 02:30:45.631   977  7639 D NetworkMonitor/100: PROBE_DNS www.google.com 4ms FAIL in type ADDRCONFIG android.net.DnsResolver$DnsException: android.system.ErrnoException: resNetworkResult failed: ECONNREFUSED (Connection refused)
+12-15 02:30:45.631   977  7640 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "connectivitycheck.gstatic.com": No address associated with hostname
+12-15 02:30:45.632   336  7645 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-15 02:30:45.632   336  7646 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-15 02:30:45.632   336  7646 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-15 02:30:45.632   336  7646 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.632   336  7646 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.632   336  7646 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-15 02:30:45.632   977  7639 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "www.google.com": No address associated with hostname
+12-15 02:30:45.633   336  7647 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-15 02:30:45.633   336  7648 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-15 02:30:45.633   336  7648 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-15 02:30:45.633   336  7648 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.634   336  7648 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-15 02:30:45.634   336  7648 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-15 02:30:45.634   977  7638 D NetworkMonitor/100: PROBE_FALLBACK http://play.googleapis.com/generate_204 Probe failed with exception java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+12-15 02:30:45.634   977  7638 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=9ms
+12-15 02:30:45.634   517   758 D ConnectivityService: [100 WIFI] validation failed
+12-15 02:30:45.863   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:45.986  7650  7650 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 02:30:45.989  7650  7650 I AndroidRuntime: Using default boot image
+12-15 02:30:45.989  7650  7650 I AndroidRuntime: Leaving lock profiling enabled
+12-15 02:30:45.990  7650  7650 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 02:30:45.991  7650  7650 I app_process: Using CollectorTypeCC GC.
+12-15 02:30:46.032  7650  7650 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-15 02:30:46.039  7650  7650 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 02:30:46.039  7650  7650 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-15 02:30:46.043  7650  7650 W app_process: Unexpected CPU variant for x86: x86_64.
+12-15 02:30:46.043  7650  7650 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 02:30:46.044  7650  7650 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-15 02:30:46.044  7650  7650 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-15 02:30:46.053  7650  7650 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-15 02:30:46.053  7650  7650 W main    : type=1400 audit(0.0:190): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:46.057  7650  7650 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-15 02:30:46.057  7650  7650 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-15 02:30:46.057  7650  7650 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 02:30:46.059  7650  7650 D UiAutomationConnection: Created on user UserHandle{0}
+12-15 02:30:46.059  7650  7650 I UiAutomation: Initialized for user 0 on display 0
+12-15 02:30:46.059  7650  7650 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-15 02:30:46.057  7650  7650 W main    : type=1400 audit(0.0:191): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:46.060   517  2298 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-15 02:30:46.060   517  2298 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-15 02:30:46.061   517  2298 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:46.062   517   517 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-15 02:30:46.062  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:46.062  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:46.063  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:46.063  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:46.064   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:46.065  1637  3525 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:46.065  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:46.057  7650  7650 W main    : type=1400 audit(0.0:192): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:46.066  7650  7664 V UiAutomation: Init UiAutomation@9502f1d[id=48, displayId=0, flags=0]
+12-15 02:30:46.066   517  2298 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:46.067  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:46.067  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:46.068   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:46.068  1671  2233 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 02:30:46.068  1671  2233 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-15 02:30:46.069  1649  5139 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:46.069  1649  5139 I A       : [Memory] eligibility: StashEligibility{4}
+12-15 02:30:46.069  1649  2327 I A       : Unsubscribed to apa or classic variant change.
+12-15 02:30:46.878  3710  3887 D EGL_emulation: app_time_stats: avg=498.29ms min=494.83ms max=500.02ms count=3
+12-15 02:30:47.071  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8a0d9; boundsInParent: Rect(0, 0 - 664, 628); boundsInScreen: Rect(28, 677 - 692, 617); boundsInWindow: Rect(28, 677 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.071  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ca24; boundsInParent: Rect(0, 0 - 664, 108); boundsInScreen: Rect(28, 1305 - 692, 617); boundsInWindow: Rect(28, 1305 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.072  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9be25; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(65, 748 - 97, 754); boundsInWindow: Rect(65, 748 - 97, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.072  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9cd29; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(204, 748 - 236, 754); boundsInWindow: Rect(204, 748 - 236, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.073  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9dc2d; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(343, 748 - 375, 754); boundsInWindow: Rect(343, 748 - 375, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.074  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9eb31; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(482, 748 - 514, 754); boundsInWindow: Rect(482, 748 - 514, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.074  7650  7650 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fa35; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(622, 748 - 654, 754); boundsInWindow: Rect(622, 748 - 654, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:47.075  7650  7650 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-15 02:30:47.076  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:47.076   517   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:47.076   517   533 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:47.076  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:47.077  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:47.077  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:47.077   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:47.078  1671  2232 I A       : NGA enabled in interactor.
+12-15 02:30:47.078  1671  2232 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-15 02:30:47.078   517   517 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-15 02:30:47.080  1649  5139 I A       : Initializing all components
+12-15 02:30:47.080  1649  2309 I A       : onIsEnabledChanged, isEnabled: false
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  7650  7650 D AndroidRuntime: Shutting down VM
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 I A       : onOpaVisibilityChanged: false
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.081  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 I A       : Setting session to type: NO_SESSION
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2309 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:47.082  1649  2327 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-15 02:30:47.082  1649  2327 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-15 02:30:47.083  1649  2327 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-15 02:30:47.084  1649  5139 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:47.084  1649  5139 I A       : [Memory] eligibility: StashEligibility{6}
+12-15 02:30:47.084  1649  2309 I A       : onDisabled. Registered: false
+12-15 02:30:47.085  1649  2327 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-15 02:30:47.086  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:47.086  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:47.086  1649  2327 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-15 02:30:47.086  1649  2309 I A       : Initialize
+12-15 02:30:47.086  1649  2327 I NgaEntryPointEventSendr: setupConnection
+12-15 02:30:47.088  1671  1671 I A       : Creating pss binder().
+12-15 02:30:47.089  1649  2327 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-15 02:30:47.089  1649  2327 I NgaEntryPointEventSendr: onServiceConnected
+12-15 02:30:47.089  1671  4880 I A       : Calling beginBinderSession().
+12-15 02:30:47.089  1671  4880 I A       : beginBinderSession(): calling binder
+12-15 02:30:47.089  1649  2327 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-15 02:30:47.091   517  2303 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-15 02:30:47.092  1649  2327 I A       : Successfully initialized all components
+12-15 02:30:47.098  1671  2821 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-15 02:30:47.098  1649  2327 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-15 02:30:47.099  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:47.100  1671  4065 I PBSessionCacheImpl: Deleted sessionId[7350933021639105] from persistence.
+12-15 02:30:47.100  1649  1649 V ClearcutMetricXmitter: Transmission is done.
+12-15 02:30:47.867   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:47.880  3710  3887 D EGL_emulation: app_time_stats: avg=501.03ms min=495.03ms max=507.04ms count=2
+12-15 02:30:47.982  7668  7668 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 02:30:47.985  7668  7668 I AndroidRuntime: Using default boot image
+12-15 02:30:47.985  7668  7668 I AndroidRuntime: Leaving lock profiling enabled
+12-15 02:30:47.986  7668  7668 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 02:30:47.987  7668  7668 I app_process: Using CollectorTypeCC GC.
+12-15 02:30:48.029  7668  7668 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-15 02:30:48.036  7668  7668 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 02:30:48.036  7668  7668 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-15 02:30:48.040  7668  7668 W app_process: Unexpected CPU variant for x86: x86_64.
+12-15 02:30:48.040  7668  7668 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 02:30:48.041  7668  7668 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-15 02:30:48.042  7668  7668 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-15 02:30:48.051  7668  7668 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-15 02:30:48.051  7668  7668 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-15 02:30:48.051  7668  7668 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-15 02:30:48.052  7668  7668 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 02:30:48.055  7668  7668 D UiAutomationConnection: Created on user UserHandle{0}
+12-15 02:30:48.055  7668  7668 I UiAutomation: Initialized for user 0 on display 0
+12-15 02:30:48.055  7668  7668 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-15 02:30:48.049  7668  7668 W main    : type=1400 audit(0.0:193): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:48.056   517  2303 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-15 02:30:48.056   517  2303 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-15 02:30:48.058   517  2303 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:48.062   517   517 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-15 02:30:48.064   517   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:48.064  7668  7682 V UiAutomation: Init UiAutomation@a4ba887[id=49, displayId=0, flags=0]
+12-15 02:30:48.049  7668  7668 W main    : type=1400 audit(0.0:194): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:48.049  7668  7668 W main    : type=1400 audit(0.0:195): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:48.069  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:48.069  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:48.069  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:48.069  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:48.069  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:48.069  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:48.069  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:48.070  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:48.070  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:48.070  1671  2233 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 02:30:48.070  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:48.070  1671  2233 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-15 02:30:48.070  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:48.070   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:48.070   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:48.071  1649  6190 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:48.071  1649  6190 I A       : [Memory] eligibility: StashEligibility{4}
+12-15 02:30:48.071  1649  2327 I A       : Unsubscribed to apa or classic variant change.
+12-15 02:30:48.868   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:49.073  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8a0e5; boundsInParent: Rect(0, 0 - 664, 628); boundsInScreen: Rect(28, 677 - 692, 617); boundsInWindow: Rect(28, 677 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.074  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ca30; boundsInParent: Rect(0, 0 - 664, 108); boundsInScreen: Rect(28, 1305 - 692, 617); boundsInWindow: Rect(28, 1305 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.074  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9be31; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(65, 748 - 97, 754); boundsInWindow: Rect(65, 748 - 97, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.074  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9cd35; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(204, 748 - 236, 754); boundsInWindow: Rect(204, 748 - 236, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.074  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9dc39; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(343, 748 - 375, 754); boundsInWindow: Rect(343, 748 - 375, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.075  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9eb3d; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(482, 748 - 514, 754); boundsInWindow: Rect(482, 748 - 514, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.076  7668  7668 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fa41; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(622, 748 - 654, 754); boundsInWindow: Rect(622, 748 - 654, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:49.077  7668  7668 W AccessibilityNodeInfoDumper: Fetch time: 5ms
+12-15 02:30:49.077   517   533 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:49.077   517   533 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-15 02:30:49.078  7668  7668 D AndroidRuntime: Shutting down VM
+12-15 02:30:49.078  1637  3620 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:49.079  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:49.081  1671  2191 I A       : NGA enabled in interactor.
+12-15 02:30:49.081  1671  2191 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-15 02:30:49.081  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:49.081  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:49.081   517   517 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-15 02:30:49.082  1649  6920 I A       : Initializing all components
+12-15 02:30:49.082  1649  6920 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:49.082  1649  6920 I A       : [Memory] eligibility: StashEligibility{6}
+12-15 02:30:49.082  1649  2327 I A       : onIsEnabledChanged, isEnabled: false
+12-15 02:30:49.082  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.082  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.082  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 I A       : onOpaVisibilityChanged: false
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 I A       : Setting session to type: NO_SESSION
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:49.083  1649  2327 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:49.083  1649  2327 I A       : onDisabled. Registered: false
+12-15 02:30:49.084  1649  2309 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-15 02:30:49.084  1649  2309 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-15 02:30:49.084  1649  2309 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-15 02:30:49.085  1649  2309 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-15 02:30:49.086  1649  2309 I NgaEntryPointEventSendr: setupConnection
+12-15 02:30:49.090  1649  2309 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-15 02:30:49.090  1649  2309 I A       : on opa visibility changed false
+12-15 02:30:49.090  1649  2309 I A       : on opa visibility changed false
+12-15 02:30:49.090  1649  2309 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-15 02:30:49.091  1671  1671 I A       : Creating pss binder().
+12-15 02:30:49.091  1671  1671 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-15 02:30:49.092  1649  2327 I A       : Initialize
+12-15 02:30:49.097  1649  2309 I NgaEntryPointEventSendr: onServiceConnected
+12-15 02:30:49.098  1671  4880 I A       : Calling beginBinderSession().
+12-15 02:30:49.098  1671  4880 I A       : beginBinderSession(): calling binder
+12-15 02:30:49.098  1671  6466 I NetworkRecognitionRnr: Using pair HTTP connection
+12-15 02:30:49.098  1671  4065 W LocationOracle: getBestLocation(): no location is available
+12-15 02:30:49.099  1671  4138 I A       : [Upload] Connected
+12-15 02:30:49.099  1649  2309 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-15 02:30:49.102  1671  2232 W LocationOracle: No location returned by GMS core getLastLocation()
+12-15 02:30:49.103  1649  2309 I A       : Successfully initialized all components
+12-15 02:30:49.103   517  1892 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-15 02:30:49.107  1671  4138 I NetworkRecognitionRnr: Using pair HTTP connection
+12-15 02:30:49.108  1671  4065 I A       : [Upload] Connected
+12-15 02:30:49.108  1649  2327 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-15 02:30:49.108  1671  1671 E A       : onError
+12-15 02:30:49.108  1671  1671 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-15 02:30:49.108  1671  1671 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-15 02:30:49.108  1671  1671 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-15 02:30:49.108  1671  1671 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-15 02:30:49.108  1671  1671 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-15 02:30:49.108  1671  1671 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-15 02:30:49.108  1671  1671 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-15 02:30:49.108  1671  1671 E A       : 	... 15 more
+12-15 02:30:49.108  1671  1671 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-15 02:30:49.108  1671  1671 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-15 02:30:49.108  1671  1671 E A       : 	... 12 more
+12-15 02:30:49.109  1671  1671 W A       : Failed to sync device settings.
+12-15 02:30:49.110  1671  1671 I A       : Retrying to sync device settings.
+12-15 02:30:49.112  1671  2821 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-15 02:30:49.113  1671  4138 I PBSessionCacheImpl: Deleted sessionId[7350933021639110] from persistence.
+12-15 02:30:49.114   517  2740 W JobScheduler: Job didn't exist in JobStore: e15d137 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-15 02:30:49.115  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:49.115  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:49.116  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:49.116  5552  7128 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService started execution. cause:4 exec_start_elapsed_seconds: 297 [CONTEXT service_id=218 ]
+12-15 02:30:49.117  5670  5723 I TelephonySpamChimeraSer: Running Telephony Spam Chimera Service [CONTEXT service_id=150 ]
+12-15 02:30:49.117  5670  5723 I TelephonySpamChimeraSer: Cleaning SIP Header local table of old entries [CONTEXT service_id=150 ]
+12-15 02:30:49.125  5670  5723 I SpamListSync: Call spam module disabled. Skipping cleaning cache sip header table. [CONTEXT service_id=150 ]
+12-15 02:30:49.126  5670  5723 I TelephonySpamChimeraSer: Syncing Call Spam List [CONTEXT service_id=150 ]
+12-15 02:30:49.126  5670  5723 I SpamListSync: SpamListSyncChimeraService.syncSpamList called with tag: telephonyspam.SpamListSyncOneOffTask, extras: Bundle[{SpamList Type=0, Action=1.0}] [CONTEXT service_id=150 ]
+12-15 02:30:49.127  5670  5723 I SpamListSync: Call spam module disabled. Skipping spam list syncing. [CONTEXT service_id=150 ]
+12-15 02:30:49.133  5552  7666 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.telephonyspam.sync.SpamListSyncTaskService finished executing. cause:4 result: 1 elapsed_millis: 34 uptime_millis: 34 exec_start_elapsed_seconds: 297 [CONTEXT service_id=218 ]
+12-15 02:30:49.400  3710  3887 D EGL_emulation: app_time_stats: avg=506.53ms min=497.89ms max=522.06ms count=3
+12-15 02:30:49.782   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:49.870   828   828 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-15 02:30:49.967  7688  7688 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-15 02:30:49.967  7688  7688 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-15 02:30:49.977   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-15 02:30:49.977  7688  7689 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-15 02:30:50.167     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-15 02:30:50.111  7690  7690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-15 02:30:50.114  7690  7690 I AndroidRuntime: Using default boot image
+12-15 02:30:50.114  7690  7690 I AndroidRuntime: Leaving lock profiling enabled
+12-15 02:30:50.116  7690  7690 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 02:30:50.116  7690  7690 I app_process: Using CollectorTypeCC GC.
+12-15 02:30:50.159  7690  7690 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-15 02:30:50.166  7690  7690 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 02:30:50.166  7690  7690 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-15 02:30:50.169  7690  7690 W app_process: Unexpected CPU variant for x86: x86_64.
+12-15 02:30:50.169  7690  7690 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-15 02:30:50.170  7690  7690 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-15 02:30:50.171  7690  7690 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-15 02:30:50.180  7690  7690 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-15 02:30:50.180  7690  7690 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-15 02:30:50.181  7690  7690 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-15 02:30:50.182  7690  7690 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 02:30:50.184  7690  7690 D UiAutomationConnection: Created on user UserHandle{0}
+12-15 02:30:50.184  7690  7690 I UiAutomation: Initialized for user 0 on display 0
+12-15 02:30:50.184  7690  7690 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-15 02:30:50.177  7690  7690 W main    : type=1400 audit(0.0:196): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:50.186   517  2298 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-15 02:30:50.186   517  2298 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-15 02:30:50.187   517  2298 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:50.189  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:50.177  7690  7690 W main    : type=1400 audit(0.0:197): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:50.189  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:50.189  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:50.189  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:50.189  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:50.190  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:50.190  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:50.190  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:50.190  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:50.190  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:50.191  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:50.192   517   517 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-15 02:30:50.193   517  2303 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:50.177  7690  7690 W main    : type=1400 audit(0.0:198): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-15 02:30:50.194   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:50.197  7690  7704 V UiAutomation: Init UiAutomation@bc4dea6[id=50, displayId=0, flags=0]
+12-15 02:30:50.197  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:50.198  1671  2183 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 02:30:50.198  1671  2183 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-15 02:30:50.199  1649  6920 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:50.199  1649  6920 I A       : [Memory] eligibility: StashEligibility{4}
+12-15 02:30:50.200  1649  2327 I A       : Unsubscribed to apa or classic variant change.
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:50.201  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:50.202  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:50.202  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:50.202   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:50.895  3710  3887 D EGL_emulation: app_time_stats: avg=498.29ms min=495.97ms max=500.14ms count=3
+12-15 02:30:51.200  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8a0eb; boundsInParent: Rect(0, 0 - 664, 628); boundsInScreen: Rect(28, 677 - 692, 617); boundsInWindow: Rect(28, 677 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.200  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8ca36; boundsInParent: Rect(0, 0 - 664, 108); boundsInScreen: Rect(28, 1305 - 692, 617); boundsInWindow: Rect(28, 1305 - 692, 617); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.200  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9be37; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(65, 748 - 97, 754); boundsInWindow: Rect(65, 748 - 97, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.200  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9cd3b; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(204, 748 - 236, 754); boundsInWindow: Rect(204, 748 - 236, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.200  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9dc3f; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(343, 748 - 375, 754); boundsInWindow: Rect(343, 748 - 375, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.202  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9eb43; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(482, 748 - 514, 754); boundsInWindow: Rect(482, 748 - 514, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.203  7690  7690 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fa47; boundsInParent: Rect(0, 0 - 32, 6); boundsInScreen: Rect(622, 748 - 654, 754); boundsInWindow: Rect(622, 748 - 654, 754); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 02:30:51.203  7690  7690 W AccessibilityNodeInfoDumper: Fetch time: 6ms
+12-15 02:30:51.204   517  2298 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-15 02:30:51.204  1637  2505 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Predicting[0]: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: EchoTargets: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Filtered by AiAi flag check: 
+12-15 02:30:51.205  1637  2230 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-15 02:30:51.206  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 02:30:51.206  1637  2230 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 02:30:51.206   828   828 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 02:30:51.206   517  2298 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-15 02:30:51.207  7690  7690 D AndroidRuntime: Shutting down VM
+12-15 02:30:51.208   517   517 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-15 02:30:51.212  1671  2232 I A       : NGA enabled in interactor.
+12-15 02:30:51.212  1671  2232 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-15 02:30:51.214  1649  1739 I A       : Initializing all components
+12-15 02:30:51.214  1649  1739 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-15 02:30:51.214  1649  1739 I A       : [Memory] eligibility: StashEligibility{6}
+12-15 02:30:51.214  1649  2327 I A       : onIsEnabledChanged, isEnabled: false
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 I A       : onOpaVisibilityChanged: false
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 I A       : Setting session to type: NO_SESSION
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 02:30:51.214  1649  2327 I A       : onDisabled. Registered: false
+12-15 02:30:51.215  1649  2309 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-15 02:30:51.215  1649  2327 I NgaEntryPointEventSendr: setupConnection
+12-15 02:30:51.216  1649  2309 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-15 02:30:51.216  1649  2309 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-15 02:30:51.216  1649  2309 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-15 02:30:51.216   517  2782 D OomAdjuster: Not killing cached processes
+12-15 02:30:51.217  1671  1671 I A       : Creating pss binder().
+12-15 02:30:51.217  1649  2327 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-15 02:30:51.218  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:51.218  1649  2327 I A       : on opa visibility changed false
+12-15 02:30:51.218  1649  2327 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-15 02:30:51.218  1649  2309 I A       : Initialize
+12-15 02:30:51.221  1649  2327 I NgaEntryPointEventSendr: onServiceConnected
+12-15 02:30:51.221  1671  1837 I A       : Calling beginBinderSession().
+12-15 02:30:51.221  1671  1837 I A       : beginBinderSession(): calling binder
+12-15 02:30:51.222  1649  2309 I A       : Successfully initialized all components
+12-15 02:30:51.223  1649  2327 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-15 02:30:51.224   517  2303 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-15 02:30:51.228  1671  2821 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-15 02:30:51.229  1671  2821 W SearchServiceCore: Abort, client detached.
+12-15 02:30:51.230  1671  4138 I PBSessionCacheImpl: Deleted sessionId[7350933021639113] from persistence.
+12-15 02:30:51.231  1649  2309 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)

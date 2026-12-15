@@ -1,0 +1,161 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE A: sign in as admin and pass the phone gate #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == cx-00-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 2 seats | Guests going tomorrow | 0 seats | Still to collect | 3 bookings  ·  155 EUR | Tiran Island boat trip ×2 | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-00-admin-home
+shot cx-00-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 2 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @211,743 || [-T] 3 bookings  ·  155 EUR  @511,743 || [-T] Tiran Island boat trip ×2  @360,824 || [-T] Historical & city tours  @360,932 || [C]   @360,1054 || [-T] 25 EUR  @597,1049 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE B: bookings list #####
+ == cx-01-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-01-all-bookings
+shot cx-01-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+===== cancelling JJ3BXZ =====
+tap 'Search name or code' at [360 312]
+tap field 0 at [360 312]
+ == cx-JJ3BXZ-list
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-JJ3BXZ-list
+shot cx-JJ3BXZ-list
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'JJ3BXZ' at [360 312]
+ == cx-JJ3BXZ-detail
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-JJ3BXZ-detail
+shot cx-JJ3BXZ-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ == cx-JJ3BXZ-detail-scrolled
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-JJ3BXZ-detail-scrolled
+shot cx-JJ3BXZ-detail-scrolled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+MISS tap_row 'Cancel booking' (click)
+ MISS Cancel booking
+ == cx-JJ3BXZ-after-cancel-tap
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-JJ3BXZ-after-cancel-tap
+shot cx-JJ3BXZ-after-cancel-tap
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ---- cancel log for JJ3BXZ ----
+ == cx-JJ3BXZ-final
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ ft ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-JJ3BXZ-final
+shot cx-JJ3BXZ-final
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ ft ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+MISS tap_row 'Close' (click)
+===== cancelling SJA539 =====
+MISS text among: Search name or code
+tap field 0 at [360 312]
+ == cx-SJA539-list
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-SJA539-list
+shot cx-SJA539-list
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'SJA539' at [360 312]
+ == cx-SJA539-detail
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-SJA539-detail
+shot cx-SJA539-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ == cx-SJA539-detail-scrolled
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-SJA539-detail-scrolled
+shot cx-SJA539-detail-scrolled
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+MISS tap_row 'Cancel booking' (click)
+ MISS Cancel booking
+ == cx-SJA539-after-cancel-tap
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-SJA539-after-cancel-tap
+shot cx-SJA539-after-cancel-tap
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ---- cancel log for SJA539 ----
+12-15 02:32:19.161  5670  8373 I NearbyFastPair: TSS cancel footprints recon sync [CONTEXT service_id=265 ]
+12-15 02:32:19.161  5670  8373 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_RECON_SYNC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-15 02:32:19.198  5670  8288 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-15 02:32:19.199  5670  8288 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-15 02:32:19.200  5670  8288 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-15 02:32:19.425  5670  5740 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-15 02:32:19.427  5670  8370 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-15 02:32:19.433  5670  8370 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-15 02:32:19.434  5670  8370 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-15 02:32:19.499  5670  8368 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-15 02:32:19.500  5670  8368 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-15 02:32:19.500  5670  8368 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+ == cx-SJA539-final
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft ft | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-SJA539-final
+shot cx-SJA539-final
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft ft  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+MISS tap_row 'Close' (click)
+##### STAGE C: the bookings list and the home counters afterwards #####
+ == cx-02-all-after
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft ft  | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-02-all-after
+shot cx-02-all-after
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft ft   @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+tap 'Cancelled' at [537 406]
+ == cx-03-cancelled-filter
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft ft  | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-03-cancelled-filter
+shot cx-03-cancelled-filter
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft ft   @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ == cx-04-home-after
+ ON SCREEN: Joe Sharm Travel | All bookings | SJA539 ft ft  | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml cx-04-home-after
+shot cx-04-home-after
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] SJA539 ft ft   @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,584 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+no crash
+--- done ---
+total 3148
+-rw-r--r-- 1 runner runner 194939 Dec 15 02:29 cx-00-admin-home.png
+-rw-r--r-- 1 runner runner  18555 Dec 15 02:29 cx-00-admin-home.xml
+-rw-r--r-- 1 runner runner  97465 Dec 15 02:29 cx-01-all-bookings.png
+-rw-r--r-- 1 runner runner  16285 Dec 15 02:29 cx-01-all-bookings.xml
+-rw-r--r-- 1 runner runner 104554 Dec 15 02:32 cx-02-all-after.png
+-rw-r--r-- 1 runner runner  13123 Dec 15 02:32 cx-02-all-after.xml
+-rw-r--r-- 1 runner runner 102268 Dec 15 02:33 cx-03-cancelled-filter.png
+-rw-r--r-- 1 runner runner  13123 Dec 15 02:33 cx-03-cancelled-filter.xml
+-rw-r--r-- 1 runner runner 100422 Dec 15 02:33 cx-04-home-after.png
+-rw-r--r-- 1 runner runner  13123 Dec 15 02:33 cx-04-home-after.xml
+-rw-r--r-- 1 runner runner 101130 Dec 15 02:30 cx-JJ3BXZ-after-cancel-tap.png
+-rw-r--r-- 1 runner runner  13119 Dec 15 02:30 cx-JJ3BXZ-after-cancel-tap.xml
+-rw-r--r-- 1 runner runner 104499 Dec 15 02:30 cx-JJ3BXZ-detail-scrolled.png
+-rw-r--r-- 1 runner runner  13119 Dec 15 02:30 cx-JJ3BXZ-detail-scrolled.xml
+-rw-r--r-- 1 runner runner 103477 Dec 15 02:30 cx-JJ3BXZ-detail.png
+-rw-r--r-- 1 runner runner  13116 Dec 15 02:30 cx-JJ3BXZ-detail.xml
+-rw-r--r-- 1 runner runner 100868 Dec 15 02:31 cx-JJ3BXZ-final.png
+-rw-r--r-- 1 runner runner  13122 Dec 15 02:31 cx-JJ3BXZ-final.xml
+-rw-r--r-- 1 runner runner  96128 Dec 15 02:30 cx-JJ3BXZ-list.png
+-rw-r--r-- 1 runner runner  16271 Dec 15 02:30 cx-JJ3BXZ-list.xml
+-rw-r--r-- 1 runner runner 105095 Dec 15 02:32 cx-SJA539-after-cancel-tap.png
+-rw-r--r-- 1 runner runner  13119 Dec 15 02:32 cx-SJA539-after-cancel-tap.xml
+-rw-r--r-- 1 runner runner 105068 Dec 15 02:32 cx-SJA539-detail-scrolled.png
+-rw-r--r-- 1 runner runner  13119 Dec 15 02:32 cx-SJA539-detail-scrolled.xml
+-rw-r--r-- 1 runner runner 105438 Dec 15 02:31 cx-SJA539-detail.png
+-rw-r--r-- 1 runner runner  13116 Dec 15 02:31 cx-SJA539-detail.xml
+-rw-r--r-- 1 runner runner 105146 Dec 15 02:32 cx-SJA539-final.png
+-rw-r--r-- 1 runner runner  13122 Dec 15 02:32 cx-SJA539-final.xml
+-rw-r--r-- 1 runner runner  90925 Dec 15 02:31 cx-SJA539-list.png
+-rw-r--r-- 1 runner runner  16271 Dec 15 02:31 cx-SJA539-list.xml
+-rw-r--r-- 1 runner runner 123458 Dec 15 02:30 lc-cancel-JJ3BXZ.txt
+-rw-r--r-- 1 runner runner 366202 Dec 15 02:32 lc-cancel-SJA539.txt
+-rw-r--r-- 1 runner runner 833526 Dec 15 02:33 lc.txt
