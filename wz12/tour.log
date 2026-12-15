@@ -1,0 +1,229 @@
+Performing Streamed Install
+Success
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+##### STAGE 0: version check #####
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+ VERSION MISMATCH not 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 453]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 453]
+ email still empty, typing in parts
+tap field 0 at [400 453]
+ email landed (parts)
+tap field 1 at [351 601]
+tap_row 'Sign in' (click) at [360 829]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### VERSION CHECK 1.24 #####
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+ VERSION OK 1.24
+ VERSIONCODE OK 25
+##### CASH TEST ON RS8K5V ONLY #####
+tap 'Search name or code' at [360 273]
+tap field 0 at [360 273]
+ == q-01-search
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml q-01-search
+shot q-01-search
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ a booking row is visible after the search
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q-02-detail
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+saved xml q-02-detail
+shot q-02-detail
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] RS8K5V  @100,214 || [-T] Booked  @242,214 || [-T] Cash on the day  @434,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [CT] Add to calendar  @360,749 || [-T] Tourist  @360,871 || [-T] Name  @99,960 || [-T] zezofawzi1+zzbook  @399,960 || [-T] Booked on  @130,1029 || [-T] 2026-12-15 10:54  @430,1029 || [-T] Payment  @360,1124 || [-T] Payment status  @161,1213 || [-T] Cash on the day  @461,1213 || [-T] Booking total  @147,1266 || [-T] 50 EUR  @447,1266
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+ ---- DETAIL TEXTS ----
+ DTXT: Tiran Island boat trip
+ DTXT: RS8K5V
+ DTXT: Booked
+ DTXT: Cash on the day
+ DTXT: Trip
+ DTXT: Date and time
+ DTXT: Tue, 15 Dec · 8:30 AM
+ DTXT: Number of seats
+ DTXT: 1
+ DTXT: Pickup point
+ DTXT: Test Instinct
+ DTXT: Directions
+ DTXT: Add to calendar
+ DTXT: Tourist
+ DTXT: Name
+ DTXT: zezofawzi1+zzbook
+ DTXT: Booked on
+ DTXT: 2026-12-15 10:54
+ DTXT: Payment
+ DTXT: Payment status
+ DTXT: Booking total
+ DTXT: 50 EUR
+ == q-03-detail-scrolled
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml q-03-detail-scrolled
+shot q-03-detail-scrolled
+ NODES: [CT] Add to calendar  @360,58 || [-T] Tourist  @360,133 || [-T] Name  @99,222 || [-T] zezofawzi1+zzbook  @399,222 || [-T] Booked on  @130,291 || [-T] 2026-12-15 10:54  @430,291 || [-T] Payment  @360,386 || [-T] Payment status  @161,475 || [-T] Cash on the day  @461,475 || [-T] Booking total  @147,544 || [-T] 50 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 50 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+tap_row 'Collect cash' (click) at [360 833]
+ == q-04-collect-sheet
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q-04-collect-sheet
+shot q-04-collect-sheet
+ NODES: [-T] Tiran Island boat trip  @360,177 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,257 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,322 || [-T] Booking total  @306,441 || [-T] 50 EUR  @594,442 || [-T] Paid so far  @315,521 || [-T] 0 EUR  @603,522 || [-T] Remaining  @306,601 || [-T] 50 EUR  @594,602 || [CT] Move to another date  @360,741 || [CT] 50  @360,874 || [-T] Take the cash, then confirm here.  @360,963 || [CT] Cancel  @194,1108 || [CT] Confirm cash received  @477,1109
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- SHEET TEXTS ----
+ STXT: Tiran Island boat trip
+ STXT: zezofawzi1+zzbook  ·  1 seat
+ STXT: Tue, 15 Dec · 8:30 AM  ·  RS8K5V
+ STXT: Booking total
+ STXT: 50 EUR
+ STXT: Paid so far
+ STXT: 0 EUR
+ STXT: Remaining
+ STXT: Move to another date
+ STXT: 50
+ STXT: Take the cash, then confirm here.
+ STXT: Cancel
+ STXT: Confirm cash received
+tap field 0 at [360 874]
+ == q-05-sheet-cleared
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Amount received | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q-05-sheet-cleared
+shot q-05-sheet-cleared
+ NODES: [-T] Tiran Island boat trip  @360,112 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,192 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,257 || [-T] Booking total  @306,376 || [-T] 50 EUR  @594,377 || [-T] Paid so far  @315,456 || [-T] 0 EUR  @603,457 || [-T] Remaining  @306,536 || [-T] 50 EUR  @594,537 || [CT] Move to another date  @360,676 || [CT] Amount received  @360,809 || [-T] Take the cash, then confirm here.  @360,898 || [CT] Cancel  @194,1043 || [CT] Confirm cash received  @477,1044
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Amount received | Take the cash, then confirm here. | Cancel | Confirm cash received
+ == q-06-amount-5
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q-06-amount-5
+shot q-06-amount-5
+ NODES: [-T] Tiran Island boat trip  @360,112 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,192 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,257 || [-T] Booking total  @306,376 || [-T] 50 EUR  @594,377 || [-T] Paid so far  @315,456 || [-T] 0 EUR  @603,457 || [-T] Remaining  @306,536 || [-T] 50 EUR  @594,537 || [CT] Move to another date  @360,676 || [CT] 5  @360,809 || [-T] Take the cash, then confirm here.  @360,898 || [CT] Cancel  @194,1043 || [CT] Confirm cash received  @477,1044
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- SHEET AFTER TYPING 5 ----
+ A5TXT: Tiran Island boat trip
+ A5TXT: zezofawzi1+zzbook  ·  1 seat
+ A5TXT: Tue, 15 Dec · 8:30 AM  ·  RS8K5V
+ A5TXT: Booking total
+ A5TXT: 50 EUR
+ A5TXT: Paid so far
+ A5TXT: 0 EUR
+ A5TXT: Remaining
+ A5TXT: Move to another date
+ A5TXT: 5
+ A5TXT: Take the cash, then confirm here.
+ A5TXT: Cancel
+ A5TXT: Confirm cash received
+tap_row 'Confirm cash received' (click) at [477 1044]
+ tapped Confirm cash received
+ == q-07-after-confirm
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 56 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q-07-after-confirm
+shot q-07-after-confirm
+ NODES: [-T] Tiran Island boat trip  @360,112 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,192 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,257 || [-T] Booking total  @306,376 || [-T] 50 EUR  @594,377 || [-T] Paid so far  @315,456 || [-T] 0 EUR  @603,457 || [-T] Remaining  @306,536 || [-T] 50 EUR  @594,537 || [CT] Move to another date  @360,676 || [CT] 56  @360,809 || [-T] Take the cash, then confirm here.  @360,898 || [CT] Cancel  @194,1043 || [CT] Confirm cash received  @477,1044
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 56 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- AFTER CONFIRM TEXTS ----
+ ACTXT: Tiran Island boat trip
+ ACTXT: zezofawzi1+zzbook  ·  1 seat
+ ACTXT: Tue, 15 Dec · 8:30 AM  ·  RS8K5V
+ ACTXT: Booking total
+ ACTXT: 50 EUR
+ ACTXT: Paid so far
+ ACTXT: 0 EUR
+ ACTXT: Remaining
+ ACTXT: Move to another date
+ ACTXT: 56
+ ACTXT: Take the cash, then confirm here.
+ ACTXT: Cancel
+ ACTXT: Confirm cash received
+ ERROR SCAN:
+##### REOPEN THE CARD FROM THE LIST #####
+MISS tap_row 'Close' (click)
+MISS text among: Search name or code
+tap field 0 at [360 809]
+ == q-08-list-again
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml q-08-list-again
+shot q-08-list-again
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q-09-detail-reopened
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+saved xml q-09-detail-reopened
+shot q-09-detail-reopened
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] RS8K5V  @100,214 || [-T] Booked  @242,214 || [-T] Cash on the day  @434,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [CT] Add to calendar  @360,749 || [-T] Tourist  @360,871 || [-T] Name  @99,960 || [-T] zezofawzi1+zzbook  @399,960 || [-T] Booked on  @130,1029 || [-T] 2026-12-15 10:54  @430,1029 || [-T] Payment  @360,1124 || [-T] Payment status  @161,1213 || [-T] Cash on the day  @461,1213 || [-T] Booking total  @147,1266 || [-T] 50 EUR  @447,1266
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+ ---- REOPENED TEXTS ----
+ RTXT: Tiran Island boat trip
+ RTXT: RS8K5V
+ RTXT: Booked
+ RTXT: Cash on the day
+ RTXT: Trip
+ RTXT: Date and time
+ RTXT: Tue, 15 Dec · 8:30 AM
+ RTXT: Number of seats
+ RTXT: 1
+ RTXT: Pickup point
+ RTXT: Test Instinct
+ RTXT: Directions
+ RTXT: Add to calendar
+ RTXT: Tourist
+ RTXT: Name
+ RTXT: zezofawzi1+zzbook
+ RTXT: Booked on
+ RTXT: 2026-12-15 10:54
+ RTXT: Payment
+ RTXT: Payment status
+ RTXT: Booking total
+ RTXT: 50 EUR
+ == q-10-detail-reopened-2
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml q-10-detail-reopened-2
+shot q-10-detail-reopened-2
+ NODES: [CT] Add to calendar  @360,58 || [-T] Tourist  @360,133 || [-T] Name  @99,222 || [-T] zezofawzi1+zzbook  @399,222 || [-T] Booked on  @130,291 || [-T] 2026-12-15 10:54  @430,291 || [-T] Payment  @360,386 || [-T] Payment status  @161,475 || [-T] Cash on the day  @461,475 || [-T] Booking total  @147,544 || [-T] 50 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 50 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+ RTXT2: Add to calendar
+ RTXT2: Tourist
+ RTXT2: Name
+ RTXT2: zezofawzi1+zzbook
+ RTXT2: Booked on
+ RTXT2: 2026-12-15 10:54
+ RTXT2: Payment
+ RTXT2: Payment status
+ RTXT2: Cash on the day
+ RTXT2: Booking total
+ RTXT2: 50 EUR
+ RTXT2: Paid so far
+ RTXT2: 0 EUR
+ RTXT2: Remaining
+ RTXT2: Collect cash
+ RTXT2: Edit pickup point
+ RTXT2: Cancel booking
+ RTXT2: Close
+no crash
+--- done ---
+total 9836
+-rw-r--r-- 1 runner runner 9033238 Dec 15 13:43 lc.txt
+-rw-r--r-- 1 runner runner   94836 Dec 15 13:39 q-01-search.png
+-rw-r--r-- 1 runner runner   16944 Dec 15 13:39 q-01-search.xml
+-rw-r--r-- 1 runner runner   92034 Dec 15 13:39 q-02-detail.png
+-rw-r--r-- 1 runner runner   13576 Dec 15 13:39 q-02-detail.xml
+-rw-r--r-- 1 runner runner   81536 Dec 15 13:40 q-03-detail-scrolled.png
+-rw-r--r-- 1 runner runner   11839 Dec 15 13:40 q-03-detail-scrolled.xml
+-rw-r--r-- 1 runner runner   75563 Dec 15 13:40 q-04-collect-sheet.png
+-rw-r--r-- 1 runner runner    8233 Dec 15 13:40 q-04-collect-sheet.xml
+-rw-r--r-- 1 runner runner   87614 Dec 15 13:40 q-05-sheet-cleared.png
+-rw-r--r-- 1 runner runner    8241 Dec 15 13:40 q-05-sheet-cleared.xml
+-rw-r--r-- 1 runner runner   83548 Dec 15 13:41 q-06-amount-5.png
+-rw-r--r-- 1 runner runner    8227 Dec 15 13:41 q-06-amount-5.xml
+-rw-r--r-- 1 runner runner   84276 Dec 15 13:41 q-07-after-confirm.png
+-rw-r--r-- 1 runner runner    8228 Dec 15 13:41 q-07-after-confirm.xml
+-rw-r--r-- 1 runner runner   94498 Dec 15 13:42 q-08-list-again.png
+-rw-r--r-- 1 runner runner   16944 Dec 15 13:42 q-08-list-again.xml
+-rw-r--r-- 1 runner runner   91628 Dec 15 13:42 q-09-detail-reopened.png
+-rw-r--r-- 1 runner runner   13576 Dec 15 13:42 q-09-detail-reopened.xml
+-rw-r--r-- 1 runner runner   81654 Dec 15 13:43 q-10-detail-reopened-2.png
+-rw-r--r-- 1 runner runner   11839 Dec 15 13:43 q-10-detail-reopened-2.xml
