@@ -1,0 +1,58 @@
+name: Cancel test bookings
+
+# One-off maintenance: mark test bookings cancelled as the admin account, through the app's own
+# Firestore rules (no console session, no service account key). Nothing else is touched.
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: Space separated booking codes to cancel
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Sign in as admin and cancel the codes
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          KEY: AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
+          CODES: ${{ inputs.codes }}
+        run: |
+          set -eu
+          if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
+          base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
+          auth=$(curl -sS -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
+          token=$(echo "$auth" | jq -r '.idToken // empty')
+          uid=$(echo "$auth" | jq -r '.localId // empty')
+          if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
+          echo "signed in as $uid"
+          for code in $CODES; do
+            body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
+            rows=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" \
+              -H 'Content-Type: application/json' -d "$body")
+            name=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.name][0] // empty')
+            status=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.fields.status.stringValue][0] // empty')
+            if [ -z "$name" ]; then echo "$code: no booking document found"; continue; fi
+            echo "$code: $name (status=$status)"
+            if [ "$status" = "cancelled" ]; then echo "$code: already cancelled"; continue; fi
+            now=$(date +%s%3N)
+            patch=$(jq -nc --arg u "$uid" --arg t "$now" '{fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$u},cancelledAt:{integerValue:$t}}}')
+            out=$(curl -sS -X PATCH "$name?updateMask.fieldPaths=status&updateMask.fieldPaths=cancelledBy&updateMask.fieldPaths=cancelledAt&key=$KEY" \
+              -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$patch")
+            echo "$code: $(echo "$out" | jq -r '.fields.status.stringValue // .error.message // "no response"')"
+          done
+          echo "-- final state"
+          for code in $CODES; do
+            body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
+            curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" \
+              -H 'Content-Type: application/json' -d "$body" \
+              | jq -r --arg c "$code" '[.[] | select(.document) | "\($c) -> \(.document.fields.status.stringValue) by \(.document.fields.cancelledBy.stringValue // "-")"][0] // "\($c) -> missing"'
+          done
