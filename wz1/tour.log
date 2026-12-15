@@ -1,0 +1,27 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Continue as guest' at [360 1138]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: favourites #####
+tap 'Favourites' at [132 545]
+ == z-00-favourites
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml z-00-favourites
+shot z-00-favourites
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [CT] Password  @351,592 || [CT] Show  @603,591 || [CT] Forgot password?  @360,696 || [CT] Sign in  @360,817 || [CT] G   Continue with Google  @360,951 || [-T] New here?   @306,1065 || [CT] Sign Up  @432,1065 || [CT] Continue as guest  @360,1148
+##### STAGE B: terms #####
+MISS text among: Terms
+ MISS Terms
+no crash
+--- done ---
+total 7368
+-rw-r--r-- 1 runner runner 7451352 Dec 15 10:53 lc.txt
+-rw-r--r-- 1 runner runner   76235 Dec 15 10:53 z-00-favourites.png
+-rw-r--r-- 1 runner runner   10475 Dec 15 10:53 z-00-favourites.xml
