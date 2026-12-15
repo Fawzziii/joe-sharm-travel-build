@@ -1,0 +1,88 @@
+name: release 1.31 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-132.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.31 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDdlZmNhNzA4Li44ZmIxOTRjZCAxMDA2NDQKLS0tIGEvYXBwL2J1aWxkLmdyYWRsZQorKysgYi9hcHAvYnVpbGQuZ3JhZGxlCkBAIC02LDggKzYsOCBAQCBhbmRyb2lkIHsKICAgICBhcHBsaWNhdGlvbklkICdjb20uam9lc2hhcm10cmF2ZWwuYXBwJwogICAgIG1pblNkayAyNAogICAgIHRhcmdldFNkayAzNgotICAgIHZlcnNpb25Db2RlIDMyCi0gICAgdmVyc2lvbk5hbWUgJzEuMzAnCisgICAgdmVyc2lvbkNvZGUgMzMKKyAgICB2ZXJzaW9uTmFtZSAnMS4zMScKICAgICAvLyAzMi1iaXQgeDg2IGlzIGVtdWxhdG9yLW9ubHkgYW5kIGRlYWQgb24gcGhvbmVzOiBkcm9wcGluZyBpdCB0YWtlcyB0aGUgQVBLIGZyb20gfjY5IE1CIHRvIH41MCBNQi4KICAgICAvLyBFdmVyeSByZWFsIHBob25lIGlzIGFybTY0LXY4YSAob3IgdGhlIG9sZGVyIGFybWVhYmktdjdhKSwgYW5kIHRoZSB0ZXN0IGVtdWxhdG9yIGlzIHg4Nl82NC4KICAgICBuZGsgeyBhYmlGaWx0ZXJzICdhcm1lYWJpLXY3YScsICdhcm02NC12OGEnLCAneDg2XzY0JyB9CmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQppbmRleCAxNjYwZTk4Yi4uNzIwOGNlM2IgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlXaWRnZXRzLmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQpAQCAtODU0LDE0ICs4NTQsMTQgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgY29sLnNldFBhZGRpbmcoZHAoOCksIDAsIGRwKDIpLCAwKTsKICAgICAgICAgaW50IGdhID0gcnRsKCkgPyBHcmF2aXR5LlJJR0hUIDogR3Jhdml0eS5MRUZUOwogICAgICAgICBUZXh0VmlldyBubSA9IHR2KHQudGl0bGUobGkpLnRyaW0oKSwgMTUsIElOSywgdHJ1ZSk7Ci0gICAgICAgIG5tLnNldExpbmVTcGFjaW5nKDAsIDEuMWYpOworICAgICAgICBubS5zZXRMaW5lU3BhY2luZygwLCAxLjBmKTsKICAgICAgICAgbm0uc2V0TWF4TGluZXMoMik7IG5tLnNldEdyYXZpdHkoZ2EpOwogICAgICAgICBubS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CiAgICAgICAgIGNvbC5hZGRWaWV3KG5tLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgLTIpKTsKICAgICAgICAgVGV4dFZpZXcgdHkgPSB0dihUKHQuZHVyS2V5KSArICIgIFx1MDBiNyAgIiArIHNlYXRzTGVmdExpbmUodCksIDEyLCBNVVRFRCwgZmFsc2UpOwogICAgICAgICB0eS5zZXRHcmF2aXR5KGdhKTsgdHkuc2V0TWF4TGluZXMoMSk7CiAgICAgICAgIHR5LnNldEVsbGlwc2l6ZShhbmRyb2lkLnRleHQuVGV4dFV0aWxzLlRydW5jYXRlQXQuRU5EKTsKLSAgICAgICAgY29sLmFkZFZpZXcodHksIGxwKDMpKTsKKyAgICAgICAgY29sLmFkZFZpZXcodHksIGxwKDIpKTsKICAgICAgICAgTGluZWFyTGF5b3V0IGxhc3QgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBsYXN0LnNldEdyYXZpdHkoR3Jhdml0eS5DRU5URVJfVkVSVElDQUwpOwogICAgICAgICBUZXh0VmlldyBwcmljZSA9IHR2KGNhcmRNb25leSh0LnByaWNlKSwgMTMsIE5BVlksIHRydWUpOwpAQCAtMTYwMiwyNCArMTYwMiwyMyBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogICAgICAgICBpbnQgdyA9IHJvd0NhcmRXKCk7CiAgICAgICAgIEZyYW1lTGF5b3V0IHBoID0gcGhvdG8odC5waG90b3MoKS5nZXQoMCksIDExMiwgMjAsIGZhbHNlKTsKICAgICAgICAgc2NyaW0ocGgsIDY0LCBmYWxzZSk7Ci0gICAgICAgIGMuYWRkVmlldyhwaCwgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXModywgZHAoMTEyKSkpOworICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIHBobCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKHcsIGRwKDExMikpOworICAgICAgICBwaGwuYm90dG9tTWFyZ2luID0gZHAoOCk7CisgICAgICAgIGMuYWRkVmlldyhwaCwgcGhsKTsKICAgICAgICAgaW50IGdhID0gcnRsKCkgPyBHcmF2aXR5LlJJR0hUIDogR3Jhdml0eS5MRUZUOwotICAgICAgICBjLnNldE1pbmltdW1IZWlnaHQoZHAoMTk2KSk7CiAgICAgICAgIFRleHRWaWV3IG5tID0gdHYodC50aXRsZShsaSkudHJpbSgpLCAxNSwgSU5LLCB0cnVlKTsKLSAgICAgICAgbm0uc2V0TGluZVNwYWNpbmcoMCwgMS4xZik7CisgICAgICAgIG5tLnNldExpbmVTcGFjaW5nKDAsIDEuMGYpOwogICAgICAgICBubS5zZXRHcmF2aXR5KGdhKTsKLSAgICAgICAgLy8gVHdvIGxpbmVzIGFyZSByZXNlcnZlZCBvbiBldmVyeSBjYXJkLCBzbyBwcmljZSBhbmQgbWV0YSBzdGFydCBvbiB0aGUgc2FtZSBsaW5lIGV2ZXJ5d2hlcmUuCisgICAgICAgIC8vIHdyYXBfY29udGVudCwgdHdvIGxpbmVzIGF0IG1vc3QsIG5vIHJlc2VydmVkIHNlY29uZCBsaW5lIGFuZCBubyBtYXJnaW5zOiB0aGUgbWV0YSBsaW5lIHNpdHMKKyAgICAgICAgLy8gMmRwIHVuZGVyIHRoZSB0aXRsZSB3aGV0aGVyIHRoZSB0aXRsZSBydW5zIHRvIG9uZSBsaW5lIG9yIHR3by4KICAgICAgICAgbm0uc2V0TWF4TGluZXMoMik7Ci0gICAgICAgIG5tLnNldE1pbkxpbmVzKDIpOwogICAgICAgICBubS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7Ci0gICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbmwgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyh3LCAtMik7Ci0gICAgICAgIG5sLnRvcE1hcmdpbiA9IGRwKDgpOwotICAgICAgICBjLmFkZFZpZXcobm0sIG5sKTsKKyAgICAgICAgYy5hZGRWaWV3KG5tLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyh3LCAtMikpOwogICAgICAgICBUZXh0VmlldyBtZXRhID0gdHYoVCh0LmR1cktleSkgKyAiICBcdTAwYjcgICIgKyBzZWF0c0xlZnRMaW5lKHQpLCAxMiwgTVVURUQsIGZhbHNlKTsKICAgICAgICAgbWV0YS5zZXRNYXhMaW5lcygxKTsgbWV0YS5zZXRHcmF2aXR5KGdhKTsKICAgICAgICAgbWV0YS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CiAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbWwgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyh3LCAtMik7Ci0gICAgICAgIG1sLnRvcE1hcmdpbiA9IGRwKDQpOworICAgICAgICBtbC50b3BNYXJnaW4gPSBkcCgyKTsKICAgICAgICAgYy5hZGRWaWV3KG1ldGEsIG1sKTsKICAgICAgICAgTGluZWFyTGF5b3V0IGxhc3QgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBsYXN0LnNldEdyYXZpdHkoR3Jhdml0eS5DRU5URVJfVkVSVElDQUwpOwpAQCAtMTY0NCw3ICsxNjQzLDggQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgaHMuc2V0SG9yaXpvbnRhbFNjcm9sbEJhckVuYWJsZWQoZmFsc2UpOwogICAgICAgICBMaW5lYXJMYXlvdXQgcm93ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgZm9yIChpbnQgayA9IDA7IGsgPCBsLnNpemUoKTsgaysrKSB7Ci0gICAgICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIG0gPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMiwgLTIpOworICAgICAgICAgICAgLy8gRXF1YWwgaGVpZ2h0cyBhY3Jvc3MgdGhlIHJvdyBjb21lIGZyb20gaGVyZSwgc28gbm8gY2FyZCBuZWVkcyBhIG1pbmltdW0gb2YgaXRzIG93bi4KKyAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbSA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0yLCBWaWV3R3JvdXAuTGF5b3V0UGFyYW1zLk1BVENIX1BBUkVOVCk7CiAgICAgICAgICAgICBpZiAoayA8IGwuc2l6ZSgpIC0gMSkgeyBpZiAocnRsKCkpIG0ubGVmdE1hcmdpbiA9IGRwKDEyKTsgZWxzZSBtLnJpZ2h0TWFyZ2luID0gZHAoMTIpOyB9CiAgICAgICAgICAgICByb3cuYWRkVmlldyhyb3dDYXJkKGwuZ2V0KGspKSwgbSk7CiAgICAgICAgIH0K' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'home 1.31: card title is wrap_content with no reserved line, meta 2dp under it, row heights come from the row; version 1.31 (33)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.31.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='33' versionName='1.31'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.31 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.31.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.31 (33)
+
+          Fix in 1.31:
+          - The grid card title is wrap_content with two lines at most and no reserved second line, and the meta line sits 2dp under it, so the gap between a title and its meta line no longer grows on the device.
+          - Cards in one row take their equal height from the row, not from a minimum height on each card.
+          - The wide card carries the same 2dp gap between its title and its meta line.
+
+          Everything else is the 1.30 home: filter chips row, gold count badge, cream cards, 158x196 grid cards, 88dp wide cards, 124dp hero, navy avatar, no WhatsApp on Home.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.31 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.31" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.31/JoeSharm-Travel-1.31.apk"
