@@ -163,7 +163,6 @@ jobs:
   cancel-test-bookings:
     # Maintenance only: runs when booking codes are given, cancels them as the admin account
     # through the app's own Firestore rules. No console session, no service account key.
-    if: ${{ hashFiles('install-test/cancel-codes.txt') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -175,7 +174,9 @@ jobs:
         run: |
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
-          CODES=$(tr '\n' ' ' < "$CODES_FILE")
+          CODES=""
+          if [ -f "$CODES_FILE" ]; then CODES=$(tr '\n' ' ' < "$CODES_FILE"); fi
+          if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes to cancel"; exit 0; fi
           base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
           auth=$(curl -sS -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" \
             -H 'Content-Type: application/json' \
