@@ -76,25 +76,37 @@ PY
   echo "tap_edit[$n] at: [$xy]" | tee -a "$SUM"
   [ -n "$xy" ] && adb shell input tap $xy
 }
-# Taps a label with the text that is not a text field (a booking card, not the search box).
-# The card title is a short text node, so no height filter: only the bottom navigation is skipped.
+# Taps the clickable card that carries a text: the label itself is not clickable, its row is.
 tap_card_text(){ local t="$1"
   scroll_to "$t"
   if ! wait_text "$t" 20; then echo "tap_card '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
   xy=$(python3 - "$t" "$SH" <<'PYCARD'
 import re,sys
-q=sys.argv[1].strip().lower(); h=int(sys.argv[2] or 800); hit=None
+q=sys.argv[1].strip().lower(); h=int(sys.argv[2] or 800)
 x=open('/tmp/u.xml',encoding='utf-8').read()
+nodes=[]
 for m in re.finditer(r'<node[^>]*>',x):
     tag=m.group(0)
-    if 'android.widget.EditText' in tag: continue
     tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
-    if not tm or not bm: continue
-    if q not in " ".join(tm.group(1).split()).lower(): continue
+    if not bm: continue
     a,b,c,d=map(int,bm.groups())
-    if b > h*92//100: continue
-    hit=((a+c)//2,(b+d)//2); break
-print((str(hit[0])+' '+str(hit[1])) if hit else '')
+    nodes.append((tag,tm.group(1) if tm else '',a,b,c,d))
+# where the wanted text sits
+cx=cy=None
+for tag,txt,a,b,c,d in nodes:
+    if 'EditText' in tag: continue
+    if q in ' '.join(txt.split()).lower():
+        cx,cy=(a+c)//2,(b+d)//2; break
+if cx is None: print(''); raise SystemExit
+# the smallest clickable row that contains that point
+best=None
+for tag,txt,a,b,c,d in nodes:
+    if 'clickable="true"' not in tag: continue
+    if not (a<=cx<=c and b<=cy<=d): continue
+    area=(c-a)*(d-b)
+    if best is None or area<best[0]: best=(area,(a+c)//2,(b+d)//2)
+if best: print(best[1],best[2])
+else: print(cx,cy)
 PYCARD
 )
   echo "tap_card '$t' at: [$xy]" | tee -a "$SUM"
@@ -209,7 +221,7 @@ if scroll_to "Confirm booking"; then pass "booking form opened with its confirm 
 # The pickup point is required before the booking can be sent.
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
 # sweep, and only submits when DO_BOOK=1.
-DO_BOOK=${DO_BOOK:-1}
+DO_BOOK=${DO_BOOK:-0}
 tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
