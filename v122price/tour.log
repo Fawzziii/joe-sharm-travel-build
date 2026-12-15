@@ -1,0 +1,63 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE A: guest, same trip, page price then form price #####
+tap 'Continue as guest' at [360 1138]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == pr-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | ★  4 stars and up | Any price | Full day  ·  54 USD | Most popular | Tiran Island boat trip | › | Top rated | See all | Home | Explore | Bookings | Account
+saved xml pr-00-home
+shot pr-00-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] ★  4 stars and up  @370,545 || [CT] Any price  @579,545 || [C]   @360,832 || [-T] Full day  ·  54 USD  @183,825 || [-T] Most popular  @360,934 || [-T] Tiran Island boat trip  @334,1008 || [-T] ›  @634,1008 || [-T] Top rated  @314,1119 || [CT] See all  @646,1125 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Tiran Island boat trip' at [334 1008]
+ == pr-01-trip-page-price
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 54 USD | Book now | per person | Home | Explore | Bookings | Account
+saved xml pr-01-trip-page-price
+shot pr-01-trip-page-price
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 54 USD  @249,913 || [CT] Book now  @553,919 || [-T] 54 USD  @210,1013 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [553 919]
+ == pr-02-booking-form-price
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | Whole day | No departures available right now | Number of people | − | 1 | + | Price | per person | 54 USD | Total · 1 person | Home | Explore | Bookings | Account
+saved xml pr-02-booking-form-price
+shot pr-02-booking-form-price
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [-T] Whole day  @115,544 || [-T] No departures available right now  @360,611 || [-T] Number of people  @228,760 || [CT] −  @448,761 || [-T] 1  @532,761 || [CT] +  @616,761 || [-T] Price  @360,914 || [-T] per person  @312,993 || [-T] 54 USD  @616,993 || [-T] Total · 1 person  @291,1106 || [-T] 54 USD  @595,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == pr-03-booking-form-bottom
+ ON SCREEN: 54 USD | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point | Hotel name or address | Sign-in comes at the last step: fill this in, then confirm. | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+saved xml pr-03-booking-form-bottom
+shot pr-03-booking-form-bottom
+ NODES: [-T] 54 USD  @595,50 || [-T] No online payment. Pay the guide in cash  @360,132 || [-T] Pickup point  @360,300 || [CT] Hotel name or address  @360,390 || [-T] Sign-in comes at the last step: fill thi  @360,516 || [CT] Confirm booking  @360,635 || [-T] Pay cash to the guide  @360,733 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE B: same thing for the second trip, for comparison #####
+MISS scroll 'Boat trip to Ras Mohammed'
+MISS text among: Boat trip to Ras Mohammed and White Island
+ == pr-04-trip2-page-price
+ ON SCREEN: No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point | Hotel name or address | Sign-in comes at the last step: fill this in, then confirm. | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+saved xml pr-04-trip2-page-price
+shot pr-04-trip2-page-price
+ NODES: [-T] No online payment. Pay the guide in cash  @360,120 || [-T] Pickup point  @360,288 || [CT] Hotel name or address  @360,378 || [-T] Sign-in comes at the last step: fill thi  @360,504 || [CT] Confirm booking  @360,623 || [-T] Pay cash to the guide  @360,721 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Book now' (click)
+ == pr-05-trip2-form-price
+ ON SCREEN: No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point | Hotel name or address | Sign-in comes at the last step: fill this in, then confirm. | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+saved xml pr-05-trip2-form-price
+shot pr-05-trip2-form-price
+ NODES: [-T] No online payment. Pay the guide in cash  @360,120 || [-T] Pickup point  @360,288 || [CT] Hotel name or address  @360,378 || [-T] Sign-in comes at the last step: fill thi  @360,504 || [CT] Confirm booking  @360,623 || [-T] Pay cash to the guide  @360,721 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+no crash
+--- done ---
+total 8664
+-rw-r--r-- 1 runner runner 7867799 Dec 15 02:31 lc.txt
+-rw-r--r-- 1 runner runner  264091 Dec 15 02:29 pr-00-home.png
+-rw-r--r-- 1 runner runner   18213 Dec 15 02:29 pr-00-home.xml
+-rw-r--r-- 1 runner runner  352597 Dec 15 02:29 pr-01-trip-page-price.png
+-rw-r--r-- 1 runner runner   14444 Dec 15 02:29 pr-01-trip-page-price.xml
+-rw-r--r-- 1 runner runner   81868 Dec 15 02:29 pr-02-booking-form-price.png
+-rw-r--r-- 1 runner runner   15520 Dec 15 02:29 pr-02-booking-form-price.xml
+-rw-r--r-- 1 runner runner   68377 Dec 15 02:30 pr-03-booking-form-bottom.png
+-rw-r--r-- 1 runner runner   10303 Dec 15 02:30 pr-03-booking-form-bottom.xml
+-rw-r--r-- 1 runner runner   67924 Dec 15 02:31 pr-04-trip2-page-price.png
+-rw-r--r-- 1 runner runner    9638 Dec 15 02:31 pr-04-trip2-page-price.xml
+-rw-r--r-- 1 runner runner   67899 Dec 15 02:31 pr-05-trip2-form-price.png
+-rw-r--r-- 1 runner runner    9638 Dec 15 02:31 pr-05-trip2-form-price.xml
