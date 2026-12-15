@@ -1,0 +1,61 @@
+name: publish 1.27 (one-time)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-publish-127.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the signed APK built from this branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh run download 49605371296 --repo "${{ github.repository }}" --dir artifact
+          apk="$(find artifact -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          cp "$apk" JoeSharm-Travel-1.27.apk
+          sha256sum JoeSharm-Travel-1.27.apk | tee sha.txt
+          stat -c '%n %s bytes' JoeSharm-Travel-1.27.apk
+      - name: Create the v1.27 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHA="$(sha256sum JoeSharm-Travel-1.27.apk | cut -d' ' -f1)"
+          SIZE="$(stat -c%s JoeSharm-Travel-1.27.apk)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.27 (28)
+
+          Fixes in 1.27:
+          - Explore category cards are 136dp tall with no vertical clipping, so two-line titles are never cut mid-letter.
+          - Every trip card reserves two lines for its title, so the price and the meta line start at the same place on every card.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $GITHUB_SHA
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.27 JoeSharm-Travel-1.27.apk \
+            --repo "${{ github.repository }}" \
+            --target "$GITHUB_SHA" \
+            --title "Joe Sharm Travel 1.27" \
+            --notes-file notes.md
+      - name: Verify the published asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh release view v1.27 --repo "${{ github.repository }}" --json tagName,isDraft,assets \
+            --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
