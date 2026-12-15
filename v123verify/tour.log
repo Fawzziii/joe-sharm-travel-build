@@ -1,0 +1,61 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+##### STAGE A: admin home and the bookings after the cancellations #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == vf-00-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml vf-00-admin-home
+shot vf-00-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [C]   @360,585 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [C]   @360,664 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [C]   @360,743 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == vf-01-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml vf-01-all-bookings
+shot vf-01-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [C]   @360,906 || [-T] Tiran Island boat trip  @360,743 || [-T] SJA539  @360,806 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,863 || [-T] Pickup point: Test Instinct  @360,920 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,977 || [-T] Cancelled  @360,1034 || [-T] Booking total  @306,1117 || [-T] 50 EUR  @582,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'Cancelled' at [537 406]
+ == vf-02-cancelled-filter
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml vf-02-cancelled-filter
+shot vf-02-cancelled-filter
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [C]   @360,906 || [-T] Tiran Island boat trip  @360,743 || [-T] SJA539  @360,806 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,863 || [-T] Pickup point: Test Instinct  @360,920 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,977 || [-T] Cancelled  @360,1034 || [-T] Booking total  @306,1117 || [-T] 50 EUR  @582,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap 'All' at [360 201]
+ == vf-03-all-filter
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml vf-03-all-filter
+shot vf-03-all-filter
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [C]   @360,906 || [-T] Tiran Island boat trip  @360,743 || [-T] SJA539  @360,806 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,863 || [-T] Pickup point: Test Instinct  @360,920 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,977 || [-T] Cancelled  @360,1034 || [-T] Booking total  @306,1117 || [-T] 50 EUR  @582,1115 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == vf-04-home-again
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 0 seats | Guests going tomorrow | Still to collect | 1 booking  ·  55 EUR | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml vf-04-home-again
+shot vf-04-home-again
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [C]   @360,585 || [-T] Guests going today  @311,585 || [-T] 0 seats  @611,585 || [C]   @360,664 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [C]   @360,743 || [-T] Still to collect  @226,743 || [-T] 1 booking  ·  55 EUR  @526,743 || [-T] Historical & city tours  @360,865 || [C]   @360,1021 || [-T] 25 EUR  @597,982 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+no crash
+--- done ---
+total 8328
+-rw-r--r-- 1 runner runner 7568949 Dec 15 03:22 lc.txt
+-rw-r--r-- 1 runner runner  273201 Dec 15 03:21 vf-00-admin-home.png
+-rw-r--r-- 1 runner runner   18194 Dec 15 03:21 vf-00-admin-home.xml
+-rw-r--r-- 1 runner runner   98579 Dec 15 03:21 vf-01-all-bookings.png
+-rw-r--r-- 1 runner runner   17304 Dec 15 03:21 vf-01-all-bookings.xml
+-rw-r--r-- 1 runner runner   99636 Dec 15 03:21 vf-02-cancelled-filter.png
+-rw-r--r-- 1 runner runner   17304 Dec 15 03:21 vf-02-cancelled-filter.xml
+-rw-r--r-- 1 runner runner   99636 Dec 15 03:21 vf-03-all-filter.png
+-rw-r--r-- 1 runner runner   17304 Dec 15 03:21 vf-03-all-filter.xml
+-rw-r--r-- 1 runner runner  273127 Dec 15 03:22 vf-04-home-again.png
+-rw-r--r-- 1 runner runner   18194 Dec 15 03:22 vf-04-home-again.xml
