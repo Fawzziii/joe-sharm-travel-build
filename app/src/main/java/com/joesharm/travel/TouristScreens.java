@@ -816,6 +816,8 @@ abstract class TouristScreens extends AuthScreens {
         if (rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
         else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(qf, ql); }
         row.setClipChildren(false);
+        row.setClipToPadding(false);
+        b.setClipChildren(false);
         row.addView(box, new LinearLayout.LayoutParams(0, dp(48), 1f));
         row.addView(filterButton(), new LinearLayout.LayoutParams(dp(48), dp(48)));
         if (rtl()) mirrorRow(row);
@@ -843,9 +845,13 @@ abstract class TouristScreens extends AuthScreens {
             badge.setGravity(Gravity.CENTER);
             badge.setBackground(round(0xFFC8A24A, 9));
             android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18), Gravity.TOP | Gravity.RIGHT);
-            bl.topMargin = -dp(4); bl.rightMargin = -dp(4);
-            wrap.setClipChildren(false);
             wrap.addView(badge, bl);
+            // Drawn a few dp outside the corner instead of squeezed into it: a negative margin only
+            // moves the layout box, which the parent then clips, so the badge came out as a half circle.
+            badge.setTranslationX(rtl() ? -dp(5) : dp(5));
+            badge.setTranslationY(-dp(5));
+            wrap.setClipChildren(false);
+            wrap.setClipToPadding(false);
         }
         wrap.setOnClickListener(v -> filtersSheet());
         wrap.setContentDescription(T("filters"));

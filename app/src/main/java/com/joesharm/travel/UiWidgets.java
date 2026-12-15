@@ -1103,6 +1103,12 @@ abstract class UiWidgets extends UiBase {
         f.addView(head, lp(12));
 
         final TextView count = tv("", 15, NAVY, true);
+        final Button show = btn("", CORAL);
+        final Runnable refresh = new Runnable() { public void run() {
+            String label = String.format(T("show_trips"), matchCount());
+            count.setText(label);
+            show.setText(label);
+        } };
         f.addView(tv(T("sort_by"), 14, NAVY, true), lp(12));
         LinearLayout sortRow = new LinearLayout(this);
         final String[] sorts = {T("recommended"), T("cheapest"), T("shortest")};
@@ -1123,7 +1129,7 @@ abstract class UiWidgets extends UiBase {
                     t.setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
                 }
                 if (homeListBox != null) fillHome(homeListBox);
-                count.setText(String.format(T("show_trips"), matchCount()));
+                refresh.run();
             } });
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
             p.rightMargin = dp(8);
@@ -1149,14 +1155,14 @@ abstract class UiWidgets extends UiBase {
             row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 priceBand = band;
                 if (homeListBox != null) fillHome(homeListBox);
-                count.setText(String.format(T("show_trips"), matchCount()));
+                refresh.run();
                 render();
             } });
             f.addView(row, lp(8));
         }
 
         f.addView(tv(T("trip_type"), 14, NAVY, true), lp(16));
-        LinearLayout types = new LinearLayout(this);
+        Flow types = new Flow(this, rtl(), dp(8));
         final String[] tNames = {T("full_day"), T("half_day"), T("sunset"), T("multi_day")};
         final boolean[] tState = {fFullDay, fHalfDay, fSunset, fMultiDay};
         for (int i = 0; i < 4; i++) {
@@ -1165,6 +1171,8 @@ abstract class UiWidgets extends UiBase {
             c.setGravity(Gravity.CENTER);
             c.setPadding(dp(14), 0, dp(14), 0);
             c.setSingleLine(true);
+            c.setMinHeight(dp(36));
+            c.setMinWidth(dp(64));
             c.setBackground(round(tState[i] ? CORAL : Color.WHITE, 18));
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 boolean on = !tState[idx];
@@ -1174,13 +1182,11 @@ abstract class UiWidgets extends UiBase {
                 c.setBackground(round(on ? CORAL : Color.WHITE, 18));
                 c.setTextColor(on ? NAVY : MUTED);
                 if (homeListBox != null) fillHome(homeListBox);
-                count.setText(String.format(T("show_trips"), matchCount()));
+                refresh.run();
             } });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
-            p.rightMargin = dp(8);
-            types.addView(c, p);
+            types.addView(c);
         }
-        f.addView(chipScroll(types), lp(8));
+        f.addView(types, lp(8));
 
         LinearLayout seats = new LinearLayout(this);
         seats.setGravity(Gravity.CENTER_VERTICAL);
@@ -1191,7 +1197,7 @@ abstract class UiWidgets extends UiBase {
             public void onCheckedChanged(android.widget.CompoundButton b2, boolean on) {
                 fSeatsOnly = on;
                 if (homeListBox != null) fillHome(homeListBox);
-                count.setText(String.format(T("show_trips"), matchCount()));
+                refresh.run();
             }
         });
         seats.addView(sw);
@@ -1207,7 +1213,6 @@ abstract class UiWidgets extends UiBase {
             render();
         } });
         footer.addView(clear);
-        Button show = btn(String.format(T("show_trips"), matchCount()), CORAL);
         show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(52), 1f);
         footer.addView(show, slp);
@@ -1218,7 +1223,7 @@ abstract class UiWidgets extends UiBase {
         f.addView(footer, flp);
 
         final android.app.Dialog dlg = sheet(f);
-        count.setText(String.format(T("show_trips"), matchCount()));
+        refresh.run();
         close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); render(); } });
         dlg.show();
     }
@@ -1696,9 +1701,11 @@ abstract class UiWidgets extends UiBase {
         // Trip type: the same slugs the catalogue uses, so a chip never hides a trip by accident.
         boolean anyType = fFullDay || fHalfDay || fSunset || fMultiDay;
         if (anyType) {
-            String c = t.cat == null ? "" : t.cat;
-            boolean ok = (fFullDay && "day".equals(c)) || (fHalfDay && "half".equals(c))
-                    || (fSunset && "sunset".equals(c)) || (fMultiDay && "multi".equals(c));
+            // The duration key is what the card prints ("Full day", "Half day", ...); the category
+            // slug is something else entirely, which is why every type filter used to match nothing.
+            String d = t.durKey == null ? "" : t.durKey;
+            boolean ok = (fFullDay && "day_trip".equals(d)) || (fHalfDay && "half_day".equals(d))
+                    || (fSunset && "sunset".equals(d)) || (fMultiDay && "multi_day".equals(d));
             if (!ok) return false;
         }
         if (fSeatsOnly && !hasBookableDeparture(t.id)) return false;
