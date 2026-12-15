@@ -1,0 +1,241 @@
+Performing Streamed Install
+Success
+    versionCode=37 minSdk=24 targetSdk=36
+    versionName=1.35
+##### STAGE 0: version check #####
+    versionCode=37 minSdk=24 targetSdk=36
+    versionName=1.35
+ VERSION OK 1.35
+ VERSIONCODE OK 37
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == h-01-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml h-01-home
+shot h-01-home
+##### STEP 1: sheet footer full height #####
+ desc miss -> tap 640,320
+ == h-02-sheet
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+saved xml h-02-sheet
+shot h-02-sheet
+ NODES: [-T] Filters  @336,174 || [CT] ×  @660,174 || [-T] Sort by  @360,269 || [CT] Recommended  @173,347 || [CT] Cheapest  @411,347 || [CT] Shortest  @598,347 || [-T] Price  @360,440 || [C]   @360,524 || [-T] ☑  @68,524 || [-T] Any price  @380,524 || [-T] 8  @672,524 || [C]   @360,621 || [-T] ☐  @68,621 || [-T] ≤ 27 USD  @380,621 || [-T] 0  @672,621 || [C]   @360,718 || [-T] ☐  @68,718 || [-T] 27 USD – 54 USD  @380,718 || [-T] 6  @672,718 || [C]   @360,815 || [-T] ☐  @68,815 || [-T] ≥ 54 USD  @380,815 || [-T] 2  @672,815 || [-T] Trip type  @360,915 || [CT] Full day  @110,993 || [CT] Half day  @270,993 || [CT] Sunset  @427,993 || [CT] More than a day  @160,1074 || [CT] Clear all  @110,1201 || [CT] Show 8 trips  @434,1195
+ FOOTER: ['Show 8 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 8 trips' h=90px bounds=[180,1150][688,1240]
+ TYPECHIPS(4/4): Full day@[40,957][181,1029] | Half day@[197,957][344,1029] | Sunset@[360,957][494,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ ---- sheet text ----
+ STXT: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+ MORETHAN: ['More than a day']
+##### STEP 2: close with X, no filter change #####
+ CLOSE X at [660 174]
+ SHEET CLOSED via X OK
+ == h-03-show-closed
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml h-03-show-closed
+shot h-03-show-closed
+ HOME CARDS(1): Full day  ·  54 USD
+ HOME EMPTY: []
+ HOME TIRAN: ['Tiran Island boat trip']
+ HOME CHIPS: []
+ HOME SHEETOPEN: no
+##### STEP 3: price band only #####
+ desc miss -> tap 640,320
+ price band at [380 718]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ CLOSE X at [660 174]
+ SHEET CLOSED via X OK
+ == h-04-A-price-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 1 | 27 USD – 54 USD | × | Clear all | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml h-04-A-price-home
+shot h-04-A-price-home
+ HOME CARDS(2): 27 USD – 54 USD | Full day  ·  54 USD
+ HOME EMPTY: []
+ HOME TIRAN: ['Tiran Island boat trip']
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: no
+ TR clk=True text='' desc='Favourites' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='♡' desc='' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=False text='G' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=True text='' desc='Filters' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='' desc='' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='1' desc='' bounds=[662,272][688,298] size=26x26
+ TR clk=True text='Clear all' desc='' bounds=[548,398][688,457] size=140x59
+ ---- HOME TEXT A ----
+ HTXT-A: Welcome
+ HTXT-A: Guest
+ HTXT-A: ♡
+ HTXT-A: G
+ HTXT-A: Search trips or islands
+ HTXT-A: 1
+ HTXT-A: 27 USD – 54 USD
+ HTXT-A: ×
+ HTXT-A: Clear all
+ HTXT-A: Browsing as a guest  
+ HTXT-A: Sign in
+ HTXT-A: Full day  ·  54 USD
+ HTXT-A: Tiran Island boat trip
+ HTXT-A: ›
+ HTXT-A: More trips
+ HTXT-A: See all
+ HTXT-A: Home
+ HTXT-A: Explore
+ HTXT-A: Bookings
+ HTXT-A: Account
+##### STEP 4: Full day only #####
+ desc miss -> tap 640,320
+ price OFF at [380 718]
+ FOOTER: ['Show 6 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 6 trips' h=90px bounds=[180,1150][688,1240]
+ Full day at [110 993]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ == h-05-B-sheet-type
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☐ | Any price | 8 | ≤ 27 USD | 0 | ☑ | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-05-B-sheet-type
+shot h-05-B-sheet-type
+ TYPECHIPS(4/4): Full day@[40,957][181,1029] | Half day@[197,957][344,1029] | Sunset@[360,957][494,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ CLOSE X at [660 174]
+ SHEET CLOSED via X OK
+ == h-06-B-type-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 2 | 27 USD – 54 USD | × | Full day | Clear all | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | All trips | See all | Home | Explore | Bookings | Account
+saved xml h-06-B-type-home
+shot h-06-B-type-home
+ HOME CARDS(2): 27 USD – 54 USD | Full day  ·  54 USD
+ HOME EMPTY: []
+ HOME TIRAN: ['Tiran Island boat trip']
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: no
+ TR clk=True text='' desc='Favourites' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='♡' desc='' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=False text='G' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=True text='' desc='Filters' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='' desc='' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='2' desc='' bounds=[662,272][688,298] size=26x26
+ TR clk=False text='×' desc='' bounds=[484,398][500,457] size=16x59
+ TR clk=True text='Clear all' desc='' bounds=[548,398][688,457] size=140x59
+ ---- HOME TEXT B ----
+ HTXT-B: Welcome
+ HTXT-B: Guest
+ HTXT-B: ♡
+ HTXT-B: G
+ HTXT-B: Search trips or islands
+ HTXT-B: 2
+ HTXT-B: 27 USD – 54 USD
+ HTXT-B: ×
+ HTXT-B: Full day
+ HTXT-B: Clear all
+ HTXT-B: Browsing as a guest  
+ HTXT-B: Sign in
+ HTXT-B: Full day  ·  54 USD
+ HTXT-B: Tiran Island boat trip
+ HTXT-B: ›
+ HTXT-B: All trips
+ HTXT-B: See all
+ HTXT-B: Home
+ HTXT-B: Explore
+ HTXT-B: Bookings
+ HTXT-B: Account
+##### STEP 5: price + Full day #####
+ desc miss -> tap 640,320
+ price ON at [380 718]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ FOOTER: ['Show 1 trips']
+  FOOTERNODE 'Clear all' h=59px bounds=[40,1172][180,1231]
+  FOOTERNODE 'Show 1 trips' h=90px bounds=[180,1150][688,1240]
+ == h-07-C-sheet-both
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☐ | Any price | 8 | ≤ 27 USD | 0 | ☑ | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 1 trips
+saved xml h-07-C-sheet-both
+shot h-07-C-sheet-both
+ TYPECHIPS(4/4): Full day@[40,957][189,1029] | Half day@[205,957][352,1029] | Sunset@[368,957][502,1029] | More than a day@[40,1045][280,1104]
+ MORETHAN: ['More than a day@[40,1045][280,1104]']
+ CLOSE X at [660 174]
+ SHEET CLOSED via X OK
+ == h-08-C-both-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 2 | 27 USD – 54 USD | × | Full day | Clear all | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | All trips | See all | Home | Explore | Bookings | Account
+saved xml h-08-C-both-home
+shot h-08-C-both-home
+ HOME CARDS(2): 27 USD – 54 USD | Full day  ·  54 USD
+ HOME EMPTY: []
+ HOME TIRAN: ['Tiran Island boat trip']
+ HOME CHIPS: ['×']
+ HOME SHEETOPEN: no
+ TR clk=True text='' desc='Favourites' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='♡' desc='' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=False text='G' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=True text='' desc='Filters' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='' desc='' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='2' desc='' bounds=[662,272][688,298] size=26x26
+ TR clk=False text='×' desc='' bounds=[484,398][500,457] size=16x59
+ TR clk=True text='Clear all' desc='' bounds=[548,398][688,457] size=140x59
+ ---- HOME TEXT C ----
+ HTXT-C: Welcome
+ HTXT-C: Guest
+ HTXT-C: ♡
+ HTXT-C: G
+ HTXT-C: Search trips or islands
+ HTXT-C: 2
+ HTXT-C: 27 USD – 54 USD
+ HTXT-C: ×
+ HTXT-C: Full day
+ HTXT-C: Clear all
+ HTXT-C: Browsing as a guest  
+ HTXT-C: Sign in
+ HTXT-C: Full day  ·  54 USD
+ HTXT-C: Tiran Island boat trip
+ HTXT-C: ›
+ HTXT-C: All trips
+ HTXT-C: See all
+ HTXT-C: Home
+ HTXT-C: Explore
+ HTXT-C: Bookings
+ HTXT-C: Account
+ ---- FINAL BADGE AREA ----
+ TR clk=True text='' desc='Favourites' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='♡' desc='' bounds=[488,122][576,210] size=88x88
+ TR clk=False text='' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=False text='G' desc='' bounds=[584,122][672,210] size=88x88
+ TR clk=True text='' desc='Filters' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='' desc='' bounds=[592,272][688,368] size=96x96
+ TR clk=False text='2' desc='' bounds=[662,272][688,298] size=26x26
+ TR clk=False text='×' desc='' bounds=[484,398][500,457] size=16x59
+ TR clk=True text='Clear all' desc='' bounds=[548,398][688,457] size=140x59
+no crash
+--- done ---
+total 9692
+-rw-r--r-- 1 runner runner  408063 Dec 15 22:55 h-01-home.png
+-rw-r--r-- 1 runner runner   20803 Dec 15 22:55 h-01-home.xml
+-rw-r--r-- 1 runner runner   64002 Dec 15 22:56 h-02-sheet.png
+-rw-r--r-- 1 runner runner   14762 Dec 15 22:56 h-02-sheet.xml
+-rw-r--r-- 1 runner runner  408755 Dec 15 22:56 h-03-show-closed.png
+-rw-r--r-- 1 runner runner   20803 Dec 15 22:56 h-03-show-closed.xml
+-rw-r--r-- 1 runner runner  300147 Dec 15 22:57 h-04-A-price-home.png
+-rw-r--r-- 1 runner runner   22850 Dec 15 22:57 h-04-A-price-home.xml
+-rw-r--r-- 1 runner runner   66115 Dec 15 22:57 h-05-B-sheet-type.png
+-rw-r--r-- 1 runner runner   14762 Dec 15 22:57 h-05-B-sheet-type.xml
+-rw-r--r-- 1 runner runner  249492 Dec 15 22:57 h-06-B-type-home.png
+-rw-r--r-- 1 runner runner   23196 Dec 15 22:57 h-06-B-type-home.xml
+-rw-r--r-- 1 runner runner   66626 Dec 15 22:58 h-07-C-sheet-both.png
+-rw-r--r-- 1 runner runner   14762 Dec 15 22:58 h-07-C-sheet-both.xml
+-rw-r--r-- 1 runner runner  249793 Dec 15 22:58 h-08-C-both-home.png
+-rw-r--r-- 1 runner runner   23196 Dec 15 22:58 h-08-C-both-home.xml
+-rw-r--r-- 1 runner runner 7925356 Dec 15 22:58 lc.txt
