@@ -1,0 +1,80 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: profile then activity log #####
+ == z-40-profile
+ ON SCREEN: Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 4 | Active bookings | 1 | Cancelled | 3 | Home | Manage | Bookings | Reviews
+saved xml z-40-profile
+shot z-40-profile
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Profile  @360,201 || [-T] J  @116,411 || [-T] Joe Sharm Admin  @384,342 || [-T] zezofawzi1+zzadmin@​gmail.com  @384,405 || [-T] Admin  @384,478 || [-T] Language  @360,627 || [CT] EN  @104,717 || [CT] RU  @206,717 || [CT] IT  @307,717 || [CT] AR  @407,717 || [-T] Statistics  @360,874 || [-T] Total bookings  @156,957 || [-T] 4  @456,957 || [-T] Active bookings  @162,1028 || [-T] 1  @462,1028 || [-T] Cancelled  @123,1098 || [-T] 3  @423,1098 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Joe Sharm Travel | Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 4 | Active bookings | 1 | Cancelled | 3 | Home | Manage | Bookings | Reviews
+ == z-41-profile-bottom
+ ON SCREEN: Trips | 8 | Reviews | 0 | Users | Every account that signed in, with its bookings and a block switch. | Activity log | Who changed what, newest first. Only an admin sees it. | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+saved xml z-41-profile-bottom
+shot z-41-profile-bottom
+ NODES: [-T] Trips  @92,64 || [-T] 8  @392,64 || [-T] Reviews  @112,122 || [-T] 0  @412,122 || [-T] Users  @360,261 || [-T] Every account that signed in, with its b  @360,352 || [CT] Users  @360,484 || [-T] Activity log  @360,646 || [-T] Who changed what, newest first. Only an   @360,737 || [CT] Activity log  @360,869 || [-T] Guides and drivers  @360,1031 || [-T] Who works with you: name, number, and wh  @360,1097 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Trips | 8 | Reviews | 0 | Users | Every account that signed in, with its bookings and a block switch. | Activity log | Who changed what, newest first. Only an admin sees it. | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+tap_row 'Activity log' (click) at [360 869]
+ == z-42-activity-log
+ ON SCREEN: Activity log | support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2
+saved xml z-42-activity-log
+shot z-42-activity-log
+ NODES: [-T] Activity log  @360,102 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,213 || [-T] 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.c  @360,306 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,423 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,516 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,633 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,726 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,843 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,936 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,1053 || [-T] 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@  @360,1146 || [-T] Account reopened  ·  PZrSEx0w5yaI9eV6tLH  @360,1240
+ ON SCREEN: Activity log | support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2
+ == z-43-activity-log-2
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+saved xml z-43-activity-log-2
+shot z-43-activity-log-2
+ NODES: [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,94 || [-T] 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.c  @360,170 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,287 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,380 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,497 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,590 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,707 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,800 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,917 || [-T] 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@  @360,1010 || [-T] Account reopened  ·  PZrSEx0w5yaI9eV6tLH  @360,1127 || [-T] 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.co  @360,1220
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+ == z-44-activity-log-3
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+saved xml z-44-activity-log-3
+shot z-44-activity-log-3
+ NODES: [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,94 || [-T] 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.c  @360,170 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,287 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,380 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,497 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,590 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,707 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,800 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,917 || [-T] 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@  @360,1010 || [-T] Account reopened  ·  PZrSEx0w5yaI9eV6tLH  @360,1127 || [-T] 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.co  @360,1220
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+ == z-45-activity-log-4
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+saved xml z-45-activity-log-4
+shot z-45-activity-log-4
+ NODES: [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,94 || [-T] 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.c  @360,170 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,287 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,380 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,497 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,590 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,707 || [-T] 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.c  @360,800 || [-T] support_delete  ·  E3JP3ov7LFbqWXffvLDDF  @360,917 || [-T] 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@  @360,1010 || [-T] Account reopened  ·  PZrSEx0w5yaI9eV6tLH  @360,1127 || [-T] 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.co  @360,1220
+ ON SCREEN: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2 | 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com | 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com | 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com | Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2 | 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+ ---- ACTIVITY LOG TEXTS ----
+ LOGTXT: support_delete  ·  E3JP3ov7LFbqWXffvLDDFazH5lA2
+ LOGTXT: 14 Dec · 12:37 PM  ·  zezofawzi1@gmail.com
+ LOGTXT: 14 Dec · 12:36 PM  ·  zezofawzi1@gmail.com
+ LOGTXT: 13 Dec · 9:21 PM  ·  zezofawzi1+zzadmin@gmail.com
+ LOGTXT: Account reopened  ·  PZrSEx0w5yaI9eV6tLHdTDCiGNB2
+ LOGTXT: 11 Dec · 1:14 PM  ·  zezofawzi1@gmail.com
+no crash
+--- done ---
+total 6128
+-rw-r--r-- 1 runner runner 5503474 Dec 15 11:13 lc.txt
+-rw-r--r-- 1 runner runner   80570 Dec 15 11:11 z-40-profile.png
+-rw-r--r-- 1 runner runner   17164 Dec 15 11:11 z-40-profile.xml
+-rw-r--r-- 1 runner runner   85491 Dec 15 11:11 z-41-profile-bottom.png
+-rw-r--r-- 1 runner runner   14286 Dec 15 11:11 z-41-profile-bottom.xml
+-rw-r--r-- 1 runner runner  119241 Dec 15 11:12 z-42-activity-log.png
+-rw-r--r-- 1 runner runner    8565 Dec 15 11:12 z-42-activity-log.xml
+-rw-r--r-- 1 runner runner  129748 Dec 15 11:12 z-43-activity-log-2.png
+-rw-r--r-- 1 runner runner    8595 Dec 15 11:12 z-43-activity-log-2.xml
+-rw-r--r-- 1 runner runner  129748 Dec 15 11:12 z-44-activity-log-3.png
+-rw-r--r-- 1 runner runner    8595 Dec 15 11:12 z-44-activity-log-3.xml
+-rw-r--r-- 1 runner runner  129748 Dec 15 11:12 z-45-activity-log-4.png
+-rw-r--r-- 1 runner runner    8595 Dec 15 11:12 z-45-activity-log-4.xml
