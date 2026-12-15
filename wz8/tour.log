@@ -1,0 +1,131 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### READ-ONLY: cancelled bookings list then GXBQAO detail #####
+ == k-01-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml k-01-bookings
+shot k-01-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ == k-02-cancelled-top
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml k-02-cancelled-top
+shot k-02-cancelled-top
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] Any date  @97,493 || [CT] Guests going today  @310,493 || [CT] Guests going tomorrow  @572,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ CANCELLED TOP: GXBQAO absent
+ == k-11-cancelled-scroll1
+ ON SCREEN: Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | JJ3BXZ | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Home | Manage | Bookings | Reviews | Profile
+saved xml k-11-cancelled-scroll1
+shot k-11-cancelled-scroll1
+ NODES: [C]   @360,418 || [-T] Tiran Island boat trip  @360,92 || [-T] SJA539  @360,155 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,212 || [-T] Pickup point: Test Instinct  @360,269 || [-T] Booked on: 15 Dec 2026 · 01:52  @360,326 || [-T] Cancelled  @360,383 || [-T] Booking total  @306,486 || [-T] 50 EUR  @582,487 || [-T] Paid so far  @315,566 || [-T] 0 EUR  @591,567 || [-T] Remaining  @306,646 || [-T] 50 EUR  @582,647 || [-T] Cash on the day  @360,738 || [C]   @360,967 || [-T] Tiran Island boat trip  @360,866 || [-T] JJ3BXZ  @360,929 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,986 || [-T] Pickup point: Test  @360,1043 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,1100 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Tiran Island boat trip | SJA539 | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 01:52 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | JJ3BXZ | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Home | Manage | Bookings | Reviews | Profile
+ CANCELLED SCROLL 1: GXBQAO absent
+ == k-11-cancelled-scroll1
+ ON SCREEN: Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM 2027 | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml k-11-cancelled-scroll1
+shot k-11-cancelled-scroll1
+ NODES: [C]   @360,282 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,64 || [-T] Cancelled  @360,112 || [-T] Booking total  @306,215 || [-T] 50 EUR  @582,216 || [-T] Paid so far  @315,295 || [-T] 0 EUR  @591,296 || [-T] Remaining  @306,375 || [-T] 50 EUR  @582,376 || [-T] Cash on the day  @360,467 || [C]   @360,832 || [-T] Boat trip to Ras Mohammed and White Isla  @360,634 || [-T] GXBQAO  @360,736 || [-T] Fawzi Abdallatif  ·  1 seat  ·  Sat, 13   @360,793 || [-T] Pickup point: El sinblawin  @360,850 || [-T] Booked on: 14 Dec 2026 · 13:35  @360,907 || [-T] Cancelled  @360,964 || [-T] Booking total  @306,1067 || [-T] 55 EUR  @582,1068 || [-T] Paid so far  @306,1122 || [-T] 50 EUR  @582,1120 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM 2027 | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | 55 EUR | Home | Manage | Bookings | Reviews | Profile
+ CANCELLED SCROLL 1: GXBQAO present
+ == k-11-cancelled-scroll1
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM 2027 | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | Cancelled | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Deposit paid | Payment history:  +50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml k-11-cancelled-scroll1
+shot k-11-cancelled-scroll1
+ NODES: [C]   @360,437 || [-T] Boat trip to Ras Mohammed and White Isla  @360,79 || [-T] GXBQAO  @360,139 || [-T] Fawzi Abdallatif  ·  1 seat  ·  Sat, 13   @360,196 || [-T] Pickup point: El sinblawin  @360,253 || [-T] Booked on: 14 Dec 2026 · 13:35  @360,310 || [-T] Cancelled  @360,367 || [-T] Booking total  @306,470 || [-T] 55 EUR  @582,471 || [-T] Paid so far  @306,550 || [-T] 50 EUR  @582,551 || [-T] Remaining  @315,630 || [-T] 5 EUR  @591,631 || [-T] Deposit paid  @360,722 || [-T] Payment history:  +50 EUR  @360,777 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | GXBQAO | Fawzi Abdallatif  ·  1 seat  ·  Sat, 13 Mar · 9:00 AM 2027 | Pickup point: El sinblawin | Booked on: 14 Dec 2026 · 13:35 | Cancelled | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Deposit paid | Payment history:  +50 EUR | Home | Manage | Bookings | Reviews | Profile
+ CANCELLED SCROLL 1: GXBQAO present
+tap_row 'GXBQAO' (click) at [360 139]
+ == k-20-gxbqao-detail
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | GXBQAO | Cancelled | Trip | Date and time | Sat, 13 Mar · 9:00 AM 2027 | Number of seats | 1 | Pickup point | El sinblawin | Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid
+saved xml k-20-gxbqao-detail
+shot k-20-gxbqao-detail
+ NODES: [-T] Boat trip to Ras Mohammed and White Isla  @360,171 || [-T] GXBQAO  @108,312 || [-T] Cancelled  @269,312 || [-T] Trip  @360,395 || [-T] Date and time  @152,484 || [-T] Sat, 13 Mar · 9:00 AM 2027  @452,484 || [-T] Number of seats  @169,553 || [-T] 1  @469,553 || [-T] Pickup point  @140,622 || [-T] El sinblawin  @440,622 || [CT] Directions  @360,721 || [-T] Tourist  @360,843 || [-T] Name  @99,932 || [-T] Fawzi Abdallatif  @399,932 || [-T] Booked on  @130,1001 || [-T] 2026-12-14 13:35  @430,1001 || [-T] Cancelled by  @142,1070 || [-T] Fawzi Abdallatif  @442,1070 || [-T] Payment  @360,1165 || [-T] Payment status  @161,1252 || [-T] Deposit paid  @461,1252
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | GXBQAO | Cancelled | Trip | Date and time | Sat, 13 Mar · 9:00 AM 2027 | Number of seats | 1 | Pickup point | El sinblawin | Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid
+ ---- DETAIL TEXTS ----
+ DTXT: Boat trip to Ras Mohammed and White Island
+ DTXT: GXBQAO
+ DTXT: Cancelled
+ DTXT: Trip
+ DTXT: Date and time
+ DTXT: Sat, 13 Mar · 9:00 AM 2027
+ DTXT: Number of seats
+ DTXT: 1
+ DTXT: Pickup point
+ DTXT: El sinblawin
+ DTXT: Directions
+ DTXT: Tourist
+ DTXT: Name
+ DTXT: Fawzi Abdallatif
+ DTXT: Booked on
+ DTXT: 2026-12-14 13:35
+ DTXT: Cancelled by
+ DTXT: Payment
+ DTXT: Payment status
+ DTXT: Deposit paid
+ == k-21-gxbqao-detail-2
+ ON SCREEN: Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Payment history | 15 Dec · 10:05 AM  ·  Fawzi Abdallatif | + 50 EUR | Close
+saved xml k-21-gxbqao-detail-2
+shot k-21-gxbqao-detail-2
+ NODES: [CT] Directions  @360,88 || [-T] Tourist  @360,194 || [-T] Name  @99,283 || [-T] Fawzi Abdallatif  @399,283 || [-T] Booked on  @130,352 || [-T] 2026-12-14 13:35  @430,352 || [-T] Cancelled by  @142,421 || [-T] Fawzi Abdallatif  @442,421 || [-T] Payment  @360,516 || [-T] Payment status  @161,605 || [-T] Deposit paid  @461,605 || [-T] Booking total  @147,674 || [-T] 55 EUR  @447,674 || [-T] Paid so far  @129,743 || [-T] 50 EUR  @429,743 || [-T] Remaining  @130,812 || [-T] 5 EUR  @430,812 || [-T] Payment history  @360,935 || [-T] 15 Dec · 10:05 AM  ·  Fawzi Abdallatif  @296,1058 || [-T] + 50 EUR  @596,1058 || [CT] Close  @360,1211
+ ON SCREEN: Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Payment history | 15 Dec · 10:05 AM  ·  Fawzi Abdallatif | + 50 EUR | Close
+ == k-22-gxbqao-detail-3
+ ON SCREEN: Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Payment history | 15 Dec · 10:05 AM  ·  Fawzi Abdallatif | + 50 EUR | Close
+saved xml k-22-gxbqao-detail-3
+shot k-22-gxbqao-detail-3
+ NODES: [CT] Directions  @360,88 || [-T] Tourist  @360,194 || [-T] Name  @99,283 || [-T] Fawzi Abdallatif  @399,283 || [-T] Booked on  @130,352 || [-T] 2026-12-14 13:35  @430,352 || [-T] Cancelled by  @142,421 || [-T] Fawzi Abdallatif  @442,421 || [-T] Payment  @360,516 || [-T] Payment status  @161,605 || [-T] Deposit paid  @461,605 || [-T] Booking total  @147,674 || [-T] 55 EUR  @447,674 || [-T] Paid so far  @129,743 || [-T] 50 EUR  @429,743 || [-T] Remaining  @130,812 || [-T] 5 EUR  @430,812 || [-T] Payment history  @360,935 || [-T] 15 Dec · 10:05 AM  ·  Fawzi Abdallatif  @296,1058 || [-T] + 50 EUR  @596,1058 || [CT] Close  @360,1211
+ ON SCREEN: Directions | Tourist | Name | Fawzi Abdallatif | Booked on | 2026-12-14 13:35 | Cancelled by | Payment | Payment status | Deposit paid | Booking total | 55 EUR | Paid so far | 50 EUR | Remaining | 5 EUR | Payment history | 15 Dec · 10:05 AM  ·  Fawzi Abdallatif | + 50 EUR | Close
+ ---- DETAIL TEXTS 3 ----
+ DTXT3: Directions
+ DTXT3: Tourist
+ DTXT3: Name
+ DTXT3: Fawzi Abdallatif
+ DTXT3: Booked on
+ DTXT3: 2026-12-14 13:35
+ DTXT3: Cancelled by
+ DTXT3: Payment
+ DTXT3: Payment status
+ DTXT3: Deposit paid
+ DTXT3: Booking total
+ DTXT3: 55 EUR
+ DTXT3: Paid so far
+ DTXT3: 50 EUR
+ DTXT3: Remaining
+ DTXT3: 5 EUR
+ DTXT3: Payment history
+ DTXT3: 15 Dec · 10:05 AM  ·  Fawzi Abdallatif
+ DTXT3: + 50 EUR
+ DTXT3: Close
+no crash
+--- done ---
+total 9020
+-rw-r--r-- 1 runner runner   94313 Dec 15 11:48 k-01-bookings.png
+-rw-r--r-- 1 runner runner   16264 Dec 15 11:48 k-01-bookings.xml
+-rw-r--r-- 1 runner runner   95333 Dec 15 11:48 k-02-cancelled-top.png
+-rw-r--r-- 1 runner runner   16264 Dec 15 11:48 k-02-cancelled-top.xml
+-rw-r--r-- 1 runner runner   81447 Dec 15 11:49 k-11-cancelled-scroll1.png
+-rw-r--r-- 1 runner runner   14630 Dec 15 11:49 k-11-cancelled-scroll1.xml
+-rw-r--r-- 1 runner runner   94345 Dec 15 11:50 k-20-gxbqao-detail.png
+-rw-r--r-- 1 runner runner   12925 Dec 15 11:50 k-20-gxbqao-detail.xml
+-rw-r--r-- 1 runner runner   84855 Dec 15 11:50 k-21-gxbqao-detail-2.png
+-rw-r--r-- 1 runner runner   13878 Dec 15 11:50 k-21-gxbqao-detail-2.xml
+-rw-r--r-- 1 runner runner   84855 Dec 15 11:50 k-22-gxbqao-detail-3.png
+-rw-r--r-- 1 runner runner   13878 Dec 15 11:50 k-22-gxbqao-detail-3.xml
+-rw-r--r-- 1 runner runner 8587825 Dec 15 11:50 lc.txt
