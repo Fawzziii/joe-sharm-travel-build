@@ -1,0 +1,3 @@
+release v1.26
+/tmp/apk/v126.apk 6766680
+d0e011272365cd57ffa28638ff9eb022e3b201e722c5234b05e85c79604f07e1  /tmp/apk/v126.apk

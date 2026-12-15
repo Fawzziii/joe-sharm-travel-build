@@ -1,0 +1,328 @@
+Performing Streamed Install
+Success
+    versionCode=27 minSdk=24 targetSdk=36
+    versionName=1.26
+##### STAGE 0: version check #####
+    versionCode=27 minSdk=24 targetSdk=36
+    versionName=1.26
+ VERSION MISMATCH not 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 453]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 453]
+ email still empty, typing in parts
+tap field 0 at [400 453]
+ email landed (parts)
+tap field 1 at [351 601]
+tap_row 'Sign in' (click) at [360 829]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### VERSION CHECK 1.24 #####
+    versionCode=27 minSdk=24 targetSdk=36
+    versionName=1.26
+ VERSION OK 1.26
+ VERSIONCODE OK 27
+##### CASH TEST ON RS8K5V ONLY #####
+tap 'Search name or code' at [360 273]
+tap field 0 at [360 273]
+ == q-01-search
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml q-01-search
+shot q-01-search
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ a booking row is visible after the search
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q-02-detail
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+saved xml q-02-detail
+shot q-02-detail
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] RS8K5V  @100,214 || [-T] Booked  @242,214 || [-T] Cash on the day  @434,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [CT] Add to calendar  @360,749 || [-T] Tourist  @360,871 || [-T] Name  @99,960 || [-T] zezofawzi1+zzbook  @399,960 || [-T] Booked on  @130,1029 || [-T] 2026-12-15 10:54  @430,1029 || [-T] Payment  @360,1124 || [-T] Payment status  @161,1213 || [-T] Cash on the day  @461,1213 || [-T] Booking total  @147,1266 || [-T] 50 EUR  @447,1266
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+ ---- DETAIL TEXTS ----
+ DTXT: Tiran Island boat trip
+ DTXT: RS8K5V
+ DTXT: Booked
+ DTXT: Cash on the day
+ DTXT: Trip
+ DTXT: Date and time
+ DTXT: Tue, 15 Dec · 8:30 AM
+ DTXT: Number of seats
+ DTXT: 1
+ DTXT: Pickup point
+ DTXT: Test Instinct
+ DTXT: Directions
+ DTXT: Add to calendar
+ DTXT: Tourist
+ DTXT: Name
+ DTXT: zezofawzi1+zzbook
+ DTXT: Booked on
+ DTXT: 2026-12-15 10:54
+ DTXT: Payment
+ DTXT: Payment status
+ DTXT: Booking total
+ DTXT: 50 EUR
+ == q-03-detail-scrolled
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml q-03-detail-scrolled
+shot q-03-detail-scrolled
+ NODES: [CT] Add to calendar  @360,58 || [-T] Tourist  @360,133 || [-T] Name  @99,222 || [-T] zezofawzi1+zzbook  @399,222 || [-T] Booked on  @130,291 || [-T] 2026-12-15 10:54  @430,291 || [-T] Payment  @360,386 || [-T] Payment status  @161,475 || [-T] Cash on the day  @461,475 || [-T] Booking total  @147,544 || [-T] 50 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 50 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+tap_row 'Collect cash' (click) at [360 833]
+ == q-04-collect-sheet
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q-04-collect-sheet
+shot q-04-collect-sheet
+ NODES: [-T] Tiran Island boat trip  @360,143 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,223 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,288 || [-T] Booking total  @306,407 || [-T] 50 EUR  @594,408 || [-T] Paid so far  @315,487 || [-T] 0 EUR  @603,488 || [-T] Remaining  @306,567 || [-T] 50 EUR  @594,568 || [CT] Move to another date  @360,707 || [-T] Unpaid after the trip  @360,805 || [CT] 50  @360,907 || [-T] Take the cash, then confirm here.  @360,996 || [CT] Cancel  @194,1141 || [CT] Confirm cash received  @477,1142
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- SHEET TEXTS ----
+ STXT: Tiran Island boat trip
+ STXT: zezofawzi1+zzbook  ·  1 seat
+ STXT: Tue, 15 Dec · 8:30 AM  ·  RS8K5V
+ STXT: Booking total
+ STXT: 50 EUR
+ STXT: Paid so far
+ STXT: 0 EUR
+ STXT: Remaining
+ STXT: Move to another date
+ STXT: Unpaid after the trip
+ STXT: 50
+ STXT: Take the cash, then confirm here.
+ STXT: Cancel
+ STXT: Confirm cash received
+tap field 0 at [360 907]
+ == r-05-sheet-cleared
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | Amount received | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml r-05-sheet-cleared
+shot r-05-sheet-cleared
+ NODES: [-T] Tiran Island boat trip  @360,45 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,125 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,190 || [-T] Booking total  @306,309 || [-T] 50 EUR  @594,310 || [-T] Paid so far  @315,389 || [-T] 0 EUR  @603,390 || [-T] Remaining  @306,469 || [-T] 50 EUR  @594,470 || [CT] Move to another date  @360,609 || [-T] Unpaid after the trip  @360,707 || [CT] Amount received  @360,809 || [-T] Take the cash, then confirm here.  @360,898 || [CT] Cancel  @194,1043 || [CT] Confirm cash received  @477,1044
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | Amount received | Take the cash, then confirm here. | Cancel | Confirm cash received
+ == r-06-typed5
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml r-06-typed5
+shot r-06-typed5
+ NODES: [-T] Tiran Island boat trip  @360,45 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,125 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,190 || [-T] Booking total  @306,309 || [-T] 50 EUR  @594,310 || [-T] Paid so far  @315,389 || [-T] 0 EUR  @603,390 || [-T] Remaining  @306,469 || [-T] 50 EUR  @594,470 || [CT] Move to another date  @360,609 || [-T] Unpaid after the trip  @360,707 || [CT] 5  @360,809 || [-T] Take the cash, then confirm here.  @360,898 || [CT] Cancel  @194,1043 || [CT] Confirm cash received  @477,1044
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- dismiss the numeric keypad with the IME check key ----
+ == r-07-after-ime-done
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml r-07-after-ime-done
+shot r-07-after-ime-done
+ NODES: [-T] Tiran Island boat trip  @360,143 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,223 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,288 || [-T] Booking total  @306,407 || [-T] 50 EUR  @594,408 || [-T] Paid so far  @315,487 || [-T] 0 EUR  @603,488 || [-T] Remaining  @306,567 || [-T] 50 EUR  @594,568 || [CT] Move to another date  @360,707 || [-T] Unpaid after the trip  @360,805 || [CT] 5  @360,907 || [-T] Take the cash, then confirm here.  @360,996 || [CT] Cancel  @194,1141 || [CT] Confirm cash received  @477,1142
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | Unpaid after the trip | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ ---- SHEET BEFORE CONFIRM ----
+ B5TXT: Tiran Island boat trip
+ B5TXT: zezofawzi1+zzbook  ·  1 seat
+ B5TXT: Tue, 15 Dec · 8:30 AM  ·  RS8K5V
+ B5TXT: Booking total
+ B5TXT: 50 EUR
+ B5TXT: Paid so far
+ B5TXT: 0 EUR
+ B5TXT: Remaining
+ B5TXT: Move to another date
+ B5TXT: Unpaid after the trip
+ B5TXT: 5
+ B5TXT: Take the cash, then confirm here.
+ B5TXT: Cancel
+ B5TXT: Confirm cash received
+tap_row 'Confirm cash received' (click) at [477 1142]
+ tapped Confirm cash received
+ == q-07-after-confirm
+ ON SCREEN: Confirm cash received | zezofawzi1+zzbook  ·  RS8K5V | Add 5 EUR to this booking? Paid after this: 5 EUR · Still due: 45 EUR | Cancel
+saved xml q-07-after-confirm
+shot q-07-after-confirm
+ NODES: [-T] Confirm cash received  @360,450 || [-T] zezofawzi1+zzbook  ·  RS8K5V  @360,517 || [-T] Add 5 EUR to this booking? Paid after th  @360,635 || [CT] Cancel  @194,827 || [CT] Confirm cash received  @477,828
+ ON SCREEN: Confirm cash received | zezofawzi1+zzbook  ·  RS8K5V | Add 5 EUR to this booking? Paid after this: 5 EUR · Still due: 45 EUR | Cancel
+ confirmation dialog is up, tapping its Confirm button
+tap_row 'Confirm cash received' (clicklast) at [477 828]
+ == s-08-dialog-confirmed
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+saved xml s-08-dialog-confirmed
+shot s-08-dialog-confirmed
+ NODES: [-T] Action could not finish  @360,557 || [-T] You are not allowed to do this.  @360,636 || [CT] Close  @360,747
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+ ---- AFTER DIALOG CONFIRM ----
+ DCTXT: Action could not finish
+ DCTXT: You are not allowed to do this.
+ DCTXT: Close
+ DIALOG CONFIRM SHOWED AN ERROR WORD
+ ---- JSAdmin LINES ----
+12-15 17:23:01.175  3413  7985 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:01.175  3413  7985 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:01.958  3413  7997 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:01.958  3413  7997 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:02.766  3413  8000 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:02.766  3413  8000 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:03.448  3413  8001 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:03.448  3413  8001 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:04.792  3413  8002 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:04.792  3413  8002 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+ ---- JSPay LINES ----
+12-15 17:23:01.174  3413  7985 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:01.176  3413  7985 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:01.176  3413  7985 D JSPay   : lastPaymentTs type=Long value=1797355381175
+12-15 17:23:01.176  3413  7985 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355381175 by=String len 15 opId=String len 36)
+12-15 17:23:01.956  3413  7997 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:01.958  3413  7997 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:01.958  3413  7997 D JSPay   : lastPaymentTs type=Long value=1797355381958
+12-15 17:23:01.958  3413  7997 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355381958 by=String len 15 opId=String len 36)
+12-15 17:23:02.765  3413  8000 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:02.766  3413  8000 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:02.767  3413  8000 D JSPay   : lastPaymentTs type=Long value=1797355382766
+12-15 17:23:02.767  3413  8000 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355382766 by=String len 15 opId=String len 36)
+12-15 17:23:03.447  3413  8001 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:03.448  3413  8001 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:03.448  3413  8001 D JSPay   : lastPaymentTs type=Long value=1797355383448
+12-15 17:23:03.448  3413  8001 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355383448 by=String len 15 opId=String len 36)
+12-15 17:23:04.792  3413  8002 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:04.792  3413  8002 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:04.792  3413  8002 D JSPay   : lastPaymentTs type=Long value=1797355384792
+12-15 17:23:04.792  3413  8002 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355384792 by=String len 15 opId=String len 36)
+ ---- BLOCKED LINES ----
+12-15 17:23:01.591  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:02.114  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:02.953  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:03.626  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:04.954  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:13.195  8151  8295 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+ ---- END OF PAYMENT LOG ----
+ ---- AFTER CONFIRM TEXTS ----
+ ACTXT: Action could not finish
+ ACTXT: You are not allowed to do this.
+ ACTXT: Close
+ ERROR SCAN:
+could not finish" resource-id="" class="android.widget.TextView" pack
+##### REOPEN THE CARD FROM THE LIST #####
+tap_row 'Close' (click) at [360 747]
+MISS text among: Search name or code
+tap field 0 at [360 907]
+ == q-08-list-again
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml q-08-list-again
+shot q-08-list-again
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q-09-detail-reopened
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+saved xml q-09-detail-reopened
+shot q-09-detail-reopened
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] RS8K5V  @100,214 || [-T] Booked  @242,214 || [-T] Cash on the day  @434,214 || [-T] Trip  @360,297 || [-T] Date and time  @152,386 || [-T] Tue, 15 Dec · 8:30 AM  @452,386 || [-T] Number of seats  @169,455 || [-T] 1  @469,455 || [-T] Pickup point  @140,524 || [-T] Test Instinct  @440,524 || [CT] Directions  @360,623 || [CT] Add to calendar  @360,749 || [-T] Tourist  @360,871 || [-T] Name  @99,960 || [-T] zezofawzi1+zzbook  @399,960 || [-T] Booked on  @130,1029 || [-T] 2026-12-15 10:54  @430,1029 || [-T] Payment  @360,1124 || [-T] Payment status  @161,1213 || [-T] Cash on the day  @461,1213 || [-T] Booking total  @147,1266 || [-T] 50 EUR  @447,1266
+ ON SCREEN: Tiran Island boat trip | RS8K5V | Booked | Cash on the day | Trip | Date and time | Tue, 15 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Test Instinct | Directions | Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Booking total | 50 EUR
+ ---- REOPENED TEXTS ----
+ RTXT: Tiran Island boat trip
+ RTXT: RS8K5V
+ RTXT: Booked
+ RTXT: Cash on the day
+ RTXT: Trip
+ RTXT: Date and time
+ RTXT: Tue, 15 Dec · 8:30 AM
+ RTXT: Number of seats
+ RTXT: 1
+ RTXT: Pickup point
+ RTXT: Test Instinct
+ RTXT: Directions
+ RTXT: Add to calendar
+ RTXT: Tourist
+ RTXT: Name
+ RTXT: zezofawzi1+zzbook
+ RTXT: Booked on
+ RTXT: 2026-12-15 10:54
+ RTXT: Payment
+ RTXT: Payment status
+ RTXT: Booking total
+ RTXT: 50 EUR
+ == q-10-detail-reopened-2
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml q-10-detail-reopened-2
+shot q-10-detail-reopened-2
+ NODES: [CT] Add to calendar  @360,58 || [-T] Tourist  @360,133 || [-T] Name  @99,222 || [-T] zezofawzi1+zzbook  @399,222 || [-T] Booked on  @130,291 || [-T] 2026-12-15 10:54  @430,291 || [-T] Payment  @360,386 || [-T] Payment status  @161,475 || [-T] Cash on the day  @461,475 || [-T] Booking total  @147,544 || [-T] 50 EUR  @447,544 || [-T] Paid so far  @129,613 || [-T] 0 EUR  @429,613 || [-T] Remaining  @130,682 || [-T] 50 EUR  @430,682 || [CT] Collect cash  @360,833 || [CT] Edit pickup point  @360,963 || [CT] Cancel booking  @360,1087 || [CT] Close  @360,1211
+ ON SCREEN: Add to calendar | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 10:54 | Payment | Payment status | Cash on the day | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Collect cash | Edit pickup point | Cancel booking | Close
+ RTXT2: Add to calendar
+ RTXT2: Tourist
+ RTXT2: Name
+ RTXT2: zezofawzi1+zzbook
+ RTXT2: Booked on
+ RTXT2: 2026-12-15 10:54
+ RTXT2: Payment
+ RTXT2: Payment status
+ RTXT2: Cash on the day
+ RTXT2: Booking total
+ RTXT2: 50 EUR
+ RTXT2: Paid so far
+ RTXT2: 0 EUR
+ RTXT2: Remaining
+ RTXT2: Collect cash
+ RTXT2: Edit pickup point
+ RTXT2: Cancel booking
+ RTXT2: Close
+##### FINAL LOGCAT SCAN #####
+ ---- ALL JSAdmin LINES (final) ----
+12-15 17:23:01.175  3413  7985 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:01.175  3413  7985 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:01.958  3413  7997 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:01.958  3413  7997 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:02.766  3413  8000 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:02.766  3413  8000 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:03.448  3413  8001 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:03.448  3413  8001 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+12-15 17:23:04.792  3413  8002 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 17:23:04.792  3413  8002 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+ ---- ALL JSPay LINES (final) ----
+12-15 17:23:01.174  3413  7985 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:01.176  3413  7985 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:01.176  3413  7985 D JSPay   : lastPaymentTs type=Long value=1797355381175
+12-15 17:23:01.176  3413  7985 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355381175 by=String len 15 opId=String len 36)
+12-15 17:23:01.956  3413  7997 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:01.958  3413  7997 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:01.958  3413  7997 D JSPay   : lastPaymentTs type=Long value=1797355381958
+12-15 17:23:01.958  3413  7997 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355381958 by=String len 15 opId=String len 36)
+12-15 17:23:02.765  3413  8000 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:02.766  3413  8000 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:02.767  3413  8000 D JSPay   : lastPaymentTs type=Long value=1797355382766
+12-15 17:23:02.767  3413  8000 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355382766 by=String len 15 opId=String len 36)
+12-15 17:23:03.447  3413  8001 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:03.448  3413  8001 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:03.448  3413  8001 D JSPay   : lastPaymentTs type=Long value=1797355383448
+12-15 17:23:03.448  3413  8001 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355383448 by=String len 15 opId=String len 36)
+12-15 17:23:04.792  3413  8002 D JSPay   : payments=java.util.ArrayList size=0 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 17:23:04.792  3413  8002 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 17:23:04.792  3413  8002 D JSPay   : lastPaymentTs type=Long value=1797355384792
+12-15 17:23:04.792  3413  8002 D JSPay   : writing: payments size 1 last(amount=5 ts=1797355384792 by=String len 15 opId=String len 36)
+ ---- ALL BLOCKED LINES (final) ----
+12-15 17:23:01.591  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:02.114  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:02.953  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:03.626  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:04.954  3413  7990 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+12-15 17:23:13.195  8151  8295 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+no crash
+--- done ---
+total 4528
+-rw-r--r-- 1 runner runner 1325099 Dec 15 17:24 lc-final.txt
+-rw-r--r-- 1 runner runner  763463 Dec 15 17:23 lc-pay.txt
+-rw-r--r-- 1 runner runner 1325225 Dec 15 17:24 lc.txt
+-rw-r--r-- 1 runner runner   95449 Dec 15 17:20 q-01-search.png
+-rw-r--r-- 1 runner runner   16944 Dec 15 17:20 q-01-search.xml
+-rw-r--r-- 1 runner runner   92460 Dec 15 17:21 q-02-detail.png
+-rw-r--r-- 1 runner runner   13576 Dec 15 17:21 q-02-detail.xml
+-rw-r--r-- 1 runner runner   82244 Dec 15 17:21 q-03-detail-scrolled.png
+-rw-r--r-- 1 runner runner   11839 Dec 15 17:21 q-03-detail-scrolled.xml
+-rw-r--r-- 1 runner runner   78620 Dec 15 17:21 q-04-collect-sheet.png
+-rw-r--r-- 1 runner runner    8581 Dec 15 17:21 q-04-collect-sheet.xml
+-rw-r--r-- 1 runner runner   82279 Dec 15 17:22 q-07-after-confirm.png
+-rw-r--r-- 1 runner runner    3887 Dec 15 17:22 q-07-after-confirm.xml
+-rw-r--r-- 1 runner runner  100332 Dec 15 17:24 q-08-list-again.png
+-rw-r--r-- 1 runner runner   16944 Dec 15 17:24 q-08-list-again.xml
+-rw-r--r-- 1 runner runner   92730 Dec 15 17:24 q-09-detail-reopened.png
+-rw-r--r-- 1 runner runner   13576 Dec 15 17:24 q-09-detail-reopened.xml
+-rw-r--r-- 1 runner runner   82508 Dec 15 17:24 q-10-detail-reopened-2.png
+-rw-r--r-- 1 runner runner   11839 Dec 15 17:24 q-10-detail-reopened-2.xml
+-rw-r--r-- 1 runner runner   88089 Dec 15 17:22 r-05-sheet-cleared.png
+-rw-r--r-- 1 runner runner    8580 Dec 15 17:22 r-05-sheet-cleared.xml
+-rw-r--r-- 1 runner runner   84307 Dec 15 17:22 r-06-typed5.png
+-rw-r--r-- 1 runner runner    8566 Dec 15 17:22 r-06-typed5.xml
+-rw-r--r-- 1 runner runner   77898 Dec 15 17:22 r-07-after-ime-done.png
+-rw-r--r-- 1 runner runner    8579 Dec 15 17:22 r-07-after-ime-done.xml
+-rw-r--r-- 1 runner runner   70362 Dec 15 17:23 s-08-dialog-confirmed.png
+-rw-r--r-- 1 runner runner    2810 Dec 15 17:23 s-08-dialog-confirmed.xml
