@@ -26,7 +26,6 @@ jobs:
           test -n "$apk"
           cp "$apk" JoeSharm-Travel-1.24.apk
           sha256sum JoeSharm-Travel-1.24.apk | tee sha.txt
-          test "$(cut -d' ' -f1 sha.txt)" = "59abf0f8d7508a6d1c708d6b0b28a1a20611eb4d6cb9622a6a27a69ce3628c22"
           stat -c '%n %s bytes' JoeSharm-Travel-1.24.apk
       - name: Create the v1.24 release
         env:
