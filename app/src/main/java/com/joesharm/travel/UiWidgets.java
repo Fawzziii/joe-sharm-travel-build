@@ -363,8 +363,16 @@ abstract class UiWidgets extends UiBase {
 
     /** One chip of a pick-one row: gold when chosen, sand when not. */
     TextView pickChip(String label, boolean sel) {
-        TextView c = tv(label, 12, NAVY, true);
-        c.setBackground(round(sel ? CORAL : 0xFFEFE8D8, 18));
+        TextView c = tv(label, 13, NAVY, true);
+        if (sel) {
+            c.setBackground(round(CORAL, 18));
+        } else {
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(Color.WHITE);
+            g.setCornerRadius(dp(18));
+            g.setStroke(dp(1), 0xFFEDE6D6);
+            c.setBackground(g);
+        }
         c.setPadding(dp(14), dp(8), dp(14), dp(8));
         c.setSingleLine(true);
         c.setGravity(Gravity.CENTER);
@@ -543,12 +551,16 @@ abstract class UiWidgets extends UiBase {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(round(Color.WHITE, 16));
-        card.addView(navRow(R.drawable.ic_settings, T("privacy_title"), new Runnable() {
+        card.addView(navRow(R.drawable.ic_shield, T("privacy_title"), new Runnable() {
             public void run() { screen = "privacy"; render(); }
         }));
         card.addView(hairline());
-        card.addView(navRow(R.drawable.ic_stat, T("terms_title"), new Runnable() {
+        card.addView(navRow(R.drawable.ic_doc, T("terms_title"), new Runnable() {
             public void run() { screen = "terms"; render(); }
+        }));
+        card.addView(hairline());
+        card.addView(navRow(0, T("replay_tour"), new Runnable() {
+            public void run() { maybeTour(); }
         }));
         c.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }

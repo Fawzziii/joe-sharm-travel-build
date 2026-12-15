@@ -565,12 +565,30 @@ class Extras {
         if (code.isEmpty()) return;
         LinearLayout c = cardBox(m, 14);
         c.addView(m.tv(m.T("referral"), 13, MainActivity.TEAL, true));
-        TextView cd = m.tv(code, 22, MainActivity.NAVY, true);
+        // The code sits in its own box with a copy button, so it reads as a value, not as text.
+        LinearLayout box = new LinearLayout(m);
+        box.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xFFF7F2E8);
+        bg.setCornerRadius(m.dp(12));
+        box.setBackground(bg);
+        box.setPadding(m.dp(16), 0, m.dp(12), 0);
+        box.setMinimumHeight(m.dp(56));
+        TextView cd = m.tv(code, 20, MainActivity.NAVY, true);
         cd.setTextDirection(View.TEXT_DIRECTION_LTR);
-        c.addView(cd, m.lp(6));
+        box.addView(cd, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView copy = m.tv("\u2398", 20, MainActivity.MUTED, false);
+        copy.setPadding(m.dp(8), m.dp(8), m.dp(8), m.dp(8));
+        box.addView(copy);
+        box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) m.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("code", code));
+            m.toast(m.T("copied"));
+        } });
+        c.addView(box, m.lp(8));
         c.addView(m.tv(m.T("referral_note"), 12, MainActivity.MUTED, false), m.lp(4));
         final String msg = m.T("referral_msg") + " " + code;
-        Button sh = m.btn(m.T("share_wa"), MainActivity.GREENOK);
+        Button sh = m.btn(m.T("share_wa"), 0xFF128C7E);
         sh.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("text/plain");
