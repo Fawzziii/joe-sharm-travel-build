@@ -1,0 +1,69 @@
+name: publish 1.25 (one-time)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-publish-125.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the signed APK built from this branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh run download 49584137036 --repo "${{ github.repository }}" --dir artifact
+          apk="$(find artifact -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          cp "$apk" JoeSharm-Travel-1.25.apk
+          sha256sum JoeSharm-Travel-1.25.apk | tee sha.txt
+          stat -c '%n %s bytes' JoeSharm-Travel-1.25.apk
+      - name: Create the v1.25 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHA="$(sha256sum JoeSharm-Travel-1.25.apk | cut -d' ' -f1)"
+          SIZE="$(stat -c%s JoeSharm-Travel-1.25.apk)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.25 (26)
+
+          What is new in 1.25:
+          - The Google account photo is read and shown as the avatar; the first letter when there is none.
+          - Home opens on Welcome and the name, with the favourites heart and the avatar on one row.
+          - Search is a 48dp field with a filter button that carries the count of active filters.
+          - One filter sheet: sort, price bands with trip counts, trip type, and seats available, with a live "Show N trips".
+          - Trip cards carry a seat count with a chair icon and the rating (0.0 (0) until real reviews exist).
+          - Explore opens on the same search row, with a fixed category grid and the Egypt guide card.
+          - Account: profile card, outlined language and currency chips, a real reminders switch, an invite code box that copies, and a Help card with the support thread.
+          - Sign out and Delete my account moved to the bottom of Account, behind a confirmation sheet.
+          - WhatsApp buttons use the brand colour; Privacy, Terms and Replay tour are one row each.
+          - Cash collection logs the field types the booking rules read, and refuses early when a field is the wrong type.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $GITHUB_SHA
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.25 JoeSharm-Travel-1.25.apk \
+            --repo "${{ github.repository }}" \
+            --target "$GITHUB_SHA" \
+            --title "Joe Sharm Travel 1.25" \
+            --notes-file notes.md
+      - name: Verify the published asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh release view v1.25 --repo "${{ github.repository }}" --json tagName,isDraft,assets \
+            --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
