@@ -1,0 +1,35 @@
+name: apply 1.27 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-apply-127.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Apply, compile, commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDliYmExNjkuLjdiYmQwYWEgMTAwNjQ0Ci0tLSBhL2FwcC9idWlsZC5ncmFkbGUKKysrIGIvYXBwL2J1aWxkLmdyYWRsZQpAQCAtNiw4ICs2LDggQEAgYW5kcm9pZCB7CiAgICAgYXBwbGljYXRpb25JZCAnY29tLmpvZXNoYXJtdHJhdmVsLmFwcCcKICAgICBtaW5TZGsgMjQKICAgICB0YXJnZXRTZGsgMzYKLSAgICB2ZXJzaW9uQ29kZSAyNwotICAgIHZlcnNpb25OYW1lICcxLjI2JworICAgIHZlcnNpb25Db2RlIDI4CisgICAgdmVyc2lvbk5hbWUgJzEuMjcnCiAgICAgLy8gMzItYml0IHg4NiBpcyBlbXVsYXRvci1vbmx5IGFuZCBkZWFkIG9uIHBob25lczogZHJvcHBpbmcgaXQgdGFrZXMgdGhlIEFQSyBmcm9tIH42OSBNQiB0byB+NTAgTUIuCiAgICAgLy8gRXZlcnkgcmVhbCBwaG9uZSBpcyBhcm02NC12OGEgKG9yIHRoZSBvbGRlciBhcm1lYWJpLXY3YSksIGFuZCB0aGUgdGVzdCBlbXVsYXRvciBpcyB4ODZfNjQuCiAgICAgbmRrIHsgYWJpRmlsdGVycyAnYXJtZWFiaS12N2EnLCAnYXJtNjQtdjhhJywgJ3g4Nl82NCcgfQpkaWZmIC0tZ2l0IGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaUJhc2UuamF2YSBiL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlCYXNlLmphdmEKaW5kZXggZDJjODZkZi4uYzEwNjJlOCAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaUJhc2UuamF2YQorKysgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpQmFzZS5qYXZhCkBAIC0xNjk0LDcgKzE2OTQsNyBAQCBhYnN0cmFjdCBjbGFzcyBVaUJhc2UgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICAgICAgIGZvciAoaW50IGsgPSAwOyBrIDwgY2F0cy5zaXplKCk7IGsgKz0gMikgewogICAgICAgICAgICAgTGluZWFyTGF5b3V0IHIyID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgICAgIGZvciAoaW50IG0gPSAwOyBtIDwgMjsgbSsrKSB7Ci0gICAgICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBsMiA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKDAsIGZyb21Ib21lID8gVmlld0dyb3VwLkxheW91dFBhcmFtcy5XUkFQX0NPTlRFTlQgOiBkcCgxMjQpLCAxZik7CisgICAgICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBsMiA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKDAsIGZyb21Ib21lID8gVmlld0dyb3VwLkxheW91dFBhcmFtcy5XUkFQX0NPTlRFTlQgOiBkcCgxMzYpLCAxZik7CiAgICAgICAgICAgICAgICAgaWYgKG0gPT0gMSkgeyBpZiAocnRsKCkpIGwyLnJpZ2h0TWFyZ2luID0gZHAoMTIpOyBlbHNlIGwyLmxlZnRNYXJnaW4gPSBkcCgxMik7IH0KICAgICAgICAgICAgICAgICBpZiAoayArIG0gPj0gY2F0cy5zaXplKCkpIHsgcjIuYWRkVmlldyhuZXcgVmlldyh0aGlzKSwgbDIpOyBjb250aW51ZTsgfQogICAgICAgICAgICAgICAgIGZpbmFsIFN0cmluZyBjYXQgPSBjYXRzLmdldChrICsgbSk7CkBAIC0xNzE5LDYgKzE3MTksOCBAQCBhYnN0cmFjdCBjbGFzcyBVaUJhc2UgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICAgICAgICAgICAgICAgVGV4dFZpZXcgbm0gPSB0dihUKFN0b3JlLmNhdEtleShjYXQpKSwgMTUsIElOSywgdHJ1ZSk7CiAgICAgICAgICAgICAgICAgbm0uc2V0R3Jhdml0eShydGwoKSA/IEdyYXZpdHkuUklHSFQgOiBHcmF2aXR5LkxFRlQpOwogICAgICAgICAgICAgICAgIG5tLnNldE1heExpbmVzKDIpOworICAgICAgICAgICAgICAgIG5tLnNldEluY2x1ZGVGb250UGFkZGluZyhmYWxzZSk7CisgICAgICAgICAgICAgICAgbm0uc2V0TGluZVNwYWNpbmcoZHAoMiksIDFmKTsKICAgICAgICAgICAgICAgICBubS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CiAgICAgICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBubHAgPSBscCgxMCk7CiAgICAgICAgICAgICAgICAgbmxwLndlaWdodCA9IDFmOwpkaWZmIC0tZ2l0IGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YSBiL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlXaWRnZXRzLmphdmEKaW5kZXggYzk3MjJjYy4uOWU5YTYyYiAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQorKysgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhCkBAIC0xNTg1LDggKzE1ODUsOSBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogICAgICAgICBpbnQgZ2EgPSBydGwoKSA/IEdyYXZpdHkuUklHSFQgOiBHcmF2aXR5LkxFRlQ7CiAgICAgICAgIFRleHRWaWV3IG5tID0gdHYodC50aXRsZShsaSkudHJpbSgpLCAxNCwgSU5LLCB0cnVlKTsKICAgICAgICAgbm0uc2V0R3Jhdml0eShnYSk7Ci0gICAgICAgIC8vIExldCBhIHNob3J0IHRpdGxlIHVzZSBvbmUgbGluZTsgcmVzZXJ2ZSB0aGUgc2Vjb25kIGxpbmUgb25seSBpZiB0aGUgdGl0bGUgd3JhcHMuCisgICAgICAgIC8vIFR3byBsaW5lcyBhcmUgcmVzZXJ2ZWQgb24gZXZlcnkgY2FyZCwgc28gcHJpY2UgYW5kIG1ldGEgc3RhcnQgb24gdGhlIHNhbWUgbGluZSBldmVyeXdoZXJlLgogICAgICAgICBubS5zZXRNYXhMaW5lcygyKTsKKyAgICAgICAgbm0uc2V0TWluTGluZXMoMik7CiAgICAgICAgIG5tLnNldEVsbGlwc2l6ZShhbmRyb2lkLnRleHQuVGV4dFV0aWxzLlRydW5jYXRlQXQuRU5EKTsKICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBubCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKHcsIC0yKTsKICAgICAgICAgbmwudG9wTWFyZ2luID0gZHAoNik7Cg==' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'ui 1.27: category cards 136dp without clipping, two-line title space on trip cards; version 1.27 (28)'
+          git push origin HEAD:qa-1.20
