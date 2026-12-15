@@ -1,1 +1,65 @@
+name: publish 1.24 (one-time)
 
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-publish-124.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take the newest signed APK built from this branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          id=$(gh run list --repo "${{ github.repository }}" --workflow=4-android-signed-apk.yml --branch=qa-1.20 --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId')
+          test -n "$id"
+          echo "source run: $id"
+          gh run download "$id" --repo "${{ github.repository }}" --dir artifact
+          apk="$(find artifact -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          cp "$apk" JoeSharm-Travel-1.24.apk
+          sha256sum JoeSharm-Travel-1.24.apk | tee sha.txt
+          stat -c '%n %s bytes' JoeSharm-Travel-1.24.apk
+      - name: Create the v1.24 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          SHA="$(sha256sum JoeSharm-Travel-1.24.apk | cut -d' ' -f1)"
+          SIZE="$(stat -c%s JoeSharm-Travel-1.24.apk)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.24 (25)
+
+          What is new in 1.24:
+          - Cash collection on a booking no longer fails: the payment write carries only the fields the rules allow.
+          - Moving a departure no longer writes a field the rules reject, so seats travel with the move.
+          - One header bar across the app (56dp, back arrow, 20sp title); the navy bar and the repeated wordmark are gone.
+          - Date grid is three even columns, first fourteen days, with "Show more dates" opening a month picker.
+          - Privacy, terms, users, activity log and support are one 64dp row each, with a gold dot when support has a new message.
+          - One field style across every form, and the trip editor is split into three sections with the save button pinned at the bottom.
+          - Booking list: choosing a status chip now hides the unfiltered "Guests going today" summary, so the results start at the top.
+          - Colour and spacing pass: readable gold and green text, darker placeholders, 1.45 line spacing, 16dp margins, 12dp between cards.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $GITHUB_SHA
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.24 JoeSharm-Travel-1.24.apk             --repo "${{ github.repository }}"             --target "$GITHUB_SHA"             --title "Joe Sharm Travel 1.24"             --notes-file notes.md
+      - name: Verify the published asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh release view v1.24 --repo "${{ github.repository }}" --json tagName,isDraft,assets \
+            --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
