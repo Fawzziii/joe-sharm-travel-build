@@ -1,0 +1,86 @@
+name: release 1.34 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-135.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.34 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDg4OGJlYTU1Li5kNTUxOTkyMyAxMDA2NDQKLS0tIGEvYXBwL2J1aWxkLmdyYWRsZQorKysgYi9hcHAvYnVpbGQuZ3JhZGxlCkBAIC02LDggKzYsOCBAQCBhbmRyb2lkIHsKICAgICBhcHBsaWNhdGlvbklkICdjb20uam9lc2hhcm10cmF2ZWwuYXBwJwogICAgIG1pblNkayAyNAogICAgIHRhcmdldFNkayAzNgotICAgIHZlcnNpb25Db2RlIDM1Ci0gICAgdmVyc2lvbk5hbWUgJzEuMzMnCisgICAgdmVyc2lvbkNvZGUgMzYKKyAgICB2ZXJzaW9uTmFtZSAnMS4zNCcKICAgICAvLyAzMi1iaXQgeDg2IGlzIGVtdWxhdG9yLW9ubHkgYW5kIGRlYWQgb24gcGhvbmVzOiBkcm9wcGluZyBpdCB0YWtlcyB0aGUgQVBLIGZyb20gfjY5IE1CIHRvIH41MCBNQi4KICAgICAvLyBFdmVyeSByZWFsIHBob25lIGlzIGFybTY0LXY4YSAob3IgdGhlIG9sZGVyIGFybWVhYmktdjdhKSwgYW5kIHRoZSB0ZXN0IGVtdWxhdG9yIGlzIHg4Nl82NC4KICAgICBuZGsgeyBhYmlGaWx0ZXJzICdhcm1lYWJpLXY3YScsICdhcm02NC12OGEnLCAneDg2XzY0JyB9CmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQppbmRleCA5MmYzYmM0Zi4uYzBlM2U2MzkgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlXaWRnZXRzLmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQpAQCAtMTA4NiwyMSArMTA4NiwyMSBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogCiAgICAgLyoqIFRoZSBmaWx0ZXIgc2hlZXQ6IHNvcnQsIHByaWNlLCB0eXBlLCBzZWF0cywgYW5kIG9uZSBnb2xkIGJ1dHRvbiB0aGF0IHNheXMgaG93IG1hbnkgdHJpcHMgYXJlIGxlZnQuICovCiAgICAgdm9pZCBmaWx0ZXJzU2hlZXQoKSB7Ci0gICAgICAgIExpbmVhckxheW91dCBmID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKLSAgICAgICAgZi5zZXRPcmllbnRhdGlvbihMaW5lYXJMYXlvdXQuVkVSVElDQUwpOwotICAgICAgICBmLnNldFBhZGRpbmcoZHAoMjApLCBkcCgxMCksIGRwKDIwKSwgMCk7CisgICAgICAgIExpbmVhckxheW91dCByb290ID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKKyAgICAgICAgcm9vdC5zZXRPcmllbnRhdGlvbihMaW5lYXJMYXlvdXQuVkVSVElDQUwpOworICAgICAgICByb290LnNldFBhZGRpbmcoZHAoMjApLCBkcCgxMCksIGRwKDIwKSwgMCk7CiAgICAgICAgIFZpZXcgaGFuZGxlID0gbmV3IFZpZXcodGhpcyk7CiAgICAgICAgIGhhbmRsZS5zZXRCYWNrZ3JvdW5kKHJvdW5kKDB4RkZFM0RDQ0IsIDMpKTsKICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBocCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKGRwKDQwKSwgZHAoNCkpOwogICAgICAgICBocC5ncmF2aXR5ID0gR3Jhdml0eS5DRU5URVJfSE9SSVpPTlRBTDsKLSAgICAgICAgZi5hZGRWaWV3KGhhbmRsZSwgaHApOworICAgICAgICByb290LmFkZFZpZXcoaGFuZGxlLCBocCk7CiAgICAgICAgIExpbmVhckxheW91dCBoZWFkID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgaGVhZC5zZXRHcmF2aXR5KEdyYXZpdHkuQ0VOVEVSX1ZFUlRJQ0FMKTsKICAgICAgICAgaGVhZC5hZGRWaWV3KHR2KFQoImZpbHRlcnMiKSwgMTgsIE5BVlksIHRydWUpLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygwLCAtMiwgMWYpKTsKICAgICAgICAgVGV4dFZpZXcgY2xvc2UgPSB0digiXHUwMGQ3IiwgMjIsIE5BVlksIGZhbHNlKTsKICAgICAgICAgY2xvc2Uuc2V0UGFkZGluZyhkcCg4KSwgMCwgZHAoOCksIDApOwogICAgICAgICBoZWFkLmFkZFZpZXcoY2xvc2UpOwotICAgICAgICBmLmFkZFZpZXcoaGVhZCwgbHAoMTIpKTsKKyAgICAgICAgcm9vdC5hZGRWaWV3KGhlYWQsIGxwKDEwKSk7CiAKICAgICAgICAgZmluYWwgVGV4dFZpZXcgY291bnQgPSB0digiIiwgMTUsIE5BVlksIHRydWUpOwogICAgICAgICBmaW5hbCBCdXR0b24gc2hvdyA9IGJ0bigiIiwgQ09SQUwpOwpAQCAtMTEwOSw3ICsxMTA5LDEzIEBAIGFic3RyYWN0IGNsYXNzIFVpV2lkZ2V0cyBleHRlbmRzIFVpQmFzZSB7CiAgICAgICAgICAgICBjb3VudC5zZXRUZXh0KGxhYmVsKTsKICAgICAgICAgICAgIHNob3cuc2V0VGV4dChsYWJlbCk7CiAgICAgICAgIH0gfTsKLSAgICAgICAgZi5hZGRWaWV3KHR2KFQoInNvcnRfYnkiKSwgMTQsIE5BVlksIHRydWUpLCBscCgxMikpOworCisgICAgICAgIC8vIEV2ZXJ5dGhpbmcgYWJvdmUgdGhlIGZvb3RlciBsaXZlcyBpbiB0aGUgc2Nyb2xsZXIsIHNvIGEgbG9uZ2VyIHNoZWV0IGNhbiBuZXZlciBwdXNoIHRoZSBvbmUKKyAgICAgICAgLy8gYnV0dG9uIHRoYXQgYXBwbGllcyB0aGUgZmlsdGVycyBvZmYgdGhlIGJvdHRvbSBvZiB0aGUgc2NyZWVuLgorICAgICAgICBMaW5lYXJMYXlvdXQgYm9keSA9IG5ldyBMaW5lYXJMYXlvdXQodGhpcyk7CisgICAgICAgIGJvZHkuc2V0T3JpZW50YXRpb24oTGluZWFyTGF5b3V0LlZFUlRJQ0FMKTsKKworICAgICAgICBib2R5LmFkZFZpZXcodHYoVCgic29ydF9ieSIpLCAxNCwgTkFWWSwgdHJ1ZSksIGxwKDgpKTsKICAgICAgICAgTGluZWFyTGF5b3V0IHNvcnRSb3cgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBmaW5hbCBTdHJpbmdbXSBzb3J0cyA9IHtUKCJyZWNvbW1lbmRlZCIpLCBUKCJjaGVhcGVzdCIpLCBUKCJzaG9ydGVzdCIpfTsKICAgICAgICAgZmluYWwgamF2YS51dGlsLkxpc3Q8VGV4dFZpZXc+IHNvcnRDaGlwcyA9IG5ldyBqYXZhLnV0aWwuQXJyYXlMaXN0PFRleHRWaWV3PigpOwpAQCAtMTEzNyw5ICsxMTQzLDkgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgICAgIHNvcnRSb3cuYWRkVmlldyhjLCBwKTsKICAgICAgICAgICAgIHNvcnRDaGlwcy5hZGQoYyk7CiAgICAgICAgIH0KLSAgICAgICAgZi5hZGRWaWV3KGNoaXBTY3JvbGwoc29ydFJvdyksIGxwKDgpKTsKKyAgICAgICAgYm9keS5hZGRWaWV3KGNoaXBTY3JvbGwoc29ydFJvdyksIGxwKDYpKTsKIAotICAgICAgICBmLmFkZFZpZXcodHYoVCgicHJpY2VfcmFuZ2UiKSwgMTQsIE5BVlksIHRydWUpLCBscCgxNikpOworICAgICAgICBib2R5LmFkZFZpZXcodHYoVCgicHJpY2VfcmFuZ2UiKSwgMTQsIE5BVlksIHRydWUpLCBscCgxNCkpOwogICAgICAgICBTdHJpbmcgY29kZSA9IGN1ckNvZGUoKTsKICAgICAgICAgaWYgKHJhdGVPZihjb2RlKSA8PSAwKSBjb2RlID0gIkVVUiI7CiAgICAgICAgIFN0cmluZyBsbyA9IGFtb3VudFdpdGhDb2RlKGJhbmRMaW1pdCgyNSksIGNvZGUpLCBoaSA9IGFtb3VudFdpdGhDb2RlKGJhbmRMaW1pdCg1MCksIGNvZGUpOwpAQCAtMTE1OCwxMCArMTE2NCwxMCBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogICAgICAgICAgICAgICAgIHJlZnJlc2gucnVuKCk7CiAgICAgICAgICAgICAgICAgcmVuZGVyKCk7CiAgICAgICAgICAgICB9IH0pOwotICAgICAgICAgICAgZi5hZGRWaWV3KHJvdywgbHAoOCkpOworICAgICAgICAgICAgYm9keS5hZGRWaWV3KHJvdywgbHAoNikpOwogICAgICAgICB9CiAKLSAgICAgICAgZi5hZGRWaWV3KHR2KFQoInRyaXBfdHlwZSIpLCAxNCwgTkFWWSwgdHJ1ZSksIGxwKDE2KSk7CisgICAgICAgIGJvZHkuYWRkVmlldyh0dihUKCJ0cmlwX3R5cGUiKSwgMTQsIE5BVlksIHRydWUpLCBscCgxNCkpOwogICAgICAgICBGbG93IHR5cGVzID0gbmV3IEZsb3codGhpcywgcnRsKCksIGRwKDgpKTsKICAgICAgICAgZmluYWwgU3RyaW5nW10gdE5hbWVzID0ge1QoImZ1bGxfZGF5IiksIFQoImhhbGZfZGF5IiksIFQoInN1bnNldCIpLCBUKCJtdWx0aV9kYXkiKX07CiAgICAgICAgIGZpbmFsIGJvb2xlYW5bXSB0U3RhdGUgPSB7ZkZ1bGxEYXksIGZIYWxmRGF5LCBmU3Vuc2V0LCBmTXVsdGlEYXl9OwpAQCAtMTE4Niw3ICsxMTkyLDcgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgICAgIH0gfSk7CiAgICAgICAgICAgICB0eXBlcy5hZGRWaWV3KGMpOwogICAgICAgICB9Ci0gICAgICAgIGYuYWRkVmlldyh0eXBlcywgbHAoOCkpOworICAgICAgICBib2R5LmFkZFZpZXcodHlwZXMsIGxwKDYpKTsKIAogICAgICAgICBMaW5lYXJMYXlvdXQgc2VhdHMgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBzZWF0cy5zZXRHcmF2aXR5KEdyYXZpdHkuQ0VOVEVSX1ZFUlRJQ0FMKTsKQEAgLTEyMDEsNyArMTIwNywxOCBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogICAgICAgICAgICAgfQogICAgICAgICB9KTsKICAgICAgICAgc2VhdHMuYWRkVmlldyhzdyk7Ci0gICAgICAgIGYuYWRkVmlldyhzZWF0cywgbHAoMTYpKTsKKyAgICAgICAgYm9keS5hZGRWaWV3KHNlYXRzLCBscCgxNCkpOworCisgICAgICAgIGFuZHJvaWQud2lkZ2V0LlNjcm9sbFZpZXcgc2MgPSBuZXcgYW5kcm9pZC53aWRnZXQuU2Nyb2xsVmlldyh0aGlzKTsKKyAgICAgICAgc2Muc2V0RmlsbFZpZXdwb3J0KGZhbHNlKTsKKyAgICAgICAgc2MuYWRkVmlldyhib2R5KTsKKyAgICAgICAgLy8gQ2FwIHRoZSBzY3JvbGxlciBhdCB0aGUgaGVpZ2h0IHRoZSBjb250ZW50IG5lZWRzLCBhbmQgbmV2ZXIgbW9yZSB0aGFuIG1vc3Qgb2YgdGhlIHNjcmVlbiwKKyAgICAgICAgLy8gc28gdGhlIGZvb3RlciBrZWVwcyBpdHMgZnVsbCBoZWlnaHQgd2hhdGV2ZXIgdGhlIGNvbnRlbnQgZG9lcy4KKyAgICAgICAgaW50IHdweCA9IGdldFJlc291cmNlcygpLmdldERpc3BsYXlNZXRyaWNzKCkud2lkdGhQaXhlbHMgLSBkcCg0MCk7CisgICAgICAgIGJvZHkubWVhc3VyZShWaWV3Lk1lYXN1cmVTcGVjLm1ha2VNZWFzdXJlU3BlYyh3cHgsIFZpZXcuTWVhc3VyZVNwZWMuQVRfTU9TVCksCisgICAgICAgICAgICAgICAgVmlldy5NZWFzdXJlU3BlYy5tYWtlTWVhc3VyZVNwZWMoMCwgVmlldy5NZWFzdXJlU3BlYy5VTlNQRUNJRklFRCkpOworICAgICAgICBpbnQgbWF4Qm9keSA9IChpbnQpIChnZXRSZXNvdXJjZXMoKS5nZXREaXNwbGF5TWV0cmljcygpLmhlaWdodFBpeGVscyAqIDAuNThmKTsKKyAgICAgICAgcm9vdC5hZGRWaWV3KHNjLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgTWF0aC5taW4oYm9keS5nZXRNZWFzdXJlZEhlaWdodCgpLCBtYXhCb2R5KSkpOwogCiAgICAgICAgIExpbmVhckxheW91dCBmb290ZXIgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICBmb290ZXIuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUl9WRVJUSUNBTCk7CkBAIC0xMjE0LDE1ICsxMjMxLDE0IEBAIGFic3RyYWN0IGNsYXNzIFVpV2lkZ2V0cyBleHRlbmRzIFVpQmFzZSB7CiAgICAgICAgIH0gfSk7CiAgICAgICAgIGZvb3Rlci5hZGRWaWV3KGNsZWFyKTsKICAgICAgICAgc2hvdy5zZXRPbkNsaWNrTGlzdGVuZXIobmV3IFZpZXcuT25DbGlja0xpc3RlbmVyKCkgeyBwdWJsaWMgdm9pZCBvbkNsaWNrKFZpZXcgdikgeyByZW5kZXIoKTsgfSB9KTsKLSAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBzbHAgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygwLCBkcCg1MiksIDFmKTsKLSAgICAgICAgZm9vdGVyLmFkZFZpZXcoc2hvdywgc2xwKTsKKyAgICAgICAgZm9vdGVyLmFkZFZpZXcoc2hvdywgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgZHAoNTIpLCAxZikpOwogICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIGZscCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCAtMik7Ci0gICAgICAgIGZscC50b3BNYXJnaW4gPSBkcCgxNik7CisgICAgICAgIGZscC50b3BNYXJnaW4gPSBkcCgxMCk7CiAgICAgICAgIGZscC5yaWdodE1hcmdpbiA9IGRwKDE2KTsKICAgICAgICAgZmxwLmJvdHRvbU1hcmdpbiA9IGRwKDE2KTsKLSAgICAgICAgZi5hZGRWaWV3KGZvb3RlciwgZmxwKTsKKyAgICAgICAgcm9vdC5hZGRWaWV3KGZvb3RlciwgZmxwKTsKIAotICAgICAgICBmaW5hbCBhbmRyb2lkLmFwcC5EaWFsb2cgZGxnID0gc2hlZXQoZik7CisgICAgICAgIGZpbmFsIERpYWxvZyBkbGcgPSBzaGVldChyb290KTsKICAgICAgICAgcmVmcmVzaC5ydW4oKTsKICAgICAgICAgY2xvc2Uuc2V0T25DbGlja0xpc3RlbmVyKG5ldyBWaWV3Lk9uQ2xpY2tMaXN0ZW5lcigpIHsgcHVibGljIHZvaWQgb25DbGljayhWaWV3IHYpIHsgZGxnLmRpc21pc3MoKTsgcmVuZGVyKCk7IH0gfSk7CiAgICAgICAgIGRsZy5zaG93KCk7Cg==' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'filters 1.34: the sheet body scrolls and the footer keeps its full height under it, tighter section spacing; version 1.34 (36)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.34.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='36' versionName='1.34'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.34 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.34.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.34 (36)
+
+          Fix in 1.34:
+          - The filter sheet keeps its footer: everything above it sits in a scroller capped at the height the content needs, so Clear all and Show N trips always keep their full height and stay tappable, whatever the sheet's content does.
+          - Section spacing in the sheet is tighter (8dp under a heading, 6dp between rows, 14dp between sections), so the whole sheet fits without scrolling on a normal phone.
+          - Show N trips still counts the filtered list.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.34 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.34" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.34/JoeSharm-Travel-1.34.apk"
