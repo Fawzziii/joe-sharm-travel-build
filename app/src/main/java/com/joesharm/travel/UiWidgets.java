@@ -871,6 +871,302 @@ abstract class UiWidgets extends UiBase {
     boolean customerTabs() { return "home".equals(screen) && tab >= 1 && tab <= 3 && !staffUi() && store.session() != null; }
 
 
+    /** Circular avatars, keyed by photo URL, so a list of names does not refetch the same face. */
+    static final java.util.HashMap<String, android.graphics.Bitmap> PHOTO_CACHE = new java.util.HashMap<String, android.graphics.Bitmap>();
+
+    /** The first letter of a name, in the reader's script. */
+    String initial(String name) {
+        String n = name == null ? "" : name.trim();
+        if (n.isEmpty()) return "J";
+        return n.substring(0, 1).toUpperCase(loc());
+    }
+
+    /**
+     * The one avatar in the app: the Google photo when the account has one, the first letter when it
+     * does not. A failed download leaves the letter in place, so the circle is never empty.
+     */
+    android.view.View avatar(String photo, String name, int sizeDp) {
+        final int sz = dp(sizeDp);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(NAVY);
+        box.setBackground(g);
+        final TextView letter = tv(initial(name), sizeDp >= 40 ? 18 : 15, Color.WHITE, true);
+        letter.setGravity(Gravity.CENTER);
+        box.addView(letter, new android.widget.FrameLayout.LayoutParams(sz, sz, Gravity.CENTER));
+        if (photo != null && !photo.isEmpty()) {
+            final ImageView iv = new ImageView(this);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            box.addView(iv, new android.widget.FrameLayout.LayoutParams(sz, sz));
+            loadCirclePhoto(photo, sz, new CloudStore.Done<android.graphics.Bitmap>() {
+                public void ok(android.graphics.Bitmap b) {
+                    if (b == null) return;
+                    iv.setImageBitmap(b);
+                    letter.setVisibility(android.view.View.GONE);
+                }
+                public void fail(Exception e) { }
+            });
+        }
+        box.setLayoutParams(new LinearLayout.LayoutParams(sz, sz));
+        return box;
+    }
+
+    /** Downloads once, crops to a circle at the size asked for, and remembers the result. */
+    void loadCirclePhoto(final String url, final int px, final CloudStore.Done<android.graphics.Bitmap> done) {
+        final String key = url + "@" + px;
+        android.graphics.Bitmap hit = PHOTO_CACHE.get(key);
+        if (hit != null) { done.ok(hit); return; }
+        new Thread(new Runnable() { public void run() {
+            android.graphics.Bitmap out = null;
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                c.setInstanceFollowRedirects(true);
+                java.io.InputStream in = c.getInputStream();
+                android.graphics.Bitmap raw = android.graphics.BitmapFactory.decodeStream(in);
+                in.close();
+                if (raw != null) {
+                    int side = Math.min(raw.getWidth(), raw.getHeight());
+                    android.graphics.Bitmap sq = android.graphics.Bitmap.createBitmap(raw, (raw.getWidth()-side)/2, (raw.getHeight()-side)/2, side, side);
+                    out = android.graphics.Bitmap.createBitmap(px, px, android.graphics.Bitmap.Config.ARGB_8888);
+                    android.graphics.Canvas cv = new android.graphics.Canvas(out);
+                    android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                    android.graphics.BitmapShader sh = new android.graphics.BitmapShader(sq, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP);
+                    android.graphics.Matrix mx = new android.graphics.Matrix();
+                    float k = px / (float) side;
+                    mx.setScale(k, k);
+                    sh.setLocalMatrix(mx);
+                    pt.setShader(sh);
+                    cv.drawCircle(px / 2f, px / 2f, px / 2f, pt);
+                    PHOTO_CACHE.put(key, out);
+                }
+            } catch (Exception e) { out = null; }
+            final android.graphics.Bitmap res = out;
+            runOnUiThread(new Runnable() { public void run() { if (res != null) done.ok(res); else done.fail(new Exception("photo")); } });
+        } }).start();
+    }
+
+    /** The chips for whatever is on right now, with a way to clear them in one tap. */
+    void activeFilterChips(LinearLayout b) {
+        if (activeFilterCount() == 0) return;
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        if (onlyFavs) row.addView(filterChip(T("favs"), new Runnable() { public void run() { onlyFavs = false; render(); } }), chipLp());
+        if (onlyTopRated) row.addView(filterChip(T("top_rated_4"), new Runnable() { public void run() { onlyTopRated = false; render(); } }), chipLp());
+        if (priceBand > 0) row.addView(filterChip(priceBandLabel(), new Runnable() { public void run() { priceBand = 0; render(); } }), chipLp());
+        if (fFullDay) row.addView(filterChip(T("full_day"), new Runnable() { public void run() { fFullDay = false; render(); } }), chipLp());
+        if (fHalfDay) row.addView(filterChip(T("half_day"), new Runnable() { public void run() { fHalfDay = false; render(); } }), chipLp());
+        if (fSunset) row.addView(filterChip(T("sunset"), new Runnable() { public void run() { fSunset = false; render(); } }), chipLp());
+        if (fMultiDay) row.addView(filterChip(T("multi_day"), new Runnable() { public void run() { fMultiDay = false; render(); } }), chipLp());
+        if (fSeatsOnly) row.addView(filterChip(T("seats_available"), new Runnable() { public void run() { fSeatsOnly = false; render(); } }), chipLp());
+        TextView clear = tv(T("clear_all"), 13, GOLDTX, true);
+        clear.setPadding(dp(8), dp(8), dp(8), dp(8));
+        clear.setOnClickListener(v -> { clearAllFilters(); render(); });
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
+        clp.leftMargin = dp(6);
+        row.addView(clear, clp);
+        hs.addView(row);
+        b.addView(hs, lp(8));
+    }
+
+    LinearLayout.LayoutParams chipLp() {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
+        p.rightMargin = dp(8);
+        return p;
+    }
+
+    /** One removable chip: 36dp, 13sp, a quiet outline and an x. */
+    View filterChip(String label, final Runnable onRemove) {
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.WHITE);
+        g.setCornerRadius(dp(18));
+        g.setStroke(dp(1), 0xFFEDE6D6);
+        c.setBackground(g);
+        c.setPadding(dp(14), 0, dp(12), 0);
+        c.addView(tv(label, 13, NAVY, false));
+        TextView x = tv("\u00d7", 15, 0xFF8A94A0, false);
+        LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(-2, -2);
+        xl.leftMargin = dp(8);
+        c.addView(x, xl);
+        c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onRemove.run(); } });
+        return c;
+    }
+
+    String priceBandLabel() {
+        String code = curCode();
+        if (rateOf(code) <= 0) code = "EUR";
+        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
+        if (priceBand == 1) return "\u2264 " + lo;
+        if (priceBand == 2) return lo + " \u2013 " + hi;
+        return "\u2265 " + hi;
+    }
+
+    /** The filter sheet: sort, price, type, seats, and one gold button that says how many trips are left. */
+    void filtersSheet() {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), dp(16));
+        View handle = new View(this);
+        handle.setBackground(round(0xFFE3DCCB, 3));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(dp(40), dp(4));
+        hp.gravity = Gravity.CENTER_HORIZONTAL;
+        f.addView(handle, hp);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(tv(T("filters"), 18, NAVY, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView close = tv("\u00d7", 22, NAVY, false);
+        close.setPadding(dp(8), 0, dp(8), 0);
+        head.addView(close);
+        f.addView(head, lp(12));
+
+        final TextView count = tv("", 15, NAVY, true);
+        f.addView(tv(T("sort_by"), 14, NAVY, true), lp(12));
+        LinearLayout sortRow = new LinearLayout(this);
+        final String[] sorts = {T("recommended"), T("cheapest"), T("shortest")};
+        final java.util.List<TextView> sortChips = new java.util.ArrayList<TextView>();
+        for (int i = 0; i < sorts.length; i++) {
+            final int idx = i;
+            TextView c = tv(sorts[i], 13, sortMode == i ? NAVY : MUTED, sortMode == i);
+            c.setGravity(Gravity.CENTER);
+            c.setPadding(dp(14), 0, dp(14), 0);
+            c.setBackground(round(sortMode == i ? CORAL : Color.WHITE, 18));
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                sortMode = idx;
+                for (int k = 0; k < sortChips.size(); k++) {
+                    TextView t = sortChips.get(k);
+                    boolean on = k == sortMode;
+                    t.setBackground(round(on ? CORAL : Color.WHITE, 18));
+                    t.setTextColor(on ? NAVY : MUTED);
+                    t.setTypeface(null, on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+                }
+                if (homeListBox != null) fillHome(homeListBox);
+                count.setText(String.format(T("show_trips"), matchCount()));
+            } });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
+            p.rightMargin = dp(8);
+            sortRow.addView(c, p);
+            sortChips.add(c);
+        }
+        f.addView(sortRow, lp(8));
+
+        f.addView(tv(T("price_range"), 14, NAVY, true), lp(16));
+        String code = curCode();
+        if (rateOf(code) <= 0) code = "EUR";
+        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
+        final String[] bands = {T("any_price"), "\u2264 " + lo, lo + " \u2013 " + hi, "\u2265 " + hi};
+        for (int i = 0; i < 4; i++) {
+            final int band = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView box = tv(priceBand == band ? "\u2611" : "\u2610", 18, priceBand == band ? NAVY : 0xFF8A94A0, false);
+            row.addView(box, new LinearLayout.LayoutParams(dp(28), -2));
+            row.addView(tv(bands[i], 14, INK, false), new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(tv(String.valueOf(bandCount(band)), 13, MUTED, false));
+            row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                priceBand = band;
+                if (homeListBox != null) fillHome(homeListBox);
+                count.setText(String.format(T("show_trips"), matchCount()));
+                render();
+            } });
+            f.addView(row, lp(8));
+        }
+
+        f.addView(tv(T("trip_type"), 14, NAVY, true), lp(16));
+        LinearLayout types = new LinearLayout(this);
+        final String[] tNames = {T("full_day"), T("half_day"), T("sunset"), T("multi_day")};
+        final boolean[] tState = {fFullDay, fHalfDay, fSunset, fMultiDay};
+        for (int i = 0; i < 4; i++) {
+            final int idx = i;
+            final TextView c = tv(tNames[i], 13, tState[i] ? NAVY : MUTED, tState[i]);
+            c.setGravity(Gravity.CENTER);
+            c.setPadding(dp(12), 0, dp(12), 0);
+            c.setBackground(round(tState[i] ? CORAL : Color.WHITE, 18));
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                boolean on = !tState[idx];
+                tState[idx] = on;
+                if (idx == 0) fFullDay = on; else if (idx == 1) fHalfDay = on;
+                else if (idx == 2) fSunset = on; else fMultiDay = on;
+                c.setBackground(round(on ? CORAL : Color.WHITE, 18));
+                c.setTextColor(on ? NAVY : MUTED);
+                if (homeListBox != null) fillHome(homeListBox);
+                count.setText(String.format(T("show_trips"), matchCount()));
+            } });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(36), 1f);
+            p.rightMargin = dp(8);
+            types.addView(c, p);
+        }
+        f.addView(types, lp(8));
+
+        LinearLayout seats = new LinearLayout(this);
+        seats.setGravity(Gravity.CENTER_VERTICAL);
+        seats.addView(tv(T("seats_available"), 14, INK, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        final android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setChecked(fSeatsOnly);
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton b2, boolean on) {
+                fSeatsOnly = on;
+                if (homeListBox != null) fillHome(homeListBox);
+                count.setText(String.format(T("show_trips"), matchCount()));
+            }
+        });
+        seats.addView(sw);
+        f.addView(seats, lp(16));
+
+        LinearLayout footer = new LinearLayout(this);
+        footer.setGravity(Gravity.CENTER_VERTICAL);
+        TextView clear = tv(T("clear_all"), 14, NAVY, true);
+        clear.setPadding(0, dp(12), dp(12), dp(12));
+        clear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            clearAllFilters();
+            if (homeListBox != null) fillHome(homeListBox);
+            render();
+        } });
+        footer.addView(clear);
+        Button show = btn(String.format(T("show_trips"), matchCount()), CORAL);
+        show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        footer.addView(show, slp);
+        f.addView(footer, lp(16));
+
+        final android.app.Dialog dlg = sheet(f);
+        count.setText(String.format(T("show_trips"), matchCount()));
+        close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); render(); } });
+        dlg.show();
+    }
+
+    /** How many trips survive every filter on right now, so the button never lies. */
+    int matchCount() {
+        Store.User u = store.session();
+        int n = 0;
+        for (Store.Trip t : store.trips()) {
+            if (!tripVisible(t, u)) continue;
+            if (!matchesQuery(t)) continue;
+            if (!matchesFilters(t)) continue;
+            n++;
+        }
+        return n;
+    }
+
+    /** Trips in one price band, ignoring the band itself, for the count beside each option. */
+    int bandCount(int band) {
+        Store.User u = store.session();
+        int n = 0;
+        for (Store.Trip t : store.trips()) {
+            if (!tripVisible(t, u) || !matchesQuery(t)) continue;
+            long shown = shownPrice(t.price);
+            boolean ok = band == 0 || (band == 1 && shown < bandLimit(25))
+                    || (band == 2 && shown >= bandLimit(25) && shown <= bandLimit(50))
+                    || (band == 3 && shown > bandLimit(50));
+            if (ok) n++;
+        }
+        return n;
+    }
+
     void tabWordmark(LinearLayout b) {
         // The app icon already says the name; a second wordmark on every tab was noise.
     }
@@ -1079,33 +1375,26 @@ abstract class UiWidgets extends UiBase {
                 ? L4("Guest", "\u0413\u043e\u0441\u0442\u044c", "Ospite", "\u0636\u064a\u0641") : u.name.trim();
         String nm = displayName(u);
         if (nm == null) nm = rawNm;
-        TextView wm = tv("Joe Sharm Travel", 11, NAVY, true);
-        wm.setLetterSpacing(0.03f);
-        wm.setGravity(Gravity.LEFT);
-        b.addView(wm, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView hi = tv(L4("Welcome", "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c", "Benvenuto", "\u0623\u0647\u0644\u0627 \u0628\u064a\u0643"), 13, MUTED, false);
+        TextView hi = tv(L4("Welcome", "\u0414\u043e\u0431\u0440\u043e \u043f\u043e\u0436\u0430\u043b\u043e\u0432\u0430\u0442\u044c", "Benvenuto", "\u0623\u0647\u0644\u0627 \u0628\u064a\u0643"), 13, 0xFF4A5560, false);
         hi.setGravity(ga);
-        TextView name = tv(nm, 26, NAVY, true);
+        TextView name = tv(nm, 20, NAVY, true);
         name.setGravity(ga);
         name.setMaxLines(1);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(hi, new LinearLayout.LayoutParams(-1, -2));
-        col.addView(name, lp(4));
+        col.addView(name, lp(2));
         row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView av = tv(nm.substring(0, 1).toUpperCase(), 20, Color.WHITE, true);
-        av.setGravity(Gravity.CENTER);
-        av.setBackground(round(NAVY, 15));
-        LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        android.view.View av = avatar(u == null ? "" : u.photo, nm, 44);
+        LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(44), dp(44));
         // A gap, so the name never touches the avatar in either direction.
-        if (rtl()) avlp.leftMargin = dp(12); else avlp.rightMargin = dp(12);
+        if (rtl()) avlp.leftMargin = dp(16); else avlp.rightMargin = dp(16);
         row.addView(av, avlp);
-        // No mirror here: the avatar is the last child, which RTL puts on the right, beside the name.
-        b.addView(row, lp(14));
+        b.addView(row, lp(6));
     }
 
 
@@ -1248,6 +1537,15 @@ abstract class UiWidgets extends UiBase {
 
     boolean matchesFilters(Store.Trip t) {
         if (onlyFavs && !isFav(t.id)) return false;
+        // Trip type: the same slugs the catalogue uses, so a chip never hides a trip by accident.
+        boolean anyType = fFullDay || fHalfDay || fSunset || fMultiDay;
+        if (anyType) {
+            String c = t.cat == null ? "" : t.cat;
+            boolean ok = (fFullDay && "day".equals(c)) || (fHalfDay && "half".equals(c))
+                    || (fSunset && "sunset".equals(c)) || (fMultiDay && "multi".equals(c));
+            if (!ok) return false;
+        }
+        if (fSeatsOnly && !hasBookableDeparture(t.id)) return false;
         if (onlyTopRated && store.avgRating(t.id) < 4.0) return false;
         // The band is a limit in the currency on screen, converted with the same rate the prices use,
         // so a chip can never say one currency while the list shows another.
@@ -1307,7 +1605,7 @@ abstract class UiWidgets extends UiBase {
         Store.User u = store.session();
         java.util.List<Store.Trip> vis = new java.util.ArrayList<Store.Trip>();
         for (Store.Trip t : store.trips()) if (tripVisible(t, u) && matchesQuery(t) && matchesFilters(t)) vis.add(t);
-        b.addView(filterRow(), lp(4));
+        // The filters live in the sheet behind the search button now; no second row of chips here.
         if (vis.isEmpty()) {
             b.addView(emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe, T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"), L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null), lp(6));
             return;
@@ -1318,7 +1616,13 @@ abstract class UiWidgets extends UiBase {
         }
         final boolean rated = hasRatings();
         java.util.List<Store.Trip> top = new java.util.ArrayList<Store.Trip>(vis);
-        if (rated) java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
+        if (sortMode == 1) java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
+            public int compare(Store.Trip a, Store.Trip c) { return Long.compare(a.price, c.price); }
+        });
+        else if (sortMode == 2) java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
+            public int compare(Store.Trip a, Store.Trip c) { return Integer.compare(a.durationMin(), c.durationMin()); }
+        });
+        else if (rated) java.util.Collections.sort(top, new java.util.Comparator<Store.Trip>() {
             public int compare(Store.Trip a, Store.Trip c) { return Double.compare(store.avgRating(c.id), store.avgRating(a.id)); }
         });
         b.addView(heroCard(top.get(0)), lp(2));

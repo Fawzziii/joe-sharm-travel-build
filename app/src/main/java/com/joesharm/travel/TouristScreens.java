@@ -96,9 +96,6 @@ abstract class TouristScreens extends AuthScreens {
         Store.User u = store.session();
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         if (customerSettings()) tabWordmark(b);
-        TextView stt = tv(navLabel("nav_account"), 26, NAVY, true);
-        stt.setGravity(ga);
-        b.addView(stt, lp(customerSettings() ? 14 : 2));
 
         LinearLayout idc = whiteCard(16);
         if (isGuest()) {
@@ -112,19 +109,17 @@ abstract class TouristScreens extends AuthScreens {
         } else if (u != null) {
             LinearLayout top = new LinearLayout(this);
             top.setGravity(Gravity.CENTER_VERTICAL);
-            String initial = u.name == null || u.name.trim().isEmpty() ? "J"
-                    : u.name.trim().substring(0, 1).toUpperCase(loc());
-            TextView av = tv(initial, 20, NAVY, true);
-            av.setGravity(Gravity.CENTER);
-            av.setBackground(round(CORAL, 26));
-            top.addView(av, new LinearLayout.LayoutParams(dp(52), dp(52)));
+            String showNm = friendlyName(u.name);
+            if (showNm.isEmpty()) showNm = friendlyName(u.email);
+            android.view.View av = avatar(u.photo, showNm, 44);
+            top.addView(av, new LinearLayout.LayoutParams(dp(44), dp(44)));
             LinearLayout tt = new LinearLayout(this);
             tt.setOrientation(LinearLayout.VERTICAL);
             String dnm = friendlyName(u.name);
             // A name that is really an address, or carries digits, is not a name to greet.
             if (dnm.contains("@") || dnm.matches(".*\\d.*")) dnm = "";
             if (dnm.isEmpty()) dnm = T("home_hello");
-            TextView nmv = tv(dnm, 16, NAVY, true);
+            TextView nmv = tv(dnm, 20, NAVY, true);
             nmv.setMaxLines(2);
             nmv.setEllipsize(android.text.TextUtils.TruncateAt.END);
             tt.addView(nmv);
@@ -139,27 +134,6 @@ abstract class TouristScreens extends AuthScreens {
             top.addView(chip(T("r_" + u.role), 0x1AC8A24A, NAVY, 11));
             if (rtl()) mirrorRow(top);
             idc.addView(top);
-            TextView out = tv(T("sign_out"), 13, RED, true);
-            out.setPadding(dp(2), dp(12), dp(2), dp(2));
-            out.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
-            });
-            idc.addView(out);
-            // Deleting the account is irreversible: a rule and a gap keep it away from Sign out, so
-            // a thumb aiming for one never lands on the other.
-            View cut = new View(this);
-            cut.setBackgroundColor(0x140A1F33);
-            LinearLayout.LayoutParams cutlp = new LinearLayout.LayoutParams(-1, dp(1));
-            cutlp.topMargin = dp(16);
-            cutlp.bottomMargin = dp(6);
-            idc.addView(cut, cutlp);
-            TextView del = tv(T("delete_account"), 13, RED, true);
-            del.setPadding(dp(2), dp(14), dp(2), dp(2));
-            del.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { confirmDeleteAccount(); }
-            });
-            idc.addView(del);
-            idc.addView(tv(T("delete_account_note"), 11, MUTED, false), lp(2));
         }
         b.addView(idc, lp(12));
 
@@ -178,16 +152,11 @@ abstract class TouristScreens extends AuthScreens {
         txt.addView(tv(T("set_reminders"), 14, INK, true));
         txt.addView(tv(T("set_reminder_sub"), 11, MUTED, false), lp(3));
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final boolean[] on = {sp.getBoolean("reminders", true)};
-        final TextView tog = tv(on[0] ? T("on") : T("off"), 12, Color.WHITE, true);
-        tog.setBackground(round(on[0] ? TEAL : 0xFFB8C4CA, 18));
-        tog.setPadding(dp(14), dp(7), dp(14), dp(7));
-        tog.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                on[0] = !on[0];
-                sp.edit().putBoolean("reminders", on[0]).apply();
-                tog.setText(on[0] ? T("on") : T("off"));
-                tog.setBackground(round(on[0] ? TEAL : 0xFFB8C4CA, 18));
+        final android.widget.Switch tog = new android.widget.Switch(this);
+        tog.setChecked(sp.getBoolean("reminders", true));
+        tog.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton b2, boolean on2) {
+                sp.edit().putBoolean("reminders", on2).apply();
             }
         });
         row.addView(tog);
@@ -197,6 +166,22 @@ abstract class TouristScreens extends AuthScreens {
 
         Extras.referralCard((MainActivity) this, b);
         b.addView(tourCard(), lp(10));
+
+        // Help is its own card: the support thread and the questions, both one row away.
+        if (!staffUi()) {
+            LinearLayout help = whiteCard(16);
+            help.addView(tv(T("help"), 14, INK, true));
+            help.addView(hairline(), lp(8));
+            help.addView(navRow(R.drawable.ic_mail, T("chat_with_us"), "", supportHasNew(), new Runnable() {
+                public void run() { screen = "support"; render(); }
+            }));
+            help.addView(hairline());
+            help.addView(navRow(0, T("faq_title"), new Runnable() {
+                public void run() { screen = "faq"; render(); }
+            }));
+            b.addView(help, lp(12));
+        }
+
         LinearLayout ac = whiteCard(16);
         ac.addView(tv(T("set_app"), 14, INK, true));
         TextView ver = tv(String.format(T("version_lbl"), BuildConfig.VERSION_NAME), 12, 0xFF8A94A0, false);
@@ -204,6 +189,25 @@ abstract class TouristScreens extends AuthScreens {
         ac.addView(ver, lp(4));
         legalLinks(ac);
         b.addView(ac, lp(10));
+
+        // Sign out and delete live at the very bottom, away from anything a thumb reaches by habit.
+        if (u != null && !isGuest()) {
+            LinearLayout end = whiteCard(16);
+            TextView out = tv(T("sign_out"), 16, 0xFFC0392B, false);
+            out.setCompoundDrawablePadding(dp(12));
+            end.addView(out, lp(4));
+            out.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
+            });
+            end.addView(hairline(), lp(8));
+            TextView del = tv(T("delete_my_account"), 16, 0xFFC0392B, true);
+            end.addView(del, lp(12));
+            del.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { confirmDeleteAccount(); }
+            });
+            end.addView(tv(T("delete_account_note"), 13, MUTED, false), lp(4));
+            b.addView(end, lp(12));
+        }
     }
 
 
@@ -761,19 +765,22 @@ abstract class TouristScreens extends AuthScreens {
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout box = new LinearLayout(this);
         box.setGravity(Gravity.CENTER_VERTICAL);
-        final boolean cust = customerHome();
-        if (cust) { box.setBackground(round(0xFFEFE6D2, 23)); } else { box.setBackground(glass(Color.WHITE, dp(26), 0x22C8A24A)); box.setElevation(dp(2)); }
-        box.setPadding(dp(14), 0, dp(14), 0);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.WHITE);
+        bg.setCornerRadius(dp(24));
+        bg.setStroke(dp(1), 0xFFEDE6D6);
+        box.setBackground(bg);
+        box.setPadding(dp(16), 0, dp(16), 0);
         ImageView si = new ImageView(this);
         si.setImageResource(R.drawable.ic_search);
-        si.setColorFilter(MUTED);
+        si.setColorFilter(0xFF4A5560);
         final EditText q = new EditText(this);
-        final String qHint = cust ? L4("Search trips or islands", "Поиск поездок или островов", "Cerca gite o isole", "دور على رحلة أو جزيرة") : T("home_search");
+        final String qHint = L4("Search trips or islands", "\u041f\u043e\u0438\u0441\u043a \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u0438\u043b\u0438 \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432", "Cerca gite o isole", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u0631\u062d\u0644\u0629 \u0623\u0648 \u062c\u0632\u064a\u0631\u0629");
         q.setHint(qHint);
-        if (cust && rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        q.setHintTextColor(0xFF8A94A0);
+        if (rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        q.setHintTextColor(0xFF4A5560);
         q.setTextColor(INK);
-        q.setTextSize(14);
+        q.setTextSize(15);
         q.setSingleLine(true);
         q.setTypeface(fontR());
         q.setBackground(null);
@@ -788,24 +795,43 @@ abstract class TouristScreens extends AuthScreens {
                 if (homeListBox != null) fillHome(homeListBox);
             }
         });
-        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(44), 1f);
-        ql.leftMargin = dp(8); ql.rightMargin = dp(8);
+        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        ql.leftMargin = dp(10); ql.rightMargin = dp(10);
         View qf = searchField(q, qHint, 0, 0);
-        if (cust && rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
+        if (rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
         else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(qf, ql); }
+        row.addView(box, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        row.addView(filterButton(), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        if (rtl()) mirrorRow(row);
+        b.addView(row, lp(10));
+        activeFilterChips(b);
+    }
+
+
+    /** The filter button with its gold count, the one way into the filter sheet. */
+    View filterButton() {
+        android.widget.FrameLayout wrap = new android.widget.FrameLayout(this);
         ImageView fb = new ImageView(this);
         fb.setImageResource(R.drawable.ic_filter);
         fb.setColorFilter(NAVY);
-        fb.setPadding(dp(11), dp(11), dp(11), dp(11));
-        fb.setBackground(round(CORAL, 16));
-        fb.setContentDescription(T("sort_t"));
-        fb.setOnClickListener(v -> sortDialog());
-        row.addView(box, new LinearLayout.LayoutParams(0, dp(46), 1f));
-        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(dp(46), dp(46));
-        fl.leftMargin = dp(10); fl.rightMargin = dp(10);
-        if (staffUi()) row.addView(fb, fl);
-        if (rtl()) mirrorRow(row);
-        b.addView(row, lp(14));
+        fb.setPadding(dp(12), dp(12), dp(12), dp(12));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.WHITE);
+        g.setCornerRadius(dp(14));
+        g.setStroke(dp(1), 0xFFEDE6D6);
+        fb.setBackground(g);
+        wrap.addView(fb, new android.widget.FrameLayout.LayoutParams(dp(48), dp(48)));
+        int n = activeFilterCount();
+        if (n > 0) {
+            TextView badge = tv(String.valueOf(n), 11, Color.WHITE, true);
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackground(round(CORAL, 8));
+            android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(16), dp(16), Gravity.TOP | Gravity.RIGHT);
+            wrap.addView(badge, bl);
+        }
+        wrap.setOnClickListener(v -> filtersSheet());
+        wrap.setContentDescription(T("filters"));
+        return wrap;
     }
 
 

@@ -187,6 +187,14 @@ final class CloudStore {
             user.role=a.getResult().exists()?"admin":"tourist";
             Boolean blocked=p.getResult().getBoolean("blocked");
             user.blocked=blocked!=null&&blocked.booleanValue();
+            // The Google photo lives on the auth account, not in the profile document: read it here
+            // so the avatar is the same person in every screen, and keep the document in step.
+            String photo = u.getPhotoUrl()==null ? "" : u.getPhotoUrl().toString();
+            String stored = p.getResult().getString("photo");
+            user.photo = photo.isEmpty() ? (stored==null?"":stored) : photo;
+            if (!photo.isEmpty() && !photo.equals(stored)) {
+                db.collection("profiles").document(u.getUid()).update("photo", photo);
+            }
             me=user;
             cachedRole = user.role;
             fromCache = false;
@@ -195,7 +203,8 @@ final class CloudStore {
             // the rules accept. Without it the phone step could only fail.
             if (!p.getResult().exists()) ensureProfile(u);
             prefs.edit().putString("role", user.role).putString("uid", user.uid)
-                    .putString("name", user.name).putString("email", user.email).apply();
+                    .putString("name", user.name).putString("email", user.email)
+                    .putString("photo", user.photo).apply();
             startListeners(); done.ok(me);
         }).addOnFailureListener(e -> {
             // No network, or the server read failed: open on the last confirmed profile so the app
@@ -214,6 +223,7 @@ final class CloudStore {
         Map<String,Object> m = new HashMap<String,Object>();
         m.put("name", nameFor(u.getDisplayName(), u.getEmail()));
         m.put("email", u.getEmail() == null ? "" : u.getEmail());
+        if (u.getPhotoUrl() != null) m.put("photo", u.getPhotoUrl().toString());
         db.collection("profiles").document(u.getUid()).set(m, SetOptions.merge())
             .addOnFailureListener(e -> android.util.Log.e("JSProfile", "ensureProfile failed: " + e));
     }
@@ -227,6 +237,7 @@ final class CloudStore {
         String nm = prefs.getString("name", "");
         user.name = nm == null || nm.isEmpty() ? user.email : nm;
         user.role = role;
+        user.photo = prefs.getString("photo", "");
         return user;
     }
     /** Browse-only session: no account, reads trips, departures, reviews and contacts that the rules make public. */
@@ -286,6 +297,7 @@ final class CloudStore {
                 String nm = fu.getDisplayName() == null || fu.getDisplayName().trim().isEmpty() ? (fu.getEmail() == null ? "User" : fu.getEmail()) : fu.getDisplayName().trim();
                 if (nm.length() > 80) nm = nm.substring(0, 80);
                 Map<String,Object> profile = new HashMap<>(); profile.put("name", nm); profile.put("email", fu.getEmail());
+                if (fu.getPhotoUrl() != null) profile.put("photo", fu.getPhotoUrl().toString());
                 db.collection("profiles").document(fu.getUid()).set(profile)
                     .addOnSuccessListener(v -> loadProfile(done)).addOnFailureListener(done::fail);
             }).addOnFailureListener(done::fail);

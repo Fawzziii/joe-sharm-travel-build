@@ -218,6 +218,26 @@ abstract class UiBase extends Activity {
 
     /** 0 = any price, 1 = under 25 EUR, 2 = 25 to 50, 3 = over 50. */
     int priceBand = 0;
+    /** 0 recommended, 1 cheapest, 2 shortest. */
+    int sortMode = 0;
+    /** Trip type filters, empty means every type. */
+    boolean fFullDay = false, fHalfDay = false, fSunset = false, fMultiDay = false;
+    /** Only trips that still have seats on a departure. */
+    boolean fSeatsOnly = false;
+
+    int activeFilterCount() {
+        int n = (onlyFavs ? 1 : 0) + (onlyTopRated ? 1 : 0) + (priceBand > 0 ? 1 : 0) + (fSeatsOnly ? 1 : 0);
+        if (fFullDay) n++;
+        if (fHalfDay) n++;
+        if (fSunset) n++;
+        if (fMultiDay) n++;
+        return n;
+    }
+
+    void clearAllFilters() {
+        onlyFavs = false; onlyTopRated = false; priceBand = 0; sortMode = 0;
+        fFullDay = fHalfDay = fSunset = fMultiDay = false; fSeatsOnly = false;
+    }
 
 
     /** 0 = newest review first, 1 = highest rated first. */

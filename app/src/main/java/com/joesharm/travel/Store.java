@@ -50,9 +50,11 @@ public class Store {
         public String phone = "";
         /** The admin stopped this account: it can read but not book. */
         public boolean blocked = false;
+        /** The Google account photo, straight from FirebaseUser.getPhotoUrl(). Empty is normal. */
+        public String photo = "";
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("salt", salt); o.put("blocked", blocked); o.put("phone", phone); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
+            try { o.put("uid", uid); o.put("email", email); o.put("name", name); o.put("role", role); o.put("pass", pass); o.put("salt", salt); o.put("blocked", blocked); o.put("phone", phone); o.put("photo", photo); } catch (Exception e) { android.util.Log.w("JSStore", "user profile could not be written", e); }
             return o;
         }
         static User from(JSONObject o) {
@@ -60,6 +62,7 @@ public class Store {
             u.uid = o.optString("uid"); u.email = o.optString("email"); u.name = o.optString("name");
             u.role = o.optString("role", "tourist"); u.pass = o.optString("pass"); u.salt = o.optString("salt"); // offline demo only: a hash, never the password
             u.phone = o.optString("phone");
+            u.photo = o.optString("photo");
             return u;
         }
     }
