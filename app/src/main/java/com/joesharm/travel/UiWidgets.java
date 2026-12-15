@@ -854,6 +854,7 @@ abstract class UiWidgets extends UiBase {
         col.setPadding(dp(8), 0, dp(2), 0);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
+        nm.setLineSpacing(0, 1.1f);
         nm.setMaxLines(2); nm.setGravity(ga);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(nm, new LinearLayout.LayoutParams(-1, -2));
@@ -1605,6 +1606,7 @@ abstract class UiWidgets extends UiBase {
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         c.setMinimumHeight(dp(196));
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
+        nm.setLineSpacing(0, 1.1f);
         nm.setGravity(ga);
         // Two lines are reserved on every card, so price and meta start on the same line everywhere.
         nm.setMaxLines(2);
@@ -1768,8 +1770,15 @@ abstract class UiWidgets extends UiBase {
         java.util.List<Store.Trip> rest = new java.util.ArrayList<Store.Trip>(top.subList(1, top.size()));
         if (!rest.isEmpty()) {
             homeSectionHead(b, rated ? T("home_top_rated") : T("more_trips"), 16);
-            cardRow(b, rest.subList(0, Math.min(6, rest.size())), 8);
-            java.util.List<Store.Trip> soon = new java.util.ArrayList<Store.Trip>(rest.subList(Math.min(2, rest.size()), rest.size()));
+            // The mockup closes the row with one wide card under the two grid cards.
+            int rowN = Math.min(2, rest.size());
+            cardRow(b, rest.subList(0, rowN), 8);
+            int from = rowN;
+            if (rest.size() > rowN) {
+                b.addView(tripCardH(rest.get(rowN)), lp(12));
+                from = rowN + 1;
+            }
+            java.util.List<Store.Trip> soon = new java.util.ArrayList<Store.Trip>(rest.subList(Math.min(from, rest.size()), rest.size()));
             if (soon.isEmpty()) soon.addAll(rest);
             java.util.Collections.sort(soon, new java.util.Comparator<Store.Trip>() {
                 public int compare(Store.Trip a, Store.Trip c) { return a.date.compareTo(c.date); }
