@@ -1,0 +1,165 @@
+Performing Streamed Install
+Success
+    versionCode=35 minSdk=24 targetSdk=36
+    versionName=1.33
+##### STAGE 0: version check #####
+    versionCode=35 minSdk=24 targetSdk=36
+    versionName=1.33
+ VERSION OK 1.33
+ VERSIONCODE OK 35
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### 1.33 filter rounds #####
+ == h-01-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml h-01-home
+shot h-01-home
+##### ROUND 1: price band only #####
+ desc miss
+ == h-02-sheet
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+saved xml h-02-sheet
+shot h-02-sheet
+ NODES: [-T] Filters  @332,142 || [CT] ×  @652,142 || [-T] Sort by  @360,238 || [CT] Recommended  @173,320 || [CT] Cheapest  @411,320 || [CT] Shortest  @598,320 || [-T] Price  @360,417 || [C]   @360,505 || [-T] ☑  @68,505 || [-T] Any price  @380,505 || [-T] 8  @672,505 || [C]   @360,606 || [-T] ☐  @68,606 || [-T] ≤ 27 USD  @380,606 || [-T] 0  @672,606 || [C]   @360,707 || [-T] ☐  @68,707 || [-T] 27 USD – 54 USD  @380,707 || [-T] 6  @672,707 || [C]   @360,808 || [-T] ☐  @68,808 || [-T] ≥ 54 USD  @380,808 || [-T] 2  @672,808 || [-T] Trip type  @360,912 || [CT] Full day  @110,994 || [CT] Half day  @270,994 || [CT] Sunset  @427,994 || [CT] More than a day  @160,1082 || [-T] Has seats available  @313,1179 || [C]   @633,1179 || [CT] Clear all  @110,1244 || [CT] Show 8 trips  @414,1244
+ ---- sheet text (More than a day check) ----
+ STXT: Filters
+ STXT: ×
+ STXT: Sort by
+ STXT: Recommended
+ STXT: Cheapest
+ STXT: Shortest
+ STXT: Price
+ STXT: ☑
+ STXT: Any price
+ STXT: 8
+ STXT: ☐
+ STXT: ≤ 27 USD
+ STXT: 0
+ STXT: 27 USD – 54 USD
+ STXT: 6
+ STXT: ≥ 54 USD
+ STXT: 2
+ STXT: Trip type
+ STXT: Full day
+ STXT: Half day
+ STXT: Sunset
+ STXT: More than a day
+ STXT: Has seats available
+ STXT: Clear all
+ STXT: Show 8 trips
+ MORETHAN: ['More than a day']
+ price band at [380 707]
+ FOOTER: ['Show 6 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ show button at [414 1244]
+ == h-03-price-only-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 6 trips
+saved xml h-03-price-only-home
+shot h-03-price-only-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME FILTERBTN: ['8', '0', '6', '2']
+##### RESET via Clear all #####
+ desc miss
+ clear all at [110 1244]
+ FOOTER: ['Show 6 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ show button at [414 1244]
+ == h-04-reset-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 6 trips
+saved xml h-04-reset-home
+shot h-04-reset-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME FILTERBTN: ['8', '0', '6', '2']
+##### ROUND 2: Full day only #####
+ desc miss
+ Full day at [110 994]
+ FOOTER: ['Show 2 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ show button at [414 1244]
+ == h-05-type-only-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 2 trips
+saved xml h-05-type-only-home
+shot h-05-type-only-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME FILTERBTN: ['8', '0', '6', '2']
+##### RESET 2 #####
+ desc miss
+ clear all at [110 1244]
+ FOOTER: ['Show 2 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ show button at [414 1244]
+##### ROUND 3: price + Full day #####
+ desc miss
+ price band at [380 707]
+ FOOTER: ['Show 6 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ Full day at [110 994]
+ FOOTER: ['Show 6 trips'] | CLEAR: ['Clear all'] | PRICEBAND: []
+ show button at [414 1244]
+ == h-06-both-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 6 trips
+saved xml h-06-both-home
+shot h-06-both-home
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME FILTERBTN: ['8', '0', '6', '2']
+ ---- HOME AFTER BOTH ----
+ HTXT: Filters
+ HTXT: ×
+ HTXT: Sort by
+ HTXT: Recommended
+ HTXT: Cheapest
+ HTXT: Shortest
+ HTXT: Price
+ HTXT: ☑
+ HTXT: Any price
+ HTXT: 8
+ HTXT: ☐
+ HTXT: ≤ 27 USD
+ HTXT: 0
+ HTXT: 27 USD – 54 USD
+ HTXT: 6
+ HTXT: ≥ 54 USD
+ HTXT: 2
+ HTXT: Trip type
+ HTXT: Full day
+ HTXT: Half day
+ HTXT: Sunset
+ HTXT: More than a day
+ HTXT: Has seats available
+ HTXT: Clear all
+ HTXT: Show 6 trips
+ ---- FILTER BUTTON + BADGE NODES ----
+ TR text='×' desc='' bounds=[625,100][680,185]
+ TR text='8' desc='' bounds=[664,476][680,535]
+ ---- SCROLL DOWN FOR MORE CARDS ----
+ == h-07-both-scrolled
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 6 trips
+saved xml h-07-both-scrolled
+shot h-07-both-scrolled
+ HOME CARDS(3): ≤ 27 USD | 27 USD – 54 USD | ≥ 54 USD
+ HOME EMPTY: []
+ HOME TIRAN: []
+ HOME FILTERBTN: ['8', '0', '6', '2']
+no crash
+--- done ---
+total 8528
+-rw-r--r-- 1 runner runner  408447 Dec 15 21:54 h-01-home.png
+-rw-r--r-- 1 runner runner   20803 Dec 15 21:54 h-01-home.xml
+-rw-r--r-- 1 runner runner   62626 Dec 15 21:54 h-02-sheet.png
+-rw-r--r-- 1 runner runner   14779 Dec 15 21:54 h-02-sheet.xml
+-rw-r--r-- 1 runner runner   62354 Dec 15 21:55 h-03-price-only-home.png
+-rw-r--r-- 1 runner runner   14779 Dec 15 21:55 h-03-price-only-home.xml
+-rw-r--r-- 1 runner runner   63179 Dec 15 21:55 h-04-reset-home.png
+-rw-r--r-- 1 runner runner   14780 Dec 15 21:55 h-04-reset-home.xml
+-rw-r--r-- 1 runner runner   66521 Dec 15 21:56 h-05-type-only-home.png
+-rw-r--r-- 1 runner runner   14780 Dec 15 21:56 h-05-type-only-home.xml
+-rw-r--r-- 1 runner runner   63465 Dec 15 21:57 h-06-both-home.png
+-rw-r--r-- 1 runner runner   14780 Dec 15 21:57 h-06-both-home.xml
+-rw-r--r-- 1 runner runner   63465 Dec 15 21:57 h-07-both-scrolled.png
+-rw-r--r-- 1 runner runner   14780 Dec 15 21:57 h-07-both-scrolled.xml
+-rw-r--r-- 1 runner runner 7798791 Dec 15 21:57 lc.txt
