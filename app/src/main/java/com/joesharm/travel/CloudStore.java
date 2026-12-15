@@ -781,7 +781,11 @@ final class CloudStore {
             java.util.Map<String,Object> bdata=map(b.j());
             // The booking rules allow only the create-time fields: the refund markers are added
             // later, when a booking is cancelled. Sending them at create is rejected.
+            // The booking rules allow only the create-time fields (hasOnly): the refund markers,
+            // the ticket-scan markers and the phone are not among them, and any extra key makes the
+            // whole create fail with "You are not allowed to do this."
             bdata.remove("refundAmount"); bdata.remove("refunded");
+            bdata.remove("usedAt"); bdata.remove("scannedBy"); bdata.remove("phone");
             java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
             if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
             tx.set(bRef,bdata);
@@ -1157,4 +1161,4 @@ final class CloudStore {
     void hide(String id,boolean hidden,Done<Void> done){db.collection("reviews").document(id).update("hidden",hidden).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);}
     static Map<String,Object> map(JSONObject j){Map<String,Object> m=new HashMap<>();Iterator<String> k=j.keys();while(k.hasNext()){String key=k.next();m.put(key,value(j.opt(key)));}return m;}
     static Object value(Object v){if(v==JSONObject.NULL)return null;if(v instanceof JSONObject)return map((JSONObject)v);if(v instanceof JSONArray){List<Object>a=new ArrayList<>();JSONArray j=(JSONArray)v;for(int i=0;i<j.length();i++)a.add(value(j.opt(i)));return a;}return v;}
-            }
+    }
