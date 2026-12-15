@@ -1004,6 +1004,12 @@ abstract class UiWidgets extends UiBase {
         } }).start();
     }
 
+    /** True when the phone has at least one saved trip, for the heart's gold dot. */
+    boolean isFavAny() {
+        for (Store.Trip t : store.trips()) if (isFav(t.id)) return true;
+        return false;
+    }
+
     /** The chips for whatever is on right now, with a way to clear them in one tap. */
     void activeFilterChips(LinearLayout b) {
         if (activeFilterCount() == 0) return;
@@ -1012,6 +1018,7 @@ abstract class UiWidgets extends UiBase {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         if (onlyFavs) row.addView(filterChip(T("favs"), new Runnable() { public void run() { onlyFavs = false; render(); } }), chipLp());
+        // (kept as a chip so the active state is still visible when the heart is off screen)
         if (onlyTopRated) row.addView(filterChip(T("top_rated_4"), new Runnable() { public void run() { onlyTopRated = false; render(); } }), chipLp());
         if (priceBand > 0) row.addView(filterChip(priceBandLabel(), new Runnable() { public void run() { priceBand = 0; render(); } }), chipLp());
         if (fFullDay) row.addView(filterChip(T("full_day"), new Runnable() { public void run() { fFullDay = false; render(); } }), chipLp());
@@ -1446,10 +1453,30 @@ abstract class UiWidgets extends UiBase {
         col.addView(hi, new LinearLayout.LayoutParams(-1, -2));
         col.addView(name, lp(2));
         row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        // Favourites moved out of the chip row: one heart next to the avatar, with a gold dot when
+        // there is something saved.
+        android.widget.FrameLayout heartWrap = new android.widget.FrameLayout(this);
+        TextView heart = tv("\u2665", 20, isFavAny() ? NAVY : 0xFF4A5560, false);
+        heart.setGravity(Gravity.CENTER);
+        heartWrap.addView(heart, new android.widget.FrameLayout.LayoutParams(dp(44), dp(44)));
+        if (isFavAny()) {
+            TextView dot = tv("", 8, Color.WHITE, false);
+            dot.setBackground(round(CORAL, 4));
+            android.widget.FrameLayout.LayoutParams dl = new android.widget.FrameLayout.LayoutParams(dp(8), dp(8), Gravity.TOP | Gravity.RIGHT);
+            dl.topMargin = dp(6); dl.rightMargin = dp(6);
+            heartWrap.addView(dot, dl);
+        }
+        heartWrap.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { onlyFavs = !onlyFavs; render(); }
+        });
+        heartWrap.setContentDescription(T("favs"));
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(dp(44), dp(44));
+        if (rtl()) hlp.leftMargin = dp(4); else hlp.rightMargin = dp(4);
+        row.addView(heartWrap, hlp);
         android.view.View av = avatar(u == null ? "" : u.photo, nm, 44);
         LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(44), dp(44));
         // A gap, so the name never touches the avatar in either direction.
-        if (rtl()) avlp.leftMargin = dp(16); else avlp.rightMargin = dp(16);
+        if (rtl()) avlp.leftMargin = dp(8); else avlp.rightMargin = dp(8);
         row.addView(av, avlp);
         b.addView(row, lp(6));
     }
