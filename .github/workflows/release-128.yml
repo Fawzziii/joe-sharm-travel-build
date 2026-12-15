@@ -1,0 +1,83 @@
+name: release 1.28 (one-time)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.28 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDdiYmQwYWFmLi5jNDA4OWRlMyAxMDA2NDQKLS0tIGEvYXBwL2J1aWxkLmdyYWRsZQorKysgYi9hcHAvYnVpbGQuZ3JhZGxlCkBAIC02LDggKzYsOCBAQCBhbmRyb2lkIHsKICAgICBhcHBsaWNhdGlvbklkICdjb20uam9lc2hhcm10cmF2ZWwuYXBwJwogICAgIG1pblNkayAyNAogICAgIHRhcmdldFNkayAzNgotICAgIHZlcnNpb25Db2RlIDI4Ci0gICAgdmVyc2lvbk5hbWUgJzEuMjcnCisgICAgdmVyc2lvbkNvZGUgMjkKKyAgICB2ZXJzaW9uTmFtZSAnMS4yOCcKICAgICAvLyAzMi1iaXQgeDg2IGlzIGVtdWxhdG9yLW9ubHkgYW5kIGRlYWQgb24gcGhvbmVzOiBkcm9wcGluZyBpdCB0YWtlcyB0aGUgQVBLIGZyb20gfjY5IE1CIHRvIH41MCBNQi4KICAgICAvLyBFdmVyeSByZWFsIHBob25lIGlzIGFybTY0LXY4YSAob3IgdGhlIG9sZGVyIGFybWVhYmktdjdhKSwgYW5kIHRoZSB0ZXN0IGVtdWxhdG9yIGlzIHg4Nl82NC4KICAgICBuZGsgeyBhYmlGaWx0ZXJzICdhcm1lYWJpLXY3YScsICdhcm02NC12OGEnLCAneDg2XzY0JyB9CmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL0V4dHJhU2NyZWVucy5qYXZhIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9FeHRyYVNjcmVlbnMuamF2YQppbmRleCAxZmFhZDBmZi4uZTJiMDRmMmMgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvRXh0cmFTY3JlZW5zLmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9FeHRyYVNjcmVlbnMuamF2YQpAQCAtMTY1LDcgKzE2NSw5IEBAIGFic3RyYWN0IGNsYXNzIEV4dHJhU2NyZWVucyBleHRlbmRzIFRvdXJpc3RTY3JlZW5zIHsKICAgICAgICAgaWYgKGxvbmdEZXNjID09IG51bGwgfHwgbG9uZ0Rlc2MudHJpbSgpLmlzRW1wdHkoKSkgbG9uZ0Rlc2MgPSBUcmlwQ29udGVudC5kZXNjKHQuaWQsIGxpKTsKICAgICAgICAgZmluYWwgVGV4dFZpZXcgYm9keSA9IHR2KGxvbmdEZXNjLCAxNSwgSU5LLCBmYWxzZSk7CiAgICAgICAgIGJvZHkuc2V0R3Jhdml0eShnYSk7Ci0gICAgICAgIGJvZHkuc2V0TGluZVNwYWNpbmcoMCwgMS40NWYpOworICAgICAgICAvLyAxLjQ1IHJlYWQgYXMgYSBibGFuayBsaW5lIGJldHdlZW4gdGhlIGxpbmVzIG9mIGEgcGFyYWdyYXBoIG9uIHRoaXMgYmxvY2s7IDEuMTUga2VlcHMKKyAgICAgICAgLy8gdGhlIHRleHQgdGlnaHQgYW5kIHN0aWxsIGxlYXZlcyB0aGUgQXJhYmljIHRhaWxzIHRoZWlyIHJvb20uCisgICAgICAgIGJvZHkuc2V0TGluZVNwYWNpbmcoMCwgMS4xNWYpOwogICAgICAgICBib2R5LnNldE1heExpbmVzKDYpOwogICAgICAgICBib2R5LnNldEVsbGlwc2l6ZShhbmRyb2lkLnRleHQuVGV4dFV0aWxzLlRydW5jYXRlQXQuRU5EKTsKICAgICAgICAgYi5hZGRWaWV3KGJvZHksIGxwKDYpKTsKZGlmZiAtLWdpdCBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlCYXNlLmphdmEgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpQmFzZS5qYXZhCmluZGV4IGMxMDYyZThlLi4yNjJiODRkMiAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaUJhc2UuamF2YQorKysgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpQmFzZS5qYXZhCkBAIC0xNjk0LDcgKzE2OTQsOSBAQCBhYnN0cmFjdCBjbGFzcyBVaUJhc2UgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICAgICAgIGZvciAoaW50IGsgPSAwOyBrIDwgY2F0cy5zaXplKCk7IGsgKz0gMikgewogICAgICAgICAgICAgTGluZWFyTGF5b3V0IHIyID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgICAgIGZvciAoaW50IG0gPSAwOyBtIDwgMjsgbSsrKSB7Ci0gICAgICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBsMiA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKDAsIGZyb21Ib21lID8gVmlld0dyb3VwLkxheW91dFBhcmFtcy5XUkFQX0NPTlRFTlQgOiBkcCgxMzYpLCAxZik7CisgICAgICAgICAgICAgICAgLy8gMTUyZHAgb24gRXhwbG9yZTogcm9vbSBmb3IgYSB0d28tbGluZSBjYXRlZ29yeSBuYW1lIHVuZGVyIHRoZSBpY29uLCBzbyBhIGxvbmcKKyAgICAgICAgICAgICAgICAvLyBuYW1lIHdyYXBzIGFuZCBlbmRzIGluICLigKYiIGluc3RlYWQgb2YgbG9zaW5nIGl0cyBzZWNvbmQgbGluZSB0byB0aGUgY2FyZCBlZGdlLgorICAgICAgICAgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgbDIgPSBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygwLCBmcm9tSG9tZSA/IFZpZXdHcm91cC5MYXlvdXRQYXJhbXMuV1JBUF9DT05URU5UIDogZHAoMTUyKSwgMWYpOwogICAgICAgICAgICAgICAgIGlmIChtID09IDEpIHsgaWYgKHJ0bCgpKSBsMi5yaWdodE1hcmdpbiA9IGRwKDEyKTsgZWxzZSBsMi5sZWZ0TWFyZ2luID0gZHAoMTIpOyB9CiAgICAgICAgICAgICAgICAgaWYgKGsgKyBtID49IGNhdHMuc2l6ZSgpKSB7IHIyLmFkZFZpZXcobmV3IFZpZXcodGhpcyksIGwyKTsgY29udGludWU7IH0KICAgICAgICAgICAgICAgICBmaW5hbCBTdHJpbmcgY2F0ID0gY2F0cy5nZXQoayArIG0pOwpAQCAtMTcxNywxMCArMTcxOSwxMCBAQCBhYnN0cmFjdCBjbGFzcyBVaUJhc2UgZXh0ZW5kcyBBY3Rpdml0eSB7CiAgICAgICAgICAgICAgICAgaWMuc2V0QmFja2dyb3VuZChpYmcpOwogICAgICAgICAgICAgICAgIGNlbGwuYWRkVmlldyhpYywgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoZHAoNDApLCBkcCg0MCkpKTsKICAgICAgICAgICAgICAgICBUZXh0VmlldyBubSA9IHR2KFQoU3RvcmUuY2F0S2V5KGNhdCkpLCAxNSwgSU5LLCB0cnVlKTsKLSAgICAgICAgICAgICAgICBubS5zZXRHcmF2aXR5KHJ0bCgpID8gR3Jhdml0eS5SSUdIVCA6IEdyYXZpdHkuTEVGVCk7CisgICAgICAgICAgICAgICAgbm0uc2V0R3Jhdml0eSgocnRsKCkgPyBHcmF2aXR5LlJJR0hUIDogR3Jhdml0eS5MRUZUKSB8IEdyYXZpdHkuVE9QKTsKICAgICAgICAgICAgICAgICBubS5zZXRNYXhMaW5lcygyKTsKICAgICAgICAgICAgICAgICBubS5zZXRJbmNsdWRlRm9udFBhZGRpbmcoZmFsc2UpOwotICAgICAgICAgICAgICAgIG5tLnNldExpbmVTcGFjaW5nKGRwKDIpLCAxZik7CisgICAgICAgICAgICAgICAgbm0uc2V0TGluZVNwYWNpbmcoZHAoMSksIDFmKTsKICAgICAgICAgICAgICAgICBubS5zZXRFbGxpcHNpemUoYW5kcm9pZC50ZXh0LlRleHRVdGlscy5UcnVuY2F0ZUF0LkVORCk7CiAgICAgICAgICAgICAgICAgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcyBubHAgPSBscCgxMCk7CiAgICAgICAgICAgICAgICAgbmxwLndlaWdodCA9IDFmOwo=' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'ui 1.28: explore category cards 152dp so a two-line name wraps and ends in an ellipsis; trip about-text line spacing 1.15; version 1.28 (29)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.28.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='29' versionName='1.28'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.28 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.28.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.28 (29)
+
+          Fixes in 1.28:
+          - Explore category cards are 152dp tall, so a two-line category name wraps in full and ends in an ellipsis instead of losing its second line at the card edge.
+          - The trip page about text is set at 1.15 line spacing, so the lines of a paragraph no longer sit a whole line apart.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.28 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.28" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.28/JoeSharm-Travel-1.28.apk"
