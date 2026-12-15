@@ -1,0 +1,85 @@
+name: release 1.36 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-137.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.36 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' 'ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IGYyYThmZTM2Li5jOWNhYjE1YSAxMDA2NDQKLS0tIGEvYXBwL2J1aWxkLmdyYWRsZQorKysgYi9hcHAvYnVpbGQuZ3JhZGxlCkBAIC02LDggKzYsOCBAQCBhbmRyb2lkIHsKICAgICBhcHBsaWNhdGlvbklkICdjb20uam9lc2hhcm10cmF2ZWwuYXBwJwogICAgIG1pblNkayAyNAogICAgIHRhcmdldFNkayAzNgotICAgIHZlcnNpb25Db2RlIDM3Ci0gICAgdmVyc2lvbk5hbWUgJzEuMzUnCisgICAgdmVyc2lvbkNvZGUgMzgKKyAgICB2ZXJzaW9uTmFtZSAnMS4zNicKICAgICAvLyAzMi1iaXQgeDg2IGlzIGVtdWxhdG9yLW9ubHkgYW5kIGRlYWQgb24gcGhvbmVzOiBkcm9wcGluZyBpdCB0YWtlcyB0aGUgQVBLIGZyb20gfjY5IE1CIHRvIH41MCBNQi4KICAgICAvLyBFdmVyeSByZWFsIHBob25lIGlzIGFybTY0LXY4YSAob3IgdGhlIG9sZGVyIGFybWVhYmktdjdhKSwgYW5kIHRoZSB0ZXN0IGVtdWxhdG9yIGlzIHg4Nl82NC4KICAgICBuZGsgeyBhYmlGaWx0ZXJzICdhcm1lYWJpLXY3YScsICdhcm02NC12OGEnLCAneDg2XzY0JyB9CmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1VpV2lkZ2V0cy5qYXZhIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQppbmRleCA2NTU5N2I2Yy4uZTNhMTM0NDEgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVWlXaWRnZXRzLmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9VaVdpZGdldHMuamF2YQpAQCAtMTA5MCw5ICsxMDkwLDYgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgLy8gYW5kIGEgZm9vdGVyIG9mIGl0cyBvd24gaGVpZ2h0IHVuZGVyIGl0LiBOb3RoaW5nIG92ZXJsYXBzIGFueXRoaW5nLgogICAgICAgICBpbnQgc2NyZWVuSCA9IGdldFJlc291cmNlcygpLmdldERpc3BsYXlNZXRyaWNzKCkuaGVpZ2h0UGl4ZWxzOwogICAgICAgICBpbnQgc2hlZXRIID0gKGludCkgKHNjcmVlbkggKiAwLjkwZik7Ci0gICAgICAgIGludCBoZWFkSCA9IGRwKDYwKTsKLSAgICAgICAgaW50IGZvb3RIID0gZHAoNzgpOwotICAgICAgICBpbnQgc2NIID0gTWF0aC5tYXgoZHAoMTYwKSwgc2hlZXRIIC0gaGVhZEggLSBmb290SCk7CiAKICAgICAgICAgTGluZWFyTGF5b3V0IHJvb3QgPSBuZXcgTGluZWFyTGF5b3V0KHRoaXMpOwogICAgICAgICByb290LnNldE9yaWVudGF0aW9uKExpbmVhckxheW91dC5WRVJUSUNBTCk7CkBAIC0xMTEyLDkgKzExMDksMTAgQEAgYWJzdHJhY3QgY2xhc3MgVWlXaWRnZXRzIGV4dGVuZHMgVWlCYXNlIHsKICAgICAgICAgY2xvc2Uuc2V0UGFkZGluZyhkcCg4KSwgMCwgZHAoOCksIDApOwogICAgICAgICBoZWFkLmFkZFZpZXcoY2xvc2UpOwogICAgICAgICBoZWFkZXIuYWRkVmlldyhoZWFkLCBscCg4KSk7Ci0gICAgICAgIHJvb3QuYWRkVmlldyhoZWFkZXIsIG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCBoZWFkSCkpOworICAgICAgICByb290LmFkZFZpZXcoaGVhZGVyLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgVmlld0dyb3VwLkxheW91dFBhcmFtcy5XUkFQX0NPTlRFTlQpKTsKIAogICAgICAgICBmaW5hbCBUZXh0VmlldyBjb3VudCA9IHR2KCIiLCAxNSwgTkFWWSwgdHJ1ZSk7CisgICAgICAgIGZpbmFsIERpYWxvZ1tdIGRsZ1JlZiA9IG5ldyBEaWFsb2dbMV07CiAgICAgICAgIGZpbmFsIEJ1dHRvbiBzaG93ID0gYnRuKCIiLCBDT1JBTCk7CiAgICAgICAgIHNob3cuc2V0Q2xpY2thYmxlKHRydWUpOwogICAgICAgICBzaG93LnNldEZvY3VzYWJsZSh0cnVlKTsKQEAgLTEyMjYsNyArMTIyNCw4IEBAIGFic3RyYWN0IGNsYXNzIFVpV2lkZ2V0cyBleHRlbmRzIFVpQmFzZSB7CiAgICAgICAgIHNjLnNldEZpbGxWaWV3cG9ydCh0cnVlKTsKICAgICAgICAgc2Muc2V0Q2xpcFRvUGFkZGluZyhmYWxzZSk7CiAgICAgICAgIHNjLmFkZFZpZXcoYm9keSwgbmV3IGFuZHJvaWQud2lkZ2V0LkZyYW1lTGF5b3V0LkxheW91dFBhcmFtcygtMSwgLTIpKTsKLSAgICAgICAgcm9vdC5hZGRWaWV3KHNjLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgc2NIKSk7CisgICAgICAgIC8vIDBkcCArIHdlaWdodCAxOiB0aGUgc2Nyb2xsZXIgdGFrZXMgZXhhY3RseSB3aGF0IHRoZSBoZWFkZXIgYW5kIGZvb3RlciBsZWF2ZSwgbmV2ZXIgbW9yZS4KKyAgICAgICAgcm9vdC5hZGRWaWV3KHNjLCBuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgMCwgMWYpKTsKIAogICAgICAgICBMaW5lYXJMYXlvdXQgZm9vdGVyID0gbmV3IExpbmVhckxheW91dCh0aGlzKTsKICAgICAgICAgZm9vdGVyLnNldEdyYXZpdHkoR3Jhdml0eS5DRU5URVJfVkVSVElDQUwpOwpAQCAtMTIzOCw5ICsxMjM3LDEzIEBAIGFic3RyYWN0IGNsYXNzIFVpV2lkZ2V0cyBleHRlbmRzIFVpQmFzZSB7CiAgICAgICAgICAgICByZW5kZXIoKTsKICAgICAgICAgfSB9KTsKICAgICAgICAgZm9vdGVyLmFkZFZpZXcoY2xlYXIpOwotICAgICAgICBzaG93LnNldE9uQ2xpY2tMaXN0ZW5lcihuZXcgVmlldy5PbkNsaWNrTGlzdGVuZXIoKSB7IHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IHJlbmRlcigpOyB9IH0pOworICAgICAgICAvLyBBcHBseWluZyB0aGUgZmlsdGVycyBjbG9zZXMgdGhlIHNoZWV0OiB0aGUgYnV0dG9uIGRvZXMgYm90aCwgc28gYSB0YXAgYWx3YXlzIGxhbmRzLgorICAgICAgICBzaG93LnNldE9uQ2xpY2tMaXN0ZW5lcihuZXcgVmlldy5PbkNsaWNrTGlzdGVuZXIoKSB7IHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7CisgICAgICAgICAgICBpZiAoZGxnUmVmWzBdICE9IG51bGwpIGRsZ1JlZlswXS5kaXNtaXNzKCk7CisgICAgICAgICAgICByZW5kZXIoKTsKKyAgICAgICAgfSB9KTsKICAgICAgICAgZm9vdGVyLmFkZFZpZXcoc2hvdywgbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoMCwgZHAoNTIpLCAxZikpOwotICAgICAgICBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zIGZscCA9IG5ldyBMaW5lYXJMYXlvdXQuTGF5b3V0UGFyYW1zKC0xLCBmb290SCk7CisgICAgICAgIExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMgZmxwID0gbmV3IExpbmVhckxheW91dC5MYXlvdXRQYXJhbXMoLTEsIFZpZXdHcm91cC5MYXlvdXRQYXJhbXMuV1JBUF9DT05URU5ULCAwZik7CiAgICAgICAgIGZscC50b3BNYXJnaW4gPSBkcCgxMCk7CiAgICAgICAgIGZscC5ib3R0b21NYXJnaW4gPSBkcCgxNik7CiAgICAgICAgIHJvb3QuYWRkVmlldyhmb290ZXIsIGZscCk7CkBAIC0xMjQ4LDYgKzEyNTEsNyBAQCBhYnN0cmFjdCBjbGFzcyBVaVdpZGdldHMgZXh0ZW5kcyBVaUJhc2UgewogICAgICAgICByb290LnNldExheW91dFBhcmFtcyhuZXcgTGluZWFyTGF5b3V0LkxheW91dFBhcmFtcygtMSwgc2hlZXRIKSk7CiAKICAgICAgICAgZmluYWwgRGlhbG9nIGRsZyA9IHNoZWV0KHJvb3QpOworICAgICAgICBkbGdSZWZbMF0gPSBkbGc7CiAgICAgICAgIHJlZnJlc2gucnVuKCk7CiAgICAgICAgIGNsb3NlLnNldE9uQ2xpY2tMaXN0ZW5lcihuZXcgVmlldy5PbkNsaWNrTGlzdGVuZXIoKSB7IHB1YmxpYyB2b2lkIG9uQ2xpY2soVmlldyB2KSB7IGRsZy5kaXNtaXNzKCk7IHJlbmRlcigpOyB9IH0pOwogICAgICAgICBkbGcuc2hvdygpOwo=' | base64 --decode > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m 'filters 1.36: header wrap, scroller 0dp weight 1, footer wrap weight 0, and Show N trips dismisses the sheet; version 1.36 (38)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.36.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='38' versionName='1.36'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.36 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.36.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.36 (38)
+
+          Fix in 1.36:
+          - The filter sheet uses layout weights now: the header wraps its content, the scroller is 0dp with weight 1 so it takes only the space left over, and the footer wraps its own height with weight 0. No height is calculated by hand, so the scroller cannot sit on top of the footer.
+          - Show N trips now dismisses the sheet and applies the filters in the same tap.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.36 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.36" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.36/JoeSharm-Travel-1.36.apk"
