@@ -174,11 +174,9 @@ x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
 PYTXT
 )"
-if wait_text "Confirm booking" 15; then pass "booking form opened"; else
-  # The action row of a sheet can sit below the fold: scroll the sheet, then look again.
-  adb shell input swipe 540 1400 540 700 400; sleep 3
-  if wait_text "Confirm booking" 15; then pass "booking form opened after scrolling"; else fail "booking form did not open"; fi
-fi
+# The form is a full screen: its departure chips are on top and the pickup, seats and the
+# confirm button sit below the fold, so scroll to the action before touching anything.
+if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 # The pickup point is required before the booking can be sent.
 tap_edit 0; sleep 1; adb shell input text "Test pickup"; sleep 1
 adb shell input keyevent 4; sleep 2
