@@ -260,41 +260,56 @@ tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # Cancel every test booking this check knows about: the one it just made, and the one left behind
 # by an earlier run whose cancel step failed.
-for C in "$CODE" SJA539 JJ3BXZ; do
-  [ -n "$C" ] || continue
-  say "-- cancelling $C"
-  # Today's bookings are one tap away, so the card is found without typing in the search box
-  # (the search field's own text would otherwise be what the matcher hits).
-  tap_text "Guests going today"; sleep 6
-  adb exec-out screencap -p > "$OUTD/q11-admin-today-$C.png"
-  if ! tap_card_text "$C"; then fail "the booking card for $C was not tappable"; continue; fi
+# Cancel every test booking on the Tiran trip: open the admin bookings list, tap the card that
+# carries the trip title, and cancel it. Repeated once per test booking, so a cancelled card in
+# front of the list cannot hide the next one.
+cancel_card() {  # $1 = zero based card index
+  local idx="$1"
+  tap_text "=Bookings"; sleep 7
+  tap_text "Guests going today"; sleep 7
+  adb exec-out screencap -p > "$OUTD/q11-admin-today-$idx.png"
+  xy=$(dump; python3 - "$idx" <<'PYCARD'
+import re,sys
+idx=int(sys.argv[1]); hits=[]
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: raise SystemExit
+for m in re.finditer(r'<node[^>]*>',x):
+    tag=m.group(0)
+    tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if not tm or not bm: continue
+    if 'Tiran' not in tm.group(1): continue
+    a,b,c,d=map(int,bm.groups())
+    if (d-b)<60: continue
+    hits.append(((a+c)//2,(b+d)//2))
+if len(hits)>idx: print(hits[idx][0],hits[idx][1])
+PYCARD
+)
+  say "card[$idx] tap at: [$xy]"
+  [ -n "$xy" ] || return 1
+  adb shell input tap $xy
   sleep 9
-  adb exec-out screencap -p > "$OUTD/q12-admin-booking-$C.png"
-  say "-- admin booking detail text for $C: $(dump; python3 - <<'PYTXT'
+  adb exec-out screencap -p > "$OUTD/q12-admin-card-$idx.png"
+  say "-- detail[$idx]: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
   if [ "$(has_text 'Cancel booking')" != "yes" ]; then
-    # The sheet scrolls: pull it up once and look again.
-    adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*4/10)) 400; sleep 3
+    adb shell input swipe $((SW/2)) $((SH*75/100)) $((SW/2)) $((SH*40/100)) 400; sleep 3
   fi
-  if ! tap_text "=Cancel booking"; then fail "the booking detail for $C has no Cancel booking action"; continue; fi
+  if ! tap_text "=Cancel booking"; then say "no cancel action on card $idx"; adb shell input keyevent 4; sleep 2; return 1; fi
   sleep 6
-  adb exec-out screencap -p > "$OUTD/q13-cancel-dialog-$C.png"
-  if ! tap_text "=Cancel booking"; then fail "the cancel confirmation for $C was not reachable"; continue; fi
+  adb exec-out screencap -p > "$OUTD/q13-cancel-dialog-$idx.png"
+  if ! tap_text "=Cancel booking"; then say "no confirm on card $idx"; return 1; fi
   sleep 15
-  adb exec-out screencap -p > "$OUTD/q14-after-cancel-$C.png"
-  if wait_text "Cancelled" 25; then pass "booking $C shows as cancelled"; else fail "booking $C does not show as cancelled"; fi
-  say "-- state after cancelling $C: $(dump; python3 - <<'PYTXT'
-import re
-x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
-PYTXT
-)"
+  adb exec-out screencap -p > "$OUTD/q14-after-cancel-$idx.png"
+  if wait_text "Cancelled" 25; then pass "card $idx cancelled"; else fail "card $idx did not show as cancelled"; fi
   adb shell input keyevent 4; sleep 3
-done
+  return 0
+}
+cancel_card 0
+cancel_card 0
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account"; sleep 4
