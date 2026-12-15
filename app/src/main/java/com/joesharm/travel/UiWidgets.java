@@ -844,6 +844,9 @@ abstract class UiWidgets extends UiBase {
     View tripCardH(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
+        c.setBackground(round(Color.WHITE, 18));
+        c.setElevation(dp(2));
+        c.setPadding(dp(8), dp(8), dp(8), dp(8));
         c.setMinimumHeight(dp(88));
         LinearLayout summary = new LinearLayout(this);
         summary.setGravity(Gravity.CENTER_VERTICAL);
@@ -1038,7 +1041,7 @@ abstract class UiWidgets extends UiBase {
         clear.setOnClickListener(v -> { clearAllFilters(); render(); });
         line.addView(clear);
         if (rtl()) mirrorRow(line);
-        b.addView(line, lp(12));
+        b.addView(line, lp(0));
     }
 
     /** A row of chips that scrolls sideways instead of squeezing the labels into "Full". */
@@ -1086,47 +1089,27 @@ abstract class UiWidgets extends UiBase {
 
     /** The filter sheet: sort, price, type, seats, and one gold button that says how many trips are left. */
     void filtersSheet() {
-        // The sheet is 90% of the screen: a fixed header, a scroller that takes the space left over,
-        // and a footer of its own height under it. Nothing overlaps anything.
-        int screenH = getResources().getDisplayMetrics().heightPixels;
-        int sheetH = (int) (screenH * 0.90f);
-
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(20), dp(10), dp(16), 0);
+        root.setPadding(dp(16), dp(14), dp(16), dp(12));
 
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.VERTICAL);
-        View handle = new View(this);
-        handle.setBackground(round(0xFFE3DCCB, 3));
-        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(dp(40), dp(4));
-        hp.gravity = Gravity.CENTER_HORIZONTAL;
-        header.addView(handle, hp);
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(tv(T("filters"), 18, NAVY, true), new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView close = tv("\u00d7", 22, NAVY, false);
-        close.setPadding(dp(8), 0, dp(8), 0);
+        head.addView(tv(T("filters"), 17, NAVY, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView close = tv("\u00d7", 20, NAVY, false);
+        close.setPadding(dp(6), 0, dp(6), 0);
         head.addView(close);
-        header.addView(head, lp(8));
-        root.addView(header, new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(head);
 
-        final TextView count = tv("", 15, NAVY, true);
         final Dialog[] dlgRef = new Dialog[1];
         final Button show = btn("", CORAL);
         show.setClickable(true);
         show.setFocusable(true);
         final Runnable refresh = new Runnable() { public void run() {
-            String label = String.format(T("show_trips"), matchCount());
-            count.setText(label);
-            show.setText(label);
+            show.setText(String.format(T("show_trips"), matchCount()));
         } };
 
-        LinearLayout body = new LinearLayout(this);
-        body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(0, 0, dp(4), dp(8));
-
-        body.addView(tv(T("sort_by"), 14, NAVY, true), lp(6));
+        root.addView(tv(T("sort_by"), 13, NAVY, true), lp(10));
         LinearLayout sortRow = new LinearLayout(this);
         final String[] sorts = {T("recommended"), T("cheapest"), T("shortest")};
         final java.util.List<TextView> sortChips = new java.util.ArrayList<TextView>();
@@ -1149,14 +1132,14 @@ abstract class UiWidgets extends UiBase {
                 if (homeListBox != null) fillHome(homeListBox);
                 refresh.run();
             } });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
-            p.rightMargin = dp(8);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(48));
+            p.rightMargin = dp(6);
             sortRow.addView(c, p);
             sortChips.add(c);
         }
-        body.addView(chipScroll(sortRow), lp(6));
+        root.addView(chipScroll(sortRow), lp(4));
 
-        body.addView(tv(T("price_range"), 14, NAVY, true), lp(14));
+        root.addView(tv(T("price_range"), 13, NAVY, true), lp(10));
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
         String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
@@ -1165,6 +1148,7 @@ abstract class UiWidgets extends UiBase {
             final int band = i;
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(48));
             TextView box = tv(priceBand == band ? "\u2611" : "\u2610", 18, priceBand == band ? NAVY : 0xFF8A94A0, false);
             row.addView(box, new LinearLayout.LayoutParams(dp(28), -2));
             row.addView(tv(bands[i], 14, INK, false), new LinearLayout.LayoutParams(0, -2, 1f));
@@ -1175,20 +1159,20 @@ abstract class UiWidgets extends UiBase {
                 refresh.run();
                 render();
             } });
-            body.addView(row, lp(6));
+            root.addView(row, lp(4));
         }
 
-        body.addView(tv(T("trip_type"), 14, NAVY, true), lp(14));
-        Flow types = new Flow(this, rtl(), dp(8));
+        root.addView(tv(T("trip_type"), 13, NAVY, true), lp(10));
+        Flow types = new Flow(this, rtl(), dp(6));
         final String[] tNames = {T("full_day"), T("half_day"), T("sunset"), T("multi_day")};
         final boolean[] tState = {fFullDay, fHalfDay, fSunset, fMultiDay};
         for (int i = 0; i < 4; i++) {
             final int idx = i;
             final TextView c = tv(tNames[i], 12, tState[i] ? NAVY : MUTED, tState[i]);
             c.setGravity(Gravity.CENTER);
-            c.setPadding(dp(14), 0, dp(14), 0);
+            c.setPadding(dp(12), 0, dp(12), 0);
             c.setSingleLine(true);
-            c.setMinHeight(dp(36));
+            c.setMinHeight(dp(48));
             c.setMinWidth(dp(64));
             c.setBackground(round(tState[i] ? CORAL : Color.WHITE, 18));
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -1203,29 +1187,7 @@ abstract class UiWidgets extends UiBase {
             } });
             types.addView(c);
         }
-        body.addView(types, lp(6));
-
-        LinearLayout seats = new LinearLayout(this);
-        seats.setGravity(Gravity.CENTER_VERTICAL);
-        seats.addView(tv(T("seats_available"), 14, INK, false), new LinearLayout.LayoutParams(0, -2, 1f));
-        final android.widget.Switch sw = new android.widget.Switch(this);
-        sw.setChecked(fSeatsOnly);
-        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-            public void onCheckedChanged(android.widget.CompoundButton b2, boolean on) {
-                fSeatsOnly = on;
-                if (homeListBox != null) fillHome(homeListBox);
-                refresh.run();
-            }
-        });
-        seats.addView(sw);
-        body.addView(seats, lp(14));
-
-        android.widget.ScrollView sc = new android.widget.ScrollView(this);
-        sc.setFillViewport(true);
-        sc.setClipToPadding(false);
-        sc.addView(body, new android.widget.FrameLayout.LayoutParams(-1, -2));
-        // 0dp + weight 1: the scroller takes exactly what the header and footer leave, never more.
-        root.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1f));
+        root.addView(types, lp(4));
 
         LinearLayout footer = new LinearLayout(this);
         footer.setGravity(Gravity.CENTER_VERTICAL);
@@ -1234,28 +1196,50 @@ abstract class UiWidgets extends UiBase {
         clear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             clearAllFilters();
             if (homeListBox != null) fillHome(homeListBox);
+            if (dlgRef[0] != null) dlgRef[0].dismiss();
             render();
         } });
         footer.addView(clear);
-        // Applying the filters closes the sheet: the button does both, so a tap always lands.
         show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             if (dlgRef[0] != null) dlgRef[0].dismiss();
             render();
         } });
         footer.addView(show, new LinearLayout.LayoutParams(0, dp(52), 1f));
-        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT, 0f);
-        flp.topMargin = dp(10);
-        flp.bottomMargin = dp(16);
-        root.addView(footer, flp);
+        root.addView(footer, lp(14));
 
-        root.setLayoutParams(new LinearLayout.LayoutParams(-1, sheetH));
-
-        final Dialog dlg = sheet(root);
+        final Dialog dlg = new Dialog(this);
+        dlg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        final android.widget.ScrollView sc = new android.widget.ScrollView(this);
+        sc.setFillViewport(false);
+        sc.addView(root);
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable cbg = new GradientDrawable();
+        cbg.setColor(Color.WHITE);
+        cbg.setCornerRadius(dp(22));
+        card.setBackground(cbg);
+        card.addView(sc);
+        dlg.setContentView(card);
+        Window win = dlg.getWindow();
+        if (win != null) {
+            win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+            win.setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.85f), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        // Only a content taller than the screen scrolls; on a normal phone the whole card fits.
+        sc.post(new Runnable() { public void run() {
+            int cap = (int) (getResources().getDisplayMetrics().heightPixels * 0.80f);
+            if (sc.getHeight() > cap) {
+                ViewGroup.LayoutParams p = sc.getLayoutParams();
+                p.height = cap;
+                sc.setLayoutParams(p);
+            }
+        } });
         dlgRef[0] = dlg;
         refresh.run();
         close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); render(); } });
         dlg.show();
     }
+
 
     /** How many trips survive every filter on right now, so the button never lies. */
     int matchCount() {
@@ -1583,7 +1567,9 @@ abstract class UiWidgets extends UiBase {
     View heroCard(final Store.Trip t) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setBackground(round(NAVY, 26));
+        // White card on the cream page, with a light lift so it reads as a card of its own.
+        f.setBackground(round(Color.WHITE, 22));
+        f.setElevation(dp(2));
         f.setClipToOutline(true);
         FrameLayout ph = photo(t.photos().get(0), 124, 0, false);
         scrim(ph, 86, false);
@@ -1603,6 +1589,10 @@ abstract class UiWidgets extends UiBase {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), dp(12), dp(16), dp(14));
+        GradientDrawable navy = new GradientDrawable();
+        navy.setColor(NAVY);
+        navy.setCornerRadii(new float[]{0, 0, 0, 0, dp(22), dp(22), dp(22), dp(22)});
+        col.setBackground(navy);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         // "Top rated" only once a review exists; before that the card carries no claim at all.
         if (hasRatings()) {
@@ -1648,7 +1638,11 @@ abstract class UiWidgets extends UiBase {
     View rowCard(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        int w = rowCardW();
+        c.setBackground(round(Color.WHITE, 20));
+        c.setElevation(dp(2));
+        c.setPadding(dp(6), dp(6), dp(6), dp(10));
+        // The card keeps its 158dp, so the photo and the text inside sit 6dp in from each edge.
+        int w = rowCardW() - dp(12);
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
         LinearLayout.LayoutParams phl = new LinearLayout.LayoutParams(w, dp(112));
@@ -1820,13 +1814,13 @@ abstract class UiWidgets extends UiBase {
         b.addView(heroCard(top.get(0)), lp(2));
         java.util.List<Store.Trip> rest = new java.util.ArrayList<Store.Trip>(top.subList(1, top.size()));
         if (!rest.isEmpty()) {
-            homeSectionHead(b, rated ? T("home_top_rated") : T("more_trips"), 16);
+            homeSectionHead(b, rated ? T("home_top_rated") : T("more_trips"), 12);
             // The mockup closes the row with one wide card under the two grid cards.
             int rowN = Math.min(2, rest.size());
-            cardRow(b, rest.subList(0, rowN), 8);
+            cardRow(b, rest.subList(0, rowN), 6);
             int from = rowN;
             if (rest.size() > rowN) {
-                b.addView(tripCardH(rest.get(rowN)), lp(12));
+                b.addView(tripCardH(rest.get(rowN)), lp(8));
                 from = rowN + 1;
             }
             java.util.List<Store.Trip> soon = new java.util.ArrayList<Store.Trip>(rest.subList(Math.min(from, rest.size()), rest.size()));
@@ -1835,10 +1829,10 @@ abstract class UiWidgets extends UiBase {
                 public int compare(Store.Trip a, Store.Trip c) { return a.date.compareTo(c.date); }
             });
             homeSectionHead(b, L4("Nearby trips", "\u041f\u043e\u0435\u0437\u0434\u043a\u0438 \u0440\u044f\u0434\u043e\u043c", "Gite vicine", "\u0631\u062d\u0644\u0627\u062a \u0642\u0631\u064a\u0628\u0629"), 16);
-            cardRow(b, soon.subList(0, Math.min(6, soon.size())), 8);
+            cardRow(b, soon.subList(0, Math.min(6, soon.size())), 6);
         }
         homeSectionHead(b, L4("All trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u062c\u0645\u064a\u0639 \u0627\u0644\u0631\u062d\u0644\u0627\u062a"), 16);
-        for (Store.Trip t : vis) b.addView(tripCardH(t), lp(10));
+        for (Store.Trip t : vis) b.addView(tripCardH(t), lp(8));
     }
 
 

@@ -821,7 +821,9 @@ abstract class TouristScreens extends AuthScreens {
         row.addView(box, new LinearLayout.LayoutParams(0, dp(48), 1f));
         row.addView(filterButton(), new LinearLayout.LayoutParams(dp(48), dp(48)));
         if (rtl()) mirrorRow(row);
-        b.addView(row, lp(12));
+        b.addView(row, lp(0));
+        // The gap belongs under the search row, not above it.
+        b.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(12)));
         activeFilterChips(b);
     }
 
@@ -844,14 +846,12 @@ abstract class TouristScreens extends AuthScreens {
             TextView badge = tv(String.valueOf(n), 11, NAVY, true);
             badge.setGravity(Gravity.CENTER);
             badge.setBackground(round(0xFFC8A24A, 9));
+            // Fully inside the button's bounds: a translation draws outside the parent and the next
+            // ancestor up clips it, which is what turned the circle into a half circle on the phone.
             android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18), Gravity.TOP | Gravity.RIGHT);
+            bl.topMargin = dp(1);
+            bl.rightMargin = dp(1);
             wrap.addView(badge, bl);
-            // Drawn a few dp outside the corner instead of squeezed into it: a negative margin only
-            // moves the layout box, which the parent then clips, so the badge came out as a half circle.
-            badge.setTranslationX(rtl() ? -dp(5) : dp(5));
-            badge.setTranslationY(-dp(5));
-            wrap.setClipChildren(false);
-            wrap.setClipToPadding(false);
         }
         wrap.setOnClickListener(v -> filtersSheet());
         wrap.setContentDescription(T("filters"));
