@@ -289,6 +289,8 @@ x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
+  # The payment card sits under the ticket facts: scroll it into view before tapping.
+  scroll_to "Collect cash" || true
   if tap_text "Collect cash"; then
     sleep 7
     tap_edit 0; sleep 1; adb shell input text "5"; sleep 1
