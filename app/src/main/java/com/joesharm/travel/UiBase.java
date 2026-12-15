@@ -144,6 +144,8 @@ abstract class UiBase extends Activity {
 
     abstract void exploreTop(LinearLayout b);
 
+    abstract void homeSearchRow(LinearLayout b);
+
 
     abstract void showTour();
 
@@ -1671,8 +1673,8 @@ abstract class UiBase extends Activity {
             if (n == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"), L4("Trips will appear here once they are published.", "\u041f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e\u0441\u043b\u0435 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438.", "Le gite appariranno qui dopo la pubblicazione.", "\u0627\u0644\u0631\u062d\u0644\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0628\u0639\u062f \u0645\u0627 \u062a\u062a\u0646\u0634\u0631."), null, null), lp(6));
             return;
         }
-        tabTitle(b, navLabel("nav_explore"));
-        exploreTop(b);
+        // The big title and the two shortcuts are gone: Explore opens on the same search row as Home.
+        homeSearchRow(b);
         catGrid(b, false);
         addWhatsAppHelp(b);
     }

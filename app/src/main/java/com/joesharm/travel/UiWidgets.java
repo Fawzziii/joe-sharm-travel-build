@@ -851,9 +851,9 @@ abstract class UiWidgets extends UiBase {
         TextView ty = tv(T(Store.catKey(Store.catOf(t))), 11, MUTED, false);
         ty.setGravity(ga); ty.setMaxLines(2);
         col.addView(ty, lp(4));
-        String rt = ratingText(t);
         summary.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        if (!rt.isEmpty()) col.addView(tv("\u2605 " + rt, 12, GOLDTX, true), lp(3));
+        // No stars: the catalogue has no reviews yet. What a tourist needs is whether there is room.
+        col.addView(tv(seatsLeftLine(t), 12, TEAL, false), lp(3));
         if (rtl()) mirrorRow(summary);
         c.addView(summary, lp(0));
         TextView price = tv(cardMoney(t.price), 14, NAVY, true);
@@ -864,6 +864,15 @@ abstract class UiWidgets extends UiBase {
     }
 
 
+
+    /** "12 seats left" from the next departure, or "no departures" when the trip is not bookable. */
+    String seatsLeftLine(Store.Trip t) {
+        java.util.List<Store.Departure> deps = store.departures(t.id);
+        Store.Departure next = null;
+        for (Store.Departure d : deps) if (next == null || d.start.compareTo(next.start) < 0) next = d;
+        if (next == null) return T("no_departures_btn");
+        return String.format(T("seats_left_n"), Math.max(0, next.seatsLeft));
+    }
 
     boolean customerTrip() { return "trip".equals(screen) && !staffUi() && store.session() != null; }
 

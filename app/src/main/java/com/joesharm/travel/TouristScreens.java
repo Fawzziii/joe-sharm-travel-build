@@ -760,6 +760,9 @@ abstract class TouristScreens extends AuthScreens {
     }
 
 
+    /** The search row on its own, shared by Home and Explore. */
+    void homeSearchRow(LinearLayout b) { homeSearch(b); }
+
     void homeSearch(LinearLayout b) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
