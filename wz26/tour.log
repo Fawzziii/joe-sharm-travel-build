@@ -1,0 +1,102 @@
+Performing Streamed Install
+Success
+    versionCode=31 minSdk=24 targetSdk=36
+    versionName=1.30
+##### STAGE 0: version check #####
+    versionCode=31 minSdk=24 targetSdk=36
+    versionName=1.30
+ VERSION OK 1.30
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: home then All trips #####
+ == n-01-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml n-01-home-top
+shot n-01-home-top
+ NODES: [-T] Welcome  @260,113 || [-T] Guest  @260,197 || [C]  Favourites @532,166 || [-T] ♡  @532,166 || [-T] G  @628,166 || [C]   @332,320 || [CT] Search trips or islands  @332,320 || [C]  Filters @640,320 || [-T] Browsing as a guest    @152,405 || [CT] Sign in  @313,405 || [C]   @360,630 || [-T] Full day  ·  54 USD  @191,615 || [-T] Tiran Island boat trip  @334,755 || [-T] ›  @630,755 || [-T] More trips  @314,900 || [CT] See all  @642,900 || [C]   @190,1043 || [C]   @530,1043 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+ == n-02-home-bottom
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | See all | Super Safari | Half day  ·  20 seats left | 65 USD | Evening cruise | 48 USD | All trips | Tiran Island boat trip | Home | Explore | Bookings | Account
+saved xml n-02-home-bottom
+shot n-02-home-bottom
+ NODES: [C]   @190,137 || [-T] Boat trip to Ras Mohammed and White Isla  @190,72 || [-T] Full day  ·  20 seats left  @190,129 || [-T] 59 USD  @141,196 || [-T] ★  @260,196 || [-T] 0.0  @294,196 || [-T] (0)  @334,196 || [C]   @530,137 || [-T] Speed boat adventure  @530,72 || [-T] Half day  ·  7 seats left  @530,129 || [-T] 43 USD  @481,196 || [-T] ★  @600,196 || [-T] 0.0  @634,196 || [-T] (0)  @674,196 || [-T] Nearby trips  @314,300 || [CT] See all  @642,300 || [C]   @190,627 || [-T] Super Safari  @190,682 || [-T] Half day  ·  20 seats left  @190,799 || [-T] 65 USD  @141,866 || [-T] ★  @260,866 || [-T] 0.0  @294,866 || [-T] (0)  @334,866 || [C]   @530,627 || [-T] Evening cruise  @530,682 || [-T] Half day  ·  20 seats left  @530,799 || [-T] 48 USD  @481,866 || [-T] ★  @600,866 || [-T] 0.0  @634,866 || [-T] (0)  @674,866 || [-T] All trips  @314,970 || [CT] See all  @642,970 || [C]   @360,1080 || [-T] Tiran Island boat trip  @438,1067 || [-T] Full day  ·  20 seats left  @438,1117 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | See all | Super Safari | Half day  ·  20 seats left | 65 USD | Evening cruise | 48 USD | All trips | Tiran Island boat trip | Home | Explore | Bookings | Account
+ == n-03-home-bottom2
+ ON SCREEN: Super Safari | Half day  ·  20 seats left | 65 USD | ★ | 0.0 | (0) | Evening cruise | 48 USD | All trips | See all | Tiran Island boat trip | Full day  ·  20 seats left | 54 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Home | Explore | Bookings | Account
+saved xml n-03-home-bottom2
+shot n-03-home-bottom2
+ NODES: [C]   @190,143 || [-T] Super Safari  @190,78 || [-T] Half day  ·  20 seats left  @190,142 || [-T] 65 USD  @141,209 || [-T] ★  @260,209 || [-T] 0.0  @294,209 || [-T] (0)  @334,209 || [C]   @530,143 || [-T] Evening cruise  @530,78 || [-T] Half day  ·  20 seats left  @530,142 || [-T] 48 USD  @481,209 || [-T] ★  @600,209 || [-T] 0.0  @634,209 || [-T] (0)  @674,209 || [-T] All trips  @314,313 || [CT] See all  @642,313 || [C]   @360,472 || [-T] Tiran Island boat trip  @438,410 || [-T] Full day  ·  20 seats left  @438,475 || [-T] 54 USD  @389,538 || [-T] ★  @596,538 || [-T] 0.0  @630,538 || [-T] (0)  @670,538 || [C]   @360,733 || [-T] Boat trip to Ras Mohammed and White Isla  @438,671 || [-T] Full day  ·  20 seats left  @438,786 || [-T] 59 USD  @389,849 || [-T] ★  @596,849 || [-T] 0.0  @630,849 || [-T] (0)  @670,849 || [C]   @360,995 || [-T] Speed boat adventure  @438,933 || [-T] Half day  ·  7 seats left  @438,998 || [-T] 43 USD  @389,1061 || [-T] ★  @596,1061 || [-T] 0.0  @630,1061 || [-T] (0)  @670,1061 || [C]   @360,1119 || [-T] Super Safari  @438,1119 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Super Safari | Half day  ·  20 seats left | 65 USD | ★ | 0.0 | (0) | Evening cruise | 48 USD | All trips | See all | Tiran Island boat trip | Full day  ·  20 seats left | 54 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Home | Explore | Bookings | Account
+ ---- tap the See all that belongs to All trips ----
+ tapping All trips See all at [642 313]
+ == n-04-all-trips
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+saved xml n-04-all-trips
+shot n-04-all-trips
+ NODES: [C]   @332,144 || [CT] Search trips or islands  @332,144 || [C]  Filters @640,144 || [C]   @190,368 || [-T] Historical & city tours  @190,392 || [-T] 1 trip  @190,466 || [C]   @530,368 || [-T] Adventure trips  @530,392 || [-T] 1 trip  @530,466 || [C]   @190,696 || [-T] Safari excursions  @190,720 || [-T] 2 trips  @190,794 || [C]   @530,696 || [-T] Sea excursions  @530,720 || [-T] 4 trips  @530,794 || [C]   @360,968 || [-T] Egypt guide  @438,934 || [-T] Where to go and what to see  @438,1005 || [-T] ›  @650,967 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+ == n-05-all-trips-2
+ ON SCREEN: Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+saved xml n-05-all-trips-2
+shot n-05-all-trips-2
+ NODES: [C]   @190,207 || [-T] Historical & city tours  @190,231 || [-T] 1 trip  @190,305 || [C]   @530,207 || [-T] Adventure trips  @530,231 || [-T] 1 trip  @530,305 || [C]   @190,535 || [-T] Safari excursions  @190,559 || [-T] 2 trips  @190,633 || [C]   @530,535 || [-T] Sea excursions  @530,559 || [-T] 4 trips  @530,633 || [C]   @360,807 || [-T] Egypt guide  @438,773 || [-T] Where to go and what to see  @438,844 || [-T] ›  @650,806 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+ ---- CARD NODES ON ALL TRIPS ----
+ CARDNODE px w=316 h=304 dp w=158 h=152 bounds=[32,55][348,359]
+ CARDNODE px w=316 h=304 dp w=158 h=152 bounds=[372,55][688,359]
+ CARDNODE px w=316 h=304 dp w=158 h=152 bounds=[32,383][348,687]
+ CARDNODE px w=316 h=304 dp w=158 h=152 bounds=[372,383][688,687]
+##### STAGE B: two filters and the badge #####
+ MISS Filters button
+MISS text among: 27 USD – 54 USD 27 USD
+ == n-07-price
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml n-07-price
+shot n-07-price
+ NODES: [-T] Welcome  @260,113 || [-T] Guest  @260,197 || [C]  Favourites @532,166 || [-T] ♡  @532,166 || [-T] G  @628,166 || [C]   @332,320 || [CT] Search trips or islands  @332,320 || [C]  Filters @640,320 || [-T] Browsing as a guest    @152,405 || [CT] Sign in  @313,405 || [C]   @360,630 || [-T] Full day  ·  54 USD  @191,615 || [-T] Tiran Island boat trip  @334,755 || [-T] ›  @630,755 || [-T] More trips  @314,900 || [CT] See all  @642,900 || [C]   @190,1043 || [C]   @530,1043 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+tap 'Full day' at [191 615]
+ == n-08-duration
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml n-08-duration
+shot n-08-duration
+ NODES: [CT] ← Back @76,128 || [-T] Back  @158,128 || [CT] ♡ Favourites @621,286 || [CT] ♡  Save  @107,708 || [-T] Tiran Island boat trip  @360,822 || [-T] 20 of 20 left  @360,937 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+MISS text among: Show Show 8 trips Show 6 trips
+ MISS show button
+ ---- HOME WITH FILTERS ----
+ HTXT: ←
+ HTXT: Back
+ HTXT: ♡
+ HTXT: ♡  Save
+ HTXT: Tiran Island boat trip
+ HTXT: 20 of 20 left
+ HTXT: 54 USD
+ HTXT: per person
+ HTXT: Book now
+ HTXT: Home
+ HTXT: Explore
+ HTXT: Bookings
+ HTXT: Account
+ ---- TOP RIGHT NODES (filter button + badge) ----
+ TR text='♡' desc='Favourites' bounds=[574,228][668,345]
+no crash
+--- done ---
+total 10596
+-rw-r--r-- 1 runner runner 8701679 Dec 15 20:29 lc.txt
+-rw-r--r-- 1 runner runner  408358 Dec 15 20:27 n-01-home-top.png
+-rw-r--r-- 1 runner runner   20802 Dec 15 20:27 n-01-home-top.xml
+-rw-r--r-- 1 runner runner  348164 Dec 15 20:27 n-02-home-bottom.png
+-rw-r--r-- 1 runner runner   26927 Dec 15 20:27 n-02-home-bottom.xml
+-rw-r--r-- 1 runner runner  217504 Dec 15 20:27 n-03-home-bottom2.png
+-rw-r--r-- 1 runner runner   29298 Dec 15 20:27 n-03-home-bottom2.xml
+-rw-r--r-- 1 runner runner  129069 Dec 15 20:27 n-04-all-trips.png
+-rw-r--r-- 1 runner runner   17845 Dec 15 20:27 n-04-all-trips.xml
+-rw-r--r-- 1 runner runner  117907 Dec 15 20:28 n-05-all-trips-2.png
+-rw-r--r-- 1 runner runner   15158 Dec 15 20:28 n-05-all-trips-2.xml
+-rw-r--r-- 1 runner runner  407997 Dec 15 20:28 n-07-price.png
+-rw-r--r-- 1 runner runner   20802 Dec 15 20:28 n-07-price.xml
+-rw-r--r-- 1 runner runner  339641 Dec 15 20:28 n-08-duration.png
+-rw-r--r-- 1 runner runner   13433 Dec 15 20:28 n-08-duration.xml
