@@ -182,7 +182,7 @@ PYTXT
 # confirm button sit below the fold, so scroll to the action before touching anything.
 if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 # The pickup point is required before the booking can be sent.
-tap_edit 0; sleep 1; adb shell input text "Test pickup"; sleep 1
+tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
 if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
@@ -230,44 +230,42 @@ adb exec-out screencap -p > "$OUTD/q10-manage.png"
 
 tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
-say "-- admin bookings text: $(dump; python3 - <<'PYTXT'
+# Cancel every test booking this check knows about: the one it just made, and the one left behind
+# by an earlier run whose cancel step failed.
+for C in "$CODE" JJ3BXZ; do
+  [ -n "$C" ] || continue
+  say "-- cancelling $C"
+  tap_edit 0; sleep 1; adb shell input text "$C"; sleep 4
+  adb shell input keyevent 4; sleep 4
+  adb exec-out screencap -p > "$OUTD/q11-admin-search-$C.png"
+  if ! tap_text "$C"; then fail "the booking card for $C was not tappable"; continue; fi
+  sleep 8
+  adb exec-out screencap -p > "$OUTD/q12-admin-booking-$C.png"
+  say "-- admin booking detail text for $C: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
 PYTXT
 )"
-# Find the booking by its code, then cancel it and read the state back.
-if [ -n "$CODE" ]; then
-  tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 3
-  adb shell input keyevent 4; sleep 3
-  adb exec-out screencap -p > "$OUTD/q11-admin-search.png"
-  if tap_text "$CODE"; then sleep 7; else fail "the booking card for $CODE was not tappable"; fi
-  adb exec-out screencap -p > "$OUTD/q12-admin-booking.png"
-  say "-- admin booking detail text: $(dump; python3 - <<'PYTXT'
-import re
-x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
-PYTXT
-)"
-  if scroll_to "Cancel booking"; then
-    tap_text "=Cancel booking"; sleep 6
-    adb exec-out screencap -p > "$OUTD/q13-cancel-dialog.png"
-    if tap_text "=Cancel booking"; then sleep 14; else fail "the cancel confirmation was not reachable"; fi
-    adb exec-out screencap -p > "$OUTD/q14-after-cancel.png"
-    if wait_text "Cancelled" 25; then pass "the booking shows as cancelled"; else fail "the booking does not show as cancelled"; fi
-    say "final state text: $(dump; python3 - <<'PYTXT'
-import re
-x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
-PYTXT
-)"
-  else
-    fail "the booking detail has no Cancel booking action"
+  if [ "$(has_text 'Cancel booking')" != "yes" ]; then
+    # The sheet scrolls: pull it up once and look again.
+    adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*4/10)) 400; sleep 3
   fi
-else
-  fail "no booking code, so nothing was cancelled"
-fi
-
+  if ! tap_text "=Cancel booking"; then fail "the booking detail for $C has no Cancel booking action"; continue; fi
+  sleep 6
+  adb exec-out screencap -p > "$OUTD/q13-cancel-dialog-$C.png"
+  if ! tap_text "=Cancel booking"; then fail "the cancel confirmation for $C was not reachable"; continue; fi
+  sleep 15
+  adb exec-out screencap -p > "$OUTD/q14-after-cancel-$C.png"
+  if wait_text "Cancelled" 25; then pass "booking $C shows as cancelled"; else fail "booking $C does not show as cancelled"; fi
+  say "-- state after cancelling $C: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
+  adb shell input keyevent 4; sleep 3
+done
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account"; sleep 4
