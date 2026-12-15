@@ -1,0 +1,135 @@
+Performing Streamed Install
+Success
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE 0: version check #####
+    versionCode=23 minSdk=24 targetSdk=36
+    versionName=1.22
+##### STAGE A: sign in as admin and pass the phone gate #####
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == cy-00-admin-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Joe Sharm Admin | J | Search trips | Today | Guests going today | 2 seats | Guests going tomorrow | 0 seats | Still to collect | 3 bookings  ·  155 EUR | Tiran Island boat trip ×2 | Historical & city tours | 25 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-00-admin-home
+shot cy-00-admin-home
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Joe Sharm Admin  @302,268 || [-T] J  @622,235 || [C]   @314,393 || [CT] Search trips  @314,393 || [C]  Sort trips @626,393 || [-T] Today  @360,516 || [-T] Guests going today  @311,585 || [-T] 2 seats  @611,585 || [-T] Guests going tomorrow  @311,664 || [-T] 0 seats  @611,664 || [-T] Still to collect  @211,743 || [-T] 3 bookings  ·  155 EUR  @511,743 || [-T] Tiran Island boat trip ×2  @360,824 || [-T] Historical & city tours  @360,932 || [C]   @360,1054 || [-T] 25 EUR  @597,1049 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == cy-01-all-bookings
+ ON SCREEN: Joe Sharm Travel | All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-01-all-bookings
+shot cy-01-all-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] Search name or code  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+===== cancelling JJ3BXZ =====
+tap 'Search name or code' at [360 312]
+tap field 0 at [360 312]
+ == cy-JJ3BXZ-filtered
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-filtered
+shot cy-JJ3BXZ-filtered
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+-- open the row by its trip title
+tap 'Tiran Island boat trip' at [360 825]
+ == cy-JJ3BXZ-detail
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-detail
+shot cy-JJ3BXZ-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,1109 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ detail not open yet, scrolling
+ == cy-JJ3BXZ-detail-scrolled
+ ON SCREEN: Test | Remaining: 50 EUR | Tiran Island boat trip | JJ3BXZ | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Booked | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-detail-scrolled
+shot cy-JJ3BXZ-detail-scrolled
+ NODES: [-T] Test  @360,60 || [-T] Remaining: 50 EUR  @360,102 || [C]   @360,659 || [-T] Tiran Island boat trip  @360,250 || [-T] JJ3BXZ  @360,313 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,370 || [-T] Pickup point: Test  @360,427 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,484 || [-T] Booked  @360,541 || [-T] Booking total  @306,644 || [-T] 50 EUR  @582,645 || [-T] Paid so far  @315,724 || [-T] 0 EUR  @591,725 || [-T] Remaining  @306,804 || [-T] 50 EUR  @582,805 || [-T] Cash on the day  @360,896 || [CT] Collect cash  @360,995 || [CT] Cancel booking  @360,1097 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+tap_row 'Cancel booking' (click) at [360 1097]
+ == cy-JJ3BXZ-after-cancel-tap
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Keep booking
+saved xml cy-JJ3BXZ-after-cancel-tap
+shot cy-JJ3BXZ-after-cancel-tap
+ NODES: [-T] Cancel booking  @360,535 || [-T] Cancel this booking? Its seats go back o  @360,610 || [CT] Keep booking  @194,739 || [CT] Cancel booking  @477,739
+ accepting the confirm dialog
+tap_row 'Cancel booking' (click) at [477 739]
+ == cy-JJ3BXZ-after-confirm
+ ON SCREEN: Joe Sharm Travel | All bookings | JJ3BXZ | All | Unpaid | Deposit | Paid | Cancelled | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-after-confirm
+shot cy-JJ3BXZ-after-confirm
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] All bookings  @360,201 || [CT] JJ3BXZ  @360,312 || [CT] All  @59,406 || [CT] Unpaid  @162,406 || [CT] Deposit  @294,406 || [CT] Paid  @410,406 || [CT] Cancelled  @537,406 || [CT] All  @59,493 || [CT] Guests going today  @234,493 || [CT] Guests going tomorrow  @534,493 || [CT] Scan ticket  @360,608 || [-T] Guests going today  @360,754 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,825 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,908 || [-T] Test Instinct  @360,967 || [-T] Remaining: 50 EUR  @360,1022 || [C]   @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ---- cancel log JJ3BXZ ----
+12-15 02:59:37.642   515  2421 I ImeTracker: com.joesharmtravel.app:e4c344f6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 02:59:57.691  3536  3536 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3789881
+12-15 02:59:58.119   515  2150 I ImeTracker: com.joesharmtravel.app:829abd0c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 02:59:58.142  3536  3536 E JSBook  : bookings snapshot docs=3 fromCache=false pending=false
+12-15 03:00:10.872  7533  7533 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c878e; boundsInParent: Rect(0, 0 - 616, 51); boundsInScreen: Rect(52, 1436 - 668, 1127); boundsInWindow: Rect(52, 1436 - 668, 1127); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Cancelled; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:00:11.276  1068  1068 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9118bbc
+12-15 03:00:11.380  1715  1715 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8481203
+12-15 03:00:12.908  7580  7580 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c8794; boundsInParent: Rect(0, 0 - 616, 51); boundsInScreen: Rect(52, 1436 - 668, 1127); boundsInWindow: Rect(52, 1436 - 668, 1127); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Cancelled; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:00:14.899  7610  7610 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c879d; boundsInParent: Rect(0, 0 - 616, 51); boundsInScreen: Rect(52, 1436 - 668, 1127); boundsInWindow: Rect(52, 1436 - 668, 1127); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Cancelled; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:00:17.026  7631  7631 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c87a6; boundsInParent: Rect(0, 0 - 616, 51); boundsInScreen: Rect(52, 1436 - 668, 1127); boundsInWindow: Rect(52, 1436 - 668, 1127); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Cancelled; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+ == cy-JJ3BXZ-final
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-JJ3BXZ-final
+shot cy-JJ3BXZ-final
+ NODES: [C]   @360,450 || [-T] Tiran Island boat trip  @360,131 || [-T] JJ3BXZ  @360,194 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,251 || [-T] Pickup point: Test  @360,308 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,365 || [-T] Cancelled  @360,422 || [-T] Booking total  @306,525 || [-T] 50 EUR  @582,526 || [-T] Paid so far  @315,605 || [-T] 0 EUR  @591,606 || [-T] Remaining  @306,685 || [-T] 50 EUR  @582,686 || [-T] Cash on the day  @360,777 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+MISS tap_row 'Close' (click)
+===== cancelling SJA539 =====
+MISS text among: Search name or code
+MISS field 0
+ == cy-SJA539-filtered
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-SJA539-filtered
+shot cy-SJA539-filtered
+ NODES: [C]   @360,332 || [-T] Tiran Island boat trip  @360,106 || [-T] JJ3BXZ  @360,169 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,226 || [-T] Pickup point: Test  @360,283 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,340 || [-T] Cancelled  @360,397 || [-T] Booking total  @306,500 || [-T] 50 EUR  @582,501 || [-T] Paid so far  @315,580 || [-T] 0 EUR  @591,581 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ SJA539 NOT FOUND
+##### STAGE B: state afterwards #####
+ == cy-02-all-after
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test | Booked on: 15 Dec 2026 · 01:34 | Cancelled | Booking total | 50 EUR | Paid so far | 0 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml cy-02-all-after
+shot cy-02-all-after
+ NODES: [C]   @360,332 || [-T] Tiran Island boat trip  @360,106 || [-T] JJ3BXZ  @360,169 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,226 || [-T] Pickup point: Test  @360,283 || [-T] Booked on: 15 Dec 2026 · 01:34  @360,340 || [-T] Cancelled  @360,397 || [-T] Booking total  @306,500 || [-T] 50 EUR  @582,501 || [-T] Paid so far  @315,580 || [-T] 0 EUR  @591,581 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+tap 'Cancelled' at [360 397]
+ == cy-03-cancelled-filter
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | Cancelled | Trip | Date | Tue, 15 Dec · 8:30 AM | seat | 1 | Pickup point | Test | Directions | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 01:34 | Cancelled by | You | Payment | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining
+saved xml cy-03-cancelled-filter
+shot cy-03-cancelled-filter
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] JJ3BXZ  @94,214 || [-T] Cancelled  @241,214 || [-T] Trip  @360,297 || [-T] Date  @91,386 || [-T] Tue, 15 Dec · 8:30 AM  @391,386 || [-T] seat  @87,455 || [-T] 1  @387,455 || [-T] Pickup point  @140,524 || [-T] Test  @440,524 || [CT] Directions  @360,623 || [-T] Tourist  @360,745 || [-T] Name  @99,834 || [-T] zezofawzi1+zzbook  @399,834 || [-T] Booked on  @130,903 || [-T] 2026-12-15 01:34  @430,903 || [-T] Cancelled by  @142,972 || [-T] You  @442,972 || [-T] Payment  @360,1067 || [-T] Booking total  @147,1156 || [-T] 50 EUR  @447,1156 || [-T] Paid so far  @129,1225 || [-T] 0 EUR  @429,1225 || [-T] Remaining  @130,1272 || [-T] 50 EUR  @430,1272
+ == cy-04-home-after
+ ON SCREEN: Tiran Island boat trip | JJ3BXZ | Cancelled | Trip | Date | Tue, 15 Dec · 8:30 AM | seat | 1 | Pickup point | Test | Directions | Tourist | Name | zezofawzi1+zzbook | Booked on | 2026-12-15 01:34 | Cancelled by | You | Payment | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining
+saved xml cy-04-home-after
+shot cy-04-home-after
+ NODES: [-T] Tiran Island boat trip  @360,122 || [-T] JJ3BXZ  @94,214 || [-T] Cancelled  @241,214 || [-T] Trip  @360,297 || [-T] Date  @91,386 || [-T] Tue, 15 Dec · 8:30 AM  @391,386 || [-T] seat  @87,455 || [-T] 1  @387,455 || [-T] Pickup point  @140,524 || [-T] Test  @440,524 || [CT] Directions  @360,623 || [-T] Tourist  @360,745 || [-T] Name  @99,834 || [-T] zezofawzi1+zzbook  @399,834 || [-T] Booked on  @130,903 || [-T] 2026-12-15 01:34  @430,903 || [-T] Cancelled by  @142,972 || [-T] You  @442,972 || [-T] Payment  @360,1067 || [-T] Booking total  @147,1156 || [-T] 50 EUR  @447,1156 || [-T] Paid so far  @129,1225 || [-T] 0 EUR  @429,1225 || [-T] Remaining  @130,1272 || [-T] 50 EUR  @430,1272
+no crash
+--- done ---
+total 3356
+-rw-r--r-- 1 runner runner  194774 Dec 15 02:58 cy-00-admin-home.png
+-rw-r--r-- 1 runner runner   18555 Dec 15 02:58 cy-00-admin-home.xml
+-rw-r--r-- 1 runner runner   97346 Dec 15 02:58 cy-01-all-bookings.png
+-rw-r--r-- 1 runner runner   16285 Dec 15 02:58 cy-01-all-bookings.xml
+-rw-r--r-- 1 runner runner  104136 Dec 15 03:01 cy-02-all-after.png
+-rw-r--r-- 1 runner runner   12868 Dec 15 03:01 cy-02-all-after.xml
+-rw-r--r-- 1 runner runner   79920 Dec 15 03:01 cy-03-cancelled-filter.png
+-rw-r--r-- 1 runner runner   14869 Dec 15 03:01 cy-03-cancelled-filter.xml
+-rw-r--r-- 1 runner runner   79920 Dec 15 03:01 cy-04-home-after.png
+-rw-r--r-- 1 runner runner   14869 Dec 15 03:01 cy-04-home-after.xml
+-rw-r--r-- 1 runner runner   84616 Dec 15 02:59 cy-JJ3BXZ-after-cancel-tap.png
+-rw-r--r-- 1 runner runner    3498 Dec 15 02:59 cy-JJ3BXZ-after-cancel-tap.xml
+-rw-r--r-- 1 runner runner   91205 Dec 15 03:00 cy-JJ3BXZ-after-confirm.png
+-rw-r--r-- 1 runner runner   16245 Dec 15 03:00 cy-JJ3BXZ-after-confirm.xml
+-rw-r--r-- 1 runner runner   93310 Dec 15 02:59 cy-JJ3BXZ-detail-scrolled.png
+-rw-r--r-- 1 runner runner   16263 Dec 15 02:59 cy-JJ3BXZ-detail-scrolled.xml
+-rw-r--r-- 1 runner runner   89709 Dec 15 02:59 cy-JJ3BXZ-detail.png
+-rw-r--r-- 1 runner runner   16271 Dec 15 02:59 cy-JJ3BXZ-detail.xml
+-rw-r--r-- 1 runner runner   95699 Dec 15 02:59 cy-JJ3BXZ-filtered.png
+-rw-r--r-- 1 runner runner   16271 Dec 15 02:59 cy-JJ3BXZ-filtered.xml
+-rw-r--r-- 1 runner runner   77771 Dec 15 03:00 cy-JJ3BXZ-final.png
+-rw-r--r-- 1 runner runner   14577 Dec 15 03:00 cy-JJ3BXZ-final.xml
+-rw-r--r-- 1 runner runner  103728 Dec 15 03:01 cy-SJA539-filtered.png
+-rw-r--r-- 1 runner runner   12867 Dec 15 03:01 cy-SJA539-filtered.xml
+-rw-r--r-- 1 runner runner  415858 Dec 15 03:00 lc-cancel-JJ3BXZ.txt
+-rw-r--r-- 1 runner runner 1616013 Dec 15 03:01 lc.txt
