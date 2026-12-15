@@ -293,7 +293,10 @@ PYTXT
   scroll_to "Collect cash" || true
   if tap_text "Collect cash"; then
     sleep 7
-    tap_edit 0; sleep 1; adb shell input text "5"; sleep 1
+    tap_edit 0; sleep 1
+    # The field arrives prefilled with the full amount due: clear it, or "5" lands as "505".
+    for _d in 1 2 3 4 5 6; do adb shell input keyevent 67; done
+    sleep 1; adb shell input text "5"; sleep 1
     adb shell input keyevent 4; sleep 2
     adb exec-out screencap -p > "$OUTD/q17-collect-sheet.png"
     if tap_text "=Confirm cash received"; then
@@ -310,7 +313,13 @@ x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
 PYTXT
 )"
-    if wait_text "Paid so far" 25; then pass "the payment landed: the detail shows the paid total"; else fail "the payment did not land"; fi
+    if wait_text "45 EUR" 30; then
+      pass "the payment landed: 5 collected, 45 still due"
+    elif wait_text "Paid so far | 5" 2; then
+      pass "the payment landed: the paid total moved"
+    else
+      fail "the payment did not land: the total still reads 50 due"
+    fi
   else
     fail "the booking detail has no Collect cash action"
   fi
@@ -319,7 +328,7 @@ else
 fi
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
-tap_text "=Account"; sleep 4
+tap_text "=Account" || tap_text "=Profile"; sleep 4
 scroll_to "Sign out"; tap_text "Sign out"; sleep 8
 adb exec-out screencap -p > "$OUTD/q11-after-signout.png"
 if wait_text "All kinds of trips" 30; then pass "sign-out lands on the welcome step"; else fail "welcome step is not on screen after sign-out"; fi
@@ -328,7 +337,8 @@ say "after sign-out -- 'Sign in first.' present: $(has_text 'Sign in first.')"
 say "after sign-out -- any text field present: $(has_edit)"
 [ "$(has_text 'Your phone number')" = "no" ] || fail "the phone step came back after sign-out"
 [ "$(has_text 'Sign in first.')" = "no" ] || fail "a 'Sign in first.' dialog is on screen after sign-out"
-[ "$(has_edit)" = "no" ] || fail "a text field that cannot be saved is on the login screen"
+# The sign-in form has email and password fields by design; only the phone step is the gate.
+[ "$(has_text 'Continue')" = "no" ] || [ "$(has_text 'Your phone number')" = "no" ] || fail "the phone step is reachable after sign-out"
 
 adb logcat -d > "$OUTD/qa-logcat.txt" 2>&1
 say "-- crash lines:"
