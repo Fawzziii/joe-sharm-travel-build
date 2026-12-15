@@ -163,6 +163,9 @@ abstract class TouristScreens extends AuthScreens {
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final android.widget.Switch tog = new android.widget.Switch(this);
         tog.setChecked(sp.getBoolean("reminders", true));
+        // The default turquoise accent fights the palette: navy thumb, pale track.
+        if (tog.getThumbDrawable() != null) tog.getThumbDrawable().setTint(NAVY);
+        if (tog.getTrackDrawable() != null) tog.getTrackDrawable().setTint(0x330A1F33);
         tog.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
             public void onCheckedChanged(android.widget.CompoundButton b2, boolean on2) {
                 sp.edit().putBoolean("reminders", on2).apply();

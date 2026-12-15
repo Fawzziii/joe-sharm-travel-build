@@ -861,6 +861,16 @@ final class CloudStore {
                 android.util.Log.d("JSPay", "BLOCKED: uid or tripId missing on this booking");
                 throw new IllegalStateException("This booking is missing an owner or a trip. Report this to the admin.");
             }
+            // Read-only diagnosis: which admin document exists, every key on the booking, and the
+            // exact keys of the payment we are about to append. No behaviour changes.
+            com.google.firebase.firestore.DocumentSnapshot adm = null;
+            try { adm = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                    .collection("admins").document(auth.getCurrentUser() == null ? "" : auth.getCurrentUser().getUid())
+                    .get(com.google.firebase.firestore.Source.SERVER).getResult(); } catch (Exception e) { adm = null; }
+            android.util.Log.d("JSAdmin", "exists=" + (adm != null && adm.exists())
+                    + " uid=" + (auth.getCurrentUser() == null ? "" : auth.getCurrentUser().getUid())
+                    + " role=" + (me == null ? "" : me.role));
+            android.util.Log.d("JSAdmin", "booking keys=" + new java.util.TreeSet<String>(raw.keySet()));
             Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
             if(!"confirmed".equals(bk.status))throw new IllegalStateException("This booking was cancelled.");
             if(bk.hasOp(opKey))return (Void)null; // replay of the same confirm: already recorded
@@ -876,6 +886,8 @@ final class CloudStore {
             // The booking rules allow exactly two keys on a payment write (payments, lastPaymentTs);
             // any extra key — the boarding marks included — makes the whole write fail, which is what
             // "Action could not finish" was.
+            android.util.Log.d("JSPay", "lastPayment keySet=" + new java.util.TreeSet<String>(list.get(list.size() - 1).keySet()));
+            android.util.Log.d("JSPay", "lastPaymentTs type=" + ((Object) now).getClass().getSimpleName() + " value=" + now);
             android.util.Log.d("JSPay", "writing: payments size " + list.size()
                     + " last(amount=" + (Object) (Long) amount + " ts=" + (Object) (Long) now
                     + " by=String len " + byName.length() + " opId=String len " + opKey.length() + ")");

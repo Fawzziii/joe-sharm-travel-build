@@ -559,7 +559,7 @@ abstract class UiWidgets extends UiBase {
             public void run() { screen = "terms"; render(); }
         }));
         card.addView(hairline());
-        card.addView(navRow(0, T("replay_tour"), new Runnable() {
+        card.addView(navRow(R.drawable.ic_replay, T("replay_tour"), new Runnable() {
             public void run() { maybeTour(); }
         }));
         c.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1232,6 +1232,32 @@ abstract class UiWidgets extends UiBase {
         return n;
     }
 
+    /** The Egypt guide at the end of Explore: 328x96, an 80dp picture, a title and one line. */
+    void guideCard(LinearLayout b) {
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setBackground(glassBg(20));
+        c.setElevation(dp(1));
+        c.setPadding(dp(8), dp(8), dp(16), dp(8));
+        c.setMinimumHeight(dp(96));
+        FrameLayout ph = photo(guidePhoto(), 80, 12, false);
+        c.addView(ph, new LinearLayout.LayoutParams(dp(80), dp(80)));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(12), 0, 0, 0);
+        col.addView(tv(L4("Egypt guide", "\u0413\u0438\u0434 \u043f\u043e \u0415\u0433\u0438\u043f\u0442\u0443", "Guida Egitto", "\u062f\u0644\u064a\u0644 \u0645\u0635\u0631"), 16, NAVY, true));
+        col.addView(tv(L4("Where to go and what to see", "\u041a\u0443\u0434\u0430 \u043f\u043e\u0435\u0445\u0430\u0442\u044c \u0438 \u0447\u0442\u043e \u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c", "Dove andare e cosa vedere", "\u062a\u0631\u0648\u062d \u0641\u064a\u0646 \u0648\u062a\u0634\u0648\u0641 \u0625\u064a\u0647"), 13, MUTED, false), lp(4));
+        c.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        c.addView(tv(rtl() ? "\u2039" : "\u203a", 20, GOLDTX, false));
+        c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { screen = "articles"; render(); } });
+        b.addView(c, lp(12));
+    }
+
+    String guidePhoto() {
+        for (Store.Trip t : store.trips()) if (t.photos() != null && !t.photos().isEmpty()) return t.photos().get(0);
+        return "";
+    }
+
     void tabWordmark(LinearLayout b) {
         // The app icon already says the name; a second wordmark on every tab was noise.
     }
@@ -1457,7 +1483,7 @@ abstract class UiWidgets extends UiBase {
         // Favourites moved out of the chip row: one heart next to the avatar, with a gold dot when
         // there is something saved.
         android.widget.FrameLayout heartWrap = new android.widget.FrameLayout(this);
-        TextView heart = tv("\u2665", 20, isFavAny() ? NAVY : 0xFF4A5560, false);
+        TextView heart = tv(onlyFavs ? "\u2665" : "\u2661", 24, NAVY, false);
         heart.setGravity(Gravity.CENTER);
         heartWrap.addView(heart, new android.widget.FrameLayout.LayoutParams(dp(44), dp(44)));
         if (isFavAny()) {

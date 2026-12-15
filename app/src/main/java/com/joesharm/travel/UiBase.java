@@ -146,6 +146,8 @@ abstract class UiBase extends Activity {
 
     abstract void homeSearchRow(LinearLayout b);
 
+    abstract void guideCard(LinearLayout b);
+
 
     abstract void showTour();
 
@@ -1676,7 +1678,7 @@ abstract class UiBase extends Activity {
         // The big title and the two shortcuts are gone: Explore opens on the same search row as Home.
         homeSearchRow(b);
         catGrid(b, false);
-        addWhatsAppHelp(b);
+        guideCard(b);
     }
 
 
@@ -1692,7 +1694,7 @@ abstract class UiBase extends Activity {
         for (int k = 0; k < cats.size(); k += 2) {
             LinearLayout r2 = new LinearLayout(this);
             for (int m = 0; m < 2; m++) {
-                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(124), 1f);
                 if (m == 1) { if (rtl()) l2.rightMargin = dp(12); else l2.leftMargin = dp(12); }
                 if (k + m >= cats.size()) { r2.addView(new View(this), l2); continue; }
                 final String cat = cats.get(k + m);
@@ -1705,7 +1707,7 @@ abstract class UiBase extends Activity {
                 cell.setPadding(dp(16), dp(16), dp(16), dp(12));
                 cell.setBackground(glassBg(20));
                 cell.setElevation(dp(1));
-                if (!fromHome) cell.setMinimumHeight(dp(124));
+
                 ImageView ic = vicon(catIcon(cat), NAVY, 20);
                 ic.setPadding(dp(10), dp(10), dp(10), dp(10));
                 GradientDrawable ibg = new GradientDrawable();

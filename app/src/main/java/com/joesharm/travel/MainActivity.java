@@ -226,8 +226,8 @@ public class MainActivity extends BookingScreens {
         body.setOrientation(LinearLayout.VERTICAL);
         // The trip page pins a price bar above the tabs, so its last card needs that much more room.
         // The nav bar is 64dp tall: content stops 24dp above it instead of running under it.
-        int padBottom = 88;
-        if ("trip".equals(screen) && !staffUi()) padBottom += 84;
+        int padBottom = 112;
+        if ("trip".equals(screen) && !staffUi()) padBottom += 72;
         else if ("book".equals(screen) && !staffUi()) padBottom += 40;
         else if ("publish".equals(screen)) padBottom += 72;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
