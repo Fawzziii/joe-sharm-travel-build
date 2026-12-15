@@ -1,0 +1,3 @@
+release v1.24
+/tmp/apk/v124.apk 6748104
+39ce63ec274b2948e3986c095be631900338e7cc92a0e52ab7e9f558eb76f1b5  /tmp/apk/v124.apk

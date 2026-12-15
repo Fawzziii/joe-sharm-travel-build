@@ -1,0 +1,122 @@
+Performing Streamed Install
+Success
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+##### STAGE 0: version check #####
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+ VERSION MISMATCH not 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 453]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 453]
+ email still empty, typing in parts
+tap field 0 at [400 453]
+ email landed (parts)
+tap field 1 at [351 601]
+tap_row 'Sign in' (click) at [360 829]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### VERSION CHECK 1.24 #####
+    versionCode=25 minSdk=24 targetSdk=36
+    versionName=1.24
+ VERSION OK 1.24
+ VERSIONCODE OK 25
+##### CASH TEST ON RS8K5V ONLY #####
+ == p-01-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Tiran Island boat trip | Home | Manage | Bookings | Reviews | Profile
+saved xml p-01-bookings
+shot p-01-bookings
+ NODES: [-T] All bookings  @360,150 || [CT] Search name or code  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [-T] Guests going today  @360,726 || [-T] Tiran Island boat trip  ·  2026-12-15 08  @360,797 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,880 || [-T] Test Instinct  @360,939 || [-T] Remaining: 50 EUR  @360,994 || [C]   @360,1107 || [-T] Tiran Island boat trip  @360,1119 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip  ·  2026-12-15 08:30 | zezofawzi1+zzbook  ·  1 seat | Test Instinct | Remaining: 50 EUR | Tiran Island boat trip | Home | Manage | Bookings | Reviews | Profile
+tap 'Search name or code' at [360 273]
+tap field 0 at [360 273]
+ == p-02-search-RS8K5V
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml p-02-search-RS8K5V
+shot p-02-search-RS8K5V
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ RS8K5V visible after search
+tap_row 'RS8K5V' (click) at [360 273]
+ == p-03-detail-before
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml p-03-detail-before
+shot p-03-detail-before
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,570 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+ ---- BEFORE TEXTS ----
+ BTXT: All bookings
+ BTXT: RS8K5V
+ BTXT: All
+ BTXT: Unpaid
+ BTXT: Deposit
+ BTXT: Paid
+ BTXT: Cancelled
+ BTXT: Any date
+ BTXT: Guests going today
+ BTXT: Guests going tomorrow
+ BTXT: Scan ticket
+ BTXT: Home
+ BTXT: Manage
+ BTXT: Bookings
+ BTXT: Reviews
+ BTXT: Profile
+MISS tap_row 'Collect cash' (click)
+ COLLECT CASH NOT FOUND on the detail screen
+##### REOPEN THE CARD FROM THE LIST #####
+MISS tap_row 'Close' (click)
+ == p-08-list-again
+ ON SCREEN: All bookings | RS8K5V  | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml p-08-list-again
+shot p-08-list-again
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V   @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,570 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ON SCREEN: All bookings | RS8K5V  | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+MISS text among: Search name or code
+tap field 0 at [360 273]
+tap_row 'RS8K5V' (click) at [360 273]
+ == p-09-detail-reopened
+ ON SCREEN: All bookings | RS8K5V RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml p-09-detail-reopened
+shot p-09-detail-reopened
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,570 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ON SCREEN: All bookings | RS8K5V RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+ ---- REOPENED TEXTS ----
+ RTXT: All bookings
+ RTXT: RS8K5V RS8K5V
+ RTXT: All
+ RTXT: Unpaid
+ RTXT: Deposit
+ RTXT: Paid
+ RTXT: Cancelled
+ RTXT: Any date
+ RTXT: Guests going today
+ RTXT: Guests going tomorrow
+ RTXT: Scan ticket
+ RTXT: Home
+ RTXT: Manage
+ RTXT: Bookings
+ RTXT: Reviews
+ RTXT: Profile
+ == p-10-detail-reopened-2
+ ON SCREEN: All bookings | RS8K5V RS8K5V ft | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+saved xml p-10-detail-reopened-2
+shot p-10-detail-reopened-2
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V RS8K5V ft  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,570 || [C]   @81,691 || [-T] Home  @81,716 || [C]   @220,691 || [-T] Manage  @220,716 || [C]   @359,691 || [-T] Bookings  @359,716 || [C]   @498,691 || [-T] Reviews  @498,716 || [C]   @638,691 || [-T] Profile  @638,716
+ ON SCREEN: All bookings | RS8K5V RS8K5V ft | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Home | Manage | Bookings | Reviews | Profile
+no crash
+--- done ---
+total 8616
+-rw-r--r-- 1 runner runner 8121671 Dec 15 13:01 lc.txt
+-rw-r--r-- 1 runner runner   91823 Dec 15 12:59 p-01-bookings.png
+-rw-r--r-- 1 runner runner   16278 Dec 15 12:59 p-01-bookings.xml
+-rw-r--r-- 1 runner runner   95176 Dec 15 12:59 p-02-search-RS8K5V.png
+-rw-r--r-- 1 runner runner   16944 Dec 15 12:59 p-02-search-RS8K5V.xml
+-rw-r--r-- 1 runner runner   99565 Dec 15 13:00 p-03-detail-before.png
+-rw-r--r-- 1 runner runner   12781 Dec 15 13:00 p-03-detail-before.xml
+-rw-r--r-- 1 runner runner   96788 Dec 15 13:00 p-08-list-again.png
+-rw-r--r-- 1 runner runner   12782 Dec 15 13:00 p-08-list-again.xml
+-rw-r--r-- 1 runner runner   99733 Dec 15 13:01 p-09-detail-reopened.png
+-rw-r--r-- 1 runner runner   12788 Dec 15 13:01 p-09-detail-reopened.xml
+-rw-r--r-- 1 runner runner   99391 Dec 15 13:01 p-10-detail-reopened-2.png
+-rw-r--r-- 1 runner runner   12791 Dec 15 13:01 p-10-detail-reopened-2.xml
