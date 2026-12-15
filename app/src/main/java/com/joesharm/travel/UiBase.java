@@ -1694,7 +1694,7 @@ abstract class UiBase extends Activity {
         for (int k = 0; k < cats.size(); k += 2) {
             LinearLayout r2 = new LinearLayout(this);
             for (int m = 0; m < 2; m++) {
-                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(124), 1f);
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(136), 1f);
                 if (m == 1) { if (rtl()) l2.rightMargin = dp(12); else l2.leftMargin = dp(12); }
                 if (k + m >= cats.size()) { r2.addView(new View(this), l2); continue; }
                 final String cat = cats.get(k + m);
@@ -1719,6 +1719,8 @@ abstract class UiBase extends Activity {
                 TextView nm = tv(T(Store.catKey(cat)), 15, INK, true);
                 nm.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
                 nm.setMaxLines(2);
+                nm.setIncludeFontPadding(false);
+                nm.setLineSpacing(dp(2), 1f);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 LinearLayout.LayoutParams nlp = lp(10);
                 nlp.weight = 1f;

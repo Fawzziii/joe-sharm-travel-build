@@ -1585,8 +1585,9 @@ abstract class UiWidgets extends UiBase {
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 14, INK, true);
         nm.setGravity(ga);
-        // Let a short title use one line; reserve the second line only if the title wraps.
+        // Two lines are reserved on every card, so price and meta start on the same line everywhere.
         nm.setMaxLines(2);
+        nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(w, -2);
         nl.topMargin = dp(6);
