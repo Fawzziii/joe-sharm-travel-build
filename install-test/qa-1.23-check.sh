@@ -302,23 +302,26 @@ PYTXT
     if tap_text "=Confirm cash received"; then
       sleep 7
       adb exec-out screencap -p > "$OUTD/q18-collect-confirm.png"
-      tap_text "=Confirm cash received"; sleep 16
+      tap_text "=Confirm cash received"; sleep 18
     else
       fail "the collect sheet has no confirm button"
     fi
     adb exec-out screencap -p > "$OUTD/q19-after-payment.png"
-    say "-- after the payment: $(dump; python3 - <<'PYTXT'
+    # The dialog prints the numbers it is about to write, so reading it proves nothing.
+    # Close everything and open the booking again: only a fresh read from the database counts.
+    adb shell input keyevent 4; sleep 3
+    tap_text "=Bookings" || true; sleep 4
+    tap_card "Tiran"; sleep 7
+    say "-- after reopening the booking: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
 PYTXT
 )"
-    if wait_text "45 EUR" 30; then
-      pass "the payment landed: 5 collected, 45 still due"
-    elif wait_text "Paid so far | 5" 2; then
-      pass "the payment landed: the paid total moved"
+    if has_text "45 EUR" && has_text "5 EUR"; then
+      pass "the payment landed and survived a reopen: 5 collected, 45 still due"
     else
-      fail "the payment did not land: the total still reads 50 due"
+      fail "the payment did not land: the reopened booking still reads 50 due"
     fi
   else
     fail "the booking detail has no Collect cash action"
