@@ -1,0 +1,374 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+##### STAGE A: guest booking on 1.23 to the confirmation screen #####
+tap 'Continue as guest' at [360 1138]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+ == vb-00-home
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | Any price | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml vb-00-home
+shot vb-00-home
+tap 'Tiran Island boat trip' at [334 957]
+ == vb-01-trip-page
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | 54 USD  ·  per person | Book now | Home | Explore | Bookings | Account
+saved xml vb-01-trip-page
+shot vb-01-trip-page
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 20 of 20 left  @360,917 || [-T] Free cancellation up to 12 hours before   @360,962 || [-T] 54 USD  ·  per person  @210,1050 || [CT] Book now  @538,1050 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [538 1050]
+ == vb-02-form
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | 15 December
+20 left | 16 December
+20 left | 17 December
+20 left | 18 December
+20 left | 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | Home | Explore | Bookings | Account
+saved xml vb-02-form
+shot vb-02-form
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [CT] 15 December
+20 left  @158,565 || [CT] 16 December
+20 left  @374,565 || [CT] 17 December
+20 left  @158,709 || [CT] 18 December
+20 left  @374,709 || [CT] 19 December
+20 left  @158,853 || [CT] 20 December
+20 left  @374,853 || [CT] 21 December
+20 left  @158,997 || [CT] 22 December
+20 left  @374,997 || [CT] 23 December
+20 left  @158,1101 || [CT] 24 December
+20 left  @374,1101 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+-- choose the first departure
+tap chip at [158 565]
+ == vb-03-after-chip
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | 15 December
+20 left | 16 December
+20 left | 17 December
+20 left | 18 December
+20 left | 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | Home | Explore | Bookings | Account
+saved xml vb-03-after-chip
+shot vb-03-after-chip
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [CT] 15 December
+20 left  @158,565 || [CT] 16 December
+20 left  @374,565 || [CT] 17 December
+20 left  @158,709 || [CT] 18 December
+20 left  @374,709 || [CT] 19 December
+20 left  @158,853 || [CT] 20 December
+20 left  @374,853 || [CT] 21 December
+20 left  @158,997 || [CT] 22 December
+20 left  @374,997 || [CT] 23 December
+20 left  @158,1101 || [CT] 24 December
+20 left  @374,1101 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+-- scroll to the pickup field and the confirm button
+ == vb-04-form-scrolled
+ ON SCREEN: 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | 6 January 2027
+20 left | 7 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml vb-04-form-scrolled
+shot vb-04-form-scrolled
+ NODES: [CT] 21 December
+20 left  @158,70 || [CT] 22 December
+20 left  @374,70 || [CT] 23 December
+20 left  @158,171 || [CT] 24 December
+20 left  @374,171 || [CT] 25 December
+20 left  @158,315 || [CT] 26 December
+20 left  @374,315 || [CT] 27 December
+20 left  @158,459 || [CT] 28 December
+20 left  @374,459 || [CT] 29 December
+20 left  @158,603 || [CT] 30 December
+20 left  @374,603 || [CT] 31 December
+20 left  @158,747 || [CT] 1 January 2027
+20 left  @384,747 || [CT] 2 January 2027
+20 left  @168,891 || [CT] 3 January 2027
+20 left  @405,891 || [CT] 4 January 2027
+20 left  @168,1035 || [CT] 5 January 2027
+20 left  @405,1035 || [CT] 6 January 2027
+20 left  @168,1120 || [CT] 7 January 2027
+20 left  @405,1120 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS field 0
+ == vb-05-filled
+ ON SCREEN: 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | 6 January 2027
+20 left | 7 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml vb-05-filled
+shot vb-05-filled
+ NODES: [CT] 21 December
+20 left  @158,70 || [CT] 22 December
+20 left  @374,70 || [CT] 23 December
+20 left  @158,171 || [CT] 24 December
+20 left  @374,171 || [CT] 25 December
+20 left  @158,315 || [CT] 26 December
+20 left  @374,315 || [CT] 27 December
+20 left  @158,459 || [CT] 28 December
+20 left  @374,459 || [CT] 29 December
+20 left  @158,603 || [CT] 30 December
+20 left  @374,603 || [CT] 31 December
+20 left  @158,747 || [CT] 1 January 2027
+20 left  @384,747 || [CT] 2 January 2027
+20 left  @168,891 || [CT] 3 January 2027
+20 left  @405,891 || [CT] 4 January 2027
+20 left  @168,1035 || [CT] 5 January 2027
+20 left  @405,1035 || [CT] 6 January 2027
+20 left  @168,1120 || [CT] 7 January 2027
+20 left  @405,1120 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Confirm' (click)
+ == vb-06-after-confirm
+ ON SCREEN: 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | 6 January 2027
+20 left | 7 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml vb-06-after-confirm
+shot vb-06-after-confirm
+ NODES: [CT] 21 December
+20 left  @158,70 || [CT] 22 December
+20 left  @374,70 || [CT] 23 December
+20 left  @158,171 || [CT] 24 December
+20 left  @374,171 || [CT] 25 December
+20 left  @158,315 || [CT] 26 December
+20 left  @374,315 || [CT] 27 December
+20 left  @158,459 || [CT] 28 December
+20 left  @374,459 || [CT] 29 December
+20 left  @158,603 || [CT] 30 December
+20 left  @374,603 || [CT] 31 December
+20 left  @158,747 || [CT] 1 January 2027
+20 left  @384,747 || [CT] 2 January 2027
+20 left  @168,891 || [CT] 3 January 2027
+20 left  @405,891 || [CT] 4 January 2027
+20 left  @168,1035 || [CT] 5 January 2027
+20 left  @405,1035 || [CT] 6 January 2027
+20 left  @168,1120 || [CT] 7 January 2027
+20 left  @405,1120 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-08-confirmation
+ ON SCREEN: 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | 6 January 2027
+20 left | 7 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml vb-08-confirmation
+shot vb-08-confirmation
+ NODES: [CT] 21 December
+20 left  @158,70 || [CT] 22 December
+20 left  @374,70 || [CT] 23 December
+20 left  @158,171 || [CT] 24 December
+20 left  @374,171 || [CT] 25 December
+20 left  @158,315 || [CT] 26 December
+20 left  @374,315 || [CT] 27 December
+20 left  @158,459 || [CT] 28 December
+20 left  @374,459 || [CT] 29 December
+20 left  @158,603 || [CT] 30 December
+20 left  @374,603 || [CT] 31 December
+20 left  @158,747 || [CT] 1 January 2027
+20 left  @384,747 || [CT] 2 January 2027
+20 left  @168,891 || [CT] 3 January 2027
+20 left  @405,891 || [CT] 4 January 2027
+20 left  @168,1035 || [CT] 5 January 2027
+20 left  @405,1035 || [CT] 6 January 2027
+20 left  @168,1120 || [CT] 7 January 2027
+20 left  @405,1120 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-09-confirmation-bottom
+ ON SCREEN: 6 January 2027
+20 left | 7 January 2027
+20 left | 8 January 2027
+20 left | 9 January 2027
+20 left | 10 January 2027
+20 left | 11 January 2027
+20 left | 12 January 2027
+20 left | 13 January 2027
+20 left | 14 January 2027
+20 left | 15 January 2027
+20 left | 16 January 2027
+20 left | 17 January 2027
+20 left | 18 January 2027
+20 left | 19 January 2027
+20 left | 20 January 2027
+20 left | 21 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml vb-09-confirmation-bottom
+shot vb-09-confirmation-bottom
+ NODES: [CT] 6 January 2027
+20 left  @168,126 || [CT] 7 January 2027
+20 left  @405,126 || [CT] 8 January 2027
+20 left  @168,270 || [CT] 9 January 2027
+20 left  @405,270 || [CT] 10 January 2027
+20 left  @175,414 || [CT] 11 January 2027
+20 left  @426,414 || [CT] 12 January 2027
+20 left  @175,558 || [CT] 13 January 2027
+20 left  @426,558 || [CT] 14 January 2027
+20 left  @175,702 || [CT] 15 January 2027
+20 left  @426,702 || [CT] 16 January 2027
+20 left  @175,846 || [CT] 17 January 2027
+20 left  @426,846 || [CT] 18 January 2027
+20 left  @175,990 || [CT] 19 January 2027
+20 left  @426,990 || [CT] 20 January 2027
+20 left  @175,1097 || [CT] 21 January 2027
+20 left  @426,1097 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+12-15 03:22:16.258  7304  7304 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b1c; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:36.324  7339  7339 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b23; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:38.422  7356  7356 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b2c; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:40.444  7373  7373 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b36; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:42.491  7390  7390 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b3f; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:44.668  7410  7410 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b49; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:46.719  7427  7427 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b50; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:48.809  7444  7444 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b5b; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:50.976  7465  7465 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b62; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7221 - 692, 1127); boundsInWindow: Rect(28, 7221 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:55.341  7488  7488 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b6b; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 6168 - 692, 1127); boundsInWindow: Rect(28, 6168 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:57.386  7505  7505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b75; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 6168 - 692, 1127); boundsInWindow: Rect(28, 6168 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:22:59.559  7526  7526 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d7b80; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 6168 - 692, 1127); boundsInWindow: Rect(28, 6168 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+##### STAGE B: the booking in the bookings tab #####
+ == vb-10-bookings
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml vb-10-bookings
+shot vb-10-bookings
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] You are browsing as a guest  @360,338 || [-T] Sign in to book trips and see your booki  @360,405 || [CT] Sign in  @360,508 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-11-booking-detail
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml vb-11-booking-detail
+shot vb-11-booking-detail
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] You are browsing as a guest  @360,338 || [-T] Sign in to book trips and see your booki  @360,405 || [CT] Sign in  @360,508 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE C: the four language chips by position #####
+ == vb-12-account
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml vb-12-account
+shot vb-12-account
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-13-lang-EN
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml vb-13-lang-EN
+shot vb-13-lang-EN
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-13-lang-RU
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml vb-13-lang-RU
+shot vb-13-lang-RU
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-13-lang-IT
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml vb-13-lang-IT
+shot vb-13-lang-IT
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == vb-13-lang-AR
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml vb-13-lang-AR
+shot vb-13-lang-AR
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+-- restart to check the language persists
+ == vb-14-after-restart
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml vb-14-after-restart
+shot vb-14-after-restart
+ NODES: [-T] Joe Sharm Travel  @360,507 || [-T] All kinds of trips, booked in a tap  @360,604 || [CT] Sign Up  @360,819 || [CT] Continue with Google  @360,957 || [-T] Already have an account?   @312,1059 || [CT] Sign in  @529,1059 || [CT] Continue as guest  @360,1138
+no crash
+--- done ---
+total 6296
+-rw-r--r-- 1 runner runner 1719246 Dec 15 03:23 lc-booking.txt
+-rw-r--r-- 1 runner runner 2693866 Dec 15 03:25 lc.txt
+-rw-r--r-- 1 runner runner  266569 Dec 15 03:20 vb-00-home.png
+-rw-r--r-- 1 runner runner   17532 Dec 15 03:20 vb-00-home.xml
+-rw-r--r-- 1 runner runner  350900 Dec 15 03:21 vb-01-trip-page.png
+-rw-r--r-- 1 runner runner   13503 Dec 15 03:21 vb-01-trip-page.xml
+-rw-r--r-- 1 runner runner   81215 Dec 15 03:21 vb-02-form.png
+-rw-r--r-- 1 runner runner   13300 Dec 15 03:21 vb-02-form.xml
+-rw-r--r-- 1 runner runner   81215 Dec 15 03:21 vb-03-after-chip.png
+-rw-r--r-- 1 runner runner   13300 Dec 15 03:21 vb-03-after-chip.xml
+-rw-r--r-- 1 runner runner   76569 Dec 15 03:22 vb-04-form-scrolled.png
+-rw-r--r-- 1 runner runner   13748 Dec 15 03:22 vb-04-form-scrolled.xml
+-rw-r--r-- 1 runner runner   76569 Dec 15 03:22 vb-05-filled.png
+-rw-r--r-- 1 runner runner   13748 Dec 15 03:22 vb-05-filled.xml
+-rw-r--r-- 1 runner runner   76601 Dec 15 03:22 vb-06-after-confirm.png
+-rw-r--r-- 1 runner runner   13748 Dec 15 03:22 vb-06-after-confirm.xml
+-rw-r--r-- 1 runner runner   76601 Dec 15 03:22 vb-08-confirmation.png
+-rw-r--r-- 1 runner runner   13748 Dec 15 03:22 vb-08-confirmation.xml
+-rw-r--r-- 1 runner runner   80532 Dec 15 03:22 vb-09-confirmation-bottom.png
+-rw-r--r-- 1 runner runner   13096 Dec 15 03:22 vb-09-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner   52983 Dec 15 03:23 vb-10-bookings.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:23 vb-10-bookings.xml
+-rw-r--r-- 1 runner runner   52983 Dec 15 03:23 vb-11-booking-detail.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:23 vb-11-booking-detail.xml
+-rw-r--r-- 1 runner runner   80397 Dec 15 03:23 vb-12-account.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:23 vb-12-account.xml
+-rw-r--r-- 1 runner runner   81203 Dec 15 03:24 vb-13-lang-AR.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:24 vb-13-lang-AR.xml
+-rw-r--r-- 1 runner runner   80674 Dec 15 03:24 vb-13-lang-EN.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:24 vb-13-lang-EN.xml
+-rw-r--r-- 1 runner runner   81168 Dec 15 03:24 vb-13-lang-IT.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:24 vb-13-lang-IT.xml
+-rw-r--r-- 1 runner runner   80907 Dec 15 03:24 vb-13-lang-RU.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:24 vb-13-lang-RU.xml
+-rw-r--r-- 1 runner runner   67592 Dec 15 03:25 vb-14-after-restart.png
+-rw-r--r-- 1 runner runner    6847 Dec 15 03:25 vb-14-after-restart.xml
