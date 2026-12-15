@@ -46,12 +46,21 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("delete_q1"), 17, NAVY, true));
-        f.addView(tv(T("delete_account_note"), 13, MUTED, false), lp(8));
+        f.addView(tv(T("delete_q1"), 18, NAVY, true));
+        TextView body = tv(T("delete_account_long"), 15, INK, false);
+        body.setLineSpacing(0, 1.4f);
+        f.addView(body, lp(12));
         final Dialog dlg = sheet(f);
-        f.addView(dialogActions(T("delete_yes"), RED, T("cancel"), new Runnable() {
-            public void run() { dlg.dismiss(); confirmDeleteAccountAgain(); }
-        }, dlg));
+        Button del = btn(T("delete_yes"), RED);
+        del.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            dlg.dismiss(); confirmDeleteAccountAgain();
+        } });
+        f.addView(del, new LinearLayout.LayoutParams(-1, dp(56)));
+        Button keep = btnOutline(T("keep_my_account"), NAVY);
+        keep.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(-1, dp(48));
+        klp.topMargin = dp(10); klp.bottomMargin = dp(8);
+        f.addView(keep, klp);
         dlg.show();
     }
 

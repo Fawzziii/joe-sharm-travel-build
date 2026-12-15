@@ -846,12 +846,13 @@ abstract class UiWidgets extends UiBase {
         c.setOrientation(LinearLayout.VERTICAL);
         LinearLayout summary = new LinearLayout(this);
         summary.setGravity(Gravity.CENTER_VERTICAL);
-        c.setPadding(dp(8), dp(8), dp(8), dp(8));
+        c.setPadding(dp(4), dp(4), dp(4), dp(4));
+        c.setMinimumHeight(dp(96));
         c.setBackground(glassBg(22));
         c.setElevation(dp(1));
-        FrameLayout ph = photo(t.photos().get(0), 84, 16, false);
+        FrameLayout ph = photo(t.photos().get(0), 88, 16, false);
         Extras.seatsBadge((MainActivity) this, ph, t);
-        summary.addView(ph, new LinearLayout.LayoutParams(dp(84), dp(84)));
+        summary.addView(ph, new LinearLayout.LayoutParams(dp(88), dp(88)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(10), 0, dp(2), 0);

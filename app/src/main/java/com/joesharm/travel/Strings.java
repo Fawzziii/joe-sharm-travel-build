@@ -88,6 +88,7 @@ public class Strings {
   P("sign_out", "Sign out", "Выйти", "Esci", "تسجيل الخروج");
   P("delete_my_account", "Delete my account", "Удалить аккаунт", "Elimina il mio account", "احذف حسابي");
   P("delete_account_note", "Clears your profile. Bookings stay on record.", "Профиль удалится, брони останутся.", "Cancella il profilo. Le prenotazioni restano.", "هيمسح بروفايلك. الحجوزات هتفضل مسجلة.");
+  P("delete_account_long", "This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone.", "Профиль, избранное и сохранённые данные удалятся, и вы выйдете из аккаунта. Уже сделанные брони останутся у гида и в офисе. Отменить это нельзя.", "Cancella profilo, preferiti e dati salvati e ti disconnette. Le prenotazioni già fatte restano per la guida e l'ufficio. Non si può annullare.", "ده هيمسح بروفايلك ومفضلتك وبياناتك المحفوظة، وهيسجّل خروجك. الحجوزات اللي عملتها قبل كده هتفضل مسجلة عند المرشد والمكتب. مفيش رجوع بعد كده.");
   P("keep_my_account", "Keep my account", "Оставить аккаунт", "Mantieni l'account", "سيب حسابي");
   P("tourist_badge", "Tourist", "Турист", "Turista", "سائح");
   P("categories", "Categories", "Категории", "Categorie", "التصنيفات");
