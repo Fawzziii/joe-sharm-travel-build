@@ -1150,7 +1150,9 @@ final class CloudStore {
             }
             t.update(toRef,"seatsLeft",left-seats,"lastBooking",b.id);
             java.util.Map<String,Object> m=new java.util.HashMap<>();
-            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);m.put("movedAt",System.currentTimeMillis());
+            // The move rule allows exactly date, startAt, endsAt and movedFrom: a movedAt stamp
+            // makes the whole move fail with "You are not allowed to do this."
+            m.put("date",newDate);m.put("endsAt",endsAt);m.put("movedFrom",oldDate);
             java.util.Date sd=Dates.parse(newDate.length()==10?newDate+" 23:59":newDate);
             if(sd!=null)m.put("startAt",new com.google.firebase.Timestamp(sd));
             t.update(bRef,m);
