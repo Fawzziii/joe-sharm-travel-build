@@ -76,6 +76,27 @@ PY
   echo "tap_edit[$n] at: [$xy]" | tee -a "$SUM"
   [ -n "$xy" ] && adb shell input tap $xy
 }
+# Taps a label with the text that is not a text field (a booking card, not the search box).
+tap_card_text(){ local t="$1"
+  if ! wait_text "$t" 25; then echo "tap '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
+  xy=$(python3 - "$t" <<'PYCARD'
+import re,sys
+q=sys.argv[1].strip().lower(); hit=None
+x=open('/tmp/u.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*>',x):
+    tag=m.group(0)
+    if 'android.widget.EditText' in tag: continue
+    tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if not tm or not bm: continue
+    if q in " ".join(tm.group(1).split()).lower():
+        a,b,c,d=map(int,bm.groups()); hit=((a+c)//2,(b+d)//2); break
+print((str(hit[0])+' '+str(hit[1])) if hit else '')
+PYCARD
+)
+  echo "tap_card '$t' at: [$xy]" | tee -a "$SUM"
+  [ -n "$xy" ] || return 1
+  adb shell input tap $xy
+}
 fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
@@ -182,10 +203,17 @@ PYTXT
 # confirm button sit below the fold, so scroll to the action before touching anything.
 if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 # The pickup point is required before the booking can be sent.
+# Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
+# sweep, and only submits when DO_BOOK=1.
+DO_BOOK=${DO_BOOK:-0}
 tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
-if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
+if [ "$DO_BOOK" = "1" ]; then
+  if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
+else
+  say "note: the booking is not submitted in this run (DO_BOOK=0)"
+fi
 adb exec-out screencap -p > "$OUTD/q9-confirm.png"
 say "-- confirmation text: $(dump; python3 - <<'PYTXT'
 import re
@@ -232,14 +260,15 @@ tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # Cancel every test booking this check knows about: the one it just made, and the one left behind
 # by an earlier run whose cancel step failed.
-for C in "$CODE" JJ3BXZ; do
+for C in "$CODE" SJA539 JJ3BXZ; do
   [ -n "$C" ] || continue
   say "-- cancelling $C"
-  tap_edit 0; sleep 1; adb shell input text "$C"; sleep 4
-  adb shell input keyevent 4; sleep 4
-  adb exec-out screencap -p > "$OUTD/q11-admin-search-$C.png"
-  if ! tap_text "$C"; then fail "the booking card for $C was not tappable"; continue; fi
-  sleep 8
+  # Today's bookings are one tap away, so the card is found without typing in the search box
+  # (the search field's own text would otherwise be what the matcher hits).
+  tap_text "Guests going today"; sleep 6
+  adb exec-out screencap -p > "$OUTD/q11-admin-today-$C.png"
+  if ! tap_card_text "$C"; then fail "the booking card for $C was not tappable"; continue; fi
+  sleep 9
   adb exec-out screencap -p > "$OUTD/q12-admin-booking-$C.png"
   say "-- admin booking detail text for $C: $(dump; python3 - <<'PYTXT'
 import re
