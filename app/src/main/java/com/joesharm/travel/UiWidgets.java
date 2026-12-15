@@ -1041,6 +1041,15 @@ abstract class UiWidgets extends UiBase {
         b.addView(line, lp(12));
     }
 
+    /** A row of chips that scrolls sideways instead of squeezing the labels into "Full". */
+    android.widget.HorizontalScrollView chipScroll(final View row) {
+        final android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        if (rtl()) hs.post(new Runnable() { public void run() { hs.fullScroll(View.FOCUS_RIGHT); } });
+        return hs;
+    }
+
     LinearLayout.LayoutParams chipLp() {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
         p.rightMargin = dp(8);
@@ -1079,7 +1088,7 @@ abstract class UiWidgets extends UiBase {
     void filtersSheet() {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(10), dp(20), dp(16));
+        f.setPadding(dp(20), dp(10), dp(20), 0);
         View handle = new View(this);
         handle.setBackground(round(0xFFE3DCCB, 3));
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(dp(40), dp(4));
@@ -1118,10 +1127,11 @@ abstract class UiWidgets extends UiBase {
             } });
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
             p.rightMargin = dp(8);
+            c.setMinWidth(dp(64));
             sortRow.addView(c, p);
             sortChips.add(c);
         }
-        f.addView(sortRow, lp(8));
+        f.addView(chipScroll(sortRow), lp(8));
 
         f.addView(tv(T("price_range"), 14, NAVY, true), lp(16));
         String code = curCode();
@@ -1151,9 +1161,10 @@ abstract class UiWidgets extends UiBase {
         final boolean[] tState = {fFullDay, fHalfDay, fSunset, fMultiDay};
         for (int i = 0; i < 4; i++) {
             final int idx = i;
-            final TextView c = tv(tNames[i], 13, tState[i] ? NAVY : MUTED, tState[i]);
+            final TextView c = tv(tNames[i], 12, tState[i] ? NAVY : MUTED, tState[i]);
             c.setGravity(Gravity.CENTER);
-            c.setPadding(dp(12), 0, dp(12), 0);
+            c.setPadding(dp(14), 0, dp(14), 0);
+            c.setSingleLine(true);
             c.setBackground(round(tState[i] ? CORAL : Color.WHITE, 18));
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 boolean on = !tState[idx];
@@ -1165,11 +1176,11 @@ abstract class UiWidgets extends UiBase {
                 if (homeListBox != null) fillHome(homeListBox);
                 count.setText(String.format(T("show_trips"), matchCount()));
             } });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(36), 1f);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
             p.rightMargin = dp(8);
             types.addView(c, p);
         }
-        f.addView(types, lp(8));
+        f.addView(chipScroll(types), lp(8));
 
         LinearLayout seats = new LinearLayout(this);
         seats.setGravity(Gravity.CENTER_VERTICAL);
@@ -1200,7 +1211,11 @@ abstract class UiWidgets extends UiBase {
         show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(52), 1f);
         footer.addView(show, slp);
-        f.addView(footer, lp(16));
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
+        flp.topMargin = dp(16);
+        flp.rightMargin = dp(16);
+        flp.bottomMargin = dp(16);
+        f.addView(footer, flp);
 
         final android.app.Dialog dlg = sheet(f);
         count.setText(String.format(T("show_trips"), matchCount()));
