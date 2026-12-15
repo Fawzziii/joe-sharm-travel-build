@@ -1,0 +1,3 @@
+release v1.37
+/tmp/apk/v130.apk 6766680
+5a004c9ba7d4fd023a6b25d90c1499b7ad6b5bddb14a89610d85b6a60647a55d  /tmp/apk/v130.apk
