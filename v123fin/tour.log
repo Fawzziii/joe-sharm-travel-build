@@ -1,0 +1,482 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+##### STAGE A: guest booking #####
+tap 'Continue as guest' at [360 1138]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+tap 'Tiran Island boat trip' at [334 957]
+ == fn-01-trip
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | 54 USD  ·  per person | Book now | Home | Explore | Bookings | Account
+saved xml fn-01-trip
+shot fn-01-trip
+tap_row 'Book now' (click) at [538 1050]
+ == fn-02-form
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | 15 December
+20 left | 16 December
+20 left | 17 December
+20 left | 18 December
+20 left | 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | Home | Explore | Bookings | Account
+saved xml fn-02-form
+shot fn-02-form
+ ---- full node list of the form ----
+N[C] ←  Back |  @110,120
+N[-] Joe Sharm Travel |  @585,119
+N[-] Book your trip |  @360,246
+N[-] Tiran Island boat trip |  @360,334
+N[-] Date and departure |  @360,449
+N[C] 15 December
+20 left |  @158,565
+N[C] 16 December
+20 left |  @374,565
+N[C] 17 December
+20 left |  @158,709
+N[C] 18 December
+20 left |  @374,709
+N[C] 19 December
+20 left |  @158,853
+N[C] 20 December
+20 left |  @374,853
+N[C] 21 December
+20 left |  @158,997
+N[C] 22 December
+20 left |  @374,997
+N[C] 23 December
+20 left |  @158,1101
+N[C] 24 December
+20 left |  @374,1101
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+-- pick the 15 December departure
+MISS exact '15 December'
+tap '15 December' at [158 565]
+ == fn-03-after-date
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | 15 December
+20 left | 16 December
+20 left | 17 December
+20 left | 18 December
+20 left | 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | Home | Explore | Bookings | Account
+saved xml fn-03-after-date
+shot fn-03-after-date
+N[C] ←  Back |  @110,120
+N[-] Joe Sharm Travel |  @585,119
+N[-] Book your trip |  @360,246
+N[-] Tiran Island boat trip |  @360,334
+N[-] Date and departure |  @360,449
+N[C] 15 December
+20 left |  @158,565
+N[C] 16 December
+20 left |  @374,565
+N[C] 17 December
+20 left |  @158,709
+N[C] 18 December
+20 left |  @374,709
+N[C] 19 December
+20 left |  @158,853
+N[C] 20 December
+20 left |  @374,853
+N[C] 21 December
+20 left |  @158,997
+N[C] 22 December
+20 left |  @374,997
+N[C] 23 December
+20 left |  @158,1101
+N[C] 24 December
+20 left |  @374,1101
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+-- scroll down to the pickup field and the confirm button
+ == fn-04-scrolled
+ ON SCREEN: 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml fn-04-scrolled
+shot fn-04-scrolled
+N[C] 19 December
+20 left |  @158,73
+N[C] 20 December
+20 left |  @374,73
+N[C] 21 December
+20 left |  @158,176
+N[C] 22 December
+20 left |  @374,176
+N[C] 23 December
+20 left |  @158,320
+N[C] 24 December
+20 left |  @374,320
+N[C] 25 December
+20 left |  @158,464
+N[C] 26 December
+20 left |  @374,464
+N[C] 27 December
+20 left |  @158,608
+N[C] 28 December
+20 left |  @374,608
+N[C] 29 December
+20 left |  @158,752
+N[C] 30 December
+20 left |  @374,752
+N[C] 31 December
+20 left |  @158,896
+N[C] 1 January 2027
+20 left |  @384,896
+N[C] 2 January 2027
+20 left |  @168,1040
+N[C] 3 January 2027
+20 left |  @405,1040
+N[C] 4 January 2027
+20 left |  @168,1122
+N[C] 5 January 2027
+20 left |  @405,1122
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+MISS field 0
+ == fn-05-filled
+ ON SCREEN: 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml fn-05-filled
+shot fn-05-filled
+N[C] 19 December
+20 left |  @158,73
+N[C] 20 December
+20 left |  @374,73
+N[C] 21 December
+20 left |  @158,176
+N[C] 22 December
+20 left |  @374,176
+N[C] 23 December
+20 left |  @158,320
+N[C] 24 December
+20 left |  @374,320
+N[C] 25 December
+20 left |  @158,464
+N[C] 26 December
+20 left |  @374,464
+N[C] 27 December
+20 left |  @158,608
+N[C] 28 December
+20 left |  @374,608
+N[C] 29 December
+20 left |  @158,752
+N[C] 30 December
+20 left |  @374,752
+N[C] 31 December
+20 left |  @158,896
+N[C] 1 January 2027
+20 left |  @384,896
+N[C] 2 January 2027
+20 left |  @168,1040
+N[C] 3 January 2027
+20 left |  @405,1040
+N[C] 4 January 2027
+20 left |  @168,1122
+N[C] 5 January 2027
+20 left |  @405,1122
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+MISS tap_row 'Confirm booking' (click)
+MISS tap_row 'Pay cash to the guide' (click)
+MISS tap_row 'Confirm' (click)
+tap_row 'Book' (click) at [447 1226]
+ == fn-06-after-confirm
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml fn-06-after-confirm
+shot fn-06-after-confirm
+N[-] Joe Sharm Travel |  @360,97
+N[-] Bookings |  @360,201
+N[-] You are browsing as a guest |  @360,338
+N[-] Sign in to book trips and see your booki |  @360,405
+N[C] Sign in |  @360,508
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+ == fn-08-confirmation
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml fn-08-confirmation
+shot fn-08-confirmation
+N[-] Joe Sharm Travel |  @360,97
+N[-] Bookings |  @360,201
+N[-] You are browsing as a guest |  @360,338
+N[-] Sign in to book trips and see your booki |  @360,405
+N[C] Sign in |  @360,508
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+ == fn-09-confirmation-bottom
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml fn-09-confirmation-bottom
+shot fn-09-confirmation-bottom
+N[-] Joe Sharm Travel |  @360,97
+N[-] Bookings |  @360,201
+N[-] You are browsing as a guest |  @360,338
+N[-] Sign in to book trips and see your booki |  @360,405
+N[C] Sign in |  @360,508
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+12-15 03:47:02.807  6868  6868 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cff20; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7370 - 692, 1127); boundsInWindow: Rect(28, 7370 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:47:04.890  6891  6891 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cff29; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7370 - 692, 1127); boundsInWindow: Rect(28, 7370 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:47:06.949  6907  6907 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cff31; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7370 - 692, 1127); boundsInWindow: Rect(28, 7370 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-15 03:47:09.017  6923  6923 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cff39; boundsInParent: Rect(0, 0 - 664, 114); boundsInScreen: Rect(28, 7370 - 692, 1127); boundsInWindow: Rect(28, 7370 - 692, 1127); packageName: com.joesharmtravel.app; className: android.widget.Button; text: Confirm booking; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+##### STAGE B: bookings tab #####
+ == fn-10-bookings
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml fn-10-bookings
+shot fn-10-bookings
+N[-] Joe Sharm Travel |  @360,97
+N[-] Bookings |  @360,201
+N[-] You are browsing as a guest |  @360,338
+N[-] Sign in to book trips and see your booki |  @360,405
+N[C] Sign in |  @360,508
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+ == fn-11-booking-detail
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml fn-11-booking-detail
+shot fn-11-booking-detail
+N[-] Joe Sharm Travel |  @360,97
+N[-] Bookings |  @360,201
+N[-] You are browsing as a guest |  @360,338
+N[-] Sign in to book trips and see your booki |  @360,405
+N[C] Sign in |  @360,508
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+##### STAGE C: the four language chips #####
+ == fn-12-account
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml fn-12-account
+shot fn-12-account
+N[-] Joe Sharm Travel |  @360,97
+N[-] Account |  @360,201
+N[-] You are browsing as a guest |  @360,342
+N[-] Sign in to book trips and see your booki |  @360,409
+N[C] Sign in |  @360,516
+N[-] Language |  @360,686
+N[C] EN |  @104,776
+N[C] RU |  @206,776
+N[C] IT |  @307,776
+N[C] AR |  @407,776
+N[-] Currency |  @360,933
+N[C] USD |  @112,1027
+N[C] EUR |  @228,1027
+N[C] GBP |  @344,1027
+N[C] EGP |  @458,1027
+N[-] Prices are shown in the currency you pic |  @360,1109
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+tap_exact 'AR' at [407 776]
+ == fn-13-lang-AR
+ ON SCREEN: Joe Sharm Travel | حسابي | أنت بتتصفح كضيف | سجّل دخولك علشان تحجز وتشوف حجوزاتك. | تسجيل الدخول | اللغة | AR | IT | RU | EN | العملة | EGP | GBP | EUR | USD | الأسعار بتتعرض بالعملة اللي تختارها. | حجوزاتي | استكشف | الرئيسية
+saved xml fn-13-lang-AR
+shot fn-13-lang-AR
+N[-] Joe Sharm Travel |  @360,97
+N[-] حسابي |  @360,201
+N[-] أنت بتتصفح كضيف |  @360,342
+N[-] سجّل دخولك علشان تحجز وتشوف حجوزاتك. |  @360,409
+N[C] تسجيل الدخول |  @360,515
+N[-] اللغة |  @360,685
+N[C] AR |  @312,775
+N[C] IT |  @413,775
+N[C] RU |  @514,775
+N[C] EN |  @615,775
+N[-] العملة |  @360,932
+N[C] EGP |  @261,1026
+N[C] GBP |  @376,1026
+N[C] EUR |  @491,1026
+N[C] USD |  @607,1026
+N[-] الأسعار بتتعرض بالعملة اللي تختارها. |  @360,1108
+N[-] حسابي |  @99,1226
+N[-] حجوزاتي |  @273,1226
+N[-] استكشف |  @447,1226
+N[-] الرئيسية |  @621,1226
+tap_exact 'EN' at [615 775]
+ == fn-13-lang-EN
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml fn-13-lang-EN
+shot fn-13-lang-EN
+N[-] Joe Sharm Travel |  @360,97
+N[-] Account |  @360,201
+N[-] You are browsing as a guest |  @360,342
+N[-] Sign in to book trips and see your booki |  @360,409
+N[C] Sign in |  @360,516
+N[-] Language |  @360,686
+N[C] EN |  @104,776
+N[C] RU |  @206,776
+N[C] IT |  @307,776
+N[C] AR |  @407,776
+N[-] Currency |  @360,933
+N[C] USD |  @112,1027
+N[C] EUR |  @228,1027
+N[C] GBP |  @344,1027
+N[C] EGP |  @458,1027
+N[-] Prices are shown in the currency you pic |  @360,1109
+N[-] Home |  @99,1226
+N[-] Explore |  @273,1226
+N[-] Bookings |  @447,1226
+N[-] Account |  @621,1226
+tap_exact 'RU' at [206 776]
+ == fn-13-lang-RU
+ ON SCREEN: Joe Sharm Travel | Аккаунт | Вы просматриваете как гость | Войдите, чтобы бронировать и видеть брони. | Войти | Язык | EN | RU | IT | AR | Валюта | USD | EUR | GBP | EGP | Цены показываются в выбранной валюте. | Главная | Обзор | Мои брони
+saved xml fn-13-lang-RU
+shot fn-13-lang-RU
+N[-] Joe Sharm Travel |  @360,97
+N[-] Аккаунт |  @360,201
+N[-] Вы просматриваете как гость |  @360,342
+N[-] Войдите, чтобы бронировать и видеть брон |  @360,409
+N[C] Войти |  @360,513
+N[-] Язык |  @360,680
+N[C] EN |  @104,770
+N[C] RU |  @206,770
+N[C] IT |  @307,770
+N[C] AR |  @407,770
+N[-] Валюта |  @360,927
+N[C] USD |  @112,1021
+N[C] EUR |  @228,1021
+N[C] GBP |  @344,1021
+N[C] EGP |  @458,1021
+N[-] Цены показываются в выбранной валюте. |  @360,1106
+N[-] Главная |  @99,1226
+N[-] Обзор |  @273,1226
+N[-] Мои брони |  @447,1226
+N[-] Аккаунт |  @621,1226
+tap_exact 'IT' at [307 770]
+ == fn-13-lang-IT
+ ON SCREEN: Joe Sharm Travel | Account | Stai navigando come ospite | Accedi per prenotare e vedere le prenotazioni. | Accedi | Lingua | EN | RU | IT | AR | Valuta | USD | EUR | GBP | EGP | I prezzi sono nella valuta scelta. | Home | Esplora | Prenotazioni
+saved xml fn-13-lang-IT
+shot fn-13-lang-IT
+N[-] Joe Sharm Travel |  @360,97
+N[-] Account |  @360,201
+N[-] Stai navigando come ospite |  @360,342
+N[-] Accedi per prenotare e vedere le prenota |  @360,409
+N[C] Accedi |  @360,516
+N[-] Lingua |  @360,686
+N[C] EN |  @104,776
+N[C] RU |  @206,776
+N[C] IT |  @307,776
+N[C] AR |  @407,776
+N[-] Valuta |  @360,933
+N[C] USD |  @112,1027
+N[C] EUR |  @228,1027
+N[C] GBP |  @344,1027
+N[C] EGP |  @458,1027
+N[-] I prezzi sono nella valuta scelta. |  @360,1109
+N[-] Home |  @99,1226
+N[-] Esplora |  @273,1226
+N[-] Prenotazioni |  @447,1226
+N[-] Account |  @621,1226
+-- restart to see what language stays
+ == fn-14-after-restart
+ ON SCREEN: Joe Sharm Travel | Ogni tipo di gita, prenotata con un tocco | Registrati | Continua con Google | Hai già un account?  | Accedi | Continua come ospite
+saved xml fn-14-after-restart
+shot fn-14-after-restart
+N[-] Joe Sharm Travel |  @360,507
+N[-] Ogni tipo di gita, prenotata con un tocc |  @360,604
+N[C] Registrati |  @360,819
+N[C] Continua con Google |  @360,957
+N[-] Hai già un account?  |  @314,1059
+N[C] Accedi |  @490,1059
+N[C] Continua come ospite |  @360,1138
+no crash
+--- done ---
+total 4368
+-rw-r--r-- 1 runner runner  351064 Dec 15 03:45 fn-01-trip.png
+-rw-r--r-- 1 runner runner   13503 Dec 15 03:45 fn-01-trip.xml
+-rw-r--r-- 1 runner runner   81556 Dec 15 03:46 fn-02-form.png
+-rw-r--r-- 1 runner runner   13300 Dec 15 03:46 fn-02-form.xml
+-rw-r--r-- 1 runner runner   81556 Dec 15 03:46 fn-03-after-date.png
+-rw-r--r-- 1 runner runner   13300 Dec 15 03:46 fn-03-after-date.xml
+-rw-r--r-- 1 runner runner   75504 Dec 15 03:46 fn-04-scrolled.png
+-rw-r--r-- 1 runner runner   13740 Dec 15 03:46 fn-04-scrolled.xml
+-rw-r--r-- 1 runner runner   75504 Dec 15 03:46 fn-05-filled.png
+-rw-r--r-- 1 runner runner   13740 Dec 15 03:46 fn-05-filled.xml
+-rw-r--r-- 1 runner runner   53096 Dec 15 03:47 fn-06-after-confirm.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:47 fn-06-after-confirm.xml
+-rw-r--r-- 1 runner runner   53096 Dec 15 03:47 fn-08-confirmation.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:47 fn-08-confirmation.xml
+-rw-r--r-- 1 runner runner   53096 Dec 15 03:47 fn-09-confirmation-bottom.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:47 fn-09-confirmation-bottom.xml
+-rw-r--r-- 1 runner runner   53377 Dec 15 03:48 fn-10-bookings.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:48 fn-10-bookings.xml
+-rw-r--r-- 1 runner runner   53377 Dec 15 03:48 fn-11-booking-detail.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 03:48 fn-11-booking-detail.xml
+-rw-r--r-- 1 runner runner   80861 Dec 15 03:48 fn-12-account.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:48 fn-12-account.xml
+-rw-r--r-- 1 runner runner   81453 Dec 15 03:49 fn-13-lang-AR.png
+-rw-r--r-- 1 runner runner   13955 Dec 15 03:49 fn-13-lang-AR.xml
+-rw-r--r-- 1 runner runner   80801 Dec 15 03:49 fn-13-lang-EN.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 03:49 fn-13-lang-EN.xml
+-rw-r--r-- 1 runner runner   77586 Dec 15 03:50 fn-13-lang-IT.png
+-rw-r--r-- 1 runner runner   13846 Dec 15 03:50 fn-13-lang-IT.xml
+-rw-r--r-- 1 runner runner   77721 Dec 15 03:49 fn-13-lang-RU.png
+-rw-r--r-- 1 runner runner   13981 Dec 15 03:49 fn-13-lang-RU.xml
+-rw-r--r-- 1 runner runner   67637 Dec 15 03:50 fn-14-after-restart.png
+-rw-r--r-- 1 runner runner    6853 Dec 15 03:50 fn-14-after-restart.xml
+-rw-r--r-- 1 runner runner  751402 Dec 15 03:47 lc-booking.txt
+-rw-r--r-- 1 runner runner 2068282 Dec 15 03:50 lc.txt
