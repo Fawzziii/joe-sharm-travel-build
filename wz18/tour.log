@@ -1,0 +1,123 @@
+Performing Streamed Install
+Success
+    versionCode=27 minSdk=24 targetSdk=36
+    versionName=1.26
+##### STAGE 0: version check #####
+    versionCode=27 minSdk=24 targetSdk=36
+    versionName=1.26
+ VERSION OK 1.26
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: guest english visual check #####
+ == v-01-home
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml v-01-home
+shot v-01-home
+ NODES: [-T] Welcome  @260,113 || [-T] Guest  @260,189 || [C]  Favourites @532,158 || [-T] ♡  @532,158 || [-T] G  @628,158 || [C]   @332,300 || [CT] Search trips or islands  @332,300 || [C]  Filters @640,300 || [-T] Browsing as a guest    @152,385 || [CT] Sign in  @313,385 || [C]   @360,636 || [-T] Full day  ·  54 USD  @187,655 || [-T] Tiran Island boat trip  @334,787 || [-T] ›  @630,787 || [-T] More trips  @314,932 || [CT] See all  @642,932 || [C]   @192,1059 || [C]   @532,1059 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+ == v-01b-home-bottom
+ ON SCREEN: Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Speed boat adventure | 43 USD | Half day | Nearby trips | Home | Explore | Bookings | Account
+saved xml v-01b-home-bottom
+shot v-01b-home-bottom
+ NODES: [C]   @360,157 || [-T] Full day  ·  54 USD  @187,73 || [-T] Tiran Island boat trip  @334,195 || [-T] ›  @630,195 || [-T] More trips  @314,340 || [CT] See all  @642,340 || [C]   @192,659 || [-T] Boat trip to Ras Mohammed and White Isla  @192,707 || [-T] 59 USD  @166,826 || [-T] ›  @326,826 || [-T] Full day  @192,894 || [C]   @532,616 || [-T] Speed boat adventure  @532,664 || [-T] 43 USD  @510,740 || [-T] ›  @666,740 || [-T] Half day  @532,808 || [-T] Nearby trips  @314,994 || [CT] See all  @642,994 || [C]   @192,1090 || [C]   @532,1090 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Speed boat adventure | 43 USD | Half day | Nearby trips | Home | Explore | Bookings | Account
+tap 'Explore' at [273 1226]
+ == v-02-explore
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+saved xml v-02-explore
+shot v-02-explore
+ NODES: [C]   @332,140 || [CT] Search trips or islands  @332,140 || [C]  Filters @640,140 || [C]   @190,336 || [-T] Historical & city tours  @190,360 || [-T] 1 trip  @190,406 || [C]   @530,336 || [-T] Adventure trips  @530,360 || [-T] 1 trip  @530,406 || [C]   @190,608 || [-T] Safari excursions  @190,632 || [-T] 2 trips  @190,678 || [C]   @530,608 || [-T] Sea excursions  @530,632 || [-T] 4 trips  @530,678 || [C]   @360,852 || [-T] Egypt guide  @438,818 || [-T] Where to go and what to see  @438,889 || [-T] ›  @650,851 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+tap 'Account' at [621 1226]
+ == v-03-account-top
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Home | Explore | Bookings | Account
+saved xml v-03-account-top
+shot v-03-account-top
+ NODES: [-T] You are browsing as a guest  @360,162 || [-T] Sign in to book trips and see your booki  @360,229 || [CT] Sign in  @360,336 || [-T] Language  @360,506 || [CT] EN  @132,597 || [CT] RU  @284,597 || [CT] IT  @436,597 || [CT] AR  @588,597 || [-T] Currency  @360,760 || [CT] USD  @120,855 || [CT] EUR  @244,855 || [CT] GBP  @368,855 || [CT] EGP  @492,855 || [-T] Prices are shown in the currency you pic  @360,946 || [-T] Trip reminders  @313,1085 || [-T] Remind me 1 day before the trip  @313,1124 || [C]   @609,1107 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Home | Explore | Bookings | Account
+ == v-04-account-mid
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.26 | Privacy | Home | Explore | Bookings | Account
+saved xml v-04-account-mid
+shot v-04-account-mid
+ NODES: [-T] Trip reminders  @313,145 || [-T] Remind me 1 day before the trip  @313,206 || [C]   @609,174 || [C]   @360,345 || [-T] Replay app tour  @360,345 || [-T] Help  @360,492 || [C]   @360,602 || [-T] Chat with us  @394,602 || [-T] ›  @618,601 || [C]   @360,732 || [-T] Frequently asked  @370,732 || [-T] ›  @618,731 || [-T] App  @360,909 || [-T] Version 1.26  @360,972 || [C]   @360,1062 || [-T] Privacy  @394,1062 || [-T] ›  @618,1061 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.26 | Privacy | Home | Explore | Bookings | Account
+ == v-05-account-bottom
+ ON SCREEN: Chat with us | › | Frequently asked | App | Version 1.26 | Privacy | Terms | Replay app tour | Home | Explore | Bookings | Account
+saved xml v-05-account-bottom
+shot v-05-account-bottom
+ NODES: [C]   @360,99 || [-T] Chat with us  @394,87 || [-T] ›  @618,88 || [C]   @360,217 || [-T] Frequently asked  @370,217 || [-T] ›  @618,216 || [-T] App  @360,394 || [-T] Version 1.26  @360,457 || [C]   @360,547 || [-T] Privacy  @394,547 || [-T] ›  @618,546 || [C]   @360,677 || [-T] Terms  @394,677 || [-T] ›  @618,676 || [C]   @360,807 || [-T] Replay app tour  @394,807 || [-T] ›  @618,806 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Chat with us | › | Frequently asked | App | Version 1.26 | Privacy | Terms | Replay app tour | Home | Explore | Bookings | Account
+tap 'Home' at [99 1226]
+tap_row 'Tiran Island boat trip' (click) at [334 787]
+ == v-06-trip-top
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-06-trip-top
+shot v-06-trip-top
+ NODES: [CT] ← Back @76,128 || [-T] Back  @158,128 || [CT] ♡ Favourites @621,286 || [CT] ♡  Save  @107,708 || [-T] Tiran Island boat trip  @360,822 || [-T] 20 of 20 left  @360,937 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ← | Back | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ == v-07-trip-mid
+ ON SCREEN: Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | Wed, 16 Dec · 8:30 AM | Full day | Snorkeling | ABOUT THIS TRIP | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-07-trip-mid
+shot v-07-trip-mid
+ NODES: [-T] Tiran Island boat trip  @360,91 || [-T] 20 of 20 left  @360,219 || [-T] Free cancellation up to 12 hours before   @360,278 || [-T] Wed, 16 Dec · 8:30 AM  @192,389 || [-T] Full day  @443,389 || [-T] Snorkeling  @128,484 || [-T] ABOUT THIS TRIP  @360,591 || [-T] Sunbathe, snorkel or dive in the clear w  @360,716 || [CT] Read more  @360,841 || [-T] What is included  @360,948 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | Wed, 16 Dec · 8:30 AM | Full day | Snorkeling | ABOUT THIS TRIP | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ == v-08-trip-mid2
+ ON SCREEN: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Meal | Drinks | Guide | Equipment | Toilet | Insurance | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-08-trip-mid2
+shot v-08-trip-mid2
+ NODES: [-T] Sunbathe, snorkel or dive in the clear w  @360,70 || [CT] Read more  @360,133 || [-T] What is included  @360,273 || [-T] ✓  @88,357 || [-T] Free cancellation  @390,356 || [-T] ✓  @88,441 || [-T] Hotel pickup  @390,440 || [-T] ✓  @88,525 || [-T] Meal  @390,524 || [-T] ✓  @88,609 || [-T] Drinks  @390,608 || [-T] ✓  @88,693 || [-T] Guide  @390,692 || [-T] ✓  @88,777 || [-T] Equipment  @390,776 || [-T] ✓  @88,861 || [-T] Toilet  @390,860 || [-T] ✓  @88,930 || [-T] Insurance  @390,932 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Meal | Drinks | Guide | Equipment | Toilet | Insurance | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ == v-09-trip-bottom
+ ON SCREEN: ✓ | Equipment | Toilet | Insurance | Kids friendly | ITINERARY | ● | 08:00 | Boarding | Light breakfast and the safety brief | 09:30 | First stop at Tiran | Snorkelling the protected reef | 12:00 | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+saved xml v-09-trip-bottom
+shot v-09-trip-bottom
+ NODES: [-T] ✓  @88,70 || [-T] Equipment  @390,67 || [-T] ✓  @88,142 || [-T] Toilet  @390,141 || [-T] ✓  @88,226 || [-T] Insurance  @390,225 || [-T] ✓  @88,310 || [-T] Kids friendly  @390,309 || [-T] ITINERARY  @360,441 || [-T] ●  @84,548 || [-T] 08:00  @380,544 || [-T] Boarding  @380,603 || [-T] Light breakfast and the safety brief  @380,668 || [-T] ●  @84,755 || [-T] 09:30  @380,751 || [-T] First stop at Tiran  @380,810 || [-T] Snorkelling the protected reef  @380,875 || [-T] ●  @84,943 || [-T] 12:00  @380,941 || [-T] 54 USD  @210,1009 || [-T] per person  @210,1081 || [CT] Book now  @538,1039 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: ✓ | Equipment | Toilet | Insurance | Kids friendly | ITINERARY | ● | 08:00 | Boarding | Light breakfast and the safety brief | 09:30 | First stop at Tiran | Snorkelling the protected reef | 12:00 | 54 USD | per person | Book now | Home | Explore | Bookings | Account
+ ---- TRIP PAGE TEXTS AT BOTTOM ----
+ TPTXT: ✓
+ TPTXT: Equipment
+ TPTXT: Toilet
+ TPTXT: Insurance
+ TPTXT: Kids friendly
+ TPTXT: ITINERARY
+ TPTXT: ●
+ TPTXT: 08:00
+ TPTXT: Boarding
+ TPTXT: Light breakfast and the safety brief
+ TPTXT: 09:30
+ TPTXT: First stop at Tiran
+ TPTXT: Snorkelling the protected reef
+ TPTXT: 12:00
+ TPTXT: 54 USD
+ TPTXT: per person
+ TPTXT: Book now
+ TPTXT: Home
+ TPTXT: Explore
+ TPTXT: Bookings
+ TPTXT: Account
+no crash
+--- done ---
+total 11240
+-rw-r--r-- 1 runner runner 9547381 Dec 15 17:22 lc.txt
+-rw-r--r-- 1 runner runner  403367 Dec 15 17:19 v-01-home.png
+-rw-r--r-- 1 runner runner   20802 Dec 15 17:19 v-01-home.xml
+-rw-r--r-- 1 runner runner  428721 Dec 15 17:20 v-01b-home-bottom.png
+-rw-r--r-- 1 runner runner   21478 Dec 15 17:20 v-01b-home-bottom.xml
+-rw-r--r-- 1 runner runner  122182 Dec 15 17:20 v-02-explore.png
+-rw-r--r-- 1 runner runner   17839 Dec 15 17:20 v-02-explore.xml
+-rw-r--r-- 1 runner runner   84314 Dec 15 17:20 v-03-account-top.png
+-rw-r--r-- 1 runner runner   15218 Dec 15 17:20 v-03-account-top.xml
+-rw-r--r-- 1 runner runner   72109 Dec 15 17:20 v-04-account-mid.png
+-rw-r--r-- 1 runner runner   17148 Dec 15 17:20 v-04-account-mid.xml
+-rw-r--r-- 1 runner runner   55185 Dec 15 17:21 v-05-account-bottom.png
+-rw-r--r-- 1 runner runner   17410 Dec 15 17:21 v-05-account-bottom.xml
+-rw-r--r-- 1 runner runner  339658 Dec 15 17:21 v-06-trip-top.png
+-rw-r--r-- 1 runner runner   13433 Dec 15 17:21 v-06-trip-top.xml
+-rw-r--r-- 1 runner runner   89508 Dec 15 17:22 v-07-trip-mid.png
+-rw-r--r-- 1 runner runner   13293 Dec 15 17:22 v-07-trip-mid.xml
+-rw-r--r-- 1 runner runner   75912 Dec 15 17:22 v-08-trip-mid2.png
+-rw-r--r-- 1 runner runner   18201 Dec 15 17:22 v-08-trip-mid2.xml
+-rw-r--r-- 1 runner runner   77425 Dec 15 17:22 v-09-trip-bottom.png
+-rw-r--r-- 1 runner runner   19181 Dec 15 17:22 v-09-trip-bottom.xml
