@@ -165,7 +165,9 @@ abstract class ExtraScreens extends TouristScreens {
         if (longDesc == null || longDesc.trim().isEmpty()) longDesc = TripContent.desc(t.id, li);
         final TextView body = tv(longDesc, 15, INK, false);
         body.setGravity(ga);
-        body.setLineSpacing(0, 1.45f);
+        // 1.45 read as a blank line between the lines of a paragraph on this block; 1.15 keeps
+        // the text tight and still leaves the Arabic tails their room.
+        body.setLineSpacing(0, 1.15f);
         body.setMaxLines(6);
         body.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(body, lp(6));
