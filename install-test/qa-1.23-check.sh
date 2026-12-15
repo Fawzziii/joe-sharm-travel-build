@@ -79,10 +79,14 @@ PY
 fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
-scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe 540 1500 540 500 500; sleep 2; i=$((i+1)); done; return 1; }
+scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
 
 
 say "device: $(adb shell getprop ro.build.version.release | tr -d '\r') api $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+# The AVD is small: never hard-code a swipe in pixels, derive it from the real screen size.
+SIZE=$(adb shell wm size | tr -d '\r' | sed 's/.*: //')
+SW=${SIZE%x*}; SH=${SIZE#*x}
+say "screen: ${SW}x${SH}"
 adb uninstall "$PKG" > /dev/null 2>&1
 adb logcat -c
 adb install "$APK" > "$OUTD/qa-install.log" 2>&1
