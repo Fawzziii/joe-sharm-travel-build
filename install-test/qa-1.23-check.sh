@@ -77,19 +77,23 @@ PY
   [ -n "$xy" ] && adb shell input tap $xy
 }
 # Taps a label with the text that is not a text field (a booking card, not the search box).
+# The card title is a short text node, so no height filter: only the bottom navigation is skipped.
 tap_card_text(){ local t="$1"
-  if ! wait_text "$t" 25; then echo "tap '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
-  xy=$(python3 - "$t" <<'PYCARD'
+  scroll_to "$t"
+  if ! wait_text "$t" 20; then echo "tap_card '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
+  xy=$(python3 - "$t" "$SH" <<'PYCARD'
 import re,sys
-q=sys.argv[1].strip().lower(); hit=None
+q=sys.argv[1].strip().lower(); h=int(sys.argv[2] or 800); hit=None
 x=open('/tmp/u.xml',encoding='utf-8').read()
 for m in re.finditer(r'<node[^>]*>',x):
     tag=m.group(0)
     if 'android.widget.EditText' in tag: continue
     tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
     if not tm or not bm: continue
-    if q in " ".join(tm.group(1).split()).lower():
-        a,b,c,d=map(int,bm.groups()); hit=((a+c)//2,(b+d)//2); break
+    if q not in " ".join(tm.group(1).split()).lower(): continue
+    a,b,c,d=map(int,bm.groups())
+    if b > h*92//100: continue
+    hit=((a+c)//2,(b+d)//2); break
 print((str(hit[0])+' '+str(hit[1])) if hit else '')
 PYCARD
 )
