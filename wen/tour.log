@@ -1,0 +1,190 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+##### STAGE A: welcome and sign in #####
+ == w-00-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml w-00-welcome
+shot w-00-welcome
+ NODES: [-T] Joe Sharm Travel  @360,507 || [-T] All kinds of trips, booked in a tap  @360,604 || [CT] Sign Up  @360,819 || [CT] Continue with Google  @360,957 || [-T] Already have an account?   @312,1059 || [CT] Sign in  @529,1059 || [CT] Continue as guest  @360,1138
+tap 'Sign in' at [529 1059]
+ == w-01-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml w-01-signin
+shot w-01-signin
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [CT] Password  @351,592 || [CT] Show  @603,591 || [CT] Forgot password?  @360,696 || [CT] Sign in  @360,817 || [CT] G   Continue with Google  @360,951 || [-T] New here?   @306,1065 || [CT] Sign Up  @432,1065 || [CT] Continue as guest  @360,1148
+tap 'Continue as guest' at [360 1148]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE B: home, explore, category #####
+ == w-02-home-top
+ ON SCREEN: Joe Sharm Travel | Welcome | Guest | G | Search trips or islands | You are browsing as a guest   | Sign in | ♥  Favourites | Any price | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml w-02-home-top
+shot w-02-home-top
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Welcome  @302,180 || [-T] Guest  @302,268 || [-T] G  @622,235 || [C]   @380,393 || [CT] Search trips or islands  @380,393 || [-T] You are browsing as a guest    @193,476 || [CT] Sign in  @399,476 || [CT] ♥  Favourites  @132,545 || [CT] Any price  @325,545 || [C]   @360,806 || [-T] Full day  ·  54 USD  @183,825 || [-T] Tiran Island boat trip  @334,957 || [-T] ›  @634,957 || [-T] More trips  @314,1093 || [CT] See all  @646,1100 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-03-home-bottom
+ ON SCREEN: Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | 59 USD | Full day | Speed boat adventure | 43 USD | Half day | Nearby trips | Super Safari | Evening cruise | Home | Explore | Bookings | Account
+saved xml w-03-home-bottom
+shot w-03-home-bottom
+ NODES: [C]   @360,67 || [-T] Tiran Island boat trip  @334,53 || [-T] ›  @634,53 || [-T] More trips  @314,161 || [CT] See all  @646,161 || [C]   @188,471 || [-T] Boat trip to Ras Mohammed and White Isla  @188,519 || [-T] 59 USD  @162,629 || [-T] ›  @322,629 || [-T] Full day  @188,697 || [C]   @532,437 || [-T] Speed boat adventure  @532,485 || [-T] 43 USD  @506,561 || [-T] ›  @666,561 || [-T] Half day  @532,629 || [-T] Nearby trips  @314,797 || [CT] See all  @646,797 || [C]   @188,991 || [-T] Super Safari  @188,1109 || [C]   @532,991 || [-T] Evening cruise  @532,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-04-explore-top
+ ON SCREEN: Joe Sharm Travel | Explore | Search trips | Favourites | Cheapest | Soonest | Near me | Egypt guide | Questions | Historical & city tours | 1 trip | Adventure trips | Home | Bookings | Account
+saved xml w-04-explore-top
+shot w-04-explore-top
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Explore  @360,201 || [C]   @360,322 || [CT] Search trips  @360,322 || [CT] Favourites  @111,436 || [CT] Cheapest  @282,436 || [CT] Soonest  @437,436 || [CT] Near me  @589,436 || [CT] Egypt guide  @186,565 || [CT] Questions  @518,565 || [C]   @188,841 || [-T] Historical & city tours  @188,885 || [-T] 1 trip  @188,978 || [C]   @532,807 || [-T] Adventure trips  @532,851 || [-T] 1 trip  @532,910 || [C]   @188,1093 || [C]   @532,1093 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-05-explore-bottom
+ ON SCREEN: Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | WhatsApp us | Home | Explore | Bookings | Account
+saved xml w-05-explore-bottom
+shot w-05-explore-bottom
+ NODES: [C]   @188,207 || [-T] Historical & city tours  @188,216 || [-T] 1 trip  @188,309 || [C]   @532,173 || [-T] Adventure trips  @532,182 || [-T] 1 trip  @532,241 || [C]   @188,552 || [-T] Safari excursions  @188,596 || [-T] 2 trips  @188,655 || [C]   @532,552 || [-T] Sea excursions  @532,596 || [-T] 4 trips  @532,655 || [CT] WhatsApp us  @143,776 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Sea excursions' at [532 596]
+ == w-06-category
+ ON SCREEN: Joe Sharm Travel | ←  Sea excursions | Tiran Island boat trip | Sea excursions | 54 USD | › | Boat trip to Ras Mohammed and White Island | 59 USD | Submarine | Home | Explore | Bookings | Account
+saved xml w-06-category
+shot w-06-category
+ NODES: [-T] Joe Sharm Travel  @360,97 || [CT] ←  Sea excursions  @360,201 || [C]   @360,423 || [-T] Tiran Island boat trip  @452,346 || [-T] Sea excursions  @452,409 || [-T] 54 USD  @334,512 || [-T] ›  @650,512 || [C]   @360,751 || [-T] Boat trip to Ras Mohammed and White Isla  @452,674 || [-T] Sea excursions  @452,771 || [-T] 59 USD  @334,849 || [-T] ›  @650,849 || [C]   @360,1029 || [-T] Submarine  @452,1002 || [-T] Sea excursions  @452,1065 || [-T] ›  @650,1126 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE C: trip page and booking form #####
+tap 'Tiran Island boat trip' at [334 957]
+ == w-07-trip-top
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | 54 USD  ·  per person | Book now | Home | Explore | Bookings | Account
+saved xml w-07-trip-top
+shot w-07-trip-top
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 20 of 20 left  @360,917 || [-T] Free cancellation up to 12 hours before   @360,962 || [-T] 54 USD  ·  per person  @210,1050 || [CT] Book now  @538,1050 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-08-trip-bottom
+ ON SCREEN: ←  Back | Joe Sharm Travel | ♡ | ♡  Save | Tiran Island boat trip | 20 of 20 left | Free cancellation up to 12 hours before the trip | 54 USD  ·  per person | Book now | Home | Explore | Bookings | Account
+saved xml w-08-trip-bottom
+shot w-08-trip-bottom
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [CT] ♡ Favourites @637,264 || [CT] ♡  Save  @91,683 || [-T] Tiran Island boat trip  @360,789 || [-T] 20 of 20 left  @360,917 || [-T] Free cancellation up to 12 hours before   @360,962 || [-T] 54 USD  ·  per person  @210,1050 || [CT] Book now  @538,1050 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap_row 'Book now' (click) at [538 1050]
+ == w-09-booking-form-top
+ ON SCREEN: ←  Back | Joe Sharm Travel | Book your trip | Tiran Island boat trip | Date and departure | 15 December
+20 left | 16 December
+20 left | 17 December
+20 left | 18 December
+20 left | 19 December
+20 left | 20 December
+20 left | 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | Home | Explore | Bookings | Account
+saved xml w-09-booking-form-top
+shot w-09-booking-form-top
+ NODES: [CT] ←  Back  @110,120 || [-T] Joe Sharm Travel  @585,119 || [-T] Book your trip  @360,246 || [-T] Tiran Island boat trip  @360,334 || [-T] Date and departure  @360,449 || [CT] 15 December
+20 left  @158,565 || [CT] 16 December
+20 left  @374,565 || [CT] 17 December
+20 left  @158,709 || [CT] 18 December
+20 left  @374,709 || [CT] 19 December
+20 left  @158,853 || [CT] 20 December
+20 left  @374,853 || [CT] 21 December
+20 left  @158,997 || [CT] 22 December
+20 left  @374,997 || [CT] 23 December
+20 left  @158,1101 || [CT] 24 December
+20 left  @374,1101 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-10-booking-form-bottom
+ ON SCREEN: 21 December
+20 left | 22 December
+20 left | 23 December
+20 left | 24 December
+20 left | 25 December
+20 left | 26 December
+20 left | 27 December
+20 left | 28 December
+20 left | 29 December
+20 left | 30 December
+20 left | 31 December
+20 left | 1 January 2027
+20 left | 2 January 2027
+20 left | 3 January 2027
+20 left | 4 January 2027
+20 left | 5 January 2027
+20 left | Home | Explore | Bookings | Account
+saved xml w-10-booking-form-bottom
+shot w-10-booking-form-bottom
+ NODES: [CT] 21 December
+20 left  @158,84 || [CT] 22 December
+20 left  @374,84 || [CT] 23 December
+20 left  @158,199 || [CT] 24 December
+20 left  @374,199 || [CT] 25 December
+20 left  @158,343 || [CT] 26 December
+20 left  @374,343 || [CT] 27 December
+20 left  @158,487 || [CT] 28 December
+20 left  @374,487 || [CT] 29 December
+20 left  @158,631 || [CT] 30 December
+20 left  @374,631 || [CT] 31 December
+20 left  @158,775 || [CT] 1 January 2027
+20 left  @384,775 || [CT] 2 January 2027
+20 left  @168,919 || [CT] 3 January 2027
+20 left  @405,919 || [CT] 4 January 2027
+20 left  @168,1062 || [CT] 5 January 2027
+20 left  @405,1062 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+##### STAGE D: bookings, account, favourites, privacy, terms #####
+ == w-11-bookings-guest
+ ON SCREEN: Joe Sharm Travel | Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml w-11-bookings-guest
+shot w-11-bookings-guest
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Bookings  @360,201 || [-T] You are browsing as a guest  @360,338 || [-T] Sign in to book trips and see your booki  @360,405 || [CT] Sign in  @360,508 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-12-account-top
+ ON SCREEN: Joe Sharm Travel | Account | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Home | Explore | Bookings
+saved xml w-12-account-top
+shot w-12-account-top
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Account  @360,201 || [-T] You are browsing as a guest  @360,342 || [-T] Sign in to book trips and see your booki  @360,409 || [CT] Sign in  @360,516 || [-T] Language  @360,686 || [CT] EN  @104,776 || [CT] RU  @206,776 || [CT] IT  @307,776 || [CT] AR  @407,776 || [-T] Currency  @360,933 || [CT] USD  @112,1027 || [CT] EUR  @228,1027 || [CT] GBP  @344,1027 || [CT] EGP  @458,1027 || [-T] Prices are shown in the currency you pic  @360,1109 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ == w-13-account-bottom
+ ON SCREEN: USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | On | Replay app tour | App | Joe Sharm Travel · v1.23 (24) | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml w-13-account-bottom
+shot w-13-account-bottom
+ NODES: [CT] USD  @112,87 || [CT] EUR  @228,87 || [CT] GBP  @344,87 || [CT] EGP  @458,87 || [-T] Prices are shown in the currency you pic  @360,171 || [-T] Trip reminders  @314,310 || [-T] Remind me 1 day before the trip  @314,371 || [CT] On  @614,338 || [C]   @360,510 || [-T] Replay app tour  @360,510 || [-T] App  @360,653 || [-T] Joe Sharm Travel · v1.23 (24)  @360,716 || [CT] Privacy  @360,783 || [CT] Terms  @360,860 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+tap 'Privacy' at [360 783]
+ == w-14-privacy
+ ON SCREEN: Joe Sharm Travel | Privacy | What we keep | Your name, phone number and email, the trips you book, the messages you send to support, and a token so your phone can receive notifications about your booking. | Why we keep it | To confirm your seat, to call you about pickup, and to show your bookings when you open the app. | Home | Explore | Bookings | Account
+saved xml w-14-privacy
+shot w-14-privacy
+ NODES: [-T] Joe Sharm Travel  @334,108 || [C]  Synced @588,108 || [C]  Language @658,108 || [-T] Privacy  @360,270 || [-T] What we keep  @360,398 || [-T] Your name, phone number and email, the t  @360,575 || [-T] Why we keep it  @360,812 || [-T] To confirm your seat, to call you about   @360,955 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+MISS text among: Terms
+tap 'Favourites' at [132 545]
+ == w-16-favourites
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml w-16-favourites
+shot w-16-favourites
+ NODES: [-T] Joe Sharm Travel  @360,242 || [-T] Welcome back  @360,323 || [CT] Email  @400,450 || [CT] Password  @351,592 || [CT] Show  @603,591 || [CT] Forgot password?  @360,696 || [CT] Sign in  @360,817 || [CT] G   Continue with Google  @360,951 || [-T] New here?   @306,1065 || [CT] Sign Up  @432,1065 || [CT] Continue as guest  @360,1148
+no crash
+--- done ---
+total 12460
+-rw-r--r-- 1 runner runner 9873674 Dec 15 10:06 lc.txt
+-rw-r--r-- 1 runner runner   66805 Dec 15 10:01 w-00-welcome.png
+-rw-r--r-- 1 runner runner    6847 Dec 15 10:01 w-00-welcome.xml
+-rw-r--r-- 1 runner runner   75373 Dec 15 10:01 w-01-signin.png
+-rw-r--r-- 1 runner runner   10475 Dec 15 10:01 w-01-signin.xml
+-rw-r--r-- 1 runner runner  265930 Dec 15 10:01 w-02-home-top.png
+-rw-r--r-- 1 runner runner   17532 Dec 15 10:01 w-02-home-top.xml
+-rw-r--r-- 1 runner runner  561012 Dec 15 10:02 w-03-home-bottom.png
+-rw-r--r-- 1 runner runner   21468 Dec 15 10:02 w-03-home-bottom.xml
+-rw-r--r-- 1 runner runner   85381 Dec 15 10:02 w-04-explore-top.png
+-rw-r--r-- 1 runner runner   15819 Dec 15 10:02 w-04-explore-top.xml
+-rw-r--r-- 1 runner runner   73530 Dec 15 10:02 w-05-explore-bottom.png
+-rw-r--r-- 1 runner runner   13146 Dec 15 10:02 w-05-explore-bottom.xml
+-rw-r--r-- 1 runner runner  235142 Dec 15 10:02 w-06-category.png
+-rw-r--r-- 1 runner runner   17199 Dec 15 10:02 w-06-category.xml
+-rw-r--r-- 1 runner runner  350991 Dec 15 10:03 w-07-trip-top.png
+-rw-r--r-- 1 runner runner   13503 Dec 15 10:03 w-07-trip-top.xml
+-rw-r--r-- 1 runner runner  350991 Dec 15 10:03 w-08-trip-bottom.png
+-rw-r--r-- 1 runner runner   13503 Dec 15 10:03 w-08-trip-bottom.xml
+-rw-r--r-- 1 runner runner   81062 Dec 15 10:04 w-09-booking-form-top.png
+-rw-r--r-- 1 runner runner   13300 Dec 15 10:04 w-09-booking-form-top.xml
+-rw-r--r-- 1 runner runner   75903 Dec 15 10:04 w-10-booking-form-bottom.png
+-rw-r--r-- 1 runner runner   13043 Dec 15 10:04 w-10-booking-form-bottom.xml
+-rw-r--r-- 1 runner runner   52852 Dec 15 10:04 w-11-bookings-guest.png
+-rw-r--r-- 1 runner runner    8853 Dec 15 10:04 w-11-bookings-guest.xml
+-rw-r--r-- 1 runner runner   80266 Dec 15 10:04 w-12-account-top.png
+-rw-r--r-- 1 runner runner   13854 Dec 15 10:04 w-12-account-top.xml
+-rw-r--r-- 1 runner runner   73330 Dec 15 10:04 w-13-account-bottom.png
+-rw-r--r-- 1 runner runner   13517 Dec 15 10:04 w-13-account-bottom.xml
+-rw-r--r-- 1 runner runner  104012 Dec 15 10:05 w-14-privacy.png
+-rw-r--r-- 1 runner runner   11707 Dec 15 10:05 w-14-privacy.xml
+-rw-r--r-- 1 runner runner   75818 Dec 15 10:06 w-16-favourites.png
+-rw-r--r-- 1 runner runner   10475 Dec 15 10:06 w-16-favourites.xml
