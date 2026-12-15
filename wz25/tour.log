@@ -1,0 +1,155 @@
+Performing Streamed Install
+Success
+    versionCode=31 minSdk=24 targetSdk=36
+    versionName=1.30
+##### STAGE 0: version check #####
+    versionCode=31 minSdk=24 targetSdk=36
+    versionName=1.30
+ VERSION OK 1.30
+tap 'Sign in' at [529 1059]
+tap 'Continue as guest' at [360 1160]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: home top and bottom #####
+ == m-01-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+saved xml m-01-home-top
+shot m-01-home-top
+ NODES: [-T] Welcome  @260,113 || [-T] Guest  @260,197 || [C]  Favourites @532,166 || [-T] ♡  @532,166 || [-T] G  @628,166 || [C]   @332,320 || [CT] Search trips or islands  @332,320 || [C]  Filters @640,320 || [-T] Browsing as a guest    @152,405 || [CT] Sign in  @313,405 || [C]   @360,630 || [-T] Full day  ·  54 USD  @191,615 || [-T] Tiran Island boat trip  @334,755 || [-T] ›  @630,755 || [-T] More trips  @314,900 || [CT] See all  @642,900 || [C]   @190,1043 || [C]   @530,1043 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Home | Explore | Bookings | Account
+ == m-02-home-bottom
+ ON SCREEN: Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | Home | Explore | Bookings | Account
+saved xml m-02-home-bottom
+shot m-02-home-bottom
+ NODES: [C]   @360,133 || [-T] Tiran Island boat trip  @334,147 || [-T] ›  @630,147 || [-T] More trips  @314,292 || [CT] See all  @642,292 || [C]   @190,619 || [-T] Boat trip to Ras Mohammed and White Isla  @190,674 || [-T] Full day  ·  20 seats left  @190,791 || [-T] 59 USD  @141,858 || [-T] ★  @260,858 || [-T] 0.0  @294,858 || [-T] (0)  @334,858 || [C]   @530,619 || [-T] Speed boat adventure  @530,674 || [-T] Half day  ·  7 seats left  @530,791 || [-T] 43 USD  @481,858 || [-T] ★  @600,858 || [-T] 0.0  @634,858 || [-T] (0)  @674,858 || [-T] Nearby trips  @314,962 || [CT] See all  @642,962 || [C]   @190,1074 || [C]   @530,1074 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | Home | Explore | Bookings | Account
+ == m-03-home-bottom2
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | See all | Super Safari | Half day  ·  20 seats left | 65 USD | Evening cruise | 48 USD | All trips | Tiran Island boat trip | Home | Explore | Bookings | Account
+saved xml m-03-home-bottom2
+shot m-03-home-bottom2
+ NODES: [C]   @190,151 || [-T] Boat trip to Ras Mohammed and White Isla  @190,86 || [-T] Full day  ·  20 seats left  @190,157 || [-T] 59 USD  @141,224 || [-T] ★  @260,224 || [-T] 0.0  @294,224 || [-T] (0)  @334,224 || [C]   @530,151 || [-T] Speed boat adventure  @530,86 || [-T] Half day  ·  7 seats left  @530,157 || [-T] 43 USD  @481,224 || [-T] ★  @600,224 || [-T] 0.0  @634,224 || [-T] (0)  @674,224 || [-T] Nearby trips  @314,328 || [CT] See all  @642,328 || [C]   @190,655 || [-T] Super Safari  @190,710 || [-T] Half day  ·  20 seats left  @190,827 || [-T] 65 USD  @141,894 || [-T] ★  @260,894 || [-T] 0.0  @294,894 || [-T] (0)  @334,894 || [C]   @530,655 || [-T] Evening cruise  @530,710 || [-T] Half day  ·  20 seats left  @530,827 || [-T] 48 USD  @481,894 || [-T] ★  @600,894 || [-T] 0.0  @634,894 || [-T] (0)  @674,894 || [-T] All trips  @314,998 || [CT] See all  @642,998 || [C]   @360,1094 || [-T] Tiran Island boat trip  @438,1094 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 59 USD | ★ | 0.0 | (0) | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Nearby trips | See all | Super Safari | Half day  ·  20 seats left | 65 USD | Evening cruise | 48 USD | All trips | Tiran Island boat trip | Home | Explore | Bookings | Account
+##### STAGE B: all trips #####
+tap 'See all' at [642 900]
+ == m-04-all-trips
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+saved xml m-04-all-trips
+shot m-04-all-trips
+ NODES: [C]   @332,144 || [CT] Search trips or islands  @332,144 || [C]  Filters @640,144 || [C]   @190,368 || [-T] Historical & city tours  @190,392 || [-T] 1 trip  @190,466 || [C]   @530,368 || [-T] Adventure trips  @530,392 || [-T] 1 trip  @530,466 || [C]   @190,696 || [-T] Safari excursions  @190,720 || [-T] 2 trips  @190,794 || [C]   @530,696 || [-T] Sea excursions  @530,720 || [-T] 4 trips  @530,794 || [C]   @360,968 || [-T] Egypt guide  @438,934 || [-T] Where to go and what to see  @438,1005 || [-T] ›  @650,967 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Search trips or islands | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+ == m-05-all-trips-2
+ ON SCREEN: Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+saved xml m-05-all-trips-2
+shot m-05-all-trips-2
+ NODES: [C]   @190,207 || [-T] Historical & city tours  @190,231 || [-T] 1 trip  @190,305 || [C]   @530,207 || [-T] Adventure trips  @530,231 || [-T] 1 trip  @530,305 || [C]   @190,535 || [-T] Safari excursions  @190,559 || [-T] 2 trips  @190,633 || [C]   @530,535 || [-T] Sea excursions  @530,559 || [-T] 4 trips  @530,633 || [C]   @360,807 || [-T] Egypt guide  @438,773 || [-T] Where to go and what to see  @438,844 || [-T] ›  @650,806 || [C]   @99,1201 || [-T] Home  @99,1226 || [C]   @273,1201 || [-T] Explore  @273,1226 || [C]   @447,1201 || [-T] Bookings  @447,1226 || [C]   @621,1201 || [-T] Account  @621,1226
+ ON SCREEN: Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | Home | Explore | Bookings | Account
+ ---- CARD BOUNDS ----
+ CARDNODE px w=316 h=304  dp w=158 h=152  bounds=[32,55][348,359]
+ CARDNODE px w=316 h=304  dp w=158 h=152  bounds=[372,55][688,359]
+ CARDNODE px w=316 h=304  dp w=158 h=152  bounds=[32,383][348,687]
+ CARDNODE px w=316 h=304  dp w=158 h=152  bounds=[372,383][688,687]
+##### STAGE C: filters #####
+ == m-06-filter-sheet
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+saved xml m-06-filter-sheet
+shot m-06-filter-sheet
+ NODES: [-T] Filters  @332,142 || [CT] ×  @652,142 || [-T] Sort by  @360,238 || [CT] Recommended  @173,320 || [CT] Cheapest  @411,320 || [CT] Shortest  @590,323 || [-T] Price  @360,417 || [C]   @360,505 || [-T] ☑  @68,505 || [-T] Any price  @380,505 || [-T] 8  @672,505 || [C]   @360,606 || [-T] ☐  @68,606 || [-T] ≤ 27 USD  @380,606 || [-T] 0  @672,606 || [C]   @360,707 || [-T] ☐  @68,707 || [-T] 27 USD – 54 USD  @380,707 || [-T] 6  @672,707 || [C]   @360,808 || [-T] ☐  @68,808 || [-T] ≥ 54 USD  @380,808 || [-T] 2  @672,808 || [-T] Trip type  @360,912 || [CT] Full day  @112,997 || [CT] Half day  @272,997 || [CT] Sunset  @432,994 || [CT] More than a day  @592,997 || [-T] Has seats available  @313,1091 || [C]   @633,1091 || [CT] Clear all  @110,1200 || [CT] Show 8 trips  @430,1200
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+ ---- FILTER SHEET TEXTS ----
+ FTXT: Filters
+ FTXT: ×
+ FTXT: Sort by
+ FTXT: Recommended
+ FTXT: Cheapest
+ FTXT: Shortest
+ FTXT: Price
+ FTXT: ☑
+ FTXT: Any price
+ FTXT: 8
+ FTXT: ☐
+ FTXT: ≤ 27 USD
+ FTXT: 0
+ FTXT: 27 USD – 54 USD
+ FTXT: 6
+ FTXT: ≥ 54 USD
+ FTXT: 2
+ FTXT: Trip type
+ FTXT: Full day
+ FTXT: Half day
+ FTXT: Sunset
+ FTXT: More than a day
+ FTXT: Has seats available
+ FTXT: Clear all
+ FTXT: Show 8 trips
+MISS text among: Under 60 USD
+MISS text among: Under 60
+ == m-07-price-picked
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+saved xml m-07-price-picked
+shot m-07-price-picked
+ NODES: [-T] Filters  @332,142 || [CT] ×  @652,142 || [-T] Sort by  @360,238 || [CT] Recommended  @173,320 || [CT] Cheapest  @411,320 || [CT] Shortest  @590,323 || [-T] Price  @360,417 || [C]   @360,505 || [-T] ☑  @68,505 || [-T] Any price  @380,505 || [-T] 8  @672,505 || [C]   @360,606 || [-T] ☐  @68,606 || [-T] ≤ 27 USD  @380,606 || [-T] 0  @672,606 || [C]   @360,707 || [-T] ☐  @68,707 || [-T] 27 USD – 54 USD  @380,707 || [-T] 6  @672,707 || [C]   @360,808 || [-T] ☐  @68,808 || [-T] ≥ 54 USD  @380,808 || [-T] 2  @672,808 || [-T] Trip type  @360,912 || [CT] Full day  @112,997 || [CT] Half day  @272,997 || [CT] Sunset  @432,994 || [CT] More than a day  @592,997 || [-T] Has seats available  @313,1091 || [C]   @633,1091 || [CT] Clear all  @110,1200 || [CT] Show 8 trips  @430,1200
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+tap 'Full day' at [112 997]
+ == m-08-duration-picked
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+saved xml m-08-duration-picked
+shot m-08-duration-picked
+ NODES: [-T] Filters  @332,142 || [CT] ×  @652,142 || [-T] Sort by  @360,238 || [CT] Recommended  @173,320 || [CT] Cheapest  @411,320 || [CT] Shortest  @590,323 || [-T] Price  @360,417 || [C]   @360,505 || [-T] ☑  @68,505 || [-T] Any price  @380,505 || [-T] 8  @672,505 || [C]   @360,606 || [-T] ☐  @68,606 || [-T] ≤ 27 USD  @380,606 || [-T] 0  @672,606 || [C]   @360,707 || [-T] ☐  @68,707 || [-T] 27 USD – 54 USD  @380,707 || [-T] 6  @672,707 || [C]   @360,808 || [-T] ☐  @68,808 || [-T] ≥ 54 USD  @380,808 || [-T] 2  @672,808 || [-T] Trip type  @360,912 || [CT] Full day  @112,997 || [CT] Half day  @272,997 || [CT] Sunset  @432,994 || [CT] More than a day  @592,997 || [-T] Has seats available  @313,1091 || [C]   @633,1091 || [CT] Clear all  @110,1200 || [CT] Show 8 trips  @430,1200
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+MISS text among: Apply Show results Done
+ MISS apply button
+ == m-09-filtered-home
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+saved xml m-09-filtered-home
+shot m-09-filtered-home
+ NODES: [-T] Filters  @332,142 || [CT] ×  @652,142 || [-T] Sort by  @360,238 || [CT] Recommended  @163,320 || [CT] Cheapest  @388,320 || [CT] Shortest  @572,320 || [-T] Price  @360,417 || [C]   @360,505 || [-T] ☑  @68,505 || [-T] Any price  @380,505 || [-T] 8  @672,505 || [C]   @360,606 || [-T] ☐  @68,606 || [-T] ≤ 27 USD  @380,606 || [-T] 0  @672,606 || [C]   @360,707 || [-T] ☐  @68,707 || [-T] 27 USD – 54 USD  @380,707 || [-T] 6  @672,707 || [C]   @360,808 || [-T] ☐  @68,808 || [-T] ≥ 54 USD  @380,808 || [-T] 2  @672,808 || [-T] Trip type  @360,912 || [CT] Full day  @112,997 || [CT] Half day  @272,997 || [CT] Sunset  @432,994 || [CT] More than a day  @592,997 || [-T] Has seats available  @313,1091 || [C]   @633,1091 || [CT] Clear all  @110,1200 || [CT] Show 8 trips  @430,1200
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | ☑ | Any price | 8 | ☐ | ≤ 27 USD | 0 | 27 USD – 54 USD | 6 | ≥ 54 USD | 2 | Trip type | Full day | Half day | Sunset | More than a day | Has seats available | Clear all | Show 8 trips
+ ---- HOME TEXTS WITH FILTERS ----
+ HTXT: Filters
+ HTXT: ×
+ HTXT: Sort by
+ HTXT: Recommended
+ HTXT: Cheapest
+ HTXT: Shortest
+ HTXT: Price
+ HTXT: ☑
+ HTXT: Any price
+ HTXT: 8
+ HTXT: ☐
+ HTXT: ≤ 27 USD
+ HTXT: 0
+ HTXT: 27 USD – 54 USD
+ HTXT: 6
+ HTXT: ≥ 54 USD
+ HTXT: 2
+ HTXT: Trip type
+ HTXT: Full day
+ HTXT: Half day
+ HTXT: Sunset
+ HTXT: More than a day
+ HTXT: Has seats available
+ HTXT: Clear all
+ HTXT: Show 8 trips
+ ---- FILTER BUTTON NODE ----
+no crash
+--- done ---
+total 9932
+-rw-r--r-- 1 runner runner 8267187 Dec 15 20:04 lc.txt
+-rw-r--r-- 1 runner runner  408219 Dec 15 20:01 m-01-home-top.png
+-rw-r--r-- 1 runner runner   20802 Dec 15 20:01 m-01-home-top.xml
+-rw-r--r-- 1 runner runner  441396 Dec 15 20:01 m-02-home-bottom.png
+-rw-r--r-- 1 runner runner   23802 Dec 15 20:01 m-02-home-bottom.xml
+-rw-r--r-- 1 runner runner  339761 Dec 15 20:02 m-03-home-bottom2.png
+-rw-r--r-- 1 runner runner   26573 Dec 15 20:02 m-03-home-bottom2.xml
+-rw-r--r-- 1 runner runner  129286 Dec 15 20:02 m-04-all-trips.png
+-rw-r--r-- 1 runner runner   17845 Dec 15 20:02 m-04-all-trips.xml
+-rw-r--r-- 1 runner runner  118500 Dec 15 20:02 m-05-all-trips-2.png
+-rw-r--r-- 1 runner runner   15158 Dec 15 20:02 m-05-all-trips-2.xml
+-rw-r--r-- 1 runner runner   66874 Dec 15 20:03 m-06-filter-sheet.png
+-rw-r--r-- 1 runner runner   14443 Dec 15 20:03 m-06-filter-sheet.xml
+-rw-r--r-- 1 runner runner   66834 Dec 15 20:03 m-07-price-picked.png
+-rw-r--r-- 1 runner runner   14443 Dec 15 20:03 m-07-price-picked.xml
+-rw-r--r-- 1 runner runner   68320 Dec 15 20:03 m-08-duration-picked.png
+-rw-r--r-- 1 runner runner   14443 Dec 15 20:03 m-08-duration-picked.xml
+-rw-r--r-- 1 runner runner   68721 Dec 15 20:04 m-09-filtered-home.png
+-rw-r--r-- 1 runner runner   14443 Dec 15 20:04 m-09-filtered-home.xml
