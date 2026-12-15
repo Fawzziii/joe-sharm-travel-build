@@ -1,0 +1,197 @@
+Performing Streamed Install
+Success
+    versionCode=30 minSdk=24 targetSdk=36
+    versionName=1.29
+##### STAGE 0: version check #####
+    versionCode=30 minSdk=24 targetSdk=36
+    versionName=1.29
+ VERSION MISMATCH not 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 453]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 453]
+ email still empty, typing in parts
+tap field 0 at [400 453]
+ email landed (parts)
+tap field 1 at [351 601]
+tap_row 'Sign in' (click) at [360 829]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### VERSION CHECK 1.24 #####
+    versionCode=30 minSdk=24 targetSdk=36
+    versionName=1.29
+ VERSION OK 1.29
+ VERSIONCODE OK 30
+##### RS8K5V: read balance, then two payments #####
+##### BASELINE READ #####
+tap 'Search name or code' at [360 273]
+tap field 0 at [360 273]
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == b-00-baseline
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml b-00-baseline
+shot b-00-baseline
+ NODES: [-T] Booked on  @130,62 || [-T] 2026-12-15 10:54  @430,62 || [-T] Payment  @360,141 || [-T] Payment status  @161,230 || [-T] Deposit paid  @461,230 || [-T] Booking total  @147,299 || [-T] 50 EUR  @447,299 || [-T] Paid so far  @129,368 || [-T] 5 EUR  @429,368 || [-T] Remaining  @130,437 || [-T] 45 EUR  @430,437 || [-T] Payment history  @360,560 || [-T] 15 Dec · 6:29 PM  ·  Joe Sharm Admin  @298,692 || [-T] + 5 EUR  @598,692 || [CT] Collect cash  @360,858 || [CT] Edit pickup point  @360,988 || [CT] Cancel booking  @360,1112 || [CT] Close  @360,1229
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | Collect cash | Edit pickup point | Cancel booking | Close
+ ---- BALANCE b-00-baseline ----
+ BTXT: Booked on
+ BTXT: 2026-12-15 10:54
+ BTXT: Payment
+ BTXT: Payment status
+ BTXT: Deposit paid
+ BTXT: Booking total
+ BTXT: 50 EUR
+ BTXT: Paid so far
+ BTXT: 5 EUR
+ BTXT: Remaining
+ BTXT: 45 EUR
+ BTXT: Payment history
+ BTXT: 15 Dec · 6:29 PM  ·  Joe Sharm Admin
+ BTXT: + 5 EUR
+ BTXT: Collect cash
+ BTXT: Edit pickup point
+ BTXT: Cancel booking
+ BTXT: Close
+===== PAYMENT q1 =====
+MISS text among: Search name or code
+tap field 0 at [360 273]
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q1-01-before
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml q1-01-before
+shot q1-01-before
+ NODES: [-T] Booked on  @130,76 || [-T] 2026-12-15 10:54  @430,76 || [-T] Payment  @360,170 || [-T] Payment status  @161,259 || [-T] Deposit paid  @461,259 || [-T] Booking total  @147,328 || [-T] 50 EUR  @447,328 || [-T] Paid so far  @129,397 || [-T] 5 EUR  @429,397 || [-T] Remaining  @130,466 || [-T] 45 EUR  @430,466 || [-T] Payment history  @360,589 || [-T] 15 Dec · 6:29 PM  ·  Joe Sharm Admin  @298,721 || [-T] + 5 EUR  @598,721 || [CT] Collect cash  @360,887 || [CT] Edit pickup point  @360,1017 || [CT] Cancel booking  @360,1141 || [CT] Close  @360,1244
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | Collect cash | Edit pickup point | Cancel booking | Close
+ ---- BALANCE q1-01-before ----
+ BTXT: Booked on
+ BTXT: 2026-12-15 10:54
+ BTXT: Payment
+ BTXT: Payment status
+ BTXT: Deposit paid
+ BTXT: Booking total
+ BTXT: 50 EUR
+ BTXT: Paid so far
+ BTXT: 5 EUR
+ BTXT: Remaining
+ BTXT: 45 EUR
+ BTXT: Payment history
+ BTXT: 15 Dec · 6:29 PM  ·  Joe Sharm Admin
+ BTXT: + 5 EUR
+ BTXT: Collect cash
+ BTXT: Edit pickup point
+ BTXT: Cancel booking
+ BTXT: Close
+tap_row 'Collect cash' (click) at [360 887]
+ == q1-02-sheet
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Move to another date | Unpaid after the trip | Payments | 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe Sharm Admin | 45 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q1-02-sheet
+shot q1-02-sheet
+ NODES: [-T] Tiran Island boat trip  @360,130 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,210 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,275 || [-T] Booking total  @306,394 || [-T] 50 EUR  @594,395 || [-T] Paid so far  @315,474 || [-T] 5 EUR  @603,475 || [-T] Remaining  @306,554 || [-T] 45 EUR  @594,555 || [CT] Move to another date  @360,694 || [-T] Unpaid after the trip  @360,792 || [-T] Payments  @360,871 || [-T] 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe   @360,934 || [CT] 45  @360,1036 || [-T] Take the cash, then confirm here.  @360,1125 || [CT] Cancel  @194,1213 || [CT] Confirm cash received  @477,1213
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Move to another date | Unpaid after the trip | Payments | 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe Sharm Admin | 45 | Take the cash, then confirm here. | Cancel | Confirm cash received
+tap field 0 at [360 1036]
+ == q1-03-amount5
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Move to another date | Unpaid after the trip | Payments | 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe Sharm Admin | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml q1-03-amount5
+shot q1-03-amount5
+ NODES: [-T] Tiran Island boat trip  @360,130 || [-T] zezofawzi1+zzbook  ·  1 seat  @360,210 || [-T] Tue, 15 Dec · 8:30 AM  ·  RS8K5V  @360,275 || [-T] Booking total  @306,394 || [-T] 50 EUR  @594,395 || [-T] Paid so far  @315,474 || [-T] 5 EUR  @603,475 || [-T] Remaining  @306,554 || [-T] 45 EUR  @594,555 || [CT] Move to another date  @360,694 || [-T] Unpaid after the trip  @360,792 || [-T] Payments  @360,871 || [-T] 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe   @360,934 || [CT] 5  @360,1036 || [-T] Take the cash, then confirm here.  @360,1125 || [CT] Cancel  @194,1213 || [CT] Confirm cash received  @477,1213
+ ON SCREEN: Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat | Tue, 15 Dec · 8:30 AM  ·  RS8K5V | Booking total | 50 EUR | Paid so far | 5 EUR | Remaining | 45 EUR | Move to another date | Unpaid after the trip | Payments | 5 EUR  ·  Tue, 15 Dec · 6:29 PM  ·  Joe Sharm Admin | 5 | Take the cash, then confirm here. | Cancel | Confirm cash received
+tap_row 'Confirm cash received' (click) at [477 1213]
+ == q1-04-dialog
+ ON SCREEN: Confirm cash received | zezofawzi1+zzbook  ·  RS8K5V | Add 5 EUR to this booking? Paid after this: 10 EUR · Still due: 40 EUR | Cancel
+saved xml q1-04-dialog
+shot q1-04-dialog
+ NODES: [-T] Confirm cash received  @360,450 || [-T] zezofawzi1+zzbook  ·  RS8K5V  @360,517 || [-T] Add 5 EUR to this booking? Paid after th  @360,635 || [CT] Cancel  @194,827 || [CT] Confirm cash received  @477,828
+ ON SCREEN: Confirm cash received | zezofawzi1+zzbook  ·  RS8K5V | Add 5 EUR to this booking? Paid after this: 10 EUR · Still due: 40 EUR | Cancel
+tap_row 'Confirm cash received' (clicklast) at [477 828]
+ == q1-05-after
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+saved xml q1-05-after
+shot q1-05-after
+ NODES: [-T] All bookings  @360,150 || [CT] RS8K5V  @360,273 || [CT] All  @63,378 || [CT] Unpaid  @166,378 || [CT] Deposit  @298,378 || [CT] Paid  @414,378 || [CT] Cancelled  @541,378 || [CT] Any date  @101,465 || [CT] Guests going today  @314,465 || [CT] Guests going tomorrow  @572,465 || [CT] Scan ticket  @360,580 || [C]   @360,894 || [-T] Tiran Island boat trip  @360,719 || [-T] RS8K5V  @360,782 || [-T] zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15  @360,839 || [-T] Pickup point: Test Instinct  @360,896 || [-T] Booked on: 15 Dec 2026 · 10:54  @360,953 || [-T] Booked  @360,1010 || [-T] Booking total  @306,1105 || [-T] 50 EUR  @578,1103 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ ON SCREEN: All bookings | RS8K5V | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM | Pickup point: Test Instinct | Booked on: 15 Dec 2026 · 10:54 | Booked | Booking total | 50 EUR | Home | Manage | Bookings | Reviews | Profile
+ ---- AFTER q1 TEXTS ----
+ ACTXT: All bookings
+ ACTXT: RS8K5V
+ ACTXT: All
+ ACTXT: Unpaid
+ ACTXT: Deposit
+ ACTXT: Paid
+ ACTXT: Cancelled
+ ACTXT: Any date
+ ACTXT: Guests going today
+ ACTXT: Guests going tomorrow
+ ACTXT: Scan ticket
+ ACTXT: Tiran Island boat trip
+ ACTXT: zezofawzi1+zzbook  ·  1 seat  ·  Tue, 15 Dec · 8:30 AM
+ ACTXT: Pickup point: Test Instinct
+ ACTXT: Booked on: 15 Dec 2026 · 10:54
+ ACTXT: Booked
+ ACTXT: Booking total
+ ACTXT: 50 EUR
+ ACTXT: Home
+ ACTXT: Manage
+ ACTXT: Bookings
+ ACTXT: Reviews
+ ACTXT: Profile
+ RESULT q1: no error dialog
+ ---- JSPay q1 ----
+12-15 19:26:57.491  3928  8558 D JSPay   : payments=java.util.ArrayList size=1 amount=java.lang.Long uid=java.lang.String tripId=java.lang.String
+12-15 19:26:57.491  3928  8558 D JSPay   : lastPayment keys: amount=Long by=String opId=String ts=Long 
+12-15 19:26:57.492  3928  8558 D JSPay   : lastPayment keySet=[amount, by, opId, ts]
+12-15 19:26:57.492  3928  8558 D JSPay   : lastPaymentTs type=Long value=1797362817492
+12-15 19:26:57.493  3928  8558 D JSPay   : writing: payments size 2 last(amount=5 ts=1797362817492 by=String len 15 opId=String len 36)
+ ---- JSAdmin q1 ----
+12-15 19:26:57.492  3928  8558 D JSAdmin : exists=false uid=aSSt32XU5Jb6kO77artKKz2P51F2 role=admin
+12-15 19:26:57.492  3928  8558 D JSAdmin : booking keys=[amount, cancelledBy, code, date, discount, endsAt, id, lastPaymentTs, name, payments, pickup, seats, startAt, status, title, tripId, ts, uid]
+ ---- PERMISSION q1 ----
+12-15 19:26:58.443  3928  8563 W Firestore: (27.2.0) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(admins/aSSt32XU5Jb6kO77artKKz2P51F2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: t0{code=PERMISSION_DENIED, description=Missing or insufficient permissions., cause=null}
+MISS tap_row 'Close' (click)
+MISS tap_row 'Close' (click)
+ ---- REOPEN AFTER q1 ----
+MISS text among: Search name or code
+tap field 0 at [360 273]
+tap_row 'Tiran Island boat trip' (click) at [360 719]
+ == q1-06-after
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 10 EUR | Remaining | 40 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | 15 Dec · 7:26 PM  ·  Joe Sharm Admin | Collect cash | Edit pickup point | Cancel booking
+saved xml q1-06-after
+shot q1-06-after
+ NODES: [-T] Booked on  @130,66 || [-T] 2026-12-15 10:54  @430,66 || [-T] Payment  @360,150 || [-T] Payment status  @161,239 || [-T] Deposit paid  @461,239 || [-T] Booking total  @147,308 || [-T] 50 EUR  @447,308 || [-T] Paid so far  @129,377 || [-T] 10 EUR  @429,377 || [-T] Remaining  @130,446 || [-T] 40 EUR  @430,446 || [-T] Payment history  @360,569 || [-T] 15 Dec · 6:29 PM  ·  Joe Sharm Admin  @298,701 || [-T] + 5 EUR  @598,701 || [-T] 15 Dec · 7:26 PM  ·  Joe Sharm Admin  @298,856 || [-T] + 5 EUR  @598,856 || [CT] Collect cash  @360,1022 || [CT] Edit pickup point  @360,1152 || [CT] Cancel booking  @360,1252
+ ON SCREEN: Booked on | 2026-12-15 10:54 | Payment | Payment status | Deposit paid | Booking total | 50 EUR | Paid so far | 10 EUR | Remaining | 40 EUR | Payment history | 15 Dec · 6:29 PM  ·  Joe Sharm Admin | + 5 EUR | 15 Dec · 7:26 PM  ·  Joe Sharm Admin | Collect cash | Edit pickup point | Cancel booking
+ ---- BALANCE q1-06-after ----
+ BTXT: Booked on
+ BTXT: 2026-12-15 10:54
+ BTXT: Payment
+ BTXT: Payment status
+ BTXT: Deposit paid
+ BTXT: Booking total
+ BTXT: 50 EUR
+ BTXT: Paid so far
+ BTXT: 10 EUR
+ BTXT: Remaining
+ BTXT: 40 EUR
+ BTXT: Payment history
+ BTXT: 15 Dec · 6:29 PM  ·  Joe Sharm Admin
+ BTXT: + 5 EUR
+ BTXT: 15 Dec · 7:26 PM  ·  Joe Sharm Admin
+ BTXT: Collect cash
+ BTXT: Edit pickup point
+ BTXT: Cancel booking
+no crash
+--- done ---
+total 2224
+-rw-r--r-- 1 runner runner   81718 Dec 15 19:24 b-00-baseline.png
+-rw-r--r-- 1 runner runner   11855 Dec 15 19:24 b-00-baseline.xml
+-rw-r--r-- 1 runner runner  556116 Dec 15 19:27 lc-q1.txt
+-rw-r--r-- 1 runner runner 1025104 Dec 15 19:28 lc.txt
+-rw-r--r-- 1 runner runner   84856 Dec 15 19:25 q1-01-before.png
+-rw-r--r-- 1 runner runner   11859 Dec 15 19:25 q1-01-before.xml
+-rw-r--r-- 1 runner runner   80634 Dec 15 19:26 q1-02-sheet.png
+-rw-r--r-- 1 runner runner    9298 Dec 15 19:26 q1-02-sheet.xml
+-rw-r--r-- 1 runner runner   80254 Dec 15 19:26 q1-03-amount5.png
+-rw-r--r-- 1 runner runner    9296 Dec 15 19:26 q1-03-amount5.xml
+-rw-r--r-- 1 runner runner   76284 Dec 15 19:26 q1-04-dialog.png
+-rw-r--r-- 1 runner runner    3888 Dec 15 19:26 q1-04-dialog.xml
+-rw-r--r-- 1 runner runner   99214 Dec 15 19:27 q1-05-after.png
+-rw-r--r-- 1 runner runner   16945 Dec 15 19:27 q1-05-after.xml
+-rw-r--r-- 1 runner runner   86823 Dec 15 19:28 q1-06-after.png
+-rw-r--r-- 1 runner runner   12563 Dec 15 19:28 q1-06-after.xml

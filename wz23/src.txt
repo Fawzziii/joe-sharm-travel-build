@@ -1,0 +1,3 @@
+release v1.29
+/tmp/apk/v129.apk 6766680
+e5c3947c8e03cbb8f73c785e49efd549fc71ee6517c58fb5a069c1cb94ebbfea  /tmp/apk/v129.apk
