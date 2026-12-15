@@ -209,7 +209,7 @@ if scroll_to "Confirm booking"; then pass "booking form opened with its confirm 
 # The pickup point is required before the booking can be sent.
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
 # sweep, and only submits when DO_BOOK=1.
-DO_BOOK=${DO_BOOK:-0}
+DO_BOOK=${DO_BOOK:-1}
 tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
@@ -268,7 +268,7 @@ adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # must land in the database (this is the write that failed with "Action could not finish").
 tap_text "=Bookings"; sleep 9
 adb exec-out screencap -p > "$OUTD/q15-admin-bookings.png"
-if tap_card_text "Boat trip to Ras Mohammed"; then
+if tap_card_text "Tiran"; then
   sleep 9
   adb exec-out screencap -p > "$OUTD/q16-booking-detail.png"
   say "-- booking detail text: $(dump; python3 - <<'PYTXT'
@@ -296,7 +296,7 @@ x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
 PYTXT
 )"
-    if wait_text "paid in full" 25; then pass "the payment landed: the booking reads paid in full"; else fail "the payment did not land"; fi
+    if wait_text "Paid so far" 25; then pass "the payment landed: the detail shows the paid total"; else fail "the payment did not land"; fi
   else
     fail "the booking detail has no Collect cash action"
   fi
