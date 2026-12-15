@@ -1,0 +1,62 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: Manage tab, look for More actions #####
+tap 'Manage' at [220 1226]
+ == z-20-manage
+ ON SCREEN: Joe Sharm Travel | Manage trips | Tiran Island boat trip | Mon, 14 Dec · 8:30 AM | 20 of 20 left | Visible | Edit | More actions | Boat trip to Ras Mohammed and White Island | Mon, 14 Dec · 9:00 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml z-20-manage
+shot z-20-manage
+ NODES: [-T] Joe Sharm Travel  @360,97 || [-T] Manage trips  @360,201 || [C]   @360,410 || [-T] Tiran Island boat trip  @434,325 || [-T] Mon, 14 Dec · 8:30 AM  @434,386 || [-T] 20 of 20 left  @434,441 || [-T] Visible  @434,498 || [CT] Edit  @202,591 || [CT] More actions  @518,591 || [C]   @360,854 || [-T] Boat trip to Ras Mohammed and White Isla  @434,769 || [-T] Mon, 14 Dec · 9:00 AM  @434,864 || [-T] 20 of 20 left  @434,919 || [-T] Visible  @434,976 || [CT] Edit  @202,1069 || [CT] More actions  @518,1069 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+##### STAGE B: try to open a More actions control #####
+MISS desc among: More actions
+tap 'More actions' at [518 591]
+ == z-21-menu
+ ON SCREEN: More actions | Dates | Hide | Copy | Delete | CANCEL
+saved xml z-21-menu
+shot z-21-menu
+ NODES: [-T] More actions  @360,426 || [-T] Dates  @360,517 || [-T] Hide  @360,613 || [-T] Copy  @360,709 || [-T] Delete  @360,805 || [CT] CANCEL  @569,909
+ MORE_ACTIONS_RESULT: text
+##### STAGE C: support inbox hunt #####
+MISS text among: Support messages
+MISS text among: Support
+MISS text among: Chat with us
+MISS text among: Chats
+MISS text among: Inbox
+MISS text among: Messages
+MISS text among: Help
+MISS text among: Contact us
+MISS text among: الدعم
+ SUPPORT_RESULT: NOT FOUND
+##### STAGE D: profile bottom for extra links #####
+ == z-23-profile-bottom
+ ON SCREEN: Mon, 14 Dec · 3:30 PM | 20 of 20 left | Visible | Edit | More actions | Evening cruise | Sun, 20 Dec · 5:30 PM | Sharm El Sheikh city tour | Mon, 14 Dec · 9:30 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml z-23-profile-bottom
+shot z-23-profile-bottom
+ NODES: [C]   @360,105 || [-T] Mon, 14 Dec · 3:30 PM  @434,49 || [-T] 20 of 20 left  @434,80 || [-T] Visible  @434,137 || [CT] Edit  @202,230 || [CT] More actions  @518,230 || [C]   @360,459 || [-T] Evening cruise  @434,374 || [-T] Sun, 20 Dec · 5:30 PM  @434,435 || [-T] 20 of 20 left  @434,490 || [-T] Visible  @434,547 || [CT] Edit  @202,640 || [CT] More actions  @518,640 || [C]   @360,869 || [-T] Sharm El Sheikh city tour  @434,784 || [-T] Mon, 14 Dec · 9:30 AM  @434,845 || [-T] 20 of 20 left  @434,900 || [-T] Visible  @434,957 || [CT] Edit  @202,1050 || [CT] More actions  @518,1050 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+no crash
+--- done ---
+total 7832
+-rw-r--r-- 1 runner runner 7515575 Dec 15 10:59 lc.txt
+-rw-r--r-- 1 runner runner  174739 Dec 15 10:58 z-20-manage.png
+-rw-r--r-- 1 runner runner   16555 Dec 15 10:58 z-20-manage.xml
+-rw-r--r-- 1 runner runner   70462 Dec 15 10:58 z-21-menu.png
+-rw-r--r-- 1 runner runner    6036 Dec 15 10:58 z-21-menu.xml
+-rw-r--r-- 1 runner runner  204154 Dec 15 10:59 z-23-profile-bottom.png
+-rw-r--r-- 1 runner runner   19513 Dec 15 10:59 z-23-profile-bottom.xml
