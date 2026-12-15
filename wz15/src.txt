@@ -1,0 +1,3 @@
+release v1.25
+/tmp/apk/v125.apk 6766104
+322ee5861db978ea43932bda931a286eb44b8ceb5060a6fe1c1c38fcb9441bd6  /tmp/apk/v125.apk
