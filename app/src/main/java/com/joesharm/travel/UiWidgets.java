@@ -852,8 +852,7 @@ abstract class UiWidgets extends UiBase {
         ty.setGravity(ga); ty.setMaxLines(2);
         col.addView(ty, lp(4));
         summary.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        // No stars: the catalogue has no reviews yet. What a tourist needs is whether there is room.
-        col.addView(tv(seatsLeftLine(t), 12, TEAL, false), lp(3));
+        col.addView(metaLine(t), lp(3));
         if (rtl()) mirrorRow(summary);
         c.addView(summary, lp(0));
         TextView price = tv(cardMoney(t.price), 14, NAVY, true);
@@ -864,6 +863,43 @@ abstract class UiWidgets extends UiBase {
     }
 
 
+
+    /** The meta line under a trip name: seats with a small chair, then the rating or "New". */
+    LinearLayout metaLine(Store.Trip t) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        if (rtl()) row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        ImageView seat = new ImageView(this);
+        seat.setImageResource(R.drawable.ic_seat);
+        seat.setColorFilter(TEAL);
+        row.addView(seat, new LinearLayout.LayoutParams(dp(14), dp(14)));
+        TextView n = tv(String.valueOf(seatsLeftCount(t)), 12, TEAL, false);
+        LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(-2, -2);
+        nl.leftMargin = dp(4); nl.rightMargin = dp(10);
+        row.addView(n, nl);
+        int count = store.reviewCount(t.id);
+        if (true) {
+            TextView star = tv("\u2605", 12, GOLDTX, false);
+            row.addView(star);
+            TextView avg = tv(String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 12, NAVY, true);
+            LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(-2, -2);
+            al.leftMargin = dp(3);
+            row.addView(avg, al);
+            TextView cnt = tv("(" + count + ")", 12, MUTED, false);
+            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-2, -2);
+            cl.leftMargin = dp(4);
+            row.addView(cnt, cl);
+        }
+        return row;
+    }
+
+    /** Seats left on the next departure, 0 when nothing is bookable. */
+    int seatsLeftCount(Store.Trip t) {
+        java.util.List<Store.Departure> deps = store.departures(t.id);
+        Store.Departure next = null;
+        for (Store.Departure d : deps) if (next == null || d.start.compareTo(next.start) < 0) next = d;
+        return next == null ? 0 : Math.max(0, next.seatsLeft);
+    }
 
     /** "12 seats left" from the next departure, or "no departures" when the trip is not bookable. */
     String seatsLeftLine(Store.Trip t) {
