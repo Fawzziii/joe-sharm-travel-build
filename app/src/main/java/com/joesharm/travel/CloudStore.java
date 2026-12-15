@@ -822,10 +822,10 @@ final class CloudStore {
             for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);list.add(m);}
             long now=System.currentTimeMillis();
             Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",by);m.put("opId",opId==null?"":opId);list.add(m);
-            // lastPaymentTs is the marker the push worker reads: it is the only scalar that changes on a payment.
-            // The boarding mark lands in the same transaction as the cash, so two phones scanning
-            // the same ticket at once cannot both get through.
-            tx.update(b,"payments",list,"lastPaymentTs",now,"usedAt",now,"scannedBy",by==null?"":by);
+            // The booking rules allow exactly two keys on a payment write (payments, lastPaymentTs);
+            // any extra key — the boarding marks included — makes the whole write fail, which is what
+            // "Action could not finish" was.
+            tx.update(b,"payments",list,"lastPaymentTs",now);
             return (Void)null;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
