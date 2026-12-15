@@ -1,0 +1,3 @@
+release v1.23
+/tmp/apk/v123.apk 6748056
+841239de89a7148ff163de6b718ca7a390a5a810520ab6f3a72ca66399e16b27  /tmp/apk/v123.apk
