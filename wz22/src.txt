@@ -1,0 +1,3 @@
+release v1.27
+/tmp/apk/v127.apk 6766680
+21dfdd2c67a86ba56815056f4b7b913962f265015d06df8ad376dee87bd1ff0c  /tmp/apk/v127.apk
