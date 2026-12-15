@@ -854,14 +854,14 @@ abstract class UiWidgets extends UiBase {
         col.setPadding(dp(8), 0, dp(2), 0);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
-        nm.setLineSpacing(0, 1.1f);
+        nm.setLineSpacing(0, 1.0f);
         nm.setMaxLines(2); nm.setGravity(ga);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(nm, new LinearLayout.LayoutParams(-1, -2));
         TextView ty = tv(T(t.durKey) + "  \u00b7  " + seatsLeftLine(t), 12, MUTED, false);
         ty.setGravity(ga); ty.setMaxLines(1);
         ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        col.addView(ty, lp(3));
+        col.addView(ty, lp(2));
         LinearLayout last = new LinearLayout(this);
         last.setGravity(Gravity.CENTER_VERTICAL);
         TextView price = tv(cardMoney(t.price), 13, NAVY, true);
@@ -1602,24 +1602,23 @@ abstract class UiWidgets extends UiBase {
         int w = rowCardW();
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
-        c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
+        LinearLayout.LayoutParams phl = new LinearLayout.LayoutParams(w, dp(112));
+        phl.bottomMargin = dp(8);
+        c.addView(ph, phl);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        c.setMinimumHeight(dp(196));
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
-        nm.setLineSpacing(0, 1.1f);
+        nm.setLineSpacing(0, 1.0f);
         nm.setGravity(ga);
-        // Two lines are reserved on every card, so price and meta start on the same line everywhere.
+        // wrap_content, two lines at most, no reserved second line and no margins: the meta line sits
+        // 2dp under the title whether the title runs to one line or two.
         nm.setMaxLines(2);
-        nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(w, -2);
-        nl.topMargin = dp(8);
-        c.addView(nm, nl);
+        c.addView(nm, new LinearLayout.LayoutParams(w, -2));
         TextView meta = tv(T(t.durKey) + "  \u00b7  " + seatsLeftLine(t), 12, MUTED, false);
         meta.setMaxLines(1); meta.setGravity(ga);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(w, -2);
-        ml.topMargin = dp(4);
+        ml.topMargin = dp(2);
         c.addView(meta, ml);
         LinearLayout last = new LinearLayout(this);
         last.setGravity(Gravity.CENTER_VERTICAL);
@@ -1644,7 +1643,8 @@ abstract class UiWidgets extends UiBase {
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         for (int k = 0; k < l.size(); k++) {
-            LinearLayout.LayoutParams m = new LinearLayout.LayoutParams(-2, -2);
+            // Equal heights across the row come from here, so no card needs a minimum of its own.
+            LinearLayout.LayoutParams m = new LinearLayout.LayoutParams(-2, ViewGroup.LayoutParams.MATCH_PARENT);
             if (k < l.size() - 1) { if (rtl()) m.leftMargin = dp(12); else m.rightMargin = dp(12); }
             row.addView(rowCard(l.get(k)), m);
         }
