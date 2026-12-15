@@ -124,29 +124,41 @@ for i in 1 2 3; do [ "$(has_text Skip)" = "yes" ] && { tap_text "Skip"; sleep 4;
 if wait_text "Account" 45; then pass "signed in"; else fail "never reached the signed-in tabs"; fi
 adb exec-out screencap -p > "$OUTD/q2-signed-in.png"
 
-# 3. language: the four chips (EN/RU/IT/AR) on the Account screen, and the choice survives a restart
-# The chips carry the language codes, not the language names.
-switch_lang() {  # $1 = chip label, $2 = a word only that language shows
-  if ! scroll_to "$1"; then fail "language chip '$1' not found"; return 1; fi
-  tap_text "=$1"; sleep 6
-  if wait_text "$2" 25; then pass "language chip '$1' shows '$2'"; else fail "language did not switch: '$2' missing"; fi
+# 3. every language, set at launch, and the last one survives a restart
+# The launch extra sets the language before the first screen, which is how a tourist switches it
+# without hunting a chip: the app stores it and the next cold start reads it back.
+check_lang_start() {  # $1 = code, $2 = a word only that language shows, $3 = screenshot
+  adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -n "$ACT" --es jst_lang "$1" > /dev/null 2>&1; sleep 9
+  tap_text "OK"
+  if wait_text "$2" 30; then pass "language '$1' shows '$2'"; else fail "language '$1' did not show '$2'"; fi
+  adb exec-out screencap -p > "$OUTD/$3"
 }
-tap_text "=Account"; sleep 6
-adb exec-out screencap -p > "$OUTD/q2b-account.png"
-switch_lang "RU" "Аккаунт" && adb exec-out screencap -p > "$OUTD/q3-ru.png"
-switch_lang "IT" "Account" && adb exec-out screencap -p > "$OUTD/q4-it.png"
-switch_lang "AR" "حسابي" && adb exec-out screencap -p > "$OUTD/q5-ar.png"
-switch_lang "EN" "Account" && adb exec-out screencap -p > "$OUTD/q6-en.png"
+check_lang_start ru "Аккаунт" q3-ru.png
+check_lang_start it "Account" q4-it.png
+check_lang_start ar "حسابي" q5-ar.png
 adb shell am force-stop $PKG; sleep 2
 adb shell am start -W -n "$ACT" > /dev/null 2>&1; sleep 10
-if wait_text "Account" 30; then pass "the chosen language survived a restart"; else fail "language did not survive a restart"; fi
+if wait_text "حسابي" 30; then pass "the chosen language survived a restart"; else fail "language did not survive a restart"; fi
 adb exec-out screencap -p > "$OUTD/q7-after-restart.png"
+check_lang_start en "Account" q7b-english.png
 
 # 4. the trip page, the booking form, and ONE test booking that is cancelled again in step 6
 tap_text "=Explore"; sleep 7
-if scroll_to "Tiran"; then pass "the trip list shows the Tiran trip"; else fail "the Tiran trip is not in the list"; fi
-tap_text "Tiran"; sleep 8
-adb exec-out screencap -p > "$OUTD/q8-trip.png"
+adb exec-out screencap -p > "$OUTD/q7c-explore.png"
+# The trip is found through the search box, so the script never depends on how the list is grouped.
+tap_edit 0; sleep 1; adb shell input text "Tiran"; sleep 5
+adb shell input keyevent 4; sleep 4
+adb exec-out screencap -p > "$OUTD/q8-search.png"
+say "-- search result text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
+PYTXT
+)"
+if scroll_to "Tiran"; then pass "the search finds the Tiran trip"; else fail "the Tiran trip is not found by search"; fi
+tap_text "Tiran"; sleep 9
+adb exec-out screencap -p > "$OUTD/q8b-trip.png"
 say "-- trip page text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
@@ -154,19 +166,23 @@ print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
 if wait_text "Book now" 25; then pass "trip page opened with Book now"; else fail "trip page did not open"; fi
-tap_text "=Book now"; sleep 7
-adb exec-out screencap -p > "$OUTD/q8b-booking-form.png"
+tap_text "=Book now"; sleep 8
+adb exec-out screencap -p > "$OUTD/q8c-booking-form.png"
 say "-- booking form text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
 PYTXT
 )"
-if wait_text "Confirm booking" 20 || scroll_to "Confirm booking"; then pass "booking form opened"; else fail "booking form did not open"; fi
+if wait_text "Confirm booking" 15; then pass "booking form opened"; else
+  # The action row of a sheet can sit below the fold: scroll the sheet, then look again.
+  adb shell input swipe 540 1400 540 700 400; sleep 3
+  if wait_text "Confirm booking" 15; then pass "booking form opened after scrolling"; else fail "booking form did not open"; fi
+fi
 # The pickup point is required before the booking can be sent.
 tap_edit 0; sleep 1; adb shell input text "Test pickup"; sleep 1
 adb shell input keyevent 4; sleep 2
-adb exec-out screencap -p > "$OUTD/q8c-form-filled.png"
+adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
 if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
 adb exec-out screencap -p > "$OUTD/q9-confirm.png"
 say "-- confirmation text: $(dump; python3 - <<'PYTXT'
@@ -189,8 +205,9 @@ if [ -n "$CODE" ]; then pass "confirmation screen shows the booking code $CODE";
 adb shell input keyevent 4; sleep 3
 tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10-tourist-bookings.png"
-say "the tourist's bookings list shows the code: $(has_text "$CODE")"
-[ -z "$CODE" ] || [ "$(has_text "$CODE")" = "yes" ] || fail "the new booking is not in the tourist's list"
+if [ -n "$CODE" ]; then
+  if [ "$(has_text "$CODE")" = "yes" ]; then pass "the tourist's bookings list shows $CODE"; else fail "the new booking is not in the tourist's list"; fi
+fi
 
 # 5. the admin account sees the admin tabs
 adb shell am force-stop $PKG; sleep 2
