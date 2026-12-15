@@ -303,6 +303,7 @@ PYTXT
       sleep 7
       adb exec-out screencap -p > "$OUTD/q18-collect-confirm.png"
       tap_text "=Confirm cash received"; sleep 18
+      say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|FirebaseFirestore|IllegalState|Could not finish' | tail -6 | tr '\n' ' ')"
     else
       fail "the collect sheet has no confirm button"
     fi
@@ -318,7 +319,7 @@ x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
 PYTXT
 )"
-    if has_text "45 EUR" && has_text "5 EUR"; then
+    if [ "$(has_text '45 EUR')" = "yes" ] && [ "$(has_text '5 EUR')" = "yes" ]; then
       pass "the payment landed and survived a reopen: 5 collected, 45 still due"
     else
       fail "the payment did not land: the reopened booking still reads 50 due"
