@@ -1,0 +1,49 @@
+Performing Streamed Install
+Success
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+##### STAGE 0: version check #####
+    versionCode=24 minSdk=24 targetSdk=36
+    versionName=1.23
+ VERSION OK 1.23
+tap 'Sign in' at [529 1059]
+tap field 0 at [400 450]
+ email empty after input text, retrying with clipboard
+tap field 0 at [400 450]
+ email still empty, typing in parts
+tap field 0 at [400 450]
+ email landed (parts)
+tap field 1 at [351 592]
+tap_row 'Sign in' (click) at [360 817]
+tap 'Skip' at [614 146]
+tap 'Skip' at [614 146]
+tap 'Skip' at [614 146]
+MISS text among: Skip Next تخطي
+##### STAGE A: users and activity log from Profile #####
+tap 'Users' at [360 575]
+ == z-10-users
+ ON SCREEN: Active bookings | 1 | Cancelled | 3 | Expected revenue | 50 EUR | Collected cash | 0 EUR | Trips | 8 | Reviews | 0 | Users | Every account that signed in, with its bookings and a block switch. | Activity log | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings | Profile
+saved xml z-10-users
+shot z-10-users
+ NODES: [-T] Active bookings  @162,81 || [-T] 1  @462,81 || [-T] Cancelled  @123,152 || [-T] 3  @423,152 || [-T] Expected revenue  @177,223 || [-T] 50 EUR  @477,223 || [-T] Collected cash  @153,294 || [-T] 0 EUR  @453,294 || [-T] Trips  @92,365 || [-T] 8  @392,365 || [-T] Reviews  @112,436 || [-T] 0  @412,436 || [-T] Users  @360,575 || [-T] Every account that signed in, with its b  @360,666 || [CT] Users  @360,798 || [-T] Activity log  @360,960 || [-T] Who changed what, newest first. Only an   @360,1051 || [CT] Activity log  @360,1126 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+ == z-11-users-bottom
+ ON SCREEN: Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | Home | Manage | Bookings | Reviews | Profile
+saved xml z-11-users-bottom
+shot z-11-users-bottom
+ NODES: [-T] Who changed what, newest first. Only an   @360,104 || [CT] Activity log  @360,236 || [-T] Guides and drivers  @360,398 || [-T] Who works with you: name, number, and wh  @360,489 || [CT] Guides and drivers  @360,621 || [-T] Broadcast message  @360,783 || [-T] One message to every phone that has the   @360,844 || [CT] Joe Sharm Travel  @360,930 || [CT] Message  @360,1057 || [C]   @81,1201 || [-T] Home  @81,1226 || [C]   @220,1201 || [-T] Manage  @220,1226 || [C]   @359,1201 || [-T] Bookings  @359,1226 || [C]   @498,1201 || [-T] Reviews  @498,1226 || [C]   @638,1201 || [-T] Profile  @638,1226
+MISS text among: Activity log
+##### STAGE B: hunt for the support inbox #####
+MISS text among: Support messages
+MISS text among: Support
+MISS text among: Messages
+MISS text among: Inbox
+MISS text among: Chat with us
+MISS text among: Chats
+no crash
+--- done ---
+total 7864
+-rw-r--r-- 1 runner runner 7833718 Dec 15 10:56 lc.txt
+-rw-r--r-- 1 runner runner   86906 Dec 15 10:55 z-10-users.png
+-rw-r--r-- 1 runner runner   17245 Dec 15 10:55 z-10-users.xml
+-rw-r--r-- 1 runner runner   90901 Dec 15 10:56 z-11-users-bottom.png
+-rw-r--r-- 1 runner runner   11965 Dec 15 10:56 z-11-users-bottom.xml
