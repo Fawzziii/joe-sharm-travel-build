@@ -1086,36 +1086,49 @@ abstract class UiWidgets extends UiBase {
 
     /** The filter sheet: sort, price, type, seats, and one gold button that says how many trips are left. */
     void filtersSheet() {
+        // The sheet is 90% of the screen: a fixed header, a scroller that takes the space left over,
+        // and a footer of its own height under it. Nothing overlaps anything.
+        int screenH = getResources().getDisplayMetrics().heightPixels;
+        int sheetH = (int) (screenH * 0.90f);
+        int headH = dp(60);
+        int footH = dp(78);
+        int scH = Math.max(dp(160), sheetH - headH - footH);
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(20), dp(10), dp(20), 0);
+        root.setPadding(dp(20), dp(10), dp(16), 0);
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
         View handle = new View(this);
         handle.setBackground(round(0xFFE3DCCB, 3));
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(dp(40), dp(4));
         hp.gravity = Gravity.CENTER_HORIZONTAL;
-        root.addView(handle, hp);
+        header.addView(handle, hp);
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(tv(T("filters"), 18, NAVY, true), new LinearLayout.LayoutParams(0, -2, 1f));
         TextView close = tv("\u00d7", 22, NAVY, false);
         close.setPadding(dp(8), 0, dp(8), 0);
         head.addView(close);
-        root.addView(head, lp(10));
+        header.addView(head, lp(8));
+        root.addView(header, new LinearLayout.LayoutParams(-1, headH));
 
         final TextView count = tv("", 15, NAVY, true);
         final Button show = btn("", CORAL);
+        show.setClickable(true);
+        show.setFocusable(true);
         final Runnable refresh = new Runnable() { public void run() {
             String label = String.format(T("show_trips"), matchCount());
             count.setText(label);
             show.setText(label);
         } };
 
-        // Everything above the footer lives in the scroller, so a longer sheet can never push the one
-        // button that applies the filters off the bottom of the screen.
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(0, 0, dp(4), dp(8));
 
-        body.addView(tv(T("sort_by"), 14, NAVY, true), lp(8));
+        body.addView(tv(T("sort_by"), 14, NAVY, true), lp(6));
         LinearLayout sortRow = new LinearLayout(this);
         final String[] sorts = {T("recommended"), T("cheapest"), T("shortest")};
         final java.util.List<TextView> sortChips = new java.util.ArrayList<TextView>();
@@ -1124,6 +1137,7 @@ abstract class UiWidgets extends UiBase {
             TextView c = tv(sorts[i], 13, sortMode == i ? NAVY : MUTED, sortMode == i);
             c.setGravity(Gravity.CENTER);
             c.setPadding(dp(14), 0, dp(14), 0);
+            c.setMinWidth(dp(64));
             c.setBackground(round(sortMode == i ? CORAL : Color.WHITE, 18));
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 sortMode = idx;
@@ -1139,7 +1153,6 @@ abstract class UiWidgets extends UiBase {
             } });
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, dp(36));
             p.rightMargin = dp(8);
-            c.setMinWidth(dp(64));
             sortRow.addView(c, p);
             sortChips.add(c);
         }
@@ -1210,20 +1223,15 @@ abstract class UiWidgets extends UiBase {
         body.addView(seats, lp(14));
 
         android.widget.ScrollView sc = new android.widget.ScrollView(this);
-        sc.setFillViewport(false);
-        sc.addView(body);
-        // Cap the scroller at the height the content needs, and never more than most of the screen,
-        // so the footer keeps its full height whatever the content does.
-        int wpx = getResources().getDisplayMetrics().widthPixels - dp(40);
-        body.measure(View.MeasureSpec.makeMeasureSpec(wpx, View.MeasureSpec.AT_MOST),
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-        int maxBody = (int) (getResources().getDisplayMetrics().heightPixels * 0.58f);
-        root.addView(sc, new LinearLayout.LayoutParams(-1, Math.min(body.getMeasuredHeight(), maxBody)));
+        sc.setFillViewport(true);
+        sc.setClipToPadding(false);
+        sc.addView(body, new android.widget.FrameLayout.LayoutParams(-1, -2));
+        root.addView(sc, new LinearLayout.LayoutParams(-1, scH));
 
         LinearLayout footer = new LinearLayout(this);
         footer.setGravity(Gravity.CENTER_VERTICAL);
         TextView clear = tv(T("clear_all"), 14, NAVY, true);
-        clear.setPadding(0, dp(12), dp(12), dp(12));
+        clear.setPadding(0, 0, dp(12), 0);
         clear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             clearAllFilters();
             if (homeListBox != null) fillHome(homeListBox);
@@ -1232,11 +1240,12 @@ abstract class UiWidgets extends UiBase {
         footer.addView(clear);
         show.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { render(); } });
         footer.addView(show, new LinearLayout.LayoutParams(0, dp(52), 1f));
-        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, footH);
         flp.topMargin = dp(10);
-        flp.rightMargin = dp(16);
         flp.bottomMargin = dp(16);
         root.addView(footer, flp);
+
+        root.setLayoutParams(new LinearLayout.LayoutParams(-1, sheetH));
 
         final Dialog dlg = sheet(root);
         refresh.run();
