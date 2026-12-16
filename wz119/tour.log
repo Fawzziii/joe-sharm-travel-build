@@ -1,0 +1,90 @@
+Performing Streamed Install
+Success
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+##### STAGE 0: version check #####
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.59
+ VERSIONCODE OK 61
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### CLEANUP + EN detail / move / cancel sheets on B3YWD6 #####
+ edit #1 at [540 424]
+shot 159-admin-en-search
+saved xml 159-admin-en-search
+ md5-ok 159-admin-en-search
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ TAP 'B3YWD6' at [540 424]
+shot 159-admin-en-booking-detail
+saved xml 159-admin-en-booking-detail
+ md5-ok 159-admin-en-booking-detail
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Home | Manage | Bookings | Profile
+shot 159-admin-en-booking-detail-2
+saved xml 159-admin-en-booking-detail-2
+ md5-ok 159-admin-en-booking-detail-2
+ ON SCREEN: All bookings | B3YWD6 too | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ TAP 'Move to another date' at []
+ TAP 'Move to another date' at []
+shot 159-admin-en-move
+saved xml 159-admin-en-move
+ md5-ok 159-admin-en-move
+ ON SCREEN: All bookings | B3YWD6 too by | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ TAP 'Cancel booking' at []
+ TAP 'Cancel booking' at []
+shot 159-admin-en-cancel-confirm
+saved xml 159-admin-en-cancel-confirm
+ md5-ok 159-admin-en-cancel-confirm
+ ON SCREEN: All bookings | B3YWD6 too by | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+MISS text among: Yes, cancel Yes cancel
+ TAP 'Other' at []
+ CHIP at [215 563]
+shot 159-admin-en-cancel-reason-2
+saved xml 159-admin-en-cancel-reason-2
+ md5-ok 159-admin-en-cancel-reason-2
+ ON SCREEN: All bookings | B3YWD6 too by | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ bottom CTA at [540 827]
+shot 159-admin-en-cancelled
+saved xml 159-admin-en-cancelled
+ md5-ok 159-admin-en-cancelled
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+##### verify the cancel survived a restart #####
+ edit #1 at [540 424]
+ TAP 'B3YWD6' at [540 424]
+shot 159-admin-en-cancelled-verified
+saved xml 159-admin-en-cancelled-verified
+ md5-ok 159-admin-en-cancelled-verified
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Home | Manage | Bookings | Profile
+ CLEANUP: B3YWD6 cancel attempted - see the two cancelled shots
+no crash
+--- 1.59 cleanup done ---
+total 9032
+-rw-r--r-- 1 runner runner  168353 Dec 16 20:45 159-admin-en-booking-detail-2.png
+-rw-r--r-- 1 runner runner   12896 Dec 16 20:45 159-admin-en-booking-detail-2.xml
+-rw-r--r-- 1 runner runner  195607 Dec 16 20:45 159-admin-en-booking-detail.png
+-rw-r--r-- 1 runner runner   15322 Dec 16 20:45 159-admin-en-booking-detail.xml
+-rw-r--r-- 1 runner runner   97659 Dec 16 20:46 159-admin-en-cancel-confirm.png
+-rw-r--r-- 1 runner runner   12899 Dec 16 20:46 159-admin-en-cancel-confirm.xml
+-rw-r--r-- 1 runner runner   99638 Dec 16 20:46 159-admin-en-cancel-reason-2.png
+-rw-r--r-- 1 runner runner   12899 Dec 16 20:46 159-admin-en-cancel-reason-2.xml
+-rw-r--r-- 1 runner runner  194974 Dec 16 20:48 159-admin-en-cancelled-verified.png
+-rw-r--r-- 1 runner runner   15322 Dec 16 20:48 159-admin-en-cancelled-verified.xml
+-rw-r--r-- 1 runner runner  130794 Dec 16 20:47 159-admin-en-cancelled.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 20:47 159-admin-en-cancelled.xml
+-rw-r--r-- 1 runner runner  170055 Dec 16 20:46 159-admin-en-move.png
+-rw-r--r-- 1 runner runner   12899 Dec 16 20:46 159-admin-en-move.xml
+-rw-r--r-- 1 runner runner  174615 Dec 16 20:45 159-admin-en-search.png
+-rw-r--r-- 1 runner runner   19723 Dec 16 20:45 159-admin-en-search.xml
+-rw-r--r-- 1 runner runner 7872592 Dec 16 20:48 lc.txt
