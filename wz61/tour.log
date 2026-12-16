@@ -1,0 +1,107 @@
+Performing Streamed Install
+Success
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+##### STAGE 0: version check #####
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.45
+ VERSIONCODE OK 47
+ SCREEN H=2400
+ NAVCUT=2140
+##### AR fresh start #####
+ == R1-welcome-ar
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | EN | RU | IT | AR | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml R1-welcome-ar
+shot R1-welcome-ar
+ tapx 'تسجيل الدخول' at [438 1959]
+ == R2-signin-ar
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+saved xml R2-signin-ar
+shot R2-signin-ar
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+ AR SIGNIN FIELDS: 2
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+ == R3-signin-filled-ar
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | qa16dec@gmail.com | إظهار | •••••••••••••••••••• | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+saved xml R3-signin-filled-ar
+shot R3-signin-filled-ar
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | qa16dec@gmail.com | إظهار | •••••••••••••••••••• | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+ tapx 'تسجيل الدخول' at [540 1404]
+ == R4-after-signin-ar
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+saved xml R4-after-signin-ar
+shot R4-after-signin-ar
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+ == R5-home-ar
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦61 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | شوف الكل | رحلات أخرى | سوبر سفاري | نصف يوم  ·  فاضل 19 مقعدًا | جديد | ⁦66 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦44 دولار⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml R5-home-ar
+shot R5-home-ar
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦61 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | شوف الكل | رحلات أخرى | سوبر سفاري | نصف يوم  ·  فاضل 19 مقعدًا | جديد | ⁦66 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦44 دولار⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | حسابي | حجوزاتي | استكشف | الرئيسية
+##### AR bookings tab #####
+tap 'حجوزاتي' at [409 2267]
+ == R6-bookings-ar
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | XGC4GH | ⁨Test DesignReview⁩  ·  ⁧⁦1⁩ مقعد⁩ | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 04:07 | محجوز | ⁦55 دولار⁩ | إجمالي الحجز | ⁦0 دولار⁩ | المدفوع | الباقي | اعرض الـQR | إلغاء الحجز | احجز تاني | تغيير عدد الأشخاص | حسابي | استكشف | الرئيسية
+saved xml R6-bookings-ar
+shot R6-bookings-ar
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | XGC4GH | ⁨Test DesignReview⁩  ·  ⁧⁦1⁩ مقعد⁩ | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 04:07 | محجوز | ⁦55 دولار⁩ | إجمالي الحجز | ⁦0 دولار⁩ | المدفوع | الباقي | اعرض الـQR | إلغاء الحجز | احجز تاني | تغيير عدد الأشخاص | حسابي | استكشف | الرئيسية
+##### AR re-book form #####
+ AR booking card at [540 1632]
+ == R7-rebook-form-ar
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | أكد الحجز | ⁦55 دولار⁩ | إجمالي الحجز
+saved xml R7-rebook-form-ar
+shot R7-rebook-form-ar
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | أكد الحجز | ⁦55 دولار⁩ | إجمالي الحجز
+ AR_REBOOK_BOTTOMBAR: أكد الحجز @y2118-2260 x42-515 || ⁦55 دولار⁩ @y2087-2220 x515-1038 || إجمالي الحجز @y2220-2292 x515-1038
+no crash
+--- AR signed-in done ---
+total 8832
+-rw-r--r-- 1 runner runner  115766 Dec 16 08:57 R1-welcome-ar.png
+-rw-r--r-- 1 runner runner    9282 Dec 16 08:57 R1-welcome-ar.xml
+-rw-r--r-- 1 runner runner  113902 Dec 16 08:57 R2-signin-ar.png
+-rw-r--r-- 1 runner runner   10947 Dec 16 08:57 R2-signin-ar.xml
+-rw-r--r-- 1 runner runner  116488 Dec 16 08:57 R3-signin-filled-ar.png
+-rw-r--r-- 1 runner runner   10992 Dec 16 08:57 R3-signin-filled-ar.xml
+-rw-r--r-- 1 runner runner  339232 Dec 16 08:58 R4-after-signin-ar.png
+-rw-r--r-- 1 runner runner    8257 Dec 16 08:58 R4-after-signin-ar.xml
+-rw-r--r-- 1 runner runner  902865 Dec 16 08:58 R5-home-ar.png
+-rw-r--r-- 1 runner runner   30280 Dec 16 08:58 R5-home-ar.xml
+-rw-r--r-- 1 runner runner  178358 Dec 16 08:59 R6-bookings-ar.png
+-rw-r--r-- 1 runner runner   16225 Dec 16 08:59 R6-bookings-ar.xml
+-rw-r--r-- 1 runner runner  195830 Dec 16 08:59 R7-rebook-form-ar.png
+-rw-r--r-- 1 runner runner   16436 Dec 16 08:59 R7-rebook-form-ar.xml
+-rw-r--r-- 1 runner runner 6947901 Dec 16 08:59 lc.txt
