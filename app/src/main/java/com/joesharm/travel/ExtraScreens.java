@@ -75,6 +75,7 @@ abstract class ExtraScreens extends TouristScreens {
             bk.setGravity(Gravity.CENTER);
             bk.setContentDescription(T("back"));
             tap(bk, new Runnable() { public void run() { go("home"); } });
+            top.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
             top.addView(bk, new LinearLayout.LayoutParams(dp(44), dp(44)));
             TextView bkLabel = tv(t.title(li), 20, NAVY, true);
             bkLabel.setSingleLine(true);
@@ -414,6 +415,7 @@ abstract class ExtraScreens extends TouristScreens {
         bk.setGravity(Gravity.CENTER);
         bk.setContentDescription(T("back"));
         tap(bk, new Runnable() { public void run() { screen = "trip"; render(); } });
+        top.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         top.addView(bk, new LinearLayout.LayoutParams(dp(44), dp(44)));
         // A12-05: one page title in the header, the trip name under it, nothing repeated.
         TextView pageTitle = tv(L4("Book your trip", "\u0411\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435", "Prenota il viaggio", "\u0627\u062d\u062c\u0632 \u0631\u062d\u0644\u062a\u0643"), 20, NAVY, true);

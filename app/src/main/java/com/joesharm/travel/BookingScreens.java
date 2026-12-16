@@ -766,11 +766,11 @@ abstract class BookingScreens extends ExtraScreens {
         dEn.setSingleLine(false);
         dEn.setMinLines(3);
         dEn.setText(oldDesc);
-        final EditText incEn = field("Included in the price, one per line", false);
+        final EditText incEn = field(L4("Included in the price, one per line", "\u0412 \u0446\u0435\u043d\u0443, \u043f\u043e \u0441\u0442\u0440\u043e\u043a\u0435", "Incluso nel prezzo, una per riga", "\u062f\u0627\u062e\u0644 \u0627\u0644\u0633\u0639\u0631\u060c \u0633\u0637\u0631 \u0644\u0643\u0644 \u0628\u0646\u062f"), false);
         incEn.setSingleLine(false);
         incEn.setMinLines(3);
         if (editing != null) incEn.setText(editing.incEn);
-        final EditText exEn = field("Paid extra in cash, one per line", false);
+        final EditText exEn = field(L4("Paid extra in cash, one per line", "\u0414\u043e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438, \u043f\u043e \u0441\u0442\u0440\u043e\u043a\u0435", "Da pagare in contanti, una per riga", "\u0645\u062f\u0641\u0648\u0639 \u0632\u064a\u0627\u062f\u0629 \u0643\u0627\u0634\u060c \u0633\u0637\u0631 \u0644\u0643\u0644 \u0628\u0646\u062f"), false);
         exEn.setSingleLine(false);
         exEn.setMinLines(3);
         if (editing != null) exEn.setText(editing.exEn);

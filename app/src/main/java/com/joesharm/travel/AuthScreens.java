@@ -664,8 +664,9 @@ abstract class AuthScreens extends UiHelpers {
         if (!staff) {
             if (tab == 0) {
                 homeGreeting(b);
-                homeSearch(b);
+                // X-08: above the search row, so it never cuts the filter chips from the results.
                 if (isGuest()) b.addView(guestLine(), lp(6));
+                homeSearch(b);
                 homeListSection(b);
             } else if (tab == 1) {
                 exploreScreen(b);

@@ -624,21 +624,46 @@ abstract class TouristScreens extends AuthScreens {
     View tripCard(final Store.Trip t) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        FrameLayout ph = photo(t.photos().get(0), 230, 24, false);
+        // A19-01: one card shape in the app - white, 20dp corners, a 1dp edge and a 2dp lift.
+        GradientDrawable tbg = new GradientDrawable();
+        tbg.setColor(Color.WHITE);
+        tbg.setCornerRadius(dp(20));
+        tbg.setStroke(dp(1), 0xFFEDE6D6);
+        c.setBackground(tbg);
+        c.setElevation(dp(2));
+        c.setClipToOutline(true);
+        FrameLayout ph = photo(t.photos().get(0), 200, 20, true);
         scrim(ph, 88, true);
-        scrim(ph, 88, false);
-        TextView priceChip = badge(cardMoney(t.price), CORAL, NAVY);
+        // A19-02: the price is a white chip with navy text; the seats chip speaks only when few are left.
+        TextView priceChip = tv(cardMoney(t.price), 13, NAVY, true);
+        priceChip.setGravity(Gravity.CENTER);
+        priceChip.setPadding(dp(10), dp(5), dp(10), dp(5));
+        GradientDrawable pbg = new GradientDrawable();
+        pbg.setColor(Color.WHITE);
+        pbg.setCornerRadius(dp(10));
+        priceChip.setBackground(pbg);
         FrameLayout.LayoutParams pc = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
         pc.topMargin = dp(12); pc.rightMargin = dp(12); pc.leftMargin = dp(12);
         ph.addView(priceChip, pc);
         List<Store.Departure> cardDeps = store.departures(t.id);
-        Store.Departure firstDep = cardDeps.isEmpty() ? null : cardDeps.get(0);
+        // A19-03: the admin sees the next departure that has not gone yet, never a stale date.
+        String nowIso = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date());
+        Store.Departure firstDep = null;
+        for (Store.Departure d : cardDeps) {
+            if (d.start != null && d.start.compareTo(nowIso) >= 0 && (firstDep == null || d.start.compareTo(firstDep.start) < 0)) firstDep = d;
+        }
         int depLeft = firstDep == null ? 0 : firstDep.seatsLeft;
-        TextView seatsChip = chip(depLeft > 0
-                ? depLeft + " " + T("seats_left") : T("no_seats"),
-                depLeft > 0 ? 0xE6C8A24A : 0xE6C0392B, depLeft > 0 ? NAVY : Color.WHITE, 12);
+        TextView seatsChip = tv(depLeft > 0 && depLeft <= 5 ? seatsLeftPhrase(depLeft) : "",
+                12, 0xFF157347, true);
+        seatsChip.setGravity(Gravity.CENTER);
+        seatsChip.setPadding(dp(8), dp(4), dp(8), dp(4));
+        GradientDrawable sbg = new GradientDrawable();
+        sbg.setColor(0xFFE8F3EC);
+        sbg.setCornerRadius(dp(8));
+        seatsChip.setBackground(sbg);
+        seatsChip.setVisibility(depLeft > 0 && depLeft <= 5 ? View.VISIBLE : View.GONE);
         FrameLayout.LayoutParams sc = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
@@ -647,13 +672,19 @@ abstract class TouristScreens extends AuthScreens {
         c.addView(ph);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(4), dp(10), dp(4), dp(6));
-        body.addView(tv(t.title(li), 20, INK, true));
+        body.setPadding(dp(16), dp(12), dp(16), dp(14));
+        TextView cname = tv(t.title(li), 15, INK, true);
+        cname.setMaxLines(2);
+        cname.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        body.addView(cname);
         LinearLayout meta = new LinearLayout(this);
         meta.setGravity(Gravity.CENTER_VERTICAL);
         String rt = store.reviewCount(t.id) > 0
                 ? String.format(java.util.Locale.US, "\u2605 %.1f (%d)  \u00b7  ", store.avgRating(t.id), store.reviewCount(t.id)) : "";
-        meta.addView(tv(rt + Dates.fmt(firstDep == null ? t.date : firstDep.start, LN[li]) + "  \u00b7  " + T(t.durKey), 12, MUTED, false));
+        String when = firstDep == null
+                ? L4("No upcoming departures", "\u041d\u0435\u0442 \u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u0434\u0430\u0442", "Nessuna data in arrivo", "\u0645\u0641\u064a\u0634 \u0645\u0648\u0627\u0639\u064a\u062f \u062c\u0627\u064a\u0629")
+                : Dates.fmt(firstDep.start, LN[li]) + "  \u00b7  " + T(t.durKey);
+        meta.addView(tv(rt + when, 13, firstDep == null ? 0xFF4A5560 : MUTED, false));
         body.addView(meta, lp(4));
         c.addView(body);
         tap(c, new Runnable() {
@@ -848,9 +879,12 @@ abstract class TouristScreens extends AuthScreens {
             badge.setBackground(round(0xFFC8A24A, 9));
             // Fully inside the button's bounds: a translation draws outside the parent and the next
             // ancestor up clips it, which is what turned the circle into a half circle on the phone.
+            // A5-01: the badge sits on the button's corner (18dp, 11sp bold), clear of the icon.
             android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18), Gravity.TOP | Gravity.RIGHT);
-            bl.topMargin = dp(1);
-            bl.rightMargin = dp(1);
+            bl.topMargin = dp(-6);
+            bl.rightMargin = dp(-6);
+            wrap.setClipChildren(false);
+            wrap.setClipToPadding(false);
             wrap.addView(badge, bl);
         }
         wrap.setOnClickListener(v -> filtersSheet());

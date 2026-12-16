@@ -554,11 +554,32 @@ abstract class UiBase extends Activity {
 
 
 
+    /** X-06: the Arabic noun follows its own rule - 1 seat, 2 seats, 3-10 seats, 11+ seat. */
     String seatsWord(int n) {
         if (li == 1) return n == 1 ? "\u043c\u0435\u0441\u0442\u043e" : "\u043c\u0435\u0441\u0442";
         if (li == 2) return n == 1 ? "posto" : "posti";
-        if (li == 3) return n == 1 ? "\u0645\u0642\u0639\u062f" : "\u0645\u0642\u0627\u0639\u062f";
+        if (li == 3) {
+            if (n == 1) return "\u0645\u0642\u0639\u062f";
+            if (n == 2) return "\u0645\u0642\u0639\u062f\u0627\u0646";
+            if (n <= 10) return "\u0645\u0642\u0627\u0639\u062f";
+            return "\u0645\u0642\u0639\u062f\u064b\u0627";
+        }
         return n == 1 ? "seat" : "seats";
+    }
+
+
+    /** "7 seats left" in the reader's language, with the Arabic plural the count actually needs. */
+    String seatsLeftPhrase(int n) {
+        if (li == 3) {
+            if (n <= 0) return "\u0645\u0641\u064a\u0634 \u0645\u0642\u0627\u0639\u062f \u0641\u0627\u0636\u0644\u0629";
+            if (n == 1) return "\u0641\u0627\u0636\u0644 \u0645\u0642\u0639\u062f \u0648\u0627\u062d\u062f";
+            if (n == 2) return "\u0641\u0627\u0636\u0644 \u0645\u0642\u0639\u062f\u0627\u0646";
+            if (n <= 10) return "\u0641\u0627\u0636\u0644 " + n + " \u0645\u0642\u0627\u0639\u062f";
+            return "\u0641\u0627\u0636\u0644 " + n + " \u0645\u0642\u0639\u062f\u064b\u0627";
+        }
+        if (li == 1 && n % 10 == 1 && n % 100 != 11) return "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c " + n + " \u043c\u0435\u0441\u0442\u043e";
+        if (li == 2 && n == 1) return "1 posto rimasto";
+        return String.format(java.util.Locale.US, T("seats_left_n"), n);
     }
 
 
@@ -567,7 +588,12 @@ abstract class UiBase extends Activity {
     String peopleWord(int n) {
         if (li == 1) return "\u0447\u0435\u043b.";
         if (li == 2) return n == 1 ? "persona" : "persone";
-        if (li == 3) return n == 1 ? "\u0634\u062e\u0635" : "\u0623\u0634\u062e\u0627\u0635";
+        if (li == 3) {
+            if (n == 1) return "\u0634\u062e\u0635";
+            if (n == 2) return "\u0634\u062e\u0635\u0627\u0646";
+            if (n <= 10) return "\u0623\u0634\u062e\u0627\u0635";
+            return "\u0634\u062e\u0635\u064b\u0627";
+        }
         return n == 1 ? "person" : "people";
     }
 
@@ -813,9 +839,13 @@ abstract class UiBase extends Activity {
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
-        // DS-5: line height is 1.4 of the type size (15sp -> 21dp). The 1.45 multiplier measured
-        // 1.8-2.2x on the phone and inflated every card and paragraph in the app.
-        t.setLineSpacing(0, 1.2f);
+        // A2-01: the line box is 1.4x the type size, computed from the font's real metrics. A
+        // multiplier cannot do this: this font's own line box is already ~1.9x, so 15sp came out at
+        // 34dp instead of 21dp and every paragraph in the app read as double spaced.
+        int want = Math.round(t.getPaint().getTextSize() * 1.4f);
+        android.graphics.Paint.FontMetricsInt fm = t.getPaint().getFontMetricsInt();
+        int natural = fm.descent - fm.ascent;
+        t.setLineSpacing(Math.max(0, want - natural), 1f);
         return t;
     }
 
@@ -853,6 +883,21 @@ abstract class UiBase extends Activity {
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
+        // R-02: no filled green button anywhere. A green request becomes an outline press with navy
+        // text, which is the only green the palette allows.
+        boolean greenish = bg == 0xFF25D366 || bg == 0xFF157347 || bg == 0xFF128C7E || bg == 0xFF0F9D58;
+        if (greenish) {
+            b.setTextColor(NAVY);
+            GradientDrawable og = new GradientDrawable();
+            og.setColor(Color.WHITE);
+            og.setCornerRadius(dp(16));
+            og.setStroke(dp(1), 0xFFEDE6D6);
+            b.setBackground(og);
+            b.setElevation(0);
+            b.setMinHeight(dp(48));
+            b.setPadding(dp(18), dp(12), dp(18), dp(12));
+            return b;
+        }
         b.setTextColor(bg == 0xFFC8A24A ? NAVY : Color.WHITE);
         b.setTextSize(15);
         b.setTypeface(fontB());
@@ -1428,7 +1473,8 @@ abstract class UiBase extends Activity {
             GradientDrawable cg = new GradientDrawable();
             cg.setColor(idx == li ? 0xFFC8A24A : Color.WHITE);
             cg.setCornerRadius(dp(18));
-            cg.setStroke(dp(1), 0xFFEDE6D6);
+            // A1-02: the chosen language is marked by its edge, not only by its colour.
+            cg.setStroke(dp(idx == li ? 2 : 1), idx == li ? 0xFF8A6A1F : 0xFFEDE6D6);
             c.setBackground(cg);
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 li = idx;
@@ -1447,7 +1493,9 @@ abstract class UiBase extends Activity {
         s.addView(up, new LinearLayout.LayoutParams(-1, dp(56)));
         Button g = btn(T("auth_google"), 0xFFFFFFFF);
         g.setTextColor(NAVY);
-        g.setBackground(glass(0xFFFFFFFF, dp(18), 0xFFD9CFB8));
+        // A1-04: the Google press is secondary: white, 1dp #EDE6D6 edge, 56dp. The official 18dp
+        // G mark is a follow-up item; the button ships with its text until the vector arrives.
+        g.setBackground(glass(0xFFFFFFFF, dp(16), 0xFFEDE6D6));
         g.setOnClickListener(v -> startGoogle());
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, dp(56));
         glp.topMargin = dp(12);
@@ -1462,12 +1510,19 @@ abstract class UiBase extends Activity {
         row.setPadding(0, dp(4), 0, dp(0));
         c.setOnClickListener(v -> { authMode = "signin"; render(); });
         s.addView(row, lp(6));
-        TextView guest = linkText(T("auth_guest"), NAVY);
-        guest.setTextSize(snapSize(15));
-        guest.setTypeface(fontB());
+        // A1-01: Continue as guest is a real outline press, not a floating line of text.
+        TextView guest = tv(T("auth_guest"), 15, NAVY, true);
         guest.setGravity(Gravity.CENTER);
+        GradientDrawable gg = new GradientDrawable();
+        gg.setColor(Color.WHITE);
+        gg.setCornerRadius(dp(16));
+        gg.setStroke(dp(1), 0xFFEDE6D6);
+        guest.setBackground(gg);
+        guest.setPadding(dp(24), 0, dp(24), 0);
         guest.setOnClickListener(v -> enterGuest());
-        s.addView(guest, lp(16));
+        LinearLayout.LayoutParams guestLp = new LinearLayout.LayoutParams(-1, dp(48));
+        guestLp.topMargin = dp(12);
+        s.addView(guest, guestLp);
     }
 
 
@@ -1525,12 +1580,35 @@ abstract class UiBase extends Activity {
 
 
     View guestCard() {
-        LinearLayout c = (LinearLayout) card(16);
-        c.addView(tv(T("guest_card_t"), 15, NAVY, true));
-        c.addView(tv(T("guest_card_s"), 12, MUTED, false), lp(4));
+        // A15-01: a centred empty state - a 96dp ring with a ticket, a title, two lines and two actions.
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        c.setPadding(dp(8), dp(72), dp(8), dp(24));
+        android.widget.FrameLayout ring = new android.widget.FrameLayout(this);
+        GradientDrawable rg = new GradientDrawable();
+        rg.setShape(GradientDrawable.OVAL);
+        rg.setColor(Color.WHITE);
+        rg.setStroke(dp(1), 0xFFEDE6D6);
+        ring.setBackground(rg);
+        ImageView ic = new ImageView(this);
+        ic.setImageResource(R.drawable.ic_ticket);
+        ic.setColorFilter(NAVY);
+        ring.addView(ic, new android.widget.FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER));
+        c.addView(ring, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        TextView ttl = tv(T("guest_card_t"), 20, NAVY, true);
+        ttl.setGravity(Gravity.CENTER);
+        c.addView(ttl, lp(20));
+        TextView sub = tv(T("guest_card_s"), 13, 0xFF4A5560, false);
+        sub.setGravity(Gravity.CENTER);
+        c.addView(sub, lp(8));
         Button b = btn(T("auth_signin"), CORAL);
         b.setOnClickListener(v -> promptSignIn());
-        c.addView(b, lp(10));
+        c.addView(b, new LinearLayout.LayoutParams(-1, dp(48)));
+        TextView keep = tv(L4("Keep browsing", "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u043f\u043e\u0438\u0441\u043a", "Continua a cercare", "\u0643\u0645\u0651\u0644 \u062a\u0635\u0641\u0651\u062d"), 15, NAVY, true);
+        keep.setGravity(Gravity.CENTER);
+        keep.setOnClickListener(v -> { tab = 0; render(); });
+        c.addView(keep, new LinearLayout.LayoutParams(-1, dp(44)));
         return c;
     }
 

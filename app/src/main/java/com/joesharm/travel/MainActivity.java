@@ -310,7 +310,8 @@ public class MainActivity extends BookingScreens {
             navUser.role = uiRole();
         }
         // A9-04: the trip page has one primary action; the pinned bar takes the nav bar's place.
-        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip()) {
+        // A12-01: booking is a focused step, so the bottom nav is off the trip and booking screens.
+        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip() && !customerBook()) {
             root.addView(bottomNav(navUser), new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
