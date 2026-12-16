@@ -1,0 +1,162 @@
+Performing Streamed Install
+Success
+    versionCode=59 minSdk=24 targetSdk=36
+    versionName=1.57
+##### STAGE 0: version check #####
+    versionCode=59 minSdk=24 targetSdk=36
+    versionName=1.57
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.57
+ VERSIONCODE OK 59
+ SCREEN H=2400
+ NAVCUT=2140
+##### tourist sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == T0-home-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml T0-home-en
+shot T0-home-en
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### A: switch to Arabic #####
+ TAP 'Account' at [933 2267]
+ == T1-account-en
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+saved xml T1-account-en
+shot T1-account-en
+ TXT: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ == T2-after-ar
+ ON SCREEN: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml T2-after-ar
+shot T2-after-ar
+ TXT: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | حسابي | حجوزاتي | استكشف | الرئيسية
+ == T3-home-ar
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml T3-home-ar
+shot T3-home-ar
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | حسابي | حجوزاتي | استكشف | الرئيسية
+ NODES: أهلا بيك@[408,212] | Test DesignReview@[408,308] | ♡@[843,270] | T@[980,270] | دور على رحلة أو جزيرة@[450,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[461,1160] | شوف الكل@[959,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[281,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[281,1699] | ⁦61 دولار⁩@[182,1787] | جديد@[333,1787] | الغواصة@[696,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[696,1699] | ⁦33 دولار⁩@[597,1787] | جديد@[748,1787] | مغامرة قارب السرعة@[655,2024] | نصف يوم  ·  فاضل 20 مقعدًا@[590,2106] | جديد@[941,2110] | حسابي@[147,2267] | حجوزاتي@[409,2267] | استكشف@[671,2267] | الرئيسية@[933,2267]
+ DESC: المفضلة@[785,212,116x116] | الفلاتر@[912,364,126x126]
+##### B: A16 my bookings AR #####
+ TAP 'حجوزاتي' at [409 2267]
+ == T4-A16-bookings-ar
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | حسابي | استكشف | الرئيسية
+saved xml T4-A16-bookings-ar
+shot T4-A16-bookings-ar
+ TXT: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | حسابي | استكشف | الرئيسية
+ NODES: حجوزاتي@[540,263] | رحلة مركب لجزيرة تيران@[465,435] | محجوز@[941,435] | YAS2CR@[540,523] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,606] | الجمعة، 25 ديسمبر@[540,680] | 8:30 ص@[540,751] | مكان الاستلام: Sunrise Hotel, Naama @[540,825] | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص@[540,899] | الإجمالي@[473,994] | ⁦55 دولار⁩@[939,994] | اعرض الـQR@[540,1107] | احجز تاني@[307,1261] | إلغاء الحجز@[773,1261] | رحلة مركب لجزيرة تيران@[465,1466] | محجوز@[941,1466] | UGHTCT@[540,1554] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,1637] | الخميس، 17 ديسمبر@[540,1711] | 8:30 ص@[540,1782] | مكان الاستلام: Sunrise Hotel, Naama @[540,1856] | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص@[540,1930] | الإجمالي@[473,2025] | ⁦55 دولار⁩@[939,2025] | اعرض الـQR@[540,2101] | حسابي@[147,2267] | حجوزاتي@[409,2267] | استكشف@[671,2267] | الرئيسية@[933,2267]
+ DESC: 
+ == T5-A16-bookings-ar-2
+ ON SCREEN: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml T5-A16-bookings-ar-2
+shot T5-A16-bookings-ar-2
+ TXT: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+##### C: A17 booking detail AR #####
+ TAP 'اعرض الـQR' at [540 496]
+ == T6-A17-detail-ar
+ ON SCREEN: التذكرة | YAS2CR | Tiran Island boat trip  ·  الجمعة، 25 ديسمبر · 8:30 ص | إغلاق
+saved xml T6-A17-detail-ar
+shot T6-A17-detail-ar
+ TXT: التذكرة | YAS2CR | Tiran Island boat trip  ·  الجمعة، 25 ديسمبر · 8:30 ص | إغلاق
+ NODES: التذكرة@[540,1070] | YAS2CR@[540,1926] | Tiran Island boat trip  ·  الجمعة، 2@[540,2040] | إغلاق@[540,2209]
+ DESC: 
+ == T7-A17-actions-ar
+ ON SCREEN: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml T7-A17-actions-ar
+shot T7-A17-actions-ar
+ TXT: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+ NODES: 8:30 ص@[540,150] | مكان الاستلام: Sunrise Hotel, Naama @[540,214] | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص@[540,288] | الإجمالي@[473,383] | ⁦55 دولار⁩@[939,383] | اعرض الـQR@[540,496] | احجز تاني@[307,650] | إلغاء الحجز@[773,650] | رحلة مركب لجزيرة تيران@[465,855] | محجوز@[941,855] | UGHTCT@[540,943] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,1026] | الخميس، 17 ديسمبر@[540,1100] | 8:30 ص@[540,1171] | مكان الاستلام: Sunrise Hotel, Naama @[540,1245] | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص@[540,1319] | الإجمالي@[473,1414] | ⁦55 دولار⁩@[939,1414] | اعرض الـQR@[540,1527] | احجز تاني@[307,1681] | إلغاء الحجز@[773,1681] | رحلة مركب لجزيرة تيران@[465,1886] | محجوز@[941,1886] | D3SZKM@[540,1974] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,2057] | الخميس، 17 ديسمبر@[540,2117] | حسابي@[147,2267] | حجوزاتي@[409,2267] | استكشف@[671,2267] | الرئيسية@[933,2267]
+ DESC: 
+##### D: A18 cancel sheet AR - keep booking #####
+ TAP 'إلغاء الحجز' at [773 650]
+ == T8-A18-sheet-ar
+ ON SCREEN: تلغي الحجز ده؟ | Test DesignReview  ·  YAS2CR | Tiran Island boat trip | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+saved xml T8-A18-sheet-ar
+shot T8-A18-sheet-ar
+ TXT: تلغي الحجز ده؟ | Test DesignReview  ·  YAS2CR | Tiran Island boat trip | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ NODES: تلغي الحجز ده؟@[539,876] | Test DesignReview  ·  YAS2CR@[539,1020] | Tiran Island boat trip@[539,1097] | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص و@[539,1174] | مفيش دفع مسجّل@[539,1304] | خلّي الحجز@[539,1458] | أيوه، الغي@[539,1591]
+ DESC: 
+ TAP 'خلّي الحجز' at [539 1458]
+ == T9-after-keep-ar
+ ON SCREEN: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml T9-after-keep-ar
+shot T9-after-keep-ar
+ TXT: 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | حسابي | حجوزاتي | استكشف | الرئيسية
+##### E: A12 trip page AR #####
+ TAP 'الرحلات' at []
+ TAP 'Explore' at []
+ TAP 'استكشف' at []
+ == T10-trips-ar
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml T10-trips-ar
+shot T10-trips-ar
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ NODES: Wed, Dec 16@[561,323] | Gmail@[414,1615] | Photos@[666,1615] | YouTube@[918,1615] | Phone@[162,1970] | Messages@[414,1970] | Chrome@[666,1970] | Joe Sharm Travel@[918,1970]
+ TAP 'Tiran Island boat trip' at []
+##### F: A14f booking confirmed AR (QA booking) #####
+ TAP 'الرحلات' at []
+ TAP 'Explore' at []
+ TAP 'استكشف' at []
+ TAP 'Tiran Island boat trip' at []
+ departure at []
+ TAP 'احجز' at []
+ TAP 'تأكيد' at []
+ bottom CTA at [414 1615]
+ == T14-confirm-ar
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml T14-confirm-ar
+shot T14-confirm-ar
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ NODES: New in Gmail@[539,1642] | All the features you love with a fre@[540,1755] | GOT IT@[540,2263]
+ TAP 'تأكيد' at []
+ TAP 'أكد' at []
+ MISS bottom CTA
+shot T15-toast-ar
+ == T16-A14f-confirmed-ar
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml T16-A14f-confirmed-ar
+shot T16-A14f-confirmed-ar
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ NODES: New in Gmail@[539,1642] | All the features you love with a fre@[540,1755] | GOT IT@[540,2263]
+ DESC: 
+ BOOKED CODE: 
+no crash
+--- 1.57 AR tourist pass done ---
+total 13900
+-rw-r--r-- 1 runner runner  723015 Dec 16 18:15 T0-home-en.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 18:15 T0-home-en.xml
+-rw-r--r-- 1 runner runner  172706 Dec 16 18:15 T1-account-en.png
+-rw-r--r-- 1 runner runner   18310 Dec 16 18:15 T1-account-en.xml
+-rw-r--r-- 1 runner runner 1393931 Dec 16 18:18 T10-trips-ar.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 18:18 T10-trips-ar.xml
+-rw-r--r-- 1 runner runner   54395 Dec 16 18:18 T14-confirm-ar.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 18:18 T14-confirm-ar.xml
+-rw-r--r-- 1 runner runner   54395 Dec 16 18:18 T15-toast-ar.png
+-rw-r--r-- 1 runner runner   54395 Dec 16 18:19 T16-A14f-confirmed-ar.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 18:19 T16-A14f-confirmed-ar.xml
+-rw-r--r-- 1 runner runner  176821 Dec 16 18:15 T2-after-ar.png
+-rw-r--r-- 1 runner runner   18443 Dec 16 18:15 T2-after-ar.xml
+-rw-r--r-- 1 runner runner  742940 Dec 16 18:16 T3-home-ar.png
+-rw-r--r-- 1 runner runner   30279 Dec 16 18:16 T3-home-ar.xml
+-rw-r--r-- 1 runner runner  214078 Dec 16 18:16 T4-A16-bookings-ar.png
+-rw-r--r-- 1 runner runner   18714 Dec 16 18:16 T4-A16-bookings-ar.xml
+-rw-r--r-- 1 runner runner  221840 Dec 16 18:16 T5-A16-bookings-ar-2.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:16 T5-A16-bookings-ar-2.xml
+-rw-r--r-- 1 runner runner  131957 Dec 16 18:16 T6-A17-detail-ar.png
+-rw-r--r-- 1 runner runner    4202 Dec 16 18:16 T6-A17-detail-ar.xml
+-rw-r--r-- 1 runner runner  222131 Dec 16 18:17 T7-A17-actions-ar.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:17 T7-A17-actions-ar.xml
+-rw-r--r-- 1 runner runner  207549 Dec 16 18:17 T8-A18-sheet-ar.png
+-rw-r--r-- 1 runner runner    4626 Dec 16 18:17 T8-A18-sheet-ar.xml
+-rw-r--r-- 1 runner runner  222131 Dec 16 18:17 T9-after-keep-ar.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:17 T9-after-keep-ar.xml
+-rw-r--r-- 1 runner runner 9359605 Dec 16 18:19 lc.txt
