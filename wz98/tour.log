@@ -1,0 +1,145 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### A: Settings -> Support field #####
+ == S1-settings
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml S1-settings
+shot S1-settings
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ FIELDS: Today  ·  Wed 16 Dec@y181 | Super Safari@y316 | 14:30  ·  1 person@y399 | 66 USD@y355 | Money@y571 | Still to collect@y662 | 341 USD@y662 | Bookings still to collect@y760 | 6 bookings@y760 | Manage prices@y948 | ›@y948 | Scan ticket@y1125 | Confirm cash received@y1125 | Admin tools@y1287 | Add booking@y1378 | ›@y1378 | Manifest@y1476 | ›@y1476 | Scan log@y1574 | ›@y1574 | Roles@y1672 | ›@y1672 | Settings@y1770 | ›@y1770 | Historical & city tours@y1902 | 28 USD@y2046 | Home@y2267 | Manage@y2267 | Bookings@y2267 | Profile@y2267
+ MISS field hint 'support'
+ NO NODE 'support'
+ == S2-typed
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S2-typed
+shot S2-typed
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: Wed, Dec 16@y323 | Gmail@y1615 | Photos@y1615 | YouTube@y1615 | Phone@y1970 | Messages@y1970 | Chrome@y1970 | Joe Sharm Travel@y1970
+ MISS exact 'save'
+ MISS exact 'حفظ'
+ bottom CTA at [414 1615]
+ == S3-saved
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml S3-saved
+shot S3-saved
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ == S4-reopened
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml S4-reopened
+shot S4-reopened
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ FIELDS: Today  ·  Wed 16 Dec@y168 | Super Safari@y303 | 14:30  ·  1 person@y386 | 66 USD@y342 | Money@y558 | Still to collect@y649 | 341 USD@y649 | Bookings still to collect@y747 | 6 bookings@y747 | Manage prices@y935 | ›@y935 | Scan ticket@y1112 | Confirm cash received@y1112 | Admin tools@y1274 | Add booking@y1365 | ›@y1365 | Manifest@y1463 | ›@y1463 | Scan log@y1561 | ›@y1561 | Roles@y1659 | ›@y1659 | Settings@y1757 | ›@y1757 | Historical & city tours@y1889 | 28 USD@y2033 | Home@y2267 | Manage@y2267 | Bookings@y2267 | Profile@y2267
+##### B: Add booking form #####
+ == A1-step1
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml A1-step1
+shot A1-step1
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+MISS text among: Change trip
+ == A3-step2
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml A3-step2
+shot A3-step2
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+MISS text among: Change departure
+ == A5-form
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml A5-form
+shot A5-form
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+ MISS field hint 'name'
+ NO NODE 'name'
+ tap field 'phone' at [162 1970]
+ typed 'phone' NOT CONFIRMED
+ fallback tap [162 2126] for 'phone'
+ OK2 'phone' = 1012345678
+ == A6-filled
+ ON SCREEN: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+saved xml A6-filled
+shot A6-filled
+ TXT: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+ MISS exact 'create'
+ MISS exact 'add'
+ bottom CTA at [550 228]
+ == A7-created
+ ON SCREEN: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+saved xml A7-created
+shot A7-created
+ TXT: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+ NEW CODE: 
+##### C: read stored phone from detail #####
+MISS text among: Close إغلاق
+MISS text among: Done تم
+ MISS row
+ == A9-detail
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+saved xml A9-detail
+shot A9-detail
+ TXT: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+##### D: reopen Add booking (prefill test) #####
+ == A10-again1
+ ON SCREEN: Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Home | Manage | Bookings | Profile
+saved xml A10-again1
+shot A10-again1
+ TXT: Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Home | Manage | Bookings | Profile
+ FIELDS: Money@y171 | Still to collect@y262 | 341 USD@y262 | Bookings still to collect@y360 | 6 bookings@y360 | Manage prices@y548 | ›@y548 | Scan ticket@y725 | Confirm cash received@y725 | Admin tools@y887 | Add booking@y978 | ›@y978 | Manifest@y1076 | ›@y1076 | Scan log@y1174 | ›@y1174 | Roles@y1272 | ›@y1272 | Settings@y1370 | ›@y1370 | Historical & city tours@y1502 | 28 USD@y1646 | Sharm El Sheikh city tour@y2129 | Home@y2267 | Manage@y2267 | Bookings@y2267 | Profile@y2267
+MISS text among: Change trip
+MISS text among: Change departure
+ == A11-again-form
+ ON SCREEN: Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Home | Manage | Bookings | Profile
+saved xml A11-again-form
+shot A11-again-form
+ TXT: Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Home | Manage | Bookings | Profile
+ FIELDS: Money@y171 | Still to collect@y262 | 341 USD@y262 | Bookings still to collect@y360 | 6 bookings@y360 | Manage prices@y548 | ›@y548 | Scan ticket@y725 | Confirm cash received@y725 | Admin tools@y887 | Add booking@y978 | ›@y978 | Manifest@y1076 | ›@y1076 | Scan log@y1174 | ›@y1174 | Roles@y1272 | ›@y1272 | Settings@y1370 | ›@y1370 | Historical & city tours@y1502 | 28 USD@y1646 | Sharm El Sheikh city tour@y2129 | Home@y2267 | Manage@y2267 | Bookings@y2267 | Profile@y2267
+no crash
+--- settings + addbooking done --- CODE=
+total 14952
+-rw-r--r-- 1 runner runner    78892 Dec 16 16:34 A1-step1.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 16:34 A1-step1.xml
+-rw-r--r-- 1 runner runner   853538 Dec 16 16:37 A10-again1.png
+-rw-r--r-- 1 runner runner    20608 Dec 16 16:37 A10-again1.xml
+-rw-r--r-- 1 runner runner   853538 Dec 16 16:37 A11-again-form.png
+-rw-r--r-- 1 runner runner    20608 Dec 16 16:37 A11-again-form.xml
+-rw-r--r-- 1 runner runner    78958 Dec 16 16:34 A3-step2.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 16:34 A3-step2.xml
+-rw-r--r-- 1 runner runner    78958 Dec 16 16:34 A5-form.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 16:34 A5-form.xml
+-rw-r--r-- 1 runner runner   139831 Dec 16 16:35 A6-filled.png
+-rw-r--r-- 1 runner runner    22299 Dec 16 16:35 A6-filled.xml
+-rw-r--r-- 1 runner runner   191976 Dec 16 16:35 A7-created.png
+-rw-r--r-- 1 runner runner    22299 Dec 16 16:35 A7-created.xml
+-rw-r--r-- 1 runner runner   128346 Dec 16 16:36 A9-detail.png
+-rw-r--r-- 1 runner runner    23129 Dec 16 16:36 A9-detail.xml
+-rw-r--r-- 1 runner runner   332067 Dec 16 16:32 S1-settings.png
+-rw-r--r-- 1 runner runner    22300 Dec 16 16:32 S1-settings.xml
+-rw-r--r-- 1 runner runner  1394008 Dec 16 16:32 S2-typed.png
+-rw-r--r-- 1 runner runner    12656 Dec 16 16:32 S2-typed.xml
+-rw-r--r-- 1 runner runner    54363 Dec 16 16:32 S3-saved.png
+-rw-r--r-- 1 runner runner     7107 Dec 16 16:32 S3-saved.xml
+-rw-r--r-- 1 runner runner   352385 Dec 16 16:33 S4-reopened.png
+-rw-r--r-- 1 runner runner    22299 Dec 16 16:33 S4-reopened.xml
+-rw-r--r-- 1 runner runner 10469086 Dec 16 16:37 lc.txt
