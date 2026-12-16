@@ -1,0 +1,88 @@
+name: release 1.48 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-151.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.48 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m '1.48: the app bar reads right-to-left in the right order, people are people in Arabic, the booked-on time keeps its am/pm, the quiet press loses its navy frame, and the copy link says Copied; version 1.48 (50)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.48.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='50' versionName='1.48'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.48 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.48.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.48 (50)
+
+          What changed in 1.48:
+          - The booking app bar reads in the right order in Arabic: the back arrow sits 16dp from the right edge, the title follows it, and the status badge goes to the far left.
+          - A booking says 1 person, 2 people - and in Arabic شخص واحد, شخصان, 3 أشخاص. The word seat is gone from the booking screens.
+          - Booked on reads 16 Dec 2026 - 9:13 AM, and in Arabic 16 ديسمبر 2026 - 11:20 ص: one label, 12-hour time with the am/pm the language uses.
+          - The quiet press is white with a 1dp edge and no navy frame, so Back to home no longer competes with the gold press beside it.
+          - Copy turns into Copied for a second and a half, in all four languages.
+          - The brand line on the confirmation screen is centred, 13sp, 16dp under the status bar.
+          - Cash only - pay the guide on the day of the trip uses the same middle dot everywhere.
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.48 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.48" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.48/JoeSharm-Travel-1.48.apk"
