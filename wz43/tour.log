@@ -1,0 +1,474 @@
+Performing Streamed Install
+Success
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+##### STAGE 0: version check #####
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.37
+ VERSIONCODE MISMATCH not 39
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+tap 'Continue as guest' at [540 2082]
+tap 'Skip' at [940 319]
+MISS text among: Skip Next تخطي
+##### A2 home top #####
+ == A2-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A2-home-top
+shot A2-home-top
+##### A3 home scrolled #####
+ SCROLL: moved
+ == A3-home-scrolled-1
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Half day  ·  20 seats left | 65 USD | Nearby trips | See all | Evening cruise | Submarine | Bedouin dinner with camel ride | All trips | Tiran Island boat trip | Full day  ·  20 seats left | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: moved
+ == A3-home-scrolled-2
+ ON SCREEN: Evening cruise | Submarine | Bedouin dinner with camel ride | All trips | See all | Tiran Island boat trip | Full day  ·  20 seats left | 54 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Speed boat adventure | Half day  ·  7 seats left | 43 USD | Super Safari | Half day  ·  20 seats left | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ SCROLL: moved
+ == A3-home-scrolled-3
+ ON SCREEN: Speed boat adventure | Half day  ·  7 seats left | 43 USD | Super Safari | Half day  ·  20 seats left | 65 USD | Submarine | 32 USD | Bedouin dinner with camel ride | 38 USD | Evening cruise | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-3
+shot A3-home-scrolled-3
+##### A4 filters dialog #####
+ tap desc 'Filters' at [975 432]
+ == A4-filters-sheet
+ ON SCREEN: Filters | × | Sort by | Recommended | Cheapest | Shortest | Price | Any price | 8 | ≤ 26 USD | 0 | 27 USD – 53 USD | 5 | ≥ 54 USD | 3 | Trip type | Full day | Half day | Sunset | More than a day | Clear all | Show 8 trips
+saved xml A4-filters-sheet
+shot A4-filters-sheet
+##### A5 filters active #####
+ band mid at [561 1252]
+ APPLY at [641 1951]
+ FILTER UI CLOSED OK
+ == A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 1 | 27 USD – 53 USD | × | Clear all | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Speed boat adventure | Submarine | Bedouin dinner with camel ride | Home | Explore | Bookings | Account
+saved xml A5-filters-active
+shot A5-filters-active
+##### A6 zero result #####
+ tap desc 'Filters' at [975 432]
+ reset at [274 1951]
+ MISS band low
+ MISS apply
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+##### reset #####
+ tap desc 'Filters' at [975 432]
+ reset at [274 1951]
+ MISS apply
+##### A7 explore #####
+tap 'Explore' at [409 2267]
+ == A7-explore
+ ON SCREEN: Search trips or islands | Categories | 8 trips | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | All trips | Tiran Island boat trip | Full day  ·  20 seats left | Home | Explore | Bookings | Account
+saved xml A7-explore
+shot A7-explore
+##### A8 explore category #####
+ tap text 'sea excursions' at [797 1165]
+ == A8-explore-category
+ ON SCREEN: ←  Sea excursions | Tiran Island boat trip | Full day  ·  20 seats left | 54 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Submarine | Half day  ·  20 seats left | 32 USD | Evening cruise | 48 USD | Home | Explore | Bookings | Account
+saved xml A8-explore-category
+shot A8-explore-category
+ SCROLL: moved
+ == A8b-explore-category-scrolled
+ ON SCREEN: Tiran Island boat trip | Full day  ·  20 seats left | 54 USD | Boat trip to Ras Mohammed and White Island | 59 USD | Submarine | Half day  ·  20 seats left | 32 USD | Evening cruise | 48 USD | Home | Explore | Bookings | Account
+saved xml A8b-explore-category-scrolled
+shot A8b-explore-category-scrolled
+##### A9 trip top #####
+tap 'Home' at [147 2267]
+ tap text 'Tiran Island boat trip' at [506 1046]
+ == A9-trip-top
+ ON SCREEN: ← | Tiran Island boat trip | ♡ | 20 seats left | Free cancellation up to 12 hours before the trip | Wed, 16 Dec · 8:30 AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | 54 USD | per person | Book now
+saved xml A9-trip-top
+shot A9-trip-top
+##### A10 trip scrolled #####
+ SCROLL: moved
+ == A10-trip-scrolled-1
+ ON SCREEN: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Meal | Drinks | Guide | Equipment | Toilet | Insurance | Kids friendly | ITINERARY | ● | 08:00 | Boarding | Light breakfast and the safety brief | 09:30 | First stop at Tiran | 54 USD | per person | Book now
+saved xml A10-trip-scrolled-1
+shot A10-trip-scrolled-1
+ SCROLL: moved
+ == A10-trip-scrolled-2
+ ON SCREEN: Light breakfast and the safety brief | ● | 09:30 | First stop at Tiran | Snorkelling the protected reef | 12:00 | Lunch on deck | Hot, with salad and a drink | 14:00 | Second stop | The sheltered side of the island reef | 16:30 | Heading back | An hour before sunset | PHOTOS | WHAT TO PACK | Swimsuit or swim shorts | Beach towel | 54 USD | per person | Book now
+saved xml A10-trip-scrolled-2
+shot A10-trip-scrolled-2
+ SCROLL: moved
+ == A10-trip-scrolled-3
+ ON SCREEN: WHAT TO PACK | Swimsuit or swim shorts | Beach towel | Sun cream (water resistant) | Hat and sunglasses | Waterproof bag for your phone | Flip flops | Water (at least 2 litres) | Small cash for tips | GUIDE | J | Joe Sharm Travel | New with us | WhatsApp | 54 USD | per person | Book now
+saved xml A10-trip-scrolled-3
+shot A10-trip-scrolled-3
+##### A11 trip reviews #####
+ SCROLL: moved
+ == A11-trip-reviews-1
+ ON SCREEN: GUIDE | J | Joe Sharm Travel | New with us | WhatsApp | Departures | Seats are counted per departure | Mon, 14 Dec · 8:30 AM | 20 of 20 left | Tue, 15 Dec · 8:30 AM | 19 of 20 left | Wed, 16 Dec · 8:30 AM | Thu, 17 Dec · 8:30 AM | + 88 | 54 USD | per person · Pay cash to the guide | Free cancellation up to 12 hours before the start. | Book now | Share on WhatsApp | per person
+saved xml A11-trip-reviews-1
+shot A11-trip-reviews-1
+ SCROLL: moved
+ == A11-trip-reviews-2
+ ON SCREEN: 54 USD | per person · Pay cash to the guide | 20 of 20 left | Free cancellation up to 12 hours before the start. | Book now | Share on WhatsApp | Compare | Reviews | No reviews yet | Reviews will appear here once tourists write them. | Write a review | Questions | per person
+saved xml A11-trip-reviews-2
+shot A11-trip-reviews-2
+##### A15 bookings guest gate #####
+MISS text among: Bookings حجوزاتي
+ == A15-bookings
+ ON SCREEN: 54 USD | per person · Pay cash to the guide | 20 of 20 left | Free cancellation up to 12 hours before the start. | Book now | Share on WhatsApp | Compare | Reviews | No reviews yet | Reviews will appear here once tourists write them. | Write a review | Questions | per person
+saved xml A15-bookings
+shot A15-bookings
+ ON SCREEN: 54 USD | per person · Pay cash to the guide | 20 of 20 left | Free cancellation up to 12 hours before the start. | Book now | Share on WhatsApp | Compare | Reviews | No reviews yet | Reviews will appear here once tourists write them. | Write a review | Questions | per person
+##### A12 booking form (date screen) #####
+MISS text among: Home الرئيسية
+ MISS text 'Tiran Island boat trip'
+ tap text 'book now' at [540 458]
+ == A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show more dates | Departure | 8:30 AM | Home | Explore | Bookings | Account
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+##### A12c pick a date #####
+ tap text '17 december' at [539 684]
+ == A12c-date-picked
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show more dates | Departure | 8:30 AM | Home | Explore | Bookings | Account
+saved xml A12c-date-picked
+shot A12c-date-picked
+ SCROLL: moved
+ == A13-booking-form-bottom-1
+ ON SCREEN: Mon
+28 December | Tue
+29 December | Show more dates | Departure | 8:30 AM | Number of people | − | 1 | + | Price | per person | 54 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | Sign-in comes at the last step: fill this in, then confirm. | Confirm booking | Home | Explore | Bookings | Account
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+##### continue (expect sign-in gate) #####
+ bottom CTA at [540 2116]
+ == A13b-after-continue
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A13b-after-continue
+shot A13b-after-continue
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+##### sign-in gate -> try Continue as guest #####
+ tap text 'continue as guest' at [540 1577]
+ == A13c-continue-as-guest
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A13c-continue-as-guest
+shot A13c-continue-as-guest
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+##### back to booking #####
+ MISS text 'book now'
+tap 'Home' at [147 2267]
+ tap text 'Tiran Island boat trip' at [506 1046]
+ tap text 'book now' at [841 2215]
+ == A12b-booking-form-signedin
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show more dates | Departure | 8:30 AM | Home | Explore | Bookings | Account
+saved xml A12b-booking-form-signedin
+shot A12b-booking-form-signedin
+ tap text '17 december' at [539 684]
+ SCROLL: moved
+ == A13c-booking-form-bottom
+ ON SCREEN: 8:30 AM | Number of people | − | 1 | + | Price | per person | 54 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | Sign-in comes at the last step: fill this in, then confirm. | Confirm booking | Pay cash to the guide | Home | Explore | Bookings | Account
+saved xml A13c-booking-form-bottom
+shot A13c-booking-form-bottom
+##### continue to details #####
+ bottom CTA at [540 1709]
+ == A14a-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14a-details
+shot A14a-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ EDIT FIELDS: 2
+tap field 0 at [592 630]
+tap field 1 at [530 825]
+ == A14b-details-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14b-details-filled
+shot A14b-details-filled
+##### continue to payment #####
+ SCROLL: no change
+ bottom CTA at [540 1577]
+ == A14c-payment
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A14c-payment
+shot A14c-payment
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+ ---- payment text ----
+ PAYTXT: Welcome
+ PAYTXT: Guest
+ PAYTXT: ♡
+ PAYTXT: G
+ PAYTXT: Search trips or islands
+ PAYTXT: Browsing as a guest  
+ PAYTXT: Sign in
+ PAYTXT: Full day  ·  54 USD
+ PAYTXT: Tiran Island boat trip
+ PAYTXT: ›
+ PAYTXT: More trips
+ PAYTXT: See all
+ PAYTXT: Boat trip to Ras Mohammed and White Island
+ PAYTXT: Speed boat adventure
+ PAYTXT: Super Safari
+ PAYTXT: Home
+ PAYTXT: Explore
+ PAYTXT: Bookings
+ PAYTXT: Account
+##### pay #####
+ bottom CTA at [503 429]
+ == A14d-after-pay
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A14d-after-pay
+shot A14d-after-pay
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+##### pay/confirm again #####
+ bottom CTA at [503 429]
+ == A14e-after-pay2
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A14e-after-pay2
+shot A14e-after-pay2
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+ ---- success? ----
+ SUCCESSTXT: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14f-final
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | Browsing as a guest   | Sign in | Full day  ·  54 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Speed boat adventure | Super Safari | Home | Explore | Bookings | Account
+saved xml A14f-final
+shot A14f-final
+##### A16 bookings after booking #####
+tap 'Bookings' at [671 2267]
+ == A16-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+##### A17 booking details #####
+ booking card at [540 665]
+ == A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+##### A18 cancel sheet #####
+ SCROLL: no change
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ (cancel NOT confirmed)
+##### account #####
+ app not in front, relaunching
+tap 'Account' at [479 1931]
+ == A19-account
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A19-account
+shot A19-account
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2082]
+tap 'تخطي' at [149 319]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | دور على رحلة أو جزيرة | تسجيل الدخول | بتتصفح كضيف   | ⁧⁦2,912 ج.م⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | الكل | رحلات أخرى | مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | ⁦3,495 ج.م⁩ | الكل | رحلات قريبة | عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعد | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعد | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقعد | ⁦2,330 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ tap text 'رحلة مركب لجزيرة تيران' at [453 589]
+ == ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | فاضل 20 مقعد | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | فاضل 20 مقعد | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | وجبة | مشروبات | مرشد | معدات | حمّام | تأمين | مناسب للأطفال | برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | 14:00 | تاني وقفة | شعاب الجزيرة من الناحية الهادية | 16:30 | الرجوع | قبل المغرب بساعة | صور الرحلة | جهّز شنطتك | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ tap text 'احجز' at [239 2215]
+ == ar-A12-booking-form-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض تواريخ أكثر | المغادرة | 8:30 ص | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: moved
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض تواريخ أكثر | المغادرة | 8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦2,912 ج.م⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | الدخول في آخر خطوة: املا البيانات وبعدين أكد. | تأكيد الحجز | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 19108
+-rw-r--r-- 1 runner runner  105669 Dec 16 01:01 A1-welcome.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 01:01 A1-welcome.xml
+-rw-r--r-- 1 runner runner  145492 Dec 16 01:05 A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   19685 Dec 16 01:05 A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  492905 Dec 16 01:05 A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   18716 Dec 16 01:05 A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  444594 Dec 16 01:05 A10-trip-scrolled-3.png
+-rw-r--r-- 1 runner runner   13636 Dec 16 01:05 A10-trip-scrolled-3.xml
+-rw-r--r-- 1 runner runner  189074 Dec 16 01:05 A11-trip-reviews-1.png
+-rw-r--r-- 1 runner runner   16094 Dec 16 01:05 A11-trip-reviews-1.xml
+-rw-r--r-- 1 runner runner  150862 Dec 16 01:06 A11-trip-reviews-2.png
+-rw-r--r-- 1 runner runner   10980 Dec 16 01:06 A11-trip-reviews-2.xml
+-rw-r--r-- 1 runner runner  162468 Dec 16 01:06 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   17047 Dec 16 01:06 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  163013 Dec 16 01:08 A12b-booking-form-signedin.png
+-rw-r--r-- 1 runner runner   17047 Dec 16 01:08 A12b-booking-form-signedin.xml
+-rw-r--r-- 1 runner runner  162527 Dec 16 01:07 A12c-date-picked.png
+-rw-r--r-- 1 runner runner   17047 Dec 16 01:07 A12c-date-picked.xml
+-rw-r--r-- 1 runner runner  165308 Dec 16 01:07 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   18400 Dec 16 01:07 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  114215 Dec 16 01:07 A13b-after-continue.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:07 A13b-after-continue.xml
+-rw-r--r-- 1 runner runner  159257 Dec 16 01:09 A13c-booking-form-bottom.png
+-rw-r--r-- 1 runner runner   15716 Dec 16 01:09 A13c-booking-form-bottom.xml
+-rw-r--r-- 1 runner runner  804012 Dec 16 01:07 A13c-continue-as-guest.png
+-rw-r--r-- 1 runner runner   25924 Dec 16 01:07 A13c-continue-as-guest.xml
+-rw-r--r-- 1 runner runner  114739 Dec 16 01:09 A14a-details.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:09 A14a-details.xml
+-rw-r--r-- 1 runner runner  114740 Dec 16 01:09 A14b-details-filled.png
+-rw-r--r-- 1 runner runner   10862 Dec 16 01:09 A14b-details-filled.xml
+-rw-r--r-- 1 runner runner  803780 Dec 16 01:10 A14c-payment.png
+-rw-r--r-- 1 runner runner   25924 Dec 16 01:10 A14c-payment.xml
+-rw-r--r-- 1 runner runner  792817 Dec 16 01:10 A14d-after-pay.png
+-rw-r--r-- 1 runner runner   25923 Dec 16 01:10 A14d-after-pay.xml
+-rw-r--r-- 1 runner runner  792339 Dec 16 01:11 A14e-after-pay2.png
+-rw-r--r-- 1 runner runner   25923 Dec 16 01:11 A14e-after-pay2.xml
+-rw-r--r-- 1 runner runner  792352 Dec 16 01:11 A14f-final.png
+-rw-r--r-- 1 runner runner   25923 Dec 16 01:11 A14f-final.xml
+-rw-r--r-- 1 runner runner  150862 Dec 16 01:06 A15-bookings.png
+-rw-r--r-- 1 runner runner   10980 Dec 16 01:06 A15-bookings.xml
+-rw-r--r-- 1 runner runner   80637 Dec 16 01:11 A16-bookings.png
+-rw-r--r-- 1 runner runner    8886 Dec 16 01:11 A16-bookings.xml
+-rw-r--r-- 1 runner runner  113073 Dec 16 01:11 A17-booking-details.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:11 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  113703 Dec 16 01:12 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:12 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  105542 Dec 16 01:12 A19-account.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 01:12 A19-account.xml
+-rw-r--r-- 1 runner runner  803810 Dec 16 01:01 A2-home-top.png
+-rw-r--r-- 1 runner runner   25924 Dec 16 01:01 A2-home-top.xml
+-rw-r--r-- 1 runner runner  761531 Dec 16 01:01 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28913 Dec 16 01:01 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  405431 Dec 16 01:02 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   25381 Dec 16 01:02 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  463684 Dec 16 01:02 A3-home-scrolled-3.png
+-rw-r--r-- 1 runner runner   21685 Dec 16 01:02 A3-home-scrolled-3.xml
+-rw-r--r-- 1 runner runner  266195 Dec 16 01:02 A4-filters-sheet.png
+-rw-r--r-- 1 runner runner   14502 Dec 16 01:02 A4-filters-sheet.xml
+-rw-r--r-- 1 runner runner  746491 Dec 16 01:03 A5-filters-active.png
+-rw-r--r-- 1 runner runner   27943 Dec 16 01:03 A5-filters-active.xml
+-rw-r--r-- 1 runner runner  804636 Dec 16 01:03 A6-zero-results.png
+-rw-r--r-- 1 runner runner   25924 Dec 16 01:03 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  302539 Dec 16 01:04 A7-explore.png
+-rw-r--r-- 1 runner runner   22298 Dec 16 01:04 A7-explore.xml
+-rw-r--r-- 1 runner runner  426237 Dec 16 01:04 A8-explore-category.png
+-rw-r--r-- 1 runner runner   19705 Dec 16 01:04 A8-explore-category.xml
+-rw-r--r-- 1 runner runner  414042 Dec 16 01:04 A8b-explore-category-scrolled.png
+-rw-r--r-- 1 runner runner   19348 Dec 16 01:04 A8b-explore-category-scrolled.xml
+-rw-r--r-- 1 runner runner  617104 Dec 16 01:05 A9-trip-top.png
+-rw-r--r-- 1 runner runner   13356 Dec 16 01:05 A9-trip-top.xml
+-rw-r--r-- 1 runner runner  149326 Dec 16 01:15 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   19847 Dec 16 01:15 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  497130 Dec 16 01:15 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   19179 Dec 16 01:15 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  178550 Dec 16 01:15 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   17332 Dec 16 01:15 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  175624 Dec 16 01:15 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   18628 Dec 16 01:15 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  818427 Dec 16 01:14 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   26109 Dec 16 01:14 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  746283 Dec 16 01:14 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   29097 Dec 16 01:14 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  433261 Dec 16 01:14 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   25593 Dec 16 01:14 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  623502 Dec 16 01:15 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   13518 Dec 16 01:15 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1720111 Dec 16 01:15 lc.txt
