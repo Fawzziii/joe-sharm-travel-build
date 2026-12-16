@@ -1,0 +1,167 @@
+Performing Streamed Install
+Success
+    versionCode=51 minSdk=24 targetSdk=36
+    versionName=1.49
+##### STAGE 0: version check #####
+    versionCode=51 minSdk=24 targetSdk=36
+    versionName=1.49
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.49
+ VERSIONCODE OK 51
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == T-00-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml T-00-home
+shot T-00-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### B: profile language chips (EN) #####
+tap 'Profile' at [933 2267]
+ == T-B0-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 8 | Cancelled | 4 | Expected revenue | 451 USD | Collected cash | 55 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+saved xml T-B0-profile
+shot T-B0-profile
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 8 | Cancelled | 4 | Expected revenue | 451 USD | Collected cash | 55 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+ FIELDS: 0
+ CHIP EN: x84-288 y851-967
+ CHIP RU: x320-524 y851-967
+ CHIP IT: x556-760 y851-967
+ CHIP AR: x792-996 y851-967
+##### C: scan UGHTCT (cancelled) #####
+tap 'Home' at [147 2267]
+tap 'Scan ticket' at [283 1546]
+ == T-C0-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml T-C0-scanner
+shot T-C0-scanner
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == T-C1-cancelled
+ ON SCREEN: ← | × | ✓ | Ready to board | UGHTCT | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+saved xml T-C1-cancelled
+shot T-C1-cancelled
+ TXT: ← | × | ✓ | Ready to board | UGHTCT | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### D: scan ZZZZZZ (not found) #####
+tap 'Scan ticket' at [283 1546]
+ == T-D0-scanner2
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml T-D0-scanner2
+shot T-D0-scanner2
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == T-D1-notfound
+ ON SCREEN: ← | × | ? | Code not found | ZZZZZZ | Try again | Close | Home | Manage | Bookings | Profile
+saved xml T-D1-notfound
+shot T-D1-notfound
+ TXT: ← | × | ? | Code not found | ZZZZZZ | Try again | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+tap 'Try again' at [540 1147]
+ == T-D2-tryagain
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml T-D2-tryagain
+shot T-D2-tryagain
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+MISS text among: Close إغلاق
+##### E: confirm cash received from dashboard #####
+tap 'Home' at [147 2267]
+ == T-E0-home
+ ON SCREEN: ← | × | ? | Code not found | ZZZZZZ | Try again | Close | Home | Manage | Bookings | Profile
+saved xml T-E0-home
+shot T-E0-home
+ TXT: ← | × | ? | Code not found | ZZZZZZ | Try again | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+MISS text among: Confirm cash received
+ MISS cash button
+##### F: admin booking detail + move #####
+tap 'Bookings' at [448 1267]
+ == T-F0-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+saved xml T-F0-bookings
+shot T-F0-bookings
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ FIELDS: 1
+ card at [540 827]
+ == T-F1-detail
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml T-F1-detail
+shot T-F1-detail
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+MISS text among: YAS2CR
+MISS text among: Move to another date
+ MISS move button
+##### G: switch to AR and re-check chips #####
+MISS text among: Profile حسابي
+ MISS exact 'AR'
+##### H: AR trip bottom bar + departure #####
+MISS text among: Home الرئيسية
+ MISS text 'Tiran Island boat trip'
+ MISS text 'tiran'
+ == T-H0-ar-trip
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml T-H0-ar-trip
+shot T-H0-ar-trip
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+ == T-H1-ar-bar
+ ON SCREEN: Remaining | 55 USD | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | UGHTCT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:37 AM | Booking total | Paid so far | 0 USD | WV7P2R | Home | Manage | Bookings | Profile
+saved xml T-H1-ar-bar
+shot T-H1-ar-bar
+ TXT: Remaining | 55 USD | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | UGHTCT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:37 AM | Booking total | Paid so far | 0 USD | WV7P2R | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ == T-H2-ar-departure
+ ON SCREEN: Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | UGHTCT | Booked on: 16 Dec 2026 · 11:37 AM | Home | Manage | Bookings | Profile
+saved xml T-H2-ar-departure
+shot T-H2-ar-departure
+ TXT: Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | UGHTCT | Booked on: 16 Dec 2026 · 11:37 AM | Home | Manage | Bookings | Profile
+ FIELDS: 0
+no crash
+--- partial 1.49 done ---
+total 10780
+-rw-r--r-- 1 runner runner  713862 Dec 16 13:07 T-00-home.png
+-rw-r--r-- 1 runner runner   22658 Dec 16 13:07 T-00-home.xml
+-rw-r--r-- 1 runner runner  160853 Dec 16 13:07 T-B0-profile.png
+-rw-r--r-- 1 runner runner   22368 Dec 16 13:07 T-B0-profile.xml
+-rw-r--r-- 1 runner runner  164143 Dec 16 13:07 T-C0-scanner.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:07 T-C0-scanner.xml
+-rw-r--r-- 1 runner runner  124948 Dec 16 13:08 T-C1-cancelled.png
+-rw-r--r-- 1 runner runner   13265 Dec 16 13:08 T-C1-cancelled.xml
+-rw-r--r-- 1 runner runner  164674 Dec 16 13:08 T-D0-scanner2.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:08 T-D0-scanner2.xml
+-rw-r--r-- 1 runner runner   66888 Dec 16 13:09 T-D1-notfound.png
+-rw-r--r-- 1 runner runner   11146 Dec 16 13:09 T-D1-notfound.xml
+-rw-r--r-- 1 runner runner   99442 Dec 16 13:09 T-D2-tryagain.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:09 T-D2-tryagain.xml
+-rw-r--r-- 1 runner runner   66154 Dec 16 13:10 T-E0-home.png
+-rw-r--r-- 1 runner runner   11146 Dec 16 13:10 T-E0-home.xml
+-rw-r--r-- 1 runner runner  200406 Dec 16 13:10 T-F0-bookings.png
+-rw-r--r-- 1 runner runner   19755 Dec 16 13:10 T-F0-bookings.xml
+-rw-r--r-- 1 runner runner  179217 Dec 16 13:10 T-F1-detail.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:10 T-F1-detail.xml
+-rw-r--r-- 1 runner runner  178646 Dec 16 13:11 T-H0-ar-trip.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:11 T-H0-ar-trip.xml
+-rw-r--r-- 1 runner runner  196893 Dec 16 13:11 T-H1-ar-bar.png
+-rw-r--r-- 1 runner runner   19473 Dec 16 13:11 T-H1-ar-bar.xml
+-rw-r--r-- 1 runner runner  208868 Dec 16 13:11 T-H2-ar-departure.png
+-rw-r--r-- 1 runner runner   21204 Dec 16 13:11 T-H2-ar-departure.xml
+-rw-r--r-- 1 runner runner 8284634 Dec 16 13:11 lc.txt
