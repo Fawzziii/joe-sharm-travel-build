@@ -153,7 +153,7 @@ abstract class ExtraScreens extends TouristScreens {
             TextView srem = tv(seatsLeftLine(t), 12, sleft > 0 ? 0xFF157347 : RED, true);
             srem.setGravity(ga);
             GradientDrawable sbg = new GradientDrawable();
-            sbg.setColor(sleft > 0 ? 0xFFE8F3EC : 0xFFFBEAEA);
+            sbg.setColor(sleft > 0 ? 0xFFE6F0E9 : 0xFFFBEAEA);
             sbg.setCornerRadius(dp(8));
             srem.setBackground(sbg);
             srem.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -1104,7 +1104,7 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(k.title, 15, INK, true));
             c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + seatCount(k.seats), 13, MUTED, false), lp(4));
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
-            c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
+            c.addView(tv(k.cancelled() ? T("cancelled_tag") : T("st_booked"), 12,
                     "confirmed".equals(k.status) ? GREEN_TXT : RED, true), lp(4));
             c.addView(moneyBlock(k), lp(8));
             if (!k.payments.isEmpty()) {

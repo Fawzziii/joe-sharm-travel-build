@@ -40,7 +40,7 @@ abstract class BookingScreens extends ExtraScreens {
 
     void bookingDetailSheet(final Store.Booking k) {
         Store.User u = store.session();
-        final boolean live = "confirmed".equals(k.status);
+        final boolean live = !k.cancelled();
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(18), dp(16), dp(18), dp(6));
@@ -88,12 +88,13 @@ abstract class BookingScreens extends ExtraScreens {
 
         LinearLayout who = section(f, T("sec_tourist"));
         kv(who, T("name_lbl"), k.name, INK);
-        if (adminUi() && !k.phone.isEmpty()) {
-            kv(who, T("phone"), k.phone, INK);
+        final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
+        if (adminUi() && !shownPhone.isEmpty()) {
+            kv(who, T("phone"), shownPhone, INK);
             Button wa = btn(T("call_customer"), GREENOK);
             wa.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
-                    String digits = k.phone.replaceAll("[^0-9]", "");
+                    String digits = shownPhone.replaceAll("[^0-9]", "");
                     if (digits.isEmpty()) return;
                     String msg = T("book") + ": " + k.title + " \u00b7 " + k.date;
                     try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + digits + "?text=" + android.net.Uri.encode(msg)))); }
@@ -131,6 +132,23 @@ abstract class BookingScreens extends ExtraScreens {
             LinearLayout log = section(f, T("pay_history"));
             for (Store.Payment p : k.payments)
                 kv(log, Dates.ts(p.ts, LN[li]) + "  \u00b7  " + p.by, "+ " + money(p.amount), GREENOK);
+        }
+
+        // The two things the desk does to a live booking, together, so neither hides in a menu.
+        if (adminUi() && live) {
+            LinearLayout acts = section(f, T("sec_actions"));
+            Button mv = btnQuiet(T("move_btn"));
+            mv.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { moveDialog(k); }
+            });
+            acts.addView(mv, btnLp(0, 54));
+            if (k.usedAt > 0) {
+                Button rs = btnQuiet(T("reset_check_in"));
+                rs.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { resetCheckInDialog(k); }
+                });
+                acts.addView(rs, btnLp(8, 54));
+            }
         }
 
         android.widget.ScrollView sc = new android.widget.ScrollView(this);
@@ -899,6 +917,10 @@ abstract class BookingScreens extends ExtraScreens {
                         12, MUTED, false), lp(3));
             }
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
+            if (staff && (k.phone == null || k.phone.isEmpty())) {
+                String local = store.localPhone(k.id);
+                if (!local.isEmpty()) c.addView(tv(T("phone") + ": " + local, 12, INK, false), lp(3));
+            }
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
             if (staff) c.addView(moneyBlock(k), lp(8));
             else c.addView(kvRow(L4("Booking total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),

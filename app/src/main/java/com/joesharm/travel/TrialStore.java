@@ -15,6 +15,9 @@ final class TrialStore {
         cloud=testMode?null:new CloudStore(c,ClientConfig.API_KEY,ClientConfig.APP_ID);
         prefs=c.getSharedPreferences("jst_data",Context.MODE_PRIVATE);
     }
+    /** The number typed at the desk, kept on this phone even when the booking cannot carry it. */
+    void saveLocalPhone(String bookingId,String phone){Store.saveLocalPhone(prefs,bookingId,phone);}
+    String localPhone(String bookingId){return Store.localPhone(prefs,bookingId);}
     /** Cash taken with no network: kept on the phone and sent when there is one. */
     List<Store.PendingPay> pendingPays(){return Store.pendingPays(prefs);}
     void addPendingPay(Store.PendingPay p){Store.addPendingPay(prefs,p);}
@@ -92,6 +95,7 @@ final class TrialStore {
     }
     void saveBooking(Store.Booking b){if(local!=null)local.saveBooking(b);}
     void cancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.cancel(id,d);}
+    void adminCancel(String id,String reason,CloudStore.Done<Void>d){ adminCancel(id,d); }
     void adminCancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,d);}
     void addReview(String id,int rating,String text,List<String>photos,CloudStore.Done<Void>d){if(cloud==null){local.addReview(id,local.session(),rating,text,photos);d.ok(null);}else cloud.addReview(id,rating,text,photos,d);}
     void setReviewHidden(String id,boolean hidden,CloudStore.Done<Void>d){if(cloud==null){local.setReviewHidden(id,hidden);d.ok(null);}else cloud.hide(id,hidden,d);}

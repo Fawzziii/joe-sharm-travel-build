@@ -263,6 +263,7 @@ public class Store {
         public String scannedBy = "";
         /** Who cancelled the booking: the tourist themselves or the admin. Empty while confirmed. */
         public String cancelledBy = "";
+        public long cancelledAt = 0;
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
         public String endsAt = "";
         /** The trip document this booking belongs to, written at booking time. */
@@ -309,6 +310,11 @@ public class Store {
         public boolean fullyPaid() { return amount > 0 && paidTotal() >= amount; }
         public boolean depositOnly() { return paidTotal() > 0 && !fullyPaid(); }
         /** True when this exact operation already landed, so a retry must not add it again. */
+        /** One answer to "is this cancelled", so no screen can disagree with another. */
+        public boolean cancelled() {
+            return "cancelled".equals(status) || (cancelledBy != null && !cancelledBy.isEmpty());
+        }
+
         public boolean hasOp(String opId) {
             if (opId == null || opId.isEmpty()) return false;
             for (Payment p : payments) if (opId.equals(p.opId)) return true;
@@ -342,6 +348,7 @@ public class Store {
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
             b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
+            b.cancelledAt = o.optLong("cancelledAt");
             b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
             b.discount = o.optLong("discount", 0);
             JSONArray pa = o.optJSONArray("payments");
@@ -762,6 +769,24 @@ public class Store {
     public static boolean hasPendingPay(SharedPreferences sp, String bookingId) {
         for (PendingPay p : pendingPays(sp)) if (p.bookingId.equals(bookingId)) return true;
         return false;
+    }
+
+    /** The guest's number as it was typed at the desk. The booking document may not carry it, so the
+     *  phone keeps its own copy and every screen falls back to it. */
+    public static void saveLocalPhone(SharedPreferences sp, String bookingId, String phone) {
+        if (bookingId == null || bookingId.isEmpty()) return;
+        try {
+            JSONObject o = new JSONObject(sp.getString("bookingPhones", "{}"));
+            o.put(bookingId, phone == null ? "" : phone);
+            sp.edit().putString("bookingPhones", o.toString()).apply();
+        } catch (Exception e) { android.util.Log.w("JSStore", "local phone could not be written", e); }
+    }
+
+    public static String localPhone(SharedPreferences sp, String bookingId) {
+        try {
+            JSONObject o = new JSONObject(sp.getString("bookingPhones", "{}"));
+            return o.optString(bookingId, "");
+        } catch (Exception e) { return ""; }
     }
 
     public String newCode() {

@@ -815,7 +815,7 @@ abstract class UiHelpers extends UiWidgets {
     /** Admin bookings filter: a payment-state chip plus a name/code/title search. Pure, so tests cover it. */
     static boolean bookingMatches(Store.Booking k, String payFilter, String q) {
         if ("cancelled".equals(payFilter)) {
-            if (!"cancelled".equals(k.status)) return false;
+            if (!k.cancelled()) return false;
         } else if ("paid".equals(payFilter)) {
             if (!"confirmed".equals(k.status) || !k.fullyPaid()) return false;
         } else if ("deposit".equals(payFilter)) {
@@ -1064,7 +1064,7 @@ abstract class UiHelpers extends UiWidgets {
         } else {
             scanCode = found.code;
             scanBookingId = found.id;
-            scanState = "confirmed".equals(found.status) ? (found.usedAt > 0 ? "used" : "ready") : "cancelled";
+            scanState = found.cancelled() ? "cancelled" : (found.usedAt > 0 ? "used" : "ready");
         }
         screen = "scanresult";
         render();
@@ -1077,7 +1077,7 @@ abstract class UiHelpers extends UiWidgets {
         final Store.Booking k = scanBooking();
         boolean notFound = "notfound".equals(scanState) || k == null;
         boolean used = k != null && k.usedAt > 0 && !"done".equals(scanState);
-        boolean cancelled = k != null && "cancelled".equals(k.status);
+        boolean cancelled = k != null && k.cancelled();
         boolean done = "done".equals(scanState);
 
         // The close glyph sits 16dp from the edge, the way out of a full screen.
@@ -1136,6 +1136,17 @@ abstract class UiHelpers extends UiWidgets {
                     : T("unpaid_tag") + "  \u00b7  " + bookingPayMoney(k, k.due(), k.dueUsd()),
                     15, k.fullyPaid() ? 0xFF157347 : 0xFF8A6A1F, true);
             card.addView(pay, lp(8));
+            if (cancelled) {
+                // The gate needs to know when and by whom, not only that the ticket is dead.
+                String when = k.cancelledAt > 0 ? Dates.ts(k.cancelledAt, LN[li]) : "";
+                String by = k.cancelledBy == null ? "" : k.cancelledBy;
+                if (!when.isEmpty()) {
+                    card.addView(tv(by.isEmpty()
+                            ? String.format(java.util.Locale.US, T("scan_cancelled_on"), when, "")
+                            : String.format(java.util.Locale.US, T("scan_cancelled_on"), when, by),
+                            15, 0xFFC0392B, true), lp(8));
+                }
+            }
             if (used && k.usedAt > 0)
                 card.addView(tv(T("checked_in_at") + "  " + Dates.ts(k.usedAt, LN[li])
                         + (k.scannedBy == null || k.scannedBy.isEmpty() ? "" : "  \u00b7  " + k.scannedBy),
@@ -1277,7 +1288,7 @@ abstract class UiHelpers extends UiWidgets {
         f.addView(tv(k.code + "  \u00b7  " + friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats),
                 13, 0xFF4A5560, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]), 13, 0xFF4A5560, false), lp(2));
-        final boolean cancelled = "cancelled".equals(k.status);
+        final boolean cancelled = k.cancelled();
         final boolean used = k.usedAt > 0;
         if (cancelled) {
             TextView w = tv(T("cancelled_tag"), 15, RED, true);

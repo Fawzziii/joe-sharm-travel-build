@@ -452,7 +452,14 @@ final class CloudStore {
             android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
                     + " fromCache=" + s.getMetadata().isFromCache()
                     + " pending=" + s.getMetadata().hasPendingWrites());
-            bookings.clear();for(DocumentSnapshot d:s.getDocuments())bookings.add(Store.Booking.from(new JSONObject(d.getData())));
+            bookings.clear();
+            for(DocumentSnapshot d:s.getDocuments()){
+                Store.Booking kb=Store.Booking.from(new JSONObject(d.getData()));
+                // The document id is the identity: an older document may carry no id field, or one that
+                // drifted, and every later write must still land on the right document.
+                kb.id=d.getId();
+                bookings.add(kb);
+            }
             // Events fire only on server-confirmed changes after the first load: a local write
             // echoes back with pending writes, and the first snapshot is the existing state.
             if (eventSink != null && bookingsPrimed && !s.getMetadata().hasPendingWrites()) {
@@ -836,7 +843,15 @@ final class CloudStore {
     }
     /** ADM-04: the desk books a guest who walked up to the marina. The booking belongs to the
      *  admin account that made it, and the guest's name and phone are what the manifest shows. */
+    /** The walk-in create, tried once with the guest's phone and once without it: the deployed rules
+     *  may not list `phone` among the allowed keys, and a missing phone must not lose the booking. */
     void bookWalkIn(String tripId,int seats,String date,String guestName,String guestPhone,String pickup,int language,Done<Store.Booking> done){
+        bookWalkIn(tripId, seats, date, guestName, guestPhone, pickup, language, true, done);
+    }
+
+    private void bookWalkIn(final String tripId, final int seats, final String date, final String guestName,
+                            final String guestPhone, final String pickup, final int language,
+                            final boolean withPhone, final Done<Store.Booking> done){
         if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         if(guestName==null||guestName.trim().isEmpty()){done.fail(new IllegalArgumentException("Enter the guest's name."));return;}
         final DocumentReference tRef=db.collection("trips").document(tripId);
@@ -866,14 +881,25 @@ final class CloudStore {
             java.util.Map<String,Object> bdata=map(b.j());
             // Same create-time field set as a tourist booking: anything else and the whole write fails.
             bdata.remove("refundAmount"); bdata.remove("refunded");
-            bdata.remove("usedAt"); bdata.remove("scannedBy"); bdata.remove("phone");
+            bdata.remove("usedAt"); bdata.remove("scannedBy");
             bdata.remove("tripDocId"); bdata.remove("departureKey");
+            if(!withPhone || b.phone.isEmpty()) bdata.remove("phone");
             java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
             if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
             tx.set(bRef,bdata);
             tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
             return b;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(done::ok).addOnFailureListener(new com.google.android.gms.tasks.OnFailureListener() {
+            public void onFailure(Exception e) {
+                // A refusal on the phone field alone: put the booking in without it rather than lose the guest.
+                String msg = e == null || e.getMessage() == null ? "" : e.getMessage().toLowerCase(java.util.Locale.US);
+                if (withPhone && (msg.contains("permission") || msg.contains("not allowed"))) {
+                    bookWalkIn(tripId, seats, date, guestName, guestPhone, pickup, language, false, done);
+                    return;
+                }
+                done.fail(e);
+            }
+        });
     }
 
     /** The seasonal cut on one booking, from the trip's own season window. */
@@ -983,7 +1009,7 @@ final class CloudStore {
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
             DocumentSnapshot bs=tx.get(b);
-            if(!bs.exists())return (Void)null;            // already gone: the result the user asked for
+            if(!bs.exists())throw new IllegalStateException("This booking no longer exists.");
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
             if(me==null||!writeUid().equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
             if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
@@ -1014,12 +1040,16 @@ final class CloudStore {
         changed();
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
-    void adminCancel(String id,Done<Void> done){
+    void adminCancel(String id,Done<Void> done){ adminCancel(id, "", done); }
+
+    /** ADM-05: the desk cancels, and the reason it picked goes into the log with the booking. */
+    void adminCancel(String id, final String reason, Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
             DocumentSnapshot bs=tx.get(b);
-            if(!bs.exists())return (Void)null;            // already gone: nothing left to do
+            // Reporting success for a document that is not there is how a cancel silently disappears.
+            if(!bs.exists())throw new IllegalStateException("This booking no longer exists.");
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
             if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
@@ -1036,7 +1066,14 @@ final class CloudStore {
                 tx.update(dr,"seatsLeft",back,"lastBooking",id);
             }
             return (Void)null;
-        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v->{
+            markCancelledLocal(id);
+            if(reason!=null&&!reason.isEmpty()){
+                String act="booking_cancelled: "+reason;
+                logActivity(act.length()>60?act.substring(0,60):act,id,0);
+            }
+            done.ok(v);
+        }).addOnFailureListener(done::fail);
     }
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
@@ -1091,8 +1128,11 @@ final class CloudStore {
         Map<String,Object> m = new HashMap<>();
         m.put("usedAt", 0L);
         m.put("scannedBy", "");
+        String why = reason == null ? "" : reason.trim();
+        String act = why.isEmpty() ? "check_in_reset" : "check_in_reset: " + why;
+        final String line = act.length() > 60 ? act.substring(0, 60) : act;
         db.collection("bookings").document(bookingId).update(m)
-                .addOnSuccessListener(v -> { logActivity("check_in_reset", bookingId, 0); done.ok(null); })
+                .addOnSuccessListener(v -> { logActivity(line, bookingId, 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
     }
 

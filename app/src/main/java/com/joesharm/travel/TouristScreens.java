@@ -705,7 +705,7 @@ abstract class TouristScreens extends AuthScreens {
         seatsChip.setGravity(Gravity.CENTER);
         seatsChip.setPadding(dp(8), dp(4), dp(8), dp(4));
         GradientDrawable sbg = new GradientDrawable();
-        sbg.setColor(0xFFE8F3EC);
+        sbg.setColor(0xFFE6F0E9);
         sbg.setCornerRadius(dp(8));
         seatsChip.setBackground(sbg);
         seatsChip.setVisibility(depLeft > 0 && depLeft <= 5 ? View.VISIBLE : View.GONE);

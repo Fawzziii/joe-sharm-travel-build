@@ -680,7 +680,7 @@ abstract class UiWidgets extends UiBase {
         int total = bs.size(), cancelled = 0;
         long revenue = 0, collected = 0;
         for (Store.Booking k : bs) {
-            if ("cancelled".equals(k.status)) { cancelled++; continue; }
+            if (k.cancelled()) { cancelled++; continue; }
             revenue += k.amount;
             collected += k.paidTotal();
         }

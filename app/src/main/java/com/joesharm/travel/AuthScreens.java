@@ -802,6 +802,7 @@ abstract class AuthScreens extends UiHelpers {
         if (tab == 0) {
             homeGreeting(b);
             homeSearch(b);
+            if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);
             if (adminUi()) AdminExtra.toolsCard((MainActivity) this, b);
             homeListSection(b);
@@ -890,15 +891,31 @@ abstract class AuthScreens extends UiHelpers {
             gd.show();
             return;
         }
+        final long paidShown = k.paidUsd() > 0 ? k.paidUsd() : k.paidTotal();
+        final boolean paidBooking = paidShown > 0;
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(24), dp(24), dp(24), dp(20));
         TextView ct = tv(T("cancel_title"), 20, NAVY, true);
         ct.setGravity(Gravity.CENTER_HORIZONTAL);
         f.addView(ct);
-        TextView cb = tv(T("cancel_body"), 13, 0xFF4A5560, false);
-        cb.setGravity(Gravity.CENTER_HORIZONTAL);
-        f.addView(cb, lp(8));
+        // ADM-05: the facts of the booking sit inside the sheet, so the desk cancels the right one.
+        LinearLayout mini = new LinearLayout(this);
+        mini.setOrientation(LinearLayout.VERTICAL);
+        mini.setBackground(round(0xFFF3EEE2, 12));
+        mini.setPadding(dp(12), dp(10), dp(12), dp(10));
+        mini.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 13, INK, true));
+        mini.addView(tv(k.title, 13, INK, false), lp(2));
+        mini.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + peopleCount(k.seats), 13, MUTED, false), lp(2));
+        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mp.topMargin = dp(10);
+        mp.bottomMargin = dp(8);
+        f.addView(mini, mp);
+        String moneyLine = paidBooking
+                ? String.format(java.util.Locale.US, T("cancel_money_paid"), amountWithCode(paidShown, "USD"))
+                : T("no_payment_recorded");
+        f.addView(tv(moneyLine, 13, 0xFF4A5560, false), lp(4));
         final Dialog dlg = cardDialog(f, 312);
         // A18: the safe choice is the filled button; cancelling is a red text link under it.
         Button keep = btn(T("keep_booking"), CORAL);
@@ -916,15 +933,57 @@ abstract class AuthScreens extends UiHelpers {
             public void onClick(View v) {
                 dlg.dismiss();
                 if (busy) return;
+                // A paid booking needs a reason before it is cancelled: the money has to be explained.
+                if (byAdmin && paidBooking) { cancelReasonSheet(k); return; }
                 busy = true;
                 CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
                     public void fail(Exception e) { busy = false; showError(e); }
                 };
-                if (byAdmin) store.adminCancel(k.id, d); else store.cancel(k.id, d);
+                if (byAdmin) store.adminCancel(k.id, "", d); else store.cancel(k.id, d);
             }
         });
         f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dlg.show();
+    }
+
+
+    /** The five reasons the desk may cancel for. One tap picks it, and it goes into the log. */
+    void cancelReasonSheet(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), dp(10));
+        f.addView(tv(T("cancel_reason_q"), 20, NAVY, true));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
+        final Dialog dlg = sheet(f);
+        final String[] keys = {"reason_customer", "reason_weather", "reason_breakdown", "reason_illness", "reason_other"};
+        for (final String key : keys) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(52));
+            row.addView(tv(T(key), 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(tv(rtl() ? "\u2039" : "\u203a", 20, 0xFF4A5560, false));
+            if (rtl()) mirrorRow(row);
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    dlg.dismiss();
+                    if (busy) return;
+                    busy = true;
+                    store.adminCancel(k.id, T(key), new CloudStore.Done<Void>() {
+                        public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
+                        public void fail(Exception e) { busy = false; showError(e); }
+                    });
+                }
+            });
+            f.addView(row);
+        }
+        TextView back = textLink(T("cancel"));
+        back.setGravity(Gravity.CENTER);
+        back.setPadding(0, dp(12), 0, dp(6));
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 
