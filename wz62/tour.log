@@ -1,0 +1,373 @@
+Performing Streamed Install
+Success
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+##### STAGE 0: version check #####
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.45
+ VERSIONCODE OK 47
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next تخطي
+ == A2-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | Half day  ·  44 USD | Speed boat adventure | › | More trips | See all | Super Safari | Half day  ·  19 left | 66 USD | New | Tiran Island boat trip | Full day  ·  20 left | 55 USD | Submarine | Home | Explore | Bookings | Account
+saved xml A2-home-top
+shot A2-home-top
+##### A6 zero result FIRST (low band) #####
+ tap desc 'Filters' at [975 559]
+ band low at [561 1150]
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### A5 mid band #####
+ tap desc 'Filters' at [975 559]
+ MISS band mid
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A5-filters-active
+shot A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### reset filters #####
+ tap desc 'Filters' at [975 559]
+ tapx 'clear all' at [279 1962]
+ MISS apply
+##### A3 home scrolled + cards #####
+ SCROLL: moved
+ == A3-home-scrolled-1
+ ON SCREEN: Super Safari | Half day  ·  19 left | 66 USD | New | Tiran Island boat trip | Full day  ·  20 left | 55 USD | Submarine | Half day  ·  20 seats left | 33 USD | Nearby trips | See all | Boat trip to Ras Mohammed and White Island | 61 USD | Evening cruise | Half day  ·  20 left | 50 USD | Bedouin dinner with camel ride | 39 USD | All trips | Speed boat adventure | Half day  ·  7 seats left | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: moved
+ == A3-home-scrolled-2
+ ON SCREEN: Full day  ·  20 left | 61 USD | New | Half day  ·  20 left | 50 USD | 39 USD | All trips | See all | Speed boat adventure | Half day  ·  7 seats left | 44 USD | Super Safari | Half day  ·  19 seats left | 66 USD | Tiran Island boat trip | Full day  ·  20 seats left | 55 USD | Submarine | Half day  ·  20 seats left | 33 USD | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ CARDS(home-scrolled):
+   card [42,512] 996x377 px = 379.4 x 143.6 dp
+   card [42,921] 996x377 px = 379.4 x 143.6 dp
+   card [42,1330] 996x377 px = 379.4 x 143.6 dp
+   card [42,1739] 996x377 px = 379.4 x 143.6 dp
+##### A9 trip + booking form #####
+ tap text 'Tiran Island boat trip' at [696 1651]
+ == A9-trip-top
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 seats left | Free cancellation up to 12 hours before the trip | Thu, 17 Dec · 8:30 AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 55 USD | per person | Book now
+saved xml A9-trip-top
+shot A9-trip-top
+ PARA 996x138 px (52.6 dp tall) bounds=[42,1493][1038,1631] text='Sunbathe, snorkel or dive in the clear water around Tiran Is'
+ tap text 'book now' at [841 2218]
+ == A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+ tap text '17 december' at [539 764]
+ SCROLL: no change
+ == A13-booking-form-bottom-1
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+ SCROLL: no change
+ == A13-booking-form-bottom-2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-2
+shot A13-booking-form-bottom-2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+##### fill the booking form (guest) #####
+##### scroll the form to find the pickup field #####
+ pickup visible after swipe 1
+ == A13d-form-scrolled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13d-form-scrolled
+shot A13d-form-scrolled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ FORM_EDITTEXTS: 1
+ FORM_HINTS: set()
+ FORM_TEXT2: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ tap field 'hotel name or address' at [540 1445]
+ typed 'hotel name or address' OK
+ == A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13c-booking-filled
+shot A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ BOTTOMBAR_NODES: 55 USD @y2087-2220 x42-565 || Booking total @y2220-2292 x42-565 || Sign in to confirm @y2118-2260 x565-1038
+##### A14a confirm -> sign-in gate #####
+ tapx 'sign in to confirm' at [801 2189]
+ == A14a-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml A14a-gate
+shot A14a-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+text="Sign in to confirm your booking  ·  17 Dec"
+ SIGN-IN GATE shown -> signing in with the QA account
+ tap field 'email' at [592 1043]
+ typed 'email' OK
+ tap field 'password' at [530 1238]
+ typed 'password' NOT CONFIRMED
+ == A14b-signin-filled
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml A14b-signin-filled
+shot A14b-signin-filled
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign in' at [540 1540]
+ == A14a-submitting
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | D3SZKM | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+saved xml A14a-submitting
+shot A14a-submitting
+ == A14c-after-signin
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | D3SZKM | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+saved xml A14c-after-signin
+shot A14c-after-signin
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | D3SZKM | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+##### A14 check: what happened after auth #####
+ AFTER_AUTH: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | D3SZKM | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ PICKUP_KEPT: True
+ ON_FORM: False
+ AUTH_ERRORS: []
+##### scroll to the pickup field after auth #####
+ pickup visible after swipe 1
+ == A14d-form-after-auth-scrolled
+ ON SCREEN: Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Bookings | Show QR | Your guide | +201015194515 | WhatsApp | Call | Home | Explore | Account
+saved xml A14d-form-after-auth-scrolled
+shot A14d-form-after-auth-scrolled
+ ON SCREEN: Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Bookings | Show QR | Your guide | +201015194515 | WhatsApp | Call | Home | Explore | Account
+ PICKUP_AFTER_SCROLL: True
+ PICKUP_NODES: ['Pickup point', 'Sunrise Hotel, Naama Bay']
+ ERRORS: []
+ FORM_TEXT: Date and departure | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Paid now | 0 USD | Remaining | Cash only — pay the guide on the day of the trip. | Bookings | Show QR | Your guide | +201015194515 | WhatsApp | Call | Home | Explore | Account
+##### confirm the booking #####
+ MISS exact 'sign in to confirm'
+ MISS exact 'confirm booking'
+ bottom CTA at [301 1798]
+ == A14e-success
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+saved xml A14e-success
+shot A14e-success
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ SUCCESSTXT: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14f-success-final
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+saved xml A14f-success-final
+shot A14f-success-final
+##### A16 bookings #####
+ app not in front, relaunching
+tap 'Bookings' at [671 2267]
+ == A16-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+##### Show QR #####
+ tapx 'show qr' at [301 1316]
+ == A16b-show-qr
+ ON SCREEN: Ticket | D3SZKM | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | Close
+saved xml A16b-show-qr
+shot A16b-show-qr
+ ON SCREEN: Ticket | D3SZKM | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | Close
+##### A17: tapping the booking card #####
+ booking card at [540 1487]
+ == A17-card-tap-result
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A17-card-tap-result
+shot A17-card-tap-result
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ REBOOK_BOTTOMBAR: 55 USD @y2087-2220 x42-565 || Booking total @y2220-2292 x42-565 || Confirm booking @y2118-2260 x565-1038
+##### A18 cancel sheet (open only, never confirm) #####
+ tapx 'cancel booking' at [778 1316]
+ == A18-cancel-sheet
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+ CANCELSHEET: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+##### dismiss, keep the booking #####
+ == A18b-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+saved xml A18b-after-dismiss
+shot A18b-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+ STILL_BOOKED: True | Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the numbe
+no crash
+--- EN done ---
+total 15752
+-rw-r--r-- 1 runner runner   110972 Dec 16 09:07 A1-welcome.png
+-rw-r--r-- 1 runner runner     9228 Dec 16 09:07 A1-welcome.xml
+-rw-r--r-- 1 runner runner   173161 Dec 16 09:11 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner    16745 Dec 16 09:11 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner   155700 Dec 16 09:11 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner    16745 Dec 16 09:11 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner   155765 Dec 16 09:11 A13-booking-form-bottom-2.png
+-rw-r--r-- 1 runner runner    16745 Dec 16 09:11 A13-booking-form-bottom-2.xml
+-rw-r--r-- 1 runner runner   137213 Dec 16 09:12 A13c-booking-filled.png
+-rw-r--r-- 1 runner runner    13041 Dec 16 09:12 A13c-booking-filled.xml
+-rw-r--r-- 1 runner runner   150592 Dec 16 09:12 A13d-form-scrolled.png
+-rw-r--r-- 1 runner runner    13708 Dec 16 09:12 A13d-form-scrolled.xml
+-rw-r--r-- 1 runner runner   116217 Dec 16 09:12 A14a-gate.png
+-rw-r--r-- 1 runner runner    11890 Dec 16 09:12 A14a-gate.xml
+-rw-r--r-- 1 runner runner   177536 Dec 16 09:13 A14a-submitting.png
+-rw-r--r-- 1 runner runner    19041 Dec 16 09:13 A14a-submitting.xml
+-rw-r--r-- 1 runner runner   119890 Dec 16 09:13 A14b-signin-filled.png
+-rw-r--r-- 1 runner runner    11953 Dec 16 09:13 A14b-signin-filled.xml
+-rw-r--r-- 1 runner runner   177536 Dec 16 09:13 A14c-after-signin.png
+-rw-r--r-- 1 runner runner    19041 Dec 16 09:13 A14c-after-signin.xml
+-rw-r--r-- 1 runner runner   174837 Dec 16 09:13 A14d-form-after-auth-scrolled.png
+-rw-r--r-- 1 runner runner    18320 Dec 16 09:13 A14d-form-after-auth-scrolled.xml
+-rw-r--r-- 1 runner runner   128618 Dec 16 09:14 A14e-success.png
+-rw-r--r-- 1 runner runner     7194 Dec 16 09:14 A14e-success.xml
+-rw-r--r-- 1 runner runner   128618 Dec 16 09:14 A14f-success-final.png
+-rw-r--r-- 1 runner runner     7194 Dec 16 09:14 A14f-success-final.xml
+-rw-r--r-- 1 runner runner   208975 Dec 16 09:15 A16-bookings.png
+-rw-r--r-- 1 runner runner    17138 Dec 16 09:15 A16-bookings.xml
+-rw-r--r-- 1 runner runner   123417 Dec 16 09:15 A16b-show-qr.png
+-rw-r--r-- 1 runner runner     4166 Dec 16 09:15 A16b-show-qr.xml
+-rw-r--r-- 1 runner runner   178604 Dec 16 09:15 A17-card-tap-result.png
+-rw-r--r-- 1 runner runner    16125 Dec 16 09:15 A17-card-tap-result.xml
+-rw-r--r-- 1 runner runner   205360 Dec 16 09:16 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner     5546 Dec 16 09:16 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner   209124 Dec 16 09:16 A18b-after-dismiss.png
+-rw-r--r-- 1 runner runner    17138 Dec 16 09:16 A18b-after-dismiss.xml
+-rw-r--r-- 1 runner runner   736591 Dec 16 09:08 A2-home-top.png
+-rw-r--r-- 1 runner runner    28959 Dec 16 09:08 A2-home-top.xml
+-rw-r--r-- 1 runner runner   657475 Dec 16 09:10 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner    39682 Dec 16 09:10 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner   443686 Dec 16 09:10 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner    34035 Dec 16 09:10 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner   130344 Dec 16 09:09 A5-filters-active.png
+-rw-r--r-- 1 runner runner    19291 Dec 16 09:09 A5-filters-active.xml
+-rw-r--r-- 1 runner runner   130271 Dec 16 09:09 A6-zero-results.png
+-rw-r--r-- 1 runner runner    19291 Dec 16 09:09 A6-zero-results.xml
+-rw-r--r-- 1 runner runner   614694 Dec 16 09:10 A9-trip-top.png
+-rw-r--r-- 1 runner runner    15032 Dec 16 09:10 A9-trip-top.xml
+-rw-r--r-- 1 runner runner 10068771 Dec 16 09:16 lc.txt
