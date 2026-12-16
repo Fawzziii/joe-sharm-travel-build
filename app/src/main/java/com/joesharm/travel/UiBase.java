@@ -977,34 +977,49 @@ abstract class UiBase extends Activity {
     }
 
 
+    /** The one empty state: a 96dp disc, a 40dp gold icon, a 20sp title, one line and an action. */
     View emptyState(int iconRes, String title, String sub, String action, final Runnable run) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
-        c.setPadding(dp(20), dp(44), dp(20), dp(20));
+        c.setPadding(dp(24), dp(24), dp(24), dp(24));
         LinearLayout circle = new LinearLayout(this);
         circle.setGravity(Gravity.CENTER);
-        // A sand disc with a gold icon: the old 8% gold tint vanished on cream and white cards.
-        circle.setBackground(round(0xFFF1E8D6, 40));
-        circle.addView(vicon(iconRes, 0xFF8A6A1F, 30), new LinearLayout.LayoutParams(dp(30), dp(30)));
-        c.addView(circle, new LinearLayout.LayoutParams(dp(80), dp(80)));
+        circle.setBackground(round(0xFFF3EEE1, 48));
+        circle.addView(vicon(iconRes, 0xFF8A6A1F, 40), new LinearLayout.LayoutParams(dp(40), dp(40)));
+        c.addView(circle, new LinearLayout.LayoutParams(dp(96), dp(96)));
         TextView t = tv(title, 20, NAVY, true);
         t.setGravity(Gravity.CENTER);
-        c.addView(t, lp(16));
-        TextView d = tv(sub, 13, MUTED, false);
+        c.addView(t, lp(24));
+        TextView d = tv(sub, 15, 0xFF4A5560, false);
         d.setGravity(Gravity.CENTER);
-        c.addView(d, lp(6));
+        c.addView(d, lp(8));
         if (action != null && run != null) {
-            Button b = btn(action, TEAL);
+            TextView b = tv(action, 15, NAVY, true);
+            b.setGravity(Gravity.CENTER);
+            GradientDrawable og = new GradientDrawable();
+            og.setColor(Color.WHITE);
+            og.setCornerRadius(dp(16));
+            og.setStroke(dp(1), 0xFFEDE6D6);
+            b.setBackground(og);
+            b.setPadding(dp(24), 0, dp(24), 0);
             b.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { run.run(); }
             });
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            bp.topMargin = dp(18);
-            c.addView(b, bp);
+            c.addView(b, new LinearLayout.LayoutParams(-2, dp(48)));
         }
         return c;
+    }
+
+
+    /** The same block, centred in the space it is given: used where the screen has nothing else. */
+    View emptyScreen(int iconRes, String title, String sub, String action, final Runnable run) {
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.setGravity(Gravity.CENTER);
+        wrap.setMinimumHeight(Math.max(dp(240), getResources().getDisplayMetrics().heightPixels - dp(340)));
+        wrap.addView(emptyState(iconRes, title, sub, action, run), new LinearLayout.LayoutParams(-1, -2));
+        return wrap;
     }
 
 
@@ -1567,48 +1582,54 @@ abstract class UiBase extends Activity {
 
 
     View guestLine() {
+        // X-09/X-10: one inline guest block, and the whole 44dp row is the target, not the two words.
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
-        TextView a = tv(T("guest_browsing") + "  ", 13, 0xFF4A5560, false);
-        TextView l = tv(T("auth_signin"), 13, 0xFF8A6A1F, true);
+        r.setMinimumHeight(dp(44));
+        TextView a = tv(T("guest_browsing") + "  \u00b7  ", 13, 0xFF4A5560, false);
+        TextView l = tv(T("auth_signin"), 15, 0xFF8A6A1F, true);
         l.setPaintFlags(l.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
-        l.setOnClickListener(v -> promptSignIn());
         r.addView(a); r.addView(l);
         if (rtl()) mirrorRow(r);
+        r.setOnClickListener(v -> promptSignIn());
+        r.setClickable(true);
+        r.setFocusable(true);
         return r;
     }
 
 
     View guestCard() {
-        // A15-01: a centred empty state - a 96dp ring with a ticket, a title, two lines and two actions.
+        // A15-01: no card - a centred block with the ticket disc, a title, one line and two actions.
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setGravity(Gravity.CENTER_HORIZONTAL);
-        c.setPadding(dp(8), dp(72), dp(8), dp(24));
-        android.widget.FrameLayout ring = new android.widget.FrameLayout(this);
-        GradientDrawable rg = new GradientDrawable();
-        rg.setShape(GradientDrawable.OVAL);
-        rg.setColor(Color.WHITE);
-        rg.setStroke(dp(1), 0xFFEDE6D6);
-        ring.setBackground(rg);
-        ImageView ic = new ImageView(this);
-        ic.setImageResource(R.drawable.ic_ticket);
-        ic.setColorFilter(NAVY);
-        ring.addView(ic, new android.widget.FrameLayout.LayoutParams(dp(40), dp(40), Gravity.CENTER));
-        c.addView(ring, new LinearLayout.LayoutParams(dp(96), dp(96)));
-        TextView ttl = tv(T("guest_card_t"), 20, NAVY, true);
+        c.setGravity(Gravity.CENTER);
+        c.setMinimumHeight(Math.max(dp(240), getResources().getDisplayMetrics().heightPixels - dp(300)));
+        LinearLayout circle = new LinearLayout(this);
+        circle.setGravity(Gravity.CENTER);
+        circle.setBackground(round(0xFFF3EEE1, 48));
+        circle.addView(vicon(R.drawable.ic_ticket, 0xFF8A6A1F, 40), new LinearLayout.LayoutParams(dp(40), dp(40)));
+        c.addView(circle, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        TextView ttl = tv(L4("No bookings yet", "\u0411\u0440\u043e\u043d\u0435\u0439 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442", "Nessuna prenotazione", "\u0645\u0641\u064a\u0634 \u062d\u062c\u0648\u0632\u0627\u062a \u0644\u0633\u0647"), 20, NAVY, true);
         ttl.setGravity(Gravity.CENTER);
-        c.addView(ttl, lp(20));
-        TextView sub = tv(T("guest_card_s"), 13, 0xFF4A5560, false);
+        c.addView(ttl, lp(24));
+        TextView sub = tv(L4("Sign in to see your bookings.", "\u0412\u043e\u0439\u0434\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u0443\u0432\u0438\u0434\u0435\u0442\u044c \u0431\u0440\u043e\u043d\u0438.", "Accedi per vedere le prenotazioni.", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0634\u0648\u0641 \u062d\u062c\u0648\u0632\u0627\u062a\u0643."), 15, 0xFF4A5560, false);
         sub.setGravity(Gravity.CENTER);
         c.addView(sub, lp(8));
-        Button b = btn(T("auth_signin"), CORAL);
+        TextView b = tv(T("auth_signin"), 15, NAVY, true);
+        b.setGravity(Gravity.CENTER);
+        GradientDrawable og = new GradientDrawable();
+        og.setColor(Color.WHITE);
+        og.setCornerRadius(dp(16));
+        og.setStroke(dp(1), 0xFFEDE6D6);
+        b.setBackground(og);
         b.setOnClickListener(v -> promptSignIn());
-        c.addView(b, new LinearLayout.LayoutParams(-1, dp(48)));
+        c.addView(b, new LinearLayout.LayoutParams(dp(200), dp(48)));
         TextView keep = tv(L4("Keep browsing", "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u043f\u043e\u0438\u0441\u043a", "Continua a cercare", "\u0643\u0645\u0651\u0644 \u062a\u0635\u0641\u0651\u062d"), 15, NAVY, true);
         keep.setGravity(Gravity.CENTER);
         keep.setOnClickListener(v -> { tab = 0; render(); });
-        c.addView(keep, new LinearLayout.LayoutParams(-1, dp(44)));
+        LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(-2, dp(44));
+        kl.topMargin = dp(12);
+        c.addView(keep, kl);
         return c;
     }
 

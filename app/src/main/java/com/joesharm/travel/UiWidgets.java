@@ -348,9 +348,9 @@ abstract class UiWidgets extends UiBase {
                     render();
                 }
             });
-            // The chips share the row evenly: four equal cells with an 8dp gap, no dead space.
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) { if (rtl()) p.rightMargin = dp(8); else p.leftMargin = dp(8); }
+            // A19-02: four equal 44dp cells with a 12dp gap, the same rule as the currency row.
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            if (i > 0) { if (rtl()) p.rightMargin = dp(12); else p.leftMargin = dp(12); }
             c.setGravity(Gravity.CENTER);
             lr.addView(c, p);
         }
@@ -1509,13 +1509,16 @@ abstract class UiWidgets extends UiBase {
         LinearLayout c = whiteCard(16);
         c.addView(tv(L4("Currency", "\u0412\u0430\u043b\u044e\u0442\u0430", "Valuta", "\u0627\u0644\u0639\u0645\u0644\u0629"), 13, TEAL, true));
         LinearLayout lr = new LinearLayout(this);
-        lr.setPadding(0, dp(10), 0, 0);
+        lr.setPadding(0, dp(12), 0, 0);
         final String cur = curCode();
-        for (final String k : CURS) {
+        for (int i = 0; i < CURS.length; i++) {
+            final String k = CURS[i];
             TextView ch = pickChip(k, k.equals(cur));
             ch.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sp.edit().putString("cur", k).apply(); render(); } });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
-            if (rtl()) p.leftMargin = dp(6); else p.rightMargin = dp(6);
+            ch.setGravity(Gravity.CENTER);
+            // A19-02: four equal cells, the same rule the language row uses.
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            if (i > 0) { if (rtl()) p.rightMargin = dp(12); else p.leftMargin = dp(12); }
             lr.addView(ch, p);
         }
         if (rtl()) { lr.setGravity(Gravity.RIGHT); mirrorRow(lr); }
@@ -1979,7 +1982,21 @@ abstract class UiWidgets extends UiBase {
         for (Store.Trip t : store.trips()) if (tripVisible(t, u) && matchesQuery(t) && matchesFilters(t)) vis.add(t);
         // The filters live in the sheet behind the search button now; no second row of chips here.
         if (vis.isEmpty()) {
-            b.addView(emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe, T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"), L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null), lp(6));
+            // A6: the block is centred and always offers the way out of the filter that emptied it.
+            final boolean narrowed = activeFilterCount() > 0 || !homeQuery.trim().isEmpty();
+            String title = narrowed
+                    ? L4("No trips match your filters", "\u041d\u0435\u0442 \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u043f\u043e \u0444\u0438\u043b\u044c\u0442\u0440\u0430\u043c", "Nessuna gita con questi filtri", "\u0645\u0641\u064a\u0634 \u0631\u062d\u0644\u0627\u062a \u0628\u062a\u0637\u0627\u0628\u0642 \u0627\u0644\u0641\u0644\u0627\u062a\u0631")
+                    : T("no_trips");
+            String sub = narrowed
+                    ? L4("Try a different price range or clear the filters.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u043e\u0439 \u0434\u0438\u0430\u043f\u0430\u0437\u043e\u043d \u0446\u0435\u043d \u0438\u043b\u0438 \u0441\u0431\u0440\u043e\u0441\u044c\u0442\u0435 \u0444\u0438\u043b\u044c\u0442\u0440\u044b.", "Prova un altro intervallo di prezzo o azzera i filtri.", "\u062c\u0631\u0651\u0628 \u0646\u0637\u0627\u0642 \u0633\u0639\u0631 \u062a\u0627\u0646\u064a \u0623\u0648 \u0634\u064a\u0644 \u0627\u0644\u0641\u0644\u0627\u062a\u0631.")
+                    : L4("Trips will appear here once they are published.", "\u041f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e\u0441\u043b\u0435 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438.", "Le gite appariranno qui dopo la pubblicazione.", "\u0627\u0644\u0631\u062d\u0644\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0628\u0639\u062f \u0645\u0627 \u062a\u062a\u0646\u0634\u0631.");
+            String act = narrowed
+                    ? L4("Clear filters", "\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0444\u0438\u043b\u044c\u0442\u0440\u044b", "Azzera i filtri", "\u0634\u064a\u0644 \u0627\u0644\u0641\u0644\u0627\u062a\u0631")
+                    : L4("Browse all trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u0643\u0644 \u0627\u0644\u0631\u062d\u0644\u0627\u062a");
+            Runnable act2 = narrowed
+                    ? new Runnable() { public void run() { clearAllFilters(); homeQuery = ""; render(); } }
+                    : new Runnable() { public void run() { tab = 1; render(); } };
+            b.addView(emptyScreen(R.drawable.ic_globe, title, sub, act, act2), lp(6));
             return;
         }
         if (!homeQuery.trim().isEmpty()) {

@@ -104,17 +104,42 @@ abstract class TouristScreens extends AuthScreens {
     void settingsScreen(LinearLayout b) {
         Store.User u = store.session();
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        if (customerSettings()) tabWordmark(b);
+        if (customerSettings()) {
+            // A19-01: the Account tab gets the same 24sp page title the other tabs have.
+            TextView pageTitle = tv(L4("Account", "\u0410\u043a\u043a\u0430\u0443\u043d\u0442", "Account", "\u0627\u0644\u062d\u0633\u0627\u0628"), 24, NAVY, true);
+            pageTitle.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+            b.addView(pageTitle, lp(24));
+        }
 
-        LinearLayout idc = whiteCard(16);
+        LinearLayout idc = whiteCard(20);
         if (isGuest()) {
-            idc.addView(tv(T("guest_card_t"), 15, NAVY, true));
-            TextView gs = tv(T("guest_card_s"), 12, MUTED, false);
-            gs.setGravity(ga);
-            idc.addView(gs, lp(4));
-            Button si = btn(T("auth_signin"), CORAL);
+            // A19-08: a profile block, not a card: avatar, name, one line and an outline press.
+            LinearLayout prof = new LinearLayout(this);
+            prof.setOrientation(LinearLayout.VERTICAL);
+            prof.setGravity(Gravity.CENTER_HORIZONTAL);
+            LinearLayout av = new LinearLayout(this);
+            av.setGravity(Gravity.CENTER);
+            av.setBackground(round(0xFFF3EEE1, 32));
+            av.addView(vicon(R.drawable.ic_person, NAVY, 28), new LinearLayout.LayoutParams(dp(28), dp(28)));
+            prof.addView(av, new LinearLayout.LayoutParams(dp(64), dp(64)));
+            TextView nm = tv(L4("Guest", "\u0413\u043e\u0441\u0442\u044c", "Ospite", "\u0636\u064a\u0641"), 20, NAVY, true);
+            nm.setGravity(Gravity.CENTER);
+            prof.addView(nm, lp(12));
+            TextView st = tv(L4("Browsing without an account", "\u0411\u0435\u0437 \u0430\u043a\u043a\u0430\u0443\u043d\u0442\u0430", "Senza account", "\u0628\u062a\u062a\u0635\u0641\u0651\u062d \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628"), 13, 0xFF4A5560, false);
+            st.setGravity(Gravity.CENTER);
+            prof.addView(st, lp(2));
+            TextView si = tv(T("auth_signin"), 15, NAVY, true);
+            si.setGravity(Gravity.CENTER);
+            GradientDrawable og = new GradientDrawable();
+            og.setColor(Color.WHITE);
+            og.setCornerRadius(dp(16));
+            og.setStroke(dp(1), 0xFFEDE6D6);
+            si.setBackground(og);
             tap(si, new Runnable() { public void run() { promptSignIn(); } });
-            idc.addView(si, lp(12));
+            LinearLayout.LayoutParams silp = new LinearLayout.LayoutParams(dp(160), dp(48));
+            silp.topMargin = dp(16);
+            prof.addView(si, silp);
+            idc.addView(prof);
         } else if (u != null) {
             LinearLayout top = new LinearLayout(this);
             top.setGravity(Gravity.CENTER_VERTICAL);
@@ -146,14 +171,14 @@ abstract class TouristScreens extends AuthScreens {
         }
         b.addView(idc, lp(12));
 
-        LinearLayout lc = whiteCard(16);
-        lc.addView(tv(L4("Language", "\u042f\u0437\u044b\u043a", "Lingua", "\u0627\u0644\u0644\u063a\u0629"), 13, TEAL, true));
+        LinearLayout lc = whiteCard(20);
+        lc.addView(tv(L4("Language", "\u042f\u0437\u044b\u043a", "Lingua", "\u0627\u0644\u0644\u063a\u0629"), 15, NAVY, true));
         langRow(lc);
         b.addView(lc, lp(10));
 
         if (!staffUi()) currencyCard(b);
 
-        LinearLayout rc = whiteCard(16);
+        LinearLayout rc = whiteCard(20);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout txt = new LinearLayout(this);
@@ -161,17 +186,32 @@ abstract class TouristScreens extends AuthScreens {
         txt.addView(tv(T("set_reminders"), 15, INK, true));
         txt.addView(tv(T("set_reminder_sub"), 12, MUTED, false), lp(3));
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final android.widget.Switch tog = new android.widget.Switch(this);
-        tog.setChecked(sp.getBoolean("reminders", true));
-        // The default turquoise accent fights the palette: navy thumb, pale track.
-        if (tog.getThumbDrawable() != null) tog.getThumbDrawable().setTint(NAVY);
-        if (tog.getTrackDrawable() != null) tog.getTrackDrawable().setTint(0x330A1F33);
-        tog.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-            public void onCheckedChanged(android.widget.CompoundButton b2, boolean on2) {
-                sp.edit().putBoolean("reminders", on2).apply();
-            }
-        });
-        row.addView(tog);
+        // A19-06: a 48x28 switch drawn in the app's own palette, not the platform switch.
+        final boolean[] onState = {sp.getBoolean("reminders", true)};
+        final android.widget.FrameLayout sw = new android.widget.FrameLayout(this);
+        final View thumb = new View(this);
+        GradientDrawable tg = new GradientDrawable();
+        tg.setShape(GradientDrawable.OVAL);
+        tg.setColor(Color.WHITE);
+        thumb.setBackground(tg);
+        final Runnable paintSw = new Runnable() { public void run() {
+            GradientDrawable tr = new GradientDrawable();
+            tr.setCornerRadius(dp(14));
+            tr.setColor(onState[0] ? NAVY : 0xFFEDE6D6);
+            sw.setBackground(tr);
+            android.widget.FrameLayout.LayoutParams tp = new android.widget.FrameLayout.LayoutParams(
+                    dp(24), dp(24), Gravity.CENTER_VERTICAL | (onState[0] ? Gravity.RIGHT : Gravity.LEFT));
+            tp.leftMargin = dp(2); tp.rightMargin = dp(2);
+            thumb.setLayoutParams(tp);
+        } };
+        sw.addView(thumb, new android.widget.FrameLayout.LayoutParams(dp(24), dp(24)));
+        paintSw.run();
+        sw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            onState[0] = !onState[0];
+            sp.edit().putBoolean("reminders", onState[0]).apply();
+            paintSw.run();
+        } });
+        row.addView(sw, new LinearLayout.LayoutParams(dp(48), dp(28)));
         if (rtl()) mirrorRow(row);
         rc.addView(row);
         b.addView(rc, lp(10));
@@ -181,7 +221,7 @@ abstract class TouristScreens extends AuthScreens {
 
         // Help is its own card: the support thread and the questions, both one row away.
         if (!staffUi()) {
-            LinearLayout help = whiteCard(16);
+            LinearLayout help = whiteCard(20);
             help.addView(tv(T("help"), 15, INK, true));
             help.addView(hairline(), lp(8));
             help.addView(navRow(R.drawable.ic_mail, T("chat_with_us"), "", supportHasNew(), new Runnable() {
@@ -194,11 +234,12 @@ abstract class TouristScreens extends AuthScreens {
             b.addView(help, lp(12));
         }
 
-        LinearLayout ac = whiteCard(16);
+        LinearLayout ac = whiteCard(20);
         ac.addView(tv(T("set_app"), 15, INK, true));
-        TextView ver = tv(String.format(T("version_lbl"), BuildConfig.VERSION_NAME), 12, 0xFF8A94A0, false);
-        ver.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-        ac.addView(ver, lp(4));
+        // A19-09: the version is its own centred line, not "App - Version ...".
+        TextView ver = tv("Version " + BuildConfig.VERSION_NAME, 13, 0xFF4A5560, false);
+        ver.setGravity(Gravity.CENTER);
+        ac.addView(ver, lp(24));
         legalLinks(ac);
         b.addView(ac, lp(10));
 
