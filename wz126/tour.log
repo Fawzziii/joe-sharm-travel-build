@@ -1,0 +1,221 @@
+Performing Streamed Install
+Success
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.61
+ VERSIONCODE OK 63
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0a. cancel B3YWD6 (admin, cleanup) #####
+ edit #1 at [540 424]
+ CODE 'B3YWD6' at [540 1095]
+shot 160-admin-en-b3ywd6-detail
+saved xml 160-admin-en-b3ywd6-detail
+ md5-ok 160-admin-en-b3ywd6-detail
+ ON SCREEN: Tiran Island boat trip | B3YWD6 | Booked | Cash on the day | Trip | Date and time | Sat, 26 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Rules Check | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 8:32 PM | WhatsApp the customer | Payment | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ TAP 'Cancel booking' at [540 2099]
+shot 160-admin-en-b3ywd6-cancel-confirm
+saved xml 160-admin-en-b3ywd6-cancel-confirm
+ md5-ok 160-admin-en-b3ywd6-cancel-confirm
+ ON SCREEN: Cancel this booking? | TEST - Rules Check  ·  B3YWD6 | Tiran Island boat trip | Sat, 26 Dec · 8:30 AM  ·  1 person | No payment recorded | Keep booking | Yes, cancel
+tap 'Yes, cancel' at [539 1591]
+shot 160-admin-en-b3ywd6-cancel-sheet
+saved xml 160-admin-en-b3ywd6-cancel-sheet
+ md5-ok 160-admin-en-b3ywd6-cancel-sheet
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ TAP 'Other' at []
+ CHIP at [215 563]
+shot 160-admin-en-b3ywd6-cancel-sheet-2
+saved xml 160-admin-en-b3ywd6-cancel-sheet-2
+ md5-ok 160-admin-en-b3ywd6-cancel-sheet-2
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ bottom CTA at [540 827]
+shot 160-admin-en-b3ywd6-cancelled
+saved xml 160-admin-en-b3ywd6-cancelled
+ md5-ok 160-admin-en-b3ywd6-cancelled
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ edit #1 at [540 424]
+ CODE 'B3YWD6' at [540 1095]
+shot 160-admin-en-b3ywd6-verified
+saved xml 160-admin-en-b3ywd6-verified
+ md5-ok 160-admin-en-b3ywd6-verified
+ ON SCREEN: Tiran Island boat trip | B3YWD6 | Cancelled | Trip | Date and time | Sat, 26 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Rules Check | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 8:32 PM | Cancelled by | WhatsApp the customer | Payment | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD
+##### 0. version proof + tourist sign in #####
+shot 160-tourist-en-profile-version
+saved xml 160-tourist-en-profile-version
+ md5-ok 160-tourist-en-profile-version
+ ON SCREEN: Tiran Island boat trip | B3YWD6 | Cancelled | Trip | Date and time | Sat, 26 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Rules Check | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 8:32 PM | Cancelled by | WhatsApp the customer | Payment | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD
+ TAP 'Sign out' at []
+ TAP 'Log out' at []
+shot 160-tourist-en-login
+saved xml 160-tourist-en-login
+ md5-ok 160-tourist-en-login
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ MISS field hint 'email'
+ MISS field hint 'password'
+ MISS exact 'sign in'
+ bottom CTA at [540 827]
+MISS text among: Skip Next
+ TOURIST SIGN-IN UNCLEAR
+shot 160-tourist-en-home
+saved xml 160-tourist-en-home
+ md5-ok 160-tourist-en-home
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+##### EN: A12 trip page #####
+ TAP 'Tiran Island boat trip' at []
+ TAP 'Boat trip to Ras Mohammed' at []
+ WRONG SCREEN A12
+shot 160-tourist-en-A12-trip-WRONG
+saved xml 160-tourist-en-A12-trip-WRONG
+ md5-ok 160-tourist-en-A12-trip-WRONG
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+shot 160-tourist-en-A12-trip-2
+saved xml 160-tourist-en-A12-trip-2
+ md5-ok 160-tourist-en-A12-trip-2
+ ON SCREEN: All bookings | B3YWD6 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | TEST - Rules Check  ·  1 person  ·  Sat, 26 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 8:32 PM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+##### EN: A14 booking form + A14f confirmed #####
+ TAP 'Book now' at []
+ bottom CTA at [540 827]
+shot 160-tourist-en-A14-form
+saved xml 160-tourist-en-A14-form
+ md5-ok 160-tourist-en-A14-form
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ edit #1 at [540 1879]
+ MISS edit #2
+shot 160-tourist-en-A14-form-filled
+saved xml 160-tourist-en-A14-form-filled
+ md5-ok 160-tourist-en-A14-form-filled
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | TEST - 1.61 Review | Scan QR with camera | Cancel | Find booking
+ bottom CTA at [540 2049]
+shot 160-tourist-en-A14f-confirmed
+saved xml 160-tourist-en-A14f-confirmed
+ md5-ok 160-tourist-en-A14f-confirmed
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | TEST - 1.61 Review | Scan QR with camera | Cancel | Find booking
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | TEST - 1.61 Review | Scan QR with camera | Cancel | Find booking
+ NODES: Scan ticket@[540,1597] | The tourist shows the QR on their ph@[540,1719] | TEST - 1.61 Review@[540,1879] | Scan QR with camera@[540,2049] | Cancel@[283,2214] | Find booking@[722,2215]
+##### EN: A16 my bookings #####
+shot 160-tourist-en-A16-bookings
+saved xml 160-tourist-en-A16-bookings
+ md5-ok 160-tourist-en-A16-bookings
+ ON SCREEN: × | ? | Code not found | TEST - 1.61 REVIEW | Try again | Close | Home | Manage | Bookings | Profile
+shot 160-tourist-en-A16-bookings-2
+saved xml 160-tourist-en-A16-bookings-2
+ !! DUP 160-tourist-en-A16-bookings-2 identical to 160-tourist-en-A16-bookings.png
+ ON SCREEN: × | ? | Code not found | TEST - 1.61 REVIEW | Try again | Close | Home | Manage | Bookings | Profile
+##### EN: A17 detail + QR + A18 cancel sheet #####
+ ROW at [540 999]
+ WRONG SCREEN A17
+shot 160-tourist-en-A17-detail-WRONG
+saved xml 160-tourist-en-A17-detail-WRONG
+ md5-ok 160-tourist-en-A17-detail-WRONG
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+shot 160-tourist-en-A17-actions
+saved xml 160-tourist-en-A17-actions
+ md5-ok 160-tourist-en-A17-actions
+ ON SCREEN: × | ? | Code not found | TEST - 1.61 REVIEW | Try again | Close | Home | Manage | Bookings | Profile
+ TAP 'Show QR' at []
+ TAP 'Cancel booking' at []
+ MISS tourist cancel button
+##### AR tourist #####
+ TAP 'AR' at [503 424]
+ WRONG LANG - AR tourist screens will be WRONG
+shot 160-tourist-ar-home
+saved xml 160-tourist-ar-home
+ md5-ok 160-tourist-ar-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departure tomorrow still has seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | Scan ticket | Confirm cash | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+shot 160-tourist-ar-A16-bookings
+saved xml 160-tourist-ar-A16-bookings
+ md5-ok 160-tourist-ar-A16-bookings
+ ON SCREEN: Manage trips | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Visible | ⋯ | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | Super Safari | Sat, 19 Dec · 2:30 PM | Home | Manage | Bookings | Profile
+shot 160-tourist-ar-A16-bookings-2
+saved xml 160-tourist-ar-A16-bookings-2
+ md5-ok 160-tourist-ar-A16-bookings-2
+ ON SCREEN: Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | 20 of 20 left | Visible | ⋯ | Speed boat adventure | Sat, 19 Dec · 11:00 AM | Super Safari | Sat, 19 Dec · 2:30 PM | 19 of 20 left | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM | Evening cruise | Sun, 20 Dec · 5:30 PM | Sharm El Sheikh city tour | Home | Manage | Bookings | Profile
+ ROW at [540 625]
+ WRONG SCREEN A17-AR
+shot 160-tourist-ar-A17-detail-WRONG
+saved xml 160-tourist-ar-A17-detail-WRONG
+ md5-ok 160-tourist-ar-A17-detail-WRONG
+ ON SCREEN: ← | Publish | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English (optional) | Speed boat adventure | Short description | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+shot 160-tourist-ar-A17-actions
+saved xml 160-tourist-ar-A17-actions
+ md5-ok 160-tourist-ar-A17-actions
+ ON SCREEN: ← | Publish | Speed boat adventure | Short description | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Included in the price, one per line | Paid extra in cash, one per line | Price and schedule | Price in EUR | 40 | Seats per departure | 20 | Trip length | 5 | Save changes | Home | Manage | Bookings | Profile
+ TAP 'إلغاء الحجز' at []
+ TAP 'إلغاء الحجز' at []
+shot 160-tourist-ar-A18-cancel-sheet
+saved xml 160-tourist-ar-A18-cancel-sheet
+ md5-ok 160-tourist-ar-A18-cancel-sheet
+ ON SCREEN: ← | Publish | Price and schedule | Price in EUR | 40 | Seats per departure | 20 | Trip length | 5 | Child price (per child, EUR) | 0 | Season discount % | Season from (yyyy-mm-dd) | 2026-01-01 | Season to (yyyy-mm-dd) | Pickup point | Hotel name or address | Save changes | Home | Manage | Bookings | Profile
+no crash
+--- 1.59 admin screens AR + detail done ---
+total 14860
+-rw-r--r-- 1 runner runner   173518 Dec 16 22:48 160-admin-en-b3ywd6-cancel-confirm.png
+-rw-r--r-- 1 runner runner     4573 Dec 16 22:48 160-admin-en-b3ywd6-cancel-confirm.xml
+-rw-r--r-- 1 runner runner   109402 Dec 16 22:49 160-admin-en-b3ywd6-cancel-sheet-2.png
+-rw-r--r-- 1 runner runner    12893 Dec 16 22:49 160-admin-en-b3ywd6-cancel-sheet-2.xml
+-rw-r--r-- 1 runner runner   180618 Dec 16 22:49 160-admin-en-b3ywd6-cancel-sheet.png
+-rw-r--r-- 1 runner runner    19050 Dec 16 22:49 160-admin-en-b3ywd6-cancel-sheet.xml
+-rw-r--r-- 1 runner runner   135614 Dec 16 22:49 160-admin-en-b3ywd6-cancelled.png
+-rw-r--r-- 1 runner runner     4255 Dec 16 22:49 160-admin-en-b3ywd6-cancelled.xml
+-rw-r--r-- 1 runner runner   154067 Dec 16 22:48 160-admin-en-b3ywd6-detail.png
+-rw-r--r-- 1 runner runner    17921 Dec 16 22:48 160-admin-en-b3ywd6-detail.xml
+-rw-r--r-- 1 runner runner   152412 Dec 16 22:50 160-admin-en-b3ywd6-verified.png
+-rw-r--r-- 1 runner runner    17596 Dec 16 22:50 160-admin-en-b3ywd6-verified.xml
+-rw-r--r-- 1 runner runner   532450 Dec 16 22:56 160-tourist-ar-A16-bookings-2.png
+-rw-r--r-- 1 runner runner    26115 Dec 16 22:56 160-tourist-ar-A16-bookings-2.xml
+-rw-r--r-- 1 runner runner   455404 Dec 16 22:56 160-tourist-ar-A16-bookings.png
+-rw-r--r-- 1 runner runner    23756 Dec 16 22:56 160-tourist-ar-A16-bookings.xml
+-rw-r--r-- 1 runner runner   176647 Dec 16 22:57 160-tourist-ar-A17-actions.png
+-rw-r--r-- 1 runner runner    15110 Dec 16 22:57 160-tourist-ar-A17-actions.xml
+-rw-r--r-- 1 runner runner   178066 Dec 16 22:57 160-tourist-ar-A17-detail-WRONG.png
+-rw-r--r-- 1 runner runner    13179 Dec 16 22:57 160-tourist-ar-A17-detail-WRONG.xml
+-rw-r--r-- 1 runner runner   140766 Dec 16 22:57 160-tourist-ar-A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner    15953 Dec 16 22:57 160-tourist-ar-A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner   177965 Dec 16 22:56 160-tourist-ar-home.png
+-rw-r--r-- 1 runner runner    24008 Dec 16 22:56 160-tourist-ar-home.xml
+-rw-r--r-- 1 runner runner   160934 Dec 16 22:52 160-tourist-en-A12-trip-2.png
+-rw-r--r-- 1 runner runner    19049 Dec 16 22:52 160-tourist-en-A12-trip-2.xml
+-rw-r--r-- 1 runner runner   165274 Dec 16 22:52 160-tourist-en-A12-trip-WRONG.png
+-rw-r--r-- 1 runner runner     4255 Dec 16 22:52 160-tourist-en-A12-trip-WRONG.xml
+-rw-r--r-- 1 runner runner   178219 Dec 16 22:53 160-tourist-en-A14-form-filled.png
+-rw-r--r-- 1 runner runner     4261 Dec 16 22:53 160-tourist-en-A14-form-filled.xml
+-rw-r--r-- 1 runner runner   165440 Dec 16 22:53 160-tourist-en-A14-form.png
+-rw-r--r-- 1 runner runner     4255 Dec 16 22:53 160-tourist-en-A14-form.xml
+-rw-r--r-- 1 runner runner   177967 Dec 16 22:54 160-tourist-en-A14f-confirmed.png
+-rw-r--r-- 1 runner runner     4261 Dec 16 22:54 160-tourist-en-A14f-confirmed.xml
+-rw-r--r-- 1 runner runner    71811 Dec 16 22:54 160-tourist-en-A16-bookings-2.png
+-rw-r--r-- 1 runner runner    10161 Dec 16 22:54 160-tourist-en-A16-bookings-2.xml
+-rw-r--r-- 1 runner runner    71811 Dec 16 22:54 160-tourist-en-A16-bookings.png
+-rw-r--r-- 1 runner runner    10161 Dec 16 22:54 160-tourist-en-A16-bookings.xml
+-rw-r--r-- 1 runner runner    71255 Dec 16 22:55 160-tourist-en-A17-actions.png
+-rw-r--r-- 1 runner runner    10161 Dec 16 22:55 160-tourist-en-A17-actions.xml
+-rw-r--r-- 1 runner runner   103969 Dec 16 22:54 160-tourist-en-A17-detail-WRONG.png
+-rw-r--r-- 1 runner runner     4255 Dec 16 22:54 160-tourist-en-A17-detail-WRONG.xml
+-rw-r--r-- 1 runner runner   165330 Dec 16 22:52 160-tourist-en-home.png
+-rw-r--r-- 1 runner runner     4255 Dec 16 22:52 160-tourist-en-home.xml
+-rw-r--r-- 1 runner runner   160290 Dec 16 22:51 160-tourist-en-login.png
+-rw-r--r-- 1 runner runner    19049 Dec 16 22:51 160-tourist-en-login.xml
+-rw-r--r-- 1 runner runner   152392 Dec 16 22:51 160-tourist-en-profile-version.png
+-rw-r--r-- 1 runner runner    17596 Dec 16 22:51 160-tourist-en-profile-version.xml
+-rw-r--r-- 1 runner runner 10575566 Dec 16 22:57 lc.txt
