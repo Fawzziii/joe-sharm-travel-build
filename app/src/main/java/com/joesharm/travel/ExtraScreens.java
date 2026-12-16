@@ -398,7 +398,7 @@ abstract class ExtraScreens extends TouristScreens {
         dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
                 tv(Dates.fmt(lastWhen, LN[li]), 15, NAVY, true)), lp(10));
         dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
-                tv(nd(String.valueOf(lastCount)), 15, NAVY, true)), lp(8));
+                tv(peopleCount(lastCount), 15, NAVY, true)), lp(8));
         if (!lastPickup.isEmpty()) dc.addView(kvRow(T("pickup"), tv(lastPickup, 15, NAVY, true)), lp(8));
         b.addView(dc, lp(10));
 
@@ -434,6 +434,8 @@ abstract class ExtraScreens extends TouristScreens {
     void bookScreen(LinearLayout b) {
         final Store.Trip t = store.trip(curTrip);
         if (t == null) { go("home"); return; }
+        // The form's own reference price: a later change is compared against this, not the last trip's.
+        bkPriceSeen = usdOf(t);
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
 
         LinearLayout top = new LinearLayout(this);
@@ -534,7 +536,7 @@ abstract class ExtraScreens extends TouristScreens {
         bkMoreBox = new LinearLayout(this);
         bkMoreBox.setOrientation(LinearLayout.VERTICAL);
         dc.addView(bkMoreBox);
-        TextView depLbl = tv(L4("Departure", "\u041e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435", "Partenza", "\u0627\u0644\u0645\u063a\u0627\u062f\u0631\u0629"), 13, NAVY, true);
+        TextView depLbl = tv(L4("Departure time", "\u0412\u0440\u0435\u043c\u044f \u043e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f", "Ora di partenza", "\u0645\u0648\u0639\u062f \u0627\u0644\u0645\u063a\u0627\u062f\u0631\u0629"), 13, NAVY, true);
         depLbl.setGravity(ga);
         dc.addView(depLbl, lp(12));
         bkTimesBox = new Flow(this, rtl(), dp(6));
@@ -878,6 +880,7 @@ abstract class ExtraScreens extends TouristScreens {
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
         if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
         // The label is the total, full stop: the number of people sits on its own row above.
+        if (bkPriceSeen <= 0) bkPriceSeen = usdOf(t);
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")));
         bkTotalTxt.setText(tripMoneyTimes(t, bkSeats));
         if (bkBarTotal != null) bkBarTotal.setText(tripMoneyTimes(t, bkSeats));

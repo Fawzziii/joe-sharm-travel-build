@@ -138,7 +138,7 @@ abstract class BookingScreens extends ExtraScreens {
         final Dialog dlg = sheet(sc);
         if (staffUi() && live) {
             if (!k.fullyPaid()) {
-                Button col = btn(T("collect_cash"), GREENOK);
+                Button col = btn(T("collect_cash"), CORAL);
                 col.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { dlg.dismiss(); collectSheet(k); }
                 });
@@ -165,6 +165,231 @@ abstract class BookingScreens extends ExtraScreens {
             public void onClick(View v) { dlg.dismiss(); }
         });
         f.addView(close, lp(8));
+        dlg.show();
+    }
+
+
+    /** ADM-11: one row per trip, the price the tourist will pay, and the sheet that changes it. */
+    void pricesScreen(LinearLayout b) {
+        TextView note = tv(T("prices_note"), 13, 0xFF4A5560, false);
+        note.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        nlp.topMargin = dp(16);
+        nlp.bottomMargin = dp(16);
+        b.addView(note, nlp);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable cg = new GradientDrawable();
+        cg.setColor(android.graphics.Color.WHITE);
+        cg.setCornerRadius(dp(20));
+        cg.setStroke(dp(1), 0xFFEDE6D6);
+        card.setBackground(cg);
+        List<Store.Trip> trips = new ArrayList<Store.Trip>(store.trips());
+        if (trips.isEmpty()) {
+            card.addView(emptyState(R.drawable.ic_trips, T("no_trips"), T("no_trips_sub"), null, null), lp(8));
+        }
+        for (int i = 0; i < trips.size(); i++) {
+            final Store.Trip t = trips.get(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(72));
+            row.setPadding(dp(16), dp(8), dp(16), dp(8));
+            FrameLayout ph = photo(t.photos().get(0), 44, 12, false);
+            row.addView(ph, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            TextView nm = tv(t.title(li), 17, INK, true);
+            nm.setMaxLines(1);
+            nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams nlp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            nlp2.leftMargin = dp(12);
+            row.addView(nm, nlp2);
+            boolean has = t.priceUsd > 0;
+            TextView pr = tv(has ? amountWithCode(t.priceUsd, "USD") : T("set_price"), 17, has ? INK : 0xFF8A6A1F, true);
+            row.addView(pr);
+            TextView chev = tv(rtl() ? "\u2039" : "\u203a", 20, 0xFF4A5560, false);
+            LinearLayout.LayoutParams chp = new LinearLayout.LayoutParams(-2, -2);
+            chp.leftMargin = dp(8);
+            row.addView(chev, chp);
+            if (rtl()) mirrorRow(row);
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { priceSheet(t); }
+            });
+            card.addView(row, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (i < trips.size() - 1) {
+                View rule = new View(this);
+                rule.setBackgroundColor(0xFFEDE6D6);
+                card.addView(rule, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            }
+        }
+        b.addView(card, lp(0));
+    }
+
+
+    /** ADM-12: the price field, the difference it makes, and the rule that old bookings keep theirs. */
+    void priceSheet(final Store.Trip t) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        f.addView(tv(t.title(li), 20, INK, true));
+        TextView lbl = tv(T("price_per_person"), 13, 0xFF4A5560, false);
+        f.addView(lbl, lp(4));
+
+        LinearLayout box = new LinearLayout(this);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(android.graphics.Color.WHITE);
+        bg.setCornerRadius(dp(12));
+        bg.setStroke(dp(1), 0xFFEDE6D6);
+        box.setBackground(bg);
+        box.setMinimumHeight(dp(56));
+        box.setPadding(dp(16), 0, dp(16), 0);
+        final EditText num = new EditText(this);
+        num.setInputType(InputType.TYPE_CLASS_NUMBER);
+        num.setTextColor(INK);
+        num.setTextSize(20);
+        num.setTypeface(fontB());
+        num.setBackground(null);
+        num.setHint("0");
+        if (t.priceUsd > 0) num.setText(String.valueOf(t.priceUsd));
+        box.addView(num, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        box.addView(tv("USD", 15, 0xFF4A5560, false));
+        if (rtl()) mirrorRow(box);
+        f.addView(box, lp(12));
+
+        final TextView diff = tv("", 15, 0xFF8A6A1F, true);
+        diff.setVisibility(View.GONE);
+        f.addView(diff, lp(12));
+        TextView rule = tv(T("new_bookings_only"), 13, 0xFF4A5560, false);
+        f.addView(rule, lp(8));
+        boolean online = store.cloud != null && store.cloud.signedIn();
+        if (!online) {
+            TextView off = tv(T("price_offline"), 13, 0xFF8A6A1F, false);
+            f.addView(off, lp(8));
+        }
+
+        final Dialog dlg = sheet(f);
+        final Button save = btn(T("save_price"), CORAL);
+        save.setEnabled(false);
+        save.setAlpha(0.4f);
+        final Runnable refresh = new Runnable() {
+            public void run() {
+                String digits = num.getText().toString().trim();
+                while (digits.length() > 1 && digits.startsWith("0")) digits = digits.substring(1);
+                long v = 0;
+                try { v = digits.isEmpty() ? 0 : Long.parseLong(digits); } catch (Exception e) { v = 0; }
+                boolean ok = v >= 1 && v <= 9999 && v != t.priceUsd;
+                save.setEnabled(ok);
+                save.setAlpha(ok ? 1f : 0.4f);
+                if (v >= 1 && v != t.priceUsd) {
+                    long was = t.usdPrice();
+                    diff.setText(amountWithCode(was, "USD") + "  \u2192  " + amountWithCode(v, "USD"));
+                    diff.setVisibility(View.VISIBLE);
+                } else {
+                    diff.setVisibility(View.GONE);
+                }
+            }
+        };
+        num.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void afterTextChanged(android.text.Editable a) { refresh.run(); }
+        });
+        refresh.run();
+        save.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                final long typed;
+                try { typed = Long.parseLong(num.getText().toString().trim()); } catch (Exception e) { toast(T("price_min_err")); return; }
+                if (typed < 1) { toast(T("price_min_err")); return; }
+                if (store.cloud == null || !store.cloud.signedIn()) { toast(T("price_offline")); return; }
+                save.setEnabled(false);
+                save.setAlpha(0.4f);
+                store.cloud.savePrice(t.id, typed, new CloudStore.Done<Void>() {
+                    public void ok(Void x) {
+                        t.priceUsd = typed;
+                        dlg.dismiss();
+                        toast(T("price_saved"));
+                        render();
+                    }
+                    public void fail(Exception e) {
+                        save.setEnabled(true);
+                        save.setAlpha(1f);
+                        showError(e);
+                    }
+                });
+            }
+        });
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        sp.topMargin = dp(24);
+        f.addView(save, sp);
+        TextView cancel = textLink(T("cancel"));
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(0, dp(16), 0, 0);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(cancel, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dlg.show();
+    }
+
+
+    /** Reset a boarding by mistake: the reason is required, and it is logged. */
+    void resetCheckInDialog(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        f.addView(tv(T("reset_check_in"), 20, NAVY, true));
+        TextView note = tv(T("reset_reason_note"), 13, 0xFF4A5560, false);
+        f.addView(note, lp(8));
+        final EditText why = field(T("reset_reason"), false);
+        f.addView(why, lp(12));
+        final Dialog dlg = cardDialog(f, 312);
+        final Button go = btn(T("reset_check_in"), CORAL);
+        go.setEnabled(false);
+        go.setAlpha(0.4f);
+        why.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void afterTextChanged(android.text.Editable a) {
+                boolean ok = a.toString().trim().length() >= 3;
+                go.setEnabled(ok);
+                go.setAlpha(ok ? 1f : 0.4f);
+            }
+        });
+        go.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (store.cloud == null) { toast(T("err_generic")); return; }
+                go.setEnabled(false);
+                go.setAlpha(0.4f);
+                store.cloud.resetCheckIn(k.id, why.getText().toString().trim(), new CloudStore.Done<Void>() {
+                    public void ok(Void x) {
+                        k.usedAt = 0;
+                        k.scannedBy = "";
+                        dlg.dismiss();
+                        toast(T("reset_done"));
+                        render();
+                    }
+                    public void fail(Exception e) {
+                        go.setEnabled(true);
+                        go.setAlpha(1f);
+                        showError(e);
+                    }
+                });
+            }
+        });
+        f.addView(go, btnLp(20, 54));
+        TextView cancel = textLink(T("cancel"));
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(0, dp(16), 0, 0);
+        cancel.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(cancel, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 
@@ -252,7 +477,7 @@ abstract class BookingScreens extends ExtraScreens {
             });
             b.addView(chg, btnLp(12, 54));
             TextView cx = textLink(T("cancel_book"));
-            cx.setTextColor(0xFFB3261E);
+            cx.setTextColor(0xFFC0392B);
             cx.setGravity(Gravity.CENTER);
             cx.setPadding(0, dp(24), 0, 0);
             cx.setOnClickListener(new View.OnClickListener() {
@@ -625,7 +850,7 @@ abstract class BookingScreens extends ExtraScreens {
             if ("confirmed".equals(k.status) || "cancelled".equals(k.status)) {
                 boolean live = "confirmed".equals(k.status);
                 TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
-                        live ? 0xFF157347 : 0xFFB3261E, true);
+                        live ? 0xFF157347 : 0xFFC0392B, true);
                 pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
                 pill.setGravity(Gravity.CENTER);
                 pill.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -678,6 +903,15 @@ abstract class BookingScreens extends ExtraScreens {
             if (staff) c.addView(moneyBlock(k), lp(8));
             else c.addView(kvRow(L4("Booking total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                     tv(bookingTotalMoney(k), 15, NAVY, true)), lp(8));
+            if (staff && !k.payments.isEmpty()) {
+                // ADM-19: who took the cash and when, in one line under the status.
+                Store.Payment last = k.payments.get(k.payments.size() - 1);
+                String when = last.ts > 0
+                        ? new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(last.ts))
+                        : "";
+                c.addView(tv(String.format(java.util.Locale.US, T("collected_by"), last.by, when),
+                        12, 0xFF4A5560, false), lp(2));
+            }
             if (staff) c.addView(tv(payLabel(k)
                     + (overdue(k) ? "  \u00b7  " + T("overdue_tag") : ""), 12, payColor(k), true), lp(2));
             if (!k.payments.isEmpty()) {
@@ -710,7 +944,7 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { rebook(k); }
                 });
                 TextView cx = textLink(T("cancel_book"));
-                cx.setTextColor(0xFFB3261E);
+                cx.setTextColor(0xFFC0392B);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, false); }
                 });
@@ -729,16 +963,21 @@ abstract class BookingScreens extends ExtraScreens {
             }
             if (staff && "confirmed".equals(k.status)) {
                 Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
-                        k.fullyPaid() ? MUTED : GREENOK);
+                        k.fullyPaid() ? MUTED : CORAL);
                 if (!k.fullyPaid()) col.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { collectSheet(k); }
                 });
                 c.addView(col, lp(8));
-                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
+                // B02: cancelling is a red link, centred - the same shape as Yes, cancel in A18.
+                TextView cx = textLink(T("cancel_book"));
+                cx.setTextColor(0xFFC0392B);
+                cx.setGravity(Gravity.CENTER);
+                cx.setPadding(0, dp(16), 0, 0);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, true); }
                 });
-                c.addView(cx, lp(8));
+                c.addView(cx, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             if (!focusBooking.isEmpty() && k.id.equals(focusBooking)) {
                 GradientDrawable gd = round(0xFFFFFFFF, 14);
@@ -781,11 +1020,18 @@ abstract class BookingScreens extends ExtraScreens {
         f.addView(money, lp(14));
 
         if (adminUi() && "confirmed".equals(k.status)) {
-            Button mv = btn(T("move_btn"), 0xFF2F6F8F);
+            Button mv = btnQuiet(T("move_btn"));
             mv.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { moveDialog(k); }
             });
-            f.addView(mv, lp(10));
+            f.addView(mv, btnLp(10, 54));
+            if (k.usedAt > 0) {
+                Button reset = btnQuiet(T("reset_check_in"));
+                reset.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { resetCheckInDialog(k); }
+                });
+                f.addView(reset, btnLp(10, 54));
+            }
         }
         if (overdue(k)) f.addView(tv(T("overdue_tag"), 12, RED, true), lp(8));
         if (!k.payments.isEmpty()) {

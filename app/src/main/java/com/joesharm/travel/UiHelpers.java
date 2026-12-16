@@ -599,6 +599,12 @@ abstract class UiHelpers extends UiWidgets {
         final String place = bkPickup == null ? "" : bkPickup.getText().toString().trim();
         if (place.isEmpty()) { toast(T("pickup_need")); return; }
         final String selected = bkSlot();
+        // ADM-15: the price the tourist was shown is the price they pay, or they are told first.
+        final long nowPrice = usdOf(t);
+        if (bkPriceSeen > 0 && nowPrice != bkPriceSeen) {
+            priceChangedSheet(t, bkPriceSeen, nowPrice);
+            return;
+        }
         ((Runnable) new Runnable() {
             public void run() {
                 if (busy) return;
@@ -621,6 +627,37 @@ abstract class UiHelpers extends UiWidgets {
         }).run();
     }
 
+
+
+    /** The price moved while the form was open: say the number out loud before taking the booking. */
+    void priceChangedSheet(final Store.Trip t, long was, final long now) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        TextView msg = tv(String.format(java.util.Locale.US, T("price_now"), amountWithCode(now, "USD"),
+                amountWithCode(was, "USD")), 15, 0xFF4A5560, false);
+        f.addView(msg);
+        final Dialog dlg = cardDialog(f, 312);
+        Button pay = btn(String.format(java.util.Locale.US, T("pay_now"), amountWithCode(now, "USD")), CORAL);
+        pay.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                dlg.dismiss();
+                bkPriceSeen = now;
+                confirmBooking(t, null);
+            }
+        });
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        pp.topMargin = dp(20);
+        f.addView(pay, pp);
+        TextView cx = textLink(T("cancel"));
+        cx.setGravity(Gravity.CENTER);
+        cx.setPadding(0, dp(16), 0, 0);
+        cx.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dlg.show();
+    }
 
 
     /** The email confirmation is asked for once the booking exists, never before it. */
@@ -989,12 +1026,12 @@ abstract class UiHelpers extends UiWidgets {
         code.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
         f.addView(code, lp(12));
         final Dialog dlg = sheet(f);
-        Button cam = btn(T("scan_camera"), NAVY);
+        Button cam = btn(T("scan_camera"), CORAL);
         cam.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { scanWithCamera(dlg); }
         });
         f.addView(cam, lp(8));
-        f.addView(dialogActions(T("find_booking"), TEAL, new Runnable() {
+        f.addView(dialogActions(T("find_booking"), NAVY, new Runnable() {
             public void run() { openByCode(code.getText().toString(), dlg); }
         }, dlg));
         dlg.show();
@@ -1014,16 +1051,285 @@ abstract class UiHelpers extends UiWidgets {
 
 
 
-    /** Finds the booking for a scanned or typed code and opens the collect sheet. */
+    /** Finds the booking for a scanned or typed code and shows what the gate needs to know. */
     boolean openByCode(String raw, Dialog dlg) {
         String c = ticketCode(raw);
         Store.Booking found = null;
         for (Store.Booking k : store.bookings()) if (!c.isEmpty() && k.code.equalsIgnoreCase(c)) found = k;
-        if (found == null) { toast(T("code_not_found")); return false; }
         if (dlg != null) dlg.dismiss();
-        if (found.usedAt > 0) { toast(T("ticket_used")); return false; }
-        collectSheet(found);
+        if (found == null) {
+            scanCode = c;
+            scanBookingId = "";
+            scanState = "notfound";
+        } else {
+            scanCode = found.code;
+            scanBookingId = found.id;
+            scanState = "confirmed".equals(found.status) ? (found.usedAt > 0 ? "used" : "ready") : "cancelled";
+        }
+        screen = "scanresult";
+        render();
         return true;
+    }
+
+
+    /** ADM-23: the scan answers one question - can this person board - and takes no money. */
+    void scanResultScreen(LinearLayout b) {
+        final Store.Booking k = scanBooking();
+        boolean notFound = "notfound".equals(scanState) || k == null;
+        boolean used = k != null && k.usedAt > 0 && !"done".equals(scanState);
+        boolean cancelled = k != null && "cancelled".equals(k.status);
+        boolean done = "done".equals(scanState);
+
+        // The close glyph sits 16dp from the edge, the way out of a full screen.
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView x = tv("\u00d7", 24, NAVY, true);
+        x.setGravity(Gravity.CENTER);
+        x.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { screen = "home"; tab = 2; render(); }
+        });
+        top.addView(x, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        if (rtl()) mirrorRow(top);
+        b.addView(top);
+
+        int discBg; int markColor; String mark; int titleColor = NAVY;
+        String title; String sub;
+        if (notFound) { discBg = 0xFFEDE6D6; markColor = 0xFF4A5560; mark = "?"; title = T("scan_not_found"); sub = scanCode; }
+        else if (cancelled) { discBg = 0xFFFBEAE9; markColor = 0xFFC0392B; mark = "\u00d7"; title = T("scan_cancelled"); sub = k.code; }
+        else if (used) { discBg = 0xFFFBF3DF; markColor = 0xFF8A6A1F; mark = "!"; title = T("scan_used"); sub = k.code; }
+        else if (done) { discBg = 0xFF157347; markColor = 0xFFFFFFFF; mark = "\u2713"; title = T("scan_checked_in"); sub = k == null ? "" : k.code; }
+        else { discBg = 0xFFE6F0E9; markColor = 0xFF157347; mark = "\u2713"; title = T("scan_ready"); sub = k == null ? "" : k.code; }
+
+        LinearLayout centre = new LinearLayout(this);
+        centre.setOrientation(LinearLayout.VERTICAL);
+        centre.setGravity(Gravity.CENTER_HORIZONTAL);
+        TextView disc = tv(mark, 44, markColor, true);
+        disc.setGravity(Gravity.CENTER);
+        disc.setBackground(round(discBg, 48));
+        centre.addView(disc, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        TextView tt = tv(title, 24, titleColor, true);
+        tt.setGravity(Gravity.CENTER);
+        centre.addView(tt, lp(20));
+        TextView ss = tv(sub, 15, 0xFF4A5560, false);
+        ss.setGravity(Gravity.CENTER);
+        ss.setSingleLine(true);
+        centre.addView(ss, lp(6));
+        b.addView(centre, lp(24));
+
+        if (k != null && !notFound) {
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            GradientDrawable cg = new GradientDrawable();
+            cg.setColor(android.graphics.Color.WHITE);
+            cg.setCornerRadius(dp(20));
+            cg.setStroke(dp(1), 0xFFEDE6D6);
+            card.setBackground(cg);
+            card.setPadding(dp(16), dp(16), dp(16), dp(16));
+            card.addView(tv(k.title, 17, INK, true));
+            card.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats), 15, 0xFF4A5560, false), lp(4));
+            card.addView(tv(Dates.fmt(k.date, LN[li]), 15, 0xFF4A5560, false), lp(2));
+            if (k.pickup != null && !k.pickup.isEmpty())
+                card.addView(tv(T("pickup") + ": " + k.pickup, 15, 0xFF4A5560, false), lp(2));
+            // The money is stated on the card, never offered as a button.
+            TextView pay = tv(k.fullyPaid() ? T("paid_tag")
+                    : T("unpaid_tag") + "  \u00b7  " + bookingPayMoney(k, k.due(), k.dueUsd()),
+                    15, k.fullyPaid() ? 0xFF157347 : 0xFF8A6A1F, true);
+            card.addView(pay, lp(8));
+            if (used && k.usedAt > 0)
+                card.addView(tv(T("checked_in_at") + "  " + Dates.ts(k.usedAt, LN[li])
+                        + (k.scannedBy == null || k.scannedBy.isEmpty() ? "" : "  \u00b7  " + k.scannedBy),
+                        15, 0xFF8A6A1F, true), lp(8));
+            b.addView(card, lp(16));
+        }
+
+        if (!notFound && !cancelled && !used && !done && k != null) {
+            Button in = btn(T("check_in"), CORAL);
+            in.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { doCheckIn(k, (Button) v); }
+            });
+            b.addView(in, btnLp(16, 54));
+            // A ready ticket ends with a way out, not with "scan next": nobody has boarded yet.
+            TextView close0 = textLink(T("close"));
+            close0.setGravity(Gravity.CENTER);
+            close0.setPadding(0, dp(16), 0, 0);
+            close0.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { screen = "home"; tab = 2; render(); }
+            });
+            b.addView(close0, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else if (done) {
+            Button next = btn(T("scan_next"), CORAL);
+            next.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { scanTicketSheet(); }
+            });
+            b.addView(next, btnLp(16, 54));
+        } else if (notFound) {
+            Button again = btn(T("scan_try_again"), CORAL);
+            again.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { scanTicketSheet(); }
+            });
+            b.addView(again, btnLp(16, 54));
+            TextView close = textLink(T("close"));
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(16), 0, 0);
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { screen = "home"; tab = 2; render(); }
+            });
+            b.addView(close, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else {
+            // Already in or cancelled: no second check-in and no way past it from here.
+            TextView close = textLink(T("close"));
+            close.setGravity(Gravity.CENTER);
+            close.setPadding(0, dp(16), 0, 0);
+            close.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { screen = "home"; tab = 2; render(); }
+            });
+            b.addView(close, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        // A good ticket and a problem sound different, so the gate can keep counting people.
+        beep(!notFound && !cancelled && !used);
+        // One nudge on arrival: a short buzz for a ready ticket, two for a problem.
+        try { b.performHapticFeedback(done || (!used && !cancelled && !notFound)
+                ? android.view.HapticFeedbackConstants.CONFIRM : android.view.HapticFeedbackConstants.REJECT); } catch (Throwable ignored) { }
+    }
+
+
+    /** One rising note for a good ticket, two falling ones for a problem. */
+    void beep(final boolean good) {
+        try {
+            final android.media.ToneGenerator tg = new android.media.ToneGenerator(
+                    android.media.AudioManager.STREAM_NOTIFICATION, 80);
+            tg.startTone(good ? android.media.ToneGenerator.TONE_PROP_BEEP
+                    : android.media.ToneGenerator.TONE_PROP_NACK, 160);
+            final android.os.Handler h = new android.os.Handler(getMainLooper());
+            if (!good) h.postDelayed(new Runnable() {
+                public void run() { try { tg.startTone(android.media.ToneGenerator.TONE_PROP_NACK, 160); } catch (Throwable ignored) { } }
+            }, 220);
+            h.postDelayed(new Runnable() {
+                public void run() { try { tg.release(); } catch (Throwable ignored) { } }
+            }, 600);
+        } catch (Throwable ignored) { }
+    }
+
+
+    /** The booking the scan result is about. */
+    Store.Booking scanBooking() {
+        for (Store.Booking k : store.bookings()) if (k.id.equals(scanBookingId)) return k;
+        return null;
+    }
+
+
+    /** Boarding is the only write the scan makes, and it happens once. */
+    void doCheckIn(final Store.Booking k, final Button in) {
+        in.setEnabled(false);
+        in.setAlpha(0.55f);
+        in.setText(T("saving"));
+        Store.User me = store.session();
+        final String by = me == null || me.name == null ? "" : me.name;
+        if (store.cloud == null) { in.setEnabled(true); in.setAlpha(1f); in.setText(T("check_in")); toast(T("err_generic")); return; }
+        store.cloud.checkIn(k.id, by, new CloudStore.Done<Void>() {
+            public void ok(Void x) {
+                k.usedAt = System.currentTimeMillis();
+                k.scannedBy = by;
+                scanState = "done";
+                render();
+            }
+            public void fail(Exception e) {
+                in.setEnabled(true);
+                in.setAlpha(1f);
+                in.setText(T("check_in"));
+                showError(e);
+            }
+        });
+    }
+
+
+    /** A code nobody has: said plainly, and nothing else opens. */
+    void notFoundSheet(String code) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        TextView t = tv(T("code_not_found"), 20, NAVY, true);
+        t.setGravity(Gravity.CENTER);
+        f.addView(t);
+        TextView sub = tv(code, 15, 0xFF4A5560, false);
+        sub.setGravity(Gravity.CENTER);
+        f.addView(sub, lp(8));
+        final Dialog d = cardDialog(f, 312);
+        Button ok = btn(T("close"), CORAL);
+        ok.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } });
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        lp2.topMargin = dp(20);
+        f.addView(ok, lp2);
+        d.show();
+    }
+
+
+    /** The gate: a valid ticket offers a check-in, a used or cancelled one offers nothing. */
+    void ticketSheet(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        f.addView(tv(k.title, 20, NAVY, true));
+        f.addView(tv(k.code + "  \u00b7  " + friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats),
+                13, 0xFF4A5560, false), lp(4));
+        f.addView(tv(Dates.fmt(k.date, LN[li]), 13, 0xFF4A5560, false), lp(2));
+        final boolean cancelled = "cancelled".equals(k.status);
+        final boolean used = k.usedAt > 0;
+        if (cancelled) {
+            TextView w = tv(T("cancelled_tag"), 15, RED, true);
+            f.addView(w, lp(14));
+        } else if (used) {
+            TextView w = tv(T("ticket_used"), 15, RED, true);
+            f.addView(w, lp(14));
+            f.addView(tv(T("checked_in_at") + "  " + Dates.ts(k.usedAt, LN[li])
+                    + (k.scannedBy == null || k.scannedBy.isEmpty() ? "" : "  \u00b7  " + k.scannedBy),
+                    13, 0xFF4A5560, false), lp(6));
+        }
+        final Dialog dlg = cardDialog(f, 312);
+        if (!cancelled && !used) {
+            Button in = btn(T("check_in"), CORAL);
+            in.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    in.setEnabled(false);
+                    in.setAlpha(0.55f);
+                    in.setText(T("saving"));
+                    Store.User me = store.session();
+                    final String by = me == null || me.name == null ? "" : me.name;
+                    if (store.cloud == null) { dlg.dismiss(); toast(T("err_generic")); return; }
+                    store.cloud.checkIn(k.id, by, new CloudStore.Done<Void>() {
+                        public void ok(Void x) {
+                            k.usedAt = System.currentTimeMillis();
+                            k.scannedBy = by;
+                            dlg.dismiss();
+                            toast(T("checked_in_done"));
+                            render();
+                        }
+                        public void fail(Exception e) {
+                            in.setEnabled(true);
+                            in.setAlpha(1f);
+                            in.setText(T("check_in"));
+                            showError(e);
+                        }
+                    });
+                }
+            });
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+            ip.topMargin = dp(20);
+            f.addView(in, ip);
+            // No money on the scan screen: the gate is counting people in the sun, and a cash
+            // button there is a wrong tap waiting to happen. Cash lives in the booking details.
+        }
+        TextView close = textLink(T("close"));
+        close.setGravity(Gravity.CENTER);
+        close.setPadding(0, dp(16), 0, 0);
+        close.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        f.addView(close, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dlg.show();
     }
 
 

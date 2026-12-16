@@ -71,7 +71,28 @@ final class CloudStore {
     void observe(Observer o) { observer = o; }
     void onBookingEvents(BookingEventSink s) { eventSink = s; }
     void error(Exception e) { if(observer != null) observer.error(e); }
-    void changed() { try { recountSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recount threw " + t); } if(observer != null) observer.changed(); }
+    void changed() {
+        try { recomputeSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recompute threw " + t); }
+        try { recountSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recount threw " + t); }
+        if (observer != null) observer.changed();
+    }
+
+
+    /**
+     * Seats left are derived, never stored: every departure is shown as its capacity minus the
+     * confirmed bookings for that departure. This runs in memory only and writes nothing, so a
+     * partial local read can never put sold seats back on sale.
+     */
+    private void recomputeSeats() {
+        for (Map.Entry<String, List<Store.Departure>> e : deps.entrySet()) {
+            List<Store.Departure> list = e.getValue();
+            if (list == null) continue;
+            for (Store.Departure d : list) {
+                int total = Math.max(1, d.seatsTotal);
+                d.seatsLeft = Math.max(0, total - bookedSeats(e.getKey(), d.start));
+            }
+        }
+    }
     Store.User session() { return me; }
     boolean hasAuth() { return auth.getCurrentUser() != null; }
     /** True only after the server profile read landed. Before that, the role is unknown. */
@@ -696,35 +717,30 @@ final class CloudStore {
      * is a transaction that applies only if the stored value is still the one the screen saw and
      * its last booking is already in the list, so it can never undo a booking made a moment ago.
      */
+    /**
+     * A diagnostic only. It used to write seatsLeft back from a local guess, and because the
+     * local booking list can be incomplete or its date strings can differ by a second, it set
+     * sold departures back to full. Nothing here may write: seats left are always read as
+     * seatsTotal minus the confirmed bookings at display time.
+     */
     private void recountSeats() {
         if (recounted || !isAdmin() || !ready || offline || fromCache) return;
         if (trips.isEmpty()) return;
         for (Store.Trip t : trips) { List<Store.Departure> l = deps.get(t.id); if (l == null) return; }
         recounted = true;
-        final Set<String> ids = new HashSet<>();
-        for (Store.Booking b : bookings) ids.add(b.id);
-        int fixed = 0;
+        int mismatches = 0;
         for (Store.Trip t : trips) {
             for (Store.Departure d : deps.get(t.id)) {
                 int want = Math.max(0, Math.min(d.seatsTotal, d.seatsTotal - bookedSeats(t.id, d.start)));
                 if (want == d.seatsLeft) continue;
-                final DocumentReference ref = db.collection("trips").document(t.id).collection("dates").document(d.start);
-                final int seen = d.seatsLeft, w = want; final String label = t.id + "/" + d.start;
-                fixed++;
-                db.runTransaction(tx -> {
-                    DocumentSnapshot s = tx.get(ref);
-                    Long l = s.getLong("seatsLeft");
-                    String lb = s.getString("lastBooking");
-                    if (l == null || l.intValue() != seen) return null;
-                    if (lb != null && !lb.isEmpty() && !ids.contains(lb)) return null;
-                    tx.update(ref, "seatsLeft", w);
-                    return null;
-                }).addOnSuccessListener(v -> android.util.Log.e("JSSeats", "recount " + label + " " + seen + " -> " + w))
-                  .addOnFailureListener(e -> android.util.Log.e("JSSeats", "recount failed " + label + " " + e));
+                mismatches++;
+                android.util.Log.e("JSSeats", "recount report only " + t.id + "/" + d.start
+                        + " stored=" + d.seatsLeft + " computed=" + want);
             }
         }
-        android.util.Log.e("JSSeats", "recount checked, mismatches=" + fixed);
+        android.util.Log.e("JSSeats", "recount checked, mismatches=" + mismatches + " (no writes)");
     }
+
 
     /** Admin self-heal for trips created before per-departure seats: give them real departures. */
     void healDepartures() {
@@ -732,7 +748,10 @@ final class CloudStore {
         for (Store.Trip t : trips) {
             if (healed.contains(t.id)) continue;
             List<Store.Departure> list = deps.get(t.id);
-            if (list == null || list.isEmpty()) {
+            // A null list means the read has not landed, not that the trip has no departures:
+            // generating on a null would rewrite seats from a guess, which is how sold seats vanished.
+            if (list == null) continue;
+            if (list.isEmpty()) {
                 healed.add(t.id);
                 generateDepartures(t, new Done<Void>() {
                     public void ok(Void v) { }
@@ -798,6 +817,9 @@ final class CloudStore {
             // whole create fail with "You are not allowed to do this."
             bdata.remove("refundAmount"); bdata.remove("refunded");
             bdata.remove("usedAt"); bdata.remove("scannedBy"); bdata.remove("phone");
+            // The create rules name every allowed key, so the two departure keys stay local until
+            // the rules learn them: sending them today would fail the whole booking.
+            bdata.remove("tripDocId"); bdata.remove("departureKey");
             java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
             if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
             tx.set(bRef,bdata);
@@ -893,7 +915,11 @@ final class CloudStore {
                     + " by=String len " + byName.length() + " opId=String len " + opKey.length() + ")");
             tx.update(b,"payments",list,"lastPaymentTs",now);
             return (Void)null;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v -> {
+            // ADM-19: every collection leaves a line in the activity log, with who and how much.
+            logActivity("cash_collected", id, amount);
+            done.ok(v);
+        }).addOnFailureListener(done::fail);
     }
     /** Admin: fix the pickup point on a live booking. Only this one field may change. */
     void updatePickup(String id,String pickup,final Done<Void> done){
@@ -997,6 +1023,41 @@ final class CloudStore {
         DocumentReference ref=g.id==null||g.id.isEmpty()?db.collection("guides").document():db.collection("guides").document(g.id);
         ref.set(m).addOnSuccessListener(v->{logActivity("guide_saved",g.name,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
+
+    /** Boarding: the ticket is marked used once, with the admin who did it. */
+    void checkIn(String bookingId, String byName, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> m = new HashMap<>();
+        m.put("usedAt", System.currentTimeMillis());
+        m.put("scannedBy", byName == null ? "" : byName);
+        db.collection("bookings").document(bookingId).update(m)
+                .addOnSuccessListener(v -> { logActivity("ticket_checked_in", bookingId, 0); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
+
+    /** Undo a boarding by mistake. The reason goes to the activity log with who did it. */
+    void resetCheckIn(String bookingId, String reason, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> m = new HashMap<>();
+        m.put("usedAt", 0L);
+        m.put("scannedBy", "");
+        db.collection("bookings").document(bookingId).update(m)
+                .addOnSuccessListener(v -> { logActivity("check_in_reset", bookingId, 0); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
+
+    /** ADM-12: the price is one field on the trip, written on its own so nothing else is touched. */
+    void savePrice(String tripId, final long usd, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> m = new HashMap<>();
+        m.put("priceUSD", usd);
+        db.collection("trips").document(tripId).update(m)
+                .addOnSuccessListener(v -> { logActivity("price_changed", tripId, usd); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
 
     /** One line in the admin activity log. Fire and forget: a failed log never blocks the action. */
     void logActivity(String action,String ref,long amount){

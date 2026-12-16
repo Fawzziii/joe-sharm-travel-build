@@ -113,7 +113,7 @@ abstract class UiWidgets extends UiBase {
                     tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
             Notif.post((MainActivity) this, T("notif_pay_t"),
-                    amountWithCode(ev.booking.paidTotal(), "EUR") + " / " + amountWithCode(ev.booking.amount, "EUR") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
+                    money(ev.booking.paidTotal()) + " / " + amountWithCode(ev.booking.amount, "EUR") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
     abstract View topCard( Store.Trip t);
@@ -453,7 +453,9 @@ abstract class UiWidgets extends UiBase {
     TextView pickChip(String label, boolean sel) {
         TextView c = tv(label, 13, NAVY, true);
         if (sel) {
-            c.setBackground(round(CORAL, 18));
+            // The chosen choice is navy, like the filter chips: gold belongs to actions.
+            c.setBackground(round(NAVY, 18));
+            c.setTextColor(android.graphics.Color.WHITE);
         } else {
             GradientDrawable g = new GradientDrawable();
             g.setColor(Color.WHITE);
@@ -486,7 +488,7 @@ abstract class UiWidgets extends UiBase {
         c.addView(tv(T("quick_links"), 15, INK, true));
         linkRow(c, T("manage_t"), 1);
         linkRow(c, T("nav_bookings"), 2);
-        if (adminUi()) linkRow(c, T("nav_reviews"), 3);
+
         b.addView(c, lp(12));
     }
 
@@ -693,11 +695,9 @@ abstract class UiWidgets extends UiBase {
         statRow(g, T("stat_bookings"), "" + total);
         statRow(g, T("stat_active"), "" + (total - cancelled));
         statRow(g, T("stat_cancelled"), "" + cancelled);
-        statRow(g, T("stat_revenue"), amountWithCode(revenue, "EUR"));
-        statRow(g, T("stat_collected"), amountWithCode(collected, "EUR"));
+        statRow(g, T("stat_revenue"), money(revenue));
+        statRow(g, T("stat_collected"), money(collected));
         statRow(g, T("stat_trips"), "" + store.trips().size());
-        statRow(g, T("stat_reviews"), rv.isEmpty() ? "0"
-                : String.format(java.util.Locale.US, "%d \u00B7 \u2605 %.1f", rv.size(), avg));
         c.addView(g, lp(6));
         b.addView(c, lp(12));
     }
@@ -802,7 +802,9 @@ abstract class UiWidgets extends UiBase {
         root.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable g = new GradientDrawable();
         g.setColor(Color.WHITE);
-        g.setCornerRadius(dp(26));
+        // S02: a bottom sheet is rounded at the top only, and it sits on the bottom edge.
+        float r = dp(24);
+        g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         root.setBackground(g);
         root.addView(content);
         d.setContentView(root);
@@ -817,6 +819,7 @@ abstract class UiWidgets extends UiBase {
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+            w.setGravity(Gravity.BOTTOM);
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         return d;
@@ -1213,10 +1216,10 @@ abstract class UiWidgets extends UiBase {
     String priceBandLabel() {
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
-        String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
-        if (priceBand == 1) return "\u2264 " + amountWithCode(bandLimit(40) - 1, code);
-        if (priceBand == 2) return lo + " \u2013 " + amountWithCode(bandLimit(55) - 1, code);
-        return "\u2265 " + hi;
+        String lo = amountWithCode(bandLimit(40) + 1, code), hi = amountWithCode(bandLimit(55), code);
+        if (priceBand == 1) return "\u2264 " + amountWithCode(bandLimit(40), code);
+        if (priceBand == 2) return lo + " \u2013 " + hi;
+        return "\u2265 " + amountWithCode(bandLimit(55) + 1, code);
     }
 
     /** A filter chip: white with a 1dp edge at rest, gold with navy bold text when chosen. */
@@ -1304,8 +1307,8 @@ abstract class UiWidgets extends UiBase {
         root.addView(tv(T("price_range"), 15, NAVY, true), lp(12));
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
-        String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
-        String loTop = amountWithCode(bandLimit(40) - 1, code), hiTop = amountWithCode(bandLimit(55) - 1, code);
+        String lo = amountWithCode(bandLimit(40) + 1, code), hi = amountWithCode(bandLimit(55), code);
+        String loTop = amountWithCode(bandLimit(40), code), hiTop = amountWithCode(bandLimit(55), code);
         // A4-02: the bands do not overlap. 54 used to sit in "27-54" and in ">= 54" at once.
         final String[] bands = {T("any_price"), "\u2264 " + loTop, lo + " \u2013 " + hiTop, "\u2265 " + hi};
         for (int i = 0; i < 4; i++) {
@@ -1438,9 +1441,9 @@ abstract class UiWidgets extends UiBase {
         for (Store.Trip t : store.trips()) {
             if (!tripVisible(t, u) || !matchesQuery(t)) continue;
             long shown = usdOf(t);
-            boolean ok = band == 0 || (band == 1 && shown < bandLimit(40))
-                    || (band == 2 && shown >= bandLimit(40) && shown < bandLimit(55))
-                    || (band == 3 && shown >= bandLimit(55));
+            boolean ok = band == 0 || (band == 1 && shown <= bandLimit(40))
+                    || (band == 2 && shown > bandLimit(40) && shown <= bandLimit(55))
+                    || (band == 3 && shown > bandLimit(55));
             if (ok) n++;
         }
         return n;
@@ -1508,7 +1511,12 @@ abstract class UiWidgets extends UiBase {
      * One currency for the whole app. The tourist always reads USD; the desk keeps the euro number
      * that the data itself holds, because that is what it settles in.
      */
-    String curCode() { return staffUi() ? "EUR" : "USD"; }
+    /** Money on screen keeps the unit it was stored in; a trip price is always the dollar price. */
+    /** One currency on screen for everyone: the desk reads the same numbers the tourist reads. */
+    String curCode() {
+        String c = sp.getString("cur", "USD");
+        return c == null || c.trim().isEmpty() ? "USD" : c;
+    }
 
 
     /** A trip's adult price in USD: the price the data carries when it has one, else the fixed rate. */
@@ -1701,9 +1709,12 @@ abstract class UiWidgets extends UiBase {
             public void onClick(View v) { onlyFavs = !onlyFavs; render(); }
         });
         heartWrap.setContentDescription(T("favs"));
-        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(dp(44), dp(44));
-        if (rtl()) hlp.leftMargin = dp(4); else hlp.rightMargin = dp(4);
-        row.addView(heartWrap, hlp);
+        // H03: a heart means nothing to the desk, so the admin header carries no favourites.
+        if (!staffUi()) {
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(dp(44), dp(44));
+            if (rtl()) hlp.leftMargin = dp(4); else hlp.rightMargin = dp(4);
+            row.addView(heartWrap, hlp);
+        }
         android.view.View av = avatar(u == null ? "" : u.photo, nm, 44);
         LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(44), dp(44));
         // A gap, so the name never touches the avatar in either direction.
@@ -1847,7 +1858,7 @@ abstract class UiWidgets extends UiBase {
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(110)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(12), dp(12), dp(12), dp(16));
+        body.setPadding(dp(12), dp(4), dp(12), dp(16));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);
@@ -2014,9 +2025,9 @@ abstract class UiWidgets extends UiBase {
         // The band is a limit in the currency on screen, converted with the same rate the prices use,
         // so a chip can never say one currency while the list shows another.
         long shown = usdOf(t);
-        if (priceBand == 1 && shown >= bandLimit(40)) return false;
+        if (priceBand == 1 && shown > bandLimit(40)) return false;
         // The band is [min, max): the same test the counter uses, so the list and the count agree.
-        if (priceBand == 2 && (shown < bandLimit(40) || shown >= bandLimit(55))) return false;
+        if (priceBand == 2 && (shown <= bandLimit(40) || shown > bandLimit(55))) return false;
         if (priceBand == 3 && shown <= bandLimit(55)) return false;
         return true;
     }
@@ -2047,7 +2058,9 @@ abstract class UiWidgets extends UiBase {
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
         String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
-        final String[] bands = {T("any_price"), "\u2264 " + lo, lo + " \u2013 " + hi, "\u2265 " + hi};
+        final String[] bands = {T("any_price"), "\u2264 " + lo,
+                amountWithCode(bandLimit(40) + 1, code) + " \u2013 " + hi,
+                "\u2265 " + amountWithCode(bandLimit(55) + 1, code)};
         // The caret says "this opens a choice" instead of looking like one more filter.
         TextView pr = chip(bands[priceBand] + "  \u25be", priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);
         pr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { priceBand = (priceBand + 1) % 4; render(); } });

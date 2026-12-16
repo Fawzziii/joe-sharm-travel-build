@@ -86,6 +86,15 @@ abstract class AuthScreens extends UiHelpers {
             h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
             h.addView(title, tp);
         }
+        if ("manage".equals(screen)) {
+            TextView add = tv("+", 24, NAVY, true);
+            add.setGravity(Gravity.CENTER);
+            add.setContentDescription(T("new_trip"));
+            add.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { draftOpen = true; editTripId = ""; screen = "publish"; render(); }
+            });
+            h.addView(add, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        }
         if (!rtl() && "booking".equals(screen)) {
             View bp = bookingStatusPill();
             if (bp != null) h.addView(bp);
@@ -101,7 +110,7 @@ abstract class AuthScreens extends UiHelpers {
         if (bk == null) return null;
         boolean live = "confirmed".equals(bk.status);
         TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
-                live ? 0xFF157347 : 0xFFB3261E, true);
+                live ? 0xFF157347 : 0xFFC0392B, true);
         pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
         pill.setGravity(Gravity.CENTER);
         pill.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -111,6 +120,7 @@ abstract class AuthScreens extends UiHelpers {
 
     /** What the bar says: the screen's own name, in the reader's language. */
     String barTitle() {
+        if ("prices".equals(screen)) return L4("Prices", "\u0426\u0435\u043d\u044b", "Prezzi", "\u0627\u0644\u0623\u0633\u0639\u0627\u0631");
         if ("booking".equals(screen)) return L4("Your booking", "\u0412\u0430\u0448\u0430 \u0431\u0440\u043e\u043d\u044c", "La tua prenotazione", "\u062d\u062c\u0632\u0643");
         if ("publish".equals(screen)) return L4("Publish", "\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f", "Pubblica", "\u0646\u0634\u0631");
         if ("users".equals(screen)) return L4("Users", "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438", "Utenti", "\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646");
@@ -130,6 +140,7 @@ abstract class AuthScreens extends UiHelpers {
         // From the sign-up form the terms came out of auth, so back returns there, not to Account.
         if ("privacy".equals(screen) || "terms".equals(screen)) { go(store.session() == null ? "login" : "account"); return; }
         if ("booking".equals(screen)) { tab = 1; go("home"); return; }
+        if ("prices".equals(screen)) { go("home"); return; }
         go("home");
     }
 
@@ -350,7 +361,7 @@ abstract class AuthScreens extends UiHelpers {
                 android.util.Log.e("JSErr", "auth " + errorKey(e));
                 fieldError(passErr, "");
                 if (authErrLine != null) { authErrLine.setText(T(errorKey(e))); authErrLine.setVisibility(View.VISIBLE); }
-                if (passCardBox != null) passCardBox.setBackground(glass(Color.WHITE, dp(16), 0xFFB3261E));
+                if (passCardBox != null) passCardBox.setBackground(glass(Color.WHITE, dp(16), 0xFFC0392B));
                 if (pass != null) pass.requestFocus();
             }
         };
@@ -800,10 +811,6 @@ abstract class AuthScreens extends UiHelpers {
             tabWordmark(b);
             tabTitle(b, adminUi() ? T("all_bookings") : T("nav_bookings"));
             bookingsList(b);
-        } else if (tab == 3 && adminUi()) {
-            tabWordmark(b);
-            tabTitle(b, T("nav_reviews"));
-            reviewsAdmin(b);
         } else {
             tabWordmark(b);
             profileScreen(b);
@@ -896,7 +903,7 @@ abstract class AuthScreens extends UiHelpers {
         kp.setMargins(0, dp(18), 0, 0);
         f.addView(keep, kp);
         TextView yes = textLink(T("yes_cancel"));
-        yes.setTextColor(0xFFB3261E);
+        yes.setTextColor(0xFFC0392B);
         yes.setGravity(Gravity.CENTER);
         yes.setPadding(0, dp(16), 0, 0);
         yes.setOnClickListener(new View.OnClickListener() {
@@ -968,23 +975,16 @@ abstract class AuthScreens extends UiHelpers {
             }
             details.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
             if (rtl()) mirrorRow(details);
-            c.addView(details, lp(0));
-            tap(details, () -> { draftOpen = false; curTrip = t.id; screen = "trip"; render(); });
-
-            LinearLayout actions = new LinearLayout(this);
-            Button edit = btnOutline(T("edit"), TEAL);
-            edit.setOnClickListener(v -> { draftOpen = false; editTripId = t.id; screen = "publish"; render(); });
-            // More actions is one quiet glyph, not a second button fighting the first.
+            // M01: the glyph sits on the title row and the whole card opens the editor.
             TextView more = tv("\u22ef", 24, NAVY, true);
             more.setGravity(Gravity.CENTER);
             more.setContentDescription(T("trip_actions"));
             more.setOnClickListener(v -> showTripActions(t));
-            actions.addView(edit, new LinearLayout.LayoutParams(0, -2, 1f));
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(44), dp(44));
             if (rtl()) mp.rightMargin = dp(8); else mp.leftMargin = dp(8);
-            actions.addView(more, mp);
-            if (rtl()) mirrorRow(actions);
-            c.addView(actions, lp(8));
+            details.addView(more, mp);
+            c.addView(details, lp(0));
+            tap(c, () -> { draftOpen = false; editTripId = t.id; screen = "publish"; render(); });
             b.addView(c, lp(12));
             shown++;
         }

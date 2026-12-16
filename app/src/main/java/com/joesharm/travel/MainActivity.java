@@ -242,6 +242,8 @@ public class MainActivity extends BookingScreens {
         else if ("trip".equals(screen)) tripScreen(body);
         else if ("book".equals(screen)) bookScreen(body);
         else if ("booking".equals(screen)) bookingScreen(body);
+        else if ("prices".equals(screen)) pricesScreen(body);
+        else if ("scanresult".equals(screen)) scanResultScreen(body);
         else if ("confirm".equals(screen)) confirmScreen(body);
         else if ("loading".equals(screen)) loadingScreen(body);
         else if ("publish".equals(screen)) publishScreen(body);
@@ -292,6 +294,8 @@ public class MainActivity extends BookingScreens {
             bcol.setOrientation(LinearLayout.HORIZONTAL);
             bcol.setGravity(Gravity.CENTER_VERTICAL);
             TextView blabel = tv(T("total_lbl"), 13, MUTED, false);
+            blabel.setSingleLine(true);
+            blabel.setEllipsize(android.text.TextUtils.TruncateAt.END);
             bcol.addView(blabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // The amount is written when the bar is built, not left to a later paint: paintBooking()
             // runs inside bookScreen(), before this bar exists, so the bar used to open empty - and in
@@ -302,8 +306,10 @@ public class MainActivity extends BookingScreens {
             btot.setHorizontallyScrolling(true);
             btot.setGravity(rtl() ? Gravity.LEFT : Gravity.RIGHT);
             bkBarTotal = btot;
-            LinearLayout.LayoutParams btlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(24));
-            btlp.leftMargin = dp(8);
+            // The amount takes its own height: a 24sp number in a 24dp box had its ink cut in half.
+            LinearLayout.LayoutParams btlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            btlp.leftMargin = dp(12);
             bcol.addView(btot, btlp);
             if (rtl()) mirrorRow(bcol);
             bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));

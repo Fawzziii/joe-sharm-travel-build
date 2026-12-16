@@ -292,7 +292,13 @@ abstract class TouristScreens extends AuthScreens {
         pev.setMaxLines(2);
         pev.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
         tt.addView(pev, lp(2));
-        tt.addView(chip(T("r_" + u.role), 0x1AC8A24A, NAVY, 11), lp(6));
+        // A role is a small badge, not a bar: 24dp tall, 12sp, hugging its own words.
+        TextView roleBadge = tv(T("r_" + u.role), 12, NAVY, true);
+        roleBadge.setBackground(round(0x1AC8A24A, 8));
+        roleBadge.setPadding(dp(8), dp(2), dp(8), dp(2));
+        LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(-2, dp(24));
+        rblp.topMargin = dp(6);
+        tt.addView(roleBadge, rblp);
         top.addView(tt);
         c1.addView(top);
         b.addView(c1, lp(12));
@@ -860,7 +866,10 @@ abstract class TouristScreens extends AuthScreens {
         si.setImageResource(R.drawable.ic_search);
         si.setColorFilter(0xFF4A5560);
         final EditText q = new EditText(this);
-        final String qHint = L4("Search trips or islands", "\u041f\u043e\u0438\u0441\u043a \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u0438\u043b\u0438 \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432", "Cerca gite o isole", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u0631\u062d\u0644\u0629 \u0623\u0648 \u062c\u0632\u064a\u0631\u0629");
+        // H03: the desk searches bookings, not trips, so the same box says what it does.
+        final String qHint = staffUi()
+                ? L4("Search booking, name or code", "\u041f\u043e\u0438\u0441\u043a \u0431\u0440\u043e\u043d\u0438, \u0438\u043c\u0435\u043d\u0438 \u0438\u043b\u0438 \u043a\u043e\u0434\u0430", "Cerca prenotazione, nome o codice", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u062d\u062c\u0632 \u0623\u0648 \u0627\u0633\u0645 \u0623\u0648 \u0643\u0648\u062f")
+                : L4("Search trips or islands", "\u041f\u043e\u0438\u0441\u043a \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u0438\u043b\u0438 \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432", "Cerca gite o isole", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u0631\u062d\u0644\u0629 \u0623\u0648 \u062c\u0632\u064a\u0631\u0629");
         q.setHint(qHint);
         if (rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         q.setHintTextColor(0xFF4A5560);
@@ -869,12 +878,19 @@ abstract class TouristScreens extends AuthScreens {
         q.setSingleLine(true);
         q.setTypeface(fontR());
         q.setBackground(null);
-        q.setText(homeQuery);
+        q.setText(staffUi() ? bookingSearch : homeQuery);
         q.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int c, int d) { }
             public void onTextChanged(CharSequence s, int a, int c, int d) { }
             public void afterTextChanged(android.text.Editable s) {
                 String n = s.toString();
+                if (staffUi()) {
+                    if (n.equals(bookingSearch)) return;
+                    bookingSearch = n;
+                    tab = 2;
+                    if (bookingListBox != null) fillBookingCards(bookingListBox, true);
+                    return;
+                }
                 if (n.equals(homeQuery)) return;
                 homeQuery = n;
                 if (homeListBox != null) fillHome(homeListBox);

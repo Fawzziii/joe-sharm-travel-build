@@ -446,6 +446,13 @@ abstract class UiBase extends Activity {
 
 
     String lastCode = "", lastWhen = "", lastPickup = "", lastBookingId = "";
+    /** The price the booking form was opened with: a change must be said before charging. */
+    long bkPriceSeen = 0;
+    /** The scanned ticket result: which code, which booking, and which of the five states. */
+    String scanCode = "";
+    String scanBookingId = "";
+    /** ready · used · cancelled · notfound · done */
+    String scanState = "ready";
 
 
     int lastCount = 1;
@@ -2087,7 +2094,7 @@ abstract class UiBase extends Activity {
 
 
     String[] navKeys(Store.User u) {
-        if ("admin".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings", "nav_reviews", "nav_profile"};
+        if ("admin".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings", "nav_profile"};
         if ("company".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings", "nav_profile"};
         return new String[]{"nav_home", "nav_explore", "nav_bookings", "nav_account"};
     }
@@ -2096,7 +2103,7 @@ abstract class UiBase extends Activity {
 
     int[] navRes(Store.User u) {
         if ("admin".equals(u.role)) return new int[]{R.drawable.ic_home, R.drawable.ic_grid,
-                R.drawable.ic_ticket, R.drawable.ic_star, R.drawable.ic_person};
+                R.drawable.ic_ticket, R.drawable.ic_person};
         if ("company".equals(u.role)) return new int[]{R.drawable.ic_home, R.drawable.ic_grid,
                 R.drawable.ic_ticket, R.drawable.ic_person};
         return new int[]{R.drawable.ic_home, R.drawable.ic_globe,

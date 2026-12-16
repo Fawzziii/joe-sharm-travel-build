@@ -265,6 +265,10 @@ public class Store {
         public String cancelledBy = "";
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
         public String endsAt = "";
+        /** The trip document this booking belongs to, written at booking time. */
+        public String tripDocId = "";
+        /** The departure key exactly as the trip stores it, written at booking time. */
+        public String departureKey = "";
         public int seats = 1;
         public long ts = 0;
         /** Total price in EUR at booking time, so a later price change cannot rewrite an old ticket. */
@@ -318,6 +322,8 @@ public class Store {
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
                 o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("usedAt", usedAt); o.put("scannedBy", scannedBy); o.put("cancelledBy", cancelledBy);
                 o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
+                if (!tripDocId.isEmpty()) o.put("tripDocId", tripDocId);
+                if (!departureKey.isEmpty()) o.put("departureKey", departureKey);
                 // New bookings carry the guest-facing USD total; older ones simply have none.
                 if (amountUsd > 0) o.put("amountUSD", amountUsd);
                 o.put("refundAmount", refundAmount); o.put("refunded", refunded);
@@ -330,6 +336,7 @@ public class Store {
         static Booking from(JSONObject o) {
             Booking b = new Booking();
             b.id = o.optString("id"); b.code = o.optString("code"); b.tripId = o.optString("tripId");
+            b.tripDocId = o.optString("tripDocId"); b.departureKey = o.optString("departureKey");
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
@@ -624,9 +631,22 @@ public class Store {
     /** Seats already taken on one departure, counted from confirmed bookings. */
     public int bookedSeats(String tripId, String start) {
         int n = 0;
-        for (Booking b : bookings())
-            if (b.tripId.equals(tripId) && b.date.equals(start) && "confirmed".equals(b.status)) n += b.seats;
+        String want = minute(start);
+        for (Booking b : bookings()) {
+            if (!"confirmed".equals(b.status)) continue;
+            String bTrip = b.tripDocId == null || b.tripDocId.isEmpty() ? b.tripId : b.tripDocId;
+            String bKey = b.departureKey == null || b.departureKey.isEmpty() ? b.date : b.departureKey;
+            if (bTrip.equals(tripId) && minute(bKey).equals(want)) n += b.seats;
+        }
         return n;
+    }
+
+
+    /** "2026-12-17 08:30" and "2026-12-17 08:30:00" are the same departure: compare to the minute. */
+    static String minute(String s) {
+        if (s == null) return "";
+        String t = s.trim();
+        return t.length() > 16 ? t.substring(0, 16) : t;
     }
 
     /** Every departure this trip offers from now on, each with its own seats left. */
@@ -695,8 +715,10 @@ public class Store {
         b.id = "b" + System.currentTimeMillis();
         b.code = newCode();
         b.tripId = t.id;
+        b.tripDocId = t.id;
         b.title = t.title(li);
         b.date = d.start;
+        b.departureKey = d.start;
         b.pickup = pickup == null ? "" : pickup.trim();
         b.uid = u.email;
         b.name = u.name;

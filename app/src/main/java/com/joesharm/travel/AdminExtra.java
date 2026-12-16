@@ -66,7 +66,7 @@ class AdminExtra {
         c.setElevation(m.dp(2));
         if (todayRows.isEmpty()) {
             c.addView(m.tv(m.T("no_bookings_today"), 15, MainActivity.INK, true));
-            c.addView(m.tv(m.T("tomorrow_bookings") + ": " + tomorrowCount + " " + m.seatsWord(tomorrowCount), 13, 0xFF4A5560, false), m.lp(6));
+            c.addView(m.tv(m.T("tomorrow_bookings") + ": " + m.peopleCount(tomorrowCount), 13, 0xFF4A5560, false), m.lp(6));
         } else {
             int shown = 0;
             for (java.util.Map.Entry<String, int[]> e : todayRows.entrySet()) {
@@ -82,11 +82,11 @@ class AdminExtra {
                 head.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 col.addView(head);
                 String meta = (parts.length > 1 && !parts[0].isEmpty() ? parts[0] + "  \u00b7  " : "")
-                        + e.getValue()[0] + " " + m.seatsWord(e.getValue()[0]);
+                        + m.peopleCount(e.getValue()[0]);
                 col.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
                 row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (e.getValue()[1] > 0) {
-                    TextView cash = m.tv(m.money(e.getValue()[1]), 13, MainActivity.RED, true);
+                    TextView cash = m.tv(m.money(e.getValue()[1]), 13, MainActivity.INK, true);
                     row.addView(cash);
                 }
                 if (m.rtl()) m.mirrorRow(row);
@@ -99,9 +99,21 @@ class AdminExtra {
         // A19-05: the money and the count are two different numbers, so they get two rows.
         line(m, c, m.T("owed"), m.money(owedAmount),
                 new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
-        line(m, c, m.T("owed_bookings"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed),
-                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
         b.addView(c, m.lp(8));
+
+        // H02: the totals belong to the whole desk, not to one trip card, so they get their own card.
+        LinearLayout mc = new LinearLayout(m);
+        mc.setOrientation(LinearLayout.VERTICAL);
+        mc.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        mc.setBackground(m.round(0xFFFFFFFF, 20));
+        mc.setElevation(m.dp(2));
+        mc.addView(m.tv(m.T("money_today"), 15, MainActivity.INK, true));
+        line(m, mc, m.T("owed"), m.money(owedAmount),
+                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
+        line(m, mc, m.T("owed_bookings"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed),
+                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
+        line(m, mc, m.T("manage_prices"), "\u203a", new Runnable() { public void run() { m.screen = "prices"; m.render(); } });
+        b.addView(mc, m.lp(8));
 
         LinearLayout acts = new LinearLayout(m);
         acts.setGravity(Gravity.CENTER_VERTICAL);
@@ -440,6 +452,8 @@ class AdminExtra {
         if ("trip_saved".equals(action)) return m.T("act_trip_saved");
         if ("departure_done".equals(action)) return m.T("act_dep_done");
         if ("departure_moved".equals(action)) return m.T("act_dep_moved");
+        if ("price_changed".equals(action)) return m.T("act_price_changed");
+        if ("cash_collected".equals(action)) return m.T("act_cash_collected");
         if ("user_blocked".equals(action)) return m.T("act_user_blocked");
         if ("user_unblocked".equals(action)) return m.T("act_user_unblocked");
         return action;
