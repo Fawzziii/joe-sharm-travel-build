@@ -1,0 +1,162 @@
+Performing Streamed Install
+Success
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+##### STAGE 0: version check #####
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.59
+ VERSIONCODE OK 61
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### EN: admin screens #####
+ == 159-admin-en-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departures tomorrow still have seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-home
+shot 159-admin-en-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departures tomorrow still have seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+ == 159-admin-en-home-scrolled
+ ON SCREEN: Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-home-scrolled
+shot 159-admin-en-home-scrolled
+ TXT: Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ TAP 'Manifest' at [533 1302]
+ == 159-admin-en-manifest
+ ON SCREEN: ← | Manifest | Wed, 16 Dec | Super Safari | 0 of 1 checked in | 2:30 PM  ·  1 person | Abdeelatif Fawzi | Not checked in | 1 person | Thu, 17 Dec | Tiran Island boat trip | 0 of 4 checked in | 8:30 AM  ·  4 people | Test DesignReview | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-manifest
+shot 159-admin-en-manifest
+ TXT: ← | Manifest | Wed, 16 Dec | Super Safari | 0 of 1 checked in | 2:30 PM  ·  1 person | Abdeelatif Fawzi | Not checked in | 1 person | Thu, 17 Dec | Tiran Island boat trip | 0 of 4 checked in | 8:30 AM  ·  4 people | Test DesignReview | Home | Manage | Bookings | Profile
+ TAP 'Scan log' at [533 1042]
+ == 159-admin-en-scanlog
+ ON SCREEN: ← | Scan log | Today | This week | All | Wed, 16 Dec | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | by Joe Sharm Admin  ·  3:31 PM | Reset | by Joe Sharm Admin  ·  3:00 PM | by Joe Sharm Admin  ·  2:12 PM | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-scanlog
+shot 159-admin-en-scanlog
+ TXT: ← | Scan log | Today | This week | All | Wed, 16 Dec | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | by Joe Sharm Admin  ·  3:31 PM | Reset | by Joe Sharm Admin  ·  3:00 PM | by Joe Sharm Admin  ·  2:12 PM | Home | Manage | Bookings | Profile
+ TAP 'Roles' at [533 1594]
+ == 159-admin-en-roles
+ ON SCREEN: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-roles
+shot 159-admin-en-roles
+ TXT: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+ add booking 3 steps
+ TAP 'Add booking' at [533 1259]
+ == 159-admin-en-addbooking-1
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-addbooking-1
+shot 159-admin-en-addbooking-1
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ TAP 'Tiran Island boat trip' at [413 522]
+ == 159-admin-en-addbooking-2
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-addbooking-2
+shot 159-admin-en-addbooking-2
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+ == 159-admin-en-addbooking-3
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Fri, 18 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+saved xml 159-admin-en-addbooking-3
+shot 159-admin-en-addbooking-3
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Fri, 18 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+ booking detail + move + cancel reason
+ TAP 'Bookings' at []
+ MISS field hint 'search name or code'
+ TAP 'YAS2CR' at []
+ business details
+ TAP 'Settings' at []
+ TAP 'Business details' at []
+ == 159-admin-en-business-details
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml 159-admin-en-business-details
+shot 159-admin-en-business-details
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+##### AR: admin screens #####
+ TAP 'حسابي' at []
+ TAP 'Account' at []
+ TAP 'AR' at [918 1970]
+ == 159-admin-ar-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departures tomorrow still have seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+saved xml 159-admin-ar-home
+shot 159-admin-ar-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departures tomorrow still have seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+ == 159-admin-ar-home-scrolled
+ ON SCREEN: Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Profile
+saved xml 159-admin-ar-home-scrolled
+shot 159-admin-ar-home-scrolled
+ TXT: Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Profile
+ TAP 'كشف الركاب' at []
+ == 159-admin-ar-manifest
+ ON SCREEN: Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Profile
+saved xml 159-admin-ar-manifest
+shot 159-admin-ar-manifest
+ TXT: Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Profile
+ TAP 'سجل المسح' at []
+ == 159-admin-ar-scanlog
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml 159-admin-ar-scanlog
+shot 159-admin-ar-scanlog
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ TAP 'الأدوار' at []
+ == 159-admin-ar-roles
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml 159-admin-ar-roles
+shot 159-admin-ar-roles
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ add booking 3 steps
+ TAP 'إضافة حجز' at []
+ booking detail + move + cancel reason
+ TAP 'حجوزاتي' at []
+ MISS field hint 'ابحث'
+ TAP 'YAS2CR' at []
+ business details
+ TAP 'الإعدادات' at []
+ TAP 'بيانات النشاط' at []
+ == 159-admin-ar-business-details
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml 159-admin-ar-business-details
+shot 159-admin-ar-business-details
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+no crash
+--- 1.59 admin screens EN+AR done ---
+total 16792
+-rw-r--r-- 1 runner runner 1393566 Dec 16 20:11 159-admin-ar-business-details.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 20:11 159-admin-ar-business-details.xml
+-rw-r--r-- 1 runner runner  862345 Dec 16 20:10 159-admin-ar-home-scrolled.png
+-rw-r--r-- 1 runner runner   20966 Dec 16 20:10 159-admin-ar-home-scrolled.xml
+-rw-r--r-- 1 runner runner  181014 Dec 16 20:10 159-admin-ar-home.png
+-rw-r--r-- 1 runner runner   24021 Dec 16 20:10 159-admin-ar-home.xml
+-rw-r--r-- 1 runner runner  862345 Dec 16 20:10 159-admin-ar-manifest.png
+-rw-r--r-- 1 runner runner   20966 Dec 16 20:10 159-admin-ar-manifest.xml
+-rw-r--r-- 1 runner runner  306916 Dec 16 20:10 159-admin-ar-roles.png
+-rw-r--r-- 1 runner runner   17868 Dec 16 20:10 159-admin-ar-roles.xml
+-rw-r--r-- 1 runner runner  306916 Dec 16 20:10 159-admin-ar-scanlog.png
+-rw-r--r-- 1 runner runner   17868 Dec 16 20:10 159-admin-ar-scanlog.xml
+-rw-r--r-- 1 runner runner  149032 Dec 16 20:08 159-admin-en-addbooking-1.png
+-rw-r--r-- 1 runner runner   19248 Dec 16 20:08 159-admin-en-addbooking-1.xml
+-rw-r--r-- 1 runner runner  192272 Dec 16 20:08 159-admin-en-addbooking-2.png
+-rw-r--r-- 1 runner runner   24319 Dec 16 20:08 159-admin-en-addbooking-2.xml
+-rw-r--r-- 1 runner runner  123883 Dec 16 20:08 159-admin-en-addbooking-3.png
+-rw-r--r-- 1 runner runner   13585 Dec 16 20:08 159-admin-en-addbooking-3.xml
+-rw-r--r-- 1 runner runner 1394371 Dec 16 20:09 159-admin-en-business-details.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 20:09 159-admin-en-business-details.xml
+-rw-r--r-- 1 runner runner  616138 Dec 16 20:06 159-admin-en-home-scrolled.png
+-rw-r--r-- 1 runner runner   21613 Dec 16 20:06 159-admin-en-home-scrolled.xml
+-rw-r--r-- 1 runner runner  181800 Dec 16 20:06 159-admin-en-home.png
+-rw-r--r-- 1 runner runner   24021 Dec 16 20:06 159-admin-en-home.xml
+-rw-r--r-- 1 runner runner  189185 Dec 16 20:06 159-admin-en-manifest.png
+-rw-r--r-- 1 runner runner   22355 Dec 16 20:06 159-admin-en-manifest.xml
+-rw-r--r-- 1 runner runner  232528 Dec 16 20:07 159-admin-en-roles.png
+-rw-r--r-- 1 runner runner   27100 Dec 16 20:07 159-admin-en-roles.xml
+-rw-r--r-- 1 runner runner  160841 Dec 16 20:07 159-admin-en-scanlog.png
+-rw-r--r-- 1 runner runner   17059 Dec 16 20:07 159-admin-en-scanlog.xml
+-rw-r--r-- 1 runner runner 9675945 Dec 16 20:11 lc.txt
