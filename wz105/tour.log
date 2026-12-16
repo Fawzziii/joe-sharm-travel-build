@@ -1,0 +1,19 @@
+##### A: admin sign in (EN) #####
+MISS text among: Sign in تسجيل الدخول
+MISS text among: Skip Next
+##### A1: Manifest rows (1.57) #####
+##### A2: Roles badges (1.57) #####
+##### A3: Scan log (1.57) #####
+##### B: sign out -> tourist #####
+##### C: A16 my bookings AR #####
+##### D: A17 booking detail AR #####
+ card code=
+##### E: A18 cancel sheet AR - keep booking #####
+##### F: A12 trip page AR #####
+--- 1.57 AR admin rows + tourist done ---
+##### G: A14f booking confirmed AR (QA booking) #####
+ departure at []
+shot W19-toast-ar
+ BOOKED CODE: 
+total 540
+-rw-r--r-- 1 runner runner 549259 Dec 16 17:48 W19-toast-ar.png
