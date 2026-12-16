@@ -1,0 +1,191 @@
+Performing Streamed Install
+Success
+    versionCode=58 minSdk=24 targetSdk=36
+    versionName=1.56
+##### STAGE 0: version check #####
+    versionCode=58 minSdk=24 targetSdk=36
+    versionName=1.56
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.56
+ VERSIONCODE OK 58
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### A: switch to Arabic #####
+ TAP 'Profile' at [933 2267]
+ == Y1-profile-en
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 13 | Active bookings | 7 | Cancelled | 6 | Expected revenue | 396 USD | Collected cash | 55 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+saved xml Y1-profile-en
+shot Y1-profile-en
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 13 | Active bookings | 7 | Cancelled | 6 | Expected revenue | 396 USD | Collected cash | 55 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+ NODES: Profile@[540,263] | J@[157,520] | Joe Sharm Admin@[339,445] | zezofawzi1+zzadmin@​gmail.com@[339,525] | Admin@[339,605] | Language@[540,788] | EN@[186,909] | RU@[422,909] | IT@[658,909] | AR@[894,909] | Statistics@[540,1124] | Total bookings@[201,1234] | 13@[657,1234] | Active bookings@[210,1322] | 7@[666,1322] | Cancelled@[161,1410] | 6@[617,1410] | Expected revenue@[225,1498] | 396 USD@[681,1498] | Collected cash@[198,1586] | 55 USD@[654,1586] | Trips@[123,1674] | 8@[579,1674] | Every account that signed in, with i@[540,1855] | Users@[584,2009] | ›@[988,2009] | Who changed what, newest first. Only@[540,2131] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'AR' at [894 909]
+ == Y2-after-ar
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 13 | الحجوزات الشغالة | 7 | الملغية | 6 | الدخل المتوقع | ⁦396 دولار⁩ | الكاش المحصل | ⁦55 دولار⁩ | عدد الرحلات | 8 | كل الحسابات بحجوزاتها | المستخدمين | ‹ | مين عمل إيه، والأدمن بس اللي يشوفه | حجوزاتي | الإدارة | الرئيسية
+saved xml Y2-after-ar
+shot Y2-after-ar
+ TXT: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 13 | الحجوزات الشغالة | 7 | الملغية | 6 | الدخل المتوقع | ⁦396 دولار⁩ | الكاش المحصل | ⁦55 دولار⁩ | عدد الرحلات | 8 | كل الحسابات بحجوزاتها | المستخدمين | ‹ | مين عمل إيه، والأدمن بس اللي يشوفه | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: EN@[186,909] | RU@[390,909] | IT@[626,909] | AR@[862,909]
+##### B: clean relaunch in Arabic #####
+ == Y3-home-ar
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 1 حجز النهارده لسه متحصّلش | ‹ | 1 موعد بكرة فيه مقاعد | النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y3-home-ar
+shot Y3-home-ar
+ TXT: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 1 حجز النهارده لسه متحصّلش | ‹ | 1 موعد بكرة فيه مقاعد | النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: دور على حجز أو اسم أو كود@[450,424] | امسح التذكرة@[283,1797] | تأكيد التحصيل@[797,1797]
+ == Y4-home-scrolled-ar
+ ON SCREEN: 1 موعد بكرة فيه مقاعد | ‹ | النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | سجل المسح | الأدوار | الإعدادات | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y4-home-scrolled-ar
+shot Y4-home-scrolled-ar
+ TXT: 1 موعد بكرة فيه مقاعد | ‹ | النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | سجل المسح | الأدوار | الإعدادات | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: امسح التذكرة@[283,1231] | تأكيد التحصيل@[797,1231]
+##### C: Manifest AR #####
+ TAP 'كشف الركاب' at [533 1582]
+ == Y5-manifest-ar
+ ON SCREEN: كشف الركاب | → | الأربعاء 16 ديسمبر | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y5-manifest-ar
+shot Y5-manifest-ar
+ TXT: كشف الركاب | → | الأربعاء 16 ديسمبر | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: →@[1006,202]
+ == Y6-manifest-ar-2
+ ON SCREEN: كشف الركاب | → | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y6-manifest-ar-2
+shot Y6-manifest-ar-2
+ TXT: كشف الركاب | → | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | حسابي | حجوزاتي | الإدارة | الرئيسية
+##### D: Scan log AR #####
+ TAP 'سجل المسح' at [533 1668]
+ == Y7-scanlog-ar
+ ON SCREEN: سجل المسح | → | النهاردة | الأسبوع ده | الكل | الأربعاء 16 ديسمبر | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  شخص واحد | 3:31 PM  ·  بواسطة Joe Sharm Admin | اتلغى | 3:00 PM  ·  بواسطة Joe Sharm Admin | 2:12 PM  ·  بواسطة Joe Sharm Admin | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y7-scanlog-ar
+shot Y7-scanlog-ar
+ TXT: سجل المسح | → | النهاردة | الأسبوع ده | الكل | الأربعاء 16 ديسمبر | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  شخص واحد | 3:31 PM  ·  بواسطة Joe Sharm Admin | اتلغى | 3:00 PM  ·  بواسطة Joe Sharm Admin | 2:12 PM  ·  بواسطة Joe Sharm Admin | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: →@[1006,202] | النهاردة@[133,387] | الأسبوع ده@[356,387] | الكل@[555,387]
+##### E: Roles AR #####
+ TAP 'الأدوار' at [533 1609]
+ == Y8-roles-ar
+ ON SCREEN: الأدوار | → | مين أدمن ومين سائح. القائمة للعرض بس. | دوّر بالاسم أو الإيميل | الأدمنز  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | إدارة | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | السواح  8 | Abdeelatif Fawzi | fawziqp@gmail.com | سائح | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y8-roles-ar
+shot Y8-roles-ar
+ TXT: الأدوار | → | مين أدمن ومين سائح. القائمة للعرض بس. | دوّر بالاسم أو الإيميل | الأدمنز  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | إدارة | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | السواح  8 | Abdeelatif Fawzi | fawziqp@gmail.com | سائح | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: →@[1006,202] | دوّر بالاسم أو الإيميل@[566,495]
+##### F: booking detail AR (cancelled NSTNM3) #####
+ TAP 'حجوزاتي' at [409 2267]
+ == Y9-bookings-ar
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y9-bookings-ar
+shot Y9-bookings-ar
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+ tap field 'ابحث بالاسم أو الكود' at [540 424]
+ typed 'ابحث بالاسم أو الكود' OK
+ == Y10-search-ar
+ ON SCREEN: كل الحجوزات | NSTNM3 | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - Design Review⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Marina | وقت الحجز: 16 ديسمبر 2026 · 3:30 م | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | الباقي | ⁦0 دولار⁩ | اتحصّل بواسطة Joe Sharm Admin  ·  3:30 PM | سجل الدفع:  +⁦55 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y10-search-ar
+shot Y10-search-ar
+ TXT: كل الحجوزات | NSTNM3 | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - Design Review⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Marina | وقت الحجز: 16 ديسمبر 2026 · 3:30 م | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | الباقي | ⁦0 دولار⁩ | اتحصّل بواسطة Joe Sharm Admin  ·  3:30 PM | سجل الدفع:  +⁦55 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+ TAP 'NSTNM3' at [540 424]
+ == Y11-detail-ar
+ ON SCREEN: كل الحجوزات | NSTNM3 | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - Design Review⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y11-detail-ar
+shot Y11-detail-ar
+ TXT: كل الحجوزات | NSTNM3 | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - Design Review⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: NSTNM3@[540,424] | الكل@[92,563] | غير مدفوع@[248,563] | عربون@[415,563] | مدفوع@[556,563] | ملغية@[695,563] | كل المواعيد@[140,677] | حاجزين النهاردة@[380,677] | حاجزين بكرة@[622,677] | امسح التذكرة@[540,827]
+ == Y12-actions-ar
+ ON SCREEN: كل الحجوزات | NSTNM3 by see | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | لا توجد حجوزات تطابق عوامل التصفية. | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y12-actions-ar
+shot Y12-actions-ar
+ TXT: كل الحجوزات | NSTNM3 by see | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | لا توجد حجوزات تطابق عوامل التصفية. | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: NSTNM3 by see@[540,424] | الكل@[92,563] | غير مدفوع@[248,563] | عربون@[415,563] | مدفوع@[556,563] | ملغية@[695,563] | كل المواعيد@[140,677] | حاجزين النهاردة@[380,677] | حاجزين بكرة@[622,677] | امسح التذكرة@[540,827]
+##### G: Move sheet AR #####
+ TAP 'تحويل لتاريخ تاني' at []
+##### H: Add booking AR #####
+ TAP 'الرئيسية' at [933 2267]
+ TAP 'إضافة حجز' at [533 1341]
+ == Y14-addbooking-ar
+ ON SCREEN: إضافة حجز | → | أنهي رحلة؟ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩ | مغامرة قارب السرعة | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جولة في مدينة شرم الشيخ | ⁦28 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y14-addbooking-ar
+shot Y14-addbooking-ar
+ TXT: إضافة حجز | → | أنهي رحلة؟ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩ | مغامرة قارب السرعة | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جولة في مدينة شرم الشيخ | ⁦28 دولار⁩ | حسابي | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: →@[1006,202]
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | أنهي رحلة؟@[540,373] | رحلة مركب لجزيرة تيران@[413,522] | ⁦55 دولار⁩@[869,522] | الغواصة@[413,693] | ⁦33 دولار⁩@[869,693] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[413,865] | ⁦61 دولار⁩@[869,864] | مغامرة قارب السرعة@[413,1035] | ⁦44 دولار⁩@[869,1035] | سوبر سفاري@[413,1206] | ⁦66 دولار⁩@[869,1206] | عشاء بدوي وركوب الجمال@[413,1377] | ⁦39 دولار⁩@[869,1377] | رحلة مسائية بالمركب@[413,1548] | ⁦50 دولار⁩@[869,1548] | جولة في مدينة شرم الشيخ@[413,1719] | ⁦28 دولار⁩@[869,1719] | حسابي@[147,2267] | حجوزاتي@[409,2267] | الإدارة@[671,2267] | الرئيسية@[933,2267]
+##### I: scan cancelled code AR #####
+ TAP 'الرئيسية' at [933 2267]
+ TAP 'امسح التذكرة' at [283 1119]
+ == Y15-scanform-ar
+ ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+saved xml Y15-scanform-ar
+shot Y15-scanform-ar
+ TXT: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+ tap field 'كود التذكرة' at [540 1879]
+ typed 'كود التذكرة' OK
+ MISS exact 'find'
+ MISS exact 'ابحث'
+ bottom CTA at [540 2049]
+ == Y16-scan-cancelled-ar
+ ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | NSTNM3 | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+saved xml Y16-scan-cancelled-ar
+shot Y16-scan-cancelled-ar
+ TXT: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | NSTNM3 | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+ CLICKABLE: NSTNM3@[540,1879] | امسح الـQR بالكاميرا@[540,2049] | إلغاء@[283,2214] | ابحث عن الحجز@[722,2215]
+##### J: cancel sheet AR (YAS2CR, back out - NO cancel) #####
+ TAP 'حجوزاتي' at [409 2267]
+ MISS field 'ابحث بالاسم أو الكود'
+ == Y17-yas-list-ar
+ ON SCREEN: كل الحجوزات | NSTNM3 by see | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | لا توجد حجوزات تطابق عوامل التصفية. | حسابي | حجوزاتي | الإدارة | الرئيسية
+saved xml Y17-yas-list-ar
+shot Y17-yas-list-ar
+ TXT: كل الحجوزات | NSTNM3 by see | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | لا توجد حجوزات تطابق عوامل التصفية. | حسابي | حجوزاتي | الإدارة | الرئيسية
+ TAP 'YAS2CR' at []
+ TAP 'إلغاء الحجز' at []
+ == Y21-final-ar
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml Y21-final-ar
+shot Y21-final-ar
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+no crash
+--- 1.56 AR pass done ---
+total 14632
+-rw-r--r-- 1 runner runner   162258 Dec 16 17:06 Y1-profile-en.png
+-rw-r--r-- 1 runner runner    22368 Dec 16 17:06 Y1-profile-en.xml
+-rw-r--r-- 1 runner runner   190923 Dec 16 17:09 Y10-search-ar.png
+-rw-r--r-- 1 runner runner    20683 Dec 16 17:09 Y10-search-ar.xml
+-rw-r--r-- 1 runner runner   194566 Dec 16 17:09 Y11-detail-ar.png
+-rw-r--r-- 1 runner runner    15415 Dec 16 17:09 Y11-detail-ar.xml
+-rw-r--r-- 1 runner runner   188936 Dec 16 17:10 Y12-actions-ar.png
+-rw-r--r-- 1 runner runner    13030 Dec 16 17:10 Y12-actions-ar.xml
+-rw-r--r-- 1 runner runner   165076 Dec 16 17:10 Y14-addbooking-ar.png
+-rw-r--r-- 1 runner runner    19522 Dec 16 17:10 Y14-addbooking-ar.xml
+-rw-r--r-- 1 runner runner   169638 Dec 16 17:11 Y15-scanform-ar.png
+-rw-r--r-- 1 runner runner     4368 Dec 16 17:11 Y15-scanform-ar.xml
+-rw-r--r-- 1 runner runner   169998 Dec 16 17:12 Y16-scan-cancelled-ar.png
+-rw-r--r-- 1 runner runner     4352 Dec 16 17:12 Y16-scan-cancelled-ar.xml
+-rw-r--r-- 1 runner runner   114341 Dec 16 17:12 Y17-yas-list-ar.png
+-rw-r--r-- 1 runner runner    13031 Dec 16 17:12 Y17-yas-list-ar.xml
+-rw-r--r-- 1 runner runner   168844 Dec 16 17:07 Y2-after-ar.png
+-rw-r--r-- 1 runner runner    22501 Dec 16 17:07 Y2-after-ar.xml
+-rw-r--r-- 1 runner runner  1393684 Dec 16 17:12 Y21-final-ar.png
+-rw-r--r-- 1 runner runner    12656 Dec 16 17:12 Y21-final-ar.xml
+-rw-r--r-- 1 runner runner   191099 Dec 16 17:07 Y3-home-ar.png
+-rw-r--r-- 1 runner runner    24597 Dec 16 17:07 Y3-home-ar.xml
+-rw-r--r-- 1 runner runner   226003 Dec 16 17:07 Y4-home-scrolled-ar.png
+-rw-r--r-- 1 runner runner    23898 Dec 16 17:07 Y4-home-scrolled-ar.xml
+-rw-r--r-- 1 runner runner   208343 Dec 16 17:07 Y5-manifest-ar.png
+-rw-r--r-- 1 runner runner    22548 Dec 16 17:07 Y5-manifest-ar.xml
+-rw-r--r-- 1 runner runner   187798 Dec 16 17:08 Y6-manifest-ar-2.png
+-rw-r--r-- 1 runner runner    22178 Dec 16 17:08 Y6-manifest-ar-2.xml
+-rw-r--r-- 1 runner runner   180261 Dec 16 17:08 Y7-scanlog-ar.png
+-rw-r--r-- 1 runner runner    17204 Dec 16 17:08 Y7-scanlog-ar.xml
+-rw-r--r-- 1 runner runner   236927 Dec 16 17:08 Y8-roles-ar.png
+-rw-r--r-- 1 runner runner    27200 Dec 16 17:08 Y8-roles-ar.xml
+-rw-r--r-- 1 runner runner   207815 Dec 16 17:09 Y9-bookings-ar.png
+-rw-r--r-- 1 runner runner    18364 Dec 16 17:09 Y9-bookings-ar.xml
+-rw-r--r-- 1 runner runner 10243696 Dec 16 17:12 lc.txt
