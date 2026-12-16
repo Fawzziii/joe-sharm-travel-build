@@ -108,7 +108,7 @@ abstract class AuthScreens extends UiHelpers {
         Store.Booking bk = null;
         for (Store.Booking b2 : store.bookings()) if (curBookingId.equals(b2.id)) { bk = b2; break; }
         if (bk == null) return null;
-        boolean live = "confirmed".equals(bk.status);
+        boolean live = !bk.cancelled();
         TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
                 live ? 0xFF157347 : 0xFFC0392B, true);
         pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
@@ -744,7 +744,9 @@ abstract class AuthScreens extends UiHelpers {
             }
             item.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
-                    if (i == tab) return;
+                    // Already on this tab's home: nothing to do. From an inner screen the same tab
+                    // is the way back to it, so the guard has to look at the screen, not only the tab.
+                    if (i == tab && "home".equals(screen)) return;
                     tab = i;
                     focusBooking = "";
                     draftOpen = false;

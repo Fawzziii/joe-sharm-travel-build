@@ -220,8 +220,11 @@ public class MainActivity extends BookingScreens {
         }
         // ADM-19: cash taken while the marina had no signal goes up as soon as there is one.
         flushPendingPays();
+        if (!"roles".equals(screen)) AdminExtra.stopRolesWatch();
         boolean staffShell = staffUi() && "home".equals(screen);
-        if (!"login".equals(screen) && !staffShell && !customerHome() && !customerTabs() && !customerTrip() && !customerBook() && !customerConfirm()) root.addView(header());
+        // The scan result is a closed flow with its own way out, so it carries no app bar of its own.
+        if (!"login".equals(screen) && !"scanresult".equals(screen) && !staffShell && !customerHome()
+                && !customerTabs() && !customerTrip() && !customerBook() && !customerConfirm()) root.addView(header());
         final boolean firstLoad = store.cloud != null && store.session() != null
                 && !store.cloud.ready && "home".equals(screen);
 
@@ -376,7 +379,9 @@ public class MainActivity extends BookingScreens {
         }
         // A9-04: the trip page has one primary action; the pinned bar takes the nav bar's place.
         // A12-01: booking is a focused step, so the bottom nav is off the trip and booking screens.
-        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip() && !customerBook() && !customerConfirm()) {
+        // A finished boarding has one exit, not three: no tab bar over the confirmation.
+        boolean scanDone = "scanresult".equals(screen) && "done".equals(scanState);
+        if (navUser != null && !scanDone && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip() && !customerBook() && !customerConfirm()) {
             root.addView(bottomNav(navUser), new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

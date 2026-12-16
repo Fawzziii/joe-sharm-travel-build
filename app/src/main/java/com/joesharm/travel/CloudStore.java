@@ -619,7 +619,7 @@ final class CloudStore {
     int bookedSeats(String tripId, String start) {
         int n = 0;
         for (Store.Booking b : bookings)
-            if (b.tripId.equals(tripId) && b.date.equals(start) && "confirmed".equals(b.status)) n += b.seats;
+            if (b.tripId.equals(tripId) && b.date.equals(start) && !b.cancelled()) n += b.seats;
         return n;
     }
 
@@ -969,7 +969,7 @@ final class CloudStore {
                     + " role=" + (me == null ? "" : me.role));
             android.util.Log.d("JSAdmin", "booking keys=" + new java.util.TreeSet<String>(raw.keySet()));
             Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
-            if(!"confirmed".equals(bk.status))throw new IllegalStateException("This booking was cancelled.");
+            if(bk.cancelled())throw new IllegalStateException("This booking is cancelled.");
             if(bk.hasOp(opKey))return (Void)null; // replay of the same confirm: already recorded
             if(bk.usedAt>0)throw new IllegalStateException("This ticket was already used at boarding.");
             if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
@@ -1012,7 +1012,7 @@ final class CloudStore {
             if(!bs.exists())throw new IllegalStateException("This booking no longer exists.");
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
             if(me==null||!writeUid().equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
-            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
+            if(booking.cancelled())return (Void)null;   // already cancelled: the state the caller wanted
             if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 12 hours before the trip.");
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
@@ -1051,7 +1051,7 @@ final class CloudStore {
             // Reporting success for a document that is not there is how a cancel silently disappears.
             if(!bs.exists())throw new IllegalStateException("This booking no longer exists.");
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
-            if(!"confirmed".equals(booking.status))return (Void)null;   // cancelled already, not an error
+            if(booking.cancelled())return (Void)null;   // already cancelled: the state the caller wanted
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             long paid=booking.paidTotal();
@@ -1098,6 +1098,18 @@ final class CloudStore {
             done.ok(out);
         });
     }
+    /** The admin documents, read only: the roles screen needs to know who is an admin. */
+    ListenerRegistration watchAdmins(final Done<java.util.Set<String>> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return null;}
+        return db.collection("admins").addSnapshotListener((qs,e)->{
+            if(e!=null){done.fail(e);return;}
+            java.util.Set<String> out=new java.util.HashSet<>();
+            if(qs!=null)for(DocumentSnapshot d:qs.getDocuments())out.add(d.getId());
+            done.ok(out);
+        });
+    }
+
+
     /** Adds or updates one guide. */
     void saveGuide(Store.Guide g,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
@@ -1347,8 +1359,11 @@ final class CloudStore {
         tx((Transaction.Function<Void>) t->{
             DocumentSnapshot bs=t.get(bRef);
             if(!bs.exists())throw new IllegalStateException("This booking is no longer there.");
-            String status=bs.getString("status");
-            if(!"confirmed".equals(status))throw new IllegalStateException("Only a confirmed booking can move.");
+            // The same rule as collect and cancel: a cancelled booking is read from the document
+            // through the one Booking model, so all three refuse it for the same reason.
+            Store.Booking live=Store.Booking.from(new JSONObject(bs.getData()));
+            live.id=bs.getId();
+            if(live.cancelled())throw new IllegalStateException("This booking is cancelled.");
             Long seatsL=bs.getLong("seats");int seats=seatsL==null?1:seatsL.intValue();
             DocumentSnapshot ds=t.get(toRef);
             if(!ds.exists())throw new IllegalStateException("That departure is no longer available.");

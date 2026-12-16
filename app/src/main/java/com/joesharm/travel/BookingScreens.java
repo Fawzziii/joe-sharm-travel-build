@@ -75,15 +75,19 @@ abstract class BookingScreens extends ExtraScreens {
         if (!k.date.isEmpty()) kv(trip, T("date_time_lbl"), Dates.fmt(k.date, LN[li]), INK);
         kv(trip, T("seats"), String.valueOf(k.seats), INK);
         if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
-        if (!k.pickup.isEmpty()) {
-            Button dm = btn(T("directions"), TEAL);
-            dm.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMaps(k.pickup); } });
-            trip.addView(dm, lp(6));
-        }
-        if (live && !k.date.isEmpty()) {
-            Button ac = btn(T("add_calendar"), NAVY);
-            ac.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addToCalendar(k); } });
-            trip.addView(ac, lp(6));
+        // Directions and the calendar belong to the tourist, not to the desk: the admin screen keeps
+        // one filled action (Collect cash) and nothing else that looks like one.
+        if (!adminUi()) {
+            if (!k.pickup.isEmpty()) {
+                Button dm = btn(T("directions"), TEAL);
+                dm.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMaps(k.pickup); } });
+                trip.addView(dm, lp(6));
+            }
+            if (live && !k.date.isEmpty()) {
+                Button ac = btn(T("add_calendar"), NAVY);
+                ac.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addToCalendar(k); } });
+                trip.addView(ac, lp(6));
+            }
         }
 
         LinearLayout who = section(f, T("sec_tourist"));
@@ -103,8 +107,7 @@ abstract class BookingScreens extends ExtraScreens {
             });
             who.addView(wa, lp(6));
         }
-        if (k.ts > 0) kv(who, T("booked_at"),
-                new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date(k.ts)), INK);
+        if (k.ts > 0) kv(who, T("booked_at"), bookedOnValue(k), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
             String by = k.cancelledBy.equals(k.uid) ? k.name
                     : (u != null && u.uid.equals(k.cancelledBy)) ? T("you") : k.cancelledBy;
@@ -162,27 +165,33 @@ abstract class BookingScreens extends ExtraScreens {
                 });
                 f.addView(col, lp(10));
             }
-            Button ep = btn(T("edit_pickup"), TEAL);
+            // B02: collecting the cash is the only filled action on this sheet. Everything else is
+            // an outline or a link, so nothing competes with it.
+            Button ep = btnQuiet(T("edit_pickup"));
             ep.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
             });
-            f.addView(ep, lp(8));
-            if ("confirmed".equals(k.status)) {
-                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
+            f.addView(ep, btnLp(8, 54));
+            if (!k.cancelled()) {
+                TextView cx = textLink(T("cancel_book"));
+                cx.setTextColor(0xFFC0392B);
+                cx.setGravity(Gravity.CENTER);
+                cx.setPadding(0, dp(14), 0, 0);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
                 });
-                f.addView(cx, lp(8));
+                f.addView(cx, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             } else {
                 // A cancelled booking offers nothing to cancel: say so instead of a dead-looking button.
                 f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(8));
             }
         }
-        Button close = btn(T("close"), NAVY);
+        Button close = btnQuiet(T("close"));
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { dlg.dismiss(); }
         });
-        f.addView(close, lp(8));
+        f.addView(close, btnLp(8, 54));
         dlg.show();
     }
 
@@ -355,34 +364,57 @@ abstract class BookingScreens extends ExtraScreens {
     }
 
 
-    /** Reset a boarding by mistake: the reason is required, and it is logged. */
+    /** Reset a boarding by mistake: a reason is required, offered as three ready-made ones. */
     void resetCheckInDialog(final Store.Booking k) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(24), dp(24), dp(24), dp(20));
         f.addView(tv(T("reset_check_in"), 20, NAVY, true));
-        TextView note = tv(T("reset_reason_note"), 13, 0xFF4A5560, false);
-        f.addView(note, lp(8));
-        final EditText why = field(T("reset_reason"), false);
-        f.addView(why, lp(12));
+        f.addView(tv(T("reset_reason_note"), 13, 0xFF4A5560, false), lp(8));
+
+        final EditText why = field("", false);
+        // Three reasons cover almost every undo; tapping one fills the field and stays editable.
+        String[] chips = {T("reason_wrong_ticket"), T("reason_phone_reset"), T("reason_guest_left")};
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout chipRow = new LinearLayout(this);
+        chipRow.setGravity(Gravity.CENTER_VERTICAL);
+        for (final String label : chips) {
+            TextView chip = pickChip(label, false);
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { why.setText(label); why.setSelection(why.getText().length()); }
+            });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cp.rightMargin = dp(6);
+            chipRow.addView(chip, cp);
+        }
+        hs.addView(chipRow);
+        f.addView(hs, lp(10));
+        f.addView(tv(T("reason_lbl"), 13, NAVY, true), lp(8));
+        f.addView(why, lp(6));
+
         final Dialog dlg = cardDialog(f, 312);
-        final Button go = btn(T("reset_check_in"), CORAL);
+        final Button go = btn(T("reset_check_in"), 0xFFEDE6D6);
+        go.setTextColor(0xFF9AA0A6);
         go.setEnabled(false);
-        go.setAlpha(0.4f);
         why.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
             public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
             public void afterTextChanged(android.text.Editable a) {
                 boolean ok = a.toString().trim().length() >= 3;
                 go.setEnabled(ok);
-                go.setAlpha(ok ? 1f : 0.4f);
+                // Off is a flat grey; on is the gold with navy words, so the state is unmistakable.
+                go.setBackground(round(ok ? CORAL : 0xFFEDE6D6, 16));
+                go.setTextColor(ok ? INK : 0xFF9AA0A6);
             }
         });
         go.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (store.cloud == null) { toast(T("err_generic")); return; }
                 go.setEnabled(false);
-                go.setAlpha(0.4f);
+                go.setBackground(round(0xFFEDE6D6, 16));
+                go.setTextColor(0xFF9AA0A6);
                 store.cloud.resetCheckIn(k.id, why.getText().toString().trim(), new CloudStore.Done<Void>() {
                     public void ok(Void x) {
                         k.usedAt = 0;
@@ -393,14 +425,19 @@ abstract class BookingScreens extends ExtraScreens {
                     }
                     public void fail(Exception e) {
                         go.setEnabled(true);
-                        go.setAlpha(1f);
+                        go.setBackground(round(CORAL, 16));
+                        go.setTextColor(INK);
                         showError(e);
                     }
                 });
             }
         });
-        f.addView(go, btnLp(20, 54));
-        TextView cancel = textLink(T("cancel"));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        sp.topMargin = dp(20);
+        f.addView(go, sp);
+        // Cancel is plain words, not a gold link: it leads nowhere.
+        TextView cancel = tv(T("cancel"), 15, NAVY, true);
         cancel.setGravity(Gravity.CENTER);
         cancel.setPadding(0, dp(16), 0, 0);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -483,7 +520,7 @@ abstract class BookingScreens extends ExtraScreens {
         b.addView(dc, lp(10));
 
         // 5. actions
-        if ("confirmed".equals(k.status)) {
+        if (!k.cancelled()) {
             Button cal = btnQuiet(L4("Add to calendar", "\u0412 \u043a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c", "Aggiungi al calendario", "\u0636\u064a\u0641 \u0644\u0644\u062a\u0642\u0648\u064a\u0645"));
             cal.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { addToCalendar(k, k.title, place); }
@@ -619,7 +656,7 @@ abstract class BookingScreens extends ExtraScreens {
             final String day = days[d];
             java.util.List<Store.Booking> list = new java.util.ArrayList<Store.Booking>();
             for (Store.Booking k : store.bookings()) {
-                if (!"confirmed".equals(k.status)) continue;
+                if (k.cancelled()) continue;
                 if (k.date == null || !k.date.startsWith(day)) continue;
                 list.add(k);
             }
@@ -823,7 +860,7 @@ abstract class BookingScreens extends ExtraScreens {
             // A tourist only sees live bookings: once a booking is cancelled it leaves the list
             // at once, which is what "cancel from the phone" has to look like.
             List<Store.Booking> live = new ArrayList<Store.Booking>();
-            for (Store.Booking b2 : scoped) if ("confirmed".equals(b2.status)) live.add(b2);
+            for (Store.Booking b2 : scoped) if (!b2.cancelled()) live.add(b2);
             scoped = live;
         }
         if (!staff && sp.getBoolean("reminders", true)) Reminder.sync((MainActivity) this, scoped);
@@ -865,8 +902,9 @@ abstract class BookingScreens extends ExtraScreens {
             titleTv.setMaxLines(1);
             titleTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
             trow.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if ("confirmed".equals(k.status) || "cancelled".equals(k.status)) {
-                boolean live = "confirmed".equals(k.status);
+            {
+                // The pill states the booking's own state, in colour and in words.
+                boolean live = !k.cancelled();
                 TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
                         live ? 0xFF157347 : 0xFFC0392B, true);
                 pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
@@ -880,7 +918,7 @@ abstract class BookingScreens extends ExtraScreens {
             c.addView(trow);
             // The code is the second most important thing on the card, so it reads like it.
             c.addView(tv(k.code, 15, INK, true), lp(2));
-            if (!staff && "confirmed".equals(k.status)) {
+            if (!staff && !k.cancelled()) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {
                     List<Store.Departure> dps = store.departures(k.tripId);
@@ -949,7 +987,7 @@ abstract class BookingScreens extends ExtraScreens {
             if (staff) c.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bookingDetailSheet(k); }
             });
-            if (!staff && "confirmed".equals(k.status)) {
+            if (!staff && !k.cancelled()) {
                 // A16: one filled action (Show QR), then two text links. The card itself opens the
                 // booking details - it used to open a new booking form, which is not what a tap on
                 // your own booking means.
@@ -985,7 +1023,7 @@ abstract class BookingScreens extends ExtraScreens {
                     c.addView(rv, lp(8));
                 }
             }
-            if (staff && "confirmed".equals(k.status)) {
+            if (staff && !k.cancelled()) {
                 Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
                         k.fullyPaid() ? MUTED : CORAL);
                 if (!k.fullyPaid()) col.setOnClickListener(new View.OnClickListener() {
@@ -1027,13 +1065,19 @@ abstract class BookingScreens extends ExtraScreens {
 
     /** ADM-19: the cash sheet. One amount, one gold button, one way out. */
     void collectSheet(final Store.Booking k) {
-        final boolean usd = k.usdLedger();
-        final String unit = usd ? "USD" : "EUR";
-        final long remaining = Math.max(0, usd ? k.dueUsd() : k.due());
+        // The sheet reads in the same unit as the card behind it: the USD the guest was quoted,
+        // whatever the ledger stores. Converting is the ledger's job, never the screen's.
+        final long remaining = usdRemaining(k);
+        final String unit = "USD";
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), dp(6));
         f.addView(tv(T("collect_cash"), 20, NAVY, true));
+        // A part-paid booking needs the paid figure too, or "Remaining" alone reads as the total.
+        if (k.paidTotal() > 0) {
+            f.addView(tv(T("paid_lbl") + "  " + bookingPayMoney(k, k.paidTotal(), k.paidUsd()),
+                    13, 0xFF4A5560, false), lp(4));
+        }
         f.addView(tv(String.format(java.util.Locale.US, T("remaining_line"), amountWithCode(remaining, unit)),
                 13, 0xFF4A5560, false), lp(4));
         f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
@@ -1075,7 +1119,7 @@ abstract class BookingScreens extends ExtraScreens {
                 if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
                 // Dollars in, euro on the ledger: the same number the guest handed over, stored in
                 // the one field the rules already allow.
-                final long amt = usd ? Math.round(typed / 1.10) : typed;
+                final long amt = Math.round(typed / 1.10);
                 Store.User me = store.session();
                 final String by = me == null ? "" : me.name;
                 busy = true;
@@ -1105,6 +1149,14 @@ abstract class BookingScreens extends ExtraScreens {
             }
         }, dlg), lp(10));
         dlg.show();
+    }
+
+
+    /** What is still owed, in the USD every screen shows for this booking. */
+    long usdRemaining(Store.Booking k) {
+        if (k == null) return 0;
+        if (k.usdLedger()) return Math.max(0, k.dueUsd());
+        return Math.max(0, Math.round(k.due() * 1.10));
     }
 
 

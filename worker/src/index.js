@@ -157,7 +157,9 @@ export async function run(env, dry, scheduledTime) {
     const f = d.fields; p = Math.max(p, Number(sv(f, 'lastPaymentTs')));
     const uid = sv(f, 'uid'); if (!uid) continue;
     const lp = lastPay(f);
-    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR' } });
+    // The booking ledger stores euro; every screen shows the fixed-rate dollar, so the push does too.
+    const FX = 1.1;
+    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(Math.round(paidOf(f) * FX)), amount: String(Math.round(lp.amount * FX)), cur: 'USD' } });
   }
   // A new answer in a support thread: the admin stamps support/{uid}.adminTs when they reply,
   // so one cheap query finds every fresh reply without reading whole threads.

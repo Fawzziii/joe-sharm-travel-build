@@ -113,7 +113,7 @@ abstract class UiWidgets extends UiBase {
                     tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
             Notif.post((MainActivity) this, T("notif_pay_t"),
-                    money(ev.booking.paidTotal()) + " / " + amountWithCode(ev.booking.amount, "EUR") + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
+                    money(ev.booking.paidTotal()) + " / " + bookingTotalMoney(ev.booking) + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
     abstract View topCard( Store.Trip t);

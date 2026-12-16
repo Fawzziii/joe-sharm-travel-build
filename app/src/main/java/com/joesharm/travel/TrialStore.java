@@ -39,7 +39,7 @@ final class TrialStore {
     int bookedSeats(String tripId,String start){
         if(cloud!=null)return cloud.bookedSeats(tripId,start);
         int n=0;
-        for(Store.Booking b:local.bookings())if(b.tripId.equals(tripId)&&b.date.equals(start)&&"confirmed".equals(b.status))n+=b.seats;
+        for(Store.Booking b:local.bookings())if(b.tripId.equals(tripId)&&b.date.equals(start)&&!b.cancelled())n+=b.seats;
         return n;
     }
     boolean roleKnown(){return cloud==null||cloud.roleKnown();}
@@ -92,6 +92,10 @@ final class TrialStore {
         if(amount>due){d.fail(new IllegalStateException("That is more than the remaining amount."));return;}
         Store.Payment p=new Store.Payment();p.amount=amount;p.ts=System.currentTimeMillis();p.by=by;p.opId=opId==null?"":opId;
         b.payments.add(p);local.saveBooking(b);d.ok(null);
+    }
+    com.google.firebase.firestore.ListenerRegistration watchAdmins(CloudStore.Done<java.util.Set<String>>d){
+        if(cloud==null){d.ok(new java.util.HashSet<String>());return null;}
+        return cloud.watchAdmins(d);
     }
     void saveBooking(Store.Booking b){if(local!=null)local.saveBooking(b);}
     void cancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.cancel(id,d);}

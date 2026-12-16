@@ -465,8 +465,12 @@ abstract class TouristScreens extends AuthScreens {
         final Dialog dlg = sheet(f);
         List<Store.Departure> ds = store.departures(k.tripId);
         int shown = 0;
+        long now = System.currentTimeMillis();
         for (final Store.Departure d : ds) {
             if (d.start.equals(k.date) || d.seatsLeft < k.seats) continue;
+            // A departure that already left is not a place to move a booking to.
+            java.util.Date when = Dates.parse(d.start);
+            if (when == null || when.getTime() <= now) continue;
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(14), dp(12), dp(14), dp(12));

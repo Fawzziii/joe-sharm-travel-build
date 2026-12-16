@@ -640,7 +640,7 @@ public class Store {
         int n = 0;
         String want = minute(start);
         for (Booking b : bookings()) {
-            if (!"confirmed".equals(b.status)) continue;
+            if (b.cancelled()) continue;
             String bTrip = b.tripDocId == null || b.tripDocId.isEmpty() ? b.tripId : b.tripDocId;
             String bKey = b.departureKey == null || b.departureKey.isEmpty() ? b.date : b.departureKey;
             if (bTrip.equals(tripId) && minute(bKey).equals(want)) n += b.seats;
@@ -848,7 +848,7 @@ public class Store {
     /** Cancels a booking. Its seats go back to that departure, which is derived from bookings. */
     public boolean cancel(String bookingId) {
         Booking b = booking(bookingId);
-        if (b == null || !"confirmed".equals(b.status)) return false;
+        if (b == null || b.cancelled()) return false;
         if (!cancelAllowed(b)) return false;
         b.status = "cancelled";
         b.cancelledBy = "tourist";

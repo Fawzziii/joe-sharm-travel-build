@@ -1105,7 +1105,7 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + seatCount(k.seats), 13, MUTED, false), lp(4));
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
             c.addView(tv(k.cancelled() ? T("cancelled_tag") : T("st_booked"), 12,
-                    "confirmed".equals(k.status) ? GREEN_TXT : RED, true), lp(4));
+                    !k.cancelled() ? GREEN_TXT : RED, true), lp(4));
             c.addView(moneyBlock(k), lp(8));
             if (!k.payments.isEmpty()) {
                 StringBuilder ph = new StringBuilder();
@@ -1121,7 +1121,7 @@ abstract class ExtraScreens extends TouristScreens {
                 public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
             });
             row.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if ("confirmed".equals(k.status)) {
+            if (!k.cancelled()) {
                 Button cx = btnOutline(T("cancel_book"), RED);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {

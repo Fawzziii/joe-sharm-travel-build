@@ -45,7 +45,7 @@ public class Reminder extends BroadcastReceiver {
             SharedPreferences sp = m.getSharedPreferences(PREF, Context.MODE_PRIVATE);
             long now = System.currentTimeMillis();
             for (Store.Booking k : bookings) {
-                if (!"confirmed".equals(k.status)) continue;
+                if (k.cancelled()) continue;
                 if (k.code == null || k.code.isEmpty()) continue;
                 if (sp.getBoolean(k.code, false)) continue;
                 long start = at(k.date);

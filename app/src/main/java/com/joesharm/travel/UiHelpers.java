@@ -817,11 +817,11 @@ abstract class UiHelpers extends UiWidgets {
         if ("cancelled".equals(payFilter)) {
             if (!k.cancelled()) return false;
         } else if ("paid".equals(payFilter)) {
-            if (!"confirmed".equals(k.status) || !k.fullyPaid()) return false;
+            if (k.cancelled() || !k.fullyPaid()) return false;
         } else if ("deposit".equals(payFilter)) {
-            if (!"confirmed".equals(k.status) || !k.depositOnly()) return false;
+            if (k.cancelled() || !k.depositOnly()) return false;
         } else if ("unpaid".equals(payFilter)) {
-            if (!"confirmed".equals(k.status) || k.paidTotal() > 0) return false;
+            if (k.cancelled() || k.paidTotal() > 0) return false;
         }
         if (q == null) return true;
         q = q.trim().toLowerCase();
@@ -1091,7 +1091,8 @@ abstract class UiHelpers extends UiWidgets {
         top.addView(x, new LinearLayout.LayoutParams(dp(48), dp(48)));
         top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         if (rtl()) mirrorRow(top);
-        b.addView(top);
+        // A finished boarding shows no close button: Scan next and Done are the only two ways on.
+        if (!done) b.addView(top);
 
         int discBg; int markColor; String mark; int titleColor = NAVY;
         String title; String sub;
@@ -1104,10 +1105,23 @@ abstract class UiHelpers extends UiWidgets {
         LinearLayout centre = new LinearLayout(this);
         centre.setOrientation(LinearLayout.VERTICAL);
         centre.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView disc = tv(mark, 44, markColor, true);
-        disc.setGravity(Gravity.CENTER);
-        disc.setBackground(round(discBg, 48));
-        centre.addView(disc, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        if (!notFound && !cancelled && !used) {
+            // A clean 40dp tick inside the disc, the same stroke in every direction.
+            ImageView tick = new ImageView(this);
+            tick.setImageResource(R.drawable.ic_check);
+            tick.setColorFilter(markColor);
+            android.widget.FrameLayout discBox = new android.widget.FrameLayout(this);
+            discBox.setBackground(round(discBg, 48));
+            android.widget.FrameLayout.LayoutParams tp = new android.widget.FrameLayout.LayoutParams(dp(40), dp(40));
+            tp.gravity = Gravity.CENTER;
+            discBox.addView(tick, tp);
+            centre.addView(discBox, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        } else {
+            TextView disc = tv(mark, 44, markColor, true);
+            disc.setGravity(Gravity.CENTER);
+            disc.setBackground(round(discBg, 48));
+            centre.addView(disc, new LinearLayout.LayoutParams(dp(96), dp(96)));
+        }
         TextView tt = tv(title, 24, titleColor, true);
         tt.setGravity(Gravity.CENTER);
         centre.addView(tt, lp(20));
@@ -1129,13 +1143,19 @@ abstract class UiHelpers extends UiWidgets {
             card.addView(tv(k.title, 17, INK, true));
             card.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats), 15, 0xFF4A5560, false), lp(4));
             card.addView(tv(Dates.fmt(k.date, LN[li]), 15, 0xFF4A5560, false), lp(2));
-            if (k.pickup != null && !k.pickup.isEmpty())
-                card.addView(tv(T("pickup") + ": " + k.pickup, 15, 0xFF4A5560, false), lp(2));
+            // No pickup point here: the guest is standing in front of the gate.
             // The money is stated on the card, never offered as a button.
             TextView pay = tv(k.fullyPaid() ? T("paid_tag")
                     : T("unpaid_tag") + "  \u00b7  " + bookingPayMoney(k, k.due(), k.dueUsd()),
                     15, k.fullyPaid() ? 0xFF157347 : 0xFF8A6A1F, true);
             card.addView(pay, lp(8));
+            if (done && k.usedAt > 0) {
+                // The proof that the boarding was recorded: time and the admin who did it.
+                String by = k.scannedBy == null || k.scannedBy.isEmpty() ? "" : k.scannedBy;
+                card.addView(tv(String.format(java.util.Locale.US, T("checked_in_proof"),
+                        new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(k.usedAt)), by),
+                        13, 0xFF157347, true), lp(6));
+            }
             if (cancelled) {
                 // The gate needs to know when and by whom, not only that the ticket is dead.
                 String when = k.cancelledAt > 0 ? Dates.ts(k.cancelledAt, LN[li]) : "";
@@ -1175,6 +1195,14 @@ abstract class UiHelpers extends UiWidgets {
                 public void onClick(View v) { scanTicketSheet(); }
             });
             b.addView(next, btnLp(16, 54));
+            TextView finish = tv(T("done_word"), 15, NAVY, true);
+            finish.setGravity(Gravity.CENTER);
+            finish.setPadding(0, dp(16), 0, 0);
+            finish.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { screen = "home"; tab = 2; render(); }
+            });
+            b.addView(finish, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else if (notFound) {
             Button again = btn(T("scan_try_again"), CORAL);
             again.setOnClickListener(new View.OnClickListener() {

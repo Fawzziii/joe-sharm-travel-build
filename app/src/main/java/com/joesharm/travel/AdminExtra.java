@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -41,7 +42,7 @@ class AdminExtra {
         // departures as rows with their money, then offers the two things done at the dock.
         final java.util.LinkedHashMap<String, int[]> todayRows = new java.util.LinkedHashMap<String, int[]>();
         for (Store.Booking k : all) {
-            if (!"confirmed".equals(k.status)) continue;
+            if (k.cancelled()) continue;
             String day = k.date != null && k.date.length() >= 10 ? k.date.substring(0, 10) : "";
             if (day.equals(t0)) {
                 todayCount += k.seats;
@@ -165,7 +166,7 @@ class AdminExtra {
         int unpaidToday = 0;
         java.util.LinkedHashSet<String> tomorrowOpen = new java.util.LinkedHashSet<String>();
         for (Store.Booking k : m.staffBookings()) {
-            if (!"confirmed".equals(k.status)) continue;
+            if (k.cancelled()) continue;
             String day = k.date == null ? "" : k.date.substring(0, Math.min(10, k.date.length()));
             if (day.equals(t0) && k.amount - k.paidTotal() > 0) unpaidToday++;
             if (day.equals(t1)) tomorrowOpen.add(k.title + "|" + (k.date.length() > 11 ? k.date.substring(11, 16) : ""));
@@ -869,14 +870,14 @@ class AdminExtra {
     }
 
 
-    /** ADM-01: who is on the boat. One block per departure, names with the check-in mark. */
+    /** ADM-01: who is on the boat, one card per departure under its day, with the boarding count. */
     static void manifestScreen(final MainActivity m, LinearLayout b) {
         List<Store.Booking> all = m.staffBookings();
         // The dock works today and tomorrow: the manifest never turns into a history list.
         String today = today(), tomorrow = tomorrow();
         java.util.TreeMap<String, List<Store.Booking>> byStart = new java.util.TreeMap<String, List<Store.Booking>>();
         for (Store.Booking k : all) {
-            if (!"confirmed".equals(k.status)) continue;
+            if (k.cancelled()) continue;
             String day = k.date == null ? "" : k.date.substring(0, Math.min(10, k.date.length()));
             if (!day.equals(today) && !day.equals(tomorrow)) continue;
             List<Store.Booking> row = byStart.get(k.date);
@@ -887,35 +888,68 @@ class AdminExtra {
             b.addView(m.tv(m.T("manifest_empty"), 13, MainActivity.MUTED, false), m.lp(16));
             return;
         }
-        int shown = 0;
+        String lastDay = "";
         for (java.util.Map.Entry<String, List<Store.Booking>> e : byStart.entrySet()) {
-            if (shown++ >= 20) break;
             List<Store.Booking> rows = e.getValue();
+            String day = e.getKey().length() >= 10 ? e.getKey().substring(0, 10) : e.getKey();
+            // The list runs over more than one day, so each day gets its own heading.
+            if (!day.equals(lastDay)) {
+                lastDay = day;
+                TextView dh = m.tv(Dates.fmt(day, m.LN[m.li]), 13, 0xFF4A5560, true);
+                dh.setPadding(0, m.dp(10), 0, m.dp(2));
+                b.addView(dh);
+            }
+            // People, not bookings: a party of three boards three.
             int people = 0, in = 0;
-            for (Store.Booking k : rows) { people += k.seats; if (k.usedAt > 0) in++; }
+            for (Store.Booking k : rows) { people += k.seats; if (k.usedAt > 0) in += k.seats; }
             LinearLayout c = new LinearLayout(m);
             c.setOrientation(LinearLayout.VERTICAL);
             c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(10));
             c.setBackground(m.round(0xFFFFFFFF, 20));
             c.setElevation(m.dp(2));
-            String title = rows.get(0).title;
-            TextView head = m.tv(title, 15, MainActivity.INK, true);
-            head.setMaxLines(2);
+            LinearLayout head = new LinearLayout(m);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            TextView title = m.tv(rows.get(0).title, 15, MainActivity.INK, true);
+            title.setMaxLines(2);
+            head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView count = m.tv(String.format(java.util.Locale.US, m.T("manifest_count"), m.nd(String.valueOf(in)), m.nd(String.valueOf(people))),
+                    13, in >= people && people > 0 ? 0xFF157347 : 0xFF4A5560, true);
+            head.addView(count);
+            if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
-            String meta = Dates.fmt(e.getKey(), m.LN[m.li]) + "  \u00b7  " + m.peopleCount(people)
-                    + "  \u00b7  " + m.nd(String.valueOf(in)) + " " + m.T("checked_in");
-            c.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(3));
-            for (Store.Booking k : rows) {
+            // A 4dp bar says the same thing at a glance: how much of the boat has boarded.
+            FrameLayout track = new FrameLayout(m);
+            track.setBackground(m.round(0xFFEDE6D6, 2));
+            final View fill = new View(m);
+            fill.setBackground(m.round(0xFF157347, 2));
+            track.addView(fill, new FrameLayout.LayoutParams(0, m.dp(4)));
+            final int pct = people <= 0 ? 0 : Math.min(100, in * 100 / people);
+            final FrameLayout trackF = track;
+            track.post(new Runnable() { public void run() {
+                fill.getLayoutParams().width = trackF.getWidth() * pct / 100;
+                fill.requestLayout();
+            } });
+            c.addView(track, m.lp(8));
+            for (final Store.Booking k : rows) {
                 LinearLayout row = new LinearLayout(m);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setMinimumHeight(m.dp(44));
-                TextView nm = m.tv(m.friendlyName(k.name) + "  \u00b7  " + m.peopleCount(k.seats), 15, MainActivity.INK, false);
-                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout col = new LinearLayout(m);
+                col.setOrientation(LinearLayout.VERTICAL);
+                col.addView(m.tv(m.friendlyName(k.name), 15, MainActivity.INK, false));
+                String meta = m.peopleCount(k.seats)
+                        + (k.usedAt > 0 ? "  \u00b7  " + new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH)
+                            .format(new java.util.Date(k.usedAt)) : "");
+                col.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
+                row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 TextView mark = k.usedAt > 0
                         ? m.tv(m.T("checked_in"), 12, 0xFF157347, true)
                         : m.tv(m.T("not_checked_in"), 12, 0xFF8A6A1F, false);
                 row.addView(mark);
                 if (m.rtl()) m.mirrorRow(row);
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { m.bookingDetailSheet(k); }
+                });
                 c.addView(row);
             }
             b.addView(c, m.lp(8));
@@ -923,48 +957,143 @@ class AdminExtra {
     }
 
 
-    /** ADM-07: who was checked in, when, and by whom. Read off the bookings the desk already has. */
+    /** ADM-07: who was checked in, when, on which trip, and by whom. */
     static void scanLogScreen(final MainActivity m, LinearLayout b) {
-        List<Store.Booking> hits = new java.util.ArrayList<Store.Booking>();
-        for (Store.Booking k : m.staffBookings()) if (k.usedAt > 0) hits.add(k);
-        java.util.Collections.sort(hits, new java.util.Comparator<Store.Booking>() {
-            public int compare(Store.Booking a, Store.Booking c) { return Long.compare(c.usedAt, a.usedAt); }
-        });
-        if (hits.isEmpty()) {
-            b.addView(m.tv(m.T("scanlog_empty"), 13, MainActivity.MUTED, false), m.lp(16));
+        final LinearLayout list = new LinearLayout(m);
+        list.setOrientation(LinearLayout.VERTICAL);
+        String[][] kinds = {{"today", "today_bookings"}, {"week", "this_week"}, {"all", "all_kinds"}};
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(m);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout chips = new LinearLayout(m);
+        chips.setGravity(Gravity.CENTER_VERTICAL);
+        for (final String[] k : kinds) {
+            TextView c = m.pickChip(m.T(k[1]), scanLogRange.equals(k[0]));
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { scanLogRange = k[0]; m.render(); }
+            });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.rightMargin = m.dp(6);
+            chips.addView(c, p);
+        }
+        hs.addView(chips);
+        b.addView(hs, m.lp(8));
+        b.addView(list);
+        if (m.store.cloud == null) {
+            list.addView(m.tv(m.T("scanlog_empty"), 13, MainActivity.MUTED, false), m.lp(12));
             return;
         }
-        LinearLayout c = new LinearLayout(m);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
-        c.setBackground(m.round(0xFFFFFFFF, 20));
-        c.setElevation(m.dp(2));
-        int shown = 0;
-        for (final Store.Booking k : hits) {
-            if (shown++ >= 40) break;
-            LinearLayout row = new LinearLayout(m);
-            row.setOrientation(LinearLayout.VERTICAL);
-            row.setMinimumHeight(m.dp(60));
-            row.setPadding(0, m.dp(8), 0, m.dp(8));
-            row.addView(m.tv(m.friendlyName(k.name) + "  \u00b7  " + k.code, 15, MainActivity.INK, true));
-            String by = k.scannedBy == null || k.scannedBy.isEmpty() ? "" : "  \u00b7  " + k.scannedBy;
-            row.addView(m.tv(Dates.ts(k.usedAt, m.LN[m.li]) + by, 13, 0xFF4A5560, false), m.lp(2));
-            row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { m.bookingDetailSheet(k); }
-            });
-            c.addView(row);
-            if (shown < hits.size()) {
-                View rule = new View(m);
-                rule.setBackgroundColor(0xFFEDE6D6);
-                c.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
-            }
+        if (scanWatch != null) { scanWatch.remove(); scanWatch = null; }
+        scanWatch = m.store.cloud.watchActivity(200, new CloudStore.Done<List<Map<String, Object>>>() {
+            public void ok(List<Map<String, Object>> rows) { fillScanLog(m, list, rows); }
+            public void fail(Exception e) { m.showError(e); }
+        });
+    }
+
+
+    private static com.google.firebase.firestore.ListenerRegistration scanWatch = null;
+    private static String scanLogRange = "all";
+
+    static void stopScanWatch() {
+        if (scanWatch != null) { scanWatch.remove(); scanWatch = null; }
+    }
+
+
+    static void fillScanLog(final MainActivity m, LinearLayout list, List<Map<String, Object>> rows) {
+        list.removeAllViews();
+        long from = 0;
+        if ("today".equals(scanLogRange)) {
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            c.set(java.util.Calendar.HOUR_OF_DAY, 0);
+            c.set(java.util.Calendar.MINUTE, 0);
+            c.set(java.util.Calendar.SECOND, 0);
+            c.set(java.util.Calendar.MILLISECOND, 0);
+            from = c.getTimeInMillis();
+        } else if ("week".equals(scanLogRange)) {
+            from = System.currentTimeMillis() - 7 * 86400000L;
         }
-        b.addView(c, m.lp(8));
+        // Newest first, grouped by day, and only the two boarding actions.
+        java.util.TreeMap<String, List<Map<String, Object>>> byDay = new java.util.TreeMap<String, List<Map<String, Object>>>(
+                java.util.Collections.<String>reverseOrder());
+        for (Map<String, Object> r : rows) {
+            String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
+            if (!action.startsWith("ticket_checked_in") && !action.startsWith("check_in_reset")) continue;
+            Object tsObj = r.get("ts");
+            long ts = tsObj instanceof Number ? ((Number) tsObj).longValue() : 0L;
+            if (from > 0 && ts < from) continue;
+            String day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date(ts));
+            List<Map<String, Object>> bucket = byDay.get(day);
+            if (bucket == null) { bucket = new java.util.ArrayList<Map<String, Object>>(); byDay.put(day, bucket); }
+            bucket.add(r);
+        }
+        if (byDay.isEmpty()) {
+            list.addView(m.tv(m.T("scanlog_empty"), 13, MainActivity.MUTED, false), m.lp(12));
+            return;
+        }
+        int shown = 0;
+        for (java.util.Map.Entry<String, List<Map<String, Object>>> e : byDay.entrySet()) {
+            TextView dh = m.tv(Dates.fmt(e.getKey(), m.LN[m.li]), 13, 0xFF4A5560, true);
+            dh.setPadding(0, m.dp(10), 0, m.dp(2));
+            list.addView(dh);
+            LinearLayout card = new LinearLayout(m);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(m.dp(16), m.dp(4), m.dp(16), m.dp(4));
+            card.setBackground(m.round(0xFFFFFFFF, 20));
+            card.setElevation(m.dp(2));
+            boolean first = true;
+            for (final Map<String, Object> r : e.getValue()) {
+                if (shown++ >= 60) break;
+                String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
+                String ref = r.get("ref") == null ? "" : String.valueOf(r.get("ref"));
+                String who = r.get("email") == null ? "" : String.valueOf(r.get("email"));
+                Object tsObj = r.get("ts");
+                long ts = tsObj instanceof Number ? ((Number) tsObj).longValue() : 0L;
+                Store.Booking bk = null;
+                for (Store.Booking x : m.staffBookings()) if (x.id.equals(ref)) { bk = x; break; }
+                if (!first) {
+                    View rule = new View(m);
+                    rule.setBackgroundColor(0xFFEDE6D6);
+                    card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+                }
+                first = false;
+                LinearLayout row = new LinearLayout(m);
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setMinimumHeight(m.dp(56));
+                row.setPadding(0, m.dp(8), 0, m.dp(8));
+                LinearLayout top = new LinearLayout(m);
+                top.setGravity(Gravity.CENTER_VERTICAL);
+                String nm = bk != null ? m.friendlyName(bk.name) : ref;
+                top.addView(m.tv(nm + (bk != null ? "  \u00b7  " + bk.code : ""), 15, MainActivity.INK, true),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (action.startsWith("check_in_reset")) {
+                    TextView rb = m.tv(m.T("reset_tag"), 12, 0xFF8A6A1F, true);
+                    rb.setBackground(m.round(0xFFFBF3DF, 8));
+                    rb.setPadding(m.dp(8), m.dp(4), m.dp(8), m.dp(4));
+                    top.addView(rb);
+                }
+                if (m.rtl()) m.mirrorRow(top);
+                row.addView(top);
+                if (bk != null) row.addView(m.tv(bk.title + "  \u00b7  " + m.peopleCount(bk.seats), 13, 0xFF4A5560, false), m.lp(2));
+                String time = new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(ts));
+                row.addView(m.tv(time + (who.isEmpty() ? "" : "  \u00b7  " + m.T("by_word") + " " + who), 13, 0xFF4A5560, false), m.lp(2));
+                if (bk != null) {
+                    final Store.Booking target = bk;
+                    row.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { m.bookingDetailSheet(target); }
+                    });
+                }
+                card.addView(row);
+            }
+            list.addView(card, m.lp(8));
+        }
     }
 
 
     /** ADM-09: who is an admin and who is not. Read only: an admin document is written in the console. */
     private static com.google.firebase.firestore.ListenerRegistration rolesWatch = null;
+    private static com.google.firebase.firestore.ListenerRegistration adminWatch = null;
+    /** null until the admin documents have been read: until then a role is unknown, not "Tourist". */
+    private static java.util.Set<String> adminIds = null;
 
     static void rolesScreen(final MainActivity m, LinearLayout b) {
         b.addView(m.tv(m.T("roles_note"), 13, 0xFF4A5560, false), m.lp(8));
@@ -977,6 +1106,19 @@ class AdminExtra {
         }
         // One watch at a time: every render rebuilds this screen.
         if (rolesWatch != null) { rolesWatch.remove(); rolesWatch = null; }
+        if (adminWatch == null) {
+            adminWatch = m.store.watchAdmins(new CloudStore.Done<java.util.Set<String>>() {
+                public void ok(java.util.Set<String> ids) {
+                    adminIds = ids;
+                    fillRoles(m, list, lastUsers);
+                }
+                public void fail(Exception e) {
+                    // No read access to the admin documents: say "unknown" rather than guess.
+                    adminIds = null;
+                    fillRoles(m, list, lastUsers);
+                }
+            });
+        }
         rolesWatch = m.store.cloud.watchUsers(new CloudStore.Done<List<Store.User>>() {
             public void ok(List<Store.User> users) { fillRoles(m, list, users); }
             public void fail(Exception e) { m.showError(e); }
@@ -984,51 +1126,108 @@ class AdminExtra {
     }
 
 
+    private static List<Store.User> lastUsers = new java.util.ArrayList<Store.User>();
+
     static void fillRoles(final MainActivity m, LinearLayout list, List<Store.User> users) {
+        lastUsers = users;
         list.removeAllViews();
-        if (users.isEmpty()) {
-            list.addView(m.tv(m.T("no_users"), 13, MainActivity.MUTED, false), m.lp(12));
+        // The search sits on the sheet, not on this list: it filters what is drawn below it.
+        EditText search = m.field(m.T("search_people"), false);
+        list.addView(search, m.lp(8));
+        final LinearLayout body = new LinearLayout(m);
+        body.setOrientation(LinearLayout.VERTICAL);
+        list.addView(body);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void afterTextChanged(android.text.Editable a) { drawRoleRows(m, body, a.toString()); }
+        });
+        drawRoleRows(m, body, "");
+    }
+
+
+    /** Admins first with their count, then the tourists, each row separated by a hairline. */
+    static void drawRoleRows(final MainActivity m, LinearLayout body, String query) {
+        body.removeAllViews();
+        if (lastUsers.isEmpty()) {
+            body.addView(m.tv(m.T("no_users"), 13, MainActivity.MUTED, false), m.lp(12));
             return;
         }
-        LinearLayout c = new LinearLayout(m);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
-        c.setBackground(m.round(0xFFFFFFFF, 20));
-        c.setElevation(m.dp(2));
-        // Admins first: the question this screen answers is "who is an admin".
-        java.util.List<Store.User> sorted = new java.util.ArrayList<Store.User>(users);
-        java.util.Collections.sort(sorted, new java.util.Comparator<Store.User>() {
+        String q = query == null ? "" : query.trim().toLowerCase(java.util.Locale.US);
+        java.util.List<Store.User> admins = new java.util.ArrayList<Store.User>();
+        java.util.List<Store.User> others = new java.util.ArrayList<Store.User>();
+        java.util.List<Store.User> unknown = new java.util.ArrayList<Store.User>();
+        for (Store.User u : lastUsers) {
+            String name = u.name == null ? "" : u.name;
+            String mail = u.email == null ? "" : u.email;
+            if (!q.isEmpty() && !name.toLowerCase(java.util.Locale.US).contains(q)
+                    && !mail.toLowerCase(java.util.Locale.US).contains(q)) continue;
+            // The role lives in the admins collection: until it is read, a role is unknown, not "tourist".
+            if (adminIds == null) { unknown.add(u); continue; }
+            if (adminIds.contains(u.uid) || "admin".equals(u.role)) admins.add(u); else others.add(u);
+        }
+        java.util.Comparator<Store.User> byName = new java.util.Comparator<Store.User>() {
             public int compare(Store.User a, Store.User b) {
-                boolean aa = "admin".equals(a.role), ba = "admin".equals(b.role);
-                if (aa != ba) return aa ? -1 : 1;
                 String an = a.name == null || a.name.isEmpty() ? a.email : a.name;
                 String bn = b.name == null || b.name.isEmpty() ? b.email : b.name;
                 return an.compareToIgnoreCase(bn);
             }
-        });
-        for (Store.User u : sorted) {
+        };
+        java.util.Collections.sort(admins, byName);
+        java.util.Collections.sort(others, byName);
+        java.util.Collections.sort(unknown, byName);
+        if (!admins.isEmpty()) roleSection(m, body, m.T("roles_admins") + "  " + admins.size(), admins, true);
+        if (!others.isEmpty()) roleSection(m, body, m.T("roles_tourists") + "  " + others.size(), others, false);
+        if (!unknown.isEmpty()) roleSection(m, body, m.T("roles_unknown") + "  " + unknown.size(), unknown, null);
+        body.addView(m.tv(m.T("roles_console"), 12, MainActivity.MUTED, false), m.lp(10));
+    }
+
+
+    static void roleSection(MainActivity m, LinearLayout body, String title, List<Store.User> users, Boolean admin) {
+        TextView h = m.tv(title, 13, 0xFF4A5560, true);
+        h.setPadding(0, m.dp(10), 0, m.dp(2));
+        body.addView(h);
+        LinearLayout card = new LinearLayout(m);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(m.dp(16), m.dp(4), m.dp(16), m.dp(4));
+        card.setBackground(m.round(0xFFFFFFFF, 20));
+        card.setElevation(m.dp(2));
+        boolean first = true;
+        for (Store.User u : users) {
+            if (!first) {
+                View rule = new View(m);
+                rule.setBackgroundColor(0xFFEDE6D6);
+                card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+            }
+            first = false;
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(56));
             LinearLayout col = new LinearLayout(m);
             col.setOrientation(LinearLayout.VERTICAL);
             col.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
-            col.addView(m.tv(u.email, 12, 0xFF4A5560, false), m.lp(2));
+            col.addView(m.tv(u.email, 13, 0xFF4A5560, false), m.lp(2));
             row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            boolean isAdmin = "admin".equals(u.role);
-            TextView badge = m.tv(isAdmin ? m.T("r_admin") : m.T("r_tourist"), 12,
-                    isAdmin ? 0xFF157347 : 0xFF4A5560, true);
-            badge.setBackground(m.round(isAdmin ? 0xFFE6F0E9 : 0xFFF1F0EC, 8));
-            badge.setPadding(m.dp(8), m.dp(4), m.dp(8), m.dp(4));
-            row.addView(badge);
+            // A role badge states a fact, so it never borrows the green that means money or boarding.
+            String label = admin == null ? "\u2014" : (admin ? m.T("r_admin") : m.T("r_tourist"));
+            TextView badge = m.tv(label, 12, admin != null && admin ? 0xFFFFFFFF : MainActivity.NAVY, true);
+            badge.setBackground(m.round(admin != null && admin ? MainActivity.NAVY : 0xFFEDE6D6, 8));
+            badge.setGravity(Gravity.CENTER);
+            badge.setPadding(m.dp(10), 0, m.dp(10), 0);
+            row.addView(badge, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, m.dp(24)));
             if (m.rtl()) m.mirrorRow(row);
-            c.addView(row);
+            card.addView(row);
         }
-        list.addView(c, m.lp(8));
-        list.addView(m.tv(m.T("roles_console"), 12, MainActivity.MUTED, false), m.lp(10));
+        body.addView(card, m.lp(8));
     }
 
 
+    /** Leaving the roles screen drops both watches, so nothing keeps listening in the background. */
+    static void stopRolesWatch() {
+        if (rolesWatch != null) { rolesWatch.remove(); rolesWatch = null; }
+        if (adminWatch != null) { adminWatch.remove(); adminWatch = null; }
+        stopScanWatch();
+    }
 
 
     private static String walkTripId = "", walkDate = "";
@@ -1064,7 +1263,6 @@ class AdminExtra {
             b.addView(c, m.lp(8));
             return;
         }
-        // The trip is chosen: the departures with room left on them.
         b.addView(m.tv(sel.title(m.li), 15, MainActivity.INK, true), m.lp(8));
         if (walkDate.isEmpty()) {
             b.addView(m.tv(m.T("walkin_pick_date"), 13, 0xFF4A5560, false), m.lp(6));
@@ -1074,15 +1272,19 @@ class AdminExtra {
             c.setBackground(m.round(0xFFFFFFFF, 20));
             c.setElevation(m.dp(2));
             int shown = 0;
+            long now = System.currentTimeMillis();
             for (final Store.Departure d : m.store.departures(walkTripId)) {
                 if (d.seatsLeft <= 0) continue;
+                // Only a departure that has not left yet can take a walk-in.
+                java.util.Date when = Dates.parse(d.start);
+                if (when == null || when.getTime() <= now) continue;
                 if (shown++ >= 12) break;
                 LinearLayout row = new LinearLayout(m);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setMinimumHeight(m.dp(56));
                 TextView nm = m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, false);
                 row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                row.addView(m.tv(m.nd(String.valueOf(d.seatsLeft)) + " " + m.T("seats_left"), 12, 0xFF4A5560, false));
+                row.addView(m.tv(m.nd(String.valueOf(d.seatsLeft)) + " " + m.T("seats_left"), 13, 0xFF4A5560, false));
                 if (m.rtl()) m.mirrorRow(row);
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkDate = d.start; m.render(); }
@@ -1092,7 +1294,6 @@ class AdminExtra {
             b.addView(c, m.lp(8));
             return;
         }
-        // The departure is chosen: who is going and how many.
         b.addView(m.tv(Dates.fmt(walkDate, m.LN[m.li]), 13, 0xFF4A5560, false), m.lp(6));
         final EditText name = m.field(m.T("name_lbl"), false);
         b.addView(name, m.lp(8));
@@ -1116,14 +1317,14 @@ class AdminExtra {
                 m.busy = true;
                 m.store.bookWalkIn(walkTripId, n, walkDate, nm, phone.getText().toString(), "", m.li,
                         new CloudStore.Done<Store.Booking>() {
-                    public void ok(Store.Booking b) {
+                    public void ok(Store.Booking b2) {
                         m.busy = false;
                         // The number stays on this device with the booking, whatever the server keeps.
-                        if (b != null) m.store.saveLocalPhone(b.id, phone.getText().toString());
+                        if (b2 != null) m.store.saveLocalPhone(b2.id, phone.getText().toString());
                         m.toast(m.T("booking_added"));
                         walkTripId = ""; walkDate = "";
                         m.render();
-                        if (b != null) m.collectSheet(b);
+                        if (b2 != null) m.collectSheet(b2);
                     }
                     public void fail(Exception e) { m.busy = false; m.showError(e); }
                 });
