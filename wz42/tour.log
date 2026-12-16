@@ -1,0 +1,399 @@
+Performing Streamed Install
+Success
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+##### STAGE 0: version check #####
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.38
+ VERSIONCODE OK 40
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A1-welcome
+shot A1-welcome
+MISS text among: Continue as guest تصفح كضيف
+MISS text among: Skip Next تخطي
+##### A2 home top #####
+ == A2-home-top
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A2-home-top
+shot A2-home-top
+##### A3 home scrolled #####
+ SCROLL: no change
+ == A3-home-scrolled-1
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: no change
+ == A3-home-scrolled-2
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ SCROLL: no change
+ == A3-home-scrolled-3
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A3-home-scrolled-3
+shot A3-home-scrolled-3
+##### A4 filters dialog #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ == A4-filters-sheet
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A4-filters-sheet
+shot A4-filters-sheet
+##### A5 filters active #####
+ MISS band mid
+ MISS apply
+ == A5-filters-active
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A5-filters-active
+shot A5-filters-active
+##### A6 zero result #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ MISS reset
+ MISS band low
+ MISS apply
+ == A6-zero-results
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A6-zero-results
+shot A6-zero-results
+##### reset #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ MISS reset
+ MISS apply
+##### A7 explore #####
+MISS text among: Explore استكشف
+ == A7-explore
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A7-explore
+shot A7-explore
+##### A8 explore category #####
+ MISS text 'sea excursions'
+ MISS text 'safari excursions'
+ MISS text 'adventure'
+ == A8-explore-category
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A8-explore-category
+shot A8-explore-category
+ SCROLL: no change
+ == A8b-explore-category-scrolled
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A8b-explore-category-scrolled
+shot A8b-explore-category-scrolled
+##### A9 trip top #####
+MISS text among: Home الرئيسية
+ MISS text 'Tiran Island boat trip'
+ == A9-trip-top
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A9-trip-top
+shot A9-trip-top
+##### A10 trip scrolled #####
+ SCROLL: no change
+ == A10-trip-scrolled-1
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A10-trip-scrolled-1
+shot A10-trip-scrolled-1
+ SCROLL: no change
+ == A10-trip-scrolled-2
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A10-trip-scrolled-2
+shot A10-trip-scrolled-2
+ SCROLL: no change
+ == A10-trip-scrolled-3
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A10-trip-scrolled-3
+shot A10-trip-scrolled-3
+##### A11 trip reviews #####
+ SCROLL: no change
+ == A11-trip-reviews-1
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A11-trip-reviews-1
+shot A11-trip-reviews-1
+ SCROLL: no change
+ == A11-trip-reviews-2
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A11-trip-reviews-2
+shot A11-trip-reviews-2
+##### A15 bookings guest gate #####
+MISS text among: Bookings حجوزاتي
+ == A15-bookings
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A15-bookings
+shot A15-bookings
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+##### A12 booking form (date screen) #####
+MISS text among: Home الرئيسية
+ MISS text 'Tiran Island boat trip'
+ MISS text 'book now'
+ == A12-booking-form-top
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+##### A12c pick a date #####
+ MISS text '17 december'
+ == A12c-date-picked
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A12c-date-picked
+shot A12c-date-picked
+ SCROLL: no change
+ == A13-booking-form-bottom-1
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+##### continue (expect sign-in gate) #####
+ bottom CTA at [540 1359]
+ == A13b-after-continue
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A13b-after-continue
+shot A13b-after-continue
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+##### sign-in gate -> try Continue as guest #####
+ MISS text 'continue as guest'
+ no Continue as guest on this screen -> signing in as admin
+MISS field 0
+MISS field 1
+ MISS text 'sign in'
+ MISS signin submit
+ == A16a-after-signin
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A16a-after-signin
+shot A16a-after-signin
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+MISS text among: Skip Next
+##### back to booking #####
+ MISS text 'book now'
+MISS text among: Home الرئيسية
+ MISS text 'Tiran Island boat trip'
+ MISS text 'book now'
+ == A12b-booking-form-signedin
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A12b-booking-form-signedin
+shot A12b-booking-form-signedin
+ MISS text '17 december'
+ SCROLL: moved
+ == A13c-booking-form-bottom
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A13c-booking-form-bottom
+shot A13c-booking-form-bottom
+##### continue to details #####
+ bottom CTA at [540 1359]
+ == A14a-details
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A14a-details
+shot A14a-details
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ EDIT FIELDS: 0
+##### continue to payment #####
+ SCROLL: no change
+ bottom CTA at [540 1359]
+ == A14c-payment
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A14c-payment
+shot A14c-payment
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ ---- payment text ----
+ PAYTXT: Pixel Launcher isn't responding
+ PAYTXT: Close app
+ PAYTXT: Wait
+##### pay #####
+ bottom CTA at [540 1359]
+ == A14d-after-pay
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A14d-after-pay
+shot A14d-after-pay
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+##### pay/confirm again #####
+ bottom CTA at [540 1359]
+ == A14e-after-pay2
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A14e-after-pay2
+shot A14e-after-pay2
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ ---- success? ----
+ SUCCESSTXT: Pixel Launcher isn't responding | Close app | Wait
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14f-final
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A14f-final
+shot A14f-final
+##### A16 bookings after booking #####
+MISS text among: Bookings حجوزاتي
+ == A16-bookings
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+##### A17 booking details #####
+ booking card at [540 1233]
+ == A17-booking-details
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+##### A18 cancel sheet #####
+ SCROLL: no change
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ (cancel NOT confirmed)
+##### account #####
+ app not in front, relaunching
+tap 'Account' at [479 1931]
+ == A19-account
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A19-account
+shot A19-account
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2082]
+tap 'تخطي' at [149 319]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | دور على رحلة أو جزيرة | تسجيل الدخول | بتتصفح كضيف   | ⁧⁦2,912 ج.م⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | الكل | رحلات أخرى | مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | ⁦3,495 ج.م⁩ | الكل | رحلات قريبة | عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | جميع الرحلات | رحلة مركب لجزيرة تيران | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعد | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقعد | ⁦2,330 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ MISS text 'Tiran Island boat trip'
+ == ar-A9-trip-top
+ ON SCREEN: عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعد | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقعد | ⁦2,330 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقعد | ⁦2,330 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | ⁦3,495 ج.م⁩ | الغواصة | ⁦1,747 ج.م⁩ | عشاء بدوي وركوب الجمال | ⁦2,039 ج.م⁩ | رحلة مسائية بالمركب | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: الغواصة | نصف يوم  ·  فاضل 20 مقعد | ⁦1,747 ج.م⁩ | عشاء بدوي وركوب الجمال | ⁦2,039 ج.م⁩ | رحلة مسائية بالمركب | ⁦2,621 ج.م⁩ | جولة في مدينة شرم الشيخ | ⁦1,456 ج.م⁩ | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ MISS text 'احجز'
+ MISS text 'متابعة'
+ == ar-A12-booking-form-top
+ ON SCREEN: الغواصة | نصف يوم  ·  فاضل 20 مقعد | ⁦1,747 ج.م⁩ | عشاء بدوي وركوب الجمال | ⁦2,039 ج.م⁩ | رحلة مسائية بالمركب | ⁦2,621 ج.م⁩ | جولة في مدينة شرم الشيخ | ⁦1,456 ج.م⁩ | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: no change
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: الغواصة | نصف يوم  ·  فاضل 20 مقعد | ⁦1,747 ج.م⁩ | عشاء بدوي وركوب الجمال | ⁦2,039 ج.م⁩ | رحلة مسائية بالمركب | ⁦2,621 ج.م⁩ | جولة في مدينة شرم الشيخ | ⁦1,456 ج.م⁩ | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 10220
+-rw-r--r-- 1 runner runner  110945 Dec 16 00:34 A1-welcome.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:34 A1-welcome.xml
+-rw-r--r-- 1 runner runner  110901 Dec 16 00:37 A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:37 A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  111442 Dec 16 00:38 A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:38 A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  111502 Dec 16 00:38 A10-trip-scrolled-3.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:38 A10-trip-scrolled-3.xml
+-rw-r--r-- 1 runner runner  111502 Dec 16 00:38 A11-trip-reviews-1.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:38 A11-trip-reviews-1.xml
+-rw-r--r-- 1 runner runner  111502 Dec 16 00:38 A11-trip-reviews-2.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:38 A11-trip-reviews-2.xml
+-rw-r--r-- 1 runner runner  111328 Dec 16 00:39 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:39 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  108826 Dec 16 00:41 A12b-booking-form-signedin.png
+-rw-r--r-- 1 runner runner    4155 Dec 16 00:41 A12b-booking-form-signedin.xml
+-rw-r--r-- 1 runner runner  111328 Dec 16 00:39 A12c-date-picked.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:39 A12c-date-picked.xml
+-rw-r--r-- 1 runner runner  111328 Dec 16 00:39 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:39 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  110851 Dec 16 00:40 A13b-after-continue.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:40 A13b-after-continue.xml
+-rw-r--r-- 1 runner runner  108203 Dec 16 00:42 A13c-booking-form-bottom.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:42 A13c-booking-form-bottom.xml
+-rw-r--r-- 1 runner runner  110167 Dec 16 00:42 A14a-details.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:42 A14a-details.xml
+-rw-r--r-- 1 runner runner  110223 Dec 16 00:42 A14c-payment.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:42 A14c-payment.xml
+-rw-r--r-- 1 runner runner  110969 Dec 16 00:43 A14d-after-pay.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:43 A14d-after-pay.xml
+-rw-r--r-- 1 runner runner  110969 Dec 16 00:43 A14e-after-pay2.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:43 A14e-after-pay2.xml
+-rw-r--r-- 1 runner runner  110969 Dec 16 00:43 A14f-final.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:43 A14f-final.xml
+-rw-r--r-- 1 runner runner  111442 Dec 16 00:38 A15-bookings.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:38 A15-bookings.xml
+-rw-r--r-- 1 runner runner  110114 Dec 16 00:44 A16-bookings.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:44 A16-bookings.xml
+-rw-r--r-- 1 runner runner  108826 Dec 16 00:41 A16a-after-signin.png
+-rw-r--r-- 1 runner runner    4155 Dec 16 00:41 A16a-after-signin.xml
+-rw-r--r-- 1 runner runner  106138 Dec 16 00:44 A17-booking-details.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 00:44 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  106206 Dec 16 00:44 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 00:44 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  106966 Dec 16 00:45 A19-account.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 00:45 A19-account.xml
+-rw-r--r-- 1 runner runner  111189 Dec 16 00:35 A2-home-top.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:35 A2-home-top.xml
+-rw-r--r-- 1 runner runner  111189 Dec 16 00:35 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:35 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  111189 Dec 16 00:35 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:35 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  111189 Dec 16 00:35 A3-home-scrolled-3.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:35 A3-home-scrolled-3.xml
+-rw-r--r-- 1 runner runner  111189 Dec 16 00:35 A4-filters-sheet.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:35 A4-filters-sheet.xml
+-rw-r--r-- 1 runner runner  111339 Dec 16 00:36 A5-filters-active.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:36 A5-filters-active.xml
+-rw-r--r-- 1 runner runner  111339 Dec 16 00:36 A6-zero-results.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:36 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  111282 Dec 16 00:36 A7-explore.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:36 A7-explore.xml
+-rw-r--r-- 1 runner runner  110901 Dec 16 00:37 A8-explore-category.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:37 A8-explore-category.xml
+-rw-r--r-- 1 runner runner  110901 Dec 16 00:37 A8b-explore-category-scrolled.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:37 A8b-explore-category-scrolled.xml
+-rw-r--r-- 1 runner runner  110901 Dec 16 00:37 A9-trip-top.png
+-rw-r--r-- 1 runner runner    4156 Dec 16 00:37 A9-trip-top.xml
+-rw-r--r-- 1 runner runner  477110 Dec 16 00:47 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   21841 Dec 16 00:47 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  456875 Dec 16 00:48 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   19829 Dec 16 00:48 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  456875 Dec 16 00:48 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   19829 Dec 16 00:48 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  456875 Dec 16 00:48 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   19829 Dec 16 00:48 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  820758 Dec 16 00:46 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   26109 Dec 16 00:46 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  817120 Dec 16 00:47 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28731 Dec 16 00:47 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  447418 Dec 16 00:47 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   25593 Dec 16 00:47 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  447369 Dec 16 00:47 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   25593 Dec 16 00:47 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1713145 Dec 16 00:48 lc.txt
