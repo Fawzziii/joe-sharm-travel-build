@@ -1,0 +1,295 @@
+Performing Streamed Install
+Success
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+##### STAGE 0: version check #####
+    versionCode=40 minSdk=24 targetSdk=36
+    versionName=1.38
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.37
+ VERSIONCODE MISMATCH not 39
+ SCREEN H=2400
+ NAVCUT=2140
+##### start #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+tap 'Continue as guest' at [540 2082]
+tap 'Skip' at [940 319]
+MISS text among: Skip Next تخطي
+##### A6 zero result (low band only) #####
+ tap desc 'Filters' at [975 432]
+ band low at [561 1125]
+ APPLY at [641 1951]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 1 | ≤ 26 USD | × | Clear all | Browsing as a guest   | Sign in | No trips right now. | Try another category or search. | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Search trips or islands | 1 | ≤ 26 USD | × | Clear all | Browsing as a guest   | Sign in | No trips right now. | Try another category or search. | Home | Explore | Bookings | Account
+##### reset to Any price #####
+ tap desc 'Filters' at [975 432]
+ tap text 'any price' at [561 998]
+ APPLY at [641 1951]
+ FILTER UI CLOSED OK
+##### A15 bookings as guest #####
+tap 'Bookings' at [671 2267]
+ == A15-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml A15-bookings
+shot A15-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+##### go to Account and Sign Up #####
+tap 'Account' at [933 2267]
+ == A19-account-guest
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A19-account-guest
+shot A19-account-guest
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+ tap text 'sign in' at [540 367]
+ == A20-signin
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A20-signin
+shot A20-signin
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+ MISS text 'sign up'
+ MISS text 'إنشاء حساب'
+ MISS signup link
+ == A21-signup-form
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A21-signup-form
+shot A21-signup-form
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+ SIGNUP FIELDS: 0
+ == A21b-signup-filled
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A21b-signup-filled
+shot A21b-signup-filled
+##### submit signup #####
+ bottom CTA at [190 849]
+ == A22-after-signup
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A22-after-signup
+shot A22-after-signup
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+ ---- verification needed? ----
+ SIGNUP_RESULT: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+ NEEDS_CODE: []
+##### book the trip #####
+ MISS text 'Tiran Island boat trip'
+ == A9b-trip-signedin
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A9b-trip-signedin
+shot A9b-trip-signedin
+ MISS text 'book now'
+ == A12b-booking-signedin
+ ON SCREEN: You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Language | EN | RU | IT | AR | Currency | USD | EUR | GBP | EGP | Prices are shown in the currency you pick. | Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Home | Explore | Bookings | Account
+saved xml A12b-booking-signedin
+shot A12b-booking-signedin
+ MISS text '17 december'
+ SCROLL: moved
+ MISS bottom CTA
+ == A14a-details
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml A14a-details
+shot A14a-details
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+ DETAILS FIELDS: 0
+##### continue to payment #####
+ SCROLL: no change
+ MISS bottom CTA
+ == A14c-payment
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml A14c-payment
+shot A14c-payment
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+ ---- payment text ----
+ PAYTXT: Trip reminders
+ PAYTXT: Remind me 1 day before the trip
+ PAYTXT: Replay app tour
+ PAYTXT: Help
+ PAYTXT: Chat with us
+ PAYTXT: ›
+ PAYTXT: Frequently asked
+ PAYTXT: App
+ PAYTXT: Version 1.38
+ PAYTXT: Privacy
+ PAYTXT: Terms
+ PAYTXT: Home
+ PAYTXT: Explore
+ PAYTXT: Bookings
+ PAYTXT: Account
+##### pay #####
+ MISS bottom CTA
+ == A14d-after-pay
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml A14d-after-pay
+shot A14d-after-pay
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+##### confirm #####
+ MISS bottom CTA
+ == A14e-after-pay2
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml A14e-after-pay2
+shot A14e-after-pay2
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+ ---- success? ----
+ SUCCESSTXT: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14f-final
+ ON SCREEN: Trip reminders | Remind me 1 day before the trip | Replay app tour | Help | Chat with us | › | Frequently asked | App | Version 1.38 | Privacy | Terms | Home | Explore | Bookings | Account
+saved xml A14f-final
+shot A14f-final
+##### A16 bookings #####
+tap 'Bookings' at [671 2267]
+ == A16-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Bookings | You are browsing as a guest | Sign in to book trips and see your bookings. | Sign in | Home | Explore | Account
+##### A17 booking details #####
+ booking card at [540 665]
+ == A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+##### A18 cancel sheet #####
+ SCROLL: no change
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ (cancel NOT confirmed)
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2082]
+tap 'تخطي' at [149 319]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | دور على رحلة أو جزيرة | تسجيل الدخول | بتتصفح كضيف   | ⁧⁦2,912 ج.م⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | الكل | رحلات أخرى | مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: مغامرة قارب السرعة | رحلة مركب لراس محمد وجزيرة وايت آيلاند | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعد | ⁦3,495 ج.م⁩ | الكل | رحلات قريبة | عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | جميع الرحلات | رحلة مركب لجزيرة تيران | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: عشاء بدوي وركوب الجمال | الغواصة | رحلة مسائية بالمركب | الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعد | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقعد | ⁦2,330 ج.م⁩ | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ tap text 'رحلة مركب لجزيرة تيران' at [453 668]
+ == ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | فاضل 20 مقعد | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | فاضل 20 مقعد | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | وجبة | مشروبات | مرشد | معدات | حمّام | تأمين | مناسب للأطفال | برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | 14:00 | تاني وقفة | شعاب الجزيرة من الناحية الهادية | 16:30 | الرجوع | قبل المغرب بساعة | صور الرحلة | احجز الآن | ⁦2,912 ج.م⁩ | للفرد
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ tap text 'احجز' at [239 2215]
+ == ar-A12-booking-form-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض تواريخ أكثر | المغادرة | 8:30 ص | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: moved
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض تواريخ أكثر | المغادرة | 8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦2,912 ج.م⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | الدخول في آخر خطوة: املا البيانات وبعدين أكد. | تأكيد الحجز | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 8272
+-rw-r--r-- 1 runner runner  106699 Dec 16 01:28 A1-welcome.png
+-rw-r--r-- 1 runner runner    9227 Dec 16 01:28 A1-welcome.xml
+-rw-r--r-- 1 runner runner  170020 Dec 16 01:32 A12b-booking-signedin.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:32 A12b-booking-signedin.xml
+-rw-r--r-- 1 runner runner  129958 Dec 16 01:32 A14a-details.png
+-rw-r--r-- 1 runner runner   20880 Dec 16 01:32 A14a-details.xml
+-rw-r--r-- 1 runner runner  129441 Dec 16 01:33 A14c-payment.png
+-rw-r--r-- 1 runner runner   20880 Dec 16 01:33 A14c-payment.xml
+-rw-r--r-- 1 runner runner  129441 Dec 16 01:33 A14d-after-pay.png
+-rw-r--r-- 1 runner runner   20880 Dec 16 01:33 A14d-after-pay.xml
+-rw-r--r-- 1 runner runner  129787 Dec 16 01:34 A14e-after-pay2.png
+-rw-r--r-- 1 runner runner   20880 Dec 16 01:34 A14e-after-pay2.xml
+-rw-r--r-- 1 runner runner  129787 Dec 16 01:34 A14f-final.png
+-rw-r--r-- 1 runner runner   20880 Dec 16 01:34 A14f-final.xml
+-rw-r--r-- 1 runner runner   82095 Dec 16 01:30 A15-bookings.png
+-rw-r--r-- 1 runner runner    8886 Dec 16 01:30 A15-bookings.xml
+-rw-r--r-- 1 runner runner   81814 Dec 16 01:34 A16-bookings.png
+-rw-r--r-- 1 runner runner    8886 Dec 16 01:34 A16-bookings.xml
+-rw-r--r-- 1 runner runner  114379 Dec 16 01:34 A17-booking-details.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:34 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  114670 Dec 16 01:35 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 01:35 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  170046 Dec 16 01:30 A19-account-guest.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:30 A19-account-guest.xml
+-rw-r--r-- 1 runner runner  170046 Dec 16 01:30 A20-signin.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:30 A20-signin.xml
+-rw-r--r-- 1 runner runner  169445 Dec 16 01:31 A21-signup-form.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:31 A21-signup-form.xml
+-rw-r--r-- 1 runner runner  169445 Dec 16 01:31 A21b-signup-filled.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:31 A21b-signup-filled.xml
+-rw-r--r-- 1 runner runner  169445 Dec 16 01:31 A22-after-signup.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:31 A22-after-signup.xml
+-rw-r--r-- 1 runner runner  116118 Dec 16 01:29 A6-zero-results.png
+-rw-r--r-- 1 runner runner   18579 Dec 16 01:29 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  169975 Dec 16 01:32 A9b-trip-signedin.png
+-rw-r--r-- 1 runner runner   18633 Dec 16 01:32 A9b-trip-signedin.xml
+-rw-r--r-- 1 runner runner  145443 Dec 16 01:37 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   19486 Dec 16 01:37 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  496266 Dec 16 01:37 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   18832 Dec 16 01:37 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  178842 Dec 16 01:37 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   17332 Dec 16 01:37 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  180518 Dec 16 01:38 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   18628 Dec 16 01:38 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  820289 Dec 16 01:36 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   26109 Dec 16 01:36 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  807217 Dec 16 01:36 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28731 Dec 16 01:36 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  410226 Dec 16 01:36 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   25230 Dec 16 01:36 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  623756 Dec 16 01:37 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   13518 Dec 16 01:37 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1759932 Dec 16 01:38 lc.txt
