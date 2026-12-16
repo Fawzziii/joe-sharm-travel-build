@@ -1,0 +1,110 @@
+Performing Streamed Install
+Success
+    versionCode=54 minSdk=24 targetSdk=36
+    versionName=1.52
+##### STAGE 0: version check #####
+    versionCode=54 minSdk=24 targetSdk=36
+    versionName=1.52
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.52
+ VERSIONCODE OK 54
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == N0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml N0-home
+shot N0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+##### 1: Manifest #####
+ 'Manifest' at []
+ MISS 'Manifest'
+##### Home tab from a tool screen #####
+ == N2-home-from-tool
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml N2-home-from-tool
+shot N2-home-from-tool
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+##### 2: Scan log #####
+ 'Scan log' at []
+ MISS 'Scan log'
+##### 3: Roles #####
+ 'Roles' at []
+ MISS 'Roles'
+##### 6/7: booking detail, sec_actions, Collect cash #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == N5-actions
+ ON SCREEN: Trip | Date and time | Fri, 25 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Tourist | Name | Test DesignReview | Booked on | 16 Dec 2026 · 11:47 AM | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Actions | Move to another date | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml N5-actions
+shot N5-actions
+ TXT: Trip | Date and time | Fri, 25 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Tourist | Name | Test DesignReview | Booked on | 16 Dec 2026 · 11:47 AM | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Actions | Move to another date | Collect cash | Edit pickup point | Cancel booking | Close
+ PROGRESS: 0
+ collect at [540 1800]
+ == N6-collect
+ ON SCREEN: Collect cash | Remaining 55 USD | Test DesignReview  ·  YAS2CR | 55 | USD | Cancel | Confirm cash received
+saved xml N6-collect
+shot N6-collect
+ TXT: Collect cash | Remaining 55 USD | Test DesignReview  ·  YAS2CR | 55 | USD | Cancel | Confirm cash received
+ PROGRESS: 0
+tap 'Cancel' at [283 2157]
+##### 4: Reset check-in sheet #####
+ MISS field hint 'search name or code'
+ tap text 'Tiran Island boat trip' at [450 1007]
+ reset at []
+ == N7-reset-sheet
+ ON SCREEN: Trip | Date and time | Fri, 25 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Tourist | Name | Test DesignReview | Booked on | 16 Dec 2026 · 11:47 AM | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Actions | Move to another date | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml N7-reset-sheet
+shot N7-reset-sheet
+ TXT: Trip | Date and time | Fri, 25 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Tourist | Name | Test DesignReview | Booked on | 16 Dec 2026 · 11:47 AM | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Actions | Move to another date | Collect cash | Edit pickup point | Cancel booking | Close
+ PROGRESS: 0
+tap 'Cancel' at [540 2098]
+##### 5: Checked in screen #####
+tap 'Scan ticket' at [540 827]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == N8-ready
+ ON SCREEN: × | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Fri, 25 Dec · 8:30 AM | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+saved xml N8-ready
+shot N8-ready
+ TXT: × | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Fri, 25 Dec · 8:30 AM | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+tap 'Check in' at [540 1505]
+ == N9-checked
+ ON SCREEN: Checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Fri, 25 Dec · 8:30 AM | Cash on the day  ·  55 USD | Checked in  ·  3:31 PM  ·  by Joe Sharm Admin | Scan next | Done
+saved xml N9-checked
+shot N9-checked
+ TXT: Checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Fri, 25 Dec · 8:30 AM | Cash on the day  ·  55 USD | Checked in  ·  3:31 PM  ·  by Joe Sharm Admin | Scan next | Done
+ PROGRESS: 0
+no crash
+--- 1.52 screens done ---
+total 8768
+-rw-r--r-- 1 runner runner  189270 Dec 16 15:28 N0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:28 N0-home.xml
+-rw-r--r-- 1 runner runner  189270 Dec 16 15:28 N2-home-from-tool.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:28 N2-home-from-tool.xml
+-rw-r--r-- 1 runner runner  157260 Dec 16 15:29 N5-actions.png
+-rw-r--r-- 1 runner runner   15976 Dec 16 15:29 N5-actions.xml
+-rw-r--r-- 1 runner runner  158232 Dec 16 15:29 N6-collect.png
+-rw-r--r-- 1 runner runner    4851 Dec 16 15:29 N6-collect.xml
+-rw-r--r-- 1 runner runner  156647 Dec 16 15:30 N7-reset-sheet.png
+-rw-r--r-- 1 runner runner   15976 Dec 16 15:30 N7-reset-sheet.xml
+-rw-r--r-- 1 runner runner  113177 Dec 16 15:31 N8-ready.png
+-rw-r--r-- 1 runner runner   12235 Dec 16 15:31 N8-ready.xml
+-rw-r--r-- 1 runner runner  101501 Dec 16 15:32 N9-checked.png
+-rw-r--r-- 1 runner runner    7279 Dec 16 15:32 N9-checked.xml
+-rw-r--r-- 1 runner runner 7783939 Dec 16 15:32 lc.txt
