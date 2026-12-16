@@ -87,8 +87,8 @@ abstract class BookingScreens extends ExtraScreens {
         if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), shownPhone, INK);
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
-            String by = k.cancelledBy.equals(k.uid) ? k.name
-                    : (u != null && u.uid.equals(k.cancelledBy)) ? T("you") : k.cancelledBy;
+            String by = k.cancelledBy.equals(k.uid) || "tourist".equals(k.cancelledBy) ? k.name
+                    : adminName(k.cancelledBy);
             drow(who, T("cancelled_by"), by, RED);
         }
         f.addView(who, lp(0));

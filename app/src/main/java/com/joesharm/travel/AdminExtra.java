@@ -558,13 +558,13 @@ class AdminExtra {
             if (from > 0 && ts < from) continue;
             if (shown++ >= 80) break;
             String ref = r.get("ref") == null ? "" : String.valueOf(r.get("ref"));
-            String who = r.get("email") == null ? "" : String.valueOf(r.get("email"));
+            String who = actorName(m, r.get("email") == null ? "" : String.valueOf(r.get("email")));
             LinearLayout row = new LinearLayout(m);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, m.dp(7), 0, m.dp(7));
             row.addView(m.tv(activityLabel(m, action) + (ref.isEmpty() ? "" : "  \u00b7  " + ref), 13, MainActivity.INK, true));
             row.addView(m.tv((ts > 0 ? Dates.ts(ts, MainActivity.LN[m.li]) : "") + (who.isEmpty() ? "" : "  \u00b7  " + who),
-                    11, MainActivity.MUTED, false), m.lp(2));
+                    12, MainActivity.MUTED, false), m.lp(2));
             host.addView(row);
         }
         if (shown == 0) host.addView(m.tv(m.T("no_activity"), 13, MainActivity.MUTED, false), m.lp(10));
@@ -885,7 +885,13 @@ class AdminExtra {
             row.add(k);
         }
         if (byStart.isEmpty()) {
-            b.addView(m.tv(m.T("manifest_empty"), 13, MainActivity.MUTED, false), m.lp(16));
+            // DS-11: an empty screen explains itself with the app's own empty state.
+            b.addView(m.emptyState(R.drawable.ic_check, m.T("manifest_empty"),
+                    m.L4("Bookings for today and tomorrow show up here.",
+                            "\u0411\u0440\u043e\u043d\u0438 \u043d\u0430 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0438 \u0437\u0430\u0432\u0442\u0440\u0430 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.",
+                            "Le prenotazioni di oggi e domani compaiono qui.",
+                            "\u062d\u062c\u0632\u0648\u062a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629 \u0648\u0628\u0643\u0631\u0629 \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627."),
+                    null, null), m.lp(8));
             return;
         }
         String lastDay = "";
@@ -1003,7 +1009,7 @@ class AdminExtra {
         b.addView(hs, m.lp(8));
         b.addView(list);
         if (m.store.cloud == null) {
-            list.addView(m.tv(m.T("scanlog_empty"), 13, MainActivity.MUTED, false), m.lp(12));
+            list.addView(scanLogEmpty(m), m.lp(8));
             return;
         }
         if (scanWatch != null) { scanWatch.remove(); scanWatch = null; }
@@ -1011,6 +1017,16 @@ class AdminExtra {
             public void ok(List<Map<String, Object>> rows) { fillScanLog(m, list, rows); }
             public void fail(Exception e) { m.showError(e); }
         });
+    }
+
+
+    static View scanLogEmpty(MainActivity m) {
+        return m.emptyState(R.drawable.ic_check, m.T("scanlog_empty"),
+                m.L4("Every check-in and reset lands here.",
+                        "\u041a\u0430\u0436\u0434\u0430\u044f \u043f\u043e\u0441\u0430\u0434\u043a\u0430 \u0438 \u0441\u0431\u0440\u043e\u0441 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c.",
+                        "Ogni check-in e ripristino finisce qui.",
+                        "\u0643\u0644 \u062d\u0636\u0648\u0631 \u0648\u0625\u0644\u063a\u0627\u0621 \u062d\u0636\u0648\u0631 \u0647\u064a\u062a\u0633\u062c\u0644 \u0647\u0646\u0627."),
+                null, null);
     }
 
 
@@ -1025,7 +1041,8 @@ class AdminExtra {
                 if (!pretty.isEmpty()) return pretty;
             }
         }
-        return email;
+        String pretty = m.friendlyName(email);
+        return pretty.isEmpty() ? "" : pretty;
     }
 
 
@@ -1050,6 +1067,7 @@ class AdminExtra {
         } else if ("week".equals(scanLogRange)) {
             from = System.currentTimeMillis() - 7 * 86400000L;
         }
+        final java.util.List<Store.Booking> allBookings = m.staffBookings();
         // Newest first, grouped by day, and only the two boarding actions.
         java.util.TreeMap<String, List<Map<String, Object>>> byDay = new java.util.TreeMap<String, List<Map<String, Object>>>(
                 java.util.Collections.<String>reverseOrder());
@@ -1065,7 +1083,7 @@ class AdminExtra {
             bucket.add(r);
         }
         if (byDay.isEmpty()) {
-            list.addView(m.tv(m.T("scanlog_empty"), 13, MainActivity.MUTED, false), m.lp(12));
+            list.addView(scanLogEmpty(m), m.lp(8));
             return;
         }
         int shown = 0;
@@ -1087,7 +1105,8 @@ class AdminExtra {
                 Object tsObj = r.get("ts");
                 long ts = tsObj instanceof Number ? ((Number) tsObj).longValue() : 0L;
                 Store.Booking bk = null;
-                for (Store.Booking x : m.staffBookings()) if (x.id.equals(ref)) { bk = x; break; }
+                // One copy of the list for the whole render: the screen can hold a full day of scans.
+                for (Store.Booking x : allBookings) if (x.id.equals(ref)) { bk = x; break; }
                 // One source for a person's name: the name the check-in itself recorded, then the
                 // account behind the email, then the email's readable part. Never the raw address first.
                 String who = "";

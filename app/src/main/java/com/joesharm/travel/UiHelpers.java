@@ -934,11 +934,13 @@ abstract class UiHelpers extends UiWidgets {
 
 
     /** Reverses a horizontal row's children so Arabic reads right to left even without framework mirroring. */
+    /**
+     * The screen tree already carries the layout direction: applyDirection() sets it on the root, so
+     * every horizontal LinearLayout lays its children out right to left in Arabic by itself.
+     * Reversing the children here as well flipped every row back to left to right, which is why this
+     * is now a no-op. Dialogs set their own direction in sheet() and cardDialog() for the same reason.
+     */
     void mirrorRow(LinearLayout row) {
-        java.util.ArrayList<View> kids = new java.util.ArrayList<View>();
-        for (int i = 0; i < row.getChildCount(); i++) kids.add(row.getChildAt(i));
-        row.removeAllViews();
-        for (int i = kids.size() - 1; i >= 0; i--) row.addView(kids.get(i));
     }
 
 
@@ -1159,7 +1161,10 @@ abstract class UiHelpers extends UiWidgets {
             if (cancelled) {
                 // The gate needs to know when and by whom, not only that the ticket is dead.
                 String when = k.cancelledAt > 0 ? Dates.ts(k.cancelledAt, LN[li]) : "";
+                // A uid is not a person: the tourist reads as the guest, an admin by their name.
                 String by = k.cancelledBy == null ? "" : k.cancelledBy;
+                if ("tourist".equals(by)) by = friendlyName(k.name);
+                else by = adminName(by);
                 if (!when.isEmpty()) {
                     card.addView(tv(by.isEmpty()
                             ? String.format(java.util.Locale.US, T("scan_cancelled_on"), when, "")

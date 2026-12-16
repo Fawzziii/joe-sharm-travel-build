@@ -781,6 +781,7 @@ abstract class UiWidgets extends UiBase {
         g.setColor(Color.WHITE);
         g.setCornerRadius(dp(24));
         card.setBackground(g);
+        card.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         card.addView(content);
         d.setContentView(card);
         Window w = d.getWindow();
@@ -806,6 +807,8 @@ abstract class UiWidgets extends UiBase {
         float r = dp(24);
         g.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         root.setBackground(g);
+        // A dialog is its own window and does not inherit the activity's direction: set it here.
+        root.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         root.addView(content);
         d.setContentView(root);
         // The sheet hugs the bottom edge: lift its last button clear of the system navigation bar.
@@ -1393,6 +1396,7 @@ abstract class UiWidgets extends UiBase {
         cbg.setColor(Color.WHITE);
         cbg.setCornerRadius(dp(24));
         card.setBackground(cbg);
+        card.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         card.addView(sc);
         dlg.setContentView(card);
         Window win = dlg.getWindow();
@@ -1645,6 +1649,28 @@ abstract class UiWidgets extends UiBase {
         return nm;
     }
 
+
+
+    /**
+     * One answer to "who is this uid", for every screen that has to name a person:
+     * the account behind the uid, then the signed-in admin, then a neutral word. A raw uid or a
+     * raw email never reaches the desk.
+     */
+    String adminName(String uid) {
+        if (uid == null || uid.isEmpty()) return "";
+        for (Store.User u : store.users()) {
+            if (u.uid != null && u.uid.equals(uid)) {
+                String nm = displayName(u);
+                if (nm != null && !nm.isEmpty()) return nm;
+            }
+        }
+        Store.User me = store.session();
+        if (me != null && uid.equals(me.uid)) {
+            String nm = displayName(me);
+            if (nm != null && !nm.isEmpty()) return nm;
+        }
+        return T("admin_generic");
+    }
 
 
     String displayName(Store.User u) {
