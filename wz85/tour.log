@@ -1,0 +1,116 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == W0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml W0-home
+shot W0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### Manifest #####
+ tap text 'Manifest' at [533 2124]
+ == W1-manifest
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W1-manifest
+shot W1-manifest
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### Scan log #####
+ MISS text 'Scan log'
+ MISS tool 'Scan log'
+##### Roles #####
+ MISS text 'Roles'
+ MISS tool 'Roles'
+##### scroll home for the 5th entry #####
+ == W4-home-scrolled
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W4-home-scrolled
+shot W4-home-scrolled
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ MISS text 'Settings'
+##### Manage prices #####
+ MISS text 'Manage prices'
+ MISS tool 'Manage prices'
+##### Add booking (walk-in) #####
+ MISS text 'Add booking'
+ MISS add booking
+ == W7-addbooking
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W7-addbooking
+shot W7-addbooking
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ tap text 'Tiran Island boat trip' at [540 770]
+ == W8-trip
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W8-trip
+shot W8-trip
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ FIELDS: 0
+ MISS field hint 'name'
+ MISS field hint 'phone'
+ == W9-filled
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W9-filled
+shot W9-filled
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ MISS exact 'create'
+ MISS exact 'add'
+ MISS bottom CTA
+ == W10-created
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml W10-created
+shot W10-created
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ MISS text 'Collect cash'
+##### profile #####
+ == W12-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 7 | Cancelled | 5 | Expected revenue | 396 USD | Collected cash | 55 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+saved xml W12-profile
+shot W12-profile
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 7 | Cancelled | 5 | Expected revenue | 396 USD | Collected cash | 55 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+ FIELDS: 0
+no crash
+--- 1.51 tools done ---
+total 9904
+-rw-r--r-- 1 runner runner  189158 Dec 16 14:09 W0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 14:09 W0-home.xml
+-rw-r--r-- 1 runner runner  188970 Dec 16 14:10 W1-manifest.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:10 W1-manifest.xml
+-rw-r--r-- 1 runner runner  188520 Dec 16 14:12 W10-created.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:12 W10-created.xml
+-rw-r--r-- 1 runner runner  160586 Dec 16 14:12 W12-profile.png
+-rw-r--r-- 1 runner runner   22368 Dec 16 14:12 W12-profile.xml
+-rw-r--r-- 1 runner runner  188970 Dec 16 14:10 W4-home-scrolled.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:10 W4-home-scrolled.xml
+-rw-r--r-- 1 runner runner  188460 Dec 16 14:11 W7-addbooking.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:11 W7-addbooking.xml
+-rw-r--r-- 1 runner runner  188460 Dec 16 14:11 W8-trip.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:11 W8-trip.xml
+-rw-r--r-- 1 runner runner  188520 Dec 16 14:12 W9-filled.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 14:12 W9-filled.xml
+-rw-r--r-- 1 runner runner 8455800 Dec 16 14:12 lc.txt
