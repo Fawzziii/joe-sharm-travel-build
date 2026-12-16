@@ -1,0 +1,193 @@
+Performing Streamed Install
+Success
+    versionCode=48 minSdk=24 targetSdk=36
+    versionName=1.46
+##### STAGE 0: version check #####
+    versionCode=48 minSdk=24 targetSdk=36
+    versionName=1.46
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.46
+ VERSIONCODE OK 48
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ == AD0-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml AD0-welcome
+shot AD0-welcome
+ tapx 'sign in' at [747 1959]
+ == AD1-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml AD1-signin
+shot AD1-signin
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ == AD1b-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml AD1b-signin-filled
+shot AD1b-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | zezofawzi1+zzadmin@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign in' at [540 1404]
+ == AD2-after-signin
+ ON SCREEN: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+saved xml AD2-after-signin
+shot AD2-after-signin
+ ON SCREEN: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+ TXT: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+ CLICKABLE: Skip | Next
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == AD3-admin-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 260 EUR | Bookings still to collect | 5 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+saved xml AD3-admin-home
+shot AD3-admin-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 260 EUR | Bookings still to collect | 5 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+ TXT: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 260 EUR | Bookings still to collect | 5 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+ CLICKABLE: Search trips or islands | Scan ticket | Confirm cash received
+##### walk the admin destinations #####
+ tap text 'Bookings' at [448 991]
+ == AD-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | WV7P2R | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:20 | Booked | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings
+shot AD-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | WV7P2R | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:20 | Booked | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | WV7P2R | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:20 | Booked | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ CLICKABLE: Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Collect cash | Cancel booking
+ MISS text 'Trips'
+ (no 'Trips' on screen)
+ MISS text 'My trips'
+ (no 'My trips' on screen)
+ MISS text 'Users'
+ (no 'Users' on screen)
+ MISS text 'Reviews'
+ (no 'Reviews' on screen)
+ MISS text 'Scanner'
+ (no 'Scanner' on screen)
+ MISS text 'Scan'
+ (no 'Scan' on screen)
+ MISS text 'Scan QR'
+ (no 'Scan QR' on screen)
+ MISS text 'Profile'
+ (no 'Profile' on screen)
+ MISS text 'Dashboard'
+ (no 'Dashboard' on screen)
+ MISS text 'Reports'
+ (no 'Reports' on screen)
+ MISS text 'Stats'
+ (no 'Stats' on screen)
+ MISS text 'Support'
+ (no 'Support' on screen)
+ MISS text 'Coupons'
+ (no 'Coupons' on screen)
+ MISS text 'Guides'
+ (no 'Guides' on screen)
+ MISS text 'Settings'
+ (no 'Settings' on screen)
+ MISS text 'Account'
+ (no 'Account' on screen)
+ MISS text 'Content'
+ (no 'Content' on screen)
+ MISS text 'Activity'
+ (no 'Activity' on screen)
+##### bottom tabs #####
+MISS text among: Home
+MISS text among: Explore
+MISS text among: Bookings
+MISS text among: Account
+MISS text among: Profile
+MISS text among: Users
+MISS text among: Trips
+MISS text among: Dashboard
+no crash
+--- ADMIN EN done ---
+##### admin AR #####
+ == ADar0-welcome
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | EN | RU | IT | AR | إنشاء حساب | المتابعة عبر جوجل | تسجيل الدخول | عندك حساب؟  | تصفح كضيف
+saved xml ADar0-welcome
+shot ADar0-welcome
+ tapx 'تسجيل الدخول' at [438 1959]
+ == ADar1-signin
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+saved xml ADar1-signin
+shot ADar1-signin
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+ AR FIELDS: 2
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+ tapx 'تسجيل الدخول' at [540 1404]
+ == ADar2-after-signin
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+saved xml ADar2-after-signin
+shot ADar2-after-signin
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+ TXT: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+ CLICKABLE: تخطي | التالي
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+ == ADar3-admin-home
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦260 يورو⁩ | لسه متحصّلش | 5 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar3-admin-home
+shot ADar3-admin-home
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦260 يورو⁩ | لسه متحصّلش | 5 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ TXT: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦260 يورو⁩ | لسه متحصّلش | 5 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: دور على رحلة أو جزيرة | تأكيد التحصيل | امسح التذكرة
+##### AR admin destinations #####
+ tap text 'حجوزاتي' at [539 2267]
+ == ADar-4e2eae
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 مقعد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  1 مقعد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-4e2eae
+shot ADar-4e2eae
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 مقعد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  1 مقعد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 مقعد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  1 مقعد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ CLICKABLE: ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة
+ MISS text 'الحجوزات'
+ (no 'الحجوزات' on screen)
+ MISS text 'الرحلات'
+ (no 'الرحلات' on screen)
+ MISS text 'المستخدمين'
+ (no 'المستخدمين' on screen)
+ MISS text 'التقييمات'
+ (no 'التقييمات' on screen)
+ MISS text 'الماسح'
+ (no 'الماسح' on screen)
+ MISS text 'مسح'
+ (no 'مسح' on screen)
+ MISS text 'حسابي'
+ (no 'حسابي' on screen)
+ MISS text 'الإحصائيات'
+ (no 'الإحصائيات' on screen)
+ MISS text 'الدعم'
+ (no 'الدعم' on screen)
+ MISS text 'الإعدادات'
+ (no 'الإعدادات' on screen)
+no crash
+--- ADMIN AR done ---
+total 5180
+-rw-r--r-- 1 runner runner  194944 Dec 16 11:31 AD-bookings.png
+-rw-r--r-- 1 runner runner   20752 Dec 16 11:31 AD-bookings.xml
+-rw-r--r-- 1 runner runner  110032 Dec 16 11:29 AD0-welcome.png
+-rw-r--r-- 1 runner runner    9228 Dec 16 11:29 AD0-welcome.xml
+-rw-r--r-- 1 runner runner  106341 Dec 16 11:29 AD1-signin.png
+-rw-r--r-- 1 runner runner   10848 Dec 16 11:29 AD1-signin.xml
+-rw-r--r-- 1 runner runner  111355 Dec 16 11:30 AD1b-signin-filled.png
+-rw-r--r-- 1 runner runner   10922 Dec 16 11:30 AD1b-signin-filled.xml
+-rw-r--r-- 1 runner runner  317786 Dec 16 11:30 AD2-after-signin.png
+-rw-r--r-- 1 runner runner    8131 Dec 16 11:30 AD2-after-signin.xml
+-rw-r--r-- 1 runner runner  890896 Dec 16 11:31 AD3-admin-home.png
+-rw-r--r-- 1 runner runner   23022 Dec 16 11:31 AD3-admin-home.xml
+-rw-r--r-- 1 runner runner  204856 Dec 16 11:35 ADar-4e2eae.png
+-rw-r--r-- 1 runner runner   19357 Dec 16 11:35 ADar-4e2eae.xml
+-rw-r--r-- 1 runner runner  113679 Dec 16 11:33 ADar0-welcome.png
+-rw-r--r-- 1 runner runner    9282 Dec 16 11:33 ADar0-welcome.xml
+-rw-r--r-- 1 runner runner  112281 Dec 16 11:33 ADar1-signin.png
+-rw-r--r-- 1 runner runner   10947 Dec 16 11:33 ADar1-signin.xml
+-rw-r--r-- 1 runner runner  319651 Dec 16 11:34 ADar2-after-signin.png
+-rw-r--r-- 1 runner runner    8196 Dec 16 11:34 ADar2-after-signin.xml
+-rw-r--r-- 1 runner runner  892019 Dec 16 11:35 ADar3-admin-home.png
+-rw-r--r-- 1 runner runner   23262 Dec 16 11:35 ADar3-admin-home.xml
+-rw-r--r-- 1 runner runner 1731477 Dec 16 11:35 lc.txt
