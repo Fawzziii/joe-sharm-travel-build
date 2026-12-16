@@ -91,8 +91,13 @@ public class Gallery extends FrameLayout {
             float dn = getResources().getDisplayMetrics().density;
             float gap = 14 * dn, x0 = getWidth() / 2f - (n - 1) * gap / 2f, y = getHeight() / 2f;
             for (int i = 0; i < n; i++) {
-                p.setColor(i == cur ? Color.WHITE : 0x88FFFFFF);
-                c.drawCircle(x0 + i * gap, y, (i == cur ? 4.5f : 3.2f) * dn, p);
+                // A9-09: a soft dark edge so white dots still read on a pale photo.
+                p.setColor(0x66000000);
+                if (i == cur) c.drawRoundRect(x0 + i * gap - 8 * dn, y - 5 * dn, x0 + i * gap + 8 * dn, y + 5 * dn, 5 * dn, 5 * dn, p);
+                else c.drawCircle(x0 + i * gap, y, 4.7f * dn, p);
+                p.setColor(Color.WHITE);
+                if (i == cur) c.drawRoundRect(x0 + i * gap - 7 * dn, y - 4 * dn, x0 + i * gap + 7 * dn, y + 4 * dn, 4 * dn, 4 * dn, p);
+                else c.drawCircle(x0 + i * gap, y, 3.2f * dn, p);
             }
         }
     }

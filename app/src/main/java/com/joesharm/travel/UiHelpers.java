@@ -62,7 +62,7 @@ abstract class UiHelpers extends UiWidgets {
                     store.avgRating(t.id), rvc), 11, 0xFFF0A22E, true), lp(3));
         } else {
             // A new trip has no rating yet, so say that instead of a word the tourist has to guess.
-            body.addView(tv(T("no_reviews"), 11, MUTED, false), lp(3));
+            body.addView(tv(T("no_reviews"), 12, MUTED, false), lp(3));
         }
         body.addView(tv(cardMoney(t.price), 12, TEAL, true), lp(3));
         c.addView(body);
@@ -113,7 +113,7 @@ abstract class UiHelpers extends UiWidgets {
                     public int compare(Store.Trip a, Store.Trip c) { return Double.compare(store.avgRating(c.id), store.avgRating(a.id)); }
                 });
             }
-            b.addView(tv(T(Store.catKey(cat)), 16, NAVY, true), lp(10));
+            b.addView(tv(T(Store.catKey(cat)), 15, NAVY, true), lp(10));
             for (Store.Trip t : group) {
                 View card = tripCard(t);
                 b.addView(card, lp(8));
@@ -142,7 +142,7 @@ abstract class UiHelpers extends UiWidgets {
         q.setBackground(null);
         q.setHint(null);
         f.addView(q, new android.widget.FrameLayout.LayoutParams(-1, dp(46)));
-        final TextView ph = tv(placeholder, 14, MUTED, false);
+        final TextView ph = tv(placeholder, 15, MUTED, false);
         ph.setPadding(dp(14), 0, dp(14), 0);
         ph.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
         ph.setOnClickListener(new View.OnClickListener() {
@@ -241,7 +241,7 @@ abstract class UiHelpers extends UiWidgets {
             for (Store.Trip t : hits) {
                 exploreResults.addView(tripCardH(t), lp(10));
                 String kml = Extras.kmLine((MainActivity) this, t, me);
-                if (!kml.isEmpty()) exploreResults.addView(tv(kml, 11, MUTED, false), lp(2));
+                if (!kml.isEmpty()) exploreResults.addView(tv(kml, 12, MUTED, false), lp(2));
             }
         } else {
             for (Store.Trip t : hits) exploreResults.addView(tripCardH(t), lp(10));
@@ -617,7 +617,7 @@ abstract class UiHelpers extends UiWidgets {
         f.setPadding(dp(16), dp(6), dp(16), dp(6));
         f.addView(new Fx.Done(this, motion), new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
-        TextView ok = tv(T("book_done"), 22, NAVY, true);
+        TextView ok = tv(T("book_done"), 24, NAVY, true);
         ok.setGravity(Gravity.CENTER);
         f.addView(ok, lp(0));
         TextView sub = tv(t.title(li) + "  \u00b7  " + when, 13, MUTED, false);
@@ -725,7 +725,7 @@ abstract class UiHelpers extends UiWidgets {
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
             boolean sel = bookingPayFilter.equals(key);
-            TextView c = tv(labels[i], 11, sel ? Color.WHITE : TEAL, true);
+            TextView c = tv(labels[i], 12, sel ? Color.WHITE : TEAL, true);
             c.setTag(12);
             c.setBackground(round(sel ? TEAL : 0x1FC8A24A, 12));
             c.setPadding(dp(8), dp(6), dp(8), dp(6));
@@ -803,7 +803,7 @@ abstract class UiHelpers extends UiWidgets {
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView kt = tv(key, 13, MUTED, false);
         row.addView(kt, new LinearLayout.LayoutParams(-2, -2));
-        TextView v = tv(val, 14, valColor, true);
+        TextView v = tv(val, 15, valColor, true);
         v.setGravity(Gravity.END);
         v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(0, -2, 1f);
@@ -901,7 +901,7 @@ abstract class UiHelpers extends UiWidgets {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(T("scan_ticket"), 18, NAVY, true));
+        f.addView(tv(T("scan_ticket"), 20, NAVY, true));
         f.addView(tv(T("scan_hint"), 12, MUTED, false), lp(4));
         final EditText code = field(T("code_hint"), false);
         code.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
@@ -1010,7 +1010,7 @@ abstract class UiHelpers extends UiWidgets {
         }
         for (final Store.User u : store.users()) {
             LinearLayout c = (LinearLayout) card(12);
-            c.addView(tv(u.name + "  \u00b7  " + u.email, 14, INK, true));
+            c.addView(tv(u.name + "  \u00b7  " + u.email, 15, INK, true));
             c.addView(tv(T("r_" + u.role), 12, TEAL, true), lp(3));
             Button ch = btn(T("role_change"), MUTED);
             ch.setOnClickListener(new View.OnClickListener() {
@@ -1086,9 +1086,9 @@ abstract class UiHelpers extends UiWidgets {
         card.setBackground(round(Color.WHITE, 18));
         card.setPadding(dp(14), dp(13), dp(14), dp(13));
         final int dg = rtl() ? Gravity.RIGHT : Gravity.LEFT;
-        TextView dT = tv(T("departures"), 14, NAVY, true); dT.setGravity(dg);
+        TextView dT = tv(T("departures"), 15, NAVY, true); dT.setGravity(dg);
         card.addView(dT);
-        TextView dN = tv(T("dep_note"), 11, MUTED, false); dN.setGravity(dg);
+        TextView dN = tv(T("dep_note"), 12, MUTED, false); dN.setGravity(dg);
         card.addView(dN, lp(2));
         List<Store.Departure> deps = store.departures(t.id);
         int shown = 0;
@@ -1109,7 +1109,7 @@ abstract class UiHelpers extends UiWidgets {
             card.addView(row, rp);
         }
         if (deps.isEmpty()) card.addView(tv(T("no_departures"), 12, MUTED, false), lp(6));
-        else if (deps.size() > 4) card.addView(tv("+ " + (deps.size() - 4), 11, MUTED, false), lp(6));
+        else if (deps.size() > 4) card.addView(tv("+ " + (deps.size() - 4), 12, MUTED, false), lp(6));
         return card;
     }
 
@@ -1164,7 +1164,7 @@ abstract class UiHelpers extends UiWidgets {
         logo.setImageDrawable(loadingLogo());
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         brand.addView(logo, new LinearLayout.LayoutParams(dp(132), dp(128)));
-        TextView msg = tv(T("loading_now"), 14, MUTED, false);
+        TextView msg = tv(T("loading_now"), 15, MUTED, false);
         msg.setGravity(Gravity.CENTER);
         brand.addView(msg, lp(14));
         b.addView(brand);
@@ -1271,7 +1271,7 @@ abstract class UiHelpers extends UiWidgets {
         Bitmap bm = qrBitmap(qrText(code, title, date, seats), (int) (260 * d));
         if (bm != null) iv.setImageBitmap(bm);
         f.addView(iv, new LinearLayout.LayoutParams(dp(250), dp(250)));
-        TextView cd = tv(code, 26, TEAL, true);
+        TextView cd = tv(code, 24, TEAL, true);
         cd.setGravity(Gravity.CENTER);
         f.addView(cd, lp(10));
         TextView sub = tv(title + "  \u00b7  " + Dates.fmt(date, LN[li]), 13, MUTED, false);
@@ -1280,7 +1280,7 @@ abstract class UiHelpers extends UiWidgets {
         LinearLayout wrap = new LinearLayout(this);
         wrap.setOrientation(LinearLayout.VERTICAL);
         wrap.setPadding(dp(20), dp(20), dp(20), 0);
-        wrap.addView(tv(T("ticket"), 18, NAVY, true), lp(0));
+        wrap.addView(tv(T("ticket"), 20, NAVY, true), lp(0));
         wrap.addView(f, lp(10));
         final Dialog dlg = sheet(wrap);
         Button close = btn(T("close"), TEAL);

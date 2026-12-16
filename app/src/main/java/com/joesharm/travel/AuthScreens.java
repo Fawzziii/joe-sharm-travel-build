@@ -57,7 +57,7 @@ abstract class AuthScreens extends UiHelpers {
         h.setBackgroundColor(SAND);
         h.setPadding(dp(10), dp(6), dp(12), dp(6));
         h.setMinimumHeight(dp(56));
-        TextView back = tv(rtl() ? "\u2192" : "\u2190", 22, NAVY, false);
+        TextView back = tv(rtl() ? "\u2192" : "\u2190", 24, NAVY, false);
         back.setGravity(Gravity.CENTER);
         back.setContentDescription(T("back"));
         back.setOnClickListener(new View.OnClickListener() {
@@ -113,12 +113,13 @@ abstract class AuthScreens extends UiHelpers {
         top.setGravity(Gravity.CENTER_HORIZONTAL);
         top.setPadding(dp(24), dp(welcome ? 10 : 8), dp(24), dp(4));
         FrameLayout badge = new FrameLayout(this);
-        badge.setBackground(glass(0xFFFFFFFF, dp(30), 0xFFEDE6D6));
+        badge.setBackground(glass(0xFFFFFFFF, dp(20), 0xFFEDE6D6));
+        badge.setElevation(dp(2));
         ImageView lg = new ImageView(this);
         lg.setImageResource(R.drawable.js_logo);
         lg.setAdjustViewBounds(true);
-        badge.addView(lg, new FrameLayout.LayoutParams(dp(welcome ? 84 : 54), dp(welcome ? 59 : 38), Gravity.CENTER));
-        badge.setPadding(dp(16), dp(10), dp(16), dp(10));
+        badge.addView(lg, new FrameLayout.LayoutParams(dp(welcome ? 56 : 44), dp(welcome ? 56 : 31), Gravity.CENTER));
+        badge.setPadding(dp(20), dp(8), dp(20), dp(8));
         top.addView(badge, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView ttl = tv("Joe Sharm Travel", welcome ? 30 : 22, NAVY, true);
         ttl.setGravity(Gravity.CENTER);
@@ -127,9 +128,9 @@ abstract class AuthScreens extends UiHelpers {
         sub.setGravity(Gravity.CENTER);
         if (!"signup".equals(authMode)) top.addView(sub, lp(welcome ? 6 : 2));
         b.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (welcome) {
-            b.addView(new Fx.Sea(this, motion), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(50)));
-        }
+        // A1-03: the boat illustration was cut by the gold band and read as a glitch, so the
+        // welcome screen carries the logo and the sheet only.
+
         LinearLayout sheet = new LinearLayout(this);
         sheet.setOrientation(LinearLayout.VERTICAL);
         sheet.setPadding(dp(22), dp(welcome ? 8 : 12), dp(22), dp(6));
@@ -176,7 +177,7 @@ abstract class AuthScreens extends UiHelpers {
 
     /** After a Google sign-in with no number on file: one field, then straight into the app. */
     void buildPhoneSheet(LinearLayout s) {
-        s.addView(tv(T("phone_title"), 18, NAVY, true), lp(6));
+        s.addView(tv(T("phone_title"), 20, NAVY, true), lp(6));
         s.addView(tv(T("phone_note"), 13, MUTED, false), lp(8));
         final EditText phone = glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
@@ -353,8 +354,8 @@ abstract class AuthScreens extends UiHelpers {
         s.addView(g, lp(10));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
-        TextView a = tv(T(signup ? "auth_have" : "auth_new") + " ", 14, MUTED, false);
-        TextView c = tv(T(signup ? "auth_signin" : "auth_signup"), 14, TEAL, true);
+        TextView a = tv(T(signup ? "auth_have" : "auth_new") + " ", 15, MUTED, false);
+        TextView c = tv(T(signup ? "auth_signin" : "auth_signup"), 15, TEAL, true);
         row.addView(a); row.addView(c);
         if (rtl()) mirrorRow(row);
         row.setPadding(0, dp(10), 0, dp(2));
@@ -384,7 +385,7 @@ abstract class AuthScreens extends UiHelpers {
         blp.bottomMargin = dp(16);
         card.addView(badge, blp);
 
-        TextView title = tv(T("verify_title"), 21, NAVY, true);
+        TextView title = tv(T("verify_title"), 20, NAVY, true);
         title.setGravity(Gravity.CENTER);
         card.addView(title);
 
@@ -401,7 +402,7 @@ abstract class AuthScreens extends UiHelpers {
             pill.setGravity(Gravity.CENTER);
             pill.setPadding(dp(14), dp(10), dp(14), dp(10));
             pill.setBackground(glass(0x66FFFFFF, dp(16), 0x33FFFFFF));
-            TextView lab = tv(T("verify_sent_to"), 10, MUTED, false);
+            TextView lab = tv(T("verify_sent_to"), 12, MUTED, false);
             lab.setGravity(Gravity.CENTER);
             pill.addView(lab);
             TextView addr = tv(email, 13, NAVY, true);
@@ -417,7 +418,7 @@ abstract class AuthScreens extends UiHelpers {
         go.setText(T("verify_done"));
         go.setAllCaps(false);
         go.setTextColor(Color.WHITE);
-        go.setTextSize(16);
+        go.setTextSize(15);
         go.setTypeface(fontB());
         go.setMinHeight(dp(54));
         go.setStateListAnimator(null);
@@ -440,7 +441,7 @@ abstract class AuthScreens extends UiHelpers {
         });
         card.addView(again);
 
-        TextView hint = tv(T("verify_hint"), 11, MUTED, false);
+        TextView hint = tv(T("verify_hint"), 12, MUTED, false);
         hint.setGravity(Gravity.CENTER);
         card.addView(hint, lp(2));
 
@@ -478,7 +479,7 @@ abstract class AuthScreens extends UiHelpers {
         col.setPadding(dp(28), dp(48), dp(28), dp(36));
         root.addView(col, new FrameLayout.LayoutParams(-1, -1));
 
-        final TextView skip = tv(T("tour_skip"), 16, MUTED, true);
+        final TextView skip = tv(T("tour_skip"), 15, MUTED, true);
         skip.setPadding(dp(8), dp(8), dp(8), dp(8));
         LinearLayout.LayoutParams sk = new LinearLayout.LayoutParams(-2, -2);
         sk.gravity = rtl() ? Gravity.START : Gravity.END;
@@ -512,8 +513,8 @@ abstract class AuthScreens extends UiHelpers {
 
         final LinearLayout txt = new LinearLayout(this);
         txt.setOrientation(LinearLayout.VERTICAL);
-        final TextView ttl = tv("", 28, NAVY, true);
-        final TextView body = tv("", 16, MUTED, false);
+        final TextView ttl = tv("", 24, NAVY, true);
+        final TextView body = tv("", 15, MUTED, false);
         ttl.setGravity(Gravity.CENTER); body.setGravity(Gravity.CENTER);
         body.setLineSpacing(0, 1.45f);
         txt.addView(ttl, lp(0));
@@ -597,7 +598,7 @@ abstract class AuthScreens extends UiHelpers {
             pill.setBackground(pg);
             pill.setPadding(dp(11), dp(6), dp(11), dp(6));
             item.addView(pill, new LinearLayout.LayoutParams(dp(46), dp(28)));
-            TextView lbl = tv(navLabel(keys[i]), 10, on ? NAVY : MUTED, on);
+            TextView lbl = tv(navLabel(keys[i]), 12, on ? NAVY : MUTED, on);
             lbl.setGravity(Gravity.CENTER);
             lbl.setMaxLines(1);
             lbl.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -640,7 +641,7 @@ abstract class AuthScreens extends UiHelpers {
     /** The support inbox card. It belongs to Manage: an admin answers messages there, not in Profile. */
     void supportInboxCard(LinearLayout b) {
         LinearLayout sup = whiteCard(16);
-        sup.addView(tv(T("support_chat"), 14, INK, true));
+        sup.addView(tv(T("support_chat"), 15, INK, true));
         if (supportHasNew()) sup.addView(tv(T("support_new"), 12, GOLDTX, true), lp(4));
         Button supB = btn(T("support_chat"), supportHasNew() ? CORAL : NAVY);
         supB.setOnClickListener(new View.OnClickListener() {
@@ -707,7 +708,7 @@ abstract class AuthScreens extends UiHelpers {
     /** Admin card: change the guide, support and cancellation numbers without a new app version. */
     void contactsEditor(LinearLayout b) {
         LinearLayout c = (LinearLayout) card(16);
-        c.addView(tv(T("contacts_title"), 14, INK, true));
+        c.addView(tv(T("contacts_title"), 15, INK, true));
         c.addView(tv(T("contacts_hint"), 12, MUTED, false), lp(4));
         final java.util.Map<String, EditText> fs = new java.util.LinkedHashMap<String, EditText>();
         java.util.Map<String, String> cur = store.contacts();
@@ -757,7 +758,7 @@ abstract class AuthScreens extends UiHelpers {
             LinearLayout g = new LinearLayout(this);
             g.setOrientation(LinearLayout.VERTICAL);
             g.setPadding(dp(20), dp(18), dp(20), 0);
-            g.addView(tv(T("cancel_book"), 17, NAVY, true));
+            g.addView(tv(T("cancel_book"), 20, NAVY, true));
             g.addView(tv(T("cancel_paid_contact"), 13, MUTED, false), lp(6));
             contactBlock(g, "cancel", String.format(T("cancel_wa_msg"), k.code, k.title));
             final Dialog gd = sheet(g);
@@ -773,11 +774,11 @@ abstract class AuthScreens extends UiHelpers {
         }
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("cancel_book"), 17, NAVY, true));
-        f.addView(tv(T("cancel_book_q"), 13, MUTED, false), lp(6));
+        f.setPadding(dp(20), dp(20), dp(20), dp(4));
+        f.addView(tv(T("cancel_book"), 20, NAVY, true));
+        f.addView(tv(T("cancel_book_q"), 15, MUTED, false), lp(6));
         if (!byAdmin) contactBlock(f, "cancel", String.format(T("cancel_wa_msg"), k.code, k.title));
-        final Dialog dlg = sheet(f);
+        final Dialog dlg = cardDialog(f);
         f.addView(dialogActions(T("cancel_book"), RED, T("keep_booking"), new Runnable() {
             public void run() {
                 dlg.dismiss();
@@ -812,7 +813,7 @@ abstract class AuthScreens extends UiHelpers {
             LinearLayout mid = new LinearLayout(this);
             mid.setOrientation(LinearLayout.VERTICAL);
             mid.setPadding(dp(10), 0, dp(10), 0);
-            TextView name = tv(t.title(li), 14, INK, true);
+            TextView name = tv(t.title(li), 15, INK, true);
             name.setMaxLines(2);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             mid.addView(name, lp(0));
@@ -831,7 +832,7 @@ abstract class AuthScreens extends UiHelpers {
             // On narrow screens allow the date to wrap, but keep the hour and AM/PM together.
             int dot = when.lastIndexOf("\u00b7");
             if (dot >= 0) when = when.substring(0, dot + 1) + " " + when.substring(dot + 1).trim().replace(' ', '\u00a0');
-            mid.addView(tv(when, 11, MUTED, false), lp(3));
+            mid.addView(tv(when, 12, MUTED, false), lp(3));
             // The same number the trip page shows for the next departure: seats, never a count of
             // departures dressed up as capacity.
             Store.Departure nd = null;
@@ -881,7 +882,7 @@ abstract class AuthScreens extends UiHelpers {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(10), dp(20), dp(10));
-        f.addView(tv(t.title(li), 17, NAVY, true));
+        f.addView(tv(t.title(li), 20, NAVY, true));
         f.addView(tv(T("trip_status_note"), 12, MUTED, false), lp(4));
         final List<Store.Departure> deps = store.departures(t.id);
         if (deps.isEmpty()) f.addView(tv(T("dep_gone"), 13, MUTED, false), lp(10));

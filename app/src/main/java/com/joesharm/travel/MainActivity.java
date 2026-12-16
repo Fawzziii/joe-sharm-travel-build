@@ -226,7 +226,8 @@ public class MainActivity extends BookingScreens {
         body.setOrientation(LinearLayout.VERTICAL);
         // The trip page pins a price bar above the tabs, so its last card needs that much more room.
         // The nav bar is 64dp tall: content stops 24dp above it instead of running under it.
-        int padBottom = 112;
+        // DS-8: 88dp clears the 64dp nav bar with a 24dp gap.
+        int padBottom = 88;
         if ("trip".equals(screen) && !staffUi()) padBottom += 72;
         else if ("book".equals(screen) && !staffUi()) padBottom += 40;
         else if ("publish".equals(screen)) padBottom += 72;
@@ -286,7 +287,7 @@ public class MainActivity extends BookingScreens {
                 LinearLayout col = new LinearLayout(this);
                 col.setOrientation(LinearLayout.VERTICAL);
                 col.addView(tv(money(barTrip.price), 20, NAVY, true));
-                col.addView(tv(T("per_person"), 14, MUTED, false));
+                col.addView(tv(T("per_person"), 15, MUTED, false));
                 bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 final boolean barOpen = hasBookableDeparture(barTrip.id);
                 Button bb = btn(barOpen ? T("book") : T("no_departures_btn"), barOpen ? CORAL : MUTED);
@@ -308,7 +309,8 @@ public class MainActivity extends BookingScreens {
             navUser = new Store.User();
             navUser.role = uiRole();
         }
-        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen)) {
+        // A9-04: the trip page has one primary action; the pinned bar takes the nav bar's place.
+        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip()) {
             root.addView(bottomNav(navUser), new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

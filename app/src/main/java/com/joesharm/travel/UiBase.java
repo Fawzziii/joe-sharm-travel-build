@@ -89,7 +89,7 @@ abstract class UiBase extends Activity {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(T("reply_title"), 18, NAVY, true));
+        f.addView(tv(T("reply_title"), 20, NAVY, true));
         f.addView(tv(r.name + "  " + stars(r.rating), 12, MUTED, false), lp(4));
         if (!r.comment.isEmpty()) f.addView(tv(r.comment, 13, INK, false), lp(8));
         final EditText body = field(T("reply_hint"), false);
@@ -129,6 +129,8 @@ abstract class UiBase extends Activity {
     abstract String nd(String x);
 
     abstract Dialog sheet(View content);
+
+    abstract Dialog cardDialog(View content);
 
     abstract String amountWithCode(long amount, String code);
 
@@ -407,6 +409,7 @@ abstract class UiBase extends Activity {
 
 
     Flow bkDatesRow;
+    LinearLayout bkMoreBox;
     /** The date chips show fourteen days; this flips when the month picker is used. */
     boolean datesExpanded = false;
 
@@ -725,7 +728,7 @@ abstract class UiBase extends Activity {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
         String k = errorKey(e);
-        f.addView(tv(headingFor(e), 17, NAVY, true));
+        f.addView(tv(headingFor(e), 20, NAVY, true));
         f.addView(tv(T(k), 13, MUTED, false), lp(8));
         final Dialog dlg = sheet(f);
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(
@@ -810,8 +813,9 @@ abstract class UiBase extends Activity {
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
-        // Arabic needs room between lines: 0.85 used to cut the tails off.
-        t.setLineSpacing(0, 1.45f);
+        // DS-5: line height is 1.4 of the type size (15sp -> 21dp). The 1.45 multiplier measured
+        // 1.8-2.2x on the phone and inflated every card and paragraph in the app.
+        t.setLineSpacing(0, 1.2f);
         return t;
     }
 
@@ -831,7 +835,7 @@ abstract class UiBase extends Activity {
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextSize(snapSize(14));
+        b.setTextSize(snapSize(15));
         b.setTypeface(fontB());
         b.setTextColor(color);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
@@ -939,7 +943,7 @@ abstract class UiBase extends Activity {
         circle.setBackground(round(0xFFF1E8D6, 40));
         circle.addView(vicon(iconRes, 0xFF8A6A1F, 30), new LinearLayout.LayoutParams(dp(30), dp(30)));
         c.addView(circle, new LinearLayout.LayoutParams(dp(80), dp(80)));
-        TextView t = tv(title, 17, NAVY, true);
+        TextView t = tv(title, 20, NAVY, true);
         t.setGravity(Gravity.CENTER);
         c.addView(t, lp(16));
         TextView d = tv(sub, 13, MUTED, false);
@@ -1366,7 +1370,7 @@ abstract class UiBase extends Activity {
 
 
     TextView linkText(String s, int color) {
-        TextView t = tv(s, 14, color, true);
+        TextView t = tv(s, 15, color, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(8), dp(10), dp(8), dp(10));
         return t;
@@ -1383,7 +1387,7 @@ abstract class UiBase extends Activity {
         TextView info = tv(L4("Enter your email and we will send you a link to choose a new password.",
                 "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 email, \u0438 \u043c\u044b \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u043c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u043d\u043e\u0432\u043e\u0433\u043e \u043f\u0430\u0440\u043e\u043b\u044f.",
                 "Inserisci la tua email e ti invieremo un link per scegliere una nuova password.",
-                "\u0627\u0643\u062a\u0628 \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u0633\u0646\u0631\u0633\u0644 \u0644\u0643 \u0631\u0627\u0628\u0637\u0627\u064b \u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u062c\u062f\u064a\u062f\u0629."), 14, MUTED, false);
+                "\u0627\u0643\u062a\u0628 \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u0633\u0646\u0631\u0633\u0644 \u0644\u0643 \u0631\u0627\u0628\u0637\u0627\u064b \u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u062c\u062f\u064a\u062f\u0629."), 15, MUTED, false);
         info.setGravity(Gravity.CENTER);
         s.addView(info, lp(4));
         s.addView(fieldCard(1, email), lp(18));
@@ -1414,27 +1418,56 @@ abstract class UiBase extends Activity {
 
 
     void buildWelcome(LinearLayout s) {
+        // A1-01: a tourist who reads Russian or Italian can pick the language before signing up.
+        s.addView(tv(L4("Language", "\u042f\u0437\u044b\u043a", "Lingua", "\u0627\u0644\u0644\u063a\u0629"), 13, MUTED, true), lp(0));
+        LinearLayout lr = new LinearLayout(this);
+        for (int i = 0; i < LN.length; i++) {
+            final int idx = i;
+            TextView c = tv(LNAME[i], 13, idx == li ? NAVY : 0xFF4A5560, idx == li);
+            c.setGravity(Gravity.CENTER);
+            GradientDrawable cg = new GradientDrawable();
+            cg.setColor(idx == li ? 0xFFC8A24A : Color.WHITE);
+            cg.setCornerRadius(dp(18));
+            cg.setStroke(dp(1), 0xFFEDE6D6);
+            c.setBackground(cg);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                li = idx;
+                sp.edit().putString("lang", LN[idx]).apply();
+                render();
+            } });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+            if (i > 0) { if (rtl()) cp.rightMargin = dp(8); else cp.leftMargin = dp(8); }
+            lr.addView(c, cp);
+        }
+        s.addView(lr, lp(8));
+        s.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(12)));
+        // A1-04: one primary press at 56dp, one secondary press at 56dp behind a 1dp edge.
         Button up = btn(T("auth_signup"), CORAL);
         up.setOnClickListener(v -> { authMode = "signup"; render(); });
-        s.addView(up, lp(0));
+        s.addView(up, new LinearLayout.LayoutParams(-1, dp(56)));
         Button g = btn(T("auth_google"), 0xFFFFFFFF);
         g.setTextColor(NAVY);
         g.setBackground(glass(0xFFFFFFFF, dp(18), 0xFFD9CFB8));
         g.setOnClickListener(v -> startGoogle());
-        s.addView(g, lp(12));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, dp(56));
+        glp.topMargin = dp(12);
+        s.addView(g, glp);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
-        TextView a = tv(T("auth_have") + " ", 14, MUTED, false);
-        TextView c = tv(T("auth_signin"), 14, NAVY, true);
+        TextView a = tv(T("auth_have") + " ", 13, 0xFF4A5560, false);
+        TextView c = tv(T("auth_signin"), 13, 0xFF8A6A1F, true);
         c.setPaintFlags(c.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         row.addView(a); row.addView(c);
         if (rtl()) mirrorRow(row);
         row.setPadding(0, dp(4), 0, dp(0));
         c.setOnClickListener(v -> { authMode = "signin"; render(); });
-        s.addView(row, lp(4));
+        s.addView(row, lp(6));
         TextView guest = linkText(T("auth_guest"), NAVY);
+        guest.setTextSize(snapSize(15));
+        guest.setTypeface(fontB());
+        guest.setGravity(Gravity.CENTER);
         guest.setOnClickListener(v -> enterGuest());
-        s.addView(guest, lp(0));
+        s.addView(guest, lp(16));
     }
 
 
@@ -1481,8 +1514,9 @@ abstract class UiBase extends Activity {
     View guestLine() {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
-        TextView a = tv(T("guest_browsing") + "  ", 12, MUTED, false);
-        TextView l = tv(T("auth_signin"), 12, NAVY, true);
+        TextView a = tv(T("guest_browsing") + "  ", 13, 0xFF4A5560, false);
+        TextView l = tv(T("auth_signin"), 13, 0xFF8A6A1F, true);
+        l.setPaintFlags(l.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         l.setOnClickListener(v -> promptSignIn());
         r.addView(a); r.addView(l);
         if (rtl()) mirrorRow(r);
@@ -1570,7 +1604,7 @@ abstract class UiBase extends Activity {
     /** A short card tour for the current role: tourist and guest see the trip flow, staff the admin flow. */
     View tourCard() {
         LinearLayout c = (LinearLayout) card(16);
-        TextView t = tv(T("tour_replay"), 14, TEAL, true);
+        TextView t = tv(T("tour_replay"), 15, TEAL, true);
         c.addView(t);
         c.setOnClickListener(v -> showTour());
         return c;
@@ -1608,14 +1642,14 @@ abstract class UiBase extends Activity {
 
     /** A form section heading: 14sp navy bold, with room above it from the caller. */
     TextView sectionHead(String text) {
-        TextView t = tv(text, 14, NAVY, true);
+        TextView t = tv(text, 15, NAVY, true);
         t.setPadding(0, 0, 0, dp(10));
         return t;
     }
 
     /** The label above a field: 14sp, semibold, navy, 8dp off the box. */
     TextView fieldLabel(String text) {
-        TextView t = tv(text, 14, NAVY, true);
+        TextView t = tv(text, 15, NAVY, true);
         t.setPadding(0, 0, 0, dp(8));
         return t;
     }
@@ -1625,7 +1659,7 @@ abstract class UiBase extends Activity {
         e.setHint(hint);
         e.setHintTextColor(0xFF8A94A0);
         e.setTextColor(INK);
-        e.setTextSize(16);
+        e.setTextSize(15);
         e.setSingleLine(true);
         e.setMinHeight(dp(56));
         if (password) e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -1677,8 +1711,27 @@ abstract class UiBase extends Activity {
         }
         // The big title and the two shortcuts are gone: Explore opens on the same search row as Home.
         homeSearchRow(b);
+        // A7-03: the grid needs a name and a count above it.
+        Store.User eu = store.session();
+        int visible = 0;
+        for (Store.Trip t : store.trips()) if (tripVisible(t, eu)) visible++;
+        LinearLayout catHead = new LinearLayout(this);
+        catHead.setGravity(Gravity.CENTER_VERTICAL);
+        TextView chT = tv(L4("Categories", "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438", "Categorie", "\u0627\u0644\u0623\u0642\u0633\u0627\u0645"), 20, NAVY, true);
+        chT.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        catHead.addView(chT, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView chC = tv(LocalizedLabels.tripCount(visible, li), 13, 0xFF4A5560, false);
+        catHead.addView(chC);
+        if (rtl()) mirrorRow(catHead);
+        b.addView(catHead, lp(16));
         catGrid(b, false);
         guideCard(b);
+        // A7-01: the screen used to end in ~600dp of empty cream after the guide card.
+        b.addView(tv(L4("All trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u0643\u0644 \u0627\u0644\u0631\u062d\u0644\u0627\u062a"), 20, NAVY, true), lp(24));
+        for (Store.Trip t : store.trips()) {
+            if (!tripVisible(t, eu)) continue;
+            b.addView(tripCardH(t), lp(12));
+        }
     }
 
 
@@ -1761,7 +1814,7 @@ abstract class UiBase extends Activity {
 
     /** Small filled pill button for the manage-row actions. */
     TextView actionPill(String s, int color) {
-        TextView v = tv(s, 11, Color.WHITE, true);
+        TextView v = tv(s, 12, Color.WHITE, true);
         v.setGravity(Gravity.CENTER);
         v.setBackground(round(color, 14));
         v.setPadding(dp(12), dp(6), dp(12), dp(6));

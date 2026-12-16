@@ -148,7 +148,7 @@ class Extras {
             if (rows[i].length > 0 && !rows[i][0].isEmpty())
                 col.addView(m.tv(rows[i][0], 12, GOLD_TEXT, true));
             if (rows[i].length > 1) {
-                TextView tt = m.tv(rows[i][1], 14, MainActivity.INK, true);
+                TextView tt = m.tv(rows[i][1], 15, MainActivity.INK, true);
                 tt.setLineSpacing(0, 0.9f);
                 col.addView(tt, m.lp(2));
             }
@@ -290,7 +290,7 @@ class Extras {
             head.addView(sign, new LinearLayout.LayoutParams(m.dp(24), ViewGroup.LayoutParams.WRAP_CONTENT));
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
-            final TextView a = m.tv(TripContent.faqA(i, m.li), 14, MainActivity.MUTED, false);
+            final TextView a = m.tv(TripContent.faqA(i, m.li), 15, MainActivity.MUTED, false);
             a.setLineSpacing(0, 1.0f);
             a.setVisibility(View.GONE);
             c.addView(a, m.lp(10));
@@ -314,7 +314,7 @@ class Extras {
         for (int i = 0; i < items.length; i++) {
             CheckBox cb = new CheckBox(m);
             cb.setText(items[i]);
-            cb.setTextSize(14);
+            cb.setTextSize(15);
             cb.setTextColor(MainActivity.INK);
             cb.setTypeface(m.fontR());
             cb.setPadding(m.dp(2), m.dp(8), m.dp(2), m.dp(8));
@@ -334,15 +334,15 @@ class Extras {
     // ---------- articles ----------
 
     static void articles(MainActivity m, LinearLayout b) {
-        TextView intro = m.tv(m.T("articles_intro"), 14, MainActivity.MUTED, false);
+        TextView intro = m.tv(m.T("articles_intro"), 15, MainActivity.MUTED, false);
         intro.setLineSpacing(0, 1.0f);
         intro.setGravity(m.rtl() ? Gravity.RIGHT : Gravity.LEFT);
         b.addView(intro, m.lp(10));
         for (String id : TripContent.ARTICLE_IDS) {
             final String fid = id;
             LinearLayout c = cardBox(m, 14);
-            c.addView(m.tv(TripContent.articleKicker(id, m.li), 11, GOLD_TEXT, true));
-            TextView t = m.tv(TripContent.articleTitle(id, m.li), 17, MainActivity.INK, true);
+            c.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD_TEXT, true));
+            TextView t = m.tv(TripContent.articleTitle(id, m.li), 20, MainActivity.INK, true);
             t.setLineSpacing(0, 0.9f);
             c.addView(t, m.lp(6));
             c.addView(m.tv(m.T("read_more"), 13, MainActivity.CORAL, true), m.lp(8));
@@ -353,7 +353,7 @@ class Extras {
 
     static void article(MainActivity m, LinearLayout b, String id) {
         b.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD_TEXT, true), m.lp(4));
-        TextView t = m.tv(TripContent.articleTitle(id, m.li), 23, MainActivity.INK, true);
+        TextView t = m.tv(TripContent.articleTitle(id, m.li), 24, MainActivity.INK, true);
         t.setLineSpacing(0, 0.9f);
         b.addView(t, m.lp(10));
         String body = TripContent.articleBody(id, m.li);
@@ -401,7 +401,7 @@ class Extras {
         LinearLayout f = new LinearLayout(m);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(m.dp(20), m.dp(18), m.dp(20), m.dp(8));
-        f.addView(m.tv(m.T("compare_pick"), 17, MainActivity.NAVY, true));
+        f.addView(m.tv(m.T("compare_pick"), 20, MainActivity.NAVY, true));
         android.widget.ScrollView sv = new android.widget.ScrollView(m);
         LinearLayout list = new LinearLayout(m);
         list.setOrientation(LinearLayout.VERTICAL);
@@ -412,7 +412,7 @@ class Extras {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(m.dp(4), m.dp(12), m.dp(4), m.dp(12));
-            TextView nm = m.tv(t.title(m.li), 14, MainActivity.INK, true);
+            TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
             row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(m.tv(m.money(t.price), 13, MainActivity.NAVY, true));
             m.tap(row, new Runnable() { public void run() {
@@ -438,11 +438,11 @@ class Extras {
         LinearLayout left = new LinearLayout(m);
         left.setOrientation(LinearLayout.VERTICAL);
         left.addView(m.tv(a.title(m.li), 15, MainActivity.INK, true));
-        left.addView(m.tv(m.money(a.price), 14, MainActivity.NAVY, true), m.lp(4));
+        left.addView(m.tv(m.money(a.price), 15, MainActivity.NAVY, true), m.lp(4));
         LinearLayout right = new LinearLayout(m);
         right.setOrientation(LinearLayout.VERTICAL);
         right.addView(m.tv(c.title(m.li), 15, MainActivity.INK, true));
-        right.addView(m.tv(m.money(c.price), 14, MainActivity.NAVY, true), m.lp(4));
+        right.addView(m.tv(m.money(c.price), 15, MainActivity.NAVY, true), m.lp(4));
         head.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         head.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         b.addView(head, m.lp(6));
@@ -494,7 +494,7 @@ class Extras {
         LinearLayout c = cardBox(m, 14);
         LinearLayout row = new LinearLayout(m);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView av = m.tv(name.substring(0, 1).toUpperCase(), 18, MainActivity.NAVY, true);
+        TextView av = m.tv(name.substring(0, 1).toUpperCase(), 20, MainActivity.NAVY, true);
         av.setGravity(Gravity.CENTER);
         av.setBackground(m.round(0x33C8A24A, 40));
         row.addView(av, new LinearLayout.LayoutParams(m.dp(48), m.dp(48)));
@@ -607,7 +607,7 @@ class Extras {
     static void support(MainActivity m, LinearLayout b) {
         if (!SUPPORT_ON) {
             LinearLayout c = cardBox(m, 16);
-            c.addView(m.tv(m.T("support_soon"), 14, MainActivity.INK, false));
+            c.addView(m.tv(m.T("support_soon"), 15, MainActivity.INK, false));
             final String number = m.store.contacts().get("support");
             if (number != null && !number.isEmpty()) {
                 Button wa = m.btn(m.T("wa_help"), MainActivity.WA);
@@ -671,7 +671,7 @@ class Extras {
         row.setGravity(Gravity.CENTER_VERTICAL);
         final android.widget.EditText f = new android.widget.EditText(m);
         f.setHint(m.T("coupon"));
-        f.setTextSize(14);
+        f.setTextSize(15);
         f.setSingleLine(true);
         row.addView(f, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         Button ap = m.btn(m.T("coupon_apply"), MainActivity.NAVY);

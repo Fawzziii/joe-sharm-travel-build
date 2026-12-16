@@ -46,7 +46,7 @@ abstract class BookingScreens extends ExtraScreens {
         f.setPadding(dp(18), dp(16), dp(18), dp(6));
         f.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         // Header: trip title, then code and status chips.
-        f.addView(tv(k.title, 19, NAVY, true));
+        f.addView(tv(k.title, 20, NAVY, true));
         LinearLayout chips = new LinearLayout(this);
         chips.setGravity(Gravity.CENTER_VERTICAL);
         TextView code = tv(k.code, 12, Color.WHITE, true);
@@ -313,7 +313,7 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("change_people"), 17, NAVY, true));
+        f.addView(tv(T("change_people"), 20, NAVY, true));
         TextView note = tv(T("change_people_note"), 13, MUTED, false);
         note.setLineSpacing(0, 1.45f);
         f.addView(note, lp(6));
@@ -410,7 +410,7 @@ abstract class BookingScreens extends ExtraScreens {
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
             boolean sel = bookingDateFilter.equals(key);
-            TextView c = tv(labels[i], 11, sel ? Color.WHITE : TEAL, true);
+            TextView c = tv(labels[i], 12, sel ? Color.WHITE : TEAL, true);
             c.setBackground(round(sel ? TEAL : 0x1FC8A24A, 12));
             c.setPadding(dp(8), dp(6), dp(8), dp(6));
             dateChipViews.put(key, c);
@@ -483,7 +483,7 @@ abstract class BookingScreens extends ExtraScreens {
             }
             c.addView(tv(liveTitle, 15, INK, true));
             // The code is a reference, not part of the title: its own line, smaller and lighter.
-            c.addView(tv(k.code, 11, MUTED, false), lp(2));
+            c.addView(tv(k.code, 12, MUTED, false), lp(2));
             if (!staff && "confirmed".equals(k.status)) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {
@@ -615,7 +615,7 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(k.title, 18, NAVY, true));
+        f.addView(tv(k.title, 20, NAVY, true));
         f.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats), 13, INK, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
 
@@ -690,7 +690,7 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(T("confirm_collect"), 17, NAVY, true));
+        f.addView(tv(T("confirm_collect"), 20, NAVY, true));
         f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
         f.addView(tv(String.format(T("collect_confirm_body"), money(amt), money(k.paidTotal() + amt),
                 money(Math.max(0, k.due() - amt))), 13, INK, false), lp(10));
@@ -736,7 +736,7 @@ abstract class BookingScreens extends ExtraScreens {
         arow.setOrientation(LinearLayout.HORIZONTAL);
         arow.setGravity(Gravity.CENTER_VERTICAL);
         arow.setPadding(dp(18), dp(6), dp(18), dp(18));
-        TextView back = tv(T("cancel"), 14, MUTED, true);
+        TextView back = tv(T("cancel"), 15, MUTED, true);
         back.setGravity(Gravity.CENTER);
         back.setPadding(dp(16), dp(12), dp(16), dp(12));
         back.setOnClickListener(new View.OnClickListener() {
@@ -807,7 +807,7 @@ abstract class BookingScreens extends ExtraScreens {
         newSlots = new ArrayList<String>();
         if (editing != null && "dates".equals(mode[0])) newSlots.addAll(Sched.explicit(editing));
 
-        b.addView(tv(isNew ? T("new_trip") : T("edit_trip"), 18, NAVY, true));
+        b.addView(tv(isNew ? T("new_trip") : T("edit_trip"), 20, NAVY, true));
         b.addView(sectionHead(L4("Details", "\u0414\u0435\u0442\u0430\u043b\u0438", "Dettagli", "\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644")), lp(24));
         b.addView(tv(isNew ? T("f_en_only") : T("keep_bookings"), 12, MUTED, false), lp(4));
         b.addView(tv(T("times_tz"), 12, MUTED, false), lp(4));
@@ -900,7 +900,7 @@ abstract class BookingScreens extends ExtraScreens {
         };
         catPaint[0].run();
 
-        b.addView(tv(T("sched"), 14, INK, true), lp(16));
+        b.addView(tv(T("sched"), 15, INK, true), lp(16));
         b.addView(fieldLabel(T("edit_sched_hint")), lp(4));
         LinearLayout seg = new LinearLayout(this);
         seg.setOrientation(LinearLayout.HORIZONTAL);
@@ -911,10 +911,10 @@ abstract class BookingScreens extends ExtraScreens {
         paintSchedule(seg, schedBox, mode, weekdays, time, until, newSlots, seats);
 
         b.addView(fieldLabel(T("f_plan")), lp(12));
-        b.addView(tv(T("f_plan_hint"), 10, MUTED, false), lp(2));
+        b.addView(tv(T("f_plan_hint"), 12, MUTED, false), lp(2));
         b.addView(planField, lp(4));
 
-        b.addView(tv(T("amen"), 14, INK, true), lp(16));
+        b.addView(tv(T("amen"), 15, INK, true), lp(16));
         final List<android.widget.CheckBox> boxes = new ArrayList<android.widget.CheckBox>();
         for (String k : AMEN) {
             android.widget.CheckBox cb = new android.widget.CheckBox(this);
@@ -1025,7 +1025,7 @@ abstract class BookingScreens extends ExtraScreens {
         for (int i = 0; i < 3; i++) {
             final String value = values[i];
             boolean on = mode[0].equals(value);
-            TextView chip = tv(T(keys[i]), 11, on ? Color.WHITE : MUTED, true);
+            TextView chip = tv(T(keys[i]), 12, on ? Color.WHITE : MUTED, true);
             chip.setGravity(Gravity.CENTER);
             chip.setBackground(round(on ? TEAL : 0xFFEFE8D8, 12));
             chip.setPadding(dp(4), dp(9), dp(4), dp(9));
@@ -1046,7 +1046,7 @@ abstract class BookingScreens extends ExtraScreens {
             for (int iso = 1; iso <= 7; iso++) {
                 final int day = iso;
                 boolean on = Sched.weekdaySelected(weekdays[0], iso);
-                TextView chip = tv(WD[li][iso % 7], 10, on ? NAVY : MUTED, true);
+                TextView chip = tv(WD[li][iso % 7], 12, on ? NAVY : MUTED, true);
                 chip.setGravity(Gravity.CENTER);
                 chip.setBackground(round(on ? 0x33C8A24A : 0xFFEFE8D8, 11));
                 chip.setPadding(dp(2), dp(8), dp(2), dp(8));
@@ -1115,7 +1115,7 @@ abstract class BookingScreens extends ExtraScreens {
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.addView(tv(Dates.fmt(s, LN[li]), 12, INK, false),
                         new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                TextView rm = tv("\u00d7", 16, RED, true);
+                TextView rm = tv("\u00d7", 15, RED, true);
                 rm.setPadding(dp(10), 0, dp(10), 0);
                 rm.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
@@ -1135,7 +1135,7 @@ abstract class BookingScreens extends ExtraScreens {
         try { total = Math.max(1, Integer.parseInt(seatsField.getText().toString().trim())); } catch (Exception e) { android.util.Log.w("JSTripForm", "seat count is not a number, using 1", e); }
         List<String> starts = Sched.starts(draft, java.util.Calendar.getInstance(), Sched.HORIZON_DAYS);
         box.addView(tv(T("upcoming_dep"), 13, INK, true), lp(16));
-        box.addView(tv(T("upcoming_note"), 11, MUTED, false), lp(2));
+        box.addView(tv(T("upcoming_note"), 12, MUTED, false), lp(2));
         int shown = 0;
         for (String s : starts) {
             if (shown++ >= 4) break;
@@ -1143,14 +1143,14 @@ abstract class BookingScreens extends ExtraScreens {
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.addView(tv(Dates.fmt(s, LN[li]), 12, INK, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tv(total + " " + T("seats_left"), 11, GREEN_TXT, true));
+            row.addView(tv(total + " " + T("seats_left"), 12, GREEN_TXT, true));
             LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rp.topMargin = dp(6);
             box.addView(row, rp);
         }
         if (starts.isEmpty()) box.addView(tv(T("no_departures"), 12, MUTED, false), lp(6));
-        else box.addView(tv(T("keep_dates"), 10, MUTED, false), lp(8));
+        else box.addView(tv(T("keep_dates"), 12, MUTED, false), lp(8));
     }
 
 
@@ -1159,7 +1159,7 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(6), dp(20), dp(0));
-        f.addView(tv(T("set_time"), 17, NAVY, true));
+        f.addView(tv(T("set_time"), 20, NAVY, true));
         final String[] sel = {"09:00"};
         final TextView chosen = tv(Dates.time("09:00", LN[li]), 15, TEAL, true);
         f.addView(chosen, lp(4));

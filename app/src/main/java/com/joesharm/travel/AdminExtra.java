@@ -54,7 +54,7 @@ class AdminExtra {
         c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("today_panel"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("today_panel"), 15, MainActivity.INK, true));
         // Every row that looks tappable opens the booking list it counts, already filtered.
         line(m, c, m.T("today_bookings"), m.nd(String.valueOf(todayCount)) + " " + m.seatsWord(todayCount),
                 new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = "today"; m.bookingPayFilter = ""; m.screen = "home"; m.render(); } });
@@ -148,7 +148,7 @@ class AdminExtra {
         c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("best_sellers"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("best_sellers"), 15, MainActivity.INK, true));
         int shown = 0;
         for (java.util.Map.Entry<String, long[]> e : rows) {
             if (shown++ >= 5) break;
@@ -178,7 +178,7 @@ class AdminExtra {
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        TextView usersNote = m.tv(m.T("users_note"), 11, MainActivity.MUTED, false);
+        TextView usersNote = m.tv(m.T("users_note"), 12, MainActivity.MUTED, false);
         usersNote.setPadding(m.dp(16), 0, m.dp(16), m.dp(12));
         c.addView(usersNote);
         c.addView(m.navRow(R.drawable.ic_person, m.T("users"), new Runnable() {
@@ -186,7 +186,7 @@ class AdminExtra {
                 final LinearLayout f = new LinearLayout(m);
                 f.setOrientation(LinearLayout.VERTICAL);
                 f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-                f.addView(m.tv(m.T("users"), 17, MainActivity.NAVY, true));
+                f.addView(m.tv(m.T("users"), 20, MainActivity.NAVY, true));
                 ScrollView sc = new ScrollView(m);
                 sc.addView(f);
                 final android.app.Dialog dlg = m.sheet(sc);
@@ -224,7 +224,7 @@ class AdminExtra {
         final LinearLayout f = new LinearLayout(m);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(m.dp(18), m.dp(16), m.dp(18), m.dp(8));
-        f.addView(m.tv(m.T("support_inbox"), 17, MainActivity.NAVY, true));
+        f.addView(m.tv(m.T("support_inbox"), 20, MainActivity.NAVY, true));
         final android.app.Dialog dlg = m.sheet(f);
         final com.google.firebase.firestore.ListenerRegistration[] reg =
                 new com.google.firebase.firestore.ListenerRegistration[1];
@@ -279,7 +279,7 @@ class AdminExtra {
             row.setPadding(0, m.dp(9), 0, m.dp(9));
             LinearLayout mid = new LinearLayout(m);
             mid.setOrientation(LinearLayout.VERTICAL);
-            mid.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 14, MainActivity.INK, true));
+            mid.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
             mid.addView(m.tv(count + " " + m.T("nav_bookings") + "  \u00b7  " + m.money(paid)
                     + (u.blocked ? "  \u00b7  " + m.T("blocked_tag") : ""),
                     11, u.blocked ? MainActivity.RED : MainActivity.MUTED, false), m.lp(2));
@@ -297,7 +297,7 @@ class AdminExtra {
         LinearLayout f = new LinearLayout(m);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-        f.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 17, MainActivity.NAVY, true));
+        f.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 20, MainActivity.NAVY, true));
         if (u.email != null && !u.email.isEmpty()) f.addView(m.tv(u.email, 12, MainActivity.MUTED, false), m.lp(3));
         int shown = 0;
         for (Store.Booking k : m.staffBookings()) {
@@ -333,7 +333,7 @@ class AdminExtra {
         c.setOrientation(LinearLayout.VERTICAL);
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        TextView actNote = m.tv(m.T("activity_note"), 11, MainActivity.MUTED, false);
+        TextView actNote = m.tv(m.T("activity_note"), 12, MainActivity.MUTED, false);
         actNote.setPadding(m.dp(16), 0, m.dp(16), m.dp(12));
         c.addView(actNote);
         c.addView(m.navRow(R.drawable.ic_stat, m.T("activity_log"), new Runnable() {
@@ -341,7 +341,7 @@ class AdminExtra {
                 final LinearLayout f = new LinearLayout(m);
                 f.setOrientation(LinearLayout.VERTICAL);
                 f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-                f.addView(m.tv(m.T("activity_log"), 17, MainActivity.NAVY, true));
+                f.addView(m.tv(m.T("activity_log"), 20, MainActivity.NAVY, true));
                 ScrollView sc = new ScrollView(m);
                 sc.addView(f);
                 final android.app.Dialog dlg = m.sheet(sc);
@@ -399,8 +399,8 @@ class AdminExtra {
         c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("bcast_title"), 14, MainActivity.INK, true));
-        c.addView(m.tv(m.T("bcast_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        c.addView(m.tv(m.T("bcast_title"), 15, MainActivity.INK, true));
+        c.addView(m.tv(m.T("bcast_note"), 12, MainActivity.MUTED, false), m.lp(3));
         final EditText title = m.field(m.T("bcast_head"), false);
         title.setText(m.T("bcast_default_head"));
         final EditText body = m.field(m.T("bcast_body"), false);
@@ -413,7 +413,7 @@ class AdminExtra {
         final String[] keys = {"bcast_t1", "bcast_t2", "bcast_t3"};
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
-            TextView chip = m.tv(m.T(key), 11, MainActivity.TEAL, true);
+            TextView chip = m.tv(m.T(key), 12, MainActivity.TEAL, true);
             chip.setPadding(m.dp(10), m.dp(6), m.dp(10), m.dp(6));
             chip.setBackground(m.round(0xFFF3EEE2, 14));
             chip.setOnClickListener(new View.OnClickListener() {
@@ -445,7 +445,7 @@ class AdminExtra {
         c.addView(send, m.lp(10));
         String last = m.store.cloud == null ? "" : m.store.cloud.lastBroadcastTitle();
         if (last != null && !last.isEmpty()) {
-            c.addView(m.tv(m.T("bcast_last") + ": " + last, 11, MainActivity.MUTED, false), m.lp(8));
+            c.addView(m.tv(m.T("bcast_last") + ": " + last, 12, MainActivity.MUTED, false), m.lp(8));
         }
         b.addView(c, m.lp(10));
     }
@@ -457,7 +457,7 @@ class AdminExtra {
         c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("money_title"), 14, MainActivity.INK, true));
+        c.addView(m.tv(m.T("money_title"), 15, MainActivity.INK, true));
         long taken = 0, due = 0, back = 0;
         for (Store.Booking k : m.staffBookings()) {
             taken += k.paidTotal();
@@ -497,8 +497,8 @@ class AdminExtra {
         LinearLayout f = new LinearLayout(m);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(m.dp(20), m.dp(20), m.dp(20), 0);
-        f.addView(m.tv(m.T("money_title"), 18, MainActivity.NAVY, true));
-        f.addView(m.tv(m.T("money_note"), 11, MainActivity.MUTED, false), m.lp(4));
+        f.addView(m.tv(m.T("money_title"), 20, MainActivity.NAVY, true));
+        f.addView(m.tv(m.T("money_note"), 12, MainActivity.MUTED, false), m.lp(4));
         final Dialog dlg = m.sheet(f);
         java.text.SimpleDateFormat raw = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
         int shown = 0;
@@ -509,7 +509,7 @@ class AdminExtra {
             LinearLayout left = new LinearLayout(m);
             left.setOrientation(LinearLayout.VERTICAL);
             left.addView(m.tv(r.text, 12, MainActivity.INK, true));
-            left.addView(m.tv(r.ts > 0 ? raw.format(new Date(r.ts)) : "", 10, MainActivity.MUTED, false), m.lp(2));
+            left.addView(m.tv(r.ts > 0 ? raw.format(new Date(r.ts)) : "", 12, MainActivity.MUTED, false), m.lp(2));
             line.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             line.addView(m.tv((r.out ? "-" : "+") + m.money(r.amount), 13,
                     r.out ? MainActivity.CORAL : MainActivity.TEAL, true));
@@ -529,15 +529,15 @@ class AdminExtra {
         c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
-        c.addView(m.tv(m.T("guides_title"), 14, MainActivity.INK, true));
-        c.addView(m.tv(m.T("guides_note"), 11, MainActivity.MUTED, false), m.lp(3));
+        c.addView(m.tv(m.T("guides_title"), 15, MainActivity.INK, true));
+        c.addView(m.tv(m.T("guides_note"), 12, MainActivity.MUTED, false), m.lp(3));
         Button open = m.btn(m.T("guides_title"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 final LinearLayout f = new LinearLayout(m);
                 f.setOrientation(LinearLayout.VERTICAL);
                 f.setPadding(m.dp(20), m.dp(10), m.dp(20), m.dp(10));
-                f.addView(m.tv(m.T("guides_title"), 17, MainActivity.NAVY, true));
+                f.addView(m.tv(m.T("guides_title"), 20, MainActivity.NAVY, true));
                 ScrollView sc = new ScrollView(m);
                 sc.addView(f);
                 final android.app.Dialog dlg = m.sheet(sc);
@@ -569,7 +569,7 @@ class AdminExtra {
             mid.setOrientation(LinearLayout.VERTICAL);
             mid.addView(m.tv(g.name + "  \u00b7  " + ("driver".equals(g.role) ? m.T("driver") : m.T("guide")),
                     14, g.active ? MainActivity.INK : MainActivity.MUTED, true));
-            mid.addView(m.tv(g.phone, 11, MainActivity.MUTED, false), m.lp(2));
+            mid.addView(m.tv(g.phone, 12, MainActivity.MUTED, false), m.lp(2));
             row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView ed = m.actionPill(m.T("edit"), MainActivity.TEAL);
             ed.setOnClickListener(new View.OnClickListener() {

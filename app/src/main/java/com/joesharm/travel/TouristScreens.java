@@ -45,12 +45,12 @@ abstract class TouristScreens extends AuthScreens {
     void confirmDeleteAccount() {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("delete_q1"), 18, NAVY, true));
+        f.setPadding(dp(20), dp(20), dp(20), dp(4));
+        f.addView(tv(T("delete_q1"), 20, NAVY, true));
         TextView body = tv(T("delete_account_long"), 15, INK, false);
         body.setLineSpacing(0, 1.4f);
         f.addView(body, lp(12));
-        final Dialog dlg = sheet(f);
+        final Dialog dlg = cardDialog(f);
         Button del = btn(T("delete_yes"), RED);
         del.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             dlg.dismiss(); confirmDeleteAccountAgain();
@@ -69,9 +69,9 @@ abstract class TouristScreens extends AuthScreens {
     void confirmDeleteAccountAgain() {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(18), dp(20), 0);
-        f.addView(tv(T("delete_q2"), 17, RED, true));
-        final Dialog dlg = sheet(f);
+        f.setPadding(dp(20), dp(20), dp(20), dp(4));
+        f.addView(tv(T("delete_q2"), 20, RED, true));
+        final Dialog dlg = cardDialog(f);
         f.addView(dialogActions(T("delete_yes"), RED, T("cancel"), new Runnable() {
             public void run() { dlg.dismiss(); runDeleteAccount(); }
         }, dlg));
@@ -158,8 +158,8 @@ abstract class TouristScreens extends AuthScreens {
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout txt = new LinearLayout(this);
         txt.setOrientation(LinearLayout.VERTICAL);
-        txt.addView(tv(T("set_reminders"), 14, INK, true));
-        txt.addView(tv(T("set_reminder_sub"), 11, MUTED, false), lp(3));
+        txt.addView(tv(T("set_reminders"), 15, INK, true));
+        txt.addView(tv(T("set_reminder_sub"), 12, MUTED, false), lp(3));
         row.addView(txt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final android.widget.Switch tog = new android.widget.Switch(this);
         tog.setChecked(sp.getBoolean("reminders", true));
@@ -182,7 +182,7 @@ abstract class TouristScreens extends AuthScreens {
         // Help is its own card: the support thread and the questions, both one row away.
         if (!staffUi()) {
             LinearLayout help = whiteCard(16);
-            help.addView(tv(T("help"), 14, INK, true));
+            help.addView(tv(T("help"), 15, INK, true));
             help.addView(hairline(), lp(8));
             help.addView(navRow(R.drawable.ic_mail, T("chat_with_us"), "", supportHasNew(), new Runnable() {
                 public void run() { screen = "support"; render(); }
@@ -195,7 +195,7 @@ abstract class TouristScreens extends AuthScreens {
         }
 
         LinearLayout ac = whiteCard(16);
-        ac.addView(tv(T("set_app"), 14, INK, true));
+        ac.addView(tv(T("set_app"), 15, INK, true));
         TextView ver = tv(String.format(T("version_lbl"), BuildConfig.VERSION_NAME), 12, 0xFF8A94A0, false);
         ver.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         ac.addView(ver, lp(4));
@@ -205,14 +205,14 @@ abstract class TouristScreens extends AuthScreens {
         // Sign out and delete live at the very bottom, away from anything a thumb reaches by habit.
         if (u != null && !isGuest()) {
             LinearLayout end = whiteCard(16);
-            TextView out = tv(T("sign_out"), 16, 0xFFC0392B, false);
+            TextView out = tv(T("sign_out"), 15, 0xFFC0392B, false);
             out.setCompoundDrawablePadding(dp(12));
             end.addView(out, lp(4));
             out.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { store.logout(); authMode = "welcome"; screen = "login"; render(); }
             });
             end.addView(hairline(), lp(8));
-            TextView del = tv(T("delete_my_account"), 16, 0xFFC0392B, true);
+            TextView del = tv(T("delete_my_account"), 15, 0xFFC0392B, true);
             end.addView(del, lp(12));
             del.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmDeleteAccount(); }
@@ -226,7 +226,7 @@ abstract class TouristScreens extends AuthScreens {
     void profileScreen(LinearLayout b) {
         Store.User u = store.session();
         if (u == null) { screen = "login"; render(); return; }
-        TextView pttl = tv(T("nav_profile"), 26, NAVY, true);
+        TextView pttl = tv(T("nav_profile"), 24, NAVY, true);
         pttl.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         b.addView(pttl, lp(14));
         LinearLayout c1 = (LinearLayout) card(16);
@@ -243,7 +243,7 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout tt = new LinearLayout(this);
         tt.setOrientation(LinearLayout.VERTICAL);
         tt.setPadding(dp(14), 0, 0, 0);
-        TextView pnv = tv(pn, 16, INK, true);
+        TextView pnv = tv(pn, 15, INK, true);
         pnv.setSingleLine(true);
         pnv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tt.addView(pnv);
@@ -264,7 +264,7 @@ abstract class TouristScreens extends AuthScreens {
             b.addView(cb, lp(10));
         }
         LinearLayout c2 = (LinearLayout) card(16);
-        c2.addView(tv(T("set_lang"), 14, INK, true));
+        c2.addView(tv(T("set_lang"), 15, INK, true));
         langRow(c2);
         b.addView(c2, lp(10));
 
@@ -282,7 +282,7 @@ abstract class TouristScreens extends AuthScreens {
 
         if (!staffUi()) {
             LinearLayout cs = (LinearLayout) card(16);
-            cs.addView(tv(T("support_title"), 14, INK, true));
+            cs.addView(tv(T("support_title"), 15, INK, true));
             contactBlock(cs, "support", "");
             contactBlock(cs, "guide", "");
             b.addView(cs, lp(10));
@@ -293,7 +293,7 @@ abstract class TouristScreens extends AuthScreens {
         aboutCard(b);
 
         LinearLayout c3 = (LinearLayout) card(16);
-        TextView out = tv(T("sign_out"), 14, RED, true);
+        TextView out = tv(T("sign_out"), 15, RED, true);
         out.setPadding(0, dp(6), 0, dp(6));
         out.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -314,7 +314,7 @@ abstract class TouristScreens extends AuthScreens {
     /** One card that tells the user, and support, whether pushes can reach this phone. */
     void pushDiagCard(LinearLayout b) {
         LinearLayout c = (LinearLayout) card(16);
-        c.addView(tv(L4("Notification check", "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Controllo notifiche", "\u0641\u062d\u0635 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), 14, INK, true));
+        c.addView(tv(L4("Notification check", "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439", "Controllo notifiche", "\u0641\u062d\u0635 \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062a"), 15, INK, true));
         boolean perm = Notif.canPost((MainActivity) this);
         boolean sysOn = perm;
         boolean chanOn = true;
@@ -343,7 +343,7 @@ abstract class TouristScreens extends AuthScreens {
         String restart = crash.isEmpty() ? sp.getString("last_launch", "") : crash;
         if (restart.length() > 170) restart = restart.substring(0, 170);
         if (restart.isEmpty()) restart = L4("none", "\u043d\u0435\u0442", "nessuna", "\u0644\u0627 \u064a\u0648\u062c\u062f");
-        c.addView(tv(L4("Last restart: ", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u043a: ", "Ultimo riavvio: ", "\u0622\u062e\u0631 \u0625\u0639\u0627\u062f\u0629 \u062a\u0634\u063a\u064a\u0644: ") + restart, 11, MUTED, false), lp(2));
+        c.addView(tv(L4("Last restart: ", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u043f\u0435\u0440\u0435\u0437\u0430\u043f\u0443\u0441\u043a: ", "Ultimo riavvio: ", "\u0622\u062e\u0631 \u0625\u0639\u0627\u062f\u0629 \u062a\u0634\u063a\u064a\u0644: ") + restart, 12, MUTED, false), lp(2));
         if (!perm) c.addView(tv(L4("Permission is off.", "\u0420\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u043e.", "Permesso disattivato.", "\u0627\u0644\u0625\u0630\u0646 \u0645\u0642\u0641\u0648\u0644."), 12, MUTED, false), lp(2));
         else if (!sysOn) c.addView(tv(L4("Blocked in phone settings.", "\u0417\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430\u0445.", "Bloccate nelle impostazioni.", "\u0645\u062d\u0638\u0648\u0631\u0629 \u0645\u0646 \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u0647\u0627\u062a\u0641."), 12, MUTED, false), lp(2));
         else if (!chanOn) c.addView(tv(L4("Booking channel is off.", "\u041a\u0430\u043d\u0430\u043b \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0439 \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d.", "Canale prenotazioni disattivato.", "\u0642\u0646\u0627\u0629 \u0627\u0644\u062d\u062c\u0648\u0632\u0627\u062a \u0645\u0642\u0641\u0648\u0644\u0629."), 12, MUTED, false), lp(2));
@@ -374,8 +374,8 @@ abstract class TouristScreens extends AuthScreens {
             Store.Trip t = store.trip(r.tripId);
             LinearLayout c = (LinearLayout) card(14);
             // Part 1: who and how many stars.
-            c.addView(tv(r.name, 14, INK, true));
-            c.addView(tv(stars(r.rating), 16, GOLDTX, true), lp(2));
+            c.addView(tv(r.name, 15, INK, true));
+            c.addView(tv(stars(r.rating), 15, GOLDTX, true), lp(2));
             hairline(c);
             // Part 2: which trip.
             c.addView(tv(t == null ? "" : t.title(li), 12, TEAL, true), lp(6));
@@ -387,7 +387,7 @@ abstract class TouristScreens extends AuthScreens {
             // Part 4: state and the hide/show action.
             LinearLayout bot = new LinearLayout(this);
             bot.setGravity(Gravity.CENTER_VERTICAL);
-            bot.addView(tv(r.hidden ? "[" + T("hidden_tag") + "]" : "", 11, MUTED, false),
+            bot.addView(tv(r.hidden ? "[" + T("hidden_tag") + "]" : "", 12, MUTED, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView rp = tv(r.reply == null || r.reply.isEmpty() ? T("reply_btn") : T("reply_edit"), 12, TEAL, true);
             rp.setPadding(dp(8), dp(4), dp(8), dp(4));
@@ -414,9 +414,9 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(T("move_title"), 18, NAVY, true));
+        f.addView(tv(T("move_title"), 20, NAVY, true));
         f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 12, MUTED, false), lp(4));
-        f.addView(tv(T("move_note"), 11, MUTED, false), lp(4));
+        f.addView(tv(T("move_note"), 12, MUTED, false), lp(4));
         final Dialog dlg = sheet(f);
         List<Store.Departure> ds = store.departures(k.tripId);
         int shown = 0;
@@ -426,7 +426,7 @@ abstract class TouristScreens extends AuthScreens {
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(dp(14), dp(12), dp(14), dp(12));
             row.setBackground(round(0xFFF7F2E8, 14));
-            row.addView(tv(Dates.fmt(d.start, LN[li]), 14, INK, true),
+            row.addView(tv(Dates.fmt(d.start, LN[li]), 15, INK, true),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(tv(d.seatsLeft + " " + T("seats_left"), 12, TEAL, true));
             row.setOnClickListener(new View.OnClickListener() {
@@ -463,12 +463,12 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(18), dp(18), dp(18), dp(4));
-        TextView head = tv(T("pick_date"), 18, NAVY, true);
+        TextView head = tv(T("pick_date"), 20, NAVY, true);
         box.addView(head, lp(2));
         LinearLayout mh = new LinearLayout(this);
         mh.setGravity(Gravity.CENTER_VERTICAL);
-        TextView prev = tv(rtl() ? "\u203A" : "\u2039", 22, TEAL, true);
-        TextView next = tv(rtl() ? "\u2039" : "\u203A", 22, TEAL, true);
+        TextView prev = tv(rtl() ? "\u203A" : "\u2039", 24, TEAL, true);
+        TextView next = tv(rtl() ? "\u2039" : "\u203A", 24, TEAL, true);
         pMonthLbl = tv("", 15, NAVY, true);
         pMonthLbl.setGravity(Gravity.CENTER);
         mh.addView(prev, new LinearLayout.LayoutParams(dp(48), dp(48)));
@@ -523,7 +523,7 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout head = newRow();
         for (int i = 0; i < 7; i++) {
             String wn = wdn[w.get(java.util.Calendar.DAY_OF_WEEK) - 1];
-            TextView d = tv(wn, 10, MUTED, true);
+            TextView d = tv(wn, 12, MUTED, true);
             d.setGravity(Gravity.CENTER);
             head.addView(d, cellLp());
             w.add(java.util.Calendar.DAY_OF_MONTH, 1);
@@ -648,7 +648,7 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(4), dp(10), dp(4), dp(6));
-        body.addView(tv(t.title(li), 21, INK, true));
+        body.addView(tv(t.title(li), 20, INK, true));
         LinearLayout meta = new LinearLayout(this);
         meta.setGravity(Gravity.CENTER_VERTICAL);
         String rt = store.reviewCount(t.id) > 0
@@ -674,7 +674,7 @@ abstract class TouristScreens extends AuthScreens {
                     break;
                 }
         if (present.isEmpty()) return;
-        b.addView(tv(T("home_explore"), 16, NAVY, true), lp(10));
+        b.addView(tv(T("home_explore"), 15, NAVY, true), lp(10));
         java.util.List<String> chips = new java.util.ArrayList<String>();
         chips.add("");
         chips.addAll(present);
@@ -692,7 +692,7 @@ abstract class TouristScreens extends AuthScreens {
             ic.setImageResource(catIcon(cat));
             ic.setPadding(dp(15), dp(15), dp(15), dp(15));
             col.addView(ic, new LinearLayout.LayoutParams(dp(56), dp(56)));
-            TextView lb = tv(cat.isEmpty() ? T("all") : T(Store.catKey(cat)), 11, INK, false);
+            TextView lb = tv(cat.isEmpty() ? T("all") : T(Store.catKey(cat)), 12, INK, false);
             lb.setGravity(Gravity.CENTER);
             lb.setMaxLines(2);
             LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(dp(74), ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -737,7 +737,7 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout txt = new LinearLayout(this);
         txt.setOrientation(LinearLayout.VERTICAL);
         txt.setPadding(dp(16), 0, dp(16), 0);
-        TextView hi = tv(T("home_welcome"), 14, MUTED, false);
+        TextView hi = tv(T("home_welcome"), 15, MUTED, false);
         TextView nmBig = tv(first, 24, NAVY, true);
         nmBig.setSingleLine(true);
         nmBig.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -810,7 +810,7 @@ abstract class TouristScreens extends AuthScreens {
                 if (homeListBox != null) fillHome(homeListBox);
             }
         });
-        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(48), 1f);
         ql.leftMargin = dp(10); ql.rightMargin = dp(10);
         View qf = searchField(q, qHint, 0, 0);
         if (rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
@@ -843,7 +843,7 @@ abstract class TouristScreens extends AuthScreens {
         wrap.addView(fb, new android.widget.FrameLayout.LayoutParams(dp(48), dp(48)));
         int n = activeFilterCount();
         if (n > 0) {
-            TextView badge = tv(String.valueOf(n), 11, NAVY, true);
+            TextView badge = tv(String.valueOf(n), 12, NAVY, true);
             badge.setGravity(Gravity.CENTER);
             badge.setBackground(round(0xFFC8A24A, 9));
             // Fully inside the button's bounds: a translation draws outside the parent and the next
@@ -864,7 +864,7 @@ abstract class TouristScreens extends AuthScreens {
         EditText e = new EditText(this);
         e.setHint(T("search_trips"));
         e.setText(exploreQuery);
-        e.setTextSize(14);
+        e.setTextSize(15);
         e.setSingleLine(true);
         e.setTextColor(INK);
         e.setHintTextColor(0xFF8A94A0);
@@ -928,7 +928,7 @@ abstract class TouristScreens extends AuthScreens {
                 String from = String.valueOf(m.get("from"));
                 String text = String.valueOf(m.get("text"));
                 boolean mine = "admin".equals(from) == adminUi();
-                TextView line = tv(text, 14, mine ? 0xFFFFFFFF : INK, false);
+                TextView line = tv(text, 15, mine ? 0xFFFFFFFF : INK, false);
                 line.setPadding(dp(12), dp(9), dp(12), dp(9));
                 line.setBackground(round(mine ? TEAL : 0xFFF3ECDC, 14));
                 LinearLayout row = new LinearLayout(this);
@@ -939,14 +939,14 @@ abstract class TouristScreens extends AuthScreens {
                 Object tsRaw = m.get("ts");
                 long sentAt = tsRaw instanceof Number ? ((Number) tsRaw).longValue() : 0L;
                 if (sentAt > 0) {
-                    TextView when = tv(msgClock(sentAt), 10, MUTED, false);
+                    TextView when = tv(msgClock(sentAt), 12, MUTED, false);
                     when.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
                     card.addView(when);
                 }
                 // The admin can take a message out of a thread; the tourist only ever writes.
                 if (adminUi() && m.get("_id") != null) {
                     final String mid = String.valueOf(m.get("_id"));
-                    TextView del = tv(T("delete"), 10, GOLDTX, true);
+                    TextView del = tv(T("delete"), 12, GOLDTX, true);
                     del.setGravity(mine ? (rtl() ? Gravity.LEFT : Gravity.RIGHT) : (rtl() ? Gravity.RIGHT : Gravity.LEFT));
                     del.setPadding(0, dp(2), 0, dp(6));
                     del.setOnClickListener(new View.OnClickListener() {

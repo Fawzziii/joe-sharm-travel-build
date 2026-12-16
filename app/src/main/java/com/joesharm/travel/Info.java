@@ -23,7 +23,7 @@ final class Info {
             c.setBackground(m.round(0xFFFFFFFF, 20));
             c.setElevation(m.dp(2));
             String[] parts = blocks[i].split("\n", 2);
-            TextView h = m.tv(parts[0], 14, MainActivity.INK, true);
+            TextView h = m.tv(parts[0], 15, MainActivity.INK, true);
             c.addView(h);
             if (parts.length > 1) {
                 TextView t = m.tv(parts[1], 13, MainActivity.MUTED, false);
