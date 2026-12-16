@@ -34,7 +34,7 @@ jobs:
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
-          git commit -m '1.57: every row lays itself out in the reader's direction, and Arabic times and codes are one LTR block; version 1.57 (59)'
+          git commit -m '1.57: rows lay themselves out in the reading direction, and Arabic times and codes stay one LTR block; version 1.57 (59)'s direction, and Arabic times and codes are one LTR block; version 1.57 (59)'
           git push origin HEAD:qa-1.20
       - name: Build and verify the signed APK
         env:
@@ -72,9 +72,9 @@ jobs:
           Joe Sharm Travel 1.57 (59)
 
           What changed in 1.57:
-          - Rows lay themselves out in the reader's direction explicitly, so the trip name, the passenger name, the role name and the counter sit on the correct side in Arabic instead of coming out left to right.
+          - Rows lay themselves out in the reading direction explicitly, so the trip name, the passenger name, the role name and the counter sit on the correct side in Arabic instead of coming out left to right.
           - The scan log names the person before the time in every language.
-          - Times read in the reader's own language: 3:31 PM in English, 3:31 م in Arabic, instead of an English PM inside an Arabic screen.
+          - Times read in the reading language: 3:31 PM in English, 3:31 م in Arabic, instead of an English PM inside an Arabic screen.
           - A booking code or a phone number is one left-to-right block, so the + stays on the left of the number and the code is never reordered.
           Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
           Source commit: $COMMIT
