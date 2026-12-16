@@ -1,0 +1,85 @@
+Performing Streamed Install
+Success
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+##### STAGE 0: version check #####
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.58
+ VERSIONCODE OK 60
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### EN margins: Profile (read only) #####
+ == P0-profile-en
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 13 | Active bookings | 7 | Cancelled | 6 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+saved xml P0-profile-en
+shot P0-profile-en
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 13 | Active bookings | 7 | Cancelled | 6 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Home | Manage | Bookings
+ NODES: Profile@[540,263] | J@[157,520] | Joe Sharm Admin@[339,445] | zezofawzi1+zzadmin@​gmail.com@[339,525] | Admin@[339,605] | Language@[540,788] | EN@[186,909] | RU@[422,909] | IT@[658,909] | AR@[894,909] | Statistics@[540,1124] | Total bookings@[201,1234] | 13@[657,1234] | Active bookings@[210,1322] | 7@[666,1322] | Cancelled@[161,1410] | 6@[617,1410] | Expected revenue@[225,1498] | 396 USD@[681,1498] | Collected cash@[198,1586] | 121 USD@[654,1586] | Trips@[123,1674] | 8@[579,1674] | Every account that signed in, with i@[540,1855] | Users@[584,2009] | ›@[988,2009] | Who changed what, newest first. Only@[540,2131] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ == P0b-profile-en-2
+ ON SCREEN: Statistics | Total bookings | 13 | Active bookings | 7 | Cancelled | 6 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | Home | Manage | Bookings | Profile
+saved xml P0b-profile-en-2
+shot P0b-profile-en-2
+ NODES: Statistics@[540,257] | Total bookings@[201,367] | 13@[657,367] | Active bookings@[210,455] | 7@[666,455] | Cancelled@[161,543] | 6@[617,543] | Expected revenue@[225,631] | 396 USD@[681,631] | Collected cash@[198,719] | 121 USD@[654,719] | Trips@[123,807] | 8@[579,807] | Every account that signed in, with i@[540,988] | Users@[584,1142] | ›@[988,1142] | Who changed what, newest first. Only@[540,1308] | Activity log@[584,1440] | ›@[988,1440] | Guides and drivers@[540,1629] | Who works with you: name, number, an@[540,1734] | Guides and drivers@[540,1890] | Broadcast message@[540,2100] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### READ-ONLY: Super Safari payment history #####
+ tap field 'search' at [540 424]
+ typed 'search' OK
+ == P1-search
+ ON SCREEN: All bookings | Abdeelatif Fawzi | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari | Booked | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Booked on: 16 Dec 2026 · 8:51 AM | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Collected by Fawzi Abdallatif  ·  7:58 PM | Payment history:  +66 USD | Cancel booking | Home | Manage | Bookings | Profile
+saved xml P1-search
+shot P1-search
+ TXT: All bookings | Abdeelatif Fawzi | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari | Booked | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Booked on: 16 Dec 2026 · 8:51 AM | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Collected by Fawzi Abdallatif  ·  7:58 PM | Payment history:  +66 USD | Cancel booking | Home | Manage | Bookings | Profile
+ TAP 'Super Safari' at [450 1007]
+ == P2-detail-top
+ ON SCREEN: Super Safari | HE9MYX | Booked | Paid | Trip | Date and time | Wed, 16 Dec · 2:30 PM | Number of seats | 1 | Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Booking total | 66 USD | Paid so far | Remaining | 0 USD
+saved xml P2-detail-top
+shot P2-detail-top
+ TXT: Super Safari | HE9MYX | Booked | Paid | Trip | Date and time | Wed, 16 Dec · 2:30 PM | Number of seats | 1 | Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Booking total | 66 USD | Paid so far | Remaining | 0 USD
+ NODES: Super Safari@[540,230] | HE9MYX@[138,356] | Booked@[323,356] | Paid@[477,356] | Trip@[540,491] | Date and time@[208,630] | Wed, 16 Dec · 2:30 PM@[653,630] | Number of seats@[228,780] | 1@[673,780] | Pickup point@[194,930] | hi@[639,930] | Tourist@[540,1111] | Name@[143,1250] | Abdeelatif Fawzi@[588,1250] | Booked on@[181,1400] | 16 Dec 2026 · 8:51 AM@[626,1400] | Payment@[540,1581] | Payment status@[218,1720] | Paid@[663,1720] | Booking total@[202,1870] | 66 USD@[647,1870] | Paid so far@[180,2020] | 66 USD@[625,2020] | Remaining@[181,2170] | 0 USD@[626,2170]
+ == P3-detail-mid
+ ON SCREEN: Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+saved xml P3-detail-mid
+shot P3-detail-mid
+ TXT: Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+ == P4-detail-payment
+ ON SCREEN: Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+saved xml P4-detail-payment
+shot P4-detail-payment
+ TXT: Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Tourist@[540,201] | Name@[143,340] | Abdeelatif Fawzi@[588,340] | Booked on@[181,490] | 16 Dec 2026 · 8:51 AM@[626,490] | Payment@[540,671] | Payment status@[218,810] | Paid@[663,810] | Booking total@[202,960] | 66 USD@[647,960] | Paid so far@[180,1110] | 66 USD@[625,1110] | Remaining@[181,1260] | 0 USD@[626,1260] | Payment history@[540,1495] | 16 Dec · 7:58 PM  ·  Fawzi Abdallati@[373,1634] | + 66 USD@[818,1634] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ == P5-detail-payment-2
+ ON SCREEN: Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+saved xml P5-detail-payment-2
+shot P5-detail-payment-2
+ TXT: Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Payment status | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 7:58 PM  ·  Fawzi Abdallatif | + 66 USD | Move to another date | Edit pickup point | Cancel booking | Close
+ NO WRITES DONE - read only
+no crash
+--- read-only payment history done ---
+total 9456
+-rw-r--r-- 1 runner runner  161864 Dec 16 20:22 P0-profile-en.png
+-rw-r--r-- 1 runner runner   22369 Dec 16 20:22 P0-profile-en.xml
+-rw-r--r-- 1 runner runner  191247 Dec 16 20:22 P0b-profile-en-2.png
+-rw-r--r-- 1 runner runner   21418 Dec 16 20:22 P0b-profile-en-2.xml
+-rw-r--r-- 1 runner runner  176440 Dec 16 20:23 P1-search.png
+-rw-r--r-- 1 runner runner   20425 Dec 16 20:23 P1-search.xml
+-rw-r--r-- 1 runner runner  130265 Dec 16 20:23 P2-detail-top.png
+-rw-r--r-- 1 runner runner   17517 Dec 16 20:23 P2-detail-top.xml
+-rw-r--r-- 1 runner runner  137468 Dec 16 20:24 P3-detail-mid.png
+-rw-r--r-- 1 runner runner   15903 Dec 16 20:24 P3-detail-mid.xml
+-rw-r--r-- 1 runner runner  136931 Dec 16 20:24 P4-detail-payment.png
+-rw-r--r-- 1 runner runner   14561 Dec 16 20:24 P4-detail-payment.xml
+-rw-r--r-- 1 runner runner  136931 Dec 16 20:24 P5-detail-payment-2.png
+-rw-r--r-- 1 runner runner   14561 Dec 16 20:24 P5-detail-payment-2.xml
+-rw-r--r-- 1 runner runner 8456741 Dec 16 20:24 lc.txt
