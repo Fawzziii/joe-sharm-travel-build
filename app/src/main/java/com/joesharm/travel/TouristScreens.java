@@ -458,28 +458,82 @@ abstract class TouristScreens extends AuthScreens {
     void moveDialog(final Store.Booking k) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), dp(16));
-        f.addView(tv(T("move_title"), 20, NAVY, true));
-        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 13, MUTED, false), lp(4));
-        f.addView(tv(T("move_note"), 13, MUTED, false), lp(4));
+        f.setPadding(dp(20), dp(8), dp(20), dp(16));
+        // MV02: a grabber and an X, so the sheet always has a visible way out.
+        View grab = new View(this);
+        grab.setBackground(round(0xFFEDE6D6, 2));
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(dp(40), dp(4));
+        gp.topMargin = dp(6);
+        LinearLayout grabRow = new LinearLayout(this);
+        grabRow.setGravity(Gravity.CENTER_HORIZONTAL);
+        grabRow.addView(grab, gp);
+        f.addView(grabRow);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(tv(T("move_title"), 20, NAVY, true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView x = tv("\u00d7", 24, NAVY, true);
+        x.setGravity(Gravity.CENTER);
+        x.setMinWidth(dp(44));
+        x.setMinHeight(dp(44));
+        head.addView(x);
+        if (rtl()) mirrorRow(head);
+        f.addView(head, lp(6));
+        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 13, MUTED, false), lp(2));
         final Dialog dlg = sheet(f);
+        x.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
         List<Store.Departure> ds = store.departures(k.tripId);
         int shown = 0;
         long now = System.currentTimeMillis();
         LinearLayout card = cardPlain(0, 4);
+        final java.util.List<Store.Departure> picks = new java.util.ArrayList<Store.Departure>();
+        final TextView[] rings = new TextView[64];
+        final String[] chosen = {""};
+        final Button go = btn(T("move_confirm"), CORAL);
+        final Runnable paint = new Runnable() {
+            public void run() {
+                for (int i = 0; i < picks.size(); i++) {
+                    boolean on = picks.get(i).start.equals(chosen[0]);
+                    GradientDrawable g = new GradientDrawable();
+                    g.setShape(GradientDrawable.OVAL);
+                    g.setColor(on ? NAVY : Color.TRANSPARENT);
+                    g.setStroke(dp(2), on ? NAVY : 0xFFEDE6D6);
+                    rings[i].setBackground(g);
+                    rings[i].setText(on ? "\u2713" : "");
+                    rings[i].setTextColor(Color.WHITE);
+                }
+                // MV01: nothing moves until a date is chosen and the button is pressed.
+                boolean ready = !chosen[0].isEmpty();
+                go.setEnabled(ready);
+                go.setAlpha(1f);
+                if (ready) {
+                    go.setBackgroundColor(CORAL);
+                    go.setTextColor(NAVY);
+                } else {
+                    GradientDrawable off = new GradientDrawable();
+                    off.setColor(0xFFEDE6D6);
+                    off.setCornerRadius(dp(18));
+                    go.setBackground(off);
+                    go.setTextColor(0xFF9AA0A6);
+                }
+            }
+        };
         for (final Store.Departure d : ds) {
             if (d.start.equals(k.date) || d.seatsLeft < k.seats) continue;
             // A departure that already left is not a place to move a booking to.
             java.util.Date when = Dates.parse(d.start);
             if (when == null || when.getTime() <= now) continue;
+            if (shown >= 60) break;
             if (shown > 0) card.addView(moveDivider());
-            // DS-9: 56dp rows with a hairline between them, never a tinted row on a white sheet.
+            final int idx = picks.size();
+            picks.add(d);
             LinearLayout row = plainRow();
             TextView mvDate = tv(Dates.fmt(d.start, LN[li]), 15, INK, true);
             mvDate.setMaxLines(1);
             mvDate.setEllipsize(android.text.TextUtils.TruncateAt.END);
             row.addView(mvDate, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            // The seat count keeps its own column, so it never touches the date.
             LinearLayout.LayoutParams msp = new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT);
             msp.leftMargin = dp(12);
             msp.rightMargin = dp(12);
@@ -487,24 +541,38 @@ abstract class TouristScreens extends AuthScreens {
             mvLeft.setGravity(Gravity.END);
             mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
             row.addView(mvLeft, msp);
+            TextView ring = tv("", 13, Color.WHITE, true);
+            ring.setGravity(Gravity.CENTER);
+            ring.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+            rings[idx] = ring;
+            row.addView(ring);
             row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (busy) return;
-                    if (store.cloud == null) { dlg.dismiss(); return; }
-                    busy = true;
-                    store.cloud.moveBooking(k, d.start, new CloudStore.Done<Void>() {
-                        public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("move_ok")); render(); }
-                        public void fail(Exception e) { busy = false; showError(e); }
-                    });
-                }
+                public void onClick(View v) { chosen[0] = d.start; paint.run(); }
             });
             if (rtl()) { mvLeft.setGravity(Gravity.START); mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
             card.addView(row);
             shown++;
         }
-        if (shown == 0) f.addView(tv(T("move_none"), 13, MUTED, false), lp(14));
-        else f.addView(card, lp(16));
-        // DS-4.1: moving a booking is the one filled action; closing is a plain word under it.
+        if (shown == 0) {
+            f.addView(tv(T("move_none"), 13, MUTED, false), lp(14));
+        } else {
+            f.addView(card, lp(14));
+            // MV04: the sheet used to promise a notification. No push is queued by a move, so the
+            // line says only what the app does: the seats move with the booking.
+            f.addView(tv(T("move_note_short"), 13, MUTED, false), lp(10));
+            go.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (busy || chosen[0].isEmpty()) return;
+                    if (store.cloud == null) { dlg.dismiss(); return; }
+                    busy = true;
+                    store.cloud.moveBooking(k, chosen[0], new CloudStore.Done<Void>() {
+                        public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("move_ok")); render(); }
+                        public void fail(Exception e) { busy = false; showError(e); }
+                    });
+                }
+            });
+            f.addView(go, btnLp(12, 54));
+        }
         TextView close = tv(T("close"), 15, NAVY, true);
         close.setGravity(Gravity.CENTER);
         close.setPadding(0, dp(14), 0, dp(6));
@@ -514,6 +582,7 @@ abstract class TouristScreens extends AuthScreens {
         });
         f.addView(close, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        paint.run();
         dlg.show();
     }
 

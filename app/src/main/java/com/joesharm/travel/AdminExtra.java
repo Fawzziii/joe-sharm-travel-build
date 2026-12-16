@@ -931,23 +931,45 @@ class AdminExtra {
                 fill.requestLayout();
             } });
             c.addView(track, m.lp(8));
+            // Which boat: the departure's own time. Without it the gate has no time to work to.
+            String startIso = rows.get(0).date == null ? "" : rows.get(0).date;
+            String clock = startIso.length() >= 16 ? Dates.time(startIso.substring(11, 16), m.LN[m.li]) : "";
+            if (!clock.isEmpty()) {
+                c.addView(m.tv(clock + "  \u00b7  " + m.peopleCount(people), 13, 0xFF4A5560, false), m.lp(6));
+            }
+            boolean firstRow = true;
             for (final Store.Booking k : rows) {
+                if (!firstRow) {
+                    View hr = new View(m);
+                    hr.setBackgroundColor(0xFFEDE6D6);
+                    c.addView(hr, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+                }
+                firstRow = false;
+                // Two lines: the name with its state beside it, then who and when underneath.
                 LinearLayout row = new LinearLayout(m);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(m.dp(44));
-                LinearLayout col = new LinearLayout(m);
-                col.setOrientation(LinearLayout.VERTICAL);
-                col.addView(m.tv(m.friendlyName(k.name), 15, MainActivity.INK, false));
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setMinimumHeight(m.dp(56));
+                row.setPadding(0, m.dp(8), 0, m.dp(8));
+                LinearLayout top = new LinearLayout(m);
+                top.setGravity(Gravity.CENTER_VERTICAL);
+                TextView who = m.tv(m.friendlyName(k.name), 17, MainActivity.INK, true);
+                who.setMaxLines(1);
+                who.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                top.addView(who, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                TextView mark = k.usedAt > 0
+                        ? m.tv(m.T("checked_in"), 13, 0xFF157347, true)
+                        : m.tv(m.T("not_checked_in"), 13, 0xFF8A6A1F, false);
+                LinearLayout.LayoutParams mkp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                mkp.leftMargin = m.dp(10);
+                mkp.rightMargin = m.dp(10);
+                top.addView(mark, mkp);
+                if (m.rtl()) m.mirrorRow(top);
+                row.addView(top);
                 String meta = m.peopleCount(k.seats)
                         + (k.usedAt > 0 ? "  \u00b7  " + new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH)
                             .format(new java.util.Date(k.usedAt)) : "");
-                col.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
-                row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                TextView mark = k.usedAt > 0
-                        ? m.tv(m.T("checked_in"), 12, 0xFF157347, true)
-                        : m.tv(m.T("not_checked_in"), 12, 0xFF8A6A1F, false);
-                row.addView(mark);
-                if (m.rtl()) m.mirrorRow(row);
+                row.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { m.bookingDetailSheet(k); }
                 });
@@ -1008,7 +1030,7 @@ class AdminExtra {
 
 
     private static com.google.firebase.firestore.ListenerRegistration scanWatch = null;
-    private static String scanLogRange = "all";
+    private static String scanLogRange = "today";
 
     static void stopScanWatch() {
         if (scanWatch != null) { scanWatch.remove(); scanWatch = null; }
@@ -1153,8 +1175,24 @@ class AdminExtra {
         lastUsers = users;
         list.removeAllViews();
         // The search sits on the sheet, not on this list: it filters what is drawn below it.
+        // RO01: the same field, with the magnifier the bookings search already has.
+        LinearLayout searchBox = new LinearLayout(m);
+        searchBox.setGravity(Gravity.CENTER_VERTICAL);
+        android.graphics.drawable.GradientDrawable sbg = m.round(0xFFFFFFFF, 14);
+        sbg.setStroke(m.dp(1), 0xFFEDE6D6);
+        searchBox.setBackground(sbg);
+        searchBox.setMinimumHeight(m.dp(56));
+        searchBox.setPadding(m.dp(16), 0, m.dp(16), 0);
+        searchBox.addView(m.vicon(R.drawable.ic_search, 0xFF4A5560, 20));
         EditText search = m.field(m.T("search_people"), false);
-        list.addView(search, m.lp(8));
+        search.setBackground(null);
+        search.setPadding(0, m.dp(14), 0, m.dp(14));
+        LinearLayout.LayoutParams sfp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        sfp.leftMargin = m.dp(12);
+        sfp.rightMargin = m.dp(12);
+        searchBox.addView(search, sfp);
+        if (m.rtl()) m.mirrorRow(searchBox);
+        list.addView(searchBox, m.lp(8));
         final LinearLayout body = new LinearLayout(m);
         body.setOrientation(LinearLayout.VERTICAL);
         list.addView(body);

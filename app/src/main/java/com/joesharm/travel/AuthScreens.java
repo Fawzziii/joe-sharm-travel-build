@@ -840,14 +840,37 @@ abstract class AuthScreens extends UiHelpers {
         c.addView(bn, lp(6));
         for (String r : Store.CONTACT_ROLES) {
             c.addView(contactLabel(T("contact_" + r)), lp(14));
-            EditText e = field("+20 100 000 0000", false);
+            final EditText e = field("+20 100 000 0000", false);
             e.setText(cur.get(r));
             e.setInputType(InputType.TYPE_CLASS_PHONE);
             e.setTextDirection(View.TEXT_DIRECTION_LTR);
             fs.put(r, e);
             c.addView(e, lp(6));
+            // ST01: the number reads the way the app shows numbers everywhere, and a number the
+            // app cannot store says so under the field instead of failing at Save.
+            final TextView err = tv(T("bad_phone_short"), 13, 0xFFC0392B, false);
+            err.setVisibility(View.GONE);
+            c.addView(err, lp(4));
+            e.addTextChangedListener(new android.text.TextWatcher() {
+                boolean rewriting = false;
+                public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                public void afterTextChanged(android.text.Editable a) {
+                    if (rewriting) return;
+                    String raw = a.toString();
+                    String clean = Store.cleanPhone(raw);
+                    err.setVisibility(!raw.trim().isEmpty() && clean.isEmpty() ? View.VISIBLE : View.GONE);
+                    String pretty = clean.isEmpty() ? raw : fmtPhone(clean);
+                    if (!pretty.equals(raw)) {
+                        rewriting = true;
+                        e.setText(pretty);
+                        e.setSelection(pretty.length());
+                        rewriting = false;
+                    }
+                }
+            });
         }
-        Button save = btn(T("contacts_save"), TEAL);
+        Button save = btn(T("contacts_save"), CORAL);
         save.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (busy) return;
@@ -922,8 +945,14 @@ abstract class AuthScreens extends UiHelpers {
         mp.topMargin = dp(10);
         mp.bottomMargin = dp(8);
         f.addView(mini, mp);
+        // The line states what the policy says, not what the desk hopes: money back inside the
+        // free-cancellation window, nothing back outside it.
+        Store.Trip pol = store.trip(k.tripId);
+        boolean freeCancelTrip = pol != null && ("," + pol.am + ",").contains(",cancel,");
+        boolean refundable = freeCancelTrip && Store.cancelAllowed(k);
         String moneyLine = paidBooking
-                ? String.format(java.util.Locale.US, T("cancel_money_paid"), amountWithCode(paidShown, "USD"))
+                ? String.format(java.util.Locale.US, T(refundable ? "cancel_money_paid" : "cancel_money_no_refund"),
+                        amountWithCode(paidShown, "USD"))
                 : T("no_payment_recorded");
         f.addView(tv(moneyLine, 13, 0xFF4A5560, false), lp(4));
         final Dialog dlg = cardDialog(f, 312);
@@ -962,38 +991,82 @@ abstract class AuthScreens extends UiHelpers {
     void cancelReasonSheet(final Store.Booking k) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), dp(10));
+        f.setPadding(dp(20), dp(20), dp(20), dp(12));
         f.addView(tv(T("cancel_reason_q"), 20, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 13, MUTED, false), lp(4));
         final Dialog dlg = sheet(f);
         final String[] keys = {"reason_customer", "reason_weather", "reason_breakdown", "reason_illness", "reason_other"};
-        for (final String key : keys) {
+        final int[] chosen = {-1};
+        final TextView[] rings = new TextView[keys.length];
+        final TextView hint = tv(T("pick_reason"), 13, MUTED, false);
+        // CX03: cancelling is not a positive action, so it is a red link, never a gold button.
+        final TextView confirm = tv(T("confirm_cancellation"), 15, 0xFF9AA0A6, true);
+        confirm.setGravity(Gravity.CENTER);
+        confirm.setPadding(dp(8), dp(14), dp(8), dp(8));
+        confirm.setMinHeight(dp(44));
+        final Runnable paint = new Runnable() {
+            public void run() {
+                for (int i = 0; i < keys.length; i++) {
+                    boolean on = chosen[0] == i;
+                    GradientDrawable g = new GradientDrawable();
+                    g.setShape(GradientDrawable.OVAL);
+                    g.setColor(on ? NAVY : Color.TRANSPARENT);
+                    g.setStroke(dp(2), on ? NAVY : 0xFFEDE6D6);
+                    rings[i].setBackground(g);
+                    rings[i].setText(on ? "\u2713" : "");
+                    rings[i].setTextColor(Color.WHITE);
+                }
+                hint.setVisibility(chosen[0] < 0 ? View.VISIBLE : View.GONE);
+                boolean ready = chosen[0] >= 0;
+                confirm.setTextColor(ready ? 0xFFC0392B : 0xFF9AA0A6);
+                confirm.setPaintFlags(ready
+                        ? (confirm.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG)
+                        : (confirm.getPaintFlags() & ~android.graphics.Paint.UNDERLINE_TEXT_FLAG));
+            }
+        };
+        for (int i = 0; i < keys.length; i++) {
+            final int idx = i;
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(52));
-            row.addView(tv(T(key), 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tv(rtl() ? "\u2039" : "\u203a", 20, 0xFF4A5560, false));
+            row.addView(tv(T(keys[i]), 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView ring = tv("", 13, Color.WHITE, true);
+            ring.setGravity(Gravity.CENTER);
+            ring.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+            rings[i] = ring;
+            row.addView(ring);
             if (rtl()) mirrorRow(row);
             row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    dlg.dismiss();
-                    if (busy) return;
-                    busy = true;
-                    store.adminCancel(k.id, T(key), new CloudStore.Done<Void>() {
-                        public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
-                        public void fail(Exception e) { busy = false; showError(e); }
-                    });
-                }
+                public void onClick(View v) { chosen[0] = idx; paint.run(); }
             });
             f.addView(row);
         }
-        TextView back = textLink(T("cancel"));
+        f.addView(hint, lp(8));
+        confirm.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (chosen[0] < 0) return;
+                if (busy) return;
+                dlg.dismiss();
+                busy = true;
+                store.adminCancel(k.id, T(keys[chosen[0]]), new CloudStore.Done<Void>() {
+                    public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
+                    public void fail(Exception e) { busy = false; showError(e); }
+                });
+            }
+        });
+        f.addView(confirm, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // "Cancel" inside a cancel sheet reads as the action, not as going back. It says Back.
+        TextView back = tv(T("back"), 15, NAVY, true);
         back.setGravity(Gravity.CENTER);
         back.setPadding(0, dp(12), 0, dp(6));
+        back.setMinHeight(dp(44));
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { dlg.dismiss(); }
         });
-        f.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        f.addView(back, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        paint.run();
         dlg.show();
     }
 
