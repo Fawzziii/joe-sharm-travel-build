@@ -1,4 +1,4 @@
-name: "v1.44 full sweep"
+name: "v1.45 full sweep"
 on:
   push:
     branches: [vis-run1]
@@ -23,11 +23,11 @@ jobs:
         run: |
           set -eu
           mkdir -p /tmp/apk
-          curl -sfL -o /tmp/apk/v130.apk "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.44/JoeSharm-Travel-1.44.apk"
-          { echo "release v1.44"; stat -c '%n %s' /tmp/apk/v130.apk; sha256sum /tmp/apk/v130.apk; } | tee /tmp/src.txt
+          curl -sfL -o /tmp/apk/v130.apk "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.45/JoeSharm-Travel-1.45.apk"
+          { echo "release v1.45"; stat -c '%n %s' /tmp/apk/v130.apk; sha256sum /tmp/apk/v130.apk; } | tee /tmp/src.txt
           test "$(stat -c%s /tmp/apk/v130.apk)" = "6767320"
-          test "$(sha256sum /tmp/apk/v130.apk | cut -d' ' -f1)" = "3c911d46a37c6ea184d3f56b0a0f552e61edb8f5d306afe8dd7961a3d1ceab24"
-          echo "sha256 and size match the 1.44 release"
+          test "$(sha256sum /tmp/apk/v130.apk | cut -d' ' -f1)" = "c59aa3f4e30866c4d32f6d199dc1e684de82d5b9da7271d0bc1f1905f2d4d6f2"
+          echo "sha256 and size match the 1.45 release"
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -809,8 +809,8 @@ jobs:
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           adb shell wm size 2>&1 | tee -a "$LOG"; adb shell wm density 2>&1 | tee -a "$LOG"
           say " DEVICE: $(adb shell getprop ro.product.model | tr -d '\r') / Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
-          if adb shell dumpsys package "$PKG" | grep -q 'versionName=1.44'; then say " VERSION OK 1.44"; else say " VERSION MISMATCH not 1.44"; fi
-          if adb shell dumpsys package "$PKG" | grep -q 'versionCode=46'; then say " VERSIONCODE OK 46"; else say " VERSIONCODE MISMATCH not 46"; fi
+          if adb shell dumpsys package "$PKG" | grep -q 'versionName=1.45'; then say " VERSION OK 1.45"; else say " VERSION MISMATCH not 1.45"; fi
+          if adb shell dumpsys package "$PKG" | grep -q 'versionCode=47'; then say " VERSIONCODE OK 47"; else say " VERSIONCODE MISMATCH not 47"; fi
           H=$(adb shell wm size | tr -d '\r' | awk -F'[: x]+' '/Override|Physical/{print $NF}' | tail -1)
           say " SCREEN H=$H"
           NAVCUT=$(( ${H:-1920} - 260 ))
@@ -1192,6 +1192,22 @@ jobs:
           PY
           )
           if [ -n "$xy" ]; then say " booking card at [$xy]"; adb shell input touchscreen tap $xy; sleep 6; dump; snap "A17-card-tap-result"; screen_text; else say " MISS booking card"; fi
+          python3 - /tmp/u.xml <<'PY' 2>/dev/null | tee -a "$LOG"
+          import re, sys, html
+          x = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+          out = []
+          for m in re.finditer(r'<node[^>]*>', x):
+              t = m.group(0)
+              tx = re.search(r'text="([^"]*)"', t)
+              if not tx: continue
+              v = html.unescape(tx.group(1)).strip()
+              if not v: continue
+              b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', t)
+              if not b: continue
+              a, bb, c, d = map(int, b.groups())
+              if d > 2100: out.append(f"{v} @y{bb}-{d} x{a}-{c}")
+          print(" REBOOK_BOTTOMBAR:", " || ".join(out))
+          PY
           adb shell input keyevent 4; sleep 3; dump
           say "##### A18 cancel sheet (open only, never confirm) #####"
           if ! grep -q "Bookings" /tmp/u.xml; then tap_text_like "Bookings" "حجوزاتي"; sleep 5; dump; fi
@@ -1259,6 +1275,7 @@ jobs:
           print(" AR_DATECHIPS:", len(days), days[:20])
           print(" AR_SHOWALL:", [v for v in vals if 'التواريخ' in v][:3])
           print(" AR_TOTALROW:", [v for v in vals if 'الإجمالي' in v or 'إجمالي' in v][:5])
+          print(" AR_PRICES:", [v for v in vals if 'usd' in v.lower() or 'دولار' in v][:8])
           PY
           say " ---- AR english leak check ----"
           python3 - /tmp/u.xml <<'PY' 2>/dev/null | tee -a "$LOG"
