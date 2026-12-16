@@ -1,0 +1,82 @@
+Performing Streamed Install
+Success
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+##### STAGE 0: version check #####
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.58
+ VERSIONCODE OK 60
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == E0-home-en
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml E0-home-en
+shot E0-home-en
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+##### E1: Manifest EN (1.58) #####
+ TAP 'Manifest' at [533 1471]
+ == E1-manifest-en
+ ON SCREEN: ← | Manifest | Wed, 16 Dec | Super Safari | 0 of 1 checked in | 2:30 PM  ·  1 person | Abdeelatif Fawzi | Not checked in | 1 person | Thu, 17 Dec | Tiran Island boat trip | 0 of 4 checked in | 8:30 AM  ·  4 people | Test DesignReview | Home | Manage | Bookings | Profile
+saved xml E1-manifest-en
+shot E1-manifest-en
+ TXT: ← | Manifest | Wed, 16 Dec | Super Safari | 0 of 1 checked in | 2:30 PM  ·  1 person | Abdeelatif Fawzi | Not checked in | 1 person | Thu, 17 Dec | Tiran Island boat trip | 0 of 4 checked in | 8:30 AM  ·  4 people | Test DesignReview | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Manifest@[606,201] | Wed, 16 Dec@[540,359] | Super Safari@[400,510] | 0 of 1 checked in@[856,510] | 2:30 PM  ·  1 person@[540,636] | Abdeelatif Fawzi@[395,740] | Not checked in@[851,740] | 1 person@[540,828] | Thu, 17 Dec@[540,962] | Tiran Island boat trip@[400,1113] | 0 of 4 checked in@[856,1113] | 8:30 AM  ·  4 people@[540,1239] | Test DesignReview@[395,1343] | Not checked in@[851,1343] | 1 person@[540,1431] | Test DesignReview@[395,1559] | Not checked in@[851,1559] | 1 person@[540,1647] | Test DesignReview@[395,1775] | Not checked in@[851,1775] | 1 person@[540,1863] | Test DesignReview@[395,1991] | Not checked in@[851,1991] | 1 person@[540,2079] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ DESC: Back@[16,144,116x116]
+##### E2: Scan log EN (1.58) #####
+ TAP 'Scan log' at [533 1480]
+ == E2-scanlog-en
+ ON SCREEN: ← | Scan log | Today | This week | All | Wed, 16 Dec | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | by Joe Sharm Admin  ·  3:31 PM | Reset | by Joe Sharm Admin  ·  3:00 PM | by Joe Sharm Admin  ·  2:12 PM | Home | Manage | Bookings | Profile
+saved xml E2-scanlog-en
+shot E2-scanlog-en
+ TXT: ← | Scan log | Today | This week | All | Wed, 16 Dec | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | by Joe Sharm Admin  ·  3:31 PM | Reset | by Joe Sharm Admin  ·  3:00 PM | by Joe Sharm Admin  ·  2:12 PM | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Scan log@[606,201] | Today@[129,387] | This week@[354,387] | All@[549,387] | Wed, 16 Dec@[540,496] | Test DesignReview  ·  YAS2CR@[540,642] | Tiran Island boat trip  ·  1 person@[540,725] | by Joe Sharm Admin  ·  3:31 PM@[540,802] | Test DesignReview  ·  YAS2CR@[477,926] | Reset@[933,927] | Tiran Island boat trip  ·  1 person@[540,1012] | by Joe Sharm Admin  ·  3:00 PM@[540,1089] | Test DesignReview  ·  YAS2CR@[540,1211] | Tiran Island boat trip  ·  1 person@[540,1294] | by Joe Sharm Admin  ·  2:12 PM@[540,1371] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ DESC: Back@[16,144,116x116]
+##### E3: Roles EN (1.58) #####
+ TAP 'Roles' at [533 1652]
+ == E3-roles-en
+ ON SCREEN: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+saved xml E3-roles-en
+shot E3-roles-en
+ TXT: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Roles@[606,201] | Who is an admin and who is a tourist@[540,365] | Search name or email@[566,495] | Admins  3@[540,620] | Fawzi Abdallatif@[464,745] | zezofawzi1@gmail.com@[464,828] | Admin@[920,783] | Joe Fun@[464,908] | joefun102030@gmail.com@[464,991] | Admin@[920,946] | Joe Sharm Admin@[464,1071] | zezofawzi1+zzadmin@gmail.com@[464,1154] | Admin@[920,1109] | Tourists  8@[540,1252] | Abdeelatif Fawzi@[461,1377] | fawziqp@gmail.com@[461,1460] | Tourist@[917,1415] | Gemy@[461,1540] | gemy151515@gmail.com@[461,1623] | Tourist@[917,1578] | QA OneTwenty@[461,1703] | zezofawzi1+zz1201797259903@gmail.com@[461,1786] | Tourist@[917,1741] | Test DesignReview@[461,1866] | qa16dec.b@gmail.com@[461,1949] | Tourist@[917,1904] | Test DesignReview@[461,2029] | qa16dec.c@gmail.com@[461,2106] | Tourist@[917,2067] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### LOGCAT JSDIR #####
+12-16 18:55:12.156  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:56:20.177  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:56:57.909  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:56:57.921  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:56:58.598  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:56:58.846  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:57:51.655  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:57:51.667  3551  3551 I JSDIR   : manifest head dir=0 children=2
+12-16 18:57:51.667  3551  3551 I JSDIR   : manifest head dir=0 children=2
+12-16 18:58:08.294  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:58:19.940  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:58:36.441  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:58:48.016  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:59:02.646  3551  3551 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+no crash
+--- 1.58 EN regression done ---
+total 8560
+-rw-r--r-- 1 runner runner  340439 Dec 16 18:57 E0-home-en.png
+-rw-r--r-- 1 runner runner   22299 Dec 16 18:57 E0-home-en.xml
+-rw-r--r-- 1 runner runner  189185 Dec 16 18:58 E1-manifest-en.png
+-rw-r--r-- 1 runner runner   22355 Dec 16 18:58 E1-manifest-en.xml
+-rw-r--r-- 1 runner runner  161107 Dec 16 18:58 E2-scanlog-en.png
+-rw-r--r-- 1 runner runner   17059 Dec 16 18:58 E2-scanlog-en.xml
+-rw-r--r-- 1 runner runner  232726 Dec 16 18:59 E3-roles-en.png
+-rw-r--r-- 1 runner runner   27100 Dec 16 18:59 E3-roles-en.xml
+-rw-r--r-- 1 runner runner    1388 Dec 16 18:59 jstdir-en.log
+-rw-r--r-- 1 runner runner 7726421 Dec 16 18:59 lc.txt
