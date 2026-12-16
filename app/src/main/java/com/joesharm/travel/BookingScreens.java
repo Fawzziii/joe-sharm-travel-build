@@ -173,6 +173,7 @@ abstract class BookingScreens extends ExtraScreens {
                 cx.setTextColor(0xFFC0392B);
                 cx.setGravity(Gravity.CENTER);
                 cx.setPadding(0, dp(14), 0, 0);
+                cx.setMinHeight(dp(44));
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { closeDetail(); confirmCancelBooking(k, true); }
                 });
@@ -186,6 +187,7 @@ abstract class BookingScreens extends ExtraScreens {
         TextView close = tv(T("close"), 15, NAVY, true);
         close.setGravity(Gravity.CENTER);
         close.setPadding(0, dp(16), 0, dp(4));
+        close.setMinHeight(dp(44));
         f.addView(close, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 

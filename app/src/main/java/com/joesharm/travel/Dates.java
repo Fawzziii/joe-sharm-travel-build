@@ -46,6 +46,21 @@ public class Dates {
         return new SimpleDateFormat(pat, loc).format(d);
     }
 
+    /** A day heading: the weekday and the date, never a time. "Wed, 16 Dec" / "الأربعاء 16 ديسمبر". */
+    public static String dayHead(String iso, String lang) {
+        if (iso == null) return "";
+        String s = iso.trim();
+        if (s.isEmpty()) return "";
+        Date d = parse(s);
+        if (d == null) return s;
+        String pat; Locale loc;
+        if ("ru".equals(lang)) { pat = "EEE, d MMM"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "EEE, d MMM"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "EEEE d MMMM"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
+        else { pat = "EEE, d MMM"; loc = Locale.ENGLISH; }
+        return new SimpleDateFormat(pat, loc).format(d);
+    }
+
     public static String fmt(String iso) { return fmt(iso, "en"); }
 
     /** Formats an epoch-millis timestamp ("d MMM · h:mm a") per language, for payment history. */

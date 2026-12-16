@@ -516,9 +516,16 @@ public class Store {
             else return "";
         }
         String out = sb.toString();
-        String digits = out.startsWith("+") ? out.substring(1) : out;
+        if (!out.startsWith("+")) {
+            // No country code typed: this is an Egyptian number. 01012345678 -> +201012345678,
+            // 1012345678 -> +201012345678. Anything that starts with + is left exactly as it is.
+            String local = out;
+            while (local.startsWith("0")) local = local.substring(1);
+            out = "+20" + local;
+        }
+        String digits = out.substring(1);
         if (digits.length() < 8 || digits.length() > 15) return "";
-        return out.startsWith("+") ? out : "+" + out;
+        return out;
     }
     public static Map<String, String> contactsFrom(Map<String, ?> raw) {
         Map<String, String> out = new LinkedHashMap<String, String>();

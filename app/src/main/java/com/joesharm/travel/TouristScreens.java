@@ -475,9 +475,18 @@ abstract class TouristScreens extends AuthScreens {
             if (shown > 0) card.addView(moveDivider());
             // DS-9: 56dp rows with a hairline between them, never a tinted row on a white sheet.
             LinearLayout row = plainRow();
-            row.addView(tv(Dates.fmt(d.start, LN[li]), 15, INK, true),
-                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tv(seatsLeftPhrase(d.seatsLeft), 13, MUTED, false));
+            TextView mvDate = tv(Dates.fmt(d.start, LN[li]), 15, INK, true);
+            mvDate.setMaxLines(1);
+            mvDate.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            row.addView(mvDate, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // The seat count keeps its own column, so it never touches the date.
+            LinearLayout.LayoutParams msp = new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT);
+            msp.leftMargin = dp(12);
+            msp.rightMargin = dp(12);
+            TextView mvLeft = tv(seatsLeftPhrase(d.seatsLeft), 13, MUTED, false);
+            mvLeft.setGravity(Gravity.END);
+            mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+            row.addView(mvLeft, msp);
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     if (busy) return;
@@ -489,7 +498,7 @@ abstract class TouristScreens extends AuthScreens {
                     });
                 }
             });
-            if (rtl()) mirrorRow(row);
+            if (rtl()) { mvLeft.setGravity(Gravity.START); mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
             card.addView(row);
             shown++;
         }
@@ -499,6 +508,7 @@ abstract class TouristScreens extends AuthScreens {
         TextView close = tv(T("close"), 15, NAVY, true);
         close.setGravity(Gravity.CENTER);
         close.setPadding(0, dp(14), 0, dp(6));
+        close.setMinHeight(dp(44));
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { dlg.dismiss(); }
         });

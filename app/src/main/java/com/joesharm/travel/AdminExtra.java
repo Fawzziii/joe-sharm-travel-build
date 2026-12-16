@@ -895,7 +895,8 @@ class AdminExtra {
             // The list runs over more than one day, so each day gets its own heading.
             if (!day.equals(lastDay)) {
                 lastDay = day;
-                TextView dh = m.tv(Dates.fmt(day, m.LN[m.li]), 13, 0xFF4A5560, true);
+                // A day heading is a date. A time of 12:00 AM in it is the parser, not the schedule.
+                TextView dh = m.tv(Dates.dayHead(day, m.LN[m.li]), 13, 0xFF4A5560, true);
                 dh.setPadding(0, m.dp(10), 0, m.dp(2));
                 b.addView(dh);
             }
@@ -961,7 +962,7 @@ class AdminExtra {
     static void scanLogScreen(final MainActivity m, LinearLayout b) {
         final LinearLayout list = new LinearLayout(m);
         list.setOrientation(LinearLayout.VERTICAL);
-        String[][] kinds = {{"today", "today_bookings"}, {"week", "this_week"}, {"all", "all_kinds"}};
+        String[][] kinds = {{"today", "scanlog_today"}, {"week", "this_week"}, {"all", "all_kinds"}};
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(m);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout chips = new LinearLayout(m);
@@ -988,6 +989,21 @@ class AdminExtra {
             public void ok(List<Map<String, Object>> rows) { fillScanLog(m, list, rows); }
             public void fail(Exception e) { m.showError(e); }
         });
+    }
+
+
+    /** The readable name behind an activity row's email: the account's own name, else the address. */
+    static String actorName(MainActivity m, String email) {
+        if (email == null || email.isEmpty()) return "";
+        for (Store.User u : m.store.users()) {
+            if (u.email != null && u.email.equalsIgnoreCase(email)) {
+                String nm = u.name == null ? "" : u.name.trim();
+                if (!nm.isEmpty() && nm.indexOf(64) < 0) return nm;
+                String pretty = m.friendlyName(nm.isEmpty() ? email : nm);
+                if (!pretty.isEmpty()) return pretty;
+            }
+        }
+        return email;
     }
 
 
@@ -1032,7 +1048,7 @@ class AdminExtra {
         }
         int shown = 0;
         for (java.util.Map.Entry<String, List<Map<String, Object>>> e : byDay.entrySet()) {
-            TextView dh = m.tv(Dates.fmt(e.getKey(), m.LN[m.li]), 13, 0xFF4A5560, true);
+            TextView dh = m.tv(Dates.dayHead(e.getKey(), m.LN[m.li]), 13, 0xFF4A5560, true);
             dh.setPadding(0, m.dp(10), 0, m.dp(2));
             list.addView(dh);
             LinearLayout card = new LinearLayout(m);
@@ -1045,11 +1061,16 @@ class AdminExtra {
                 if (shown++ >= 60) break;
                 String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
                 String ref = r.get("ref") == null ? "" : String.valueOf(r.get("ref"));
-                String who = r.get("email") == null ? "" : String.valueOf(r.get("email"));
+                String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
                 Object tsObj = r.get("ts");
                 long ts = tsObj instanceof Number ? ((Number) tsObj).longValue() : 0L;
                 Store.Booking bk = null;
                 for (Store.Booking x : m.staffBookings()) if (x.id.equals(ref)) { bk = x; break; }
+                // One source for a person's name: the name the check-in itself recorded, then the
+                // account behind the email, then the email's readable part. Never the raw address first.
+                String who = "";
+                if (bk != null && !bk.scannedBy.isEmpty() && !action.startsWith("check_in_reset")) who = bk.scannedBy;
+                if (who.isEmpty()) who = actorName(m, whoEmail);
                 if (!first) {
                     View rule = new View(m);
                     rule.setBackgroundColor(0xFFEDE6D6);
@@ -1247,12 +1268,21 @@ class AdminExtra {
                 if (!first) c.addView(sdiv(m));
                 first = false;
                 LinearLayout row = m.plainRow();
+                // The name is a real trip name: two lines before it shortens, and the price keeps its
+                // own fixed column at the end so the two never touch. Every row is the same height.
+                row.setMinimumHeight(m.dp(64));
                 TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
-                nm.setMaxLines(1);
+                nm.setMaxLines(2);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                row.addView(m.tv(m.money(t.price), 15, MainActivity.INK, true));
-                if (m.rtl()) m.mirrorRow(row);
+                LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(m.dp(72), ViewGroup.LayoutParams.WRAP_CONTENT);
+                pp.leftMargin = m.dp(12);
+                pp.rightMargin = m.dp(12);
+                TextView price = m.tv(m.money(t.price), 15, MainActivity.INK, true);
+                price.setGravity(Gravity.END);
+                price.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+                row.addView(price, pp);
+                if (m.rtl()) { price.setGravity(Gravity.START); price.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); m.mirrorRow(row); }
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkTripId = t.id; walkDate = ""; m.render(); }
                 });
@@ -1270,6 +1300,9 @@ class AdminExtra {
         head.addView(tn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView changeTrip = m.textLink(m.T("walkin_change_trip"));
         changeTrip.setPadding(0, m.dp(4), 0, m.dp(4));
+        // DS-4.3: the touch area is at least 44dp, whatever the glyph measures.
+        changeTrip.setMinHeight(m.dp(44));
+        changeTrip.setGravity(Gravity.CENTER_VERTICAL);
         changeTrip.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { walkTripId = ""; walkDate = ""; m.render(); }
         });
@@ -1292,10 +1325,18 @@ class AdminExtra {
                 if (!first) c.addView(sdiv(m));
                 first = false;
                 LinearLayout row = m.plainRow();
-                row.addView(m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, true),
-                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                row.addView(m.tv(m.seatsLeftPhrase(d.seatsLeft), 13, MainActivity.MUTED, false));
-                if (m.rtl()) m.mirrorRow(row);
+                TextView depWhen = m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, true);
+                depWhen.setMaxLines(1);
+                depWhen.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                row.addView(depWhen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(m.dp(96), ViewGroup.LayoutParams.WRAP_CONTENT);
+                sp.leftMargin = m.dp(12);
+                sp.rightMargin = m.dp(12);
+                TextView left = m.tv(m.seatsLeftPhrase(d.seatsLeft), 13, MainActivity.MUTED, false);
+                left.setGravity(Gravity.END);
+                left.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+                row.addView(left, sp);
+                if (m.rtl()) { left.setGravity(Gravity.START); left.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); m.mirrorRow(row); }
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkDate = d.start; m.render(); }
                 });
@@ -1313,6 +1354,8 @@ class AdminExtra {
         b.addView(m.sectionHead(Dates.fmt(walkDate, m.LN[m.li])), m.lp(10));
         TextView changeDate = m.textLink(m.T("walkin_change_date"));
         changeDate.setPadding(0, m.dp(2), 0, m.dp(2));
+        changeDate.setMinHeight(m.dp(44));
+        changeDate.setGravity(Gravity.CENTER_VERTICAL);
         changeDate.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { walkDate = ""; m.render(); }
         });
@@ -1364,6 +1407,13 @@ class AdminExtra {
                 if (n < 1 || n > 20) { m.toast(m.T("bad_seats")); return; }
                 String nm = name.getText().toString().trim();
                 if (nm.isEmpty()) { m.toast(m.T("name_lbl")); return; }
+                // A number the app cannot turn into a full international one is refused here, not
+                // stored half-written: WhatsApp and the guide both need the whole number.
+                String typedPhone = phone.getText().toString().trim();
+                if (!typedPhone.isEmpty() && Store.cleanPhone(typedPhone).isEmpty()) {
+                    m.toast(m.T("bad_phone"));
+                    return;
+                }
                 // The price may have moved while this screen was open. The booking itself is written
                 // from the trip document inside the transaction, so it can never be booked at an old
                 // price, but the number on screen must not be the old one either: show the new total
