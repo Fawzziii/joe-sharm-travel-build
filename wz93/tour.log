@@ -1,0 +1,116 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == T0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml T0-home
+shot T0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### 1: Settings (after scrolling home) #####
+ == T1-home-scrolled
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml T1-home-scrolled
+shot T1-home-scrolled
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ 'Settings' at [533 1716]
+ == T2-settings
+ ON SCREEN: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+saved xml T2-settings
+shot T2-settings
+ TXT: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+ FIELDS: 4
+ MISS field hint 'phone'
+ == T3-edited
+ ON SCREEN: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+saved xml T3-edited
+shot T3-edited
+ TXT: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+ MISS exact 'save'
+ bottom CTA at [540 1935]
+ == T4-saved
+ ON SCREEN: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+saved xml T4-saved
+shot T4-saved
+ TXT: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+ 'Settings' at [533 1546]
+ == T5-reopened
+ ON SCREEN: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+saved xml T5-reopened
+shot T5-reopened
+ TXT: ← | Settings | Business | Contact numbers | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+##### 2: booking detail #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == T6-detail
+ ON SCREEN: Tiran Island boat trip | NSTNM3 | Booked | Paid | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Booking total | 55 USD | Paid so far
+saved xml T6-detail
+shot T6-detail
+ TXT: Tiran Island boat trip | NSTNM3 | Booked | Paid | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Booking total | 55 USD | Paid so far
+ == T7-actions
+ ON SCREEN: Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history
+saved xml T7-actions
+shot T7-actions
+ TXT: Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history
+##### 3: WhatsApp the customer #####
+ 'WhatsApp' at [540 1266]
+ == T8-whatsapp
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+saved xml T8-whatsapp
+shot T8-whatsapp
+ TXT: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+##### 4: Move this booking #####
+ MISS field hint 'search name or code'
+ MISS text 'Tiran Island boat trip'
+ MISS title
+ 'Move to another date' at [540 1829]
+ == T9-move
+ ON SCREEN: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Tue, 29 Dec · 8:30 AM
+saved xml T9-move
+shot T9-move
+ TXT: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Tue, 29 Dec · 8:30 AM
+MISS text among: Close إغلاق
+no crash
+--- 1.53 A done ---
+total 11372
+-rw-r--r-- 1 runner runner  189110 Dec 16 15:48 T0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:48 T0-home.xml
+-rw-r--r-- 1 runner runner  416734 Dec 16 15:48 T1-home-scrolled.png
+-rw-r--r-- 1 runner runner   22298 Dec 16 15:48 T1-home-scrolled.xml
+-rw-r--r-- 1 runner runner  145783 Dec 16 15:49 T2-settings.png
+-rw-r--r-- 1 runner runner   12968 Dec 16 15:49 T2-settings.xml
+-rw-r--r-- 1 runner runner  145737 Dec 16 15:49 T3-edited.png
+-rw-r--r-- 1 runner runner   12968 Dec 16 15:49 T3-edited.xml
+-rw-r--r-- 1 runner runner  145737 Dec 16 15:49 T4-saved.png
+-rw-r--r-- 1 runner runner   12968 Dec 16 15:49 T4-saved.xml
+-rw-r--r-- 1 runner runner  145737 Dec 16 15:49 T5-reopened.png
+-rw-r--r-- 1 runner runner   12968 Dec 16 15:49 T5-reopened.xml
+-rw-r--r-- 1 runner runner  144815 Dec 16 15:50 T6-detail.png
+-rw-r--r-- 1 runner runner   17231 Dec 16 15:50 T6-detail.xml
+-rw-r--r-- 1 runner runner  142779 Dec 16 15:50 T7-actions.png
+-rw-r--r-- 1 runner runner   18207 Dec 16 15:50 T7-actions.xml
+-rw-r--r-- 1 runner runner  128250 Dec 16 15:51 T8-whatsapp.png
+-rw-r--r-- 1 runner runner    7194 Dec 16 15:51 T8-whatsapp.xml
+-rw-r--r-- 1 runner runner  201868 Dec 16 15:52 T9-move.png
+-rw-r--r-- 1 runner runner   19039 Dec 16 15:52 T9-move.xml
+-rw-r--r-- 1 runner runner 9630882 Dec 16 15:52 lc.txt
