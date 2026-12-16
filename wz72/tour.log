@@ -1,0 +1,115 @@
+Performing Streamed Install
+Success
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+##### STAGE 0: version check #####
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.48
+ VERSIONCODE OK 50
+ SCREEN H=2400
+ NAVCUT=2140
+##### AR guest booking form #####
+tap 'تصفح كضيف' at [540 2090]
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+ tap text 'رحلة مركب لجزيرة تيران' at [696 1740]
+ == AR-trip
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الخميس، 17 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+saved xml AR-trip
+shot AR-trip
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الخميس، 17 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+ tap text 'احجز الآن' at [841 2218]
+ == AR-A12-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الخميس
+31 ديسمبر | الأربعاء
+30 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | الأحد
+27 ديسمبر | اعرض كل التواريخ (89) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | سجّل دخولك وأكد | ⁦55 دولار⁩ | إجمالي الحجز
+saved xml AR-A12-top
+shot AR-A12-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الخميس
+31 ديسمبر | الأربعاء
+30 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | الأحد
+27 ديسمبر | اعرض كل التواريخ (89) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | سجّل دخولك وأكد | ⁦55 دولار⁩ | إجمالي الحجز
+ BAR: السعر @y2068-2102 x79-1001 || سجّل دخولك وأكد @y2150-2292 x42-515 || ⁦55 دولار⁩ @y2189-2252 x536-754 || إجمالي الحجز @y2185-2257 x754-1038
+ GRID_CHIPS: 15 ['الاثنين\n21 ديسمبر', 'الأحد\n20 ديسمبر', 'السبت\n19 ديسمبر', 'الجمعة\n18 ديسمبر', 'الخميس\n17 ديسمبر', 'السبت\n26 ديسمبر', 'الجمعة\n25 ديسمبر', 'الخميس\n24 ديسمبر', 'الأربعاء\n23 ديسمبر', 'الثلاثاء\n22 ديسمبر', 'الخميس\n31 ديسمبر', 'الأربعاء\n30 ديسمبر', 'الثلاثاء\n29 ديسمبر', 'الاثنين\n28 ديسمبر', 'الأحد\n27 ديسمبر']
+ SHOWALL: ['اعرض كل التواريخ (89)']
+ == AR-A13-bottom
+ ON SCREEN: السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الخميس
+31 ديسمبر | الأربعاء
+30 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | الأحد
+27 ديسمبر | اعرض كل التواريخ (89) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | سجّل دخولك وأكد | إجمالي الحجز
+saved xml AR-A13-bottom
+shot AR-A13-bottom
+ ON SCREEN: السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الخميس
+31 ديسمبر | الأربعاء
+30 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | الأحد
+27 ديسمبر | اعرض كل التواريخ (89) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | سجّل دخولك وأكد | إجمالي الحجز
+ BAR: اسم الفندق أو العنوان @y1970-2102 x79-1001 || سجّل دخولك وأكد @y2150-2292 x42-515 || ⁦55 دولار⁩ @y2189-2252 x536-754 || إجمالي الحجز @y2185-2257 x754-1038
+ GRID_CHIPS: 10 ['السبت\n26 ديسمبر', 'الجمعة\n25 ديسمبر', 'الخميس\n24 ديسمبر', 'الأربعاء\n23 ديسمبر', 'الثلاثاء\n22 ديسمبر', 'الخميس\n31 ديسمبر', 'الأربعاء\n30 ديسمبر', 'الثلاثاء\n29 ديسمبر', 'الاثنين\n28 ديسمبر', 'الأحد\n27 ديسمبر']
+ SHOWALL: ['اعرض كل التواريخ (89)']
+no crash
+--- AR bar done ---
+##### sign up phone field #####
+ app not in front, relaunching
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ tap text 'Tiran Island boat trip' at [249 1740]
+ tap text 'book now' at [841 2218]
+ tap field 'hotel name or address' at [540 2031]
+ typed 'hotel name or address' OK
+ tapx 'sign in to confirm' at [801 2221]
+ == PH-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml PH-gate
+shot PH-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign up' at [641 1915]
+ == PH-signup
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20  | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+saved xml PH-signup
+shot PH-signup
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20  | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+ FIELDS: 4
