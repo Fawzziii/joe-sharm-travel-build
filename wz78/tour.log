@@ -1,0 +1,154 @@
+Performing Streamed Install
+Success
+    versionCode=52 minSdk=24 targetSdk=36
+    versionName=1.50
+##### STAGE 0: version check #####
+    versionCode=52 minSdk=24 targetSdk=36
+    versionName=1.50
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.50
+ VERSIONCODE OK 52
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == A0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Home | Manage | Bookings | Profile
+saved xml A0-home
+shot A0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### B: admin tools screen #####
+ tap text 'Admin tools' at [540 1708]
+ == B0-tools
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Home | Manage | Bookings | Profile
+saved xml B0-tools
+shot B0-tools
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Home | Manage | Bookings | Profile
+ FIELDS: 1
+ tool row 1
+ == B1-tool
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari | Booked | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Booked on: 16 Dec 2026 · 8:51 AM | Booking total | 66 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+saved xml B1-tool
+shot B1-tool
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari | Booked | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Booked on: 16 Dec 2026 · 8:51 AM | Booking total | 66 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ FIELDS: 1
+ tool row 2
+ tool row 3
+ tool row 4
+ tool row 5
+ tool row 6
+##### C: walk-in booking #####
+MISS text among: Home الرئيسية
+ MISS text 'Admin tools'
+ MISS desc 'Admin tools'
+MISS text among: Walk-in
+MISS text among: Walk in
+ WALKIN_LIST: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ MISS text 'Tiran Island boat trip'
+ MISS text 'tiran'
+ == C1-trip
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml C1-trip
+shot C1-trip
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS text 'book now'
+MISS text among: Book now
+ == C2-form
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml C2-form
+shot C2-form
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ FIELDS: 0
+ MISS field hint 'name'
+ tap field 'phone' at [162 1970]
+ typed 'phone' NOT CONFIRMED
+ == C3-filled
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml C3-filled
+shot C3-filled
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS exact 'create'
+ MISS exact 'book'
+ bottom CTA at [414 1615]
+ == C4-created
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml C4-created
+shot C4-created
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+##### D: scan states (no check-in) #####
+MISS text among: Home الرئيسية
+MISS text among: Scan ticket امسح التذكرة
+ MISS scan
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == D1-cancelled
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml D1-cancelled
+shot D1-cancelled
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan next امسح التالي
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == D2-notfound
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml D2-notfound
+shot D2-notfound
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+MISS text among: Close إغلاق
+##### E: check-in (expected permission failure) #####
+MISS text among: Scan ticket امسح التذكرة
+ MISS scan5
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == E1-ready
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml E1-ready
+shot E1-ready
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+MISS text among: Check in تسجيل الحضور
+ MISS checkin
+no crash
+--- 1.50 A done ---
+total 13732
+-rw-r--r-- 1 runner runner  180417 Dec 16 13:21 A0-home.png
+-rw-r--r-- 1 runner runner   24997 Dec 16 13:21 A0-home.xml
+-rw-r--r-- 1 runner runner  180465 Dec 16 13:22 B0-tools.png
+-rw-r--r-- 1 runner runner   24997 Dec 16 13:22 B0-tools.xml
+-rw-r--r-- 1 runner runner  192915 Dec 16 13:22 B1-tool.png
+-rw-r--r-- 1 runner runner   19721 Dec 16 13:22 B1-tool.xml
+-rw-r--r-- 1 runner runner 1393802 Dec 16 13:23 C1-trip.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:23 C1-trip.xml
+-rw-r--r-- 1 runner runner 1393802 Dec 16 13:23 C2-form.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:23 C2-form.xml
+-rw-r--r-- 1 runner runner 1393802 Dec 16 13:23 C3-filled.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:23 C3-filled.xml
+-rw-r--r-- 1 runner runner   53616 Dec 16 13:24 C4-created.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:24 C4-created.xml
+-rw-r--r-- 1 runner runner   53774 Dec 16 13:25 D1-cancelled.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:25 D1-cancelled.xml
+-rw-r--r-- 1 runner runner   53884 Dec 16 13:26 D2-notfound.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:26 D2-notfound.xml
+-rw-r--r-- 1 runner runner   53884 Dec 16 13:26 E1-ready.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:26 E1-ready.xml
+-rw-r--r-- 1 runner runner 8913307 Dec 16 13:27 lc.txt
