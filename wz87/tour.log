@@ -1,0 +1,120 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == R0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml R0-home
+shot R0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### A: Manifest (expect 1 Checked in) #####
+ tap text 'Manifest' at [533 2124]
+ == R1-manifest
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  1 Checked in | Test DesignReview  ·  1 person | Checked in | Home | Manage | Bookings | Profile
+saved xml R1-manifest
+shot R1-manifest
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  1 Checked in | Test DesignReview  ·  1 person | Checked in | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### B: Scan log #####
+ MISS text 'Scan log'
+##### C: Roles #####
+ MISS text 'Roles'
+##### D: booking detail via the trip title #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == R4-detail
+ ON SCREEN: Tiran Island boat trip | YAS2CR | Booked | Cash on the day | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date
+saved xml R4-detail
+shot R4-detail
+ TXT: Tiran Island boat trip | YAS2CR | Booked | Cash on the day | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Sunrise Hotel, Naama Bay | Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date
+ FIELDS: 0
+ == R5-actions
+ ON SCREEN: Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date | Reset check-in | Collect cash | Edit pickup point | Cancel booking | Close
+saved xml R5-actions
+shot R5-actions
+ TXT: Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date | Reset check-in | Collect cash | Edit pickup point | Cancel booking | Close
+ FIELDS: 0
+ NODE reset check-in enabled=True clickable=True bounds=bounds="[79,1590][1001,1732]"
+ NODE move to another date enabled=True clickable=True bounds=bounds="[79,1427][1001,1569]"
+##### E: Move to another date #####
+ tap text 'Move to another date' at [540 1498]
+ == R6-move
+ ON SCREEN: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+saved xml R6-move
+shot R6-move
+ TXT: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+ FIELDS: 0
+MISS text among: Close إغلاق
+##### F: Reset check-in #####
+ MISS text 'Reset check-in'
+ MISS field hint 'reason'
+ == R8-reason
+ ON SCREEN: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+saved xml R8-reason
+shot R8-reason
+ TXT: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+ FIELDS: 0
+ MISS text 'Reset'
+MISS text among: Confirm تأكيد
+ == R9-reset-done
+ ON SCREEN: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+saved xml R9-reset-done
+shot R9-reset-done
+ TXT: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Mon, 14 Dec · 8:30 AM | 20 seats left | Tue, 15 Dec · 8:30 AM | 19 seats left | Wed, 16 Dec · 8:30 AM | Fri, 18 Dec · 8:30 AM | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM
+ FIELDS: 0
+##### G: rescan YAS2CR (expect Ready to board) #####
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan next امسح التالي
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [540 2025]
+ == R10-ready-again
+ ON SCREEN: Edit pickup point | The new point shows on the tourist's booking the next time they open it. | Sunrise Hotel, Naama Bay | Save changes
+saved xml R10-ready-again
+shot R10-ready-again
+ TXT: Edit pickup point | The new point shows on the tourist's booking the next time they open it. | Sunrise Hotel, Naama Bay | Save changes
+ FIELDS: 1
+##### H: Manifest after reset #####
+MISS text among: Close إغلاق
+ MISS text 'Manifest'
+no crash
+--- leftovers done ---
+total 10376
+-rw-r--r-- 1 runner runner  188577 Dec 16 14:29 R0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 14:29 R0-home.xml
+-rw-r--r-- 1 runner runner  187635 Dec 16 14:29 R1-manifest.png
+-rw-r--r-- 1 runner runner   16501 Dec 16 14:29 R1-manifest.xml
+-rw-r--r-- 1 runner runner  176784 Dec 16 14:32 R10-ready-again.png
+-rw-r--r-- 1 runner runner    3226 Dec 16 14:32 R10-ready-again.xml
+-rw-r--r-- 1 runner runner  167579 Dec 16 14:30 R4-detail.png
+-rw-r--r-- 1 runner runner   17006 Dec 16 14:30 R4-detail.xml
+-rw-r--r-- 1 runner runner  147828 Dec 16 14:30 R5-actions.png
+-rw-r--r-- 1 runner runner   13590 Dec 16 14:30 R5-actions.xml
+-rw-r--r-- 1 runner runner  207901 Dec 16 14:31 R6-move.png
+-rw-r--r-- 1 runner runner   14198 Dec 16 14:31 R6-move.xml
+-rw-r--r-- 1 runner runner  207901 Dec 16 14:31 R8-reason.png
+-rw-r--r-- 1 runner runner   14198 Dec 16 14:31 R8-reason.xml
+-rw-r--r-- 1 runner runner  207901 Dec 16 14:31 R9-reset-done.png
+-rw-r--r-- 1 runner runner   14198 Dec 16 14:31 R9-reset-done.xml
+-rw-r--r-- 1 runner runner 8980566 Dec 16 14:32 lc.txt
