@@ -1,0 +1,355 @@
+Performing Streamed Install
+Success
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+##### STAGE 0: version check #####
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.58
+ VERSIONCODE OK 60
+ SCREEN H=2400
+ NAVCUT=2140
+##### A: admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TAP 'Profile' at [933 2267]
+ TAP 'AR' at [894 909]
+ == V0-home-ar
+ ON SCREEN: النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | ‹ | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | سجل المسح | الأدوار | الإعدادات | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V0-home-ar
+shot V0-home-ar
+ TXT: النهاردة  ·  الأربعاء 16 ديسمبر | Super Safari | 14:30  ·  شخص واحد | ⁦66 دولار⁩ | الفلوس | لسه متحصّلش | ⁦341 دولار⁩ | حجوزات لسه متحصلش | 6 حجوزات | إدارة الأسعار | ‹ | امسح التذكرة | تأكيد التحصيل | أدوات الأدمن | إضافة حجز | › | كشف الركاب | سجل المسح | الأدوار | الإعدادات | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+##### LOGCAT JSDIR #####
+12-16 18:34:51.382  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:35:59.225  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:36:35.313  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:36:35.326  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:36:35.961  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:36:37.104  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:37:18.881  3859  3859 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:37:30.926  3859  3859 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:37:49.645  7078  7078 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:37:50.534  7078  7078 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:37:50.562  7078  7078 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:37:50.966  7078  7078 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+ logcat lines: 13
+##### A1: Manifest rows (1.57 AR) #####
+ TAP 'كشف الركاب' at [546 1459]
+ == V1-manifest-ar
+ ON SCREEN: كشف الركاب | → | الأربعاء 16 ديسمبر | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V1-manifest-ar
+shot V1-manifest-ar
+ TXT: كشف الركاب | → | الأربعاء 16 ديسمبر | Super Safari | 0 من 1 اتسجل حضورهم | 2:30 م  ·  شخص واحد | Abdeelatif Fawzi | لسه ماتسجلش | شخص واحد | الخميس 17 ديسمبر | Tiran Island boat trip | 0 من 4 اتسجل حضورهم | 8:30 ص  ·  4 أشخاص | Test DesignReview | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: كشف الركاب@[506,201] | →@[1006,202] | الأربعاء 16 ديسمبر@[540,359] | Super Safari@[718,510] | 0 من 1 اتسجل حضورهم@[262,510] | 2:30 م  ·  شخص واحد@[540,636] | Abdeelatif Fawzi@[669,740] | لسه ماتسجلش@[213,740] | شخص واحد@[540,828] | الخميس 17 ديسمبر@[540,962] | Tiran Island boat trip@[718,1113] | 0 من 4 اتسجل حضورهم@[262,1113] | 8:30 ص  ·  4 أشخاص@[540,1239] | Test DesignReview@[669,1343] | لسه ماتسجلش@[213,1343] | شخص واحد@[540,1431] | Test DesignReview@[669,1559] | لسه ماتسجلش@[213,1559] | شخص واحد@[540,1647] | Test DesignReview@[669,1775] | لسه ماتسجلش@[213,1775] | شخص واحد@[540,1863] | Test DesignReview@[669,1991] | لسه ماتسجلش@[213,1991] | شخص واحد@[540,2079] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ DESC: رجوع@[948,144,116x116]
+##### A2: Roles badges (1.57 AR) #####
+ TAP 'الأدوار' at [546 1663]
+ == V2-roles-ar
+ ON SCREEN: الأدوار | → | مين أدمن ومين سائح. القائمة للعرض بس. | دوّر بالاسم أو الإيميل | الأدمنز  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | إدارة | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | السواح  8 | Abdeelatif Fawzi | fawziqp@gmail.com | سائح | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V2-roles-ar
+shot V2-roles-ar
+ TXT: الأدوار | → | مين أدمن ومين سائح. القائمة للعرض بس. | دوّر بالاسم أو الإيميل | الأدمنز  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | إدارة | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | السواح  8 | Abdeelatif Fawzi | fawziqp@gmail.com | سائح | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: الأدوار@[506,201] | →@[1006,202] | مين أدمن ومين سائح. القائمة للعرض بس@[540,365] | دوّر بالاسم أو الإيميل@[513,495] | الأدمنز  3@[540,620] | Fawzi Abdallatif@[595,745] | zezofawzi1@gmail.com@[595,828] | إدارة@[139,783] | Joe Fun@[595,908] | joefun102030@gmail.com@[595,991] | إدارة@[139,946] | Joe Sharm Admin@[595,1071] | zezofawzi1+zzadmin@gmail.com@[595,1154] | إدارة@[139,1109] | السواح  8@[540,1252] | Abdeelatif Fawzi@[602,1377] | fawziqp@gmail.com@[602,1460] | سائح@[146,1415] | Gemy@[602,1540] | gemy151515@gmail.com@[602,1623] | سائح@[146,1578] | QA OneTwenty@[602,1703] | zezofawzi1+zz1201797259903@gmail.com@[602,1786] | سائح@[146,1741] | Test DesignReview@[602,1866] | qa16dec.b@gmail.com@[602,1949] | سائح@[146,1904] | Test DesignReview@[602,2029] | qa16dec.c@gmail.com@[602,2106] | سائح@[146,2067] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### A3: Scan log (1.57 AR) #####
+ TAP 'سجل المسح' at [546 1558]
+ == V3-scanlog-ar
+ ON SCREEN: سجل المسح | → | النهاردة | الأسبوع ده | الكل | الأربعاء 16 ديسمبر | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  شخص واحد | بواسطة Joe Sharm Admin  ·  3:31 م | اتلغى | بواسطة Joe Sharm Admin  ·  3:00 م | بواسطة Joe Sharm Admin  ·  2:12 م | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V3-scanlog-ar
+shot V3-scanlog-ar
+ TXT: سجل المسح | → | النهاردة | الأسبوع ده | الكل | الأربعاء 16 ديسمبر | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  شخص واحد | بواسطة Joe Sharm Admin  ·  3:31 م | اتلغى | بواسطة Joe Sharm Admin  ·  3:00 م | بواسطة Joe Sharm Admin  ·  2:12 م | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: سجل المسح@[506,201] | →@[1006,202] | النهاردة@[930,387] | الأسبوع ده@[708,387] | الكل@[508,387] | الأربعاء 16 ديسمبر@[540,496] | Test DesignReview  ·  YAS2CR@[540,642] | Tiran Island boat trip  ·  شخص واحد@[540,725] | بواسطة Joe Sharm Admin  ·  3:31 م@[540,802] | Test DesignReview  ·  YAS2CR@[597,926] | اتلغى@[141,927] | Tiran Island boat trip  ·  شخص واحد@[540,1012] | بواسطة Joe Sharm Admin  ·  3:00 م@[540,1089] | Test DesignReview  ·  YAS2CR@[540,1211] | Tiran Island boat trip  ·  شخص واحد@[540,1294] | بواسطة Joe Sharm Admin  ·  2:12 م@[540,1371] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### A4: Add booking (1.57 AR) #####
+ TAP 'إضافة حجز' at [546 1433]
+ == V4-addbooking-ar
+ ON SCREEN: إضافة حجز | → | أنهي رحلة؟ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩ | مغامرة قارب السرعة | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جولة في مدينة شرم الشيخ | ⁦28 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V4-addbooking-ar
+shot V4-addbooking-ar
+ TXT: إضافة حجز | → | أنهي رحلة؟ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩ | مغامرة قارب السرعة | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جولة في مدينة شرم الشيخ | ⁦28 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | أنهي رحلة؟@[540,373] | رحلة مركب لجزيرة تيران@[666,522] | ⁦55 دولار⁩@[210,522] | الغواصة@[666,693] | ⁦33 دولار⁩@[210,693] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[666,865] | ⁦61 دولار⁩@[210,864] | مغامرة قارب السرعة@[666,1035] | ⁦44 دولار⁩@[210,1035] | سوبر سفاري@[666,1206] | ⁦66 دولار⁩@[210,1206] | عشاء بدوي وركوب الجمال@[666,1377] | ⁦39 دولار⁩@[210,1377] | رحلة مسائية بالمركب@[666,1548] | ⁦50 دولار⁩@[210,1548] | جولة في مدينة شرم الشيخ@[666,1719] | ⁦28 دولار⁩@[210,1719] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### B: sign out -> tourist #####
+ TAP 'حسابي' at [147 2267]
+ == V5-profile-bottom-ar
+ ON SCREEN: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V5-profile-bottom-ar
+shot V5-profile-bottom-ar
+ TXT: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+ TAP 'تسجيل الخروج' at []
+ TAP 'خروج' at []
+ == V6-login-ar
+ ON SCREEN: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V6-login-ar
+shot V6-login-ar
+ TXT: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: بيانات النشاط@[540,186] | السياح بيشوفوها بعد الحجز وفي الملف @[540,299] | اسم النشاط@[540,432] | Joe Sharm Travel@[540,557] | الجايد بتاعك@[540,704] | +201015194515@[540,829] | الدعم@[540,976] | +201015194515@[540,1101] | الإلغاء@[540,1248] | +201015194515@[540,1373] | احفظ الأرقام@[540,1567] | الحساب والأمان@[540,1809] | تغيير كلمة السر@[540,1947] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ MISS field 'الإيميل'
+ tap field 'كلمة السر' at [540 1947]
+ typed 'كلمة السر' NOT CONFIRMED
+ TAP 'دخول' at []
+ bottom CTA at [849 1366]
+ == V7-tourist-home-ar
+ ON SCREEN: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V7-tourist-home-ar
+shot V7-tourist-home-ar
+ TXT: بيانات النشاط | السياح بيشوفوها بعد الحجز وفي الملف الشخصي وعند الإلغاء. التعديل بيتطبق فورا. | اسم النشاط | Joe Sharm Travel | الجايد بتاعك | +201015194515 | الدعم | الإلغاء | احفظ الأرقام | الحساب والأمان | تغيير كلمة السر | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: بيانات النشاط@[540,186] | السياح بيشوفوها بعد الحجز وفي الملف @[540,299] | اسم النشاط@[540,432] | Joe Sharm Travel@[540,557] | الجايد بتاعك@[540,704] | +201015194515@[540,829] | الدعم@[540,976] | +201015194515@[540,1101] | الإلغاء@[540,1248] | +201015194515@[540,1373] | احفظ الأرقام@[540,1567] | الحساب والأمان@[540,1809] | تغيير كلمة السر@[540,1947] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### C: A16 my bookings AR #####
+ TAP 'حجوزاتي' at [409 2267]
+ == V8-A16-bookings-ar
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V8-A16-bookings-ar
+shot V8-A16-bookings-ar
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | الرئيسية | الإدارة | حجوزاتي | حسابي
+ NODES: كل الحجوزات@[540,263] | ابحث بالاسم أو الكود@[540,424] | الكل@[972,563] | غير مدفوع@[816,563] | عربون@[649,563] | مدفوع@[508,563] | ملغية@[369,563] | كل المواعيد@[923,677] | حاجزين النهاردة@[684,677] | حاجزين بكرة@[441,677] | امسح التذكرة@[540,827] | حاجزين النهاردة@[540,1017] | سوبر سفاري  ·  2026-12-16 14:30@[540,1107] | Abdeelatif Fawzi  ·  شخص واحد@[540,1213] | hi@[540,1287] | الباقي: ⁦66 دولار⁩@[540,1358] | حاجزين بكرة@[540,1474] | رحلة مركب لجزيرة تيران  ·  2026-12-1@[540,1564] | Test DesignReview  ·  شخص واحد@[540,1670] | Sunrise Hotel, Naama Bay@[540,1744] | الباقي: ⁦55 دولار⁩@[540,1815] | Test DesignReview  ·  شخص واحد@[540,1942] | Sunrise Hotel, Naama Bay@[540,2016] | الباقي: ⁦55 دولار⁩@[540,2087] | الرئيسية@[933,2267] | الإدارة@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ DESC: 
+ == V9-A16-bookings-ar-2
+ ON SCREEN: امسح التذكرة | حاجزين النهاردة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | رحلة مركب لجزيرة تيران | ملغية | الرئيسية | الإدارة | حجوزاتي | حسابي
+saved xml V9-A16-bookings-ar-2
+shot V9-A16-bookings-ar-2
+ TXT: امسح التذكرة | حاجزين النهاردة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦66 دولار⁩ | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦55 دولار⁩ | رحلة مركب لجزيرة تيران | ملغية | الرئيسية | الإدارة | حجوزاتي | حسابي
+##### D: A17 booking detail AR #####
+ TAP 'اعرض الـQR' at []
+ card code=
+##### E: A18 cancel sheet AR - keep booking #####
+ TAP 'إلغاء الحجز' at []
+##### F: A12 trip page AR #####
+ TAP 'استكشف' at []
+ TAP 'Explore' at []
+ TAP 'الرحلات' at []
+ == V14-trips-ar
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml V14-trips-ar
+shot V14-trips-ar
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ TAP 'Tiran Island boat trip' at []
+no crash
+--- 1.57 AR admin rows + tourist done ---
+total 13360
+-rw-r--r-- 1 runner runner  356308 Dec 16 18:38 V0-home-ar.png
+-rw-r--r-- 1 runner runner   22525 Dec 16 18:38 V0-home-ar.xml
+-rw-r--r-- 1 runner runner  209260 Dec 16 18:38 V1-manifest-ar.png
+-rw-r--r-- 1 runner runner   22553 Dec 16 18:38 V1-manifest-ar.xml
+-rw-r--r-- 1 runner runner 1393942 Dec 16 18:42 V14-trips-ar.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 18:42 V14-trips-ar.xml
+-rw-r--r-- 1 runner runner  237174 Dec 16 18:38 V2-roles-ar.png
+-rw-r--r-- 1 runner runner   27217 Dec 16 18:38 V2-roles-ar.xml
+-rw-r--r-- 1 runner runner  179082 Dec 16 18:39 V3-scanlog-ar.png
+-rw-r--r-- 1 runner runner   17208 Dec 16 18:39 V3-scanlog-ar.xml
+-rw-r--r-- 1 runner runner  165911 Dec 16 18:39 V4-addbooking-ar.png
+-rw-r--r-- 1 runner runner   19530 Dec 16 18:39 V4-addbooking-ar.xml
+-rw-r--r-- 1 runner runner  156662 Dec 16 18:40 V5-profile-bottom-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:40 V5-profile-bottom-ar.xml
+-rw-r--r-- 1 runner runner  156662 Dec 16 18:40 V6-login-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:40 V6-login-ar.xml
+-rw-r--r-- 1 runner runner  156094 Dec 16 18:41 V7-tourist-home-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:41 V7-tourist-home-ar.xml
+-rw-r--r-- 1 runner runner  206984 Dec 16 18:41 V8-A16-bookings-ar.png
+-rw-r--r-- 1 runner runner   18372 Dec 16 18:41 V8-A16-bookings-ar.xml
+-rw-r--r-- 1 runner runner  210326 Dec 16 18:42 V9-A16-bookings-ar-2.png
+-rw-r--r-- 1 runner runner   18119 Dec 16 18:42 V9-A16-bookings-ar-2.xml
+-rw-r--r-- 1 runner runner    1235 Dec 16 18:38 jstdir.log
+-rw-r--r-- 1 runner runner 9994756 Dec 16 18:42 lc.txt
+##### SWITCH ACCOUNT: clear app data #####
+Success
+ == S0-after-clear
+ ON SCREEN: Allow Joe Sharm Travel to send you notifications? | Allow | Don’t allow
+saved xml S0-after-clear
+shot S0-after-clear
+ TXT: Allow Joe Sharm Travel to send you notifications? | Allow | Don’t allow
+##### tourist sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == T0-home-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml T0-home-en
+shot T0-home-en
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### A: switch to Arabic #####
+ TAP 'Account' at [933 2267]
+ == T1-account-en
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+saved xml T1-account-en
+shot T1-account-en
+ TXT: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ == T2-after-ar
+ ON SCREEN: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+saved xml T2-after-ar
+shot T2-after-ar
+ TXT: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ == T3-home-ar
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+saved xml T3-home-ar
+shot T3-home-ar
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: أهلا بيك@[672,212] | Test DesignReview@[672,308] | ♡@[248,270] | T@[121,270] | دور على رحلة أو جزيرة@[629,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[618,1160] | شوف الكل@[120,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[830,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[830,1699] | ⁦61 دولار⁩@[930,1787] | جديد@[799,1787] | الغواصة@[383,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[383,1699] | ⁦33 دولار⁩@[483,1787] | جديد@[352,1787] | مغامرة قارب السرعة@[466,2024] | نصف يوم  ·  فاضل 20 مقعدًا@[531,2106] | جديد@[201,2110] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ DESC: المفضلة@[190,212,116x116] | الفلاتر@[42,364,126x126]
+##### B: A16 my bookings AR #####
+ TAP 'حجوزاتي' at [409 2267]
+ == T4-A16-bookings-ar
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | الرئيسية | استكشف | حسابي
+saved xml T4-A16-bookings-ar
+shot T4-A16-bookings-ar
+ TXT: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | الرئيسية | استكشف | حسابي
+ NODES: حجوزاتي@[540,263] | رحلة مركب لجزيرة تيران@[615,435] | محجوز@[159,435] | YAS2CR@[540,523] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,606] | الجمعة، 25 ديسمبر@[540,680] | 8:30 ص@[540,751] | مكان الاستلام: Sunrise Hotel, Naama @[540,825] | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص@[540,899] | الإجمالي@[607,994] | ⁦55 دولار⁩@[141,994] | اعرض الـQR@[540,1107] | احجز تاني@[773,1261] | إلغاء الحجز@[307,1261] | رحلة مركب لجزيرة تيران@[615,1466] | محجوز@[159,1466] | UGHTCT@[540,1554] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,1637] | الخميس، 17 ديسمبر@[540,1711] | 8:30 ص@[540,1782] | مكان الاستلام: Sunrise Hotel, Naama @[540,1856] | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص@[540,1930] | الإجمالي@[607,2025] | ⁦55 دولار⁩@[141,2025] | اعرض الـQR@[540,2101] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ DESC: 
+ == T5-A16-bookings-ar-2
+ ON SCREEN: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+saved xml T5-A16-bookings-ar-2
+shot T5-A16-bookings-ar-2
+ TXT: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+##### C: A17 booking detail AR #####
+ TAP 'اعرض الـQR' at [540 351]
+ == T6-A17-detail-ar
+ ON SCREEN: التذكرة | YAS2CR | Tiran Island boat trip  ·  الجمعة، 25 ديسمبر · 8:30 ص | إغلاق
+saved xml T6-A17-detail-ar
+shot T6-A17-detail-ar
+ TXT: التذكرة | YAS2CR | Tiran Island boat trip  ·  الجمعة، 25 ديسمبر · 8:30 ص | إغلاق
+ NODES: التذكرة@[540,1070] | YAS2CR@[540,1926] | Tiran Island boat trip  ·  الجمعة، 2@[540,2040] | إغلاق@[540,2209]
+ DESC: 
+ == T7-A17-actions-ar
+ ON SCREEN: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+saved xml T7-A17-actions-ar
+shot T7-A17-actions-ar
+ TXT: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص@[540,152] | الإجمالي@[607,238] | ⁦55 دولار⁩@[141,238] | اعرض الـQR@[540,351] | احجز تاني@[773,505] | إلغاء الحجز@[307,505] | رحلة مركب لجزيرة تيران@[615,710] | محجوز@[159,710] | UGHTCT@[540,798] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,881] | الخميس، 17 ديسمبر@[540,955] | 8:30 ص@[540,1026] | مكان الاستلام: Sunrise Hotel, Naama @[540,1100] | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص@[540,1174] | الإجمالي@[607,1269] | ⁦55 دولار⁩@[141,1269] | اعرض الـQR@[540,1382] | احجز تاني@[773,1536] | إلغاء الحجز@[307,1536] | رحلة مركب لجزيرة تيران@[615,1741] | محجوز@[159,1741] | D3SZKM@[540,1829] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,1912] | الخميس، 17 ديسمبر@[540,1986] | 8:30 ص@[540,2057] | مكان الاستلام: Sunrise Hotel, Naama @[540,2117] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ DESC: 
+##### D: A18 cancel sheet AR - keep booking #####
+ TAP 'إلغاء الحجز' at [307 505]
+ == T8-A18-sheet-ar
+ ON SCREEN: تلغي الحجز ده؟ | Test DesignReview  ·  YAS2CR | Tiran Island boat trip | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+saved xml T8-A18-sheet-ar
+shot T8-A18-sheet-ar
+ TXT: تلغي الحجز ده؟ | Test DesignReview  ·  YAS2CR | Tiran Island boat trip | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ NODES: تلغي الحجز ده؟@[539,876] | Test DesignReview  ·  YAS2CR@[539,1020] | Tiran Island boat trip@[539,1097] | الجمعة، 25 ديسمبر · 8:30 ص  ·  شخص و@[539,1174] | مفيش دفع مسجّل@[539,1304] | خلّي الحجز@[539,1458] | أيوه، الغي@[539,1591]
+ DESC: 
+ TAP 'خلّي الحجز' at [539 1458]
+ == T9-after-keep-ar
+ ON SCREEN: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+saved xml T9-after-keep-ar
+shot T9-after-keep-ar
+ TXT: وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | UGHTCT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | D3SZKM | الرئيسية | استكشف | حجوزاتي | حسابي
+##### E: A12 trip page AR #####
+ TAP 'الرحلات' at []
+ TAP 'Explore' at []
+ TAP 'استكشف' at []
+ == T10-trips-ar
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml T10-trips-ar
+shot T10-trips-ar
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ NODES: Wed, Dec 16@[561,323] | Gmail@[414,1615] | Photos@[666,1615] | YouTube@[918,1615] | Phone@[162,1970] | Messages@[414,1970] | Chrome@[666,1970] | Joe Sharm Travel@[918,1970]
+ TAP 'Tiran Island boat trip' at []
+##### F: A14f booking confirmed AR (QA booking) #####
+ TAP 'الرحلات' at []
+ TAP 'Explore' at []
+ TAP 'استكشف' at []
+ TAP 'Tiran Island boat trip' at []
+ departure at []
+ TAP 'احجز' at []
+ TAP 'تأكيد' at []
+ bottom CTA at [414 1615]
+ == T14-confirm-ar
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml T14-confirm-ar
+shot T14-confirm-ar
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ NODES: New in Gmail@[539,1642] | All the features you love with a fre@[540,1755] | GOT IT@[540,2263]
+ TAP 'تأكيد' at []
+ TAP 'أكد' at []
+ MISS bottom CTA
+shot T15-toast-ar
+ == T16-A14f-confirmed-ar
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml T16-A14f-confirmed-ar
+shot T16-A14f-confirmed-ar
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ NODES: New in Gmail@[539,1642] | All the features you love with a fre@[540,1755] | GOT IT@[540,2263]
+ DESC: 
+ BOOKED CODE: 
+##### LOGCAT JSDIR #####
+12-16 18:42:50.401  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:43:56.386  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:44:31.916  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:44:31.925  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:44:32.258  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:44:32.684  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:44:33.212  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:45:20.118  9159  9159 I JSDIR   : applyDirection rtl=false root=0 config=0 supportsRtl=true
+12-16 18:45:36.315  9159  9159 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:45:59.103  9963  9963 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:45:59.942  9963  9963 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:46:00.059  9963  9963 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:46:00.824  9963  9963 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+12-16 18:46:25.164  9963  9963 I JSDIR   : applyDirection rtl=true root=1 config=0 supportsRtl=true
+ logcat lines: 15
+no crash
+--- 1.57 AR tourist pass done ---
+total 10720
+-rw-r--r-- 1 runner runner   96092 Dec 16 18:42 S0-after-clear.png
+-rw-r--r-- 1 runner runner    5104 Dec 16 18:42 S0-after-clear.xml
+-rw-r--r-- 1 runner runner  723427 Dec 16 18:45 T0-home-en.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 18:45 T0-home-en.xml
+-rw-r--r-- 1 runner runner  172915 Dec 16 18:45 T1-account-en.png
+-rw-r--r-- 1 runner runner   18310 Dec 16 18:45 T1-account-en.xml
+-rw-r--r-- 1 runner runner 1394107 Dec 16 18:48 T10-trips-ar.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 18:48 T10-trips-ar.xml
+-rw-r--r-- 1 runner runner   54683 Dec 16 18:48 T14-confirm-ar.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 18:48 T14-confirm-ar.xml
+-rw-r--r-- 1 runner runner   54683 Dec 16 18:48 T15-toast-ar.png
+-rw-r--r-- 1 runner runner   54537 Dec 16 18:49 T16-A14f-confirmed-ar.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 18:49 T16-A14f-confirmed-ar.xml
+-rw-r--r-- 1 runner runner  177119 Dec 16 18:45 T2-after-ar.png
+-rw-r--r-- 1 runner runner   18446 Dec 16 18:45 T2-after-ar.xml
+-rw-r--r-- 1 runner runner  743114 Dec 16 18:46 T3-home-ar.png
+-rw-r--r-- 1 runner runner   30296 Dec 16 18:46 T3-home-ar.xml
+-rw-r--r-- 1 runner runner  214431 Dec 16 18:46 T4-A16-bookings-ar.png
+-rw-r--r-- 1 runner runner   18714 Dec 16 18:46 T4-A16-bookings-ar.xml
+-rw-r--r-- 1 runner runner  221475 Dec 16 18:46 T5-A16-bookings-ar-2.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:46 T5-A16-bookings-ar-2.xml
+-rw-r--r-- 1 runner runner  128925 Dec 16 18:47 T6-A17-detail-ar.png
+-rw-r--r-- 1 runner runner    4202 Dec 16 18:47 T6-A17-detail-ar.xml
+-rw-r--r-- 1 runner runner  221749 Dec 16 18:47 T7-A17-actions-ar.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:47 T7-A17-actions-ar.xml
+-rw-r--r-- 1 runner runner  216892 Dec 16 18:47 T8-A18-sheet-ar.png
+-rw-r--r-- 1 runner runner    4626 Dec 16 18:47 T8-A18-sheet-ar.xml
+-rw-r--r-- 1 runner runner  222344 Dec 16 18:48 T9-after-keep-ar.png
+-rw-r--r-- 1 runner runner   19729 Dec 16 18:48 T9-after-keep-ar.xml
+-rw-r--r-- 1 runner runner  356308 Dec 16 18:38 V0-home-ar.png
+-rw-r--r-- 1 runner runner   22525 Dec 16 18:38 V0-home-ar.xml
+-rw-r--r-- 1 runner runner  209260 Dec 16 18:38 V1-manifest-ar.png
+-rw-r--r-- 1 runner runner   22553 Dec 16 18:38 V1-manifest-ar.xml
+-rw-r--r-- 1 runner runner 1393942 Dec 16 18:42 V14-trips-ar.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 18:42 V14-trips-ar.xml
+-rw-r--r-- 1 runner runner  237174 Dec 16 18:38 V2-roles-ar.png
+-rw-r--r-- 1 runner runner   27217 Dec 16 18:38 V2-roles-ar.xml
+-rw-r--r-- 1 runner runner  179082 Dec 16 18:39 V3-scanlog-ar.png
+-rw-r--r-- 1 runner runner   17208 Dec 16 18:39 V3-scanlog-ar.xml
+-rw-r--r-- 1 runner runner  165911 Dec 16 18:39 V4-addbooking-ar.png
+-rw-r--r-- 1 runner runner   19530 Dec 16 18:39 V4-addbooking-ar.xml
+-rw-r--r-- 1 runner runner  156662 Dec 16 18:40 V5-profile-bottom-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:40 V5-profile-bottom-ar.xml
+-rw-r--r-- 1 runner runner  156662 Dec 16 18:40 V6-login-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:40 V6-login-ar.xml
+-rw-r--r-- 1 runner runner  156094 Dec 16 18:41 V7-tourist-home-ar.png
+-rw-r--r-- 1 runner runner   12798 Dec 16 18:41 V7-tourist-home-ar.xml
+-rw-r--r-- 1 runner runner  206984 Dec 16 18:41 V8-A16-bookings-ar.png
+-rw-r--r-- 1 runner runner   18372 Dec 16 18:41 V8-A16-bookings-ar.xml
+-rw-r--r-- 1 runner runner  210326 Dec 16 18:42 V9-A16-bookings-ar-2.png
+-rw-r--r-- 1 runner runner   18119 Dec 16 18:42 V9-A16-bookings-ar-2.xml
+-rw-r--r-- 1 runner runner    1436 Dec 16 18:49 jstdir.log
+-rw-r--r-- 1 runner runner 2311974 Dec 16 18:49 lc.txt
