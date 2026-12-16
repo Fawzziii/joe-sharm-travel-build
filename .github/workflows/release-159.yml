@@ -1,4 +1,4 @@
-name: release 1.58 (one-time)
+name: release 1.59 (one-time)
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
           [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
           yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
-      - name: Apply the 1.58 patch, compile and commit
+      - name: Apply the 1.59 patch, compile and commit
         run: |
           set -eu
-          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
+          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
           git apply --index /tmp/wave.patch
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
-          git commit -m '1.58: the manifest turns on RTL support and the rows stop flipping themselves; version 1.58 (60)'
+          git commit -m '1.59: every row pins its text to the start edge and its value to the end edge; version 1.59 (61)'
           git push origin HEAD:qa-1.20
       - name: Build and verify the signed APK
         env:
@@ -51,34 +51,34 @@ jobs:
           unset KS_B64
           bash ./gradlew :app:assembleRelease --no-daemon
           mkdir -p out
-          apk=out/JoeSharm-Travel-1.58.apk
+          apk=out/JoeSharm-Travel-1.59.apk
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           bt="$ANDROID_HOME/build-tools/34.0.0"
           "$bt/apksigner" verify --print-certs "$apk" | head -4
           "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
-          grep "^package: name='com.joesharmtravel.app' versionCode='60' versionName='1.58'" /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='61' versionName='1.59'" /tmp/badging.txt
           sha256sum "$apk" | tee out/sha.txt
           stat -c '%n %s bytes' "$apk"
-      - name: Publish the v1.58 release
+      - name: Publish the v1.59 release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          apk=out/JoeSharm-Travel-1.58.apk
+          apk=out/JoeSharm-Travel-1.59.apk
           SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
           SIZE="$(stat -c%s "$apk")"
           COMMIT="$(git rev-parse HEAD)"
           cat > notes.md <<NOTES
-          Joe Sharm Travel 1.58 (60)
+Joe Sharm Travel 1.59 (61)
 
-          What changed in 1.58:
-          - android:supportsRtl is on, so the framework mirrors the screen once instead of the app faking it.
-          - Every row builder stopped setting its own direction, and the bottom bar stopped reversing its own items.
-          - A temporary JSDIR log prints the resolved layout direction and the raw cancelledBy value for the Arabic pass.
+          What changed in 1.59:
+          - Every row now sets its own alignment: the text that opens the row is pinned to the start edge, the value that closes it to the end edge. In Arabic that is right and left; in English it is unchanged.
+          - Containers keep the framework's single mirror, so no row flips itself.
+          - Still a temporary JSDIR log, to read the resolved layout direction and the raw cancelledBy value on the phone.
           Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
           Source commit: $COMMIT
           APK SHA-256: $SHA
           Size: $SIZE bytes
           NOTES
-          gh release create v1.58 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.58" --notes-file notes.md --latest
-          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.58/JoeSharm-Travel-1.58.apk"
+          gh release create v1.59 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.59" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.59/JoeSharm-Travel-1.59.apk"
