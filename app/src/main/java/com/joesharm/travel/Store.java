@@ -913,6 +913,7 @@ public class Store {
         // recorded as the tourist. "tourist" stays only for a device with no account at all.
         User who = session();
         b.cancelledBy = who != null && who.uid != null && !who.uid.isEmpty() ? who.uid : "tourist";
+        b.cancelledAt = System.currentTimeMillis();
         b.refundAmount = refundDue(b);
         b.refunded = b.refundAmount == 0;
         List<Booking> all = bookings();

@@ -122,7 +122,8 @@ abstract class AuthScreens extends UiHelpers {
     String barTitle() {
         if ("prices".equals(screen)) return L4("Prices", "\u0426\u0435\u043d\u044b", "Prezzi", "\u0627\u0644\u0623\u0633\u0639\u0627\u0631");
         if ("booking".equals(screen)) return L4("Your booking", "\u0412\u0430\u0448\u0430 \u0431\u0440\u043e\u043d\u044c", "La tua prenotazione", "\u062d\u062c\u0632\u0643");
-        if ("publish".equals(screen)) return L4("Publish", "\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f", "Pubblica", "\u0646\u0634\u0631");
+        // EDT-05: the bar, the form and the button used to say three different things.
+        if ("publish".equals(screen)) return editTripId == null || editTripId.isEmpty() ? T("new_trip") : T("edit_trip");
         if ("users".equals(screen)) return L4("Users", "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438", "Utenti", "\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646");
         if ("articles".equals(screen)) return L4("Articles", "\u0421\u0442\u0430\u0442\u044c\u0438", "Articoli", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a");
         if ("article".equals(screen)) return L4("Article", "\u0421\u0442\u0430\u0442\u044c\u044f", "Articolo", "\u0627\u0644\u0645\u0642\u0627\u0644");

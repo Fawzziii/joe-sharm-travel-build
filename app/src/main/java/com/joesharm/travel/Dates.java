@@ -30,6 +30,28 @@ public class Dates {
     }
 
 
+    /**
+     * The date in three separate strings: weekday, day+month (+year when it is not this year), and
+     * the clock. One string let the year merge into the clock digits ("20271"), so the caller puts
+     * each part in its own view and the layout direction does the ordering.
+     */
+    public static String[] parts(String iso, String lang) {
+        Date d = parse(iso);
+        if (d == null) return new String[]{"", iso == null ? "" : iso, ""};
+        Locale loc;
+        String dayPat, datePat;
+        if ("ru".equals(lang)) { loc = new Locale("ru"); dayPat = "EEE"; datePat = "d MMM"; }
+        else if ("it".equals(lang)) { loc = Locale.ITALIAN; dayPat = "EEE"; datePat = "d MMM"; }
+        else if ("ar".equals(lang)) { loc = Locale.forLanguageTag("ar-u-nu-latn"); dayPat = "EEE"; datePat = "d MMMM"; }
+        else { loc = Locale.ENGLISH; dayPat = "EEE"; datePat = "d MMM"; }
+        if (yearDiffers(d)) datePat = datePat + " yyyy";
+        String weekday = new SimpleDateFormat(dayPat, loc).format(d);
+        String day = new SimpleDateFormat(datePat, loc).format(d);
+        String clock = time(new SimpleDateFormat("HH:mm", Locale.US).format(d), lang);
+        return new String[]{weekday, day, clock};
+    }
+
+
     /** True when this date is not in the current year, so the year has to be shown. */
     static boolean yearDiffers(Date d) {
         java.util.Calendar now = java.util.Calendar.getInstance();

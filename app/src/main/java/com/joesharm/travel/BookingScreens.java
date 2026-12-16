@@ -82,7 +82,31 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout who = cardPlain(0, 4);
         drow(who, T("name_lbl"), k.name, INK);
         final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
-        if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), ltrBlock(shownPhone), INK);
+        if (adminUi() && !shownPhone.isEmpty()) {
+            LinearLayout phRow = plainRow();
+            phRow.addView(atStart(tv(T("phone"), 13, MUTED, false)));
+            phRow.addView(atEnd(tv(ltrBlock(shownPhone), 15, INK, true)),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            android.widget.ImageView waIcon = new android.widget.ImageView(this);
+            waIcon.setImageResource(R.drawable.ic_wa);
+            waIcon.setContentDescription(T("call_customer"));
+            LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(dp(24), dp(24));
+            wlp.leftMargin = dp(12);
+            phRow.addView(waIcon, wlp);
+            if (rtl()) mirrorRow(phRow);
+            phRow.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    String digits = shownPhone.replaceAll("[^0-9]", "");
+                    if (digits.isEmpty()) return;
+                    String msg = T("book") + ": " + tripName(k) + " \u00b7 " + k.date;
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + digits + "?text=" + android.net.Uri.encode(msg)))); }
+                    catch (Exception e) { toast(T("call_customer")); }
+                }
+            });
+            who.addView(phRow);
+        } else if (adminUi()) {
+            drow(who, T("phone"), ltrBlock(shownPhone), INK);
+        }
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
         if (!live && k.cancelledAt > 0) drow(who, T("cancelled_on"), Dates.ts(k.cancelledAt, LN[li]), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
@@ -91,20 +115,7 @@ abstract class BookingScreens extends ExtraScreens {
             drow(who, T("cancelled_by"), by, INK);
         }
         f.addView(who, lp(0));
-        if (adminUi() && !shownPhone.isEmpty()) {
-            // A quiet request, not a second filled action: the desk calls from the booking it is reading.
-            Button wa = btnQuiet(T("call_customer"));
-            wa.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    String digits = shownPhone.replaceAll("[^0-9]", "");
-                    if (digits.isEmpty()) return;
-                    String msg = T("book") + ": " + k.title + " \u00b7 " + k.date;
-                    try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://wa.me/" + digits + "?text=" + android.net.Uri.encode(msg)))); }
-                    catch (Exception e) { toast(T("call_customer")); }
-                }
-            });
-            f.addView(wa, btnLp(10, 48));
-        }
+
 
         // One badge, in the block's own title: Total, Collected and Remaining are numbers, not states.
         LinearLayout payHead = new LinearLayout(this);
@@ -125,7 +136,7 @@ abstract class BookingScreens extends ExtraScreens {
         payHead.addView(stateBadge);
         f.addView(payHead, lp(16));
         LinearLayout pay = cardPlain(0, 4);
-        if (live) drow(pay, T("payment_method"), payLabel(k), INK);
+        drow(pay, T("payment_method"), payLabel(k), INK);
         drow(pay, T("total_lbl"), bookingTotalMoney(k), INK);
         // Green is for money that arrived. Zero collected is a fact, not a success.
         drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()),
@@ -320,20 +331,26 @@ abstract class BookingScreens extends ExtraScreens {
             FrameLayout ph = photo(t.photos().get(0), 44, 12, false);
             row.addView(ph, new LinearLayout.LayoutParams(dp(44), dp(44)));
             TextView nm = tv(t.title(li), 17, INK, true);
-            nm.setMaxLines(1);
+            nm.setMaxLines(2);
             nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams nlp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             nlp2.leftMargin = dp(12);
+            nlp2.rightMargin = dp(12);
             row.addView(nm, nlp2);
             // The booking form charges usdPrice(), so this screen must show usdPrice(): a trip with
             // only a legacy price read "set price" here while the form charged 55.
             long shownPrice = t.usdPrice();
             boolean has = shownPrice > 0;
-            TextView pr = tv(has ? amountWithCode(shownPrice, "USD") : T("set_price"), 16, has ? NAVY : 0xFF8A6A1F, true);
+            TextView pr = tv(has ? ltrBlock(amountWithCode(shownPrice, "USD")) : T("set_price"), 16, has ? NAVY : 0xFF8A6A1F, true);
             row.addView(pr);
             TextView chev = tv(T("edit"), 13, 0xFF8A6A1F, false);
-            LinearLayout.LayoutParams chp = new LinearLayout.LayoutParams(-2, -2);
-            chp.leftMargin = dp(8);
+            chev.setGravity(Gravity.CENTER);
+            chev.setMinWidth(dp(44));
+            chev.setMinHeight(dp(44));
+            LinearLayout.LayoutParams chp = new LinearLayout.LayoutParams(-2, dp(44));
+            // Air on both sides: the gap has to survive the row being mirrored for Arabic.
+            chp.leftMargin = dp(12);
+            chp.rightMargin = dp(12);
             row.addView(chev, chp);
             if (rtl()) mirrorRow(row);
             row.setOnClickListener(new View.OnClickListener() {
@@ -1368,13 +1385,13 @@ abstract class BookingScreens extends ExtraScreens {
         exEn.setSingleLine(false);
         exEn.setMinLines(3);
         if (editing != null) exEn.setText(editing.exEn);
-        final EditText price = field(T("f_price"), false);
+        final EditText price = field("40 USD", false);
         price.setInputType(InputType.TYPE_CLASS_NUMBER);
         price.setText(editing == null ? "" : String.valueOf(editing.price));
-        final EditText seats = field(T("seats_per_dep"), false);
+        final EditText seats = field("20", false);
         seats.setInputType(InputType.TYPE_CLASS_NUMBER);
         seats.setText(editing == null ? "12" : String.valueOf(Math.max(1, editing.seatsTotal)));
-        final EditText hours = field(T("trip_len"), false);
+        final EditText hours = field("5 h", false);
         hours.setInputType(InputType.TYPE_CLASS_NUMBER);
         hours.setText(editing == null ? "8" : String.valueOf(Math.max(1, editing.durationMin() / 60)));
         final EditText meet = field(T("pickup_hint"), false);
@@ -1419,40 +1436,69 @@ abstract class BookingScreens extends ExtraScreens {
         final EditText seasonPct = field("0", false);
         seasonPct.setInputType(InputType.TYPE_CLASS_NUMBER);
         if (editing != null && editing.seasonPercent > 0) seasonPct.setText(String.valueOf(editing.seasonPercent));
-        final EditText seasonFrom = field("2026-01-01", false);
+        final EditText seasonFrom = field("yyyy-mm-dd", false);
         if (editing != null) seasonFrom.setText(editing.seasonFrom);
-        final EditText seasonTo = field("2026-01-01", false);
+        final EditText seasonTo = field("yyyy-mm-dd", false);
         if (editing != null) seasonTo.setText(editing.seasonTo);
+        for (EditText df : new EditText[]{seasonFrom, seasonTo}) {
+            df.setFocusable(false);
+            df.setClickable(true);
+            df.setCompoundDrawablesWithIntrinsicBounds(0, 0, android.R.drawable.ic_menu_my_calendar, 0);
+            df.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { pickDay((EditText) v); }
+            });
+        }
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.TOP);
+        // EDT-02: a label that wrapped to two lines pushed its input 21dp below the others.
         LinearLayout col1 = new LinearLayout(this);
         col1.setOrientation(LinearLayout.VERTICAL);
-        col1.addView(fieldLabel(T("f_price")));
+        col1.addView(singleLineLabel(T("f_price")));
         col1.addView(price, lp(4));
         LinearLayout col2 = new LinearLayout(this);
         col2.setOrientation(LinearLayout.VERTICAL);
-        col2.addView(fieldLabel(T("seats_per_dep")));
+        col2.addView(singleLineLabel(T("seats_per_dep")));
         col2.addView(seats, lp(4));
         LinearLayout col3 = new LinearLayout(this);
         col3.setOrientation(LinearLayout.VERTICAL);
-        col3.addView(fieldLabel(T("trip_len")));
+        col3.addView(singleLineLabel(T("trip_len")));
         col3.addView(hours, lp(4));
         LinearLayout.LayoutParams cp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        cp1.rightMargin = dp(5);
+        cp1.rightMargin = dp(8);
         LinearLayout.LayoutParams cp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        cp2.rightMargin = dp(5);
+        cp2.rightMargin = dp(8);
         LinearLayout.LayoutParams cp3 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         priceRow.addView(col1, cp1);
         priceRow.addView(col2, cp2);
         priceRow.addView(col3, cp3);
         b.addView(sectionHead(L4("Price and schedule", "\u0426\u0435\u043d\u0430 \u0438 \u0440\u0430\u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0435", "Prezzo e orari", "\u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f")), lp(24));
         b.addView(priceRow, lp(8));
-        String[] lbls = {T("child_price"), T("season_pct"), T("season_from"), T("season_to")};
-        EditText[] inps = {childPrice, seasonPct, seasonFrom, seasonTo};
-        for (int i = 0; i < lbls.length; i++) {
-            b.addView(fieldLabel(lbls[i]), lp(8));
-            b.addView(inps[i], lp(4));
-        }
+        b.addView(fieldLabel(T("child_price")), lp(8));
+        b.addView(childPrice, lp(4));
+        b.addView(fieldLabel(T("season_pct")), lp(8));
+        b.addView(seasonPct, lp(4));
+        LinearLayout seasonRow = new LinearLayout(this);
+        seasonRow.setGravity(Gravity.TOP);
+        LinearLayout sc1 = new LinearLayout(this);
+        sc1.setOrientation(LinearLayout.VERTICAL);
+        sc1.addView(singleLineLabel(T("season_from")));
+        sc1.addView(seasonFrom, lp(4));
+        LinearLayout sc2 = new LinearLayout(this);
+        sc2.setOrientation(LinearLayout.VERTICAL);
+        sc2.addView(singleLineLabel(T("season_to")));
+        sc2.addView(seasonTo, lp(4));
+        LinearLayout.LayoutParams sl1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        sl1.rightMargin = dp(8);
+        LinearLayout.LayoutParams sl2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        seasonRow.addView(sc1, sl1);
+        seasonRow.addView(sc2, sl2);
+        b.addView(seasonRow, lp(8));
+        TextView clearSeason = textLink(T("clear"));
+        clearSeason.setPadding(0, dp(6), 0, 0);
+        clearSeason.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { seasonFrom.setText(""); seasonTo.setText(""); }
+        });
+        b.addView(clearSeason, lp(2));
         b.addView(fieldLabel(T("pickup")), lp(10));
         b.addView(meet, lp(4));
         b.addView(fieldLabel(T("f_guide")), lp(10));
@@ -1550,6 +1596,11 @@ abstract class BookingScreens extends ExtraScreens {
                 if (t.seasonPercent > 60) t.seasonPercent = 60;
                 t.seasonFrom = seasonFrom.getText().toString().trim();
                 t.seasonTo = seasonTo.getText().toString().trim();
+                if (!t.seasonFrom.isEmpty() && !t.seasonTo.isEmpty()
+                        && t.seasonFrom.compareTo(t.seasonTo) > 0) {
+                    toast(T("season_range_bad"));
+                    return;
+                }
                 try { t.seatsTotal = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception e) { t.seatsTotal = 10; }
                 try { t.durMin = Math.max(1, Integer.parseInt(hours.getText().toString().trim())) * 60; }
                 catch (Exception e) { t.durMin = 480; }
@@ -1607,6 +1658,21 @@ abstract class BookingScreens extends ExtraScreens {
         // The save lives in the sticky bar under the form, not at the end of a long scroll.
         tripSaveAction = new Runnable() { public void run() { save.performClick(); } };
         // A trip is never deleted from the app: Hide covers it, and a real trip has bookings and a past.
+    }
+
+
+    /** EDT-04: the day is picked from a calendar and stored as the yyyy-MM-dd the app reads. */
+    void pickDay(final EditText target) {
+        java.util.Date cur = Dates.parse(target.getText().toString().trim().isEmpty()
+                ? "2026-01-01" : target.getText().toString().trim());
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        if (cur != null) c.setTime(cur);
+        new android.app.DatePickerDialog(this, new android.app.DatePickerDialog.OnDateSetListener() {
+            public void onDateSet(android.widget.DatePicker dp, int y, int m, int d) {
+                target.setText(String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d));
+            }
+        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH),
+                c.get(java.util.Calendar.DAY_OF_MONTH)).show();
     }
 
 

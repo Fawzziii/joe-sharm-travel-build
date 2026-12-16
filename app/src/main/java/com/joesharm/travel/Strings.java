@@ -160,6 +160,8 @@ public class Strings {
         P("seats", "Number of seats", "Количество мест", "Numero di posti", "عدد المقاعد");
         P("cancel", "Cancel", "Отмена", "Annulla", "إلغاء");
         P("confirm", "Confirm booking", "Подтвердить", "Conferma prenotazione", "تأكيد الحجز");
+        P("clear", "Clear", "\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c", "Cancella", "مسح");
+        P("season_range_bad", "The season end must come after its start", "\u041a\u043e\u043d\u0435\u0446 \u0441\u0435\u0437\u043e\u043d\u0430 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u043f\u043e\u0437\u0436\u0435 \u043d\u0430\u0447\u0430\u043b\u0430", "La fine della stagione deve venire dopo l'inizio", "نهاية الموسم لازم تكون بعد بدايته");
         P("bad_data", "Check your details (1 to 10 seats)", "Проверьте данные (от 1 до 10 мест)", "Controlla i dati (da 1 a 10 posti)", "راجع البيانات (مقاعد من 1 إلى 10)");
         P("no_enough", "Not enough seats", "Недостаточно мест", "Posti insufficienti", "المقاعد مش كفاية");
         P("booked_toast", "Booked. Ticket code: ", "Забронировано. Код билета: ", "Prenotato. Codice biglietto: ", "تم الحجز. كود التذكرة: ");
@@ -256,7 +258,7 @@ public class Strings {
         P("new_trip", "New trip", "Новая поездка", "Nuova gita", "رحلة جديدة");
         P("f_title", "Trip title", "Название", "Titolo della gita", "اسم الرحلة");
         P("f_desc", "Short description", "Краткое описание", "Descrizione breve", "وصف قصير");
-        P("f_title_en", "Title in English (optional)", "Название по-английски (необязательно)", "Titolo in inglese (facoltativo)", "اسم الرحلة بالإنجليزي (اختياري)");
+        P("f_title_en", "Title in English", "Название по-английски", "Titolo in inglese", "اسم الرحلة بالإنجليزي");
         P("f_title_ru", "Title in Russian (optional)", "Название по-русски (необязательно)", "Titolo in russo (facoltativo)", "اسم الرحلة بالروسي (اختياري)");
         P("f_desc_en", "Description in English (optional)", "Описание по-английски (необязательно)", "Descrizione in inglese (facoltativa)", "الوصف بالإنجليزي (اختياري)");
         P("f_desc_ru", "Description in Russian (optional)", "Описание по-русски (необязательно)", "Descrizione in russo (facoltativa)", "الوصف بالروسي (اختياري)");
@@ -333,7 +335,7 @@ public class Strings {
         P("hotel", "Hotel name (pickup)", "Название отеля (трансфер)", "Nome dell'hotel (pick-up)", "اسم الفندق (للتوصيل)");
         P("cancel_book", "Cancel booking", "Отменить бронь", "Annulla prenotazione", "إلغاء الحجز");
         P("cancel_paid_contact", "This booking is paid and this trip has no free cancellation. Please contact us to cancel it.", "Бронь оплачена, а у этой поездки нет бесплатной отмены. Свяжитесь с нами, чтобы отменить её.", "Questa prenotazione è pagata e il viaggio non prevede la cancellazione gratuita. Contattaci per annullarla.", "الحجز ده مدفوع والرحلة دي مفيهاش إلغاء مجاني. كلمنا عشان نلغيه ليك.");
-        P("contact_guide", "Your guide", "Ваш гид", "La tua guida", "الجايد بتاعك");
+        P("contact_guide", "Your guide", "Ваш гид", "La tua guida", "رقم المرشد");
         P("contact_support", "Support", "Поддержка", "Assistenza", "الدعم");
         P("contact_cancel", "Cancellations", "Отмены", "Cancellazioni", "الإلغاء");
         P("contact_wa", "WhatsApp", "WhatsApp", "WhatsApp", "واتساب");
@@ -538,7 +540,7 @@ public class Strings {
         P("home_explore", "Explore", "Обзор", "Esplora", "استكشف");
         P("home_top_rated", "Top rated", "Лучшие оценки", "I più votati", "الأعلى تقييماً");
         P("all", "All", "Все", "Tutti", "الكل");
-        P("cancelled_tag", "Cancelled", "Отменённые", "Annullate", "ملغية");
+        P("cancelled_tag", "Cancelled", "Отменён", "Annullata", "ملغي");
         P("unpaid_chip", "Unpaid", "Не оплачено", "Non pagato", "غير مدفوع");
         P("deposit_chip", "Deposit", "Аванс", "Acconto", "عربون");
         P("unpaid_state", "Unpaid", "\u041d\u0435 \u043e\u043f\u043b\u0430\u0447\u0435\u043d\u043e", "Non pagato", "\u063a\u064a\u0631 \u0645\u062f\u0641\u0648\u0639");
@@ -743,6 +745,7 @@ public class Strings {
         P("act_kind_users", "People", "\u041b\u044e\u0434\u0438", "Persone", "\u0627\u0644\u0646\u0627\u0633");
         P("act_kind_checkin", "Check-in", "\u041f\u043e\u0441\u0430\u0434\u043a\u0430", "Check-in", "\u0627\u0644\u062d\u0636\u0648\u0631");
         P("days_word", "days", "\u0434\u043d\u0435\u0439", "giorni", "\u064a\u0648\u0645");
+        P("book_for_amount", "Book for %1$s", "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0437\u0430 %1$s", "Prenota per %1$s", "احجز بـ%1$s");
         P("add_booking", "Add booking", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u044c", "Aggiungi prenotazione", "\u0625\u0636\u0627\u0641\u0629 \u062d\u062c\u0632");
         P("walkin_pick_trip", "Which trip?", "\u041a\u0430\u043a\u0430\u044f \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u044f?", "Quale escursione?", "\u0623\u0646\u0647\u064a \u0631\u062d\u0644\u0629\u061f");
         P("walkin_pick_date", "Which departure?", "\u041a\u0430\u043a\u043e\u0439 \u0440\u0435\u0439\u0441?", "Quale partenza?", "\u0623\u0646\u0647\u064a \u0645\u0648\u0639\u062f\u061f");
@@ -813,8 +816,8 @@ public class Strings {
         P("no_end", "No end date", "Без даты окончания", "Senza fine", "من غير نهاية");
         P("upcoming_dep", "Upcoming departures", "Ближайшие выезды", "Prossime partenze", "المواعيد الجاية");
         P("upcoming_note", "Next 90 days, extends on its own", "Следующие 90 дней, продлевается автоматически", "Prossimi 90 giorni, si estende da solo", "90 يوم قدام، وبيتمدد لوحده");
-        P("seats_per_dep", "Seats per departure", "Мест на выезд", "Posti per partenza", "المقاعد في كل موعد");
-        P("trip_len", "Trip length", "Длительность", "Durata", "مدة الرحلة");
+        P("seats_per_dep", "Seats", "Мест", "Posti", "المقاعد");
+        P("trip_len", "Hours", "Часы", "Ore", "الساعات");
         P("hours_n", "%d h", "%d ч", "%d h", "%d ساعة");
         P("keep_bookings", "Existing bookings are kept. Seats stay with each departure.", "Существующие брони сохраняются. Места остаются за каждым выездом.", "Le prenotazioni restano. I posti restano per ogni partenza.", "الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل موعد.");
         P("keep_dates", "A date with bookings is never removed, and its booked seats are never reset.", "Дата с бронями не удаляется, а занятые места не сбрасываются.", "Una data con prenotazioni non viene rimossa e i posti occupati non si azzerano.", "أي موعد عليه حجز مش بيتشال، والمقاعد المحجوزة فيه مش بتترجع صفر.");

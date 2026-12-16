@@ -1505,6 +1505,8 @@ class AdminExtra {
         // The price this screen is showing, so a change underneath it is caught before the booking.
         final long[] shownPrice = new long[]{sel.price};
         final TextView totalValue = m.tv(m.money(sel.price), 15, MainActivity.INK, true);
+        // AR-20: a money button says the number it commits.
+        final Button go = m.btn(String.format(m.T("book_for_amount"), m.money(sel.price)), MainActivity.CORAL);
         LinearLayout tr = m.plainRow();
         tr.addView(m.tv(m.T("walkin_total"), 13, MainActivity.MUTED, false),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -1518,11 +1520,13 @@ class AdminExtra {
             public void afterTextChanged(android.text.Editable e) {
                 int n;
                 try { n = Integer.parseInt(e.toString().trim()); } catch (Exception x) { n = 0; }
-                totalValue.setText(m.money(n < 1 ? sel.price : sel.price * n));
+                long total = n < 1 ? sel.price : sel.price * n;
+                totalValue.setText(m.money(total));
+                // AR-20: a money button says the number it commits.
+                go.setText(String.format(m.T("book_for_amount"), m.money(total)));
             }
         });
 
-        Button go = m.btn(m.T("add_booking"), MainActivity.CORAL);
         go.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (m.busy) return;

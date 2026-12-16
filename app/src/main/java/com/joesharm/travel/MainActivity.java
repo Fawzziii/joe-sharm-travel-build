@@ -243,6 +243,7 @@ public class MainActivity extends BookingScreens {
         else if ("book".equals(screen) && !staffUi()) padBottom += 88;
         else if ("confirm".equals(screen) && !staffUi()) padBottom += 88;
         else if ("publish".equals(screen)) padBottom += 72;
+        else if ("walkin".equals(screen)) padBottom += 72;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
         else if ("login".equals(screen)) loginScreen(body);

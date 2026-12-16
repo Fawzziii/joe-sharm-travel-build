@@ -1986,7 +1986,7 @@ abstract class UiBase extends Activity {
 
     /** DS-14.3: the text that opens the row. Explicit, because a bare TextView falls back to the left. */
     TextView atStart(TextView t) {
-        t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        t.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }
@@ -1994,7 +1994,7 @@ abstract class UiBase extends Activity {
 
     /** DS-14.3: the value that closes the row. */
     TextView atEnd(TextView t) {
-        t.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        t.setGravity((rtl() ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL);
         t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }
@@ -2012,6 +2012,15 @@ abstract class UiBase extends Activity {
     TextView fieldLabel(String text) {
         TextView t = tv(text, 15, NAVY, true);
         t.setPadding(0, 0, 0, dp(8));
+        return t;
+    }
+
+    /** A label that must never wrap: three side-by-side fields align only if their labels do. */
+    TextView singleLineLabel(String text) {
+        TextView t = tv(text, 13, NAVY, true);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setPadding(0, 0, 0, dp(6));
         return t;
     }
 
