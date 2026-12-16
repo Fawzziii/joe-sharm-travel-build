@@ -537,9 +537,7 @@ abstract class TouristScreens extends AuthScreens {
             LinearLayout.LayoutParams msp = new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT);
             msp.leftMargin = dp(12);
             msp.rightMargin = dp(12);
-            TextView mvLeft = tv(seatsLeftPhrase(d.seatsLeft), 13, MUTED, false);
-            mvLeft.setGravity(Gravity.END);
-            mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+            TextView mvLeft = atEnd(tv(seatsLeftPhrase(d.seatsLeft), 13, MUTED, false));
             row.addView(mvLeft, msp);
             TextView ring = tv("", 13, Color.WHITE, true);
             ring.setGravity(Gravity.CENTER);
@@ -549,7 +547,6 @@ abstract class TouristScreens extends AuthScreens {
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { chosen[0] = d.start; paint.run(); }
             });
-            if (rtl()) { mvLeft.setGravity(Gravity.START); mvLeft.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
             card.addView(row);
             shown++;
         }

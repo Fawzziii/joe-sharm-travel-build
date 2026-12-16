@@ -880,6 +880,10 @@ abstract class UiBase extends Activity {
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
+        // DS-14.3: a bare TextView falls back to the left, which put every row's text at the middle
+        // of its box once the containers mirrored. Start is the row's opening edge in both directions.
+        t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         return t;
     }
 
@@ -1963,6 +1967,22 @@ abstract class UiBase extends Activity {
         TextView t = tv(s, 13, INK, true);
         t.setPadding(dp(4), 0, dp(4), 0);
         if (rtl()) { t.setGravity(Gravity.START); t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); }
+        return t;
+    }
+
+
+    /** DS-14.3: the text that opens the row. Explicit, because a bare TextView falls back to the left. */
+    TextView atStart(TextView t) {
+        t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        return t;
+    }
+
+
+    /** DS-14.3: the value that closes the row. */
+    TextView atEnd(TextView t) {
+        t.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
         return t;
     }
 

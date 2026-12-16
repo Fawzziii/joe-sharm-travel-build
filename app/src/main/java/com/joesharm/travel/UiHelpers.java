@@ -920,15 +920,12 @@ abstract class UiHelpers extends UiWidgets {
     void kv(LinearLayout box, String key, String val, int valColor) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView kt = tv(key, 13, MUTED, false);
+        TextView kt = atStart(tv(key, 13, MUTED, false));
         row.addView(kt, new LinearLayout.LayoutParams(-2, -2));
-        TextView v = tv(val, 15, valColor, true);
-        v.setGravity(Gravity.END);
-        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        TextView v = atEnd(tv(val, 15, valColor, true));
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(0, -2, 1f);
         vp.leftMargin = dp(10); vp.rightMargin = dp(10);
         row.addView(v, vp);
-        if (rtl()) { v.setGravity(Gravity.START); v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
         box.addView(row, lp(5));
     }
 
@@ -1410,12 +1407,10 @@ abstract class UiHelpers extends UiWidgets {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        TextView l = tv(label, 13, MUTED, false);
-        TextView v = tv(value, 15, color, true);
-        v.setGravity(Gravity.END);
+        TextView l = atStart(tv(label, 13, MUTED, false));
+        TextView v = atEnd(tv(value, 15, color, true));
         r.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         r.addView(v);
-        if (rtl()) { v.setGravity(Gravity.START); mirrorRow(r); }
         return r;
     }
 

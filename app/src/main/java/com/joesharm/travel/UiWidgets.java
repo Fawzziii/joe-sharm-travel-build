@@ -497,13 +497,12 @@ abstract class UiWidgets extends UiBase {
     void linkRow(LinearLayout c, String label, final int target) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView lb = tv(label, 15, INK, false);
+        TextView lb = atStart(tv(label, 15, INK, false));
         LinearLayout.LayoutParams lbp = new LinearLayout.LayoutParams(0, -2, 1f);
         lbp.rightMargin = dp(10); lbp.leftMargin = dp(10);
         row.addView(lb, lbp);
         TextView ch = tv(rtl() ? "\u2039" : "\u203A", 20, TEAL, true);
         row.addView(ch);
-        if (rtl()) { lb.setGravity(Gravity.START); lb.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
         row.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { tab = target; screen = "home"; render(); }
         });
@@ -527,7 +526,7 @@ abstract class UiWidgets extends UiBase {
     void notifRow(LinearLayout c, final String label, final String ch) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView lb = tv(label, 13, INK, false);
+        TextView lb = atStart(tv(label, 13, INK, false));
         LinearLayout.LayoutParams lbp = new LinearLayout.LayoutParams(0, -2, 1f);
         lbp.rightMargin = dp(10); lbp.leftMargin = dp(10);
         row.addView(lb, lbp);
@@ -549,7 +548,6 @@ abstract class UiWidgets extends UiBase {
         });
         row.addView(test);
         row.addView(sw);
-        if (rtl()) { lb.setGravity(Gravity.START); lb.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
         c.addView(row, lp(4));
     }
 

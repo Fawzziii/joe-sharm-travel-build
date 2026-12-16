@@ -237,16 +237,13 @@ abstract class BookingScreens extends ExtraScreens {
             box.addView(dv);
         }
         LinearLayout row = plainRow();
-        TextView kt = tv(key, 13, MUTED, false);
+        TextView kt = atStart(tv(key, 13, MUTED, false));
         row.addView(kt, new LinearLayout.LayoutParams(-2, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView v = tv(val, 15, valColor, true);
-        v.setGravity(Gravity.END);
-        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        TextView v = atEnd(tv(val, 15, valColor, true));
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         vp.leftMargin = dp(10);
         vp.rightMargin = dp(10);
         row.addView(v, vp);
-        if (rtl()) { v.setGravity(Gravity.START); v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
         box.addView(row);
     }
 

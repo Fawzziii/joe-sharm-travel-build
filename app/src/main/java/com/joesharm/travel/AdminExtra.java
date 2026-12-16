@@ -219,9 +219,9 @@ class AdminExtra {
         LinearLayout r = new LinearLayout(m);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(0, m.dp(5), 0, m.dp(5));
-        TextView l = m.tv(label, 13, MainActivity.MUTED, false);
-        r.addView(l, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        r.addView(m.tv(value, 13, MainActivity.INK, true));
+        r.addView(m.atStart(m.tv(label, 13, MainActivity.MUTED, false)),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        r.addView(m.atEnd(m.tv(value, 13, MainActivity.INK, true)));
         if (m.rtl()) m.mirrorRow(r);
         c.addView(r);
     }
@@ -916,11 +916,11 @@ class AdminExtra {
             c.setElevation(m.dp(2));
             LinearLayout head = new LinearLayout(m);
             head.setGravity(Gravity.CENTER_VERTICAL);
-            TextView title = m.tv(rows.get(0).title, 15, MainActivity.INK, true);
+            TextView title = m.atStart(m.tv(rows.get(0).title, 15, MainActivity.INK, true));
             title.setMaxLines(2);
             head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView count = m.tv(String.format(java.util.Locale.US, m.T("manifest_count"), m.nd(String.valueOf(in)), m.nd(String.valueOf(people))),
-                    13, in >= people && people > 0 ? 0xFF157347 : 0xFF4A5560, true);
+            TextView count = m.atEnd(m.tv(String.format(java.util.Locale.US, m.T("manifest_count"), m.nd(String.valueOf(in)), m.nd(String.valueOf(people))),
+                    13, in >= people && people > 0 ? 0xFF157347 : 0xFF4A5560, true));
             head.addView(count);
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
@@ -963,13 +963,13 @@ class AdminExtra {
                 row.setPadding(0, m.dp(8), 0, m.dp(8));
                 LinearLayout top = new LinearLayout(m);
                 top.setGravity(Gravity.CENTER_VERTICAL);
-                TextView who = m.tv(m.friendlyName(k.name), 17, MainActivity.INK, true);
+                TextView who = m.atStart(m.tv(m.friendlyName(k.name), 17, MainActivity.INK, true));
                 who.setMaxLines(1);
                 who.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 top.addView(who, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 TextView mark = k.usedAt > 0
-                        ? m.tv(m.T("checked_in"), 13, 0xFF157347, true)
-                        : m.tv(m.T("not_checked_in"), 13, 0xFF8A6A1F, false);
+                        ? m.atEnd(m.tv(m.T("checked_in"), 13, 0xFF157347, true))
+                        : m.atEnd(m.tv(m.T("not_checked_in"), 13, 0xFF8A6A1F, false));
                 LinearLayout.LayoutParams mkp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 mkp.leftMargin = m.dp(10);
@@ -1132,10 +1132,10 @@ class AdminExtra {
                 LinearLayout top = new LinearLayout(m);
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 String nm = bk != null ? m.friendlyName(bk.name) : ref;
-                top.addView(m.tv(nm + (bk != null ? "  \u00b7  " + bk.code : ""), 15, MainActivity.INK, true),
+                top.addView(m.atStart(m.tv(nm + (bk != null ? "  \u00b7  " + m.ltrBlock(bk.code) : ""), 15, MainActivity.INK, true)),
                         new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (action.startsWith("check_in_reset")) {
-                    TextView rb = m.tv(m.T("reset_tag"), 12, 0xFF8A6A1F, true);
+                    TextView rb = m.atEnd(m.tv(m.T("reset_tag"), 12, 0xFF8A6A1F, true));
                     rb.setBackground(m.round(0xFFFBF3DF, 8));
                     rb.setPadding(m.dp(8), m.dp(4), m.dp(8), m.dp(4));
                     top.addView(rb);
@@ -1295,12 +1295,12 @@ class AdminExtra {
             row.setMinimumHeight(m.dp(56));
             LinearLayout col = new LinearLayout(m);
             col.setOrientation(LinearLayout.VERTICAL);
-            col.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
-            col.addView(m.tv(u.email, 13, 0xFF4A5560, false), m.lp(2));
+            col.addView(m.atStart(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true)));
+            col.addView(m.atStart(m.tv(u.email, 13, 0xFF4A5560, false)), m.lp(2));
             row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // A role badge states a fact, so it never borrows the green that means money or boarding.
             String label = admin == null ? "\u2014" : (admin ? m.T("r_admin") : m.T("r_tourist"));
-            TextView badge = m.tv(label, 12, admin != null && admin ? 0xFFFFFFFF : MainActivity.NAVY, true);
+            TextView badge = m.atEnd(m.tv(label, 12, admin != null && admin ? 0xFFFFFFFF : MainActivity.NAVY, true));
             badge.setBackground(m.round(admin != null && admin ? MainActivity.NAVY : 0xFFEDE6D6, 8));
             badge.setGravity(Gravity.CENTER);
             badge.setPadding(m.dp(10), 0, m.dp(10), 0);
@@ -1343,15 +1343,13 @@ class AdminExtra {
                 TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
                 nm.setMaxLines(2);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(m.atStart(nm), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(m.dp(72), ViewGroup.LayoutParams.WRAP_CONTENT);
                 pp.leftMargin = m.dp(12);
                 pp.rightMargin = m.dp(12);
-                TextView price = m.tv(m.money(t.price), 15, MainActivity.INK, true);
-                price.setGravity(Gravity.END);
-                price.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+                TextView price = m.atEnd(m.tv(m.money(t.price), 15, MainActivity.INK, true));
                 row.addView(price, pp);
-                if (m.rtl()) { price.setGravity(Gravity.START); price.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); m.mirrorRow(row); }
+
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkTripId = t.id; walkDate = ""; m.render(); }
                 });
@@ -1397,15 +1395,13 @@ class AdminExtra {
                 TextView depWhen = m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, true);
                 depWhen.setMaxLines(1);
                 depWhen.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                row.addView(depWhen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(m.atStart(depWhen), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(m.dp(96), ViewGroup.LayoutParams.WRAP_CONTENT);
                 sp.leftMargin = m.dp(12);
                 sp.rightMargin = m.dp(12);
-                TextView left = m.tv(m.seatsLeftPhrase(d.seatsLeft), 13, MainActivity.MUTED, false);
-                left.setGravity(Gravity.END);
-                left.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+                TextView left = m.atEnd(m.tv(m.seatsLeftPhrase(d.seatsLeft), 13, MainActivity.MUTED, false));
                 row.addView(left, sp);
-                if (m.rtl()) { left.setGravity(Gravity.START); left.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); m.mirrorRow(row); }
+
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkDate = d.start; m.render(); }
                 });
@@ -1532,9 +1528,9 @@ class AdminExtra {
     /** One read-only row: a 13sp muted label and its 15sp bold value, on a 56dp line. */
     static void srow(MainActivity m, LinearLayout c, String label, String value) {
         LinearLayout r = m.plainRow();
-        r.addView(m.tv(label, 13, MainActivity.MUTED, false),
+        r.addView(m.atStart(m.tv(label, 13, MainActivity.MUTED, false)),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        r.addView(m.tv(value, 15, MainActivity.INK, true));
+        r.addView(m.atEnd(m.tv(value, 15, MainActivity.INK, true)));
         if (m.rtl()) m.mirrorRow(r);
         c.addView(r);
     }
