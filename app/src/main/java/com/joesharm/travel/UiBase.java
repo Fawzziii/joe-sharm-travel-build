@@ -210,6 +210,12 @@ abstract class UiBase extends Activity {
     LinearLayout passCardBox = null;
     /** A14-01: the field the tourist was typing in when the gate opened, so it comes back focused. */
     boolean bkFocusPickup = false;
+    /** Set when the gate was opened by Confirm, so the form continues to the booking once signed in. */
+    boolean bkAutoConfirm = false;
+
+
+    /** Where a finished sign-in lands. UiHelpers overrides this to resume an interrupted booking. */
+    void afterAuth() { screen = "home"; tab = 0; render(); maybeTour(); }
 
 
 
@@ -1647,7 +1653,7 @@ abstract class UiBase extends Activity {
                     com.google.android.libraries.identity.googleid.GoogleIdTokenCredential gc =
                             com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(c.getData());
                     store.cloud.googleSignIn(gc.getIdToken(), new CloudStore.Done<Store.User>() {
-                        public void ok(Store.User u) { busy = false; if (u == null) { toast(T("google_err") + "0"); return; } if (u.phone == null || u.phone.trim().isEmpty()) { authMode = "phone"; screen = "login"; render(); return; } screen = "home"; tab = 0; render(); maybeTour(); }
+                        public void ok(Store.User u) { busy = false; if (u == null) { toast(T("google_err") + "0"); return; } if (u.phone == null || u.phone.trim().isEmpty()) { authMode = "phone"; screen = "login"; render(); return; } afterAuth(); }
                         public void fail(Exception e) { busy = false; authFailed(null, e); }
                     });
                 } catch (Exception e) { busy = false; toast(T("google_err") + e.getClass().getSimpleName()); }

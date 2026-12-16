@@ -1704,10 +1704,16 @@ abstract class UiWidgets extends UiBase {
 
 
 
+    /**
+     * The card width in DP, not pixels. It used to return pixels and every caller turned it into dp a
+     * second time, so a 158dp card was laid out at 415dp: one card filled the screen and the carousel
+     * stopped showing two plus a peek. Every caller already wraps it in dp(), so it answers in dp.
+     */
     int rowCardW() {
-        int sw = getResources().getDisplayMetrics().widthPixels;
-        // 158dp is the grid card on a 360dp phone: two of them plus the 12dp gap fill the row.
-        return Math.min(dp(158), (sw - dp(28) - dp(12)) / 2);
+        float density = getResources().getDisplayMetrics().density;
+        int swDp = Math.round(getResources().getDisplayMetrics().widthPixels / density);
+        // Two 158dp cards and the 12dp gap, with 16dp on each side, leave the next card peeking.
+        return Math.min(158, (swDp - 28 - 12) / 2);
     }
 
     /** "\u2605 0.0 (0)": the star, the average and the count, exactly as Fawzi asked for it. */

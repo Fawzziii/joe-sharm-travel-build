@@ -378,6 +378,41 @@ abstract class UiHelpers extends UiWidgets {
      * A14-01: the way out of the sign-in gate. The form comes back exactly as it was left, because
      * openBooking reads the draft that confirmBooking saved before the gate opened.
      */
+    /**
+     * Where a finished sign-in or sign-up goes when it was started from the booking flow. The trip
+     * cache is emptied by logout and refilled by an async listener, so the trip can be missing for a
+     * moment right after auth: this waits for it instead of dropping the tourist on Home with their
+     * booking gone, which is exactly what used to happen.
+     */
+    @Override void afterAuth() {
+        if (!bkReturnAfterAuth) { screen = "home"; tab = 0; render(); maybeTour(); return; }
+        bkReturnAfterAuth = false;
+        bkAutoConfirm = true;
+        String back = sp == null ? "" : sp.getString("bk_trip", "");
+        if (back.isEmpty()) { bkAutoConfirm = false; screen = "home"; tab = 0; render(); return; }
+        openBookingWhenReady(back, 0);
+    }
+
+
+    /** Opens the saved booking form as soon as the trip list has it, up to about four seconds. */
+    void openBookingWhenReady(final String tripId, final int tries) {
+        Store.Trip bt = store.trip(tripId);
+        if (bt != null) { openBooking(bt); return; }
+        if (tries >= 10) {
+            bkAutoConfirm = false;
+            screen = "home"; tab = 0; render();
+            toast(L4("Your booking details are saved. Open the trip to finish booking.",
+                    "\u0414\u0430\u043d\u043d\u044b\u0435 \u0431\u0440\u043e\u043d\u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u044b. \u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0443, \u0447\u0442\u043e\u0431\u044b \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u044c.",
+                    "I dati della prenotazione sono salvati. Apri la gita per completarla.",
+                    "\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u062c\u0632 \u0645\u062d\u0641\u0648\u0638\u0629. \u0627\u0641\u062a\u062d \u0627\u0644\u0631\u062d\u0644\u0629 \u0639\u0634\u0627\u0646 \u062a\u0643\u0645\u0651\u0644 \u0627\u0644\u062d\u062c\u0632."));
+            return;
+        }
+        new android.os.Handler(getMainLooper()).postDelayed(new Runnable() {
+            public void run() { openBookingWhenReady(tripId, tries + 1); }
+        }, 400);
+    }
+
+
     void backToBooking() {
         bkReturnAfterAuth = false;
         String back = sp == null ? "" : sp.getString("bk_trip", "");
@@ -483,6 +518,13 @@ abstract class UiHelpers extends UiWidgets {
         if (bkFocusPickup) {
             bkFocusPickup = false;
             if (bkPickup != null) bkPickup.requestFocus();
+        }
+        // The tourist already pressed Confirm: the gate only asked who they are, so the booking
+        // carries on by itself instead of waiting for a second press.
+        if (bkAutoConfirm) {
+            bkAutoConfirm = false;
+            final Store.Trip again = store.trip(curTrip);
+            if (again != null) runOnUiThread(new Runnable() { public void run() { confirmBooking(again); } });
         }
     }
 
@@ -1285,11 +1327,22 @@ abstract class UiHelpers extends UiWidgets {
 
 
     // ---------- QR ticket ----------
+    /**
+     * What the ticket QR carries: the code, then the trip, the departure and the seats, dropping whole
+     * parts from the end until it fits. It used to be cut at a character count, which could leave a
+     * guide scanning "Tiran Island boat tr" or a half-written date.
+     */
     String qrText(String code, String title, String date, int seats) {
-        String t = "JST-" + code;
-        String extra = title + " | " + date + " | " + seats;
-        if ((t.length() + extra.length()) < 90) t = t + " | " + extra;
-        return t;
+        String base = "JST-" + code;
+        String trip = title == null ? "" : title.trim();
+        String when = date == null ? "" : date.trim();
+        String full = base + " | " + trip + " | " + when + " | " + seats;
+        if (!trip.isEmpty() && !when.isEmpty() && full.length() < 90) return full;
+        String noPeople = base + " | " + trip + " | " + when;
+        if (!trip.isEmpty() && !when.isEmpty() && noPeople.length() < 90) return noPeople;
+        String noDate = base + " | " + trip;
+        if (!trip.isEmpty() && noDate.length() < 90) return noDate;
+        return base;
     }
 
 

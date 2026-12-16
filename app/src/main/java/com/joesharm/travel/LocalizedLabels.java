@@ -22,8 +22,15 @@ final class LocalizedLabels {
 
     /** Arabic reads the pound as "\u062c.\u0645", and keeps the amount before it exactly like English. */
     static String priceWithCode(long amount, String code, boolean rtl) {
-        String label = rtl && "EGP".equals(code) ? "\u062c.\u0645" : code;
-        String price = String.format(Locale.US, "%,d", amount) + "\u00a0" + label;
+        // Arabic reads the currency as a word, not as a Latin code: 55 دولار, never 55 USD. The number
+        // comes first in both languages and carries no thousands separator.
+        String label = code;
+        if (rtl) {
+            if ("USD".equals(code)) label = "\u062f\u0648\u0644\u0627\u0631";
+            else if ("EUR".equals(code)) label = "\u064a\u0648\u0631\u0648";
+            else if ("EGP".equals(code)) label = "\u062c.\u0645";
+        }
+        String price = String.format(Locale.US, "%d", amount) + "\u00a0" + label;
         // Left-to-right isolate, so the number comes first and the currency after it, as Arabic prices read.
         return rtl ? "\u2066" + price + "\u2069" : price;
     }

@@ -286,7 +286,12 @@ public class MainActivity extends BookingScreens {
             bbar.setPadding(dp(16), dp(17), dp(16), dp(17));
             LinearLayout bcol = new LinearLayout(this);
             bcol.setOrientation(LinearLayout.VERTICAL);
-            TextView btot = tv("", 20, NAVY, true);
+            // The amount is written when the bar is built, not left to a later paint: paintBooking()
+            // runs inside bookScreen(), before this bar exists, so the bar used to open empty - and in
+            // Arabic that was the only thing on it, so the tourist saw a total with no number at all.
+            Store.Trip barTripNow = store.trip(curTrip);
+            TextView btot = tv(barTripNow == null ? "" : tripMoneyTimes(barTripNow, bkSeats), 24, NAVY, true);
+            btot.setSingleLine(true);
             bkBarTotal = btot;
             bcol.addView(btot);
             bcol.addView(tv(T("total_lbl"), 13, MUTED, false));

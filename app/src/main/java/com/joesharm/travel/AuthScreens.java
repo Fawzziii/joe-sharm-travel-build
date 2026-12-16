@@ -240,13 +240,7 @@ abstract class AuthScreens extends UiHelpers {
                         // The step is done: leave it, so a later sign-out cannot reopen this field.
                         authMode = "welcome";
                         // A booking started before sign-in comes back with its choices, not on Home.
-                        if (bkReturnAfterAuth) {
-                            bkReturnAfterAuth = false;
-                            String back = sp == null ? "" : sp.getString("bk_trip", "");
-                            Store.Trip bt = back.isEmpty() ? null : store.trip(back);
-                            if (bt != null) { openBooking(bt); return; }
-                        }
-                        screen = "home"; tab = 0; render(); maybeTour();
+                        afterAuth();
                     }
                     public void fail(Exception e) {
                         busy = false; setBusy(go, false, null);
@@ -306,13 +300,7 @@ abstract class AuthScreens extends UiHelpers {
                 if (u == null) { setBusy(go, false, null); toast(T("err_fill")); return; }
                 // A Google account has no number on file yet: ask for it once before the app opens.
                 if (u.phone == null || u.phone.trim().isEmpty()) { setBusy(go, false, null); authMode = "phone"; screen = "login"; render(); return; }
-                if (bkReturnAfterAuth) {
-                    bkReturnAfterAuth = false;
-                    String back = sp == null ? "" : sp.getString("bk_trip", "");
-                    Store.Trip bt = back.isEmpty() ? null : store.trip(back);
-                    if (bt != null) { openBooking(bt); return; }
-                }
-                screen = "home"; tab = 0; render(); maybeTour();
+                afterAuth();
             }
             public void fail(Exception e) {
                 busy = false;
