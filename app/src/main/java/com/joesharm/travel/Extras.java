@@ -59,11 +59,8 @@ class Extras {
 
     /** The EGP line that sits under the chosen-currency price. Empty when the viewer already reads EGP. */
     static String egpLine(MainActivity m, long eur) {
-        if ("EGP".equals(m.curCode())) return "";
-        double r = m.rateOf("EGP");
-        if (r <= 0) r = 50.0;
-        long v = Math.round(eur * r);
-        return "\u2248 " + m.amountWithCode(v, "EGP");
+        // One currency: the app no longer carries an EGP rate to compare with.
+        return "";
     }
 
     // ---------- last three seats ----------
@@ -243,7 +240,7 @@ class Extras {
         sb.append(t.title(m.li));
         String when = Dates.fmt(t.nextStart(), MainActivity.LN[m.li]);
         if (when != null && !when.isEmpty()) sb.append("\n").append(when);
-        sb.append("\n").append(m.money(t.price)).append(" ").append(m.T("per_person"));
+        sb.append("\n").append(m.tripMoney(t)).append(" ").append(m.T("per_person"));
         sb.append("\n").append(m.T("book_in_app"));
         sb.append("\nJoe Sharm Travel");
         return sb.toString();
@@ -409,7 +406,7 @@ class Extras {
             row.setPadding(m.dp(4), m.dp(12), m.dp(4), m.dp(12));
             TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
             row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(m.tv(m.money(t.price), 13, MainActivity.NAVY, true));
+            row.addView(m.tv(m.tripMoney(t), 13, MainActivity.NAVY, true));
             m.tap(row, new Runnable() { public void run() {
                 m.openCompare(a.id, t.id);
             } });
@@ -433,11 +430,11 @@ class Extras {
         LinearLayout left = new LinearLayout(m);
         left.setOrientation(LinearLayout.VERTICAL);
         left.addView(m.tv(a.title(m.li), 15, MainActivity.INK, true));
-        left.addView(m.tv(m.money(a.price), 15, MainActivity.NAVY, true), m.lp(4));
+        left.addView(m.tv(m.tripMoney(a), 15, MainActivity.NAVY, true), m.lp(4));
         LinearLayout right = new LinearLayout(m);
         right.setOrientation(LinearLayout.VERTICAL);
         right.addView(m.tv(c.title(m.li), 15, MainActivity.INK, true));
-        right.addView(m.tv(m.money(c.price), 15, MainActivity.NAVY, true), m.lp(4));
+        right.addView(m.tv(m.tripMoney(c), 15, MainActivity.NAVY, true), m.lp(4));
         head.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         head.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         b.addView(head, m.lp(6));
@@ -446,7 +443,6 @@ class Extras {
         row(m, b, m.T("cmp_rating"), m.ratingText(a), m.ratingText(c));
         row(m, b, m.T("cmp_seats"), seats(m, a), seats(m, c));
         row(m, b, m.T("cmp_next"), Dates.fmt(a.nextStart(), MainActivity.LN[m.li]), Dates.fmt(c.nextStart(), MainActivity.LN[m.li]));
-        row(m, b, m.T("cmp_egp"), egpLine(m, a.price), egpLine(m, c.price));
     }
 
     static String seats(MainActivity m, Store.Trip t) {

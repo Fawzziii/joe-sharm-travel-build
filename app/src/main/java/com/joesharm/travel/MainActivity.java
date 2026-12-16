@@ -55,7 +55,6 @@ public class MainActivity extends BookingScreens {
         if (forcedCur != null && java.util.Arrays.asList(CURS).contains(forcedCur)) sp.edit().putString("cur", forcedCur).apply();
         li = Math.max(0, java.util.Arrays.asList(LN).indexOf(sp.getString("lang", deviceLang())));
         Strings.init();
-        refreshRates();
         store = new TrialStore(this, testMode);
         if(store.cloud != null) {
             store.cloud.observe(new CloudStore.Observer(){ public void changed(){ scheduleRender(); Push.maybe(MainActivity.this, store.cloud); } public void error(Exception e){ showError(e); }});
@@ -319,7 +318,7 @@ public class MainActivity extends BookingScreens {
                 bar.setPadding(dp(16), dp(8), dp(16), dp(8));
                 LinearLayout col = new LinearLayout(this);
                 col.setOrientation(LinearLayout.VERTICAL);
-                col.addView(tv(money(barTrip.price), 20, NAVY, true));
+                col.addView(tv(tripMoney(barTrip), 20, NAVY, true));
                 col.addView(tv(T("per_person"), 15, MUTED, false));
                 bar.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 final boolean barOpen = hasBookableDeparture(barTrip.id);

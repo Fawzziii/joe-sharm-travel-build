@@ -360,7 +360,7 @@ class AdminExtra {
             f.addView(m.tv(k.title + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
                     12, MainActivity.INK, false), m.lp(6));
             f.addView(m.tv(("cancelled".equals(k.status) ? m.T("cancelled_tag") : m.T("st_booked"))
-                    + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.money(k.amount),
+                    + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.bookingTotalMoney(k),
                     11, "cancelled".equals(k.status) ? MainActivity.RED : MainActivity.GREENOK, false), m.lp(2));
         }
         if (shown == 0) f.addView(m.emptyState(R.drawable.ic_ticket, m.T("no_bookings"),

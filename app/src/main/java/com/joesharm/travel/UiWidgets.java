@@ -835,7 +835,7 @@ abstract class UiWidgets extends UiBase {
         c.setOrientation(LinearLayout.VERTICAL);
         FrameLayout ph = photo(t.photos().get(0), 112, 20, false);
         scrim(ph, 64, false);
-        TextView pr = badge(cardMoney(t.price), CORAL, NAVY);
+        TextView pr = badge(tripMoney(t), CORAL, NAVY);
         pr.setTextSize(12);
         pr.setPadding(dp(9), dp(4), dp(9), dp(4));
         FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
@@ -919,7 +919,7 @@ abstract class UiWidgets extends UiBase {
         col.addView(metaRow2, lp(4));
         LinearLayout last = new LinearLayout(this);
         last.setGravity(Gravity.CENTER_VERTICAL);
-        TextView price = tv(cardMoney(t.price), 20, NAVY, true);
+        TextView price = tv(tripMoney(t), 20, NAVY, true);
         price.setGravity(ga);
         price.setSingleLine(true);
         last.addView(price, new LinearLayout.LayoutParams(-1, -2));
@@ -1356,7 +1356,7 @@ abstract class UiWidgets extends UiBase {
         int n = 0;
         for (Store.Trip t : store.trips()) {
             if (!tripVisible(t, u) || !matchesQuery(t)) continue;
-            long shown = shownPrice(t.price);
+            long shown = usdOf(t);
             boolean ok = band == 0 || (band == 1 && shown < bandLimit(25))
                     || (band == 2 && shown >= bandLimit(25) && shown < bandLimit(50))
                     || (band == 3 && shown >= bandLimit(50));
@@ -1419,18 +1419,58 @@ abstract class UiWidgets extends UiBase {
 
 
 
-    String curCode() { return staffUi() ? "EUR" : sp.getString("cur", defaultCur()); }
+    /** The fixed rate the app converts the stored euro price with. One currency, no live feed. */
+    static final double FX = 1.10;
+
+
+    /**
+     * One currency for the whole app. The tourist always reads USD; the desk keeps the euro number
+     * that the data itself holds, because that is what it settles in.
+     */
+    String curCode() { return staffUi() ? "EUR" : "USD"; }
+
+
+    /** A trip's adult price in USD: the price the data carries when it has one, else the fixed rate. */
+    long usdOf(Store.Trip t) { return t == null ? 0 : t.usdPrice(); }
+
+
+    long usdChildOf(Store.Trip t) {
+        if (t == null) return 0;
+        return t.childUsd > 0 ? t.childUsd : Math.round(t.childPrice * FX);
+    }
+
+
+    /** The price of a trip as every screen shows it. */
+    String tripMoney(Store.Trip t) { return amountWithCode(usdOf(t), "USD"); }
+
+
+    String tripMoneyTimes(Store.Trip t, int seats) { return amountWithCode(usdOf(t) * Math.max(1, seats), "USD"); }
+
+
+    String tripChildMoney(Store.Trip t) { return amountWithCode(usdChildOf(t), "USD"); }
+
+
+    /**
+     * A booking's total as the desk should read it: the USD the guest pays when the booking carries
+     * one, and the euro total it always had for everything booked before 1.44.
+     */
+    String bookingTotalMoney(Store.Booking k) {
+        if (k == null) return "";
+        return k.usdLedger() ? amountWithCode(k.amountUsd, "USD") : money(k.amount);
+    }
+
+
+    /** Paid, due and refund amounts in the same unit as that booking's total. Never a mixed row. */
+    String bookingPayMoney(Store.Booking k, long eur, long usd) {
+        return k != null && k.usdLedger() ? amountWithCode(usd, "USD") : money(eur);
+    }
 
 
     /**
      * True when the currency the tourist picked has no rate yet, so every price falls back to euro.
      * USD keeps its own fallback rate, so it is never in this state.
      */
-    boolean fxStale() {
-        String c = curCode();
-        if ("EUR".equals(c) || "USD".equals(c)) return false;
-        return sp.getFloat("fx_" + c, 0f) <= 0f;
-    }
+    boolean fxStale() { return false; }
 
 
     /** The line that says why the price is in euro, in the app's four languages. */
@@ -1442,12 +1482,8 @@ abstract class UiWidgets extends UiBase {
     }
 
 
-    double rateOf(String c) {
-        if ("EUR".equals(c)) return 1.0;
-        float r = sp.getFloat("fx_" + c, 0f);
-        if (r > 0f) return r;
-        return "USD".equals(c) ? 1.10 : 0.0;
-    }
+    /** Euro is the stored currency; every other amount is the fixed-rate USD the app shows. */
+    double rateOf(String c) { return "EUR".equals(c) ? 1.0 : FX; }
 
 
     /** Numbers stay in Latin digits in every language. */
@@ -1493,57 +1529,11 @@ abstract class UiWidgets extends UiBase {
     }
 
 
-    void refreshRates() {
-        long last = sp.getLong("fx_at", 0);
-        if (System.currentTimeMillis() - last < 6L * 3600 * 1000) return;
-        new Thread(new Runnable() { public void run() {
-            try {
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://open.er-api.com/v6/latest/EUR").openConnection();
-                c.setConnectTimeout(6000); c.setReadTimeout(6000);
-                java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
-                StringBuilder sb = new StringBuilder(); String ln;
-                while ((ln = br.readLine()) != null) sb.append(ln);
-                org.json.JSONObject r = new org.json.JSONObject(sb.toString()).getJSONObject("rates");
-                SharedPreferences.Editor e = sp.edit();
-                for (String k : CURS) if (r.has(k) && !"EUR".equals(k)) e.putFloat("fx_" + k, (float) r.getDouble(k));
-                e.putLong("fx_at", System.currentTimeMillis()).apply();
-            } catch (Exception ex) { }
-        } }).start();
-    }
-
-
-    void currencyCard(LinearLayout b) {
-        LinearLayout c = whiteCard(16);
-        c.addView(tv(L4("Currency", "\u0412\u0430\u043b\u044e\u0442\u0430", "Valuta", "\u0627\u0644\u0639\u0645\u0644\u0629"), 13, TEAL, true));
-        LinearLayout lr = new LinearLayout(this);
-        lr.setPadding(0, dp(12), 0, 0);
-        final String cur = curCode();
-        for (int i = 0; i < CURS.length; i++) {
-            final String k = CURS[i];
-            TextView ch = pickChip(k, k.equals(cur));
-            ch.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sp.edit().putString("cur", k).apply(); render(); } });
-            ch.setGravity(Gravity.CENTER);
-            // A19-02: four equal cells, the same rule the language row uses.
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(44), 1f);
-            if (i > 0) { if (rtl()) p.rightMargin = dp(12); else p.leftMargin = dp(12); }
-            lr.addView(ch, p);
-        }
-        if (rtl()) { lr.setGravity(Gravity.RIGHT); mirrorRow(lr); }
-        c.addView(lr);
-        TextView note = tv(L4("Prices are shown in the currency you pick.",
-                "\u0426\u0435\u043d\u044b \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u0432 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0439 \u0432\u0430\u043b\u044e\u0442\u0435.",
-                "I prezzi sono nella valuta scelta.",
-                "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u062a\u062a\u0639\u0631\u0636 \u0628\u0627\u0644\u0639\u0645\u0644\u0629 \u0627\u0644\u0644\u064a \u062a\u062e\u062a\u0627\u0631\u0647\u0627."), 12, MUTED, false);
-        note.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-        c.addView(note, lp(10));
-        if (fxStale()) {
-            TextView fx = tv(fxNote(), 12, CORAL, false);
-            fx.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-            c.addView(fx, lp(4));
-        }
-        b.addView(c, lp(12));
-    }
-
+    /**
+     * There is no exchange feed any more. Every price is the data's own euro number at the fixed rate
+     * in FX, so the same trip shows the same price in every build, on every screen, offline or not.
+     */
+    void refreshRates() { }
 
 
     /** The profile name, or the readable part of the email; null when there is no usable name. */
@@ -1678,8 +1668,8 @@ abstract class UiWidgets extends UiBase {
         scrim(ph, 86, false);
         // Arabic reads right to left, so the duration has to come last in the string to sit first on screen.
         String chipText = rtl()
-                ? "\u2067" + cardMoney(t.price) + "  \u00b7  " + T(t.durKey) + "\u2069"
-                : T(t.durKey) + "  \u00b7  " + cardMoney(t.price);
+                ? "\u2067" + tripMoney(t) + "  \u00b7  " + T(t.durKey) + "\u2069"
+                : T(t.durKey) + "  \u00b7  " + tripMoney(t);
         TextView chip = tv(chipText, 12, Color.WHITE, true);
         GradientDrawable cg = new GradientDrawable();
         cg.setColor(0x990A1F33); cg.setCornerRadius(dp(14)); cg.setStroke(dp(1), 0x4DFFFFFF);
@@ -1794,7 +1784,7 @@ abstract class UiWidgets extends UiBase {
         // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView price = tvExact(cardMoney(t.price), 17f, NAVY, true);
+        TextView price = tvExact(tripMoney(t), 17f, NAVY, true);
         price.setGravity(ga);
         price.setSingleLine(true);
         priceRow.addView(price, new LinearLayout.LayoutParams(-2, -2));
@@ -1937,7 +1927,7 @@ abstract class UiWidgets extends UiBase {
         if (onlyTopRated && store.avgRating(t.id) < 4.0) return false;
         // The band is a limit in the currency on screen, converted with the same rate the prices use,
         // so a chip can never say one currency while the list shows another.
-        long shown = shownPrice(t.price);
+        long shown = usdOf(t);
         if (priceBand == 1 && shown >= bandLimit(25)) return false;
         // The band is [min, max): the same test the counter uses, so the list and the count agree.
         if (priceBand == 2 && (shown < bandLimit(25) || shown >= bandLimit(50))) return false;
@@ -2126,7 +2116,7 @@ abstract class UiWidgets extends UiBase {
         TextView tt = tv(t.title(li), 20, Color.WHITE, true);
         tt.setMaxLines(2);
         tx.addView(tt, lp(0));
-        TextView cta = tv(T("promo_cta") + "  \u00b7  " + cardMoney(t.price), 13, NAVY, true);
+        TextView cta = tv(T("promo_cta") + "  \u00b7  " + tripMoney(t), 13, NAVY, true);
         cta.setBackground(round(CORAL, 20));
         cta.setPadding(dp(16), dp(8), dp(16), dp(8));
         LinearLayout.LayoutParams cl2 = new LinearLayout.LayoutParams(-2, -2); cl2.topMargin = dp(10);

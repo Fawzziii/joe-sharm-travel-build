@@ -113,9 +113,9 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout pay = section(f, T("sec_payment"));
         // The state in words as well as in colour: an empty bar alone reads as "no information".
         kv(pay, T("status_lbl"), payLabel(k), k.fullyPaid() ? GREENOK : (k.depositOnly() ? GOLDTX : RED));
-        kv(pay, T("total_lbl"), money(k.amount), INK);
-        kv(pay, T("paid_lbl"), money(k.paidTotal()), GREENOK);
-        kv(pay, T("due_lbl"), money(k.due()), k.fullyPaid() ? GREENOK : RED);
+        kv(pay, T("total_lbl"), bookingTotalMoney(k), INK);
+        kv(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), GREENOK);
+        kv(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREENOK : RED);
         FrameLayout bar = new FrameLayout(this);
         bar.setBackground(round(0x22C8A24A, 4));
         final int pct = k.amount <= 0 ? 0 : (int) Math.min(100, k.paidTotal() * 100 / k.amount);
@@ -290,7 +290,7 @@ abstract class BookingScreens extends ExtraScreens {
         String pt = pickupTime(k);
         String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
         if (!where.isEmpty()) r.addView(tv(where, 12, MUTED, false), lp(2));
-        r.addView(tv(T("due_lbl") + ": " + money(k.due()), 12, k.due() > 0 ? RED : GREENOK, false), lp(2));
+        r.addView(tv(T("due_lbl") + ": " + bookingPayMoney(k, k.due(), k.dueUsd()), 12, k.due() > 0 ? RED : GREENOK, false), lp(2));
         if (k.phone != null && !k.phone.isEmpty()) {
             Button wa = btn(T("call_customer"), GREENOK);
             wa.setOnClickListener(new View.OnClickListener() {
@@ -622,9 +622,9 @@ abstract class BookingScreens extends ExtraScreens {
         money.setOrientation(LinearLayout.VERTICAL);
         money.setBackground(round(0xFFF3EEE2, 18));
         money.setPadding(dp(16), dp(14), dp(16), dp(14));
-        money.addView(moneyRow(T("total_lbl"), money(k.amount), NAVY));
-        money.addView(moneyRow(T("paid_lbl"), money(k.paidTotal()), TEAL), lp(6));
-        money.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
+        money.addView(moneyRow(T("total_lbl"), bookingTotalMoney(k), NAVY));
+        money.addView(moneyRow(T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), TEAL), lp(6));
+        money.addView(moneyRow(T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
         f.addView(money, lp(14));
 
         if (adminUi() && "confirmed".equals(k.status)) {
@@ -640,7 +640,8 @@ abstract class BookingScreens extends ExtraScreens {
             java.text.SimpleDateFormat raw = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US);
             for (Store.Payment p : k.payments) {
                 String when = p.ts > 0 ? Dates.fmt(raw.format(new java.util.Date(p.ts)), LN[li]) : "";
-                f.addView(tv(money(p.amount) + "  \u00b7  " + when + "  \u00b7  " + p.by, 12, MUTED, false), lp(4));
+                f.addView(tv(bookingPayMoney(k, p.amount, p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10))
+                        + "  \u00b7  " + when + "  \u00b7  " + p.by, 12, MUTED, false), lp(4));
             }
         }
 
@@ -659,24 +660,51 @@ abstract class BookingScreens extends ExtraScreens {
                 public void run() { dlg.dismiss(); }
             }, dlg), lp(10));
         } else {
-            final EditText got = field(T("amount_received"), false);
+            // The desk collects the cash the guest was told to pay, so a booking made after 1.44 takes
+            // dollars here and stores the euro it always stored. Older bookings stay in euro.
+            final boolean usd = k.usdLedger();
+            final long dueShown = usd ? k.dueUsd() : k.due();
+            final EditText got = field(usd ? T("amount_received") + " (USD)" : T("amount_received"), false);
             got.setInputType(InputType.TYPE_CLASS_NUMBER);
-            got.setText("" + k.due());
+            got.setText("" + dueShown);
             f.addView(got, lp(10));
+            final TextView mirror = tv("", 12, MUTED, false);
+            if (usd) {
+                got.addTextChangedListener(new android.text.TextWatcher() {
+                    public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                    public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                    public void afterTextChanged(android.text.Editable a) {
+                        long typed = 0;
+                        try { typed = Long.parseLong(a.toString().trim()); } catch (Exception e) { }
+                        mirror.setText(L4("Recorded as " + Math.round(typed / 1.10) + " EUR",
+                                "\u0417\u0430\u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043a\u0430\u043a " + Math.round(typed / 1.10) + " EUR",
+                                "Registrato come " + Math.round(typed / 1.10) + " EUR",
+                                "\u0647\u064a\u062a\u0633\u062c\u0651\u0644 " + Math.round(typed / 1.10) + " EUR"));
+                    }
+                });
+                f.addView(mirror, lp(4));
+                mirror.setText(L4("Recorded as " + Math.round(dueShown / 1.10) + " EUR",
+                        "\u0417\u0430\u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043a\u0430\u043a " + Math.round(dueShown / 1.10) + " EUR",
+                        "Registrato come " + Math.round(dueShown / 1.10) + " EUR",
+                        "\u0647\u064a\u062a\u0633\u062c\u0651\u0644 " + Math.round(dueShown / 1.10) + " EUR"));
+            }
             f.addView(tv(T("collect_confirm_q"), 12, MUTED, false), lp(4));
             f.addView(dialogActions(T("confirm_collect"), GREENOK, new Runnable() {
                 public void run() {
                     if (busy) return;
-                    long amt;
-                    try { amt = Long.parseLong(got.getText().toString().trim()); }
+                    long typed;
+                    try { typed = Long.parseLong(got.getText().toString().trim()); }
                     catch (Exception e) { toast(T("over_remaining")); return; }
-                    if (amt <= 0) { toast(T("amount_received")); return; }
-                    if (amt > k.due()) { toast(T("over_remaining")); return; }
+                    if (typed <= 0) { toast(T("amount_received")); return; }
+                    if (typed > dueShown) { toast(T("over_remaining")); return; }
                     if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
+                    // Dollars in, euro on the ledger: the same number the guest handed over, stored in
+                    // the one field the rules already allow.
+                    final long amt = usd ? Math.round(typed / 1.10) : typed;
                     // Editing what a booking has paid is an admin act: show the new numbers and ask once more.
                     Store.User me = store.session();
                     String by = me == null ? "" : me.name;
-                    confirmCollect(k, amt, by, opId, dlg);
+                    confirmCollect(k, amt, typed, by, opId, dlg);
                 }
             }, dlg), lp(10));
         }
@@ -685,14 +713,19 @@ abstract class BookingScreens extends ExtraScreens {
 
 
     /** Last look at a payment edit before it is written: the amount, and what the booking owes after it. */
-    void confirmCollect(final Store.Booking k, final long amt, final String by, final String opId, final Dialog parent) {
+    void confirmCollect(final Store.Booking k, final long amt, final long shown, final String by, final String opId, final Dialog parent) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
         f.addView(tv(T("confirm_collect"), 20, NAVY, true));
         f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
-        f.addView(tv(String.format(T("collect_confirm_body"), money(amt), money(k.paidTotal() + amt),
-                money(Math.max(0, k.due() - amt))), 13, INK, false), lp(10));
+        // The three figures are the ones the desk just typed, in the unit the booking reads in.
+        final boolean usd = k.usdLedger();
+        final String unit = usd ? "USD" : "EUR";
+        f.addView(tv(String.format(T("collect_confirm_body"),
+                amountWithCode(usd ? shown : amt, unit),
+                amountWithCode(usd ? k.paidUsd() + shown : k.paidTotal() + amt, unit),
+                amountWithCode(usd ? Math.max(0, k.dueUsd() - shown) : Math.max(0, k.due() - amt), unit)), 13, INK, false), lp(10));
         final Dialog dlg = sheet(f);
         final Button go = btn(T("confirm_collect"), GREENOK);
         go.setOnClickListener(new View.OnClickListener() {

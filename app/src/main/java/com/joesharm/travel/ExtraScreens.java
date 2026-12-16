@@ -253,8 +253,7 @@ abstract class ExtraScreens extends TouristScreens {
         priceRow.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout priceCol = new LinearLayout(this);
         priceCol.setOrientation(LinearLayout.VERTICAL);
-        priceCol.addView(tv(money(t.price), 24, NAVY, true));
-        if (fxStale()) priceCol.addView(tv(fxNote(), 12, MUTED, false), lp(2));
+        priceCol.addView(tv(tripMoney(t), 24, NAVY, true));
         // One currency only: the tourist never sees a second, approximate amount beside the price.
         priceCol.addView(tv(T("per_person") + " \u00B7 " + T("pay_cash"), 12, MUTED, false), lp(1));
         List<Store.Departure> tDeps = store.departures(t.id);
@@ -378,21 +377,15 @@ abstract class ExtraScreens extends TouristScreens {
         TextView pl = tv(L4("Payment", "\u041e\u043f\u043b\u0430\u0442\u0430", "Pagamento", "\u0627\u0644\u062f\u0641\u0639"), 13, TEAL, true);
         pl.setGravity(ga);
         pc.addView(pl);
-        long per = t == null ? 0 : t.price;
+        final String perOne = tripMoney(t);
         pc.addView(kvRow(L4("Price per person", "\u0426\u0435\u043d\u0430 \u0437\u0430 \u0447\u0435\u043b\u043e\u0432\u0435\u043a\u0430", "Prezzo a persona", "\u0633\u0639\u0631 \u0627\u0644\u0641\u0631\u062f"),
-                tv(cardMoney(per), 13, MUTED, true)), lp(10));
+                tv(perOne, 13, MUTED, true)), lp(10));
         pc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
-                tv(cardMoneyTimes(per, lastCount), 15, NAVY, true)), lp(8));
-        if (fxStale()) {
-            // 11sp gold on a white card is 2.2:1: too light to read, so it uses the text gold.
-            TextView fx = tv(fxNote(), 12, GOLDTX, false);
-            fx.setGravity(ga);
-            pc.addView(fx, lp(6));
-        }
+                tv(tripMoneyTimes(t, lastCount), 15, NAVY, true)), lp(8));
         pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
-                tv(cardMoney(0), 15, MUTED, true)), lp(8));
+                tv(amountWithCode(0, "USD"), 15, MUTED, true)), lp(8));
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
-                tv(cardMoneyTimes(per, lastCount), 15, TEAL, true)), lp(6));
+                tv(tripMoneyTimes(t, lastCount), 15, TEAL, true)), lp(6));
         TextView note = tv(L4("Cash only \u2014 pay the guide on the day of the trip.",
                 "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u2014 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
                 "Solo contanti \u2014 alla guida il giorno del viaggio.",
@@ -555,8 +548,8 @@ abstract class ExtraScreens extends TouristScreens {
         TextView pl = tv(L4("Price", "\u0426\u0435\u043d\u0430", "Prezzo", "\u0627\u0644\u0633\u0639\u0631"), 13, TEAL, true);
         pl.setGravity(ga);
         pc.addView(pl);
-        pc.addView(kvRow(T("per_person"), tv(cardMoney(t.price), 13, MUTED, true)), lp(10));
-        if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(cardMoney(t.childPrice), 15, NAVY, true)), lp(6));
+        pc.addView(kvRow(T("per_person"), tv(tripMoney(t), 13, MUTED, true)), lp(10));
+        if (t.childPrice > 0) pc.addView(kvRow(T("child_price_lbl"), tv(tripChildMoney(t), 15, NAVY, true)), lp(6));
         if (t.seasonPercent > 0) {
             String win = t.seasonFrom + "  -  " + t.seasonTo;
             pc.addView(tv(T("season_lbl") + ": " + t.seasonPercent + "%  " + win, 12, TEAL, false), lp(6));
@@ -844,8 +837,8 @@ abstract class ExtraScreens extends TouristScreens {
         if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
                 + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
-        bkTotalTxt.setText(cardMoneyTimes(t.price, bkSeats));
-        if (bkBarTotal != null) bkBarTotal.setText(cardMoneyTimes(t.price, bkSeats));
+        bkTotalTxt.setText(tripMoneyTimes(t, bkSeats));
+        if (bkBarTotal != null) bkBarTotal.setText(tripMoneyTimes(t, bkSeats));
     }
 
 
@@ -857,7 +850,7 @@ abstract class ExtraScreens extends TouristScreens {
         chosenSlot = firstOpenStart(t.id);
         f.addView(tv(t.title(li), 20, NAVY, true));
         Extras.couponBlock((MainActivity) this, f);
-        f.addView(tv(money(t.price) + "  \u00b7  " + T("per_person") + "  \u00b7  " + T("pay_cash"),
+        f.addView(tv(tripMoney(t) + "  \u00b7  " + T("per_person") + "  \u00b7  " + T("pay_cash"),
                 12, MUTED, false), lp(4));
         f.addView(tv(T("pick_dep"), 13, INK, true), lp(14));
         final TextView chosenView = tv(chosenSlot.isEmpty() ? T("no_departures") : Dates.fmt(chosenSlot, LN[li]), 15, TEAL, true);
@@ -904,7 +897,7 @@ abstract class ExtraScreens extends TouristScreens {
         kids.setInputType(InputType.TYPE_CLASS_NUMBER);
         kids.setText("0");
         if (t.childPrice > 0) {
-            f.addView(tv(T("children") + "  ·  " + money(t.childPrice), 13, INK, true), lp(14));
+            f.addView(tv(T("children") + "  ·  " + tripChildMoney(t), 13, INK, true), lp(14));
             f.addView(kids, lp(8));
         }
         ScrollView sc = new ScrollView(this);

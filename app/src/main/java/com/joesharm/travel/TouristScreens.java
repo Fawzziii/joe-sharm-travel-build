@@ -175,7 +175,6 @@ abstract class TouristScreens extends AuthScreens {
         langRow(lc);
         b.addView(lc, lp(10));
 
-        if (!staffUi()) currencyCard(b);
 
         LinearLayout rc = whiteCard(20);
         LinearLayout row = new LinearLayout(this);
@@ -675,7 +674,7 @@ abstract class TouristScreens extends AuthScreens {
         FrameLayout ph = photo(t.photos().get(0), 200, 20, true);
         scrim(ph, 88, true);
         // A19-02: the price is a white chip with navy text; the seats chip speaks only when few are left.
-        TextView priceChip = tv(cardMoney(t.price), 13, NAVY, true);
+        TextView priceChip = tv(tripMoney(t), 13, NAVY, true);
         priceChip.setGravity(Gravity.CENTER);
         priceChip.setPadding(dp(10), dp(5), dp(10), dp(5));
         GradientDrawable pbg = new GradientDrawable();

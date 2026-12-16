@@ -83,6 +83,12 @@ public class Store {
         public String durKey = "day_trip", lvlKey = "lvl_all";
         public String img = "", imgCredit = "";
         public long price = 0;
+        /** The same price in USD, when the data carries one. 0 means the app uses the fixed rate. */
+        public long priceUsd = 0;
+        public long childUsd = 0;
+
+        /** The adult price in the one currency the app shows: the data's own USD price, else the fixed rate. */
+        public long usdPrice() { return priceUsd > 0 ? priceUsd : Math.round(price * 1.10); }
         /** What a child seat costs. 0 means children pay the adult price. */
         public long childPrice = 0;
         /** Seasonal cut on the adult price, in percent, between seasonFrom and seasonTo. */
@@ -177,6 +183,9 @@ public class Store {
                 o.put("date", date); o.put("companyId", companyId); o.put("cat", cat);
                 o.put("durKey", durKey); o.put("lvlKey", lvlKey); o.put("img", img); o.put("imgCredit", imgCredit);
                 o.put("price", price); o.put("seatsTotal", seatsTotal); o.put("seatsLeft", seatsTotal);
+                // Written only when the desk filled it, so an untouched trip keeps its euro price alone.
+                if (priceUsd > 0) o.put("priceUSD", priceUsd);
+                if (childUsd > 0) o.put("childUSD", childUsd);
                 o.put("active", active);
                 o.put("mode", mode); o.put("weekdays", weekdays); o.put("time", time);
                 o.put("repeatUntil", repeatUntil); o.put("durMin", durMin);
@@ -202,6 +211,8 @@ public class Store {
             t.durKey = o.optString("durKey", "day_trip"); t.lvlKey = o.optString("lvlKey", "lvl_all");
             t.img = o.optString("img"); t.imgCredit = o.optString("imgCredit");
             t.price = o.optLong("price"); t.seatsTotal = o.optInt("seatsTotal"); t.seatsLeft = o.optInt("seatsLeft");
+            t.priceUsd = o.optLong("priceUSD", o.optLong("price_usd", 0));
+            t.childUsd = o.optLong("childUSD", o.optLong("child_usd", 0));
             t.active = o.optBoolean("active", true);
             t.mode = o.optString("mode", "dates"); t.weekdays = o.optString("weekdays");
             t.time = o.optString("time"); t.repeatUntil = o.optString("repeatUntil");
@@ -258,6 +269,8 @@ public class Store {
         public long ts = 0;
         /** Total price in EUR at booking time, so a later price change cannot rewrite an old ticket. */
         public long amount = 0;
+        /** The same total in the USD the guest was shown and pays in cash. 0 on bookings made before 1.44. */
+        public long amountUsd = 0;
         /** Every cash instalment the guide recorded, oldest first. A booking is paid when they add up to the total. */
         public List<Payment> payments = new ArrayList<Payment>();
         /** Cash the guide still has to hand back after a cancellation. 0 when nothing is owed. */
@@ -272,6 +285,22 @@ public class Store {
             for (Payment p : payments) sum += p.amount;
             return sum;
         }
+        /**
+         * What the guest has actually handed over, in the USD the desk reads. Every instalment the
+         * app records after 1.44 carries its own USD amount; anything older is the euro total at the
+         * one fixed rate, which is the same number by construction.
+         */
+        public long paidUsd() {
+            long sum = 0;
+            for (Payment p : payments) sum += p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10);
+            return sum;
+        }
+        public long dueUsd() { return Math.max(0, amountUsd - paidUsd()); }
+        /**
+         * True when the whole booking reads in the USD the guest paid: it was made after 1.44, so it
+         * carries the USD total. Older bookings stay entirely in euro and a row never mixes units.
+         */
+        public boolean usdLedger() { return amountUsd > 0; }
         public long due() { return Math.max(0, amount - paidTotal()); }
         public boolean fullyPaid() { return amount > 0 && paidTotal() >= amount; }
         public boolean depositOnly() { return paidTotal() > 0 && !fullyPaid(); }
@@ -289,6 +318,8 @@ public class Store {
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
                 o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("usedAt", usedAt); o.put("scannedBy", scannedBy); o.put("cancelledBy", cancelledBy);
                 o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
+                // New bookings carry the guest-facing USD total; older ones simply have none.
+                if (amountUsd > 0) o.put("amountUSD", amountUsd);
                 o.put("refundAmount", refundAmount); o.put("refunded", refunded);
                 JSONArray pa = new JSONArray();
                 for (Payment p : payments) pa.put(p.j());
@@ -302,7 +333,8 @@ public class Store {
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
-            b.amount = o.optLong("amount"); b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
+            b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
+            b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
             b.discount = o.optLong("discount", 0);
             JSONArray pa = o.optJSONArray("payments");
@@ -318,18 +350,24 @@ public class Store {
     /** One cash instalment: how much the guide actually took, when, and who took it. */
     public static class Payment {
         public long amount = 0;
+        /** The same instalment in the USD the guest handed over. 0 on instalments recorded before 1.44. */
+        public long amountUsd = 0;
         public long ts = 0;
         public String by = "";
         /** Client operation id, so a retried confirm cannot record the same cash twice. */
         public String opId = "";
         JSONObject j() {
             JSONObject o = new JSONObject();
-            try { o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId); } catch (Exception e) { android.util.Log.w("JSStore", "payment could not be written", e); }
+            try {
+                o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId);
+                if (amountUsd > 0) o.put("amountUSD", amountUsd);
+            } catch (Exception e) { android.util.Log.w("JSStore", "payment could not be written", e); }
             return o;
         }
         static Payment from(JSONObject o) {
             Payment p = new Payment();
-            p.amount = o.optLong("amount"); p.ts = o.optLong("ts"); p.by = o.optString("by");
+            p.amount = o.optLong("amount"); p.amountUsd = o.optLong("amountUSD", 0);
+            p.ts = o.optLong("ts"); p.by = o.optString("by");
             p.opId = o.optString("opId");
             return p;
         }
@@ -665,6 +703,7 @@ public class Store {
         b.seats = seats;
         b.ts = System.currentTimeMillis();
         b.amount = t.price * seats;
+        b.amountUsd = t.usdPrice() * seats;
         b.endsAt = d.endsAt;
         List<Booking> all = bookings(); all.add(b); saveBookings(all);
         return b.code;

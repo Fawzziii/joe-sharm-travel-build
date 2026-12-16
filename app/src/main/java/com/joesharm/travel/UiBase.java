@@ -208,6 +208,8 @@ abstract class UiBase extends Activity {
     /** A14-08: the inline sign-in error line and the field it marks, so a failed press is a state. */
     TextView authErrLine = null;
     LinearLayout passCardBox = null;
+    /** A14-01: the field the tourist was typing in when the gate opened, so it comes back focused. */
+    boolean bkFocusPickup = false;
 
 
 
@@ -829,13 +831,13 @@ abstract class UiBase extends Activity {
 
 
     /** One type scale for the whole app: five sizes, snapped from whatever a screen asks for. */
-    static int snapSize(int size) {
-        if (size <= 12) return 12;
-        if (size <= 14) return 14;
-        if (size <= 17) return 16;
-        if (size <= 22) return 20;
-        return 24;
-    }
+    /**
+     * The type size exactly as the design system names it. This used to snap every request onto a
+     * five-step scale, which quietly turned the 15sp body into 16sp and the 13sp note into 14sp: the
+     * device then measured a 22.5dp line where the spec says 21dp, because the box was 1.4x of a size
+     * nobody asked for. The sizes the screens pass are the scale, so nothing is snapped any more.
+     */
+    static int snapSize(int size) { return size; }
 
 
     TextView tv(String s, int size, int color, boolean bold) {
@@ -859,7 +861,7 @@ abstract class UiBase extends Activity {
      */
     static class LBox extends TextView {
         private boolean boxed = false;
-        LBox(Context c) { super(c); }
+        LBox(Context c) { super(c); setIncludeFontPadding(false); }
         @Override protected void onMeasure(int w, int h) {
             if (!boxed) {
                 float fs = getPaint().getFontSpacing();

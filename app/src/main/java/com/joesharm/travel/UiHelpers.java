@@ -64,7 +64,7 @@ abstract class UiHelpers extends UiWidgets {
             // A new trip has no rating yet, so say that instead of a word the tourist has to guess.
             body.addView(tv(T("no_reviews"), 12, MUTED, false), lp(3));
         }
-        body.addView(tv(cardMoney(t.price), 12, TEAL, true), lp(3));
+        body.addView(tv(tripMoney(t), 12, TEAL, true), lp(3));
         c.addView(body);
         tap(c, new Runnable() {
             public void run() { curTrip = t.id; screen = "trip"; render(); }
@@ -402,7 +402,7 @@ abstract class UiHelpers extends UiWidgets {
                     .format(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(day));
         } catch (Exception e) { }
         if (!day.isEmpty()) sb.append("  \u00b7  ").append(day);
-        if (t != null) sb.append("  \u00b7  ").append(cardMoney(t.price));
+        if (t != null) sb.append("  \u00b7  ").append(tripMoney(t));
         return sb.toString();
     }
 
@@ -479,6 +479,11 @@ abstract class UiHelpers extends UiWidgets {
         screen = "book";
         saveBookDraft();
         render();
+        // A14-01: back from the sign-in gate, the field that was being typed in takes the cursor again.
+        if (bkFocusPickup) {
+            bkFocusPickup = false;
+            if (bkPickup != null) bkPickup.requestFocus();
+        }
     }
 
 
@@ -538,6 +543,7 @@ abstract class UiHelpers extends UiWidgets {
     void confirmBooking(final Store.Trip t, final android.widget.Button go) {
         if (isGuest()) {
             // Everything is chosen first; the account is the last step, and the draft brings the form back.
+            bkFocusPickup = bkPickup != null && bkPickup.hasFocus();
             saveBookDraft();
             bkReturnAfterAuth = true;
             toast(T("auth_need"));
@@ -1029,9 +1035,9 @@ abstract class UiHelpers extends UiWidgets {
         m.setOrientation(LinearLayout.VERTICAL);
         m.setBackground(round(0xFFF3EEE2, 18));
         m.setPadding(dp(16), dp(14), dp(16), dp(14));
-        m.addView(moneyRow(T("total_lbl"), money(k.amount), NAVY));
-        m.addView(moneyRow(T("paid_lbl"), money(k.paidTotal()), TEAL), lp(6));
-        m.addView(moneyRow(T("due_lbl"), money(k.due()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
+        m.addView(moneyRow(T("total_lbl"), bookingTotalMoney(k), NAVY));
+        m.addView(moneyRow(T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), TEAL), lp(6));
+        m.addView(moneyRow(T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
         return m;
     }
 
