@@ -14,21 +14,30 @@ public class Dates {
         if (d == null) return s;
         String pat;
         Locale loc;
-        if ("ru".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
-        else if ("it".equals(lang)) { pat = "EEE, d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
-        else { pat = "EEE, d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
-        return withYear(new SimpleDateFormat(pat, loc).format(d), d);
+        if ("ru".equals(lang)) { pat = "EEE, d MMM"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "EEE, d MMM"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
+        else { pat = "EEE, d MMM"; loc = Locale.ENGLISH; }
+        // The year goes inside the date, right after the month: "Sat, 2 Jan 2027 · 2:30 PM".
+        // Appending it to the finished line put it after the time, which read as a different date.
+        if (yearDiffers(d)) pat = pat.replace("MMM", "MMM yyyy");
+        // The clock is built the same way as Dates.time(): the digits in one isolate, then the
+        // marker, so the Arabic am/pm never jumps to the other side of the number.
+        String day = new SimpleDateFormat(pat, loc).format(d);
+        String clockNum = new SimpleDateFormat("h:mm", loc).format(d);
+        String marker = new SimpleDateFormat("a", loc).format(d);
+        return day + " \u00b7 " + "\u2066" + clockNum + "\u2069" + "\u00A0" + marker;
     }
 
-    /** A date in another year says so: "Mon, 14 Dec 2027" is never mistaken for this year's date. */
-    static String withYear(String out, Date d) {
+
+    /** True when this date is not in the current year, so the year has to be shown. */
+    static boolean yearDiffers(Date d) {
         java.util.Calendar now = java.util.Calendar.getInstance();
         java.util.Calendar then = java.util.Calendar.getInstance();
         then.setTime(d);
-        if (then.get(java.util.Calendar.YEAR) == now.get(java.util.Calendar.YEAR)) return out;
-        return out + " " + new java.text.SimpleDateFormat("yyyy", java.util.Locale.US).format(d);
+        return then.get(java.util.Calendar.YEAR) != now.get(java.util.Calendar.YEAR);
     }
+
 
     /** Formats a stored date-only string ("yyyy-MM-dd") without a time. */
     public static String day(String iso, String lang) {
@@ -111,12 +120,16 @@ public class Dates {
         if (hm == null || hm.trim().isEmpty()) return "";
         Date d = parse("2000-01-01 " + hm.trim());
         if (d == null) return hm;
-        String pat; Locale loc;
-        if ("ru".equals(lang)) { pat = "H:mm"; loc = new Locale("ru"); }
-        else if ("it".equals(lang)) { pat = "H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
-        else { pat = "h:mm a"; loc = Locale.ENGLISH; }
-        return new SimpleDateFormat(pat, loc).format(d);
+        Locale loc;
+        if ("ru".equals(lang)) loc = new Locale("ru");
+        else if ("it".equals(lang)) loc = Locale.ITALIAN;
+        else if ("ar".equals(lang)) loc = Locale.forLanguageTag("ar-u-nu-latn");
+        else loc = Locale.ENGLISH;
+        // The number is one isolate, then a no-break space, then the marker: without this the
+        // Arabic marker jumped to the other side of the digits from screen to screen.
+        String num = new SimpleDateFormat("h:mm", loc).format(d);
+        String marker = new SimpleDateFormat("a", loc).format(d);
+        return "\u2066" + num + "\u2069" + "\u00A0" + marker;
     }
 }
 

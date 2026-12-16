@@ -46,16 +46,14 @@ abstract class BookingScreens extends ExtraScreens {
         f.setPadding(dp(20), dp(18), dp(20), dp(16));
         f.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         // Header: the trip, then the code and the two states as 24dp badges, never as coloured buttons.
-        f.addView(tv(k.title, 20, NAVY, true));
+        f.addView(tv(tripName(k), 20, NAVY, true));
         LinearLayout chips = new LinearLayout(this);
         chips.setGravity(Gravity.CENTER_VERTICAL);
         chips.addView(pbadge(ltrBlock(k.code), NAVY, Color.WHITE));
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
         sl.leftMargin = dp(8); sl.rightMargin = dp(8);
-        chips.addView(pbadge(live ? T("st_booked") : T("cancelled_tag"),
+        chips.addView(pbadge(live ? (k.usedAt > 0 ? T("st_boarded") : T("st_booked")) : T("cancelled_tag"),
                 live ? 0xFFE6F0E9 : 0xFFFBEAE9, live ? GREEN_TXT : RED), sl);
-        if (live) chips.addView(pbadge(payLabel(k),
-                k.fullyPaid() ? 0xFFE6F0E9 : 0xFFFBF3DF, k.fullyPaid() ? GREEN_TXT : GOLDTX));
         if (rtl()) { mirrorRow(chips); chips.setGravity(Gravity.END | Gravity.CENTER_VERTICAL); }
         f.addView(chips, lp(10));
 
@@ -86,10 +84,11 @@ abstract class BookingScreens extends ExtraScreens {
         final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
         if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), ltrBlock(shownPhone), INK);
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
+        if (!live && k.cancelledAt > 0) drow(who, T("cancelled_on"), Dates.ts(k.cancelledAt, LN[li]), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
             String by = k.cancelledBy.equals(k.uid) || "tourist".equals(k.cancelledBy) ? k.name
                     : adminName(k.cancelledBy);
-            drow(who, T("cancelled_by"), by, RED);
+            drow(who, T("cancelled_by"), by, INK);
         }
         f.addView(who, lp(0));
         if (adminUi() && !shownPhone.isEmpty()) {
@@ -112,15 +111,38 @@ abstract class BookingScreens extends ExtraScreens {
         payHead.setGravity(Gravity.CENTER_VERTICAL);
         payHead.addView(atStart(tv(T("sec_payment"), 15, NAVY, true)),
                 new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView stateBadge = atEnd(tv(payLabel(k), 12, Color.WHITE, true));
-        stateBadge.setBackground(round(k.fullyPaid() ? GREEN_TXT : (k.depositOnly() ? GOLDTX : RED), 8));
+        String stateText = k.fullyPaid() ? T("paid_tag")
+                : k.depositOnly() ? T("deposit_chip")
+                : k.cancelled() && k.refundAmount > 0 ? T("refund_owed")
+                : T("unpaid_state");
+        TextView stateBadge = atEnd(tv(stateText, 12, Color.WHITE, true));
+        // Colour states the money position, and only a refund owed is red: unpaid is normal, not danger.
+        stateBadge.setBackground(round(k.fullyPaid() ? GREEN_TXT
+                : k.depositOnly() ? GOLDTX
+                : k.cancelled() && k.refundAmount > 0 ? RED
+                : 0xFF4A5560, 8));
         stateBadge.setPadding(dp(8), dp(3), dp(8), dp(3));
         payHead.addView(stateBadge);
         f.addView(payHead, lp(16));
         LinearLayout pay = cardPlain(0, 4);
+        if (live) drow(pay, T("payment_method"), payLabel(k), INK);
         drow(pay, T("total_lbl"), bookingTotalMoney(k), INK);
-        drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), GREEN_TXT);
+        // Green is for money that arrived. Zero collected is a fact, not a success.
+        drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()),
+                k.paidTotal() > 0 ? GREEN_TXT : 0xFF4A5560);
         drow(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREEN_TXT : RED);
+        // BD06: a cancelled booking must say what happened to the money, in the block that owns money.
+        if (!live) {
+            if (!k.refundKnown) {
+                drow(pay, T("refund_lbl"), T("refund_unknown"), GOLDTX);
+            } else if (k.refundAmount > 0 && k.refunded) {
+                drow(pay, T("refund_back_lbl"), bookingPayMoney(k, k.refundAmount, k.refundAmount), GREEN_TXT);
+            } else if (k.refundAmount > 0) {
+                drow(pay, T("refund_owed"), bookingPayMoney(k, k.refundAmount, k.refundAmount), RED);
+            } else {
+                drow(pay, T("no_refund_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), 0xFF4A5560);
+            }
+        }
         f.addView(pay, lp(0));
         // The same 4dp progress bar as the manifest, so one bar shape means one thing app-wide.
         FrameLayout bar = new FrameLayout(this);
@@ -159,11 +181,7 @@ abstract class BookingScreens extends ExtraScreens {
             }
             // Never show a derived dollar as if it were the number the guest handed over.
             if (estimated && k.usdLedger()) log.addView(tv(T("usd_estimate"), 12, MUTED, false), lp(6));
-            // The one line that answers "what happened last?" without reading the whole history.
-            Store.Payment last = k.payments.get(k.payments.size() - 1);
-            long lastUsd = last.amountUsd > 0 ? last.amountUsd : Math.round(last.amount * 1.10);
-            log.addView(tv(String.format(java.util.Locale.US, T("last_change"),
-                    bookingPayMoney(k, last.amount, lastUsd), last.by, clockTime(last.ts)), 13, 0xFF4A5560, false), lp(8));
+            // BD04: the history's own last line says what happened last, so no summary repeats it.
         }
         f.addView(log, lp(0));
 
@@ -307,10 +325,13 @@ abstract class BookingScreens extends ExtraScreens {
             LinearLayout.LayoutParams nlp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             nlp2.leftMargin = dp(12);
             row.addView(nm, nlp2);
-            boolean has = t.priceUsd > 0;
-            TextView pr = tv(has ? amountWithCode(t.priceUsd, "USD") : T("set_price"), 17, has ? INK : 0xFF8A6A1F, true);
+            // The booking form charges usdPrice(), so this screen must show usdPrice(): a trip with
+            // only a legacy price read "set price" here while the form charged 55.
+            long shownPrice = t.usdPrice();
+            boolean has = shownPrice > 0;
+            TextView pr = tv(has ? amountWithCode(shownPrice, "USD") : T("set_price"), 16, has ? NAVY : 0xFF8A6A1F, true);
             row.addView(pr);
-            TextView chev = tv(rtl() ? "\u2039" : "\u203a", 20, 0xFF4A5560, false);
+            TextView chev = tv(T("edit"), 13, 0xFF8A6A1F, false);
             LinearLayout.LayoutParams chp = new LinearLayout.LayoutParams(-2, -2);
             chp.leftMargin = dp(8);
             row.addView(chev, chp);
@@ -432,7 +453,7 @@ abstract class BookingScreens extends ExtraScreens {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
         sp.topMargin = dp(24);
         f.addView(save, sp);
-        TextView cancel = textLink(T("cancel"));
+        TextView cancel = textLink(T("close"));
         cancel.setGravity(Gravity.CENTER);
         cancel.setPadding(0, dp(16), 0, 0);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -516,8 +537,8 @@ abstract class BookingScreens extends ExtraScreens {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
         sp.topMargin = dp(20);
         f.addView(go, sp);
-        // Cancel is plain words, not a gold link: it leads nowhere.
-        TextView cancel = tv(T("cancel"), 15, NAVY, true);
+        // Closing a sheet is Close; Cancel is for cancelling a booking.
+        TextView cancel = tv(T("close"), 15, NAVY, true);
         cancel.setGravity(Gravity.CENTER);
         cancel.setPadding(0, dp(16), 0, 0);
         cancel.setOnClickListener(new View.OnClickListener() {
@@ -534,7 +555,7 @@ abstract class BookingScreens extends ExtraScreens {
         final Store.Booking k = bookingById(curBookingId);
         if (k == null) { screen = "home"; tab = 1; render(); return; }
         Store.Trip t = store.trip(k.tripId);
-        String title = k.title == null ? "" : k.title;
+        String title = tripName(k);
         if (t != null) title = t.title(li);
         final String place = k.pickup == null ? "" : k.pickup.trim();
 
@@ -1585,6 +1606,7 @@ abstract class BookingScreens extends ExtraScreens {
         });
         // The save lives in the sticky bar under the form, not at the end of a long scroll.
         tripSaveAction = new Runnable() { public void run() { save.performClick(); } };
+        // A trip is never deleted from the app: Hide covers it, and a real trip has bookings and a past.
     }
 
 

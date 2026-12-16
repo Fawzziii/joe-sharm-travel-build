@@ -488,7 +488,7 @@ abstract class TouristScreens extends AuthScreens {
         head.addView(x);
         if (rtl()) mirrorRow(head);
         f.addView(head, lp(6));
-        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 13, MUTED, false), lp(2));
+        f.addView(tv(tripName(k) + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 13, MUTED, false), lp(2));
         final Dialog dlg = sheet(f);
         x.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { dlg.dismiss(); }

@@ -898,7 +898,9 @@ abstract class UiBase extends Activity {
         // Alignment stays on GRAVITY, never VIEW_START: textAlignment wins over gravity, so pinning it
         // here silently ignored every later setGravity(CENTER) - the avatar letter and the two home
         // buttons were drawn against the edge of their own boxes because of exactly that.
-        t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        // A view whose own layout direction resolves to LTR put START on the left while the row
+        // around it mirrored, so the name sat on the wrong side. The app language decides the edge.
+        t.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }

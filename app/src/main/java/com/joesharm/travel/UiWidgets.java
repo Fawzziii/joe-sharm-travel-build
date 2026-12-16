@@ -312,7 +312,8 @@ abstract class UiWidgets extends UiBase {
 
     /** DS-10.2: the More-actions list wears the same 320dp card as the confirmations. */
     void showTripActions(final Store.Trip t) {
-        String[] items = {T("trip_status"), T(t.active ? "hide" : "unhide"), T("duplicate"), T("delete")};
+        // Three rows and no fourth: the trip editor owns dates, the price screen owns price.
+        String[] items = {T("edit_trip"), T("change_price"), T(t.active ? "hide_from_guests" : "show_to_guests")};
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), dp(8));
@@ -323,14 +324,13 @@ abstract class UiWidgets extends UiBase {
         final Dialog dlg = cardDialog(f);
         for (int i = 0; i < items.length; i++) {
             final int index = i;
-            TextView row = tv(items[i], 15, index == 3 ? RED : INK, false);
+            TextView row = tv(items[i], 15, INK, false);
             row.setGravity(Gravity.CENTER_VERTICAL | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
             row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 dlg.dismiss();
-                if (index == 0) departuresDialog(t);
-                else if (index == 1) setTripVisibility(t);
-                else if (index == 2) duplicateTrip(t);
-                else confirmDeleteTrip(t);
+                if (index == 0) { draftOpen = false; editTripId = t.id; screen = "publish"; render(); }
+                else if (index == 1) { screen = "prices"; render(); }
+                else setTripVisibility(t);
             } });
             f.addView(row, new LinearLayout.LayoutParams(-1, dp(44)));
         }
@@ -339,7 +339,33 @@ abstract class UiWidgets extends UiBase {
 
 
 
-    void setTripVisibility(Store.Trip t) {
+    void setTripVisibility(final Store.Trip t) {
+        if (busy) return;
+        if (t.active) {
+            // Hiding takes the trip off the catalogue, so say how many bookings ride on it first.
+            int onTrip = 0;
+            for (Store.Booking k : store.bookings())
+                if (t.id.equals(k.tripId) && !k.cancelled()) onTrip++;
+            String msg = onTrip > 0 ? String.format(T("hide_trip_bk"), onTrip) : T("hide_trip_ask");
+            android.app.AlertDialog d = new android.app.AlertDialog.Builder(this).setMessage(msg)
+                    .setPositiveButton(T("hide_from_guests"), new android.content.DialogInterface.OnClickListener() {
+                        public void onClick(android.content.DialogInterface di, int w) { applyVisibility(t); }
+                    })
+                    .setNegativeButton(T("cancel"), null).create();
+            d.setOnShowListener(new android.content.DialogInterface.OnShowListener() {
+                public void onShow(android.content.DialogInterface di) {
+                    // Hiding is not a danger: nothing is cancelled, so the button is navy, not red.
+                    ((android.app.AlertDialog) di).getButton(android.app.AlertDialog.BUTTON_POSITIVE).setTextColor(NAVY);
+                }
+            });
+            d.show();
+            return;
+        }
+        applyVisibility(t);
+    }
+
+
+    void applyVisibility(Store.Trip t) {
         if (busy) return;
         busy = true;
         t.active = !t.active;
@@ -1124,8 +1150,13 @@ abstract class UiWidgets extends UiBase {
         g.setShape(GradientDrawable.OVAL);
         g.setColor(NAVY);
         box.setBackground(g);
-        final TextView letter = tv(initial(name), sizeDp >= 40 ? 18 : 15, Color.WHITE, true);
+        final String ini = name == null || name.trim().isEmpty() ? "" : initial(name);
+        final TextView letter = tv(ini, sizeDp >= 40 ? 18 : 15, Color.WHITE, true);
         letter.setGravity(Gravity.CENTER);
+        letter.setIncludeFontPadding(false);
+        letter.setMaxLines(1);
+        letter.setSingleLine(true);
+        if (ini.isEmpty()) letter.setVisibility(android.view.View.GONE);
         box.addView(letter, new android.widget.FrameLayout.LayoutParams(sz, sz, Gravity.CENTER));
         if (photo != null && !photo.isEmpty()) {
             final ImageView iv = new ImageView(this);

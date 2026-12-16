@@ -47,11 +47,13 @@ class AdminExtra {
             if (day.equals(t0)) {
                 todayCount += k.seats;
                 String tm = k.date != null && k.date.length() > 11 ? k.date.substring(11, 16) : "";
-                String key = tm + "|" + k.title;
+                String key = tm + "|" + m.tripName(k);
                 int[] v = todayRows.get(key);
-                if (v == null) { v = new int[]{0, 0}; todayRows.put(key, v); }
+                if (v == null) { v = new int[]{0, 0, 0, 0}; todayRows.put(key, v); }
                 v[0] += k.seats;
                 v[1] += (int) Math.max(0, k.amount - k.paidTotal());
+                v[2] += 1;
+                if (k.usedAt > 0) v[3] += 1;
             }
             if (day.equals(t1)) tomorrowCount += k.seats;
             long left = k.amount - k.paidTotal();
@@ -79,13 +81,21 @@ class AdminExtra {
                 row.setMinimumHeight(m.dp(56));
                 LinearLayout col = new LinearLayout(m);
                 col.setOrientation(LinearLayout.VERTICAL);
-                TextView head = m.tv(parts.length > 1 ? parts[1] : parts[0], 15, MainActivity.INK, true);
+                // H04: the time is what the desk reads first, so it leads at 20sp; the trip names
+                // the card under it, and the third line is the same attendance count as the manifest.
+                TextView head = m.tv(parts[0].isEmpty() ? "" : Dates.time(parts[0], m.LN[m.li]), 20, MainActivity.NAVY, true);
                 head.setMaxLines(1);
                 head.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 col.addView(head);
-                String meta = (parts.length > 1 && !parts[0].isEmpty() ? parts[0] + "  \u00b7  " : "")
-                        + m.peopleCount(e.getValue()[0]);
-                col.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
+                if (parts.length > 1 && !parts[1].isEmpty()) {
+                    TextView nm = m.tv(parts[1], 14, 0xFF4A5560, false);
+                    nm.setMaxLines(1);
+                    nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    col.addView(nm, m.lp(2));
+                }
+                boolean allIn = e.getValue()[2] > 0 && e.getValue()[3] >= e.getValue()[2];
+                col.addView(m.tv(String.format(m.T("manifest_count"), m.nd(String.valueOf(e.getValue()[3])),
+                        m.nd(String.valueOf(e.getValue()[2]))), 12, allIn ? MainActivity.TEAL : 0xFF4A5560, false), m.lp(2));
                 row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (e.getValue()[1] > 0) {
                     TextView cash = m.tv(m.money(e.getValue()[1]), 13, MainActivity.INK, true);
@@ -109,9 +119,9 @@ class AdminExtra {
         mc.setBackground(m.round(0xFFFFFFFF, 20));
         mc.setElevation(m.dp(2));
         mc.addView(m.tv(m.T("money_today"), 15, MainActivity.INK, true));
-        line(m, mc, m.T("owed"), m.money(owedAmount),
+        moneyLine(m, mc, m.T("owed"), m.money(owedAmount),
                 new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
-        line(m, mc, m.T("owed_bookings"), m.nd(String.valueOf(owed)) + " " + m.bookingsWord(owed),
+        line(m, mc, m.T("owed_bookings"), m.nd(String.valueOf(owed)),
                 new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
         b.addView(mc, m.lp(8));
 
@@ -137,6 +147,7 @@ class AdminExtra {
         scan.setGravity(Gravity.CENTER);
         // One line, both buttons: a label that wraps made this row taller than the one beside it.
         scan.setSingleLine(true);
+        scan.setPadding(m.dp(16), 0, m.dp(16), 0);
         scan.setEllipsize(android.text.TextUtils.TruncateAt.END);
         android.graphics.drawable.GradientDrawable sg = new android.graphics.drawable.GradientDrawable();
         sg.setColor(android.graphics.Color.WHITE);
@@ -144,9 +155,14 @@ class AdminExtra {
         sg.setStroke(m.dp(1), 0xFFEDE6D6);
         scan.setBackground(sg);
         scan.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.scanTicketSheet(); } });
-        TextView cash2 = m.tv(m.T("confirm_cash_short"), 15, MainActivity.NAVY, true);
+        int unpaidCount = 0;
+        for (Store.Booking k : all) if (!k.cancelled() && k.amount - k.paidTotal() > 0) unpaidCount++;
+        TextView cash2 = m.tv(unpaidCount > 0
+                ? m.T("collect_cash") + "  \u00b7  " + m.nd(String.valueOf(unpaidCount))
+                : m.T("confirm_cash_short"), 15, MainActivity.NAVY, true);
         cash2.setGravity(Gravity.CENTER);
         cash2.setSingleLine(true);
+        cash2.setPadding(m.dp(16), 0, m.dp(16), 0);
         cash2.setEllipsize(android.text.TextUtils.TruncateAt.END);
         android.graphics.drawable.GradientDrawable cg2 = new android.graphics.drawable.GradientDrawable();
         cg2.setColor(android.graphics.Color.WHITE);
@@ -158,8 +174,10 @@ class AdminExtra {
         } });
         LinearLayout.LayoutParams a1 = new LinearLayout.LayoutParams(0, m.dp(48), 1f);
         LinearLayout.LayoutParams a2 = new LinearLayout.LayoutParams(0, m.dp(48), 1f);
-        a2.leftMargin = m.dp(12);
         acts.addView(scan, a1);
+        // The 12dp gap is a spacer, not a margin on one button: a margin made that button narrower.
+        View gap = new View(m);
+        acts.addView(gap, new LinearLayout.LayoutParams(m.dp(12), 1));
         acts.addView(cash2, a2);
         if (m.rtl()) m.mirrorRow(acts);
         b.addView(acts, m.lp(12));
@@ -195,13 +213,25 @@ class AdminExtra {
             } });
             c.addView(row);
         }
-        if (!tomorrowOpen.isEmpty()) {
+        // H02: "still has seats" is true of every departure, so the line names the trip, its
+        // seats left and how many others there are.
+        String firstTrip = ""; int firstLeft = 0, moreCount = 0; long bestMs = Long.MAX_VALUE;
+        for (Store.Trip t : m.store.trips()) {
+            for (Store.Departure d : m.store.departures(t.id)) {
+                if (d.start == null || !d.start.startsWith(t1) || d.seatsLeft <= 0) continue;
+                java.util.Date dd = Dates.parse(d.start);
+                long ms = dd == null ? Long.MAX_VALUE - 1 : dd.getTime();
+                if (ms < bestMs) { bestMs = ms; firstTrip = t.title(m.li); firstLeft = d.seatsLeft; }
+                moreCount++;
+            }
+        }
+        if (!firstTrip.isEmpty()) {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(40));
-            int openCount = tomorrowOpen.size();
-            TextView line = m.tv(String.format(m.T(openCount == 1 ? "ops_tomorrow_one" : "ops_tomorrow"), m.nd(String.valueOf(openCount))),
-                    13, 0xFF8A6A1F, true);
+            String msg = String.format(m.T("ops_tomorrow_seats"), firstTrip, m.nd(String.valueOf(firstLeft)));
+            if (moreCount > 1) msg = msg + "  \u00b7  " + String.format(m.T("ops_more"), m.nd(String.valueOf(moreCount - 1)));
+            TextView line = m.tv(msg, 13, 0xFF8A6A1F, true);
             row.addView(line, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(m.tv(m.rtl() ? "\u2039" : "\u203a", 18, 0xFF8A6A1F, false));
             if (m.rtl()) m.mirrorRow(row);
@@ -221,6 +251,20 @@ class AdminExtra {
         View last = c.getChildAt(c.getChildCount() - 1);
         last.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go.run(); } });
     }
+    /** A figure that is the point of the row: label 14sp grey, number 24sp navy. */
+    static void moneyLine(MainActivity m, LinearLayout c, String label, String value, final Runnable go) {
+        LinearLayout r = new LinearLayout(m);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(0, m.dp(6), 0, m.dp(6));
+        r.addView(m.atStart(m.tv(label, 14, 0xFF4A5560, false)),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        r.addView(m.atEnd(m.tv(value, 24, MainActivity.NAVY, true)));
+        if (m.rtl()) m.mirrorRow(r);
+        if (go != null) r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go.run(); } });
+        c.addView(r);
+    }
+
+
     static void line(MainActivity m, LinearLayout c, String label, String value) {
         LinearLayout r = new LinearLayout(m);
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -876,6 +920,13 @@ class AdminExtra {
         line(m, c, m.T("scan_log"), "\u203a", new Runnable() { public void run() { m.screen = "scanlog"; m.render(); } });
         line(m, c, m.T("roles"), "\u203a", new Runnable() { public void run() { m.screen = "roles"; m.render(); } });
         line(m, c, m.T("settings"), "\u203a", new Runnable() { public void run() { m.screen = "settings"; m.render(); } });
+        line(m, c, m.T("export_csv"), "\u203a", new Runnable() { public void run() {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_SUBJECT, "Joe Sharm Travel bookings " + today());
+            i.putExtra(Intent.EXTRA_TEXT, csv(m));
+            m.startActivity(Intent.createChooser(i, m.T("export_csv")));
+        } });
         b.addView(c, m.lp(8));
     }
 
@@ -1440,6 +1491,9 @@ class AdminExtra {
         phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         phone.setTextDirection(View.TEXT_DIRECTION_LTR);
         b.addView(phone, m.lp(6));
+        b.addView(m.tv(m.T("pickup"), 13, MainActivity.NAVY, true), m.lp(14));
+        final EditText pickup = m.field(m.T("pickup_hint"), false);
+        b.addView(pickup, m.lp(6));
         b.addView(m.tv(m.T("seats"), 13, MainActivity.NAVY, true), m.lp(14));
         final EditText seats = m.field("1", false);
         seats.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
@@ -1497,7 +1551,8 @@ class AdminExtra {
                     return;
                 }
                 m.busy = true;
-                m.store.bookWalkIn(walkTripId, n, walkDate, nm, phone.getText().toString(), "", m.li,
+                m.store.bookWalkIn(walkTripId, n, walkDate, nm, phone.getText().toString(),
+                        pickup.getText().toString().trim(), m.li,
                         new CloudStore.Done<Store.Booking>() {
                     public void ok(Store.Booking b2) {
                         m.busy = false;

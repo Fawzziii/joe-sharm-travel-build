@@ -296,12 +296,7 @@ abstract class ExtraScreens extends TouristScreens {
             acts.setGravity(Gravity.CENTER_VERTICAL);
             Button stop = btn(t.active ? T("hide") : T("unhide"), MUTED);
             stop.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (busy) return;
-                    busy = true;
-                    t.active = !t.active;
-                    store.updateTrip(t, saved());
-                }
+                public void onClick(View v) { setTripVisibility(t); }
             });
             Button tripBook = btn(T("trip_bookings"), NAVY);
             tripBook.setOnClickListener(new View.OnClickListener() {

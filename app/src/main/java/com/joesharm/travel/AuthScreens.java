@@ -809,11 +809,23 @@ abstract class AuthScreens extends UiHelpers {
             if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);
             if (adminUi()) AdminExtra.toolsCard((MainActivity) this, b);
-            homeListSection(b);
-            if (adminUi()) AdminExtra.exportButton((MainActivity) this, b);
+            if (!adminUi()) homeListSection(b);
+            else b.addView(new View(this), new LinearLayout.LayoutParams(1, dp(24)));
         } else if (tab == 1) {
             tabWordmark(b);
-            tabTitle(b, T("manage_t"));
+            LinearLayout mh = new LinearLayout(this);
+            mh.setGravity(Gravity.CENTER_VERTICAL);
+            mh.addView(atStart(tv(T("manage_t"), 24, NAVY, true)),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView plus = tv("+", 26, NAVY, true);
+            plus.setGravity(Gravity.CENTER);
+            plus.setContentDescription(T("add_trip"));
+            plus.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { draftOpen = false; editTripId = ""; screen = "publish"; render(); }
+            });
+            mh.addView(plus, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            if (rtl()) mirrorRow(mh);
+            b.addView(mh, lp(14));
             // The trips are the work; support sits under them, not in front of them.
             manageList(b);
             addTripButton(b);
@@ -1108,6 +1120,7 @@ abstract class AuthScreens extends UiHelpers {
             name.setMaxLines(2);
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             mid.addView(name, lp(0));
+            mid.addView(tv(tripMoney(t) + "  \u00b7  " + T("per_person"), 13, NAVY, false), lp(2));
             List<Store.Departure> deps = store.departures(t.id);
             // The line answers "when does this trip next leave", not "when did the list start".
             long nowMs = System.currentTimeMillis();
@@ -1131,8 +1144,13 @@ abstract class AuthScreens extends UiHelpers {
             mid.addView(tv(nd == null ? T("no_departures_btn")
                     : String.format(java.util.Locale.US, T("dep_left"), nd.seatsLeft, Math.max(1, nd.seatsTotal)),
                     11, nd == null || nd.seatsLeft <= 0 ? MUTED : TEAL, false), lp(2));
-            mid.addView(tv(t.active ? T("visible") : T("hidden_tag"), 11,
-                    t.active ? GREEN_TXT : 0xFFB3412A, true), lp(3));
+            TextView state = tv(t.active ? T("visible") : T("hidden_tag"), 12,
+                    t.active ? 0xFF157347 : 0xFF4A5560, true);
+            state.setBackground(round(t.active ? 0xFFE6F0E9 : 0xFFF0EDE6, 8));
+            state.setPadding(dp(8), dp(4), dp(8), dp(4));
+            LinearLayout.LayoutParams stlp = new LinearLayout.LayoutParams(-2, -2);
+            stlp.topMargin = dp(4);
+            mid.addView(state, stlp);
             if (rtl()) for (int i = 0; i < mid.getChildCount(); i++) {
                 ((TextView) mid.getChildAt(i)).setGravity(Gravity.RIGHT);
             }
@@ -1143,7 +1161,7 @@ abstract class AuthScreens extends UiHelpers {
             more.setGravity(Gravity.CENTER);
             more.setContentDescription(T("trip_actions"));
             more.setOnClickListener(v -> showTripActions(t));
-            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(44), dp(44));
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(dp(48), dp(48));
             if (rtl()) mp.rightMargin = dp(8); else mp.leftMargin = dp(8);
             details.addView(more, mp);
             c.addView(details, lp(0));

@@ -1030,9 +1030,14 @@ abstract class UiHelpers extends UiWidgets {
             public void onClick(View v) { scanWithCamera(dlg); }
         });
         f.addView(cam, lp(8));
-        f.addView(dialogActions(T("find_booking"), NAVY, new Runnable() {
-            public void run() { openByCode(code.getText().toString(), dlg); }
-        }, dlg));
+        Button find = btnQuiet(T("find_booking"));
+        find.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openByCode(code.getText().toString(), dlg); }
+        });
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
+        flp.topMargin = dp(4);
+        f.addView(find, flp);
         dlg.show();
     }
 
