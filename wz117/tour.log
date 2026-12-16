@@ -1,0 +1,86 @@
+Performing Streamed Install
+Success
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+##### STAGE 0: version check #####
+    versionCode=61 minSdk=24 targetSdk=36
+    versionName=1.59
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.59
+ VERSIONCODE OK 61
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### A: Add booking TEST - Rules Check (26 Dec) #####
+ == R1-home-scrolled
+ ON SCREEN: Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml R1-home-scrolled
+shot R1-home-scrolled
+ TXT: Super Safari | 14:30  ·  1 person | Money | Still to collect | 275 USD | Bookings still to collect | 5 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ CLICKABLE: Scan ticket@[283,979] | Confirm cash received@[797,979]
+ tapx 'Add booking' at [533 1232]
+ == R2-trips
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml R2-trips
+shot R2-trips
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ CLICKABLE: ←@[74,202]
+ TAP 'Tiran Island boat trip' at [413 522]
+ == R3-departures
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml R3-departures
+shot R3-departures
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+ CLICKABLE: ←@[74,202] | Change trip@[922,377]
+ 26-Dec candidate [382 2004]
+ == R4-form
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+saved xml R4-form
+shot R4-form
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Tiran Island boat trip@[424,376] | Change trip@[922,377] | Sat, 26 Dec · 8:30 AM@[540,515] | Change departure@[540,628] | Name@[540,759] | Ahmed Hassan@[540,884] | Phone number@[540,1031] | +20 100 000 0000@[540,1156] | Number of seats@[540,1303] | 1@[540,1428] | To collect@[473,1628] | 55 USD@[929,1628] | Add booking@[540,1828] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ field 'Ahmed Hassan' at [540 884]
+ typed 'Ahmed Hassan' OK
+ field '+20 100 000 0000' at [540 1156]
+ typed '+20 100 000 0000' OK
+ == R5-filled
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · 8:30 AM | Change departure | Name | TEST - Rules Check | Phone number | 01000009999 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+saved xml R5-filled
+shot R5-filled
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · 8:30 AM | Change departure | Name | TEST - Rules Check | Phone number | 01000009999 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Tiran Island boat trip@[424,376] | Change trip@[922,377] | Sat, 26 Dec · 8:30 AM@[540,515] | Change departure@[540,628] | Name@[540,759] | TEST - Rules Check@[540,884] | Phone number@[540,1031] | 01000009999@[540,1156] | Number of seats@[540,1303] | 1@[540,1428] | To collect@[473,1628] | 55 USD@[929,1628] | Add booking@[540,1828] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ bottom CTA at [540 1828]
+ == R6-created
+ ON SCREEN: Collect cash | Remaining 55 USD | TEST - Rules Check  ·  B3YWD6 | 55 | USD | Cancel | Confirm cash received
+saved xml R6-created
+shot R6-created
+ TXT: Collect cash | Remaining 55 USD | TEST - Rules Check  ·  B3YWD6 | 55 | USD | Cancel | Confirm cash received
+ NODES: Collect cash@[540,1581] | Remaining 55 USD@[540,1684] | TEST - Rules Check  ·  B3YWD6@[540,1764] | 55@[501,1914] | USD@[946,1913] | Cancel@[283,2157] | Confirm cash received@[722,2157]
+ NEW CODE: 
+ RULES CHECK CODE=
+no crash
+--- 1.59 RULES check r3 done ---
+total 8136
+-rw-r--r-- 1 runner runner  566706 Dec 16 20:31 R1-home-scrolled.png
+-rw-r--r-- 1 runner runner   21613 Dec 16 20:31 R1-home-scrolled.xml
+-rw-r--r-- 1 runner runner  149264 Dec 16 20:31 R2-trips.png
+-rw-r--r-- 1 runner runner   19248 Dec 16 20:31 R2-trips.xml
+-rw-r--r-- 1 runner runner  192819 Dec 16 20:32 R3-departures.png
+-rw-r--r-- 1 runner runner   24319 Dec 16 20:32 R3-departures.xml
+-rw-r--r-- 1 runner runner  127013 Dec 16 20:32 R4-form.png
+-rw-r--r-- 1 runner runner   13585 Dec 16 20:32 R4-form.xml
+-rw-r--r-- 1 runner runner  128536 Dec 16 20:32 R5-filled.png
+-rw-r--r-- 1 runner runner   13585 Dec 16 20:32 R5-filled.xml
+-rw-r--r-- 1 runner runner  143178 Dec 16 20:33 R6-created.png
+-rw-r--r-- 1 runner runner    4852 Dec 16 20:33 R6-created.xml
+-rw-r--r-- 1 runner runner 6896016 Dec 16 20:33 lc.txt
