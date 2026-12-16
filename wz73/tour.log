@@ -1,0 +1,137 @@
+Performing Streamed Install
+Success
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+##### STAGE 0: version check #####
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.48
+ VERSIONCODE OK 50
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == QR-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+saved xml QR-home
+shot QR-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+ TXT: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+##### scan 1: valid code UGHTCT #####
+tap 'Scan ticket' at [283 1172]
+ == QR-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml QR-scanner
+shot QR-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ tap field 'ticket code' at [540 1198]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 1534]
+ == QR-1-valid
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml QR-1-valid
+shot QR-1-valid
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ TXT: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+##### scan 2: same code again #####
+tap 'Scan ticket' at [283 1172]
+ tap field 'ticket code' at [540 1198]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 1534]
+ == QR-2-again
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml QR-2-again
+shot QR-2-again
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ TXT: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+##### scan 3: fake code #####
+tap 'Scan ticket' at [283 1172]
+ tap field 'ticket code' at [540 1198]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 1534]
+ == QR-3-fake
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | ZZZZZZ | Scan QR with camera | Cancel | Find booking
+saved xml QR-3-fake
+shot QR-3-fake
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | ZZZZZZ | Scan QR with camera | Cancel | Find booking
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | ZZZZZZ | Scan QR with camera | Cancel | Find booking
+##### cancel UGHTCT from the admin bookings list #####
+tap 'Bookings' at [448 991]
+ tapx 'cancel booking' at [540 2066]
+ == QR-4-cancel-sheet
+ ON SCREEN: Cancel this booking? | Your seats go back on sale. This can't be undone. | Keep booking | Yes, cancel
+saved xml QR-4-cancel-sheet
+shot QR-4-cancel-sheet
+ ON SCREEN: Cancel this booking? | Your seats go back on sale. This can't be undone. | Keep booking | Yes, cancel
+ TXT: Cancel this booking? | Your seats go back on sale. This can't be undone. | Keep booking | Yes, cancel
+ tapx 'yes, cancel' at [539 1457]
+ == QR-5-after-cancel
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml QR-5-after-cancel
+shot QR-5-after-cancel
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+##### counters after cancel #####
+tap 'Home' at [120 2267]
+ == QR-home-after
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 360 EUR | Bookings still to collect | 7 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+saved xml QR-home-after
+shot QR-home-after
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 360 EUR | Bookings still to collect | 7 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+ TXT: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 360 EUR | Bookings still to collect | 7 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+##### scan 4: cancelled booking #####
+tap 'Scan ticket' at [283 1172]
+ tap field 'ticket code' at [540 1198]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 1534]
+ == QR-6-cancelled
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+saved xml QR-6-cancelled
+shot QR-6-cancelled
+ ON SCREEN: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+ TXT: Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM  ·  UGHTCT | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Move to another date | 50 | Take the cash, then confirm here. | Cancel | Confirm cash received
+##### confirm cash received #####
+tap 'Confirm cash received' at [797 1172]
+ == QR-7-cash
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml QR-7-cash
+shot QR-7-cash
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+##### admin booking detail #####
+MISS text among: Bookings حجوزاتي
+ card at []
+no crash
+--- QR suite done ---
+total 12464
+-rw-r--r-- 1 runner runner  166820 Dec 16 12:11 QR-1-valid.png
+-rw-r--r-- 1 runner runner    8271 Dec 16 12:11 QR-1-valid.xml
+-rw-r--r-- 1 runner runner  166855 Dec 16 12:12 QR-2-again.png
+-rw-r--r-- 1 runner runner    8271 Dec 16 12:12 QR-2-again.xml
+-rw-r--r-- 1 runner runner  416894 Dec 16 12:13 QR-3-fake.png
+-rw-r--r-- 1 runner runner    4241 Dec 16 12:13 QR-3-fake.xml
+-rw-r--r-- 1 runner runner  182403 Dec 16 12:14 QR-4-cancel-sheet.png
+-rw-r--r-- 1 runner runner    3193 Dec 16 12:14 QR-4-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  207909 Dec 16 12:14 QR-5-after-cancel.png
+-rw-r--r-- 1 runner runner   20756 Dec 16 12:14 QR-5-after-cancel.xml
+-rw-r--r-- 1 runner runner  167572 Dec 16 12:15 QR-6-cancelled.png
+-rw-r--r-- 1 runner runner    8271 Dec 16 12:15 QR-6-cancelled.xml
+-rw-r--r-- 1 runner runner  208275 Dec 16 12:16 QR-7-cash.png
+-rw-r--r-- 1 runner runner   20756 Dec 16 12:16 QR-7-cash.xml
+-rw-r--r-- 1 runner runner  891144 Dec 16 12:14 QR-home-after.png
+-rw-r--r-- 1 runner runner   23022 Dec 16 12:14 QR-home-after.xml
+-rw-r--r-- 1 runner runner  891016 Dec 16 12:10 QR-home.png
+-rw-r--r-- 1 runner runner   23022 Dec 16 12:10 QR-home.xml
+-rw-r--r-- 1 runner runner  419383 Dec 16 12:11 QR-scanner.png
+-rw-r--r-- 1 runner runner    4247 Dec 16 12:11 QR-scanner.xml
+-rw-r--r-- 1 runner runner 8875948 Dec 16 12:16 lc.txt
