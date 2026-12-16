@@ -546,12 +546,25 @@ abstract class UiBase extends Activity {
      * cancellations by tourists, the tourist hears about cash the admin recorded and about an
      * admin cancellation of their own booking. A device never notifies about its own action.
      */
-    /** One notification per event: the id comes from the booking, the kind and the paid total. */
+    /**
+     * The identity of a payment: its own operation id, never a running total. Both the in-app
+     * listener and the closed-app push build this, so one instalment is one notification.
+     */
+    static String payKey(Store.Booking b) {
+        if (b == null || b.payments.isEmpty()) return "ts:0";
+        Store.Payment p = b.payments.get(b.payments.size() - 1);
+        return p.opId != null && !p.opId.isEmpty() ? "op:" + p.opId : "ts:" + p.ts;
+    }
+
+
+    /** One notification per event: a payment by its own id, everything else by the booking. */
     static int nid(BookingEvents.Ev ev) {
         String key = ev.kind == BookingEvents.NEW_REVIEW
                 ? ev.kind + "|" + ev.review.id
                 : ev.kind == BookingEvents.BROADCAST
                 ? ev.kind + "|" + ev.bcastId
+                : ev.kind == BookingEvents.PAYMENT
+                ? ev.kind + "|" + ev.booking.id + "|" + payKey(ev.booking)
                 : ev.kind + "|" + ev.booking.id + "|" + ev.booking.paidTotal() + "|" + ev.booking.status;
         int h = key.hashCode();
         return h == Notif.SUMMARY_ID ? 1001 : h;
@@ -1250,11 +1263,6 @@ abstract class UiBase extends Activity {
 
     void applyDirection(View root) {
         root.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        // Temporary probe for the Arabic pass: read it with  adb logcat -s JSDIR
-        android.util.Log.i("JSDIR", "applyDirection rtl=" + rtl()
-                + " root=" + root.getLayoutDirection()
-                + " config=" + root.getResources().getConfiguration().getLayoutDirection()
-                + " supportsRtl=" + (getApplicationInfo().flags != 0));
     }
 
 
@@ -2147,9 +2155,23 @@ abstract class UiBase extends Activity {
 
 
 
+    /**
+     * A trip's name in the language being read. A booking keeps the name it was made with, which is
+     * whatever language that guest's phone was in, so the admin screens used to show English inside
+     * an Arabic screen. The trip itself carries all four names; the snapshot is only the last resort.
+     */
+    String tripName(Store.Booking k) {
+        if (k == null) return "";
+        Store.Trip t = store == null ? null : store.trip(k.tripId);
+        String n = t == null ? "" : t.title(li);
+        return n == null || n.isEmpty() ? k.title : n;
+    }
+
+
+
     String[] navKeys(Store.User u) {
-        if ("admin".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings", "nav_profile"};
-        if ("company".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings", "nav_profile"};
+        if ("admin".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings_admin", "nav_profile"};
+        if ("company".equals(u.role)) return new String[]{"nav_home", "nav_manage", "nav_bookings_admin", "nav_profile"};
         return new String[]{"nav_home", "nav_explore", "nav_bookings", "nav_account"};
     }
 

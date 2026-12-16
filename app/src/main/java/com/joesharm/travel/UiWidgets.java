@@ -112,8 +112,16 @@ abstract class UiWidgets extends UiBase {
             Notif.post((MainActivity) this, T("notif_move_t"),
                     tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
         } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
+            // The same line the closed-app push builds: the code, who paid, the instalment in the
+            // code currency, then the trip. One instalment reads the same whichever way it arrived.
+            Store.Payment lp = ev.booking.payments.isEmpty()
+                    ? null : ev.booking.payments.get(ev.booking.payments.size() - 1);
+            long usd = lp == null ? 0 : (lp.amountUsd > 0 ? lp.amountUsd : Math.round(lp.amount * 1.10));
             Notif.post((MainActivity) this, T("notif_pay_t"),
-                    money(ev.booking.paidTotal()) + " / " + bookingTotalMoney(ev.booking) + " \u00B7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
+                    (ev.booking.code == null || ev.booking.code.isEmpty() ? "" : ev.booking.code + " \u00B7 ")
+                            + ev.booking.name + " \u00B7 " + usd + " USD"
+                            + (tripTitle.isEmpty() ? "" : " \u00B7 " + tripTitle),
+                    nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
     abstract View topCard( Store.Trip t);
@@ -675,10 +683,11 @@ abstract class UiWidgets extends UiBase {
     /** Full statistics for the admin: bookings, cancellations, money and reviews from the live lists. */
     void statsCard(LinearLayout b) {
         List<Store.Booking> bs = staffBookings();
-        int total = bs.size(), cancelled = 0;
+        int total = bs.size(), cancelled = 0, boarded = 0;
         long revenue = 0, collected = 0;
         for (Store.Booking k : bs) {
             if (k.cancelled()) { cancelled++; continue; }
+            if (k.usedAt > 0) boarded++;
             revenue += k.amount;
             collected += k.paidTotal();
         }
@@ -691,7 +700,10 @@ abstract class UiWidgets extends UiBase {
         LinearLayout g = new LinearLayout(this);
         g.setOrientation(LinearLayout.VERTICAL);
         statRow(g, T("stat_bookings"), "" + total);
-        statRow(g, T("stat_active"), "" + (total - cancelled));
+        // Active, boarded and cancelled are three disjoint piles that add up to the total: a booking
+        // that boarded is no longer waiting for anything, so it must not sit inside "active" too.
+        statRow(g, T("stat_active"), "" + (total - cancelled - boarded));
+        statRow(g, T("stat_boarded"), "" + boarded);
         statRow(g, T("stat_cancelled"), "" + cancelled);
         statRow(g, T("stat_revenue"), money(revenue));
         statRow(g, T("stat_collected"), money(collected));
@@ -831,6 +843,27 @@ abstract class UiWidgets extends UiBase {
     /** Filled confirm plus a quiet cancel, in one row. */
     View dialogActions(String confirmLabel, int confirmColor, final Runnable onConfirm, final Dialog dlg) {
         return dialogActions(confirmLabel, confirmColor, T("cancel"), onConfirm, dlg);
+    }
+
+
+    /** The action row with a button the caller already built, so a money label can follow its field. */
+    View dialogActionsOf(Button ok, final Runnable onConfirm, final Dialog dlg) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(18), dp(6), dp(18), dp(18));
+        TextView cancel = tv(T("cancel"), 15, MUTED, true);
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setPadding(dp(16), dp(12), dp(16), dp(12));
+        cancel.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        ok.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { onConfirm.run(); }
+        });
+        row.addView(cancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(ok, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+        return row;
     }
 
 
@@ -1730,6 +1763,8 @@ abstract class UiWidgets extends UiBase {
         if (nm == null) nm = rawNm;
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
+        // The home tab has no back arrow either: the same start margin the other screens get.
+        row.setPaddingRelative(dp(20), 0, dp(20), 0);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;

@@ -135,14 +135,19 @@ class AdminExtra {
         acts.setGravity(Gravity.CENTER_VERTICAL);
         TextView scan = m.tv(m.T("scan_ticket"), 15, MainActivity.NAVY, true);
         scan.setGravity(Gravity.CENTER);
+        // One line, both buttons: a label that wraps made this row taller than the one beside it.
+        scan.setSingleLine(true);
+        scan.setEllipsize(android.text.TextUtils.TruncateAt.END);
         android.graphics.drawable.GradientDrawable sg = new android.graphics.drawable.GradientDrawable();
         sg.setColor(android.graphics.Color.WHITE);
         sg.setCornerRadius(m.dp(16));
         sg.setStroke(m.dp(1), 0xFFEDE6D6);
         scan.setBackground(sg);
         scan.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.scanTicketSheet(); } });
-        TextView cash2 = m.tv(m.T("confirm_collect"), 15, MainActivity.NAVY, true);
+        TextView cash2 = m.tv(m.T("confirm_cash_short"), 15, MainActivity.NAVY, true);
         cash2.setGravity(Gravity.CENTER);
+        cash2.setSingleLine(true);
+        cash2.setEllipsize(android.text.TextUtils.TruncateAt.END);
         android.graphics.drawable.GradientDrawable cg2 = new android.graphics.drawable.GradientDrawable();
         cg2.setColor(android.graphics.Color.WHITE);
         cg2.setCornerRadius(m.dp(16));
@@ -180,7 +185,7 @@ class AdminExtra {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(40));
-            TextView line = m.tv(String.format(m.T("ops_unpaid"), m.nd(String.valueOf(unpaidToday))),
+            TextView line = m.tv(String.format(m.T(unpaidToday == 1 ? "ops_unpaid_one" : "ops_unpaid"), m.nd(String.valueOf(unpaidToday))),
                     13, 0xFF8A6A1F, true);
             row.addView(line, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(m.tv(m.rtl() ? "\u2039" : "\u203a", 18, 0xFF8A6A1F, false));
@@ -194,7 +199,8 @@ class AdminExtra {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(40));
-            TextView line = m.tv(String.format(m.T("ops_tomorrow"), m.nd(String.valueOf(tomorrowOpen.size()))),
+            int openCount = tomorrowOpen.size();
+            TextView line = m.tv(String.format(m.T(openCount == 1 ? "ops_tomorrow_one" : "ops_tomorrow"), m.nd(String.valueOf(openCount))),
                     13, 0xFF8A6A1F, true);
             row.addView(line, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             row.addView(m.tv(m.rtl() ? "\u2039" : "\u203a", 18, 0xFF8A6A1F, false));
@@ -410,7 +416,7 @@ class AdminExtra {
             LinearLayout mid = new LinearLayout(m);
             mid.setOrientation(LinearLayout.VERTICAL);
             mid.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
-            mid.addView(m.tv(count + " " + m.T("nav_bookings") + "  \u00b7  " + m.money(paid)
+            mid.addView(m.tv(count + " " + m.T(count == 1 ? "booking_one" : "nav_bookings") + "  \u00b7  " + m.money(paid)
                     + (u.blocked ? "  \u00b7  " + m.T("blocked_tag") : ""),
                     11, u.blocked ? MainActivity.RED : MainActivity.MUTED, false), m.lp(2));
             row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -433,7 +439,7 @@ class AdminExtra {
         for (Store.Booking k : m.staffBookings()) {
             if (u.uid == null || !u.uid.equals(k.uid)) continue;
             shown++;
-            f.addView(m.tv(k.title + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
+            f.addView(m.tv(m.tripName(k) + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
                     12, MainActivity.INK, false), m.lp(6));
             f.addView(m.tv((k.cancelled() ? m.T("cancelled_tag") : m.T("st_booked"))
                     + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.bookingTotalMoney(k),
@@ -916,7 +922,7 @@ class AdminExtra {
             c.setElevation(m.dp(2));
             LinearLayout head = new LinearLayout(m);
             head.setGravity(Gravity.CENTER_VERTICAL);
-            TextView title = m.atStart(m.tv(rows.get(0).title, 15, MainActivity.INK, true));
+            TextView title = m.atStart(m.tv(m.tripName(rows.get(0)), 15, MainActivity.INK, true));
             title.setMaxLines(2);
             head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView count = m.atEnd(m.tv(String.format(java.util.Locale.US, m.T("manifest_count"), m.nd(String.valueOf(in)), m.nd(String.valueOf(people))),
@@ -924,11 +930,6 @@ class AdminExtra {
             head.addView(count);
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
-            // Temporary probe for the Arabic pass: read it with  adb logcat -s JSDIR
-            head.post(new Runnable() { public void run() {
-                android.util.Log.i("JSDIR", "manifest head dir=" + head.getLayoutDirection()
-                        + " children=" + head.getChildCount());
-            } });
             // A 4dp bar says the same thing at a glance: how much of the boat has boarded.
             FrameLayout track = new FrameLayout(m);
             track.setBackground(m.round(0xFFEDE6D6, 2));
@@ -946,7 +947,8 @@ class AdminExtra {
             String startIso = rows.get(0).date == null ? "" : rows.get(0).date;
             String clock = startIso.length() >= 16 ? Dates.time(startIso.substring(11, 16), m.LN[m.li]) : "";
             if (!clock.isEmpty()) {
-                c.addView(m.tv(clock + "  \u00b7  " + m.peopleCount(people), 13, 0xFF4A5560, false), m.lp(6));
+                // Time first, isolated so a bidi run cannot push it to the far end: the gate acts on it.
+                c.addView(m.tv(m.ltrBlock(clock) + "  \u00b7  " + m.peopleCount(people), 13, 0xFF4A5560, false), m.lp(6));
             }
             boolean firstRow = true;
             for (final Store.Booking k : rows) {
@@ -977,8 +979,9 @@ class AdminExtra {
                 top.addView(mark, mkp);
                 if (m.rtl()) m.mirrorRow(top);
                 row.addView(top);
-                String meta = m.peopleCount(k.seats)
-                        + (k.usedAt > 0 ? "  \u00b7  " + m.clockTime(k.usedAt) : "");
+                String meta = k.usedAt > 0
+                        ? m.ltrBlock(m.clockTime(k.usedAt)) + "  \u00b7  " + m.peopleCount(k.seats)
+                        : m.peopleCount(k.seats);
                 TextView metaLine = m.tv(meta, 13, 0xFF4A5560, false);
                 metaLine.setGravity(Gravity.START);
                 metaLine.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
@@ -1142,7 +1145,7 @@ class AdminExtra {
                 }
                 if (m.rtl()) m.mirrorRow(top);
                 row.addView(top);
-                if (bk != null) row.addView(m.tv(bk.title + "  \u00b7  " + m.peopleCount(bk.seats), 13, 0xFF4A5560, false), m.lp(2));
+                if (bk != null) row.addView(m.tv(m.tripName(bk) + "  \u00b7  " + m.peopleCount(bk.seats), 13, 0xFF4A5560, false), m.lp(2));
                 String time = m.clockTime(ts);
                 // The person comes first in the sentence, the time after it: one order in every language.
                 String meta = (who.isEmpty() ? "" : m.T("by_word") + " " + who + "  \u00b7  ") + time;
@@ -1498,10 +1501,11 @@ class AdminExtra {
                         m.busy = false;
                         // The number stays on this device with the booking, whatever the server keeps.
                         if (b2 != null) m.store.saveLocalPhone(b2.id, phone.getText().toString());
-                        m.toast(m.T("booking_added"));
                         walkTripId = ""; walkDate = "";
                         m.render();
-                        if (b2 != null) m.collectSheet(b2);
+                        // DS-23.2: a booking is not a payment. The sheet used to open by itself here and
+                        // one stray tap recorded the whole remaining amount. Now it ends on the code.
+                        if (b2 != null) m.bookingDoneSheet(b2);
                     }
                     public void fail(Exception e) { m.busy = false; m.showError(e); }
                 });

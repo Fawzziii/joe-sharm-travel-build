@@ -3,6 +3,12 @@
 // an FCM data message. Admin events go to adminTokens; a tourist's own events go to their
 // userTokens only. The service account key lives only in the SA secret.
 const PROJECT = 'joe-sharm-travel-demo';
+// The one currency pair this app has. FX is the same fixed rate as rateOf() in the app
+// (Store.java): euro on the ledger, dollar on every screen and every notification. Change it
+// in both places or a payment shows two different numbers. CUR is the code the app prints
+// after the number ("55 USD"), never a symbol: "$" is ambiguous in Egypt.
+const FX = 1.1;
+const CUR = 'USD';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 let cached = { token: '', exp: 0 };
 // Dedupe state kept in ONE KV value ("sent") so a run costs 1 read + 1 write
@@ -90,11 +96,25 @@ async function isAdmin(tok, uid) {
 const sv = (f, k) => (f[k] && (f[k].stringValue ?? f[k].integerValue)) ?? '';
 const idOf = (doc) => doc.name.split('/').pop();
 const lastPay = (f) => { try {
-  const v = f.payments.arrayValue.values || []; let best = 0, amt = 0;
-  for (const p of v) { const m = p.mapValue.fields; const ts = Number(m.ts.integerValue); if (ts >= best) { best = ts; amt = Number(m.amount.integerValue); } }
-  return { ts: best, amount: amt };
-} catch (e) { return { ts: 0, amount: 0 }; } };
+  const v = f.payments.arrayValue.values || []; let best = 0, amt = 0, usd = 0, op = '';
+  for (const p of v) {
+    const m = p.mapValue.fields; const ts = Number(m.ts.integerValue);
+    if (ts >= best) {
+      best = ts; amt = Number(m.amount.integerValue);
+      // amountUsd is the dollar the guest actually handed over. Payments recorded before the app
+      // started writing it carry euro only, so those fall back to the fixed-rate conversion.
+      usd = m.amountUsd ? Number(m.amountUsd.integerValue) : 0;
+      op = m.opId ? String(m.opId.stringValue || '') : '';
+    }
+  }
+  return { ts: best, amount: amt, usd: usd, opId: op };
+} catch (e) { return { ts: 0, amount: 0, usd: 0, opId: '' }; } };
 const paidOf = (f) => { try { return (f.payments.arrayValue.values || []).reduce((a, v) => a + Number(v.mapValue.fields.amount.integerValue), 0); } catch (e) { return 0; } };
+// The same sum in dollars, converted per payment and then added: rounding the total instead
+// loses a dollar on two 5 dollar instalments (2 x round(4.55 x 1.1) = 10, not round(9.1 x 1.1) = 10).
+const paidUsdOf = (f) => { try { return (f.payments.arrayValue.values || []).reduce((a, v) => {
+  const m = v.mapValue.fields; const usd = m.amountUsd ? Number(m.amountUsd.integerValue) : 0;
+  return a + (usd > 0 ? usd : Math.round(Number(m.amount.integerValue) * FX)); }, 0); } catch (e) { return 0; } };
 
 // The last FCM rejection, so a refused push is visible in the KV `err` key instead of vanishing.
 let fcmErr = '';
@@ -147,19 +167,25 @@ export async function run(env, dry, scheduledTime) {
     const uid = sv(f, 'uid'), by = sv(f, 'cancelledBy');
     if (by && by === uid) {
       // The tourist cancelled: the admin needs to know, the tourist already knows.
-      admin.push({ k: 'c:' + idOf(d), data: { type: 'cancel', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), paid: String(paidOf(f)) } });
+      admin.push({ k: 'c:' + idOf(d), data: { type: 'cancel', id: idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'), code: sv(f, 'code'), paid: String(paidOf(f)), paidUsd: String(paidUsdOf(f)), cur: CUR } });
     } else if (uid) {
       // The admin cancelled it: tell the tourist whose booking it was.
-      personal.push({ uid, k: 'cy:' + idOf(d), data: { type: 'cancel_you', id: idOf(d), trip: sv(f, 'title'), date: sv(f, 'date'), paid: String(paidOf(f)) } });
+      personal.push({ uid, k: 'cy:' + idOf(d), data: { type: 'cancel_you', id: idOf(d), trip: sv(f, 'title'), date: sv(f, 'date'), code: sv(f, 'code'), paid: String(paidOf(f)), paidUsd: String(paidUsdOf(f)), cur: CUR } });
     }
   }
   for (const d of await query(tok, 'bookings', 'lastPaymentTs', p)) {
     const f = d.fields; p = Math.max(p, Number(sv(f, 'lastPaymentTs')));
     const uid = sv(f, 'uid'); if (!uid) continue;
     const lp = lastPay(f);
-    // The booking ledger stores euro; every screen shows the fixed-rate dollar, so the push does too.
-    const FX = 1.1;
-    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(Math.round(paidOf(f) * FX)), amount: String(Math.round(lp.amount * FX)), cur: 'USD' } });
+    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: {
+      type: 'pay', id: idOf(d), trip: sv(f, 'title'), code: sv(f, 'code'), name: sv(f, 'name'),
+      // Legacy fields: same names, same units, same numbers as before, so an app that has not
+      // updated reads exactly what it read yesterday and never shows a changed figure.
+      paid: String(Math.round(paidOf(f) * FX)), amount: String(Math.round(lp.amount * FX)), cur: CUR,
+      // Display fields: the real dollars, the payment identity, and its timestamp.
+      paidUsd: String(paidUsdOf(f)),
+      lastUsd: String(lp.usd > 0 ? lp.usd : Math.round(lp.amount * FX)),
+      opId: lp.opId, ts: String(lp.ts) } });
   }
   // A new answer in a support thread: the admin stamps support/{uid}.adminTs when they reply,
   // so one cheap query finds every fresh reply without reading whole threads.

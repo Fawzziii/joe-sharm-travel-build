@@ -183,6 +183,14 @@ public class Strings {
         P("amount_lbl", "Amount to collect", "Сумма к получению", "Importo da incassare", "المبلغ المطلوب تحصيله");
         P("collect_cash", "Collect cash", "Получить наличные", "Incassa contanti", "تحصيل الكاش");
         P("confirm_collect", "Confirm cash received", "Подтвердить получение", "Conferma incasso", "تأكيد التحصيل");
+        // The home row holds two buttons side by side: this one has to fit on one line.
+        // DS-23.1: the money button carries the amount it records.
+        P("collect_amount_btn", "Collect %s", "\u0421\u043e\u0431\u0440\u0430\u0442\u044c %s", "Incassa %s", "\u062a\u062d\u0635\u064a\u0644 %s");
+        P("save_price_btn", "Save %s", "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c %s", "Salva %s", "\u062d\u0641\u0638 %s");
+        P("done_btn", "Done", "\u0413\u043e\u0442\u043e\u0432\u043e", "Fatto", "\u062a\u0645");
+        P("confirm_cash_short", "Confirm cash", "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c", "Conferma", "\u062a\u0623\u0643\u064a\u062f");
+        P("stat_boarded", "Boarded", "\u041f\u0440\u043e\u0448\u043b\u0438 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c", "Saliti a bordo", "\u0627\u062a\u0633\u062c\u0644 \u062d\u0636\u0648\u0631\u0647\u0645");
+        P("booking_one", "booking", "\u0431\u0440\u043e\u043d\u044c", "prenotazione", "\u062d\u062c\u0632");
         P("remaining_line", "Remaining %1$s", "Осталось %1$s", "Rimanente %1$s", "المتبقي %1$s");
         P("saved_will_sync", "Saved \u2014 will sync", "Сохранено \u2014 синхронизируется", "Salvato \u2014 verr\u00e0 sincronizzato", "اتحفظ \u2014 هيتزامن");
         P("saved_synced", "Cash synced", "Наличные синхронизированы", "Contanti sincronizzati", "الكاش اتزامن");
@@ -525,6 +533,8 @@ public class Strings {
         P("deposit_chip", "Deposit", "Аванс", "Acconto", "عربون");
         P("search_bookings", "Search name or code", "Поиск по имени или коду", "Cerca nome o codice", "ابحث بالاسم أو الكود");
         P("pay_history", "Payment history", "История платежей", "Storico pagamenti", "سجل الدفع");
+        P("no_payments", "No payments recorded", "\u041f\u043b\u0430\u0442\u0435\u0436\u0435\u0439 \u043d\u0435\u0442", "Nessun pagamento", "\u0645\u0641\u064a\u0634 \u062f\u0641\u0639\u0627\u062a \u0645\u062a\u0633\u062c\u0644\u0629");
+        P("last_change", "Last change: collected %1$s  \u00b7  %2$s  \u00b7  %3$s", "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0435: \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u043e %1$s  \u00b7  %2$s  \u00b7  %3$s", "Ultima modifica: incassati %1$s  \u00b7  %2$s  \u00b7  %3$s", "\u0622\u062e\u0631 \u062a\u063a\u064a\u064a\u0631: \u0627\u062a\u062d\u0635\u0651\u0644 %1$s  \u00b7  %2$s  \u00b7  %3$s");
         P("cancelled_by", "Cancelled by", "Кем отменено", "Annullata da", "اتلغى بواسطة");
         P("you", "You", "Вы", "Tu", "انت");
         P("booked_at", "Booked on", "Забронировано", "Prenotato il", "وقت الحجز");
@@ -533,7 +543,7 @@ public class Strings {
         P("sec_payment", "Payment", "Оплата", "Pagamento", "الدفع");
         P("sec_actions", "Actions", "Действия", "Azioni", "إجراءات");
         P("reset_reason_short", "Type why the boarding is undone (at least 3 letters).", "Опишите причину (не меньше 3 букв).", "Scrivi il motivo (almeno 3 lettere).", "اكتب سبب إلغاء تسجيل الحضور (٣ حروف على الأقل).");
-        P("manifest_count", "%1$s of %2$s checked in", "%1$s \u0438\u0437 %2$s \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b", "%1$s di %2$s check-in", "%1$s \u0645\u0646 %2$s \u0627\u062a\u0633\u062c\u0644 \u062d\u0636\u0648\u0631\u0647\u0645");
+        P("manifest_count", "%1$s of %2$s checked in", "%1$s \u0438\u0437 %2$s \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b", "%1$s di %2$s check-in", "%1$s \u0645\u0646 %2$s \u062d\u0636\u0631\u0648\u0627");
         P("this_week", "This week", "\u042d\u0442\u0430 \u043d\u0435\u0434\u0435\u043b\u044f", "Questa settimana", "\u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u062f\u0647");
         P("reset_tag", "Reset", "\u0421\u0431\u0440\u043e\u0448\u0435\u043d\u043e", "Annullato", "\u0627\u062a\u0644\u063a\u0649");
         P("by_word", "by", "\u043e\u0442", "da", "\u0628\u0648\u0627\u0633\u0637\u0629");
@@ -544,7 +554,7 @@ public class Strings {
         P("done_word", "Done", "\u0413\u043e\u0442\u043e\u0432\u043e", "Fatto", "\u062a\u0645");
         P("checked_in_proof", "Checked in  \u00b7  %1$s  \u00b7  by %2$s", "\u041e\u0442\u043c\u0435\u0447\u0435\u043d  \u00b7  %1$s  \u00b7  %2$s", "Check-in  \u00b7  %1$s  \u00b7  da %2$s", "\u0627\u062a\u0633\u062c\u0644 \u062d\u0636\u0648\u0631\u0647  \u00b7  %1$s  \u00b7  \u0628\u0648\u0627\u0633\u0637\u0629 %2$s");
         P("search_people", "Search name or email", "\u041f\u043e\u0438\u0441\u043a \u043f\u043e \u0438\u043c\u0435\u043d\u0438 \u0438\u043b\u0438 \u043f\u043e\u0447\u0442\u0435", "Cerca nome o email", "\u062f\u0648\u0651\u0631 \u0628\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0625\u064a\u0645\u064a\u0644");
-        P("roles_admins", "Admins", "\u0410\u0434\u043c\u0438\u043d\u044b", "Admin", "\u0627\u0644\u0623\u062f\u0645\u0646\u0632");
+        P("roles_admins", "Admins", "\u0410\u0434\u043c\u0438\u043d\u044b", "Admin", "\u0627\u0644\u0625\u062f\u0627\u0631\u0629");
         P("roles_tourists", "Tourists", "\u0422\u0443\u0440\u0438\u0441\u0442\u044b", "Turisti", "\u0627\u0644\u0633\u0648\u0627\u062d");
         P("roles_unknown", "Role not read yet", "\u0420\u043e\u043b\u044c \u043d\u0435 \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u043d\u0430", "Ruolo non letto", "\u0627\u0644\u062f\u0648\u0631 \u0644\u0633\u0647 \u0645\u0627\u062a\u0642\u0631\u0623\u0634");
         P("date_lbl", "Date", "Дата", "Data", "التاريخ");
@@ -629,6 +639,12 @@ public class Strings {
         P("nav_home", "Home", "Главная", "Home", "الرئيسية");
         P("nav_trips", "Trips", "Поездки", "Viaggi", "الرحلات");
         P("nav_bookings", "Bookings", "Мои брони", "Prenotazioni", "حجوزاتي");
+        // The staff tab is the desk's whole list, not the guest's own bookings.
+        P("nav_bookings_admin", "Bookings", "Брони", "Prenotazioni", "الحجوزات");
+        P("usd_estimate", "Older payments show dollars at the fixed rate (estimate)",
+          "Старые платежи в долларах по фиксированному курсу (оценка)",
+          "I pagamenti vecchi in dollari sono al cambio fisso (stima)",
+          "الدفعات القديمة بالدولار محوّلة بسعر ثابت (تقديري)");
         P("all_bookings", "All bookings", "Все брони", "Tutte le prenotazioni", "كل الحجوزات");
         P("nav_settings", "Settings", "Настройки", "Impostazioni", "الإعدادات");
         P("nav_manage", "Manage", "Управление", "Gestione", "الإدارة");
@@ -694,7 +710,10 @@ public class Strings {
         P("reason_illness", "Illness", "\u0411\u043e\u043b\u0435\u0437\u043d\u044c", "Malattia", "\u0645\u0631\u0636");
         P("reason_other", "Other", "\u0414\u0440\u0443\u0433\u043e\u0435", "Altro", "\u0623\u062e\u0631\u0649");
         P("ops_unpaid", "%s bookings today are still unpaid", "\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u043d\u0435 \u043e\u043f\u043b\u0430\u0447\u0435\u043d\u043e: %s", "Oggi non pagate: %s", "%s \u062d\u062c\u0632 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647 \u0644\u0633\u0647 \u0645\u062a\u062d\u0635\u0651\u0644\u0634");
+        // One is not a plural: "1 bookings" reads as a machine talking.
+        P("ops_unpaid_one", "1 booking today is still unpaid", "\u0421\u0435\u0433\u043e\u0434\u043d\u044f \u043d\u0435 \u043e\u043f\u043b\u0430\u0447\u0435\u043d\u0430 1 \u0431\u0440\u043e\u043d\u044c", "Oggi 1 prenotazione non \u00e8 pagata", "\u062d\u062c\u0632 \u0648\u0627\u062d\u062f \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0647 \u0644\u0633\u0647 \u0645\u062a\u062d\u0635\u0651\u0644\u0634");
         P("ops_tomorrow", "%s departures tomorrow still have seats", "\u0417\u0430\u0432\u0442\u0440\u0430 \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0435 \u043c\u0435\u0441\u0442\u0430: %s", "Domani posti liberi: %s", "%s \u0645\u0648\u0639\u062f \u0628\u0643\u0631\u0629 \u0641\u064a\u0647 \u0645\u0642\u0627\u0639\u062f");
+        P("ops_tomorrow_one", "1 departure tomorrow still has seats", "\u0417\u0430\u0432\u0442\u0440\u0430 1 \u0440\u0435\u0439\u0441 \u0441\u043e \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u043c\u0438 \u043c\u0435\u0441\u0442\u0430\u043c\u0438", "Domani 1 partenza ha ancora posti", "\u0645\u0648\u0639\u062f \u0648\u0627\u062d\u062f \u0628\u0643\u0631\u0629 \u0641\u064a\u0647 \u0645\u0642\u0627\u0639\u062f");
         P("all_kinds", "All", "\u0412\u0441\u0451", "Tutto", "\u0627\u0644\u0643\u0644");
         P("act_kind_trips", "Trips", "\u042d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438", "Escursioni", "\u0627\u0644\u0631\u062d\u0644\u0627\u062a");
         P("act_kind_departures", "Departures", "\u0420\u0435\u0439\u0441\u044b", "Partenze", "\u0627\u0644\u0645\u0648\u0627\u0639\u064a\u062f");

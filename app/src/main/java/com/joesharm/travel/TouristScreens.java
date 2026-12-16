@@ -106,6 +106,7 @@ abstract class TouristScreens extends AuthScreens {
         if (customerSettings()) {
             // A19-01: the Account tab gets the same 24sp page title the other tabs have.
             TextView pageTitle = tv(L4("Account", "\u0410\u043a\u043a\u0430\u0443\u043d\u0442", "Account", "\u0627\u0644\u062d\u0633\u0627\u0628"), 24, NAVY, true);
+            pageTitle.setPaddingRelative(dp(20), 0, dp(20), 0);
             pageTitle.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
             b.addView(pageTitle, lp(24));
         }
@@ -266,6 +267,9 @@ abstract class TouristScreens extends AuthScreens {
         Store.User u = store.session();
         if (u == null) { screen = "login"; render(); return; }
         TextView pttl = tv(T("nav_profile"), 24, NAVY, true);
+        // A tab screen has no back arrow to hold the margin open, so the title carries it itself,
+        // on the side the language starts from. Without this the first letter sits on the glass.
+        pttl.setPaddingRelative(dp(20), 0, dp(20), 0);
         pttl.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         b.addView(pttl, lp(14));
         LinearLayout c1 = (LinearLayout) card(16);
@@ -283,13 +287,16 @@ abstract class TouristScreens extends AuthScreens {
         tt.setOrientation(LinearLayout.VERTICAL);
         tt.setPadding(dp(14), 0, 0, 0);
         TextView pnv = tv(pn, 15, INK, true);
-        pnv.setSingleLine(true);
+        // Two lines before anything is cut: "Fawzi..." told the admin nothing about whose account this is.
+        pnv.setSingleLine(false);
+        pnv.setMaxLines(2);
         pnv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tt.addView(pnv);
         // The address wraps at the @ instead of being cut: a half-shown email is not an address.
         TextView pev = tv(u.email == null ? "" : u.email.replace("@", "@\u200B"), 12, MUTED, false);
         pev.setSingleLine(false);
         pev.setMaxLines(2);
+        pev.setEllipsize(android.text.TextUtils.TruncateAt.END);
         pev.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
         tt.addView(pev, lp(2));
         // A role is a small badge, not a bar: 24dp tall, 12sp, hugging its own words.
@@ -299,7 +306,9 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(-2, dp(24));
         rblp.topMargin = dp(6);
         tt.addView(roleBadge, rblp);
-        top.addView(tt);
+        // The column takes the rest of the card: without the weight it measured at wrap-content
+        // inside a fixed-width row and both lines were clipped by the avatar's box.
+        top.addView(tt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         c1.addView(top);
         b.addView(c1, lp(12));
 

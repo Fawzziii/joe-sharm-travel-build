@@ -86,9 +86,6 @@ abstract class BookingScreens extends ExtraScreens {
         final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
         if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), ltrBlock(shownPhone), INK);
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
-        // Temporary probe for the cancelled-by line: read it with  adb logcat -s JSDIR
-        android.util.Log.i("JSDIR", "cancelledBy=[" + k.cancelledBy + "] bookingUid=[" + k.uid
-                + "] name=[" + k.name + "] resolved=[" + adminName(k.cancelledBy) + "]");
         if (!live && !k.cancelledBy.isEmpty()) {
             String by = k.cancelledBy.equals(k.uid) || "tourist".equals(k.cancelledBy) ? k.name
                     : adminName(k.cancelledBy);
@@ -110,10 +107,17 @@ abstract class BookingScreens extends ExtraScreens {
             f.addView(wa, btnLp(10, 48));
         }
 
-        f.addView(sectionHead(T("sec_payment")), lp(16));
+        // One badge, in the block's own title: Total, Collected and Remaining are numbers, not states.
+        LinearLayout payHead = new LinearLayout(this);
+        payHead.setGravity(Gravity.CENTER_VERTICAL);
+        payHead.addView(atStart(tv(T("sec_payment"), 15, NAVY, true)),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView stateBadge = atEnd(tv(payLabel(k), 12, Color.WHITE, true));
+        stateBadge.setBackground(round(k.fullyPaid() ? GREEN_TXT : (k.depositOnly() ? GOLDTX : RED), 8));
+        stateBadge.setPadding(dp(8), dp(3), dp(8), dp(3));
+        payHead.addView(stateBadge);
+        f.addView(payHead, lp(16));
         LinearLayout pay = cardPlain(0, 4);
-        // The state in words as well as in colour: an empty bar alone reads as "no information".
-        drow(pay, T("status_lbl"), payLabel(k), k.fullyPaid() ? GREEN_TXT : (k.depositOnly() ? GOLDTX : RED));
         drow(pay, T("total_lbl"), bookingTotalMoney(k), INK);
         drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), GREEN_TXT);
         drow(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREEN_TXT : RED);
@@ -135,13 +139,33 @@ abstract class BookingScreens extends ExtraScreens {
         bar.post(new Runnable() { public void run() {
             fillF.getLayoutParams().width = barF.getWidth() * pct / 100; fillF.requestLayout(); } });
 
-        if (!k.payments.isEmpty()) {
-            f.addView(sectionHead(T("pay_history")), lp(16));
-            LinearLayout log = cardPlain(0, 4);
-            for (Store.Payment p : k.payments)
-                drow(log, Dates.ts(p.ts, LN[li]) + "  \u00b7  " + p.by, "+ " + money(p.amount), GREEN_TXT);
-            f.addView(log, lp(0));
+        // Every instalment, newest first, and none of them is ever edited or removed: the history is
+        // the record, and a wrong line is corrected by a new line, not by deleting the old one.
+        f.addView(sectionHead(T("pay_history")), lp(16));
+        LinearLayout log = cardPlain(0, 4);
+        if (k.payments.isEmpty()) {
+            log.addView(tv(T("no_payments"), 13, 0xFF4A5560, false), lp(6));
+        } else {
+            boolean estimated = false;
+            for (int i = k.payments.size() - 1; i >= 0; i--) {
+                Store.Payment p = k.payments.get(i);
+                if (p.amountUsd <= 0) estimated = true;
+                LinearLayout prow = plainRow();
+                long shownUsd = p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10);
+                prow.addView(atStart(tv("+ " + bookingPayMoney(k, p.amount, shownUsd), 15, GREEN_TXT, true)),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                prow.addView(atEnd(tv(p.by + "  \u00B7  " + Dates.ts(p.ts, LN[li]), 13, 0xFF4A5560, false)));
+                log.addView(prow);
+            }
+            // Never show a derived dollar as if it were the number the guest handed over.
+            if (estimated && k.usdLedger()) log.addView(tv(T("usd_estimate"), 12, MUTED, false), lp(6));
+            // The one line that answers "what happened last?" without reading the whole history.
+            Store.Payment last = k.payments.get(k.payments.size() - 1);
+            long lastUsd = last.amountUsd > 0 ? last.amountUsd : Math.round(last.amount * 1.10);
+            log.addView(tv(String.format(java.util.Locale.US, T("last_change"),
+                    bookingPayMoney(k, last.amount, lastUsd), last.by, clockTime(last.ts)), 13, 0xFF4A5560, false), lp(8));
         }
+        f.addView(log, lp(0));
 
         // What the desk does to a live booking: one filled action, then quiet presses, then the red link.
         if (staffUi() && live && !k.fullyPaid()) {
@@ -362,6 +386,10 @@ abstract class BookingScreens extends ExtraScreens {
                 boolean ok = v >= 1 && v <= 9999 && v != t.priceUsd;
                 save.setEnabled(ok);
                 save.setAlpha(ok ? 1f : 0.4f);
+                // DS-23.1: the button says the amount it writes, and it follows the field.
+                save.setText(v >= 1
+                        ? String.format(java.util.Locale.US, T("save_price_btn"), amountWithCode(v, "USD"))
+                        : T("save_price"));
                 if (v >= 1 && v != t.priceUsd) {
                     long was = t.usdPrice();
                     diff.setText(amountWithCode(was, "USD") + "  \u2192  " + amountWithCode(v, "USD"));
@@ -1075,10 +1103,11 @@ abstract class BookingScreens extends ExtraScreens {
                     c.addView(rv, lp(8));
                 }
             }
-            if (staff && !k.cancelled()) {
-                Button col = btn(k.fullyPaid() ? T("paid_tag") : T("collect_cash"),
-                        k.fullyPaid() ? MUTED : CORAL);
-                if (!k.fullyPaid()) col.setOnClickListener(new View.OnClickListener() {
+            // Nothing left to collect means no collect button at all. A dead "Paid" bar the width of
+            // the card reads as an action that does nothing; the state is already in the badge above.
+            if (staff && !k.cancelled() && !k.fullyPaid()) {
+                Button col = btn(T("collect_cash"), CORAL);
+                col.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { collectSheet(k); }
                 });
                 c.addView(col, lp(8));
@@ -1116,6 +1145,36 @@ abstract class BookingScreens extends ExtraScreens {
 
 
     /** ADM-19: the cash sheet. One amount, one gold button, one way out. */
+    /**
+     * DS-23.2: what a new booking ends on. The code is the thing the desk has to hand over, so it
+     * gets the sheet, and the payment is a separate decision the employee makes later.
+     */
+    void bookingDoneSheet(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), dp(6));
+        f.addView(tv(T("booking_added"), 20, NAVY, true));
+        f.addView(tv(ltrBlock(k.code), 28, NAVY, true), lp(10));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats), 13, 0xFF4A5560, false), lp(6));
+        String when = k.date == null ? "" : Dates.fmt(k.date, LN[li]);
+        f.addView(tv(tripName(k) + (when.isEmpty() ? "" : "  \u00b7  " + when), 13, 0xFF4A5560, false), lp(2));
+        final Dialog dlg = sheet(f);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(18), dp(6), dp(18), dp(18));
+        Button view = btn(T("view_booking"), CORAL);
+        view.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); bookingDetailSheet(k); }
+        });
+        Button done = btnQuiet(T("done_btn"));
+        done.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        row.addView(done, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(view, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+        f.addView(row, lp(10));
+        dlg.show();
+    }
+
+
     void collectSheet(final Store.Booking k) {
         // The sheet reads in the same unit as the card behind it: the USD the guest was quoted,
         // whatever the ledger stores. Converting is the ledger's job, never the screen's.
@@ -1125,14 +1184,19 @@ abstract class BookingScreens extends ExtraScreens {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), dp(6));
         f.addView(tv(T("collect_cash"), 20, NAVY, true));
+        // DS-23.3: the sheet names the booking before it names a number. A sheet without an identity
+        // is how cash lands on the wrong booking.
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + ltrBlock(k.code), 15, INK, true), lp(6));
+        Store.Trip ct = store.trip(k.tripId);
+        String ctWhen = k.date == null ? "" : Dates.fmt(k.date, LN[li]);
+        f.addView(tv(tripName(k) + (ctWhen.isEmpty() ? "" : "  \u00b7  " + ctWhen), 13, 0xFF4A5560, false), lp(2));
         // A part-paid booking needs the paid figure too, or "Remaining" alone reads as the total.
         if (k.paidTotal() > 0) {
             f.addView(tv(T("paid_lbl") + "  " + bookingPayMoney(k, k.paidTotal(), k.paidUsd()),
-                    13, 0xFF4A5560, false), lp(4));
+                    13, 0xFF4A5560, false), lp(6));
         }
         f.addView(tv(String.format(java.util.Locale.US, T("remaining_line"), amountWithCode(remaining, unit)),
-                13, 0xFF4A5560, false), lp(4));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
+                15, NAVY, true), lp(2));
 
         // 56dp field, 20sp number, the unit inside the field, and Latin digits even in Arabic:
         // the desk types what the guest handed over, and the default is what is still owed.
@@ -1159,7 +1223,19 @@ abstract class BookingScreens extends ExtraScreens {
 
         final Dialog dlg = sheet(f);
         final String opId = java.util.UUID.randomUUID().toString();
-        f.addView(dialogActions(T("confirm_collect"), CORAL, new Runnable() {
+        // DS-23.1: a money button states the amount, never "Confirm". DS-23.4: it follows the field,
+        // so the number on the button is always the number about to be recorded.
+        final Button okBtn = btn(String.format(java.util.Locale.US, T("collect_amount_btn"), amountWithCode(remaining, unit)), CORAL);
+        num.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable e) {
+                long v;
+                try { v = Long.parseLong(e.toString().trim()); } catch (Exception x) { v = 0; }
+                okBtn.setText(String.format(java.util.Locale.US, T("collect_amount_btn"), amountWithCode(Math.max(0, v), unit)));
+            }
+            public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+            public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+        });
+        f.addView(dialogActionsOf(okBtn, new Runnable() {
             public void run() {
                 if (busy) return;
                 long typed;
@@ -1169,8 +1245,9 @@ abstract class BookingScreens extends ExtraScreens {
                 // was never handed over.
                 if (typed <= 0 || typed > remaining) { toast(T("over_remaining")); return; }
                 if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
-                // Dollars in, euro on the ledger: the same number the guest handed over, stored in
-                // the one field the rules already allow.
+                // The dollars the guest handed over, kept exactly; the euro the ledger has always
+                // carried is derived from them for the totals and for older app builds.
+                final long typedUsd = typed;
                 final long amt = Math.round(typed / 1.10);
                 Store.User me = store.session();
                 final String by = me == null ? "" : me.name;
@@ -1178,19 +1255,20 @@ abstract class BookingScreens extends ExtraScreens {
                 dlg.dismiss();
                 if (store.cloud == null) {
                     busy = false;
-                    recordCash(k, amt, by, opId);
+                    recordCash(k, amt, typedUsd, by, opId);
                     toast(T("payment_added"));
                     render();
                     return;
                 }
-                store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
+                final long takenAt = System.currentTimeMillis();
+                store.cloud.collect(k.id, amt, typedUsd, by, opId, takenAt, new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("payment_added")); render(); }
                     public void fail(Exception e) {
                         busy = false;
                         // The cash is in the guide's hand whether or not the marina has signal, so a
                         // network failure keeps the payment on the phone and sends it later.
                         if (offlineError(e)) {
-                            recordCash(k, amt, by, opId);
+                            recordCash(k, amt, typedUsd, by, opId);
                             toastColor(T("saved_will_sync"), 0xFF8A6A1F);
                             render();
                             return;
@@ -1213,9 +1291,10 @@ abstract class BookingScreens extends ExtraScreens {
 
 
     /** Records the cash on this phone only, with the id that will make the server write safe to replay. */
-    void recordCash(Store.Booking k, long amt, String by, String opId) {
+    void recordCash(Store.Booking k, long amt, long usd, String by, String opId) {
         Store.Payment pay = new Store.Payment();
         pay.amount = amt;
+        pay.amountUsd = usd;
         pay.ts = System.currentTimeMillis();
         pay.by = by;
         pay.opId = opId;
@@ -1224,6 +1303,7 @@ abstract class BookingScreens extends ExtraScreens {
         Store.PendingPay p = new Store.PendingPay();
         p.bookingId = k.id;
         p.amount = amt;
+        p.amountUsd = usd;
         p.by = by;
         p.opId = opId;
         p.ts = pay.ts;

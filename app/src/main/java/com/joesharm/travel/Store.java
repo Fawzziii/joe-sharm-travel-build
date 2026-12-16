@@ -373,7 +373,10 @@ public class Store {
         JSONObject j() {
             JSONObject o = new JSONObject();
             try {
-                o.put("amount", amount); o.put("ts", ts); o.put("by", by); o.put("opId", opId);
+                o.put("amount", amount); o.put("amountUsd", amountUsd); o.put("ts", ts); o.put("by", by); o.put("opId", opId);
+                // The dollars the guest actually handed over. 0 on a payment recorded before the app
+                // stored it, which is the only case that still needs the fixed rate to read.
+                o.put("amountUsd", amountUsd);
                 if (amountUsd > 0) o.put("amountUSD", amountUsd);
             } catch (Exception e) { android.util.Log.w("JSStore", "payment could not be written", e); }
             return o;
@@ -383,6 +386,7 @@ public class Store {
             p.amount = o.optLong("amount"); p.amountUsd = o.optLong("amountUSD", 0);
             p.ts = o.optLong("ts"); p.by = o.optString("by");
             p.opId = o.optString("opId");
+            p.amountUsd = o.optLong("amountUsd", 0);
             return p;
         }
     }
@@ -715,7 +719,7 @@ public class Store {
     /** A payment the desk took while the marina had no network: written to the phone now, sent later. */
     public static class PendingPay {
         public String bookingId = "", by = "", opId = "";
-        public long amount = 0, ts = 0;
+        public long amount = 0, amountUsd = 0, ts = 0;
 
         public JSONObject j() {
             JSONObject o = new JSONObject();
@@ -731,6 +735,7 @@ public class Store {
             p.bookingId = o.optString("bookingId", "");
             p.by = o.optString("by", "");
             p.opId = o.optString("opId", "");
+            p.amountUsd = o.optLong("amountUsd", 0);
             p.amount = o.optLong("amount", 0);
             p.ts = o.optLong("ts", 0);
             return p;
@@ -858,7 +863,10 @@ public class Store {
         if (b == null || b.cancelled()) return false;
         if (!cancelAllowed(b)) return false;
         b.status = "cancelled";
-        b.cancelledBy = "tourist";
+        // Whoever is signed in is the one who cancelled: an admin reading a booking must not be
+        // recorded as the tourist. "tourist" stays only for a device with no account at all.
+        User who = session();
+        b.cancelledBy = who != null && who.uid != null && !who.uid.isEmpty() ? who.uid : "tourist";
         b.refundAmount = freeCancel(trip(b.tripId)) ? b.paidTotal() : 0;
         b.refunded = b.refundAmount == 0;
         List<Booking> all = bookings();

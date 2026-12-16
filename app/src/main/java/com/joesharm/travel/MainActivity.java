@@ -464,7 +464,7 @@ public class MainActivity extends BookingScreens {
         lastFlushTry = now;
         flushingPays = true;
         final Store.PendingPay p = q.get(0);
-        store.cloud.collect(p.bookingId, p.amount, p.by, p.opId, new CloudStore.Done<Void>() {
+        store.cloud.collect(p.bookingId, p.amount, p.amountUsd, p.by, p.opId, p.ts, new CloudStore.Done<Void>() {
             public void ok(Void x) {
                 flushingPays = false;
                 store.removePendingPay(p.opId);

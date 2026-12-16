@@ -46,9 +46,17 @@ public class PushService extends FirebaseMessagingService {
                 channel = Notif.CH_CANCEL; kind = BookingEvents.CANCELLED;
             } else if ("pay".equals(type)) {
                 title = tr("notif_pay_t", li);
-                body = (d.get("paid") == null ? "" : d.get("paid")) + " / "
-                        + (d.get("amount") == null ? "" : d.get("amount")) + " " + (d.get("cur") == null ? "EUR" : d.get("cur"))
-                        + (trip.isEmpty() ? "" : " \u00B7 " + trip);
+                // Facts the desk can check without opening the app: the booking code, who paid, how
+                // much, in the code currency after the number ("55 USD", never "$55"). No time: the
+                // phone shows when it arrived, and every timestamp here is UTC.
+                String usd = d.get("lastUsd") == null || d.get("lastUsd").isEmpty()
+                        ? (d.get("amount") == null ? "" : d.get("amount")) : d.get("lastUsd");
+                StringBuilder pb = new StringBuilder();
+                if (d.get("code") != null && !d.get("code").isEmpty()) pb.append(d.get("code")).append(" \u00B7 ");
+                if (!name.isEmpty()) pb.append(name).append(" \u00B7 ");
+                pb.append(usd).append(" USD");
+                if (!trip.isEmpty()) pb.append(" \u00B7 ").append(trip);
+                body = pb.toString();
                 channel = Notif.CH_BOOKING; kind = BookingEvents.PAYMENT;
             } else if ("trip_change".equals(type)) {
                 title = tr("notif_trip_change_t", li);
@@ -86,8 +94,13 @@ public class PushService extends FirebaseMessagingService {
                 channel = Notif.CH_BOOKING; kind = BookingEvents.NEW_BOOKING;
             }
             // Same id scheme as the in-app listener, so one event is one notification.
+            // A payment's identity is the payment, never a running total: the same instalment must
+            // produce the same notification id whatever the total happens to be at the time.
+            String payKey = d.get("opId") != null && !d.get("opId").isEmpty()
+                    ? "op:" + d.get("opId") : "ts:" + (d.get("ts") == null ? "" : d.get("ts"));
             String key = kind == BookingEvents.NEW_REVIEW ? kind + "|" + id
                     : kind == 5 || kind == 6 ? type + "|" + id + "|" + (d.get("when") == null ? "" : d.get("when"))
+                    : kind == BookingEvents.PAYMENT ? kind + "|" + id + "|" + payKey
                     : kind + "|" + id + "|" + (d.get("paid") == null ? "0" : d.get("paid")) + "|"
                       + (kind == BookingEvents.CANCELLED ? "cancelled" : "confirmed");
             int nid = key.hashCode();

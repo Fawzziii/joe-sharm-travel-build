@@ -912,7 +912,7 @@ final class CloudStore {
     }
 
     /** Guide records the cash they actually took. Refuses a payment once the booking is fully paid. */
-    void collect(String id,long amount,String by,String opId,Done<Void> done){
+    void collect(String id,long amount,long amountUsd,String by,String opId,long paidAt,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         // The rules cap these two strings; a long name or id must not sink the whole write.
         final String byName = by == null ? "" : (by.length() > 80 ? by.substring(0, 80) : by);
@@ -977,9 +977,15 @@ final class CloudStore {
             if(due<=0)throw new IllegalStateException("This booking is already paid in full.");
             if(amount>due)throw new IllegalStateException("That is more than the remaining amount.");
             List<Map<String,Object>> list=new ArrayList<>();
-            for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);list.add(m);}
+            for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);if(p.amountUsd>0)m.put("amountUsd",p.amountUsd);list.add(m);}
             long now=System.currentTimeMillis();
-            Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",now);m.put("by",byName);m.put("opId",opKey);list.add(m);
+            // The line records when the cash was taken, not when it reached the server: a payment
+            // queued in a dead zone must not read as if it happened at the moment it synced.
+            long takenAt=paidAt>0?paidAt:now;
+            Map<String,Object> m=new HashMap<>();m.put("amount",amount);m.put("ts",takenAt);m.put("by",byName);m.put("opId",opKey);
+            // The real dollars, next to the euro the ledger has always carried. The euro stays for
+            // every existing total and every older app; the dollar stops the rounding from losing it.
+            if(amountUsd>0)m.put("amountUsd",amountUsd);list.add(m);
             // The booking rules allow exactly two keys on a payment write (payments, lastPaymentTs);
             // any extra key — the boarding marks included — makes the whole write fail, which is what
             // "Action could not finish" was.

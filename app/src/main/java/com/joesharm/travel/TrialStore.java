@@ -80,8 +80,8 @@ final class TrialStore {
         if(code==null){d.fail(new IllegalStateException("Not enough seats"));return;}
         Store.Booking b=new Store.Booking();b.code=code;d.ok(b);
     }
-    void collect(String id,long amount,String by,String opId,CloudStore.Done<Void>d){
-        if(cloud!=null){cloud.collect(id,amount,by,opId,d);return;}
+    void collect(String id,long amount,long amountUsd,String by,String opId,long paidAt,CloudStore.Done<Void>d){
+        if(cloud!=null){cloud.collect(id,amount,amountUsd,by,opId,paidAt,d);return;}
         Store.Booking b=null;
         for(Store.Booking x:local.bookings())if(x.id.equals(id))b=x;
         if(b==null){d.fail(new IllegalStateException("Booking not found."));return;}
