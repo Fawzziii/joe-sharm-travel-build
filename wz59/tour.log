@@ -1,0 +1,638 @@
+Performing Streamed Install
+Success
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+##### STAGE 0: version check #####
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.45
+ VERSIONCODE OK 47
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next تخطي
+ == A2-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | Full day  ·  61 USD | Boat trip to Ras Mohammed and White Island | › | More trips | See all | Speed boat adventure | Half day  ·  7 left | 44 USD | New | Super Safari | Half day  ·  20 left | 66 USD | Tiran Island boat trip | Home | Explore | Bookings | Account
+saved xml A2-home-top
+shot A2-home-top
+##### A6 zero result FIRST (low band) #####
+ tap desc 'Filters' at [975 559]
+ band low at [561 1150]
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### A5 mid band #####
+ tap desc 'Filters' at [975 559]
+ MISS band mid
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A5-filters-active
+shot A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### reset filters #####
+ tap desc 'Filters' at [975 559]
+ tapx 'clear all' at [279 1962]
+ MISS apply
+##### A3 home scrolled + cards #####
+ SCROLL: moved
+ == A3-home-scrolled-1
+ ON SCREEN: Speed boat adventure | Half day  ·  7 left | 44 USD | New | Super Safari | Half day  ·  20 left | 66 USD | Tiran Island boat trip | Full day  ·  20 seats left | 55 USD | Nearby trips | See all | Evening cruise | 50 USD | Submarine | 33 USD | Bedouin dinner with camel ride | 39 USD | All trips | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: moved
+ == A3-home-scrolled-2
+ ON SCREEN: Evening cruise | Half day  ·  20 left | 50 USD | New | Submarine | 33 USD | Bedouin dinner with camel ride | 39 USD | All trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 61 USD | Speed boat adventure | Half day  ·  7 seats left | 44 USD | Super Safari | Half day  ·  20 seats left | 66 USD | Tiran Island boat trip | 55 USD | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ CARDS(home-scrolled):
+   card [42,573] 996x377 px = 379.4 x 143.6 dp
+   card [42,982] 996x377 px = 379.4 x 143.6 dp
+   card [42,1391] 996x377 px = 379.4 x 143.6 dp
+   card [42,1800] 996x336 px = 379.4 x 128.0 dp
+##### A9 trip + booking form #####
+ tap text 'Tiran Island boat trip' at [655 2092]
+ == A9-trip-top
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 seats left | Free cancellation up to 12 hours before the trip | Thu, 17 Dec · 8:30 AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 55 USD | per person | Book now
+saved xml A9-trip-top
+shot A9-trip-top
+ PARA 996x138 px (52.6 dp tall) bounds=[42,1493][1038,1631] text='Sunbathe, snorkel or dive in the clear water around Tiran Is'
+ tap text 'book now' at [841 2218]
+ == A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+ tap text '17 december' at [539 764]
+ SCROLL: no change
+ == A13-booking-form-bottom-1
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+ SCROLL: no change
+ == A13-booking-form-bottom-2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-2
+shot A13-booking-form-bottom-2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+##### fill the booking form (guest) #####
+ MISS field hint 'hotel name or address'
+ MISS field hint 'email'
+ == A13c-booking-filled
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+saved xml A13c-booking-filled
+shot A13c-booking-filled
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | − | 1 | + | 55 USD | Booking total | Sign in to confirm
+##### confirm -> sign-in gate -> create the account #####
+ tapx 'sign in to confirm' at [801 2189]
+ == A14a-after-confirm
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml A14a-after-confirm
+shot A14a-after-confirm
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  17 Dec | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ sign-in gate -> opening Sign Up
+ tapx 'sign up' at [641 1891]
+ == A14a1-signup-form
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  17 Dec | Full name | Email | Password | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A14a1-signup-form
+shot A14a1-signup-form
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  17 Dec | Full name | Email | Password | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ SIGNUP FIELDS: 4
+tap field 0 at [592 861]
+tap field 1 at [592 1056]
+tap field 2 at [530 1251]
+tap field 3 at [592 1446]
+ == A14a2-signup-filled
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  17 Dec | Test DesignReview | qa16dec.b@gmail.com | •••••••••••••••••••• | Show | 1000000000 | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A14a2-signup-filled
+shot A14a2-signup-filled
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  17 Dec | Test DesignReview | qa16dec.b@gmail.com | •••••••••••••••••••• | Show | 1000000000 | Sign Up | Continue with Google | Already have an account?  | Sign in
+ tapx 'sign up' at [540 1634]
+ == A14a3-after-signup
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A14a3-after-signup
+shot A14a3-after-signup
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ SIGNUP_RESULT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ NEEDS_CODE: []
+ back to the booking form?
+ MISS exact 'sign in to confirm'
+ tapx 'confirm booking' at [801 2189]
+ == A14a4-after-confirm2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A14a4-after-confirm2
+shot A14a4-after-confirm2
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ ---- what happened ----
+ AFTERCONFIRM: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ PICKUP_KEPT: False
+ ON_FORM: True
+ BOOKINGCODES: []
+##### sign in at the end if asked #####
+ no sign-in step shown
+##### A14 success #####
+ bottom CTA at [225 1618]
+ == A14d-final
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A14d-final
+shot A14d-final
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ ---- success text ----
+ SUCCESSTXT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ PICKUP_KEPT: False
+ BOOKINGCODES: []
+ SUCCESSWORD: ['Confirm booking']
+ == A14e-success
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A14e-success
+shot A14e-success
+##### A16 bookings #####
+MISS text among: Bookings حجوزاتي
+ == A16-bookings
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+##### A17 details #####
+ booking card at [540 1824]
+ == A17-booking-details
+ ON SCREEN: 2026 | Mon, Dec 28 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | CANCEL | OK
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: 2026 | Mon, Dec 28 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | CANCEL | OK
+##### A18 cancel sheet #####
+ SCROLL: moved
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ (cancel NOT confirmed)
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2090]
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | تسجيل الدخول | بتتصفح كضيف  ·   | دور على رحلة أو جزيرة | ⁧⁦61 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | شوف الكل | رحلات أخرى | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | جديد | ⁦66 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦44 دولار⁩ | رحلة مركب لجزيرة تيران | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | جديد | ⁦66 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦44 دولار⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦55 دولار⁩ | شوف الكل | رحلات قريبة | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جميع الرحلات | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: عشاء بدوي وركوب الجمال | نصف يوم  ·  فاضل 20 مقعدًا | ⁦39 دولار⁩ | الغواصة | جديد | ⁦33 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | شوف الكل | جميع الرحلات | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ tap text 'رحلة مركب لجزيرة تيران' at [466 1976]
+ == ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الخميس، 17 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الخميس، 17 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: إلغاء مجاني | ✓ | استلام من الفندق | وجبة | مشروبات | مرشد | معدات | حمّام | تأمين | مناسب للأطفال | برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | 14:00 | ⁦55 دولار⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | ● | 14:00 | تاني وقفة | شعاب الجزيرة من الناحية الهادية | 16:30 | الرجوع | قبل المغرب بساعة | صور الرحلة | جهّز شنطتك | مايوه أو شورت سباحة | فوطة بحر | واقي شمس (مرطب ومقاوم للمياه) | قبعة ونضافة شمس | شنطة مقاومة للمياه للموبايل | ⁦55 دولار⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ tap text 'احجز' at [841 2218]
+ == ar-A12-booking-form-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | سجّل دخولك وأكد | ⁦55 دولار⁩ | إجمالي الحجز
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: no change
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | سجّل دخولك وأكد | ⁦55 دولار⁩ | إجمالي الحجز
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 10820
+-rw-r--r-- 1 runner runner  110869 Dec 16 08:39 A1-welcome.png
+-rw-r--r-- 1 runner runner    9228 Dec 16 08:39 A1-welcome.xml
+-rw-r--r-- 1 runner runner  173398 Dec 16 08:42 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   16745 Dec 16 08:42 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  155990 Dec 16 08:42 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   16745 Dec 16 08:42 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  156160 Dec 16 08:43 A13-booking-form-bottom-2.png
+-rw-r--r-- 1 runner runner   16745 Dec 16 08:43 A13-booking-form-bottom-2.xml
+-rw-r--r-- 1 runner runner  156113 Dec 16 08:43 A13c-booking-filled.png
+-rw-r--r-- 1 runner runner   16745 Dec 16 08:43 A13c-booking-filled.xml
+-rw-r--r-- 1 runner runner  116038 Dec 16 08:43 A14a-after-confirm.png
+-rw-r--r-- 1 runner runner   11890 Dec 16 08:43 A14a-after-confirm.xml
+-rw-r--r-- 1 runner runner  130623 Dec 16 08:43 A14a1-signup-form.png
+-rw-r--r-- 1 runner runner   14562 Dec 16 08:43 A14a1-signup-form.xml
+-rw-r--r-- 1 runner runner  135246 Dec 16 08:44 A14a2-signup-filled.png
+-rw-r--r-- 1 runner runner   14633 Dec 16 08:44 A14a2-signup-filled.xml
+-rw-r--r-- 1 runner runner  156538 Dec 16 08:45 A14a3-after-signup.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:45 A14a3-after-signup.xml
+-rw-r--r-- 1 runner runner  156497 Dec 16 08:45 A14a4-after-confirm2.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:45 A14a4-after-confirm2.xml
+-rw-r--r-- 1 runner runner  156343 Dec 16 08:45 A14d-final.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:45 A14d-final.xml
+-rw-r--r-- 1 runner runner  156518 Dec 16 08:46 A14e-success.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:46 A14e-success.xml
+-rw-r--r-- 1 runner runner  156518 Dec 16 08:46 A16-bookings.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:46 A16-bookings.xml
+-rw-r--r-- 1 runner runner  152156 Dec 16 08:46 A17-booking-details.png
+-rw-r--r-- 1 runner runner   18743 Dec 16 08:46 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  156152 Dec 16 08:47 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 08:47 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  850882 Dec 16 08:39 A2-home-top.png
+-rw-r--r-- 1 runner runner   28991 Dec 16 08:39 A2-home-top.xml
+-rw-r--r-- 1 runner runner  629871 Dec 16 08:41 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   39683 Dec 16 08:41 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  464649 Dec 16 08:41 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   35105 Dec 16 08:41 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  130020 Dec 16 08:40 A5-filters-active.png
+-rw-r--r-- 1 runner runner   19291 Dec 16 08:40 A5-filters-active.xml
+-rw-r--r-- 1 runner runner  129961 Dec 16 08:40 A6-zero-results.png
+-rw-r--r-- 1 runner runner   19291 Dec 16 08:40 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  614217 Dec 16 08:42 A9-trip-top.png
+-rw-r--r-- 1 runner runner   15032 Dec 16 08:42 A9-trip-top.xml
+-rw-r--r-- 1 runner runner  153757 Dec 16 08:49 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   22452 Dec 16 08:49 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  509359 Dec 16 08:50 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   21568 Dec 16 08:49 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  193453 Dec 16 08:50 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   17053 Dec 16 08:50 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  193453 Dec 16 08:50 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   17053 Dec 16 08:50 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  861011 Dec 16 08:48 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   29265 Dec 16 08:48 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  792834 Dec 16 08:49 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   36992 Dec 16 08:49 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  486465 Dec 16 08:49 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   35518 Dec 16 08:49 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  622072 Dec 16 08:49 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   15219 Dec 16 08:49 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1505883 Dec 16 08:50 lc.txt
