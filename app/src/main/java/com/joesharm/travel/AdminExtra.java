@@ -1238,17 +1238,15 @@ class AdminExtra {
         Store.Trip sel = walkTripId.isEmpty() ? null : m.store.trip(walkTripId);
         if (sel == null) { walkTripId = ""; walkDate = ""; }
         if (sel == null) {
-            b.addView(m.tv(m.T("walkin_pick_trip"), 13, 0xFF4A5560, false), m.lp(8));
-            LinearLayout c = new LinearLayout(m);
-            c.setOrientation(LinearLayout.VERTICAL);
-            c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
-            c.setBackground(m.round(0xFFFFFFFF, 20));
-            c.setElevation(m.dp(2));
+            // Step one: which trip. 56dp rows with a hairline between them, the same row as Settings.
+            b.addView(m.sectionHead(m.T("walkin_pick_trip")), m.lp(4));
+            LinearLayout c = m.cardPlain(0, 4);
+            boolean first = true;
             for (final Store.Trip t : m.store.trips()) {
                 if (!t.active) continue;
-                LinearLayout row = new LinearLayout(m);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(m.dp(56));
+                if (!first) c.addView(sdiv(m));
+                first = false;
+                LinearLayout row = m.plainRow();
                 TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
                 nm.setMaxLines(1);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -1260,18 +1258,30 @@ class AdminExtra {
                 });
                 c.addView(row);
             }
-            b.addView(c, m.lp(8));
+            b.addView(c, m.lp(0));
             return;
         }
-        b.addView(m.tv(sel.title(m.li), 15, MainActivity.INK, true), m.lp(8));
+        // Step two and three: the trip is chosen, so it sits on one line with a way back to it.
+        LinearLayout head = new LinearLayout(m);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView tn = m.tv(sel.title(m.li), 15, MainActivity.INK, true);
+        tn.setMaxLines(1);
+        tn.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        head.addView(tn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView changeTrip = m.textLink(m.T("walkin_change_trip"));
+        changeTrip.setPadding(0, m.dp(4), 0, m.dp(4));
+        changeTrip.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { walkTripId = ""; walkDate = ""; m.render(); }
+        });
+        head.addView(changeTrip);
+        if (m.rtl()) m.mirrorRow(head);
+        b.addView(head, m.lp(4));
+
         if (walkDate.isEmpty()) {
-            b.addView(m.tv(m.T("walkin_pick_date"), 13, 0xFF4A5560, false), m.lp(6));
-            LinearLayout c = new LinearLayout(m);
-            c.setOrientation(LinearLayout.VERTICAL);
-            c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
-            c.setBackground(m.round(0xFFFFFFFF, 20));
-            c.setElevation(m.dp(2));
+            b.addView(m.sectionHead(m.T("walkin_pick_date")), m.lp(10));
+            LinearLayout c = m.cardPlain(0, 4);
             int shown = 0;
+            boolean first = true;
             long now = System.currentTimeMillis();
             for (final Store.Departure d : m.store.departures(walkTripId)) {
                 if (d.seatsLeft <= 0) continue;
@@ -1279,32 +1289,72 @@ class AdminExtra {
                 java.util.Date when = Dates.parse(d.start);
                 if (when == null || when.getTime() <= now) continue;
                 if (shown++ >= 12) break;
-                LinearLayout row = new LinearLayout(m);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setMinimumHeight(m.dp(56));
-                TextView nm = m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, false);
-                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                row.addView(m.tv(m.nd(String.valueOf(d.seatsLeft)) + " " + m.T("seats_left"), 13, 0xFF4A5560, false));
+                if (!first) c.addView(sdiv(m));
+                first = false;
+                LinearLayout row = m.plainRow();
+                row.addView(m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, true),
+                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(m.tv(m.seatsLeftPhrase(d.seatsLeft), 13, MainActivity.MUTED, false));
                 if (m.rtl()) m.mirrorRow(row);
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { walkDate = d.start; m.render(); }
                 });
                 c.addView(row);
             }
-            b.addView(c, m.lp(8));
+            if (shown == 0) {
+                // DS-11.1: an empty list says why it is empty, and the trip line above is the way out.
+                b.addView(m.tv(m.T("walkin_no_dep"), 13, MainActivity.MUTED, false), m.lp(12));
+                return;
+            }
+            b.addView(c, m.lp(0));
             return;
         }
-        b.addView(m.tv(Dates.fmt(walkDate, m.LN[m.li]), 13, 0xFF4A5560, false), m.lp(6));
-        final EditText name = m.field(m.T("name_lbl"), false);
-        b.addView(name, m.lp(8));
-        final EditText phone = m.field(m.T("phone"), false);
+
+        b.addView(m.sectionHead(Dates.fmt(walkDate, m.LN[m.li])), m.lp(10));
+        TextView changeDate = m.textLink(m.T("walkin_change_date"));
+        changeDate.setPadding(0, m.dp(2), 0, m.dp(2));
+        changeDate.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { walkDate = ""; m.render(); }
+        });
+        b.addView(changeDate, m.lp(0));
+
+        // DS-5: every field carries its own 13sp label, and the placeholder is only an example.
+        b.addView(m.tv(m.T("name_lbl"), 13, MainActivity.NAVY, true), m.lp(14));
+        final EditText name = m.field(m.T("name_ph"), false);
+        b.addView(name, m.lp(6));
+        b.addView(m.tv(m.T("phone"), 13, MainActivity.NAVY, true), m.lp(14));
+        final EditText phone = m.field("+20 100 000 0000", false);
         phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         phone.setTextDirection(View.TEXT_DIRECTION_LTR);
-        b.addView(phone, m.lp(8));
-        final EditText seats = m.field(m.T("seats"), false);
+        b.addView(phone, m.lp(6));
+        b.addView(m.tv(m.T("seats"), 13, MainActivity.NAVY, true), m.lp(14));
+        final EditText seats = m.field("1", false);
         seats.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         seats.setText("1");
-        b.addView(seats, m.lp(8));
+        b.addView(seats, m.lp(6));
+
+        // What the desk has to collect for this walk-in, in the same unit as the trip's own price.
+        final LinearLayout totalCard = m.cardPlain(0, 4);
+        // The price this screen is showing, so a change underneath it is caught before the booking.
+        final long[] shownPrice = new long[]{sel.price};
+        final TextView totalValue = m.tv(m.money(sel.price), 15, MainActivity.INK, true);
+        LinearLayout tr = m.plainRow();
+        tr.addView(m.tv(m.T("walkin_total"), 13, MainActivity.MUTED, false),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        tr.addView(totalValue);
+        if (m.rtl()) m.mirrorRow(tr);
+        totalCard.addView(tr);
+        b.addView(totalCard, m.lp(16));
+        seats.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b2, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b2, int c) { }
+            public void afterTextChanged(android.text.Editable e) {
+                int n;
+                try { n = Integer.parseInt(e.toString().trim()); } catch (Exception x) { n = 0; }
+                totalValue.setText(m.money(n < 1 ? sel.price : sel.price * n));
+            }
+        });
+
         Button go = m.btn(m.T("add_booking"), MainActivity.CORAL);
         go.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -1314,6 +1364,18 @@ class AdminExtra {
                 if (n < 1 || n > 20) { m.toast(m.T("bad_seats")); return; }
                 String nm = name.getText().toString().trim();
                 if (nm.isEmpty()) { m.toast(m.T("name_lbl")); return; }
+                // The price may have moved while this screen was open. The booking itself is written
+                // from the trip document inside the transaction, so it can never be booked at an old
+                // price, but the number on screen must not be the old one either: show the new total
+                // and let the desk read it before the tap that books.
+                Store.Trip fresh = m.store.trip(walkTripId);
+                if (fresh == null) { m.toast(m.T("bad_data")); return; }
+                if (fresh.price != shownPrice[0]) {
+                    shownPrice[0] = fresh.price;
+                    totalValue.setText(m.money(n < 1 ? fresh.price : fresh.price * n));
+                    m.toast(m.T("walkin_price_changed"));
+                    return;
+                }
                 m.busy = true;
                 m.store.bookWalkIn(walkTripId, n, walkDate, nm, phone.getText().toString(), "", m.li,
                         new CloudStore.Done<Store.Booking>() {
@@ -1330,21 +1392,43 @@ class AdminExtra {
                 });
             }
         });
-        b.addView(go, m.btnLp(12, 54));
+        b.addView(go, m.btnLp(16, 56));
     }
 
 
     /** ADM-10: the numbers the tourists call, and what this build is. */
     static void settingsScreen(final MainActivity m, LinearLayout b) {
+        b.addView(m.sectionHead(m.T("settings_biz")), m.lp(4));
         m.contactsEditor(b);
-        LinearLayout c = new LinearLayout(m);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
-        c.setBackground(m.round(0xFFFFFFFF, 20));
-        c.setElevation(m.dp(2));
-        line(m, c, m.T("currency_lbl"), "USD");
-        line(m, c, m.T("version_word"), m.appVersion());
-        b.addView(c, m.lp(8));
+        b.addView(m.sectionHead(m.T("settings_app")), m.lp(12));
+        // DS-9: read-only facts are 56dp rows with a 1dp hairline between them.
+        LinearLayout c = m.cardPlain(0, 4);
+        srow(m, c, m.T("currency_lbl"), "USD");
+        c.addView(sdiv(m));
+        srow(m, c, m.T("version_word"), m.appVersion());
+        b.addView(c, m.lp(0));
+    }
+
+
+    /** One read-only row: a 13sp muted label and its 15sp bold value, on a 56dp line. */
+    static void srow(MainActivity m, LinearLayout c, String label, String value) {
+        LinearLayout r = m.plainRow();
+        r.addView(m.tv(label, 13, MainActivity.MUTED, false),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        r.addView(m.tv(value, 15, MainActivity.INK, true));
+        if (m.rtl()) m.mirrorRow(r);
+        c.addView(r);
+    }
+
+
+    static View sdiv(MainActivity m) {
+        View v = new View(m);
+        v.setBackgroundColor(0xFFEDE6D6);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1));
+        p.leftMargin = m.dp(16);
+        p.rightMargin = m.dp(16);
+        v.setLayoutParams(p);
+        return v;
     }
 
 }

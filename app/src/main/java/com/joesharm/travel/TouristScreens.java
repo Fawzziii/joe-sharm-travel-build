@@ -458,26 +458,26 @@ abstract class TouristScreens extends AuthScreens {
     void moveDialog(final Store.Booking k) {
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), 0);
+        f.setPadding(dp(20), dp(20), dp(20), dp(16));
         f.addView(tv(T("move_title"), 20, NAVY, true));
-        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 12, MUTED, false), lp(4));
-        f.addView(tv(T("move_note"), 12, MUTED, false), lp(4));
+        f.addView(tv(k.title + "  \u00b7  " + Dates.fmt(k.date, LN[li]), 13, MUTED, false), lp(4));
+        f.addView(tv(T("move_note"), 13, MUTED, false), lp(4));
         final Dialog dlg = sheet(f);
         List<Store.Departure> ds = store.departures(k.tripId);
         int shown = 0;
         long now = System.currentTimeMillis();
+        LinearLayout card = cardPlain(0, 4);
         for (final Store.Departure d : ds) {
             if (d.start.equals(k.date) || d.seatsLeft < k.seats) continue;
             // A departure that already left is not a place to move a booking to.
             java.util.Date when = Dates.parse(d.start);
             if (when == null || when.getTime() <= now) continue;
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(14), dp(12), dp(14), dp(12));
-            row.setBackground(round(0xFFF7F2E8, 14));
+            if (shown > 0) card.addView(moveDivider());
+            // DS-9: 56dp rows with a hairline between them, never a tinted row on a white sheet.
+            LinearLayout row = plainRow();
             row.addView(tv(Dates.fmt(d.start, LN[li]), 15, INK, true),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tv(d.seatsLeft + " " + T("seats_left"), 12, TEAL, true));
+            row.addView(tv(seatsLeftPhrase(d.seatsLeft), 13, MUTED, false));
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     if (busy) return;
@@ -489,14 +489,33 @@ abstract class TouristScreens extends AuthScreens {
                     });
                 }
             });
-            f.addView(row, lp(8));
+            if (rtl()) mirrorRow(row);
+            card.addView(row);
             shown++;
         }
-        if (shown == 0) f.addView(tv(T("move_none"), 13, MUTED, false), lp(10));
-        f.addView(dialogActions(T("close"), MUTED, new Runnable() {
-            public void run() { dlg.dismiss(); }
-        }, dlg), lp(10));
+        if (shown == 0) f.addView(tv(T("move_none"), 13, MUTED, false), lp(14));
+        else f.addView(card, lp(16));
+        // DS-4.1: moving a booking is the one filled action; closing is a plain word under it.
+        TextView close = tv(T("close"), 15, NAVY, true);
+        close.setGravity(Gravity.CENTER);
+        close.setPadding(0, dp(14), 0, dp(6));
+        close.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(close, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
+    }
+
+
+    View moveDivider() {
+        View v = new View(this);
+        v.setBackgroundColor(0xFFEDE6D6);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+        p.leftMargin = dp(16);
+        p.rightMargin = dp(16);
+        v.setLayoutParams(p);
+        return v;
     }
 
 

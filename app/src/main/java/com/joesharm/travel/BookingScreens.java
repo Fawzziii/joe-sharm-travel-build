@@ -43,59 +43,58 @@ abstract class BookingScreens extends ExtraScreens {
         final boolean live = !k.cancelled();
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(18), dp(16), dp(18), dp(6));
+        f.setPadding(dp(20), dp(18), dp(20), dp(16));
         f.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        // Header: trip title, then code and status chips.
+        // Header: the trip, then the code and the two states as 24dp badges, never as coloured buttons.
         f.addView(tv(k.title, 20, NAVY, true));
         LinearLayout chips = new LinearLayout(this);
         chips.setGravity(Gravity.CENTER_VERTICAL);
-        TextView code = tv(k.code, 12, Color.WHITE, true);
-        code.setBackground(round(TEAL, 12));
-        code.setPadding(dp(10), dp(4), dp(10), dp(4));
-        chips.addView(code);
-        TextView st = tv(live ? T("st_booked") : T("cancelled_tag"), 12, Color.WHITE, true);
-        st.setBackground(round(live ? GREENOK : RED, 12));
-        st.setPadding(dp(10), dp(4), dp(10), dp(4));
+        chips.addView(pbadge(k.code, NAVY, Color.WHITE));
         LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
-        sl.leftMargin = dp(6); sl.rightMargin = dp(6);
-        chips.addView(st, sl);
-        if (live) {
-            TextView ps = tv(payLabel(k), 12, Color.WHITE, true);
-            ps.setBackground(round(k.fullyPaid() ? GREENOK : payColor(k), 12));
-            ps.setPadding(dp(10), dp(4), dp(10), dp(4));
-            chips.addView(ps);
-        }
-        if (rtl()) {
-            mirrorRow(chips);
-            chips.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        }
-        f.addView(chips, lp(8));
+        sl.leftMargin = dp(8); sl.rightMargin = dp(8);
+        chips.addView(pbadge(live ? T("st_booked") : T("cancelled_tag"),
+                live ? 0xFFE6F0E9 : 0xFFFBEAE9, live ? GREEN_TXT : RED), sl);
+        if (live) chips.addView(pbadge(payLabel(k),
+                k.fullyPaid() ? 0xFFE6F0E9 : 0xFFFBF3DF, k.fullyPaid() ? GREEN_TXT : GOLDTX));
+        if (rtl()) { mirrorRow(chips); chips.setGravity(Gravity.END | Gravity.CENTER_VERTICAL); }
+        f.addView(chips, lp(10));
 
-        LinearLayout trip = section(f, T("sec_trip"));
-        if (!k.date.isEmpty()) kv(trip, T("date_time_lbl"), Dates.fmt(k.date, LN[li]), INK);
-        kv(trip, T("seats"), String.valueOf(k.seats), INK);
-        if (!k.pickup.isEmpty()) kv(trip, T("pickup"), k.pickup, INK);
+        f.addView(sectionHead(T("sec_trip")), lp(14));
+        LinearLayout trip = cardPlain(0, 4);
+        if (!k.date.isEmpty()) drow(trip, T("date_time_lbl"), Dates.fmt(k.date, LN[li]), INK);
+        drow(trip, T("seats"), String.valueOf(k.seats), INK);
+        if (!k.pickup.isEmpty()) drow(trip, T("pickup"), k.pickup, INK);
+        f.addView(trip, lp(0));
         // Directions and the calendar belong to the tourist, not to the desk: the admin screen keeps
         // one filled action (Collect cash) and nothing else that looks like one.
         if (!adminUi()) {
             if (!k.pickup.isEmpty()) {
-                Button dm = btn(T("directions"), TEAL);
+                Button dm = btnQuiet(T("directions"));
                 dm.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMaps(k.pickup); } });
-                trip.addView(dm, lp(6));
+                f.addView(dm, btnLp(10, 48));
             }
             if (live && !k.date.isEmpty()) {
-                Button ac = btn(T("add_calendar"), NAVY);
+                Button ac = btnQuiet(T("add_calendar"));
                 ac.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addToCalendar(k); } });
-                trip.addView(ac, lp(6));
+                f.addView(ac, btnLp(8, 48));
             }
         }
 
-        LinearLayout who = section(f, T("sec_tourist"));
-        kv(who, T("name_lbl"), k.name, INK);
+        f.addView(sectionHead(T("sec_tourist")), lp(16));
+        LinearLayout who = cardPlain(0, 4);
+        drow(who, T("name_lbl"), k.name, INK);
         final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
+        if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), shownPhone, INK);
+        if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
+        if (!live && !k.cancelledBy.isEmpty()) {
+            String by = k.cancelledBy.equals(k.uid) ? k.name
+                    : (u != null && u.uid.equals(k.cancelledBy)) ? T("you") : k.cancelledBy;
+            drow(who, T("cancelled_by"), by, RED);
+        }
+        f.addView(who, lp(0));
         if (adminUi() && !shownPhone.isEmpty()) {
-            kv(who, T("phone"), shownPhone, INK);
-            Button wa = btn(T("call_customer"), GREENOK);
+            // A quiet request, not a second filled action: the desk calls from the booking it is reading.
+            Button wa = btnQuiet(T("call_customer"));
             wa.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     String digits = shownPhone.replaceAll("[^0-9]", "");
@@ -105,94 +104,145 @@ abstract class BookingScreens extends ExtraScreens {
                     catch (Exception e) { toast(T("call_customer")); }
                 }
             });
-            who.addView(wa, lp(6));
-        }
-        if (k.ts > 0) kv(who, T("booked_at"), bookedOnValue(k), INK);
-        if (!live && !k.cancelledBy.isEmpty()) {
-            String by = k.cancelledBy.equals(k.uid) ? k.name
-                    : (u != null && u.uid.equals(k.cancelledBy)) ? T("you") : k.cancelledBy;
-            kv(who, T("cancelled_by"), by, RED);
+            f.addView(wa, btnLp(10, 48));
         }
 
-        LinearLayout pay = section(f, T("sec_payment"));
+        f.addView(sectionHead(T("sec_payment")), lp(16));
+        LinearLayout pay = cardPlain(0, 4);
         // The state in words as well as in colour: an empty bar alone reads as "no information".
-        kv(pay, T("status_lbl"), payLabel(k), k.fullyPaid() ? GREENOK : (k.depositOnly() ? GOLDTX : RED));
-        kv(pay, T("total_lbl"), bookingTotalMoney(k), INK);
-        kv(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), GREENOK);
-        kv(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREENOK : RED);
+        drow(pay, T("status_lbl"), payLabel(k), k.fullyPaid() ? GREEN_TXT : (k.depositOnly() ? GOLDTX : RED));
+        drow(pay, T("total_lbl"), bookingTotalMoney(k), INK);
+        drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), GREEN_TXT);
+        drow(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREEN_TXT : RED);
+        f.addView(pay, lp(0));
+        // The same 4dp progress bar as the manifest, so one bar shape means one thing app-wide.
         FrameLayout bar = new FrameLayout(this);
-        bar.setBackground(round(0x22C8A24A, 4));
+        bar.setBackground(round(0xFFEDE6D6, 2));
         final int pct = k.amount <= 0 ? 0 : (int) Math.min(100, k.paidTotal() * 100 / k.amount);
         View fill = new View(this);
-        fill.setBackground(round(k.fullyPaid() ? GREENOK : TEAL, 4));
+        fill.setBackground(round(k.fullyPaid() ? GREEN_TXT : TEAL, 2));
         bar.addView(fill, new FrameLayout.LayoutParams(0, -1));
-        pay.addView(bar, lp(6));
-        bar.getLayoutParams().height = dp(8);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+        bp.leftMargin = dp(16);
+        bp.rightMargin = dp(16);
+        bp.topMargin = dp(4);
+        bp.bottomMargin = dp(12);
+        pay.addView(bar, bp);
         final View fillF = fill; final FrameLayout barF = bar;
         bar.post(new Runnable() { public void run() {
             fillF.getLayoutParams().width = barF.getWidth() * pct / 100; fillF.requestLayout(); } });
+
         if (!k.payments.isEmpty()) {
-            LinearLayout log = section(f, T("pay_history"));
+            f.addView(sectionHead(T("pay_history")), lp(16));
+            LinearLayout log = cardPlain(0, 4);
             for (Store.Payment p : k.payments)
-                kv(log, Dates.ts(p.ts, LN[li]) + "  \u00b7  " + p.by, "+ " + money(p.amount), GREENOK);
+                drow(log, Dates.ts(p.ts, LN[li]) + "  \u00b7  " + p.by, "+ " + money(p.amount), GREEN_TXT);
+            f.addView(log, lp(0));
         }
 
-        // The two things the desk does to a live booking, together, so neither hides in a menu.
+        // What the desk does to a live booking: one filled action, then quiet presses, then the red link.
+        if (staffUi() && live && !k.fullyPaid()) {
+            Button col = btn(T("collect_cash"), CORAL);
+            col.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { closeDetail(); collectSheet(k); }
+            });
+            f.addView(col, btnLp(18, 56));
+        }
         if (adminUi() && live) {
-            LinearLayout acts = section(f, T("sec_actions"));
             Button mv = btnQuiet(T("move_btn"));
             mv.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { moveDialog(k); }
+                public void onClick(View v) { closeDetail(); moveDialog(k); }
             });
-            acts.addView(mv, btnLp(0, 54));
+            f.addView(mv, btnLp(staffUi() && !k.fullyPaid() ? 10 : 18, 48));
             if (k.usedAt > 0) {
                 Button rs = btnQuiet(T("reset_check_in"));
                 rs.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { resetCheckInDialog(k); }
+                    public void onClick(View v) { closeDetail(); resetCheckInDialog(k); }
                 });
-                acts.addView(rs, btnLp(8, 54));
+                f.addView(rs, btnLp(8, 48));
             }
         }
-
-        android.widget.ScrollView sc = new android.widget.ScrollView(this);
-        sc.addView(f);
-        final Dialog dlg = sheet(sc);
         if (staffUi() && live) {
-            if (!k.fullyPaid()) {
-                Button col = btn(T("collect_cash"), CORAL);
-                col.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { dlg.dismiss(); collectSheet(k); }
-                });
-                f.addView(col, lp(10));
-            }
-            // B02: collecting the cash is the only filled action on this sheet. Everything else is
-            // an outline or a link, so nothing competes with it.
             Button ep = btnQuiet(T("edit_pickup"));
             ep.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { dlg.dismiss(); pickupDialog(k); }
+                public void onClick(View v) { closeDetail(); pickupDialog(k); }
             });
-            f.addView(ep, btnLp(8, 54));
+            f.addView(ep, btnLp(8, 48));
             if (!k.cancelled()) {
                 TextView cx = textLink(T("cancel_book"));
                 cx.setTextColor(0xFFC0392B);
                 cx.setGravity(Gravity.CENTER);
                 cx.setPadding(0, dp(14), 0, 0);
                 cx.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { dlg.dismiss(); confirmCancelBooking(k, true); }
+                    public void onClick(View v) { closeDetail(); confirmCancelBooking(k, true); }
                 });
                 f.addView(cx, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             } else {
                 // A cancelled booking offers nothing to cancel: say so instead of a dead-looking button.
-                f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(8));
+                f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(10));
             }
         }
-        Button close = btnQuiet(T("close"));
+        TextView close = tv(T("close"), 15, NAVY, true);
+        close.setGravity(Gravity.CENTER);
+        close.setPadding(0, dp(16), 0, dp(4));
+        f.addView(close, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        android.widget.ScrollView sc = new android.widget.ScrollView(this);
+        sc.addView(f);
+        final Dialog dlg = sheet(sc);
+        detailDlg = dlg;
         close.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { dlg.dismiss(); }
+            public void onClick(View v) { closeDetail(); }
         });
-        f.addView(close, btnLp(8, 54));
         dlg.show();
+    }
+
+
+    /** The detail sheet, so an action that opens its own sheet closes this one first. */
+    Dialog detailDlg;
+
+
+    void closeDetail() {
+        if (detailDlg != null) { detailDlg.dismiss(); detailDlg = null; }
+    }
+
+
+    /** DS-12: a 24dp badge, 12sp bold, 6dp corners. */
+    TextView pbadge(String text, int bg, int fg) {
+        TextView t = tv(text, 12, fg, true);
+        t.setBackground(round(bg, 6));
+        t.setPadding(dp(8), dp(4), dp(8), dp(4));
+        t.setMinHeight(dp(24));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        return t;
+    }
+
+
+    /** DS-9: one 56dp row with a hairline above it, inside a borderless card. */
+    void drow(LinearLayout box, String key, String val, int valColor) {
+        if (box.getChildCount() > 0) {
+            View dv = new View(this);
+            dv.setBackgroundColor(0xFFEDE6D6);
+            LinearLayout.LayoutParams dp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+            dp2.leftMargin = dp(16);
+            dp2.rightMargin = dp(16);
+            dv.setLayoutParams(dp2);
+            box.addView(dv);
+        }
+        LinearLayout row = plainRow();
+        TextView kt = tv(key, 13, MUTED, false);
+        row.addView(kt, new LinearLayout.LayoutParams(-2, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView v = tv(val, 15, valColor, true);
+        v.setGravity(Gravity.END);
+        v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        vp.leftMargin = dp(10);
+        vp.rightMargin = dp(10);
+        row.addView(v, vp);
+        if (rtl()) { v.setGravity(Gravity.START); v.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); mirrorRow(row); }
+        box.addView(row);
     }
 
 
@@ -1036,7 +1086,7 @@ abstract class BookingScreens extends ExtraScreens {
                 cx.setGravity(Gravity.CENTER);
                 cx.setPadding(0, dp(16), 0, 0);
                 cx.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { confirmCancelBooking(k, true); }
+                    public void onClick(View v) { closeDetail(); confirmCancelBooking(k, true); }
                 });
                 c.addView(cx, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

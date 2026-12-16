@@ -828,23 +828,24 @@ abstract class AuthScreens extends UiHelpers {
 
     /** Admin card: change the guide, support and cancellation numbers without a new app version. */
     void contactsEditor(LinearLayout b) {
-        LinearLayout c = (LinearLayout) card(16);
-        c.addView(tv(T("contacts_title"), 15, INK, true));
-        c.addView(tv(T("contacts_hint"), 12, MUTED, false), lp(4));
+        LinearLayout c = cardPlain(20, 20);
+        c.addView(tv(T("contacts_title"), 15, NAVY, true));
+        c.addView(tv(T("contacts_hint"), 13, MUTED, false), lp(4));
         final java.util.Map<String, EditText> fs = new java.util.LinkedHashMap<String, EditText>();
         java.util.Map<String, String> cur = store.contacts();
-        c.addView(tv(T("biz_name"), 12, MUTED, true), lp(10));
+        // DS-5: a 13sp/600 navy label sits 6dp above its field, and the placeholder is an example.
+        c.addView(contactLabel(T("biz_name")), lp(14));
         final EditText bn = field(Store.DEFAULT_BUSINESS, false);
         bn.setText(cur.get("business"));
-        c.addView(bn, lp(4));
+        c.addView(bn, lp(6));
         for (String r : Store.CONTACT_ROLES) {
-            c.addView(tv(T("contact_" + r), 12, MUTED, true), lp(10));
-            EditText e = field("+20...", false);
+            c.addView(contactLabel(T("contact_" + r)), lp(14));
+            EditText e = field("+20 100 000 0000", false);
             e.setText(cur.get(r));
             e.setInputType(InputType.TYPE_CLASS_PHONE);
             e.setTextDirection(View.TEXT_DIRECTION_LTR);
             fs.put(r, e);
-            c.addView(e, lp(4));
+            c.addView(e, lp(6));
         }
         Button save = btn(T("contacts_save"), TEAL);
         save.setOnClickListener(new View.OnClickListener() {
@@ -866,8 +867,15 @@ abstract class AuthScreens extends UiHelpers {
                 });
             }
         });
-        c.addView(save, lp(14));
+        c.addView(save, btnLp(18, 56));
         b.addView(c, lp(12));
+    }
+
+
+    /** DS-5: the label above a field. 13sp, semibold, navy, 6dp off the box. */
+    TextView contactLabel(String s) {
+        TextView t = tv(s, 13, NAVY, true);
+        return t;
     }
 
 

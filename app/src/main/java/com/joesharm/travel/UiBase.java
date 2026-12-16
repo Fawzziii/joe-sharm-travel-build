@@ -1023,6 +1023,31 @@ abstract class UiBase extends Activity {
     }
 
 
+    /** DS-22.1: a card is white + 20dp corners + elevation, and carries no border at all. */
+    LinearLayout cardPlain(int padH, int padV) {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(dp(padH), dp(padV), dp(padH), dp(padV));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.WHITE);
+        g.setCornerRadius(dp(20));
+        c.setBackground(g);
+        c.setElevation(dp(2));
+        return c;
+    }
+
+
+    /** DS-9: a plain row is 56dp tall whatever the text inside it says. */
+    LinearLayout plainRow() {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(56));
+        r.setPadding(dp(16), 0, dp(16), 0);
+        return r;
+    }
+
+
 
     /** Frosted card: a faint white gradient, a bright hairline edge. Sits on the tinted app background. */
     GradientDrawable glassBg(float radiusDp) {
