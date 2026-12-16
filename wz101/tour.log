@@ -1,0 +1,148 @@
+Performing Streamed Install
+Success
+    versionCode=57 minSdk=24 targetSdk=36
+    versionName=1.55
+##### STAGE 0: version check #####
+    versionCode=57 minSdk=24 targetSdk=36
+    versionName=1.55
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.55
+ VERSIONCODE OK 57
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### A: Manifest 17 Dec (NSTNM3 cancelled) #####
+ 'Manifest' at []
+ == V1-manifest
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml V1-manifest
+shot V1-manifest
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ == V2-manifest-2
+ ON SCREEN: Speed boat adventure | Sat, 19 Dec · 11:00 AM  ·  Half day | Safari excursions | 66 USD | Super Safari | Sat, 19 Dec · 2:30 PM  ·  Half day | 39 USD | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM  ·  Half day | Sea excursions | 55 USD | Home | Manage | Bookings | Profile
+saved xml V2-manifest-2
+shot V2-manifest-2
+ TXT: Speed boat adventure | Sat, 19 Dec · 11:00 AM  ·  Half day | Safari excursions | 66 USD | Super Safari | Sat, 19 Dec · 2:30 PM  ·  Half day | 39 USD | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM  ·  Half day | Sea excursions | 55 USD | Home | Manage | Bookings | Profile
+##### B: Business details -> Support persistence #####
+ 'Business details|Settings' at []
+ == V3-settings
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml V3-settings
+shot V3-settings
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+ MISS field hint 'support'
+ NO NODE 'support'
+ == V4-typed
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml V4-typed
+shot V4-typed
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: Wed, Dec 16@y323 | Gmail@y1615 | Photos@y1615 | YouTube@y1615 | Phone@y1970 | Messages@y1970 | Chrome@y1970 | Joe Sharm Travel@y1970
+ MISS exact 'save'
+ MISS exact 'حفظ'
+ bottom CTA at [414 1615]
+ == V5-saved
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml V5-saved
+shot V5-saved
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ 'Business details|Settings' at []
+ == V6-reopened
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml V6-reopened
+shot V6-reopened
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ FIELDS: Today  ·  Wed 16 Dec@y189 | Super Safari@y324 | 14:30  ·  1 person@y407 | 66 USD@y363 | Money@y579 | Still to collect@y670 | 341 USD@y670 | Bookings still to collect@y768 | 6 bookings@y768 | Manage prices@y956 | ›@y956 | Scan ticket@y1133 | Confirm cash received@y1133 | Admin tools@y1295 | Add booking@y1386 | ›@y1386 | Manifest@y1484 | ›@y1484 | Scan log@y1582 | ›@y1582 | Roles@y1680 | ›@y1680 | Settings@y1778 | ›@y1778 | Historical & city tours@y1910 | 28 USD@y2054 | Home@y2267 | Manage@y2267 | Bookings@y2267 | Profile@y2267
+##### C: Add booking form + phone 1012345678 #####
+ 'Add booking' at []
+ == V7-step1
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml V7-step1
+shot V7-step1
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+MISS text among: Change trip
+ 'Tiran Island boat trip' at []
+ == V9-step2
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml V9-step2
+shot V9-step2
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+MISS text among: Change departure
+ '8:30 AM' at []
+ == V11-form
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+saved xml V11-form
+shot V11-form
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ FIELDS: Search…@y569 | Discover@y2300 | Snapshot@y2300 | Search@y2300 | Collections@y2300 | More@y2300
+ MISS field hint 'name'
+ NO NODE 'name'
+ tap field 'phone' at [162 1970]
+ typed 'phone' NOT CONFIRMED
+ fallback tap [162 2126] for 'phone'
+ OK2 'phone' = 1012345678
+ == V12-filled
+ ON SCREEN: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+saved xml V12-filled
+shot V12-filled
+ TXT: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+ MISS exact 'create'
+ MISS exact 'add'
+ bottom CTA at [550 228]
+ == V13-created
+ ON SCREEN: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+saved xml V13-created
+shot V13-created
+ TXT: 10123456780 | 10123456781 | 10123456782 | 10123456783 | 10123456784 | 10123456785 | 10123456786 | 10123456787 | 10123456788 | 10123456789 | 1012345678
+ NEW CODE: 
+MISS text among: Close إغلاق
+MISS text among: Done تم
+ 'Tiran Island boat trip' at []
+ MISS row
+ == V15-detail
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+saved xml V15-detail
+shot V15-detail
+ TXT: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ FIELDS: YouTube@y469 | Settings@y469 | Photos@y469 | Gmail@y469 | 0@y726 | 0@y726 | 1@y873 | 1@y873 | 2@y1020 | 2@y1020 | 3@y1167 | 3@y1167 | 4@y1314 | 4@y1314 | 5@y1461 | 5@y1461 | 6@y1608 | 6@y1608 | 7@y1755 | 7@y1755 | 8@y1902 | 8@y1902 | 9@y2049 | 9@y2049 | Search apps, web and more@y228
+no crash
+--- 1.55 A done --- CODE=
+total 13396
+-rw-r--r-- 1 runner runner  292982 Dec 16 16:53 V1-manifest.png
+-rw-r--r-- 1 runner runner   22632 Dec 16 16:53 V1-manifest.xml
+-rw-r--r-- 1 runner runner   79551 Dec 16 16:56 V11-form.png
+-rw-r--r-- 1 runner runner   23525 Dec 16 16:56 V11-form.xml
+-rw-r--r-- 1 runner runner  138583 Dec 16 16:57 V12-filled.png
+-rw-r--r-- 1 runner runner   23440 Dec 16 16:57 V12-filled.xml
+-rw-r--r-- 1 runner runner  190811 Dec 16 16:57 V13-created.png
+-rw-r--r-- 1 runner runner   23440 Dec 16 16:57 V13-created.xml
+-rw-r--r-- 1 runner runner  122713 Dec 16 16:58 V15-detail.png
+-rw-r--r-- 1 runner runner   23869 Dec 16 16:58 V15-detail.xml
+-rw-r--r-- 1 runner runner 1450055 Dec 16 16:53 V2-manifest-2.png
+-rw-r--r-- 1 runner runner   17633 Dec 16 16:53 V2-manifest-2.xml
+-rw-r--r-- 1 runner runner   78781 Dec 16 16:54 V3-settings.png
+-rw-r--r-- 1 runner runner   23525 Dec 16 16:54 V3-settings.xml
+-rw-r--r-- 1 runner runner 1393513 Dec 16 16:54 V4-typed.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 16:54 V4-typed.xml
+-rw-r--r-- 1 runner runner   53761 Dec 16 16:54 V5-saved.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 16:54 V5-saved.xml
+-rw-r--r-- 1 runner runner  319816 Dec 16 16:55 V6-reopened.png
+-rw-r--r-- 1 runner runner   22300 Dec 16 16:55 V6-reopened.xml
+-rw-r--r-- 1 runner runner   79613 Dec 16 16:56 V7-step1.png
+-rw-r--r-- 1 runner runner   23525 Dec 16 16:56 V7-step1.xml
+-rw-r--r-- 1 runner runner   79551 Dec 16 16:56 V9-step2.png
+-rw-r--r-- 1 runner runner   23525 Dec 16 16:56 V9-step2.xml
+-rw-r--r-- 1 runner runner 9138595 Dec 16 16:58 lc.txt
