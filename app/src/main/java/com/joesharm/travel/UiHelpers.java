@@ -1090,7 +1090,12 @@ abstract class UiHelpers extends UiWidgets {
         card.addView(dT);
         TextView dN = tv(T("dep_note"), 12, MUTED, false); dN.setGravity(dg);
         card.addView(dN, lp(2));
-        List<Store.Departure> deps = store.departures(t.id);
+        // A9-09: one source of dates, and it starts from today - a departure that has gone is not
+        // something a tourist can book, and the booking form never showed them.
+        String nowIso = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date());
+        java.util.List<Store.Departure> all = store.departures(t.id);
+        List<Store.Departure> deps = new java.util.ArrayList<Store.Departure>();
+        for (Store.Departure d : all) if (d.start != null && d.start.compareTo(nowIso) >= 0) deps.add(d);
         int shown = 0;
         for (Store.Departure d : deps) {
             if (shown++ >= 4) break;
@@ -1109,7 +1114,20 @@ abstract class UiHelpers extends UiWidgets {
             card.addView(row, rp);
         }
         if (deps.isEmpty()) card.addView(tv(T("no_departures"), 12, MUTED, false), lp(6));
-        else if (deps.size() > 4) card.addView(tv("+ " + (deps.size() - 4), 12, MUTED, false), lp(6));
+        else if (deps.size() > 4) {
+            // A9-10: the count is a real press that opens every date, not a dead "+ 88".
+            TextView all2 = tv(String.format(L4("Show all %d dates", "\u0412\u0441\u0435 %d \u0434\u0430\u0442", "Mostra tutte le %d date", "\u0627\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e (%d)"), deps.size()), 15, NAVY, true);
+            all2.setGravity(Gravity.CENTER);
+            GradientDrawable og = new GradientDrawable();
+            og.setColor(Color.WHITE);
+            og.setCornerRadius(dp(16));
+            og.setStroke(dp(1), 0xFFEDE6D6);
+            all2.setBackground(og);
+            all2.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openBooking(t); } });
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, dp(44));
+            alp.topMargin = dp(12);
+            card.addView(all2, alp);
+        }
         return card;
     }
 

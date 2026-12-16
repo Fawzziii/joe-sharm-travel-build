@@ -410,6 +410,9 @@ abstract class UiBase extends Activity {
 
     Flow bkDatesRow;
     LinearLayout bkMoreBox;
+    Runnable bkConfirmAction;
+    TextView bkMonthLbl;
+    TextView bkBarTotal;
     /** The date chips show fourteen days; this flips when the month picker is used. */
     boolean datesExpanded = false;
 
@@ -1795,8 +1798,10 @@ abstract class UiBase extends Activity {
         Store.User u = store.session();
         tabWordmark(b);
         if (!exploreCat.isEmpty()) {
-            TextView back = tv((rtl() ? "\u2192  " : "\u2190  ") + T(Store.catKey(exploreCat)), 24, NAVY, true);
+            // A8-02: the header lines up with the content below it: 16dp in, 20sp title.
+            TextView back = tv((rtl() ? "\u2192  " : "\u2190  ") + T(Store.catKey(exploreCat)), 20, NAVY, true);
             back.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+            back.setMinHeight(dp(44));
             back.setOnClickListener(v -> { exploreCat = ""; render(); });
             b.addView(back, lp(14));
             int n = 0;
@@ -1808,7 +1813,10 @@ abstract class UiBase extends Activity {
             if (n == 0) b.addView(emptyState(R.drawable.ic_trips, T("no_trips"), L4("Trips will appear here once they are published.", "\u041f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c \u043f\u043e\u0441\u043b\u0435 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438.", "Le gite appariranno qui dopo la pubblicazione.", "\u0627\u0644\u0631\u062d\u0644\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0628\u0639\u062f \u0645\u0627 \u062a\u062a\u0646\u0634\u0631."), null, null), lp(6));
             return;
         }
-        // The big title and the two shortcuts are gone: Explore opens on the same search row as Home.
+        // A7-03: the screen says what it is before the search row.
+        TextView exTitle = tv(L4("Explore", "\u041e\u0431\u0437\u043e\u0440", "Esplora", "\u0627\u0633\u062a\u0643\u0634\u0641"), 24, NAVY, true);
+        exTitle.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        b.addView(exTitle, lp(16));
         homeSearchRow(b);
         // A7-03: the grid needs a name and a count above it.
         Store.User eu = store.session();
@@ -1848,7 +1856,8 @@ abstract class UiBase extends Activity {
             for (int m = 0; m < 2; m++) {
                 // 152dp on Explore: room for a two-line category name under the icon, so a long
                 // name wraps and ends in "…" instead of losing its second line to the card edge.
-                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(152), 1f);
+                // A7-01: 158x132 on Explore, so a two-line name still fits under the icon.
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(132), 1f);
                 if (m == 1) { if (rtl()) l2.rightMargin = dp(12); else l2.leftMargin = dp(12); }
                 if (k + m >= cats.size()) { r2.addView(new View(this), l2); continue; }
                 final String cat = cats.get(k + m);
@@ -1856,7 +1865,8 @@ abstract class UiBase extends Activity {
                 for (Store.Trip t : store.trips()) if (tripVisible(t, u) && Store.catOf(t).equals(cat)) cnt++;
                 LinearLayout cell = new LinearLayout(this);
                 cell.setOrientation(LinearLayout.VERTICAL);
-                cell.setGravity(Gravity.CENTER_HORIZONTAL);
+                // A7-01: one axis - the icon, the name and the count all start on the same edge.
+                cell.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
                 // One fixed card size on Explore: 158x124, so two of them plus the 12dp gap fill 328.
                 cell.setPadding(dp(16), dp(16), dp(16), dp(12));
                 cell.setBackground(glassBg(20));

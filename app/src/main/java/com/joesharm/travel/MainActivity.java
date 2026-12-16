@@ -269,6 +269,33 @@ public class MainActivity extends BookingScreens {
             root.addView(saveBar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        // A12-01: the booking form keeps its total and its confirm press pinned at the bottom.
+        if ("book".equals(screen) && !staffUi() && bkConfirmAction != null) {
+            View bhair = new View(this);
+            bhair.setBackgroundColor(0xFFEDE6D6);
+            root.addView(bhair, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            LinearLayout bbar = new LinearLayout(this);
+            bbar.setGravity(Gravity.CENTER_VERTICAL);
+            bbar.setBackgroundColor(0xFFFFFFFF);
+            bbar.setElevation(dp(10));
+            bbar.setMinimumHeight(dp(88));
+            bbar.setPadding(dp(16), dp(16), dp(16), dp(16));
+            LinearLayout bcol = new LinearLayout(this);
+            bcol.setOrientation(LinearLayout.VERTICAL);
+            TextView btot = tv("", 20, NAVY, true);
+            bkBarTotal = btot;
+            bcol.addView(btot);
+            bcol.addView(tv(T("total_lbl"), 13, MUTED, false));
+            bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            Button bconfirm = btn(T("confirm_booking"), CORAL);
+            final Runnable bAct = bkConfirmAction;
+            bconfirm.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { bAct.run(); }
+            });
+            bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(56)));
+            if (rtl()) mirrorRow(bbar);
+            root.addView(bbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         // The price and the way to book stay on screen: the trip page is long, and the money
         // question is the one thing a tourist must never have to hunt for.
         if ("trip".equals(screen) && !staffUi()) {
@@ -297,7 +324,11 @@ public class MainActivity extends BookingScreens {
                         if (hasBookableDeparture(barTrip.id)) openBooking(barTrip);
                     }
                 });
-                bar.addView(bb, new LinearLayout.LayoutParams(dp(150), dp(56)));
+                // AR-04: the button and the price keep their 16dp gutter in both directions.
+                LinearLayout.LayoutParams bblp = new LinearLayout.LayoutParams(dp(150), dp(56));
+                bblp.leftMargin = dp(16);
+                bar.addView(bb, bblp);
+                if (rtl()) mirrorRow(bar);
                 if (rtl()) mirrorRow(bar);
                 root.addView(bar, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

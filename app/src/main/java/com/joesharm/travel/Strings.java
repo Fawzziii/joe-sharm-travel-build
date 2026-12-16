@@ -154,6 +154,7 @@ public class Strings {
         P("deposit_tag", "Deposit paid", "Внесён аванс", "Acconto versato", "عربون مدفوع");
         P("overdue_tag", "Unpaid after the trip", "Не оплачено после поездки", "Non saldato dopo la gita", "لم يُحصّل بعد الرحلة");
         P("total_lbl", "Booking total", "Стоимость брони", "Totale prenotazione", "إجمالي الحجز");
+        P("confirm_booking", "Confirm booking", "Подтвердить бронь", "Conferma prenotazione", "أكد الحجز");
         P("paid_lbl", "Paid so far", "Оплачено", "Pagato finora", "المدفوع");
         P("due_lbl", "Remaining", "Остаток", "Da saldare", "الباقي");
         P("amount_received", "Amount received", "Полученная сумма", "Importo ricevuto", "المبلغ المستلم");
@@ -331,6 +332,8 @@ public class Strings {
         P("per_person", "per person", "за человека", "a persona", "للفرد");
         P("about", "About this trip", "О поездке", "La gita", "عن الرحلة");
         P("today_panel", "Today", "Сегодня", "Oggi", "النهاردة");
+        P("owed_bookings", "Bookings still to collect", "Брони без оплаты", "Prenotazioni da incassare", "حجوزات لسه متحصلش");
+        P("no_bookings_today", "No trips today", "Сегодня поездок нет", "Nessuna gita oggi", "مفيش رحلات النهاردة");
         P("today_bookings", "Guests going today", "Гости сегодня", "Ospiti oggi", "حاجزين النهاردة");
         P("tomorrow_bookings", "Guests going tomorrow", "Гости завтра", "Ospiti domani", "حاجزين بكرة");
         P("owed", "Still to collect", "Ещё не получено", "Da incassare", "لسه متحصّلش");

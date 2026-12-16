@@ -115,6 +115,27 @@ abstract class ExtraScreens extends TouristScreens {
             fp.topMargin = dp(12); fp.leftMargin = dp(12); fp.rightMargin = dp(12);
             hero.addView(favBox, fp);
             tap(favBox, new Runnable() { public void run() { Extras.toggleFav((MainActivity) ExtraScreens.this, t.id); } });
+            // A9-01: sharing is an icon beside the heart, not a second full-width press.
+            final FrameLayout shareBox = new FrameLayout(this);
+            GradientDrawable sbg2 = new GradientDrawable();
+            sbg2.setColor(0xFFFFFFFF);
+            sbg2.setCornerRadius(dp(12));
+            shareBox.setBackground(sbg2);
+            shareBox.setContentDescription(T("share"));
+            TextView shareMark = tv("\u2197", 20, NAVY, false);
+            shareMark.setGravity(Gravity.CENTER);
+            shareBox.addView(shareMark, new FrameLayout.LayoutParams(dp(44), dp(44)));
+            FrameLayout.LayoutParams shp = new FrameLayout.LayoutParams(dp(44), dp(44),
+                    Gravity.TOP | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+            shp.topMargin = dp(12); shp.leftMargin = dp(64); shp.rightMargin = dp(64);
+            hero.addView(shareBox, shp);
+            tap(shareBox, new Runnable() { public void run() {
+                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(android.content.Intent.EXTRA_TEXT, Extras.shareText((MainActivity) ExtraScreens.this, t));
+                try { i.setPackage("com.whatsapp"); startActivity(i); }
+                catch (Exception e) { i.setPackage(null); startActivity(android.content.Intent.createChooser(i, T("share"))); }
+            } });
         }
         b.addView(hero, cu ? lp(12) : new LinearLayout.LayoutParams(-1, -2));
         enter(hero, 0);
@@ -136,7 +157,10 @@ abstract class ExtraScreens extends TouristScreens {
             sbg.setCornerRadius(dp(8));
             srem.setBackground(sbg);
             srem.setPadding(dp(8), dp(4), dp(8), dp(4));
-            sum.addView(srem, lp(8));
+            LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(-2, -2);
+            srlp.topMargin = dp(8);
+            srlp.gravity = ga;
+            sum.addView(srem, srlp);
         }
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
             TextView sfree = tv(T("free_cancel_12"), 12, TEAL, true);
@@ -256,14 +280,7 @@ abstract class ExtraScreens extends TouristScreens {
             pol.setLineSpacing(0, 1.45f);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
-            Button book = btn(open ? T("book") : T("no_seats"), open ? CORAL : MUTED);
-            book.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (!open) return;
-                    openBooking(t);
-                }
-            });
-            bookingCard.addView(book, lp(14));
+            // A9-01: the pinned bar at the bottom is the only Book press on this page.
             if (!open) {
                 TextView noDates = tv(T("no_dates"), 12, MUTED, false);
                 noDates.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
@@ -302,18 +319,16 @@ abstract class ExtraScreens extends TouristScreens {
             b.addView(acts);
             b.addView(tv(T("admin_note2"), 12, MUTED, false), lp(8));
         }
-        b.addView(Extras.shareButton((MainActivity) this, t), lp(10));
-        Button cmp = btn(T("compare"), 0xFFC8A24A);
-        cmp.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { Extras.comparePicker((MainActivity) ExtraScreens.this, t); }
-        });
-        b.addView(cmp, lp(10));
+        // A9-01: one call to action. Compare and the WhatsApp share button are gone, and the
+        // questions are a quiet link rather than the loudest element on the page.
         reviewsBlock(b, t, u);
-        Button faqBtn = btn(T("faq"), NAVY);
-        faqBtn.setOnClickListener(new View.OnClickListener() {
+        TextView faqLink = tv(T("faq"), 13, 0xFF8A6A1F, true);
+        faqLink.setGravity(ga);
+        faqLink.setPadding(0, dp(10), 0, dp(10));
+        faqLink.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { screen = "faq"; render(); }
         });
-        b.addView(faqBtn, lp(12));
+        b.addView(faqLink);
     }
 
 
@@ -380,10 +395,10 @@ abstract class ExtraScreens extends TouristScreens {
                 tv(cardMoney(0), 15, MUTED, true)), lp(8));
         pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
                 tv(cardMoneyTimes(per, lastCount), 15, TEAL, true)), lp(6));
-        TextView note = tv(L4("No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends.",
-                "\u0411\u0435\u0437 \u043e\u043d\u043b\u0430\u0439\u043d-\u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u043c\u0438 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438, \u0432\u0441\u044f \u0441\u0443\u043c\u043c\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
-                "Nessun pagamento online. Si paga in contanti alla guida il giorno del viaggio, l'intero importo entro la fine del viaggio.",
-                "\u0645\u0641\u064a\u0634 \u062f\u0641\u0639 \u0623\u0648\u0646\u0644\u0627\u064a\u0646 \u2014 \u0628\u062a\u062f\u0641\u0639 \u0643\u0627\u0634 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629\u060c \u0648\u0627\u0644\u0645\u0628\u0644\u063a \u0643\u0627\u0645\u0644 \u0642\u0628\u0644 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0631\u062d\u0644\u0629."), 12, MUTED, false);
+        TextView note = tv(L4("Cash only \u2014 pay the guide on the day of the trip.",
+                "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u2014 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
+                "Solo contanti \u2014 alla guida il giorno del viaggio.",
+                "\u0643\u0627\u0634 \u0628\u0633 \u2014 \u062a\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 13, 0xFF4A5560, false);
         note.setGravity(ga);
         pc.addView(note, lp(12));
         b.addView(pc, lp(10));
@@ -457,6 +472,10 @@ abstract class ExtraScreens extends TouristScreens {
         dc.addView(dl);
         // Dates wrap onto a second line instead of scrolling, so no date is ever cut off.
         bkDatesRow = new Flow(this, rtl(), dp(8));
+        // A12-03: the grid says which month it is showing.
+        bkMonthLbl = tv("", 15, NAVY, true);
+        bkMonthLbl.setGravity(ga);
+        dc.addView(bkMonthLbl, lp(12));
         bkDatesRow.cols = 3;
         dc.addView(bkDatesRow, lp(10));
         bkMoreBox = new LinearLayout(this);
@@ -480,7 +499,11 @@ abstract class ExtraScreens extends TouristScreens {
         qrow.addView(tv(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
                 13, INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView minus = tv("\u2212", 20, NAVY, true);
-        minus.setBackground(round(0xFFEFE8D8, 18));
+        GradientDrawable mg1 = new GradientDrawable();
+        mg1.setColor(0xFFF7F2E8);
+        mg1.setCornerRadius(dp(14));
+        mg1.setStroke(dp(1), 0xFFEDE6D6);
+        minus.setBackground(mg1);
         minus.setGravity(Gravity.CENTER);
         tap(minus, new Runnable() { public void run() {
             if (bkSeats > 1) { bkSeats--; paintBooking(); }
@@ -488,7 +511,11 @@ abstract class ExtraScreens extends TouristScreens {
         bkSeatsTxt = tv("1", 20, NAVY, true);
         bkSeatsTxt.setGravity(Gravity.CENTER);
         TextView plus = tv("+", 20, NAVY, true);
-        plus.setBackground(round(0xFFEFE8D8, 18));
+        GradientDrawable mg2 = new GradientDrawable();
+        mg2.setColor(0xFFF7F2E8);
+        mg2.setCornerRadius(dp(14));
+        mg2.setStroke(dp(1), 0xFFEDE6D6);
+        plus.setBackground(mg2);
         plus.setGravity(Gravity.CENTER);
         bkPlusBtn = plus;
         tap(plus, new Runnable() { public void run() {
@@ -587,23 +614,28 @@ abstract class ExtraScreens extends TouristScreens {
             public void onTextChanged(CharSequence s2, int a, int b, int c) { }
         });
         kc.addView(bkPickup, lp(8));
+        TextView pickHelp = tv(L4("We'll confirm the pickup time the day before.",
+                "\u0412\u0440\u0435\u043c\u044f \u043f\u043e\u0434\u0431\u043e\u0440\u0430 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043c \u043d\u0430\u043a\u0430\u043d\u0443\u043d\u0435.",
+                "Confermiamo l'orario di pick-up il giorno prima.",
+                "\u0647\u0646\u0623\u0643\u062f \u0645\u064a\u0639\u0627\u062f \u0627\u0644\u0627\u0633\u062a\u0642\u0628\u0627\u0644 \u064a\u0648\u0645 \u0642\u0628\u0644\u0647\u0627."), 13, 0xFF4A5560, false);
+        pickHelp.setGravity(ga);
+        kc.addView(pickHelp, lp(6));
         b.addView(kc, lp(14));
 
         if (isGuest()) {
             // Said before the tap, not after it: the choices stay and the form comes back.
-            TextView need = tv(L4("Sign-in comes at the last step: fill this in, then confirm.",
-                    "\u0412\u0445\u043e\u0434 \u043d\u0443\u0436\u0435\u043d \u0432 \u043a\u043e\u043d\u0446\u0435: \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u0442\u0435 \u0438 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435.",
-                    "L'accesso arriva all'ultimo passo: compila e conferma.",
-                    "\u0627\u0644\u062f\u062e\u0648\u0644 \u0641\u064a \u0622\u062e\u0631 \u062e\u0637\u0648\u0629: \u0627\u0645\u0644\u0627 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0628\u0639\u062f\u064a\u0646 \u0623\u0643\u062f."), 12, TEAL, false);
+            TextView need = tv(L4("You'll sign in at the end to confirm. Nothing is charged now.",
+                    "\u0412\u043e\u0439\u0442\u0438 \u043d\u0443\u0436\u043d\u043e \u0432 \u043a\u043e\u043d\u0446\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c. \u0421\u0435\u0439\u0447\u0430\u0441 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0441\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442\u0441\u044f.",
+                    "Accedi alla fine per confermare. Ora non paghi nulla.",
+                    "\u0647\u062a\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0641\u064a \u0627\u0644\u0622\u062e\u0631 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062f\u0641\u0639 \u062f\u0644\u0648\u0642\u062a\u064a."), 13, 0xFF4A5560, false);
             need.setGravity(ga);
             b.addView(need, lp(14));
         }
+        // A12-01: the confirm press lives in the pinned bar, not at the end of a long form.
         final Button okb = btn(T("confirm"), CORAL);
         tap(okb, new Runnable() { public void run() { confirmBooking(t, okb); } });
-        b.addView(okb, lp(18));
-        TextView cash = tv(T("pay_cash"), 12, MUTED, false);
-        cash.setGravity(Gravity.CENTER);
-        b.addView(cash, lp(8));
+        okb.setVisibility(View.GONE);
+        bkConfirmAction = new Runnable() { public void run() { okb.performClick(); } };
 
         paintBooking();
     }
@@ -672,6 +704,7 @@ abstract class ExtraScreens extends TouristScreens {
         }
         bkDatesRow.removeAllViews();
         // Fourteen dates fit without a wall of chips; the rest sit behind one month picker.
+        final int dayKeysAll = days.size();
         java.util.List<String> dayKeys = new java.util.ArrayList<String>(days.keySet());
         final boolean more = dayKeys.size() > 14;
         if (more && !datesExpanded) dayKeys = dayKeys.subList(0, 14);
@@ -730,6 +763,10 @@ abstract class ExtraScreens extends TouristScreens {
             // Arabic reads the days from the right: Flow handles the direction and the gap.
             bkDatesRow.addView(c);
         }
+        if (bkMonthLbl != null) {
+            java.util.Date md = Dates.parse(bkDate);
+            bkMonthLbl.setText(md == null ? "" : new java.text.SimpleDateFormat("LLLL yyyy", loc()).format(md));
+        }
         if (bkMoreBox != null) {
             bkMoreBox.removeAllViews();
             if (more && !datesExpanded) {
@@ -741,7 +778,7 @@ abstract class ExtraScreens extends TouristScreens {
                 LinearLayout sm = new LinearLayout(this);
                 sm.setGravity(Gravity.CENTER);
                 sm.setMinimumHeight(dp(48));
-                TextView smt = tv(L4("Show more dates", "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0434\u0430\u0442\u044b", "Mostra altre date", "\u0627\u0639\u0631\u0636 \u062a\u0648\u0627\u0631\u064a\u062e \u0623\u0643\u062b\u0631"), 15, NAVY, true);
+                TextView smt = tv(String.format(L4("Show all %d dates", "\u0412\u0441\u0435 %d \u0434\u0430\u0442", "Mostra tutte le %d date", "\u0627\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e (%d)"), dayKeysAll), 15, NAVY, true);
                 ImageView cal = new ImageView(this);
                 cal.setImageResource(R.drawable.ic_doc);
                 cal.setColorFilter(NAVY);
@@ -791,6 +828,7 @@ abstract class ExtraScreens extends TouristScreens {
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
                 + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
         bkTotalTxt.setText(cardMoneyTimes(t.price, bkSeats));
+        if (bkBarTotal != null) bkBarTotal.setText(cardMoneyTimes(t.price, bkSeats));
     }
 
 
@@ -945,11 +983,7 @@ abstract class ExtraScreens extends TouristScreens {
             }
             b.addView(c, lp(8));
         }
-        Button wr = btn(T("write_review"), CORAL);
-        wr.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { reviewDialog(t); }
-        });
-        b.addView(wr, lp(12));
+        // A9-01/A9-11: a review is written after a completed trip, not from the trip page.
     }
 
 

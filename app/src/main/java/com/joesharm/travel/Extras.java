@@ -146,10 +146,9 @@ class Extras {
             LinearLayout col = new LinearLayout(m);
             col.setOrientation(LinearLayout.VERTICAL);
             if (rows[i].length > 0 && !rows[i][0].isEmpty())
-                col.addView(m.tv(rows[i][0], 12, GOLD_TEXT, true));
+                col.addView(m.tv(rows[i][0], 13, GOLD_TEXT, true));
             if (rows[i].length > 1) {
                 TextView tt = m.tv(rows[i][1], 15, MainActivity.INK, true);
-                tt.setLineSpacing(0, 0.9f);
                 col.addView(tt, m.lp(2));
             }
             if (rows[i].length > 2 && !rows[i][2].isEmpty()) {
@@ -187,7 +186,8 @@ class Extras {
             cell.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { fullPhoto(m, src); }
             });
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(m.dp(124), m.dp(92));
+            // A9-06: 120x90 with an 8dp gap, so the next photo peeks and the row reads as a strip.
+            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(m.dp(120), m.dp(90));
             cl.rightMargin = m.dp(8);
             row.addView(cell, cl);
         }
@@ -310,23 +310,25 @@ class Extras {
     static void packing(MainActivity m, LinearLayout b, Store.Trip t) {
         section(m, b, m.T("packing"));
         String[] items = TripContent.packing(Store.catOf(t), m.li);
-        LinearLayout c = cardBox(m, 14);
+        LinearLayout c = cardBox(m, 16);
+        // A9-05: a bulleted list. Nothing here is a task to tick before booking, and a 39dp
+        // checkbox was smaller than a finger anyway.
         for (int i = 0; i < items.length; i++) {
-            CheckBox cb = new CheckBox(m);
-            cb.setText(items[i]);
-            cb.setTextSize(15);
-            cb.setTextColor(MainActivity.INK);
-            cb.setTypeface(m.fontR());
-            cb.setPadding(m.dp(2), m.dp(8), m.dp(2), m.dp(8));
-            cb.setChecked(m.sp.getBoolean("pack_" + t.id + "_" + i, false));
-            final String key = "pack_" + t.id + "_" + i;
-            final MainActivity mm = m;
-            cb.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
-                public void onCheckedChanged(android.widget.CompoundButton v, boolean on) {
-                    mm.sp.edit().putBoolean(key, on).apply();
-                }
-            });
-            c.addView(cb);
+            LinearLayout row = new LinearLayout(m);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(m.dp(32));
+            View dot = new View(m);
+            android.graphics.drawable.GradientDrawable dg = new android.graphics.drawable.GradientDrawable();
+            dg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            dg.setColor(0xFFC8A24A);
+            dot.setBackground(dg);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(m.dp(4), m.dp(4));
+            dl.leftMargin = m.dp(2); dl.rightMargin = m.dp(12);
+            row.addView(dot, dl);
+            TextView line = m.tv(items[i], 15, MainActivity.INK, false);
+            row.addView(line, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if (m.rtl()) m.mirrorRow(row);
+            c.addView(row);
         }
         b.addView(c, m.lp(8));
     }
