@@ -159,6 +159,9 @@ public class MainActivity extends BookingScreens {
         // inside that flow instead of closing the app, and a booking started before sign-in comes
         // back with its saved choices.
         if ("login".equals(screen)) {
+            // A14-01: system back from the booking gate returns to the booking form, the same as the
+            // arrow, instead of closing the app on a half-made booking.
+            if (bkReturnAfterAuth && ("signin".equals(authMode) || "welcome".equals(authMode))) { backToBooking(); return; }
             if ("phone".equals(authMode) || "signup".equals(authMode) || "forgot".equals(authMode)) {
                 if ("phone".equals(authMode) && bkReturnAfterAuth) {
                     bkReturnAfterAuth = false;
@@ -279,8 +282,9 @@ public class MainActivity extends BookingScreens {
             bbar.setGravity(Gravity.CENTER_VERTICAL);
             bbar.setBackgroundColor(0xFFFFFFFF);
             bbar.setElevation(dp(10));
+            // A13-01: 88dp bar, a 54dp press, 17dp above and below it.
             bbar.setMinimumHeight(dp(88));
-            bbar.setPadding(dp(16), dp(16), dp(16), dp(16));
+            bbar.setPadding(dp(16), dp(17), dp(16), dp(17));
             LinearLayout bcol = new LinearLayout(this);
             bcol.setOrientation(LinearLayout.VERTICAL);
             TextView btot = tv("", 20, NAVY, true);
@@ -294,7 +298,7 @@ public class MainActivity extends BookingScreens {
             bconfirm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bAct.run(); }
             });
-            bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(56)));
+            bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(54)));
             if (rtl()) mirrorRow(bbar);
             root.addView(bbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

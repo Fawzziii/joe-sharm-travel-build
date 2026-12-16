@@ -462,6 +462,26 @@ abstract class ExtraScreens extends TouristScreens {
             return;
         }
 
+        // A14: after sign-in the form says who the booking is for, read-only, from the account.
+        Store.User me = store.session();
+        if (me != null && !isGuest() && me.phone != null && !me.phone.trim().isEmpty()) {
+            LinearLayout idc = new LinearLayout(this);
+            idc.setGravity(Gravity.CENTER_VERTICAL);
+            idc.setBackground(glass(Color.WHITE, dp(16), 0xFFEDE6D6));
+            idc.setPadding(dp(14), dp(12), dp(14), dp(12));
+            idc.addView(vicon(R.drawable.ic_person, 0xFF8A6A1F, 18), new LinearLayout.LayoutParams(dp(18), dp(18)));
+            String who = me.name == null ? "" : me.name.trim();
+            TextView idt = tv(L4("Booking for", "\u0411\u0440\u043e\u043d\u044c \u0434\u043b\u044f", "Prenotazione per", "\u0627\u0644\u062d\u062c\u0632 \u0628\u0627\u0633\u0645")
+                    + "  \u00b7  " + who + "  \u00b7  " + me.phone.trim(), 13, NAVY, false);
+            idt.setSingleLine(true);
+            idt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams idlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            idlp.leftMargin = dp(10);
+            idc.addView(idt, idlp);
+            if (rtl()) mirrorRow(idc);
+            b.addView(idc, lp(10));
+        }
+
         // 1. the day and the departure, straight from the trip schedule
         LinearLayout dc = (LinearLayout) card(14);
         dc.setBackground(round(Color.WHITE, 20));

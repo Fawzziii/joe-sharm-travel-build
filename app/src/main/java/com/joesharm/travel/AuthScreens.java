@@ -108,6 +108,25 @@ abstract class AuthScreens extends UiHelpers {
         boolean welcome = "welcome".equals(authMode);
         b.setGravity(welcome ? Gravity.BOTTOM : Gravity.TOP);
         b.setMinimumHeight(getResources().getDisplayMetrics().heightPixels - dp(64));
+        // A14-01: the gate the booking form opens always has a visible way back to that form.
+        final boolean gate = bkReturnAfterAuth && !welcome;
+        if (gate) {
+            LinearLayout nav = new LinearLayout(this);
+            nav.setGravity(Gravity.CENTER_VERTICAL);
+            nav.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+            nav.setPadding(rtl() ? 0 : dp(16), 0, rtl() ? dp(16) : 0, 0);
+            TextView back = tv(rtl() ? "\u2192" : "\u2190", 24, NAVY, false);
+            back.setGravity(Gravity.CENTER);
+            back.setContentDescription(T("back"));
+            back.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { backToBooking(); }
+            });
+            nav.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            nlp.topMargin = dp(8);
+            b.addView(nav, nlp);
+        }
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.VERTICAL);
         top.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -127,6 +146,16 @@ abstract class AuthScreens extends UiHelpers {
         TextView sub = tv("forgot".equals(authMode) ? L4("Reset your password", "\u0421\u0431\u0440\u043e\u0441 \u043f\u0430\u0440\u043e\u043b\u044f", "Reimposta la password", "\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631") : welcome ? L4("All kinds of trips, booked in a tap", "\u0412\u0441\u0435 \u0432\u0438\u0434\u044b \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u0432 \u043e\u0434\u043d\u043e \u043a\u0430\u0441\u0430\u043d\u0438\u0435", "Ogni tipo di gita, prenotata con un tocco", "\u0643\u0644 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0631\u062d\u0644\u0627\u062a \u0628\u0644\u0645\u0633\u0629 \u0648\u0627\u062d\u062f\u0629") : T("signup".equals(authMode) ? "auth_create" : "auth_back"), 15, MUTED, false);
         sub.setGravity(Gravity.CENTER);
         if (!"signup".equals(authMode)) top.addView(sub, lp(welcome ? 6 : 2));
+        // A14-03: a tourist who came from a booking is told what the sign-in is for.
+        if (gate) {
+            TextView ctx = tv(bookingContextLine(), 13, 0xFF4A5560, false);
+            ctx.setGravity(Gravity.CENTER);
+            ctx.setMaxLines(2);
+            top.addView(ctx, lp(8));
+        }
+        // A14-09: the block is centred in the height it is given, not pinned under the title.
+        final View topGap = new View(this);
+        if (!welcome) b.addView(topGap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
         b.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // A1-03: the boat illustration was cut by the gold band and read as a glitch, so the
         // welcome screen carries the logo and the sheet only.
@@ -151,6 +180,14 @@ abstract class AuthScreens extends UiHelpers {
             return;
         }
         b.addView(sheet, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!welcome) b.post(new Runnable() {
+            public void run() {
+                int free = b.getMinimumHeight() - top.getHeight() - sheet.getHeight() - dp(gate ? 56 : 20);
+                ViewGroup.LayoutParams gp = topGap.getLayoutParams();
+                gp.height = Math.max(0, free / 2);
+                topGap.setLayoutParams(gp);
+            }
+        });
     }
 
 
@@ -280,7 +317,13 @@ abstract class AuthScreens extends UiHelpers {
             public void fail(Exception e) {
                 busy = false;
                 setBusy(go, false, null);
-                authFailed(textOf(email), e);
+                // A connection failure keeps the retry sheet; anything else is a field state.
+                if (isNetwork(e)) { authFailed(textOf(email), e); return; }
+                android.util.Log.e("JSErr", "auth " + errorKey(e));
+                fieldError(passErr, "");
+                if (authErrLine != null) { authErrLine.setText(T(errorKey(e))); authErrLine.setVisibility(View.VISIBLE); }
+                if (passCardBox != null) passCardBox.setBackground(glass(Color.WHITE, dp(16), 0xFFB3261E));
+                if (pass != null) pass.requestFocus();
             }
         };
         if (signup) store.register(nm, textOf(email), textOf(pass), ph, d);
@@ -321,11 +364,26 @@ abstract class AuthScreens extends UiHelpers {
         if (signup) { s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
         s.addView(fieldCard(1, email), lp(signup ? 10 : 0));
         s.addView(emailErr, lp(4));
-        s.addView(fieldCard(2, pass, eye), lp(10));
+        passCardBox = fieldCard(2, pass, eye);
+        s.addView(passCardBox, lp(10));
         s.addView(passErr, lp(4));
+        // A14-08: a wrong password is a state on the field, not a dialog over the form.
+        authErrLine = tv("", 13, RED, false);
+        authErrLine.setVisibility(View.GONE);
+        s.addView(authErrLine, lp(6));
+        pass.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+            public void afterTextChanged(android.text.Editable a) {
+                if (authErrLine != null && authErrLine.getVisibility() == View.VISIBLE) {
+                    authErrLine.setVisibility(View.GONE);
+                    if (passCardBox != null) passCardBox.setBackground(glass(Color.WHITE, dp(16), 0xFFEDE6D6));
+                }
+            }
+        });
         if (signup) { s.addView(fieldCard(3, phone), lp(10)); s.addView(phoneErr, lp(4)); }
         if (!signup) {
-            TextView fg = tv(T("auth_forgot"), 13, TEAL, true);
+            TextView fg = textLink(T("auth_forgot"));
             fg.setPadding(dp(4), dp(8), dp(4), dp(2));
             fg.setGravity(rtl() ? Gravity.START : Gravity.END);
             fg.setOnClickListener(v -> { authMode = "forgot"; render(); });
@@ -337,7 +395,10 @@ abstract class AuthScreens extends UiHelpers {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { go.performClick(); return true; }
             return false;
         });
-        s.addView(go, lp(12));
+        // A14-05: the sign-in press is the same 54dp as every other primary press.
+        LinearLayout.LayoutParams goLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        goLp.topMargin = dp(12);
+        s.addView(go, goLp);
         LinearLayout orRow = new LinearLayout(this);
         orRow.setGravity(Gravity.CENTER_VERTICAL);
         View l1 = new View(this); l1.setBackgroundColor(0x22000000);
@@ -347,7 +408,8 @@ abstract class AuthScreens extends UiHelpers {
         orRow.addView(l1, new LinearLayout.LayoutParams(0, dp(1), 1f));
         orRow.addView(ot);
         orRow.addView(l2, new LinearLayout.LayoutParams(0, dp(1), 1f));
-        Button g = btn("G   " + T("auth_google"), Color.WHITE);
+        // A14-07: a typed letter G reads as a fake mark, so the press carries its words only.
+        Button g = btn(T("auth_google"), Color.WHITE);
         g.setTextColor(INK);
         g.setBackground(glass(Color.WHITE, dp(16), 0x33000000));
         g.setOnClickListener(v -> startGoogle());
@@ -355,15 +417,14 @@ abstract class AuthScreens extends UiHelpers {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         TextView a = tv(T(signup ? "auth_have" : "auth_new") + " ", 15, MUTED, false);
-        TextView c = tv(T(signup ? "auth_signin" : "auth_signup"), 15, TEAL, true);
+        TextView c = textLink(T(signup ? "auth_signin" : "auth_signup"));
         row.addView(a); row.addView(c);
         if (rtl()) mirrorRow(row);
         row.setPadding(0, dp(10), 0, dp(2));
         c.setOnClickListener(v -> { authMode = signup ? "signin" : "signup"; render(); });
         s.addView(row, lp(4));
-        TextView guest = linkText(T("auth_guest"), MUTED);
-        guest.setOnClickListener(v -> enterGuest());
-        s.addView(guest, lp(0));
+        // A14-02: no guest escape from the booking gate. Browsing as a guest starts on the welcome
+        // sheet, never here, so a half-made booking is never dropped by one press.
     }
 
 

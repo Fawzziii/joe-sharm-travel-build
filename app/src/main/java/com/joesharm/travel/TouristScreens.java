@@ -914,18 +914,15 @@ abstract class TouristScreens extends AuthScreens {
         wrap.addView(fb, new android.widget.FrameLayout.LayoutParams(dp(48), dp(48)));
         int n = activeFilterCount();
         if (n > 0) {
-            TextView badge = tv(String.valueOf(n), 12, NAVY, true);
+            // A6-07/A5-04: a full 20dp circle in the button's own corner. The 18dp badge with a
+            // negative margin was drawn outside the button and the row clipped it to a half circle,
+            // so the circle now lives entirely inside the button's box, where nothing can cut it.
+            TextView badge = tv(String.valueOf(n), 11, NAVY, true);
             badge.setGravity(Gravity.CENTER);
-            badge.setBackground(round(0xFFC8A24A, 9));
-            // Fully inside the button's bounds: a translation draws outside the parent and the next
-            // ancestor up clips it, which is what turned the circle into a half circle on the phone.
-            // A5-01: the badge sits on the button's corner (18dp, 11sp bold), clear of the icon.
-            android.widget.FrameLayout.LayoutParams bl = new android.widget.FrameLayout.LayoutParams(dp(18), dp(18), Gravity.TOP | Gravity.RIGHT);
-            bl.topMargin = dp(-6);
-            bl.rightMargin = dp(-6);
+            badge.setBackground(round(0xFFC8A24A, 10));
             wrap.setClipChildren(false);
             wrap.setClipToPadding(false);
-            wrap.addView(badge, bl);
+            wrap.addView(badge, new android.widget.FrameLayout.LayoutParams(dp(20), dp(20), Gravity.TOP | Gravity.END));
         }
         wrap.setOnClickListener(v -> filtersSheet());
         wrap.setContentDescription(T("filters"));

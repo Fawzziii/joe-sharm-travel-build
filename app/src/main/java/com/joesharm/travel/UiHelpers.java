@@ -374,6 +374,40 @@ abstract class UiHelpers extends UiWidgets {
 
 
 
+    /**
+     * A14-01: the way out of the sign-in gate. The form comes back exactly as it was left, because
+     * openBooking reads the draft that confirmBooking saved before the gate opened.
+     */
+    void backToBooking() {
+        bkReturnAfterAuth = false;
+        String back = sp == null ? "" : sp.getString("bk_trip", "");
+        Store.Trip bt = back.isEmpty() ? null : store.trip(back);
+        if (bt != null) { openBooking(bt); return; }
+        screen = "home"; tab = 0; render();
+    }
+
+
+    /** A14-03: what the gate is for, in one line built from the booking that opened it. */
+    String bookingContextLine() {
+        Store.Trip t = store.trip(curTrip);
+        String lead = L4("Sign in to confirm your booking", "\u0412\u043e\u0439\u0434\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u044c", "Accedi per confermare la prenotazione", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f \u0627\u0644\u062d\u062c\u0632");
+        StringBuilder sb = new StringBuilder(lead);
+        if (t != null) {
+            String title = t.title(li).trim();
+            if (!title.isEmpty()) sb.append("  \u00b7  ").append(title);
+        }
+        String day = bkDate == null ? "" : bkDate.trim();
+        try {
+            day = new java.text.SimpleDateFormat("d MMM", java.util.Locale.ENGLISH)
+                    .format(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(day));
+        } catch (Exception e) { }
+        if (!day.isEmpty()) sb.append("  \u00b7  ").append(day);
+        if (t != null) sb.append("  \u00b7  ").append(cardMoney(t.price));
+        return sb.toString();
+    }
+
+
+
     /** The booking went through, so there is no draft left to keep. */
     void clearBookDraft() {
         if (sp != null) sp.edit().remove("bk_trip").remove("bk_pickup").apply();

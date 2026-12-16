@@ -23,8 +23,12 @@ public class RoundedImage extends View {
     private final RectF dst = new RectF();
     private float radiusPx = 0;
     private boolean topOnly = false;
+    private boolean topAlign = false;
 
     public RoundedImage(Context c) { super(c); }
+
+    /** A5-01: crop from the top, so the artwork's own title is never cut in half. */
+    public void setTopAlign(boolean on) { topAlign = on; invalidate(); }
 
     public void setImage(int res, float radiusPx, boolean topOnly) {
         this.radiusPx = radiusPx;
@@ -48,7 +52,7 @@ public class RoundedImage extends View {
         int w = getWidth(), h = getHeight();
         float scale = Math.max((float) w / bmp.getWidth(), (float) h / bmp.getHeight());
         float dw = bmp.getWidth() * scale, dh = bmp.getHeight() * scale;
-        float dx = (w - dw) / 2f, dy = (h - dh) / 2f;
+        float dx = (w - dw) / 2f, dy = topAlign ? 0f : (h - dh) / 2f;
 
         rect.set(0, 0, w, h);
         path.reset();

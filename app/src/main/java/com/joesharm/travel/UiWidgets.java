@@ -1768,7 +1768,7 @@ abstract class UiWidgets extends UiBase {
         // row matches, and the body is measured to hold all four lines without clipping the price.
         c.setMinimumHeight(dp(230));
         int w = dp(widthDp);
-        FrameLayout ph = photo(t.photos().get(0), 110, 20, true);
+        FrameLayout ph = photoTop(t.photos().get(0), 110, 20, true);
         scrim(ph, 64, false);
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(110)));
         LinearLayout body = new LinearLayout(this);
@@ -2010,7 +2010,8 @@ abstract class UiWidgets extends UiBase {
             Runnable act2 = narrowed
                     ? new Runnable() { public void run() { clearAllFilters(); homeQuery = ""; render(); } }
                     : new Runnable() { public void run() { tab = 1; render(); } };
-            b.addView(emptyScreen(R.drawable.ic_globe, title, sub, act, act2), lp(6));
+            // A6-01: a lens with an x says "nothing matched"; the globe is the Explore tab itself.
+            b.addView(emptyScreen(R.drawable.ic_search_off, 28, 24, title, sub, act, act2), lp(6));
             return;
         }
         if (!homeQuery.trim().isEmpty()) {
@@ -2113,7 +2114,7 @@ abstract class UiWidgets extends UiBase {
         FrameLayout f = new FrameLayout(this);
         f.setClipToOutline(true);
         f.setBackground(round(NAVY, 28));
-        f.addView(photo(t.photos().get(0), 214, 28, false), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(214)));
+        f.addView(photoTop(t.photos().get(0), 214, 28, false), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(214)));
         View shade = new View(this);
         GradientDrawable sg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x000A1F33, 0x000A1F33, 0xCC0A1F33});
         shade.setBackground(sg);

@@ -205,6 +205,9 @@ abstract class UiBase extends Activity {
     boolean draftOpen = false;
     /** A guest started a booking: after signing in, reopen that booking with their choices. */
     boolean bkReturnAfterAuth = false;
+    /** A14-08: the inline sign-in error line and the field it marks, so a failed press is a state. */
+    TextView authErrLine = null;
+    LinearLayout passCardBox = null;
 
 
 
@@ -836,20 +839,34 @@ abstract class UiBase extends Activity {
 
 
     TextView tv(String s, int size, int color, boolean bold) {
-        TextView t = new TextView(this);
+        TextView t = new LBox(this);
         t.setText(nd(s));
         t.setTextSize(snapSize(size));
         t.setTextColor(color);
         t.setTypeface(bold ? fontB() : fontR());
         t.setIncludeFontPadding(false);
-        // A2-01: the line box is 1.4x the type size, computed from the font's real metrics. A
-        // multiplier cannot do this: this font's own line box is already ~1.9x, so 15sp came out at
-        // 34dp instead of 21dp and every paragraph in the app read as double spaced.
-        // A2-01: the line box is exactly 1.4x the type size. The multiplier is derived from the
-        // font's own spacing, so it does not matter how tall this font draws itself.
-        float target = 1.4f * t.getTextSize();
-        float spacing = t.getPaint().getFontSpacing();
         return t;
+    }
+
+
+    /**
+     * A TextView whose line box is exactly 1.4x its type size, which is the design system's rule:
+     * 15sp reads on a 21dp line, 13sp on 18dp. It cannot be done in tv(): this font's own line box
+     * is ~1.98x, and Paint.getFontSpacing() returns 0 while the view is still being built, so a
+     * multiplier set at construction was computed from nothing and silently dropped. The spacing is
+     * therefore applied on the first measure, when the paint reports the real font spacing, as an
+     * exact pixel add instead of a multiplier.
+     */
+    static class LBox extends TextView {
+        private boolean boxed = false;
+        LBox(Context c) { super(c); }
+        @Override protected void onMeasure(int w, int h) {
+            if (!boxed) {
+                float fs = getPaint().getFontSpacing();
+                if (fs > 0f) { setLineSpacing(1.4f * getTextSize() - fs, 1f); boxed = true; }
+            }
+            super.onMeasure(w, h);
+        }
     }
 
 
@@ -873,9 +890,6 @@ abstract class UiBase extends Activity {
     TextView tvExact(String s, float sizeSp, int color, boolean bold) {
         TextView t = tv(s, Math.round(sizeSp), color, bold);
         t.setTextSize(sizeSp);
-        float target = 1.4f * t.getTextSize();
-        float spacing = lineBox(t);
-        t.setLineSpacing(0f, spacing > 0f ? target / spacing : 1f);
         return t;
     }
 
@@ -1000,7 +1014,7 @@ abstract class UiBase extends Activity {
             return emptyState(R.drawable.ic_trips, T("loading_trips"),
                     L4("Just a moment.", "\u041e\u0434\u043d\u0443 \u0441\u0435\u043a\u0443\u043d\u0434\u0443.", "Un momento.", "\u0644\u062d\u0637\u0629."), null, null);
         }
-        return emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_globe,
+        return emptyState(homeQuery.trim().isEmpty() ? R.drawable.ic_trips : R.drawable.ic_search_off,
                 T(homeQuery.trim().isEmpty() ? "no_trips" : "no_match"),
                 L4("Try another category or search.", "\u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044e \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u0438\u043b\u0438 \u043f\u043e\u0438\u0441\u043a.", "Prova un\u0027altra categoria o cerca.", "\u062c\u0631\u0651\u0628 \u062a\u0635\u0646\u064a\u0641 \u062a\u0627\u0646\u064a \u0623\u0648 \u0628\u062d\u062b \u062a\u0627\u0646\u064a."), null, null);
     }
@@ -1008,6 +1022,16 @@ abstract class UiBase extends Activity {
 
     /** The one empty state: a 96dp disc, a 40dp gold icon, a 20sp title, one line and an action. */
     View emptyState(int iconRes, String title, String sub, String action, final Runnable run) {
+        return emptyState(iconRes, 40, 24, title, sub, action, run);
+    }
+
+
+    /**
+     * The same block with the icon size and the gap above the action chosen by the caller.
+     * A6-01/A6-04: the empty state's icon is 28dp inside the 96dp disc, and the action sits 24dp
+     * under the help line.
+     */
+    View emptyState(int iconRes, int iconDp, int gapDp, String title, String sub, String action, final Runnable run) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -1015,13 +1039,15 @@ abstract class UiBase extends Activity {
         LinearLayout circle = new LinearLayout(this);
         circle.setGravity(Gravity.CENTER);
         circle.setBackground(round(0xFFF3EEE1, 48));
-        circle.addView(vicon(iconRes, 0xFF8A6A1F, 40), new LinearLayout.LayoutParams(dp(40), dp(40)));
+        circle.addView(vicon(iconRes, 0xFF8A6A1F, iconDp), new LinearLayout.LayoutParams(dp(iconDp), dp(iconDp)));
         c.addView(circle, new LinearLayout.LayoutParams(dp(96), dp(96)));
         TextView t = tv(title, 20, NAVY, true);
         t.setGravity(Gravity.CENTER);
         c.addView(t, lp(24));
         TextView d = tv(sub, 15, 0xFF4A5560, false);
         d.setGravity(Gravity.CENTER);
+        // A6-03: a 300dp measure keeps the two lines balanced instead of leaving one word alone.
+        d.setMaxWidth(dp(300));
         c.addView(d, lp(8));
         if (action != null && run != null) {
             TextView b = tv(action, 15, NAVY, true);
@@ -1035,7 +1061,9 @@ abstract class UiBase extends Activity {
             b.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { run.run(); }
             });
-            c.addView(b, new LinearLayout.LayoutParams(-2, dp(48)));
+            LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(-2, dp(48));
+            bl.topMargin = dp(gapDp);
+            c.addView(b, bl);
         }
         return c;
     }
@@ -1043,11 +1071,20 @@ abstract class UiBase extends Activity {
 
     /** The same block, centred in the space it is given: used where the screen has nothing else. */
     View emptyScreen(int iconRes, String title, String sub, String action, final Runnable run) {
+        return emptyScreen(iconRes, 40, 24, title, sub, action, run);
+    }
+
+
+    /**
+     * A6-06: the block is centred in the space between the filter row and the tab bar, not 39dp
+     * below it, so the free height is measured from the bar and the nav bar rather than guessed.
+     */
+    View emptyScreen(int iconRes, int iconDp, int gapDp, String title, String sub, String action, final Runnable run) {
         LinearLayout wrap = new LinearLayout(this);
         wrap.setOrientation(LinearLayout.VERTICAL);
         wrap.setGravity(Gravity.CENTER);
-        wrap.setMinimumHeight(Math.max(dp(240), getResources().getDisplayMetrics().heightPixels - dp(340)));
-        wrap.addView(emptyState(iconRes, title, sub, action, run), new LinearLayout.LayoutParams(-1, -2));
+        wrap.setMinimumHeight(Math.max(dp(240), getResources().getDisplayMetrics().heightPixels - dp(250)));
+        wrap.addView(emptyState(iconRes, iconDp, gapDp, title, sub, action, run), new LinearLayout.LayoutParams(-1, -2));
         return wrap;
     }
 
@@ -1081,6 +1118,18 @@ abstract class UiBase extends Activity {
         iv.setImage(res, dp(radiusDp), topOnly);
         f.addView(iv, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(hDp)));
+        return f;
+    }
+
+
+
+    /** A5-01: the same photo cropped from the top instead of the middle. */
+    FrameLayout photoTop(String source, int height, float radius, boolean topOnly) {
+        FrameLayout f = new FrameLayout(this);
+        RoundedImage im = new RoundedImage(this);
+        im.setSource(source, dp(radius), topOnly);
+        im.setTopAlign(true);
+        f.addView(im, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(height)));
         return f;
     }
 
@@ -1166,7 +1215,7 @@ abstract class UiBase extends Activity {
             if (b.getTag() == null || !(b.getTag() instanceof Object[])) b.setTag(new Object[]{b.getText(), null});
             b.setText(busyLabel);
             b.setEnabled(false);
-            b.setAlpha(0.72f);
+            b.setAlpha(0.5f);
             android.graphics.drawable.RotateDrawable rd = new android.graphics.drawable.RotateDrawable();
             rd.setDrawable(new Ring(dp(16), 0xFFFFFFFF));
             rd.setLevel(0);
@@ -1429,7 +1478,8 @@ abstract class UiBase extends Activity {
     LinearLayout fieldCard(int kind, EditText e, View trailing) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setBackground(glass(Color.WHITE, dp(20), 0xFFEDE6D6));
+        // A14-04: one radius for every field, here and on the booking form.
+        c.setBackground(glass(Color.WHITE, dp(16), 0xFFEDE6D6));
         c.setElevation(dp(2));
         c.setPadding(dp(12), dp(4), dp(12), dp(4));
         c.addView(fieldRow(kind, e, trailing));
@@ -1456,6 +1506,15 @@ abstract class UiBase extends Activity {
         return e;
     }
 
+
+
+    /** A14-06: every text link in the app is one thing: 15sp, bold, gold, underlined. */
+    TextView textLink(String s) {
+        TextView t = tv(s, 15, 0xFF8A6A1F, true);
+        t.setPaintFlags(t.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+        t.setPadding(dp(8), dp(10), dp(8), dp(10));
+        return t;
+    }
 
 
     TextView linkText(String s, int color) {
@@ -1608,6 +1667,7 @@ abstract class UiBase extends Activity {
 
     /** Sends a guest back to the sign-in sheet. */
     void promptSignIn() { store.logout(); authMode = "signin"; screen = "login"; render(); }
+
 
 
     View guestLine() {
