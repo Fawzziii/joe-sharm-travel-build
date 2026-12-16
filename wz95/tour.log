@@ -1,0 +1,81 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == M0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml M0-home
+shot M0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+##### Manifest #####
+ == M1-home-scrolled
+ ON SCREEN: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml M1-home-scrolled
+shot M1-home-scrolled
+ TXT: Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+ 'Manifest' at [533 1428]
+ == M2-manifest
+ ON SCREEN: ← | Manifest | Wed, 16 Dec · 12:00 AM | Super Safari | 0 of 1 checked in | Abdeelatif Fawzi | 1 person | Not checked in | Thu, 17 Dec · 12:00 AM | Tiran Island boat trip | 0 of 5 checked in | TEST - Design Review | Test DesignReview | Home | Manage | Bookings | Profile
+saved xml M2-manifest
+shot M2-manifest
+ TXT: ← | Manifest | Wed, 16 Dec · 12:00 AM | Super Safari | 0 of 1 checked in | Abdeelatif Fawzi | 1 person | Not checked in | Thu, 17 Dec · 12:00 AM | Tiran Island boat trip | 0 of 5 checked in | TEST - Design Review | Test DesignReview | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+ == M3-manifest-2
+ ON SCREEN: ← | Manifest | Wed, 16 Dec · 12:00 AM | Super Safari | 0 of 1 checked in | Abdeelatif Fawzi | 1 person | Not checked in | Thu, 17 Dec · 12:00 AM | Tiran Island boat trip | 0 of 5 checked in | TEST - Design Review | Test DesignReview | Home | Manage | Bookings | Profile
+saved xml M3-manifest-2
+shot M3-manifest-2
+ TXT: ← | Manifest | Wed, 16 Dec · 12:00 AM | Super Safari | 0 of 1 checked in | Abdeelatif Fawzi | 1 person | Not checked in | Thu, 17 Dec · 12:00 AM | Tiran Island boat trip | 0 of 5 checked in | TEST - Design Review | Test DesignReview | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+##### Scan log #####
+ 'Scan log' at [533 1556]
+ == M4-scanlog
+ ON SCREEN: ← | Scan log | Guests going today | This week | All | Wed, 16 Dec · 12:00 AM | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | 3:31 PM  ·  by zezofawzi1+zzadmin@gmail.com | Reset | 3:00 PM  ·  by zezofawzi1+zzadmin@gmail.com | 2:12 PM  ·  by zezofawzi1+zzadmin@gmail.com | Home | Manage | Bookings | Profile
+saved xml M4-scanlog
+shot M4-scanlog
+ TXT: ← | Scan log | Guests going today | This week | All | Wed, 16 Dec · 12:00 AM | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | 3:31 PM  ·  by zezofawzi1+zzadmin@gmail.com | Reset | 3:00 PM  ·  by zezofawzi1+zzadmin@gmail.com | 2:12 PM  ·  by zezofawzi1+zzadmin@gmail.com | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+##### Roles #####
+ 'Roles' at [533 1630]
+ == M5-roles
+ ON SCREEN: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+saved xml M5-roles
+shot M5-roles
+ TXT: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+ PROGRESS: 0
+no crash
+--- manifest/logs done ---
+total 8840
+-rw-r--r-- 1 runner runner  189045 Dec 16 15:49 M0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:49 M0-home.xml
+-rw-r--r-- 1 runner runner  408556 Dec 16 15:49 M1-home-scrolled.png
+-rw-r--r-- 1 runner runner   22298 Dec 16 15:49 M1-home-scrolled.xml
+-rw-r--r-- 1 runner runner  191282 Dec 16 15:49 M2-manifest.png
+-rw-r--r-- 1 runner runner   22412 Dec 16 15:49 M2-manifest.xml
+-rw-r--r-- 1 runner runner  191375 Dec 16 15:50 M3-manifest-2.png
+-rw-r--r-- 1 runner runner   22412 Dec 16 15:50 M3-manifest-2.xml
+-rw-r--r-- 1 runner runner  180636 Dec 16 15:50 M4-scanlog.png
+-rw-r--r-- 1 runner runner   17123 Dec 16 15:50 M4-scanlog.xml
+-rw-r--r-- 1 runner runner  231213 Dec 16 15:50 M5-roles.png
+-rw-r--r-- 1 runner runner   26437 Dec 16 15:50 M5-roles.xml
+-rw-r--r-- 1 runner runner 7499059 Dec 16 15:50 lc.txt
