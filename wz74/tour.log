@@ -1,0 +1,62 @@
+Performing Streamed Install
+Success
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+##### STAGE 0: version check #####
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.48
+ VERSIONCODE OK 50
+ SCREEN H=2400
+ NAVCUT=2140
+##### A: guest -> trip -> gate -> sign up -> phone field #####
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ tap text 'Tiran Island boat trip' at [249 1740]
+ tap text 'book now' at [841 2218]
+ tap field 'hotel name or address' at [540 1992]
+ typed 'hotel name or address' OK
+ tapx 'sign in to confirm' at [801 2221]
+ == PH-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml PH-gate
+shot PH-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign up' at [641 1915]
+ == PH-signup
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20  | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+saved xml PH-signup
+shot PH-signup
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20  | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+ FIELDS: 4
+tap field 3 at [592 1487]
+ == PH-phone-typed
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20 101 234 5678 | Sign Up
+saved xml PH-phone-typed
+shot PH-phone-typed
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20 101 234 5678 | Sign Up
+ PHONE_NODES: ['+20 101 234 5678']
+ PHONE_HINTS: []
+no crash
+--- phone done ---
+##### B: copy label #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+tap 'Bookings' at [671 2267]
+ card at [540 789]
+ == CP-A17
+ ON SCREEN: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+saved xml CP-A17
+shot CP-A17
+ ON SCREEN: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ copy node at [665 1227]
