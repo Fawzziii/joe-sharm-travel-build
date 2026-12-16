@@ -1,0 +1,338 @@
+Performing Streamed Install
+Success
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+    versionCode=63 minSdk=24 targetSdk=36
+    versionName=1.61
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.61
+ VERSIONCODE OK 63
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof shot (EN profile, About card) #####
+shot 160-admin-en-profile-version
+saved xml 160-admin-en-profile-version
+ md5-ok 160-admin-en-profile-version
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ NODES: Profile@[540,263] | J@[157,520] | Joe Sharm Admin@[632,445] | zezofawzi1+zzadmin@​gmail.com@[632,525] | Admin@[339,605] | Language@[540,788] | EN@[186,909] | RU@[422,909] | IT@[658,909] | AR@[894,909] | Statistics@[540,1124] | Total bookings@[201,1234] | 14@[657,1234] | Active bookings@[210,1322] | 7@[666,1322] | Boarded@[152,1410] | 1@[608,1410] | Cancelled@[161,1498] | 6@[617,1498] | Expected revenue@[225,1586] | 451 USD@[681,1586] | Collected cash@[198,1674] | 121 USD@[654,1674] | Trips@[123,1762] | 8@[579,1762] | Every account that signed in, with i@[540,1943] | Users@[584,2096] | ›@[988,2089] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 160-admin-en-profile-version-2
+saved xml 160-admin-en-profile-version-2
+ md5-ok 160-admin-en-profile-version-2
+ ON SCREEN: Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Home | Manage | Bookings | Profile
+ TXT: Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Home | Manage | Bookings | Profile
+shot 160-admin-en-profile-version-3
+saved xml 160-admin-en-profile-version-3
+ md5-ok 160-admin-en-profile-version-3
+ ON SCREEN: Who changed what, newest first. Only an admin sees it. | Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | Home | Manage | Bookings | Profile
+ TXT: Who changed what, newest first. Only an admin sees it. | Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | Home | Manage | Bookings | Profile
+shot 160-admin-en-profile-version-4
+saved xml 160-admin-en-profile-version-4
+ md5-ok 160-admin-en-profile-version-4
+ ON SCREEN: One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Home | Manage | Bookings | Profile
+ TXT: One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Home | Manage | Bookings | Profile
+##### switch to AR #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ !! DUP L0-profile-ar identical to 160-admin-en-profile-version-4.png
+ ON SCREEN: One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Home | Manage | Bookings | Profile
+ TAP 'AR' at [540 274]
+##### AR tools screens #####
+shot 160-admin-ar-home
+saved xml 160-admin-ar-home
+ md5-ok 160-admin-ar-home
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+shot 160-admin-ar-home-scrolled
+saved xml 160-admin-ar-home-scrolled
+ md5-ok 160-admin-ar-home-scrolled
+ ON SCREEN: Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+ TAP 'كشف الركاب' at []
+ RETRY 160-admin-ar-manifest
+ TAP 'كشف الركاب' at []
+ WRONG SCREEN 160-admin-ar-manifest (wanted كشف الركاب)
+shot 160-admin-ar-manifest-WRONG
+saved xml 160-admin-ar-manifest-WRONG
+ md5-ok 160-admin-ar-manifest-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'سجل المسح' at []
+ RETRY 160-admin-ar-scanlog
+ TAP 'سجل المسح' at []
+ WRONG SCREEN 160-admin-ar-scanlog (wanted سجل المسح)
+shot 160-admin-ar-scanlog-WRONG
+saved xml 160-admin-ar-scanlog-WRONG
+ md5-ok 160-admin-ar-scanlog-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'الأدوار' at []
+ RETRY 160-admin-ar-roles
+ TAP 'الأدوار' at []
+ WRONG SCREEN 160-admin-ar-roles (wanted الأدوار)
+shot 160-admin-ar-roles-WRONG
+saved xml 160-admin-ar-roles-WRONG
+ md5-ok 160-admin-ar-roles-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'إدارة الأسعار' at []
+ RETRY 160-admin-ar-prices
+ TAP 'إدارة الأسعار' at []
+ WRONG SCREEN 160-admin-ar-prices (wanted الأسعار)
+shot 160-admin-ar-prices-WRONG
+saved xml 160-admin-ar-prices-WRONG
+ md5-ok 160-admin-ar-prices-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'امسح التذكرة' at []
+ RETRY 160-admin-ar-scan-result
+ TAP 'امسح التذكرة' at []
+ WRONG SCREEN 160-admin-ar-scan-result (wanted امسح التذكرة)
+shot 160-admin-ar-scan-result-WRONG
+saved xml 160-admin-ar-scan-result-WRONG
+ md5-ok 160-admin-ar-scan-result-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'الإعدادات' at []
+ WRONG SCREEN business-details
+shot 160-admin-ar-business-details-WRONG
+saved xml 160-admin-ar-business-details-WRONG
+ md5-ok 160-admin-ar-business-details-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ WRONG SCREEN profile
+shot 160-admin-ar-profile-WRONG
+saved xml 160-admin-ar-profile-WRONG
+ md5-ok 160-admin-ar-profile-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+##### AR add booking 3 steps #####
+ TAP 'إضافة حجز' at []
+##### AR booking detail (HE9MYX) + move #####
+ MISS edit #1
+ CODE 'HE9MYX' at []
+ could not open HE9MYX
+ WRONG SCREEN 160-admin-ar-booking-detail (wanted Abdeelatif Fawzi)
+shot 160-admin-ar-booking-detail-WRONG
+saved xml 160-admin-ar-booking-detail-WRONG
+ md5-ok 160-admin-ar-booking-detail-WRONG
+ ON SCREEN: Manage trips | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Visible | ⋯ | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | Super Safari | Sat, 19 Dec · 2:30 PM | Home | Manage | Bookings | Profile
+shot 160-admin-ar-booking-detail-2
+saved xml 160-admin-ar-booking-detail-2
+ md5-ok 160-admin-ar-booking-detail-2
+ ON SCREEN: 20 of 20 left | Visible | ⋯ | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | Super Safari | Sat, 19 Dec · 2:30 PM | 19 of 20 left | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM | Evening cruise | Sun, 20 Dec · 5:30 PM | Home | Manage | Bookings | Profile
+ TAP 'تحويل لتاريخ تاني' at []
+ MISS move
+##### AR cancelled detail (NSTNM3) #####
+ MISS edit #1
+ CODE 'NSTNM3' at []
+ could not open NSTNM3
+ WRONG SCREEN 160-admin-ar-booking-detail-cancelled (wanted ملغي)
+shot 160-admin-ar-booking-detail-cancelled-WRONG
+saved xml 160-admin-ar-booking-detail-cancelled-WRONG
+ md5-ok 160-admin-ar-booking-detail-cancelled-WRONG
+ ON SCREEN: Manage trips | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Visible | ⋯ | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | Super Safari | Sat, 19 Dec · 2:30 PM | Home | Manage | Bookings | Profile
+##### EN switch #####
+shot L0-profile-en
+saved xml L0-profile-en
+ md5-ok L0-profile-en
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departure tomorrow still has seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 330 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+ TAP 'EN' at []
+MISS text among: EN
+##### EN tools screens #####
+shot 160-admin-en-home
+saved xml 160-admin-en-home
+ !! DUP 160-admin-en-home identical to L0-profile-en.png
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 departure tomorrow still has seats | › | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | Money | Still to collect | 330 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash | Admin tools | Add booking | Manifest | Scan log | Home | Manage | Bookings | Profile
+shot 160-admin-en-home-scrolled
+saved xml 160-admin-en-home-scrolled
+ md5-ok 160-admin-en-home-scrolled
+ ON SCREEN: Super Safari | 14:30  ·  1 person | Money | Still to collect | 330 USD | Bookings still to collect | 6 bookings | Manage prices | › | Scan ticket | Confirm cash | Admin tools | Add booking | Manifest | Scan log | Roles | Settings | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ TAP 'Manifest' at []
+ RETRY 160-admin-en-manifest
+ TAP 'Manifest' at []
+ WRONG SCREEN 160-admin-en-manifest (wanted Manifest)
+shot 160-admin-en-manifest-WRONG
+saved xml 160-admin-en-manifest-WRONG
+ md5-ok 160-admin-en-manifest-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TAP 'Scan log' at []
+ RETRY 160-admin-en-scanlog
+ TAP 'Scan log' at []
+ WRONG SCREEN 160-admin-en-scanlog (wanted Scan log)
+shot 160-admin-en-scanlog-WRONG
+saved xml 160-admin-en-scanlog-WRONG
+ md5-ok 160-admin-en-scanlog-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TAP 'Roles' at []
+ RETRY 160-admin-en-roles
+ TAP 'Roles' at []
+ WRONG SCREEN 160-admin-en-roles (wanted Roles)
+shot 160-admin-en-roles-WRONG
+saved xml 160-admin-en-roles-WRONG
+ md5-ok 160-admin-en-roles-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TAP 'Manage prices' at []
+ RETRY 160-admin-en-prices
+ TAP 'Manage prices' at []
+ WRONG SCREEN 160-admin-en-prices (wanted rices)
+shot 160-admin-en-prices-WRONG
+saved xml 160-admin-en-prices-WRONG
+ md5-ok 160-admin-en-prices-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TAP 'Scan ticket' at []
+ RETRY 160-admin-en-scan-result
+ TAP 'Scan ticket' at []
+ WRONG SCREEN 160-admin-en-scan-result (wanted Scan ticket)
+shot 160-admin-en-scan-result-WRONG
+saved xml 160-admin-en-scan-result-WRONG
+ md5-ok 160-admin-en-scan-result-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TAP 'Settings' at []
+ WRONG SCREEN business-details
+shot 160-admin-en-business-details-WRONG
+saved xml 160-admin-en-business-details-WRONG
+ md5-ok 160-admin-en-business-details-WRONG
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ WRONG SCREEN profile
+shot 160-admin-en-profile-WRONG
+saved xml 160-admin-en-profile-WRONG
+ md5-ok 160-admin-en-profile-WRONG
+ ON SCREEN: Sign in to personalize your Google app | To see search results and updates on topics that interest you, sign in | NO THANKS | SIGN IN
+##### EN add booking 3 steps #####
+ TAP 'Add booking' at []
+##### EN booking detail (HE9MYX) + move #####
+ edit #1 at [540 424]
+ CODE 'HE9MYX' at [540 1095]
+shot 160-admin-en-booking-detail
+saved xml 160-admin-en-booking-detail
+ md5-ok 160-admin-en-booking-detail
+ ON SCREEN: Super Safari | HE9MYX | Booked | Paid | Trip | Date and time | Wed, 16 Dec · 2:30 PM | Number of seats | 1 | Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | + 66 USD | Fawzi Abdallatif  ·  16 Dec · 9:58 PM
+shot 160-admin-en-booking-detail-2
+saved xml 160-admin-en-booking-detail-2
+ md5-ok 160-admin-en-booking-detail-2
+ ON SCREEN: Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Paid | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | + 66 USD | Fawzi Abdallatif  ·  16 Dec · 9:58 PM | Last change: collected 66 USD  ·  Fawzi Abdallatif  ·  9:58 PM | Move to another date | Edit pickup point | Cancel booking | Close
+ TAP 'Move to another date' at [540 1877]
+shot 160-admin-en-move
+saved xml 160-admin-en-move
+ md5-ok 160-admin-en-move
+ ON SCREEN: Move this booking | × | Super Safari  ·  Wed, 16 Dec · 2:30 PM | Sat, 19 Dec · 2:30 PM | 20 left | Wed, 23 Dec · 2:30 PM | Sat, 26 Dec · 2:30 PM | Wed, 30 Dec · 2:30 PM | Sat, 2 Jan · 2:30 PM 2027 | Wed, 6 Jan · 2:30 PM 2027 | Sat, 9 Jan · 2:30 PM 2027 | Wed, 13 Jan · 2:30 PM 2027 | Sat, 16 Jan · 2:30 PM 2027 | Wed, 20 Jan · 2:30 PM 2027 | Sat, 23 Jan · 2:30 PM 2027 | Wed, 27 Jan · 2:30 PM 2027 | Sat, 30 Jan · 2:30 PM 2027
+Wed Dec 16 22:04:13 UTC 2026
+##### EN cancelled detail (NSTNM3) #####
+ edit #1 at [540 424]
+ CODE 'NSTNM3' at [540 1095]
+shot 160-admin-en-booking-detail-cancelled
+saved xml 160-admin-en-booking-detail-cancelled
+ md5-ok 160-admin-en-booking-detail-cancelled
+ ON SCREEN: Tiran Island boat trip | NSTNM3 | Cancelled | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled by | WhatsApp the customer | Payment | Paid | Booking total | 55 USD | Paid so far
+##### EN cancel sheet on B3YWD6 then cancel it #####
+ edit #1 at [540 424]
+ CODE 'B3YWD6' at [540 1095]
+shot 160-admin-en-b3ywd6-detail
+saved xml 160-admin-en-b3ywd6-detail
+ md5-ok 160-admin-en-b3ywd6-detail
+ ON SCREEN: Tiran Island boat trip | B3YWD6 | Booked | Cash on the day | Trip | Date and time | Sat, 26 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Rules Check | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 8:32 PM | WhatsApp the customer | Payment | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ TAP 'Cancel booking' at []
+ MISS cancel button
+MISS text among: Yes, cancel Yes cancel
+ TAP 'Other' at []
+ CHIP at [540 1724]
+shot 160-admin-en-cancel-sheet-2
+saved xml 160-admin-en-cancel-sheet-2
+ md5-ok 160-admin-en-cancel-sheet-2
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ bottom CTA at [540 1967]
+shot 160-admin-en-b3ywd6-cancelled
+saved xml 160-admin-en-b3ywd6-cancelled
+ md5-ok 160-admin-en-b3ywd6-cancelled
+ ON SCREEN: Sign in - Google Accounts | Google | Sign in | Use your Google Account. The account will be added to this device and available to other Google apps. | 
+ | Learn more about using your account | Forgot email? | Next | Create account
+ edit #1 at [540 424]
+ CODE 'B3YWD6' at [540 1095]
+ WRONG SCREEN 160-admin-en-b3ywd6-verified (wanted Cancelled)
+shot 160-admin-en-b3ywd6-verified-WRONG
+saved xml 160-admin-en-b3ywd6-verified-WRONG
+ md5-ok 160-admin-en-b3ywd6-verified-WRONG
+ ON SCREEN: Tiran Island boat trip | B3YWD6 | Booked | Cash on the day | Trip | Date and time | Sat, 26 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Rules Check | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 8:32 PM | WhatsApp the customer | Payment | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+no crash
+--- 1.59 admin screens AR + detail done ---
+total 26044
+-rw-r--r-- 1 runner runner   524883 Dec 16 21:55 160-admin-ar-booking-detail-2.png
+-rw-r--r-- 1 runner runner    26443 Dec 16 21:55 160-admin-ar-booking-detail-2.xml
+-rw-r--r-- 1 runner runner   454979 Dec 16 21:54 160-admin-ar-booking-detail-WRONG.png
+-rw-r--r-- 1 runner runner    23756 Dec 16 21:54 160-admin-ar-booking-detail-WRONG.xml
+-rw-r--r-- 1 runner runner   454495 Dec 16 21:55 160-admin-ar-booking-detail-cancelled-WRONG.png
+-rw-r--r-- 1 runner runner    23756 Dec 16 21:55 160-admin-ar-booking-detail-cancelled-WRONG.xml
+-rw-r--r-- 1 runner runner   688792 Dec 16 21:53 160-admin-ar-business-details-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:53 160-admin-ar-business-details-WRONG.xml
+-rw-r--r-- 1 runner runner   187223 Dec 16 21:48 160-admin-ar-home-scrolled.png
+-rw-r--r-- 1 runner runner    23389 Dec 16 21:48 160-admin-ar-home-scrolled.xml
+-rw-r--r-- 1 runner runner   170308 Dec 16 21:48 160-admin-ar-home.png
+-rw-r--r-- 1 runner runner    22650 Dec 16 21:48 160-admin-ar-home.xml
+-rw-r--r-- 1 runner runner   688345 Dec 16 21:49 160-admin-ar-manifest-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:49 160-admin-ar-manifest-WRONG.xml
+-rw-r--r-- 1 runner runner   688013 Dec 16 21:51 160-admin-ar-prices-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:52 160-admin-ar-prices-WRONG.xml
+-rw-r--r-- 1 runner runner   688724 Dec 16 21:53 160-admin-ar-profile-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:53 160-admin-ar-profile-WRONG.xml
+-rw-r--r-- 1 runner runner   688110 Dec 16 21:51 160-admin-ar-roles-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:51 160-admin-ar-roles-WRONG.xml
+-rw-r--r-- 1 runner runner   688535 Dec 16 21:52 160-admin-ar-scan-result-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:52 160-admin-ar-scan-result-WRONG.xml
+-rw-r--r-- 1 runner runner   688642 Dec 16 21:50 160-admin-ar-scanlog-WRONG.png
+-rw-r--r-- 1 runner runner    35571 Dec 16 21:50 160-admin-ar-scanlog-WRONG.xml
+-rw-r--r-- 1 runner runner    93687 Dec 16 22:07 160-admin-en-b3ywd6-cancelled.png
+-rw-r--r-- 1 runner runner    13774 Dec 16 22:07 160-admin-en-b3ywd6-cancelled.xml
+-rw-r--r-- 1 runner runner   153626 Dec 16 22:06 160-admin-en-b3ywd6-detail.png
+-rw-r--r-- 1 runner runner    17921 Dec 16 22:06 160-admin-en-b3ywd6-detail.xml
+-rw-r--r-- 1 runner runner   153759 Dec 16 22:08 160-admin-en-b3ywd6-verified-WRONG.png
+-rw-r--r-- 1 runner runner    17921 Dec 16 22:08 160-admin-en-b3ywd6-verified-WRONG.xml
+-rw-r--r-- 1 runner runner   153942 Dec 16 22:03 160-admin-en-booking-detail-2.png
+-rw-r--r-- 1 runner runner    15629 Dec 16 22:03 160-admin-en-booking-detail-2.xml
+-rw-r--r-- 1 runner runner   150403 Dec 16 22:05 160-admin-en-booking-detail-cancelled.png
+-rw-r--r-- 1 runner runner    17588 Dec 16 22:05 160-admin-en-booking-detail-cancelled.xml
+-rw-r--r-- 1 runner runner   132509 Dec 16 22:03 160-admin-en-booking-detail.png
+-rw-r--r-- 1 runner runner    18578 Dec 16 22:03 160-admin-en-booking-detail.xml
+-rw-r--r-- 1 runner runner    78541 Dec 16 22:01 160-admin-en-business-details-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 22:01 160-admin-en-business-details-WRONG.xml
+-rw-r--r-- 1 runner runner   128211 Dec 16 22:06 160-admin-en-cancel-sheet-2.png
+-rw-r--r-- 1 runner runner     7194 Dec 16 22:06 160-admin-en-cancel-sheet-2.xml
+-rw-r--r-- 1 runner runner   648683 Dec 16 21:56 160-admin-en-home-scrolled.png
+-rw-r--r-- 1 runner runner    21601 Dec 16 21:57 160-admin-en-home-scrolled.xml
+-rw-r--r-- 1 runner runner   178370 Dec 16 21:56 160-admin-en-home.png
+-rw-r--r-- 1 runner runner    24008 Dec 16 21:56 160-admin-en-home.xml
+-rw-r--r-- 1 runner runner    79570 Dec 16 21:57 160-admin-en-manifest-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 21:57 160-admin-en-manifest-WRONG.xml
+-rw-r--r-- 1 runner runner   216565 Dec 16 22:04 160-admin-en-move.png
+-rw-r--r-- 1 runner runner    25605 Dec 16 22:04 160-admin-en-move.xml
+-rw-r--r-- 1 runner runner    78484 Dec 16 22:00 160-admin-en-prices-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 22:00 160-admin-en-prices-WRONG.xml
+-rw-r--r-- 1 runner runner    82916 Dec 16 22:02 160-admin-en-profile-WRONG.png
+-rw-r--r-- 1 runner runner     7205 Dec 16 22:02 160-admin-en-profile-WRONG.xml
+-rw-r--r-- 1 runner runner   192594 Dec 16 21:46 160-admin-en-profile-version-2.png
+-rw-r--r-- 1 runner runner    22454 Dec 16 21:46 160-admin-en-profile-version-2.xml
+-rw-r--r-- 1 runner runner   178595 Dec 16 21:47 160-admin-en-profile-version-3.png
+-rw-r--r-- 1 runner runner    16084 Dec 16 21:47 160-admin-en-profile-version-3.xml
+-rw-r--r-- 1 runner runner   181864 Dec 16 21:47 160-admin-en-profile-version-4.png
+-rw-r--r-- 1 runner runner    16042 Dec 16 21:47 160-admin-en-profile-version-4.xml
+-rw-r--r-- 1 runner runner   170300 Dec 16 21:46 160-admin-en-profile-version.png
+-rw-r--r-- 1 runner runner    22650 Dec 16 21:46 160-admin-en-profile-version.xml
+-rw-r--r-- 1 runner runner    79273 Dec 16 21:59 160-admin-en-roles-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 21:59 160-admin-en-roles-WRONG.xml
+-rw-r--r-- 1 runner runner    78474 Dec 16 22:01 160-admin-en-scan-result-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 22:01 160-admin-en-scan-result-WRONG.xml
+-rw-r--r-- 1 runner runner    80096 Dec 16 21:58 160-admin-en-scanlog-WRONG.png
+-rw-r--r-- 1 runner runner    23525 Dec 16 21:58 160-admin-en-scanlog-WRONG.xml
+-rw-r--r-- 1 runner runner   181864 Dec 16 21:47 L0-profile-ar.png
+-rw-r--r-- 1 runner runner    16042 Dec 16 21:47 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner   178370 Dec 16 21:56 L0-profile-en.png
+-rw-r--r-- 1 runner runner    24008 Dec 16 21:56 L0-profile-en.xml
+-rw-r--r-- 1 runner runner 15461058 Dec 16 22:08 lc.txt
