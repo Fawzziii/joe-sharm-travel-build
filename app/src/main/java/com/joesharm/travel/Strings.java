@@ -79,6 +79,7 @@ public class Strings {
   P("afternoon", "Afternoon", "День", "Pomeriggio", "بعد الضغط");
   P("evening", "Evening", "Вечер", "Sera", "مساء");
   P("show_trips", "Show %d trips", "Показать %d", "Mostra %d", "اعرض %d رحلة");
+  P("left_n", "%d left", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c %d", "%d rimasti", "\u0641\u0627\u0636\u0644 %d");
   P("seats_left_n", "%d seats left", "Осталось %d мест", "%d posti rimasti", "فاضل %d مقعد");
   P("copied", "Copied", "Скопировано", "Copiato", "اتنسخ");
   P("copy_code", "Copy", "Копировать", "Copia", "انسخ");

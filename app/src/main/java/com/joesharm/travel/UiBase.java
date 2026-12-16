@@ -574,6 +574,10 @@ abstract class UiBase extends Activity {
     String seatCount(int seats) { return LocalizedLabels.seatCount(seats, seatsWord(seats), rtl()); }
 
 
+    /** The head count for a booking: 1 person, 2 people - never the word seat. */
+    String peopleCount(int n) { return LocalizedLabels.seatCount(n, peopleWord(n), rtl()); }
+
+
 
     /** X-06: the Arabic noun follows its own rule - 1 seat, 2 seats, 3-10 seats, 11+ seat. */
     String seatsWord(int n) {
@@ -600,7 +604,8 @@ abstract class UiBase extends Activity {
         }
         if (li == 1 && n % 10 == 1 && n % 100 != 11) return "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c " + n + " \u043c\u0435\u0441\u0442\u043e";
         if (li == 2 && n == 1) return "1 posto rimasto";
-        return String.format(java.util.Locale.US, T("seats_left_n"), n);
+        // One wording everywhere: the narrow card and the wide row both say "20 left".
+        return String.format(java.util.Locale.US, T("left_n"), n);
     }
 
 
@@ -935,6 +940,27 @@ abstract class UiBase extends Activity {
         return b;
     }
 
+
+
+    /** DS-16: the quiet press - white, 1dp #EDE6D6 edge, navy bold words. No navy frame, ever. */
+    Button btnQuiet(String label) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextSize(15);
+        b.setTypeface(fontB());
+        b.setTextColor(NAVY);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.WHITE);
+        g.setCornerRadius(dp(18));
+        g.setStroke(dp(1), 0xFFEDE6D6);
+        b.setBackground(g);
+        b.setElevation(0);
+        b.setStateListAnimator(null);
+        b.setMinHeight(dp(54));
+        b.setPadding(dp(18), dp(12), dp(18), dp(12));
+        return b;
+    }
 
 
     Button btn(String label, int bg) {

@@ -379,6 +379,11 @@ public class MainActivity extends BookingScreens {
             cbar.setMinimumHeight(dp(80) + navInset);
             cbar.setPadding(dp(16), dp(13), dp(16), dp(13) + navInset);
             Button view = btn(T("view_booking"), CORAL);
+            // Same press as Confirm booking: navy bold words on the gold, full strength.
+            view.setTextColor(INK);
+            view.setTypeface(fontB());
+            view.setTextSize(15);
+            view.setAlpha(1f);
             view.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     curBookingId = lastBookingId;
@@ -387,7 +392,7 @@ public class MainActivity extends BookingScreens {
                     render();
                 }
             });
-            Button home = btnOutline(T("back_home"), NAVY);
+            Button home = btnQuiet(T("back_home"));
             home.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { screen = "home"; tab = 0; render(); }
             });

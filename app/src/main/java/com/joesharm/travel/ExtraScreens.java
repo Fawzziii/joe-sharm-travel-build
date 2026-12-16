@@ -413,7 +413,7 @@ abstract class ExtraScreens extends TouristScreens {
                 tv(tripMoneyTimes(t, lastCount), 15, NAVY, true)), lp(8));
         // 144-A14f-03: a cash booking says what it costs and how it is paid, not a paid/remaining split.
 
-        TextView note = tv(L4("Cash only \u2014 pay the guide on the day of the trip.",
+        TextView note = tv(L4("Cash only \u00b7 pay the guide on the day of the trip.",
                 "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u2014 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
                 "Solo contanti \u2014 alla guida il giorno del viaggio.",
                 "\u0643\u0627\u0634 \u0628\u0633 \u2014 \u062a\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 13, 0xFF4A5560, false);

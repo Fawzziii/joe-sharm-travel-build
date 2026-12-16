@@ -178,19 +178,14 @@ abstract class BookingScreens extends ExtraScreens {
         if (t != null) title = t.title(li);
         final String place = k.pickup == null ? "" : k.pickup.trim();
 
-        // 1. the trip
-        LinearLayout tc = whiteCard(16);
-        TextView nm = tv(title, 20, INK, true);
-        nm.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-        tc.addView(nm);
-        TextView when = tv(Dates.fmt(k.date, LN[li]), 15, 0xFF4A5560, false);
-        when.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-        tc.addView(when, lp(6));
-        tc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
-                tv(seatCount(k.seats), 15, NAVY, true)), lp(6));
-        if (!place.isEmpty())
-            tc.addView(kvRow(T("pickup"), tv(place, 15, NAVY, true)), lp(6));
-        b.addView(tc, lp(10));
+        // 1. the trip name is a title, not a card: the details card below is the one place for facts.
+        TextView tripName = tv(title, 20, INK, true);
+        tripName.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        LinearLayout.LayoutParams tnlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tnlp.topMargin = dp(16);
+        tnlp.bottomMargin = dp(24);
+        b.addView(tripName, tnlp);
 
         // 2. the code - the thing the tourist holds up to the guide
         LinearLayout head = whiteCard(16);
@@ -225,30 +220,28 @@ abstract class BookingScreens extends ExtraScreens {
         dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
                 tv(Dates.fmt(k.date, LN[li]), 15, NAVY, true)), lp(8));
         dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
-                tv(seatCount(k.seats), 15, NAVY, true)), lp(8));
+                tv(peopleCount(k.seats), 15, NAVY, true)), lp(8));
         if (!place.isEmpty())
             dc.addView(kvRow(T("pickup"), tv(place, 15, NAVY, true)), lp(8));
         if (k.ts > 0)
             dc.addView(kvRow(L4("Booked on", "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043e", "Prenotato il", "\u0627\u062a\u062d\u062c\u0632 \u0641\u064a"),
-                    tv(bookedAt(k), 15, NAVY, true)), lp(8));
+                    tv(bookedOnValue(k), 15, NAVY, true)), lp(8));
         dc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                 tv(bookingTotalMoney(k), 24, NAVY, true)), lp(10));
+        // The payment line belongs to the card, not to the sand between the card and the buttons.
+        TextView cash = tv(L4("Cash only \u00b7 pay the guide on the day of the trip.", "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u00b7 \u043e\u043f\u043b\u0430\u0442\u0430 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.", "Solo contanti \u00b7 paga la guida il giorno della gita.", "\u0643\u0627\u0634 \u0628\u0633 \u00b7 \u0627\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 14, 0xFF4A5560, false);
+        dc.addView(cash, lp(16));
+        dc.setPadding(dp(16), dp(16), dp(16), dp(20));
         b.addView(dc, lp(10));
-
-        // 4. cash only, said once and plainly
-        TextView cash = tv(L4("Cash only - pay the guide on the day of the trip.", "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 - \u043e\u043f\u043b\u0430\u0442\u0430 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.", "Solo contanti - paga la guida il giorno della gita.", "\u0643\u0627\u0634 \u0628\u0633 - \u0627\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 13, 0xFF4A5560, false);
-        b.addView(cash, lp(4));
 
         // 5. actions
         if ("confirmed".equals(k.status)) {
-            Button cal = btnOutline(L4("Add to calendar", "\u0412 \u043a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c", "Aggiungi al calendario", "\u0636\u064a\u0641 \u0644\u0644\u062a\u0642\u0648\u064a\u0645"), 0xFFEDE6D6);
-            cal.setTextColor(NAVY);
+            Button cal = btnQuiet(L4("Add to calendar", "\u0412 \u043a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c", "Aggiungi al calendario", "\u0636\u064a\u0641 \u0644\u0644\u062a\u0642\u0648\u064a\u0645"));
             cal.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { addToCalendar(k, k.title, place); }
             });
             b.addView(cal, btnLp(14, 54));
-            Button chg = btnOutline(T("change_people"), 0xFFEDE6D6);
-            chg.setTextColor(NAVY);
+            Button chg = btnQuiet(T("change_people"));
             chg.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { changePeople(k); }
             });
@@ -422,7 +415,7 @@ abstract class BookingScreens extends ExtraScreens {
         r.setOrientation(LinearLayout.VERTICAL);
         r.setBackground(round(0xFFF6F1E4, 10));
         r.setPadding(dp(10), dp(8), dp(10), dp(8));
-        String who = (k.name == null || k.name.isEmpty() ? k.code : k.name) + "  \u00b7  " + k.seats + " " + seatsWord(k.seats);
+        String who = (k.name == null || k.name.isEmpty() ? k.code : k.name) + "  \u00b7  " + peopleCount(k.seats);
         r.addView(tv(who, 13, INK, true));
         String pt = pickupTime(k);
         String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
@@ -617,9 +610,28 @@ abstract class BookingScreens extends ExtraScreens {
                 if (ltTitle != null && !ltTitle.trim().isEmpty()) liveTitle = ltTitle.trim();
                 break;
             }
-            c.addView(tv(liveTitle, 15, INK, true));
-            // The code is a reference, not part of the title: its own line, smaller and lighter.
-            c.addView(tv(k.code, 12, MUTED, false), lp(2));
+            // The status pill sits on the title row, so the state reads at a glance.
+            LinearLayout trow = new LinearLayout(this);
+            trow.setGravity(Gravity.CENTER_VERTICAL);
+            TextView titleTv = tv(liveTitle, 15, INK, true);
+            titleTv.setMaxLines(1);
+            titleTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            trow.addView(titleTv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            if ("confirmed".equals(k.status) || "cancelled".equals(k.status)) {
+                boolean live = "confirmed".equals(k.status);
+                TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
+                        live ? 0xFF157347 : 0xFFB3261E, true);
+                pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
+                pill.setGravity(Gravity.CENTER);
+                pill.setPadding(dp(8), dp(4), dp(8), dp(4));
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, dp(24));
+                plp.leftMargin = dp(8);
+                trow.addView(pill, plp);
+            }
+            if (rtl()) mirrorRow(trow);
+            c.addView(trow);
+            // The code is the second most important thing on the card, so it reads like it.
+            c.addView(tv(k.code, 15, INK, true), lp(2));
             if (!staff && "confirmed".equals(k.status)) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {
@@ -642,7 +654,7 @@ abstract class BookingScreens extends ExtraScreens {
                 }
             }
             if (rtl()) {
-                TextView party = tv("\u2068" + friendlyName(k.name) + "\u2069  \u00b7  " + seatCount(k.seats), 12, MUTED, false);
+                TextView party = tv("\u2068" + friendlyName(k.name) + "\u2069  \u00b7  " + peopleCount(k.seats), 12, MUTED, false);
                 party.setTextDirection(View.TEXT_DIRECTION_RTL);
                 party.setGravity(Gravity.RIGHT);
                 c.addView(party, lp(3));
@@ -653,24 +665,11 @@ abstract class BookingScreens extends ExtraScreens {
                 if (!day.isEmpty()) addArabicBookingDateLine(c, day, 3, View.TEXT_DIRECTION_RTL);
                 if (!clock.isEmpty()) addArabicBookingDateLine(c, clock, 2, View.TEXT_DIRECTION_LTR);
             } else {
-                c.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
+                c.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats) + "  \u00b7  " + Dates.fmt(k.date, LN[li]),
                         12, MUTED, false), lp(3));
             }
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
-            if ("confirmed".equals(k.status)) {
-                // A16: the status is a pill, not a line of coloured text.
-                TextView pill = tv(T("st_booked"), 12, GREEN_TXT, true);
-                pill.setBackground(round(0xFFE6F0E9, 10));
-                pill.setPadding(dp(10), dp(4), dp(10), dp(4));
-                LinearLayout pw = new LinearLayout(this);
-                pw.setOrientation(LinearLayout.HORIZONTAL);
-                pw.setPadding(0, dp(6), 0, dp(2));
-                pw.addView(pill);
-                c.addView(pw);
-            } else {
-                c.addView(tv(T("cancelled_tag"), 12, RED, true), lp(3));
-            }
             if (staff) c.addView(moneyBlock(k), lp(8));
             else c.addView(kvRow(L4("Booking total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                     tv(bookingTotalMoney(k), 15, NAVY, true)), lp(8));
@@ -764,7 +763,7 @@ abstract class BookingScreens extends ExtraScreens {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), 0);
         f.addView(tv(k.title, 20, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + seatCount(k.seats), 13, INK, false), lp(4));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats), 13, INK, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
 
         LinearLayout money = new LinearLayout(this);

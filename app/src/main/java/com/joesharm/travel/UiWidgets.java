@@ -65,9 +65,16 @@ abstract class UiWidgets extends UiBase {
     }
     String bookedAt(Store.Booking k) {
         if (k.ts <= 0) return "";
-        return T("booked_at") + ": " + new java.text.SimpleDateFormat("d MMM yyyy \u00B7 HH:mm", loc())
+        return T("booked_at") + ": " + new java.text.SimpleDateFormat("d MMM yyyy \u00B7 h:mm a", loc())
                 .format(new java.util.Date(k.ts));
     }
+    /** The booked-on value alone: A17 already prints the label, so the value carries no label. */
+    String bookedOnValue(Store.Booking k) {
+        if (k.ts <= 0) return "";
+        return new java.text.SimpleDateFormat("d MMM yyyy \u00B7 h:mm a", loc()).format(new java.util.Date(k.ts));
+    }
+
+
     void bookingNotification(BookingEvents.Ev ev) {
         Store.User u = store.session();
         if (ev.kind == BookingEvents.BROADCAST) {
@@ -1835,7 +1842,7 @@ abstract class UiWidgets extends UiBase {
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(110)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(12), dp(12), dp(12), dp(12));
+        body.setPadding(dp(12), dp(12), dp(12), dp(16));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);
@@ -1851,7 +1858,7 @@ abstract class UiWidgets extends UiBase {
         meta.setMaxLines(1); meta.setGravity(ga);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, -2);
-        ml.topMargin = dp(6);
+        ml.topMargin = dp(8);
         body.addView(meta, ml);
         // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
         LinearLayout priceRow = new LinearLayout(this);
@@ -1866,7 +1873,7 @@ abstract class UiWidgets extends UiBase {
         priceRow.addView(badge, blp);
         if (rtl()) mirrorRow(priceRow);
         LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
-        lpz.topMargin = dp(6);
+        lpz.topMargin = dp(8);
         body.addView(priceRow, lpz);
         // The body is as tall as its own lines, not a fixed 120dp: the price row was landing on the
         // card's bottom edge and being cut in half. The title always takes two lines, so every card
