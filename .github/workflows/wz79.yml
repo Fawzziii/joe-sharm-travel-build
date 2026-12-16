@@ -1097,9 +1097,9 @@ jobs:
                 if bb < 600 or d > cut - 300: continue
                 if c - a < 500: continue
                 print((a + c) // 2, (bb + d) // 2); break
-            PY
-            )
-            say " card at [$xy]"
+          PY
+          )
+          say " card at [$xy]"
             if [ -n "$xy" ]; then adb shell input touchscreen tap $xy; sleep 7; dump; snap "S-$1-detail"; show; fi
           }
           relaunch() {
