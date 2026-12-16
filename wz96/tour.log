@@ -1,0 +1,99 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == K0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml K0-home
+shot K0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### A: open NSTNM3 and cancel #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == K1-actions
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+saved xml K1-actions
+shot K1-actions
+ TXT: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+ 'Cancel booking' at []
+ == K2-sheet
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+saved xml K2-sheet
+shot K2-sheet
+ TXT: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+MISS text among: Yes, cancel
+ 'Yes' at []
+ == K4-after
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+saved xml K4-after
+shot K4-after
+ TXT: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date
+##### B: counters #####
+ == K5-home-after
+ ON SCREEN: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Tue, 29 Dec · 8:30 AM
+saved xml K5-home-after
+shot K5-home-after
+ TXT: Move this booking | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | The seats move with the booking, and the tourist gets a notification. | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Tue, 29 Dec · 8:30 AM
+##### C: restart and check it stuck #####
+ == K6-relaunch
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml K6-relaunch
+shot K6-relaunch
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ == K7-list-after
+ ON SCREEN: All bookings | NSTNM3 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Payment history:  +55 USD | Cancel booking | Home | Manage | Bookings | Profile
+saved xml K7-list-after
+shot K7-list-after
+ TXT: All bookings | NSTNM3 | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Payment history:  +55 USD | Cancel booking | Home | Manage | Bookings | Profile
+##### D: scan the cancelled code #####
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == K8-scan-cancelled
+ ON SCREEN: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+saved xml K8-scan-cancelled
+shot K8-scan-cancelled
+ TXT: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+no crash
+--- cancel verdict done ---
+total 8752
+-rw-r--r-- 1 runner runner  188999 Dec 16 16:08 K0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 16:08 K0-home.xml
+-rw-r--r-- 1 runner runner  149262 Dec 16 16:09 K1-actions.png
+-rw-r--r-- 1 runner runner   16582 Dec 16 16:09 K1-actions.xml
+-rw-r--r-- 1 runner runner  149262 Dec 16 16:09 K2-sheet.png
+-rw-r--r-- 1 runner runner   16582 Dec 16 16:09 K2-sheet.xml
+-rw-r--r-- 1 runner runner  149262 Dec 16 16:09 K4-after.png
+-rw-r--r-- 1 runner runner   16582 Dec 16 16:09 K4-after.xml
+-rw-r--r-- 1 runner runner  201135 Dec 16 16:10 K5-home-after.png
+-rw-r--r-- 1 runner runner   19039 Dec 16 16:10 K5-home-after.xml
+-rw-r--r-- 1 runner runner  188376 Dec 16 16:10 K6-relaunch.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 16:10 K6-relaunch.xml
+-rw-r--r-- 1 runner runner  173919 Dec 16 16:10 K7-list-after.png
+-rw-r--r-- 1 runner runner   20432 Dec 16 16:10 K7-list-after.xml
+-rw-r--r-- 1 runner runner  102290 Dec 16 16:11 K8-scan-cancelled.png
+-rw-r--r-- 1 runner runner   12214 Dec 16 16:11 K8-scan-cancelled.xml
+-rw-r--r-- 1 runner runner 7478630 Dec 16 16:11 lc.txt
