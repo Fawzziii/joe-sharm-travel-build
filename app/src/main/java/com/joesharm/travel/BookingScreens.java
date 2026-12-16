@@ -910,7 +910,9 @@ abstract class BookingScreens extends ExtraScreens {
                         ? new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(last.ts))
                         : "";
                 c.addView(tv(String.format(java.util.Locale.US, T("collected_by"), last.by, when),
-                        12, 0xFF4A5560, false), lp(2));
+                        13, 0xFF4A5560, false), lp(2));
+                // Cash taken in the marina with no signal: say so on the card until it reaches the server.
+                if (store.hasPendingPay(k.id)) c.addView(tv(T("saved_will_sync"), 12, 0xFF8A6A1F, true), lp(2));
             }
             if (staff) c.addView(tv(payLabel(k)
                     + (overdue(k) ? "  \u00b7  " + T("overdue_tag") : ""), 12, payColor(k), true), lp(2));
@@ -1001,182 +1003,116 @@ abstract class BookingScreens extends ExtraScreens {
     }
 
 
-    /** Booking, party and money on one sheet. Confirming here is the only way a payment gets recorded. */
+    /** ADM-19: the cash sheet. One amount, one gold button, one way out. */
     void collectSheet(final Store.Booking k) {
+        final boolean usd = k.usdLedger();
+        final String unit = usd ? "USD" : "EUR";
+        final long remaining = Math.max(0, usd ? k.dueUsd() : k.due());
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(k.title, 20, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats), 13, INK, false), lp(4));
-        f.addView(tv(Dates.fmt(k.date, LN[li]) + "  \u00b7  " + k.code, 13, MUTED, false), lp(3));
+        f.setPadding(dp(20), dp(20), dp(20), dp(6));
+        f.addView(tv(T("collect_cash"), 20, NAVY, true));
+        f.addView(tv(String.format(java.util.Locale.US, T("remaining_line"), amountWithCode(remaining, unit)),
+                13, 0xFF4A5560, false), lp(4));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
 
-        LinearLayout money = new LinearLayout(this);
-        money.setOrientation(LinearLayout.VERTICAL);
-        money.setBackground(round(0xFFF3EEE2, 18));
-        money.setPadding(dp(16), dp(14), dp(16), dp(14));
-        money.addView(moneyRow(T("total_lbl"), bookingTotalMoney(k), NAVY));
-        money.addView(moneyRow(T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), TEAL), lp(6));
-        money.addView(moneyRow(T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
-        f.addView(money, lp(14));
-
-        if (adminUi() && "confirmed".equals(k.status)) {
-            Button mv = btnQuiet(T("move_btn"));
-            mv.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { moveDialog(k); }
-            });
-            f.addView(mv, btnLp(10, 54));
-            if (k.usedAt > 0) {
-                Button reset = btnQuiet(T("reset_check_in"));
-                reset.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { resetCheckInDialog(k); }
-                });
-                f.addView(reset, btnLp(10, 54));
-            }
-        }
-        if (overdue(k)) f.addView(tv(T("overdue_tag"), 12, RED, true), lp(8));
-        if (!k.payments.isEmpty()) {
-            f.addView(tv(T("payments_lbl"), 13, TEAL, true), lp(12));
-            java.text.SimpleDateFormat raw = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US);
-            for (Store.Payment p : k.payments) {
-                String when = p.ts > 0 ? Dates.fmt(raw.format(new java.util.Date(p.ts)), LN[li]) : "";
-                f.addView(tv(bookingPayMoney(k, p.amount, p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10))
-                        + "  \u00b7  " + when + "  \u00b7  " + p.by, 12, MUTED, false), lp(4));
-            }
-        }
+        // 56dp field, 20sp number, the unit inside the field, and Latin digits even in Arabic:
+        // the desk types what the guest handed over, and the default is what is still owed.
+        LinearLayout box = new LinearLayout(this);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable bg = round(android.graphics.Color.WHITE, 12);
+        bg.setStroke(dp(1), 0xFFEDE6D6);
+        box.setBackground(bg);
+        box.setMinimumHeight(dp(56));
+        box.setPadding(dp(16), 0, dp(16), 0);
+        final EditText num = new EditText(this);
+        num.setInputType(InputType.TYPE_CLASS_NUMBER);
+        num.setTextColor(INK);
+        num.setTextSize(20);
+        num.setTypeface(fontB());
+        num.setBackground(null);
+        num.setText(String.valueOf(remaining));
+        num.setTextDirection(View.TEXT_DIRECTION_LTR);
+        num.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
+        box.addView(num, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        box.addView(tv(unit, 15, 0xFF4A5560, false));
+        if (rtl()) mirrorRow(box);
+        f.addView(box, lp(12));
 
         final Dialog dlg = sheet(f);
         final String opId = java.util.UUID.randomUUID().toString();
-        // A cancelled booking takes no money: the store refuses it too, but say it here instead of
-        // letting the admin type an amount and meet a failure.
-        if (!"confirmed".equals(k.status)) {
-            f.addView(tv(T("err_cancelled"), 13, RED, true), lp(10));
-            f.addView(dialogActions(T("close"), MUTED, new Runnable() {
-                public void run() { dlg.dismiss(); }
-            }, dlg), lp(10));
-        } else if (k.fullyPaid()) {
-            f.addView(tv(T("paid_in_full"), 13, GREEN_TXT, true), lp(10));
-            f.addView(dialogActions(T("close"), MUTED, new Runnable() {
-                public void run() { dlg.dismiss(); }
-            }, dlg), lp(10));
-        } else {
-            // The desk collects the cash the guest was told to pay, so a booking made after 1.44 takes
-            // dollars here and stores the euro it always stored. Older bookings stay in euro.
-            final boolean usd = k.usdLedger();
-            final long dueShown = usd ? k.dueUsd() : k.due();
-            final EditText got = field(usd ? T("amount_received") + " (USD)" : T("amount_received"), false);
-            got.setInputType(InputType.TYPE_CLASS_NUMBER);
-            got.setText("" + dueShown);
-            f.addView(got, lp(10));
-            final TextView mirror = tv("", 12, MUTED, false);
-            if (usd) {
-                got.addTextChangedListener(new android.text.TextWatcher() {
-                    public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
-                    public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
-                    public void afterTextChanged(android.text.Editable a) {
-                        long typed = 0;
-                        try { typed = Long.parseLong(a.toString().trim()); } catch (Exception e) { }
-                        mirror.setText(L4("Recorded as " + Math.round(typed / 1.10) + " EUR",
-                                "\u0417\u0430\u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043a\u0430\u043a " + Math.round(typed / 1.10) + " EUR",
-                                "Registrato come " + Math.round(typed / 1.10) + " EUR",
-                                "\u0647\u064a\u062a\u0633\u062c\u0651\u0644 " + Math.round(typed / 1.10) + " EUR"));
+        f.addView(dialogActions(T("confirm_collect"), CORAL, new Runnable() {
+            public void run() {
+                if (busy) return;
+                long typed;
+                try { typed = Long.parseLong(num.getText().toString().trim()); }
+                catch (Exception e) { toast(T("over_remaining")); return; }
+                // Never more than what is still owed: a fat finger cannot record a payment that
+                // was never handed over.
+                if (typed <= 0 || typed > remaining) { toast(T("over_remaining")); return; }
+                if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
+                // Dollars in, euro on the ledger: the same number the guest handed over, stored in
+                // the one field the rules already allow.
+                final long amt = usd ? Math.round(typed / 1.10) : typed;
+                Store.User me = store.session();
+                final String by = me == null ? "" : me.name;
+                busy = true;
+                dlg.dismiss();
+                if (store.cloud == null) {
+                    busy = false;
+                    recordCash(k, amt, by, opId);
+                    toast(T("payment_added"));
+                    render();
+                    return;
+                }
+                store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { busy = false; toast(T("payment_added")); render(); }
+                    public void fail(Exception e) {
+                        busy = false;
+                        // The cash is in the guide's hand whether or not the marina has signal, so a
+                        // network failure keeps the payment on the phone and sends it later.
+                        if (offlineError(e)) {
+                            recordCash(k, amt, by, opId);
+                            toastColor(T("saved_will_sync"), 0xFF8A6A1F);
+                            render();
+                            return;
+                        }
+                        showError(e);
                     }
                 });
-                f.addView(mirror, lp(4));
-                mirror.setText(L4("Recorded as " + Math.round(dueShown / 1.10) + " EUR",
-                        "\u0417\u0430\u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043a\u0430\u043a " + Math.round(dueShown / 1.10) + " EUR",
-                        "Registrato come " + Math.round(dueShown / 1.10) + " EUR",
-                        "\u0647\u064a\u062a\u0633\u062c\u0651\u0644 " + Math.round(dueShown / 1.10) + " EUR"));
             }
-            f.addView(tv(T("collect_confirm_q"), 12, MUTED, false), lp(4));
-            f.addView(dialogActions(T("confirm_collect"), GREENOK, new Runnable() {
-                public void run() {
-                    if (busy) return;
-                    long typed;
-                    try { typed = Long.parseLong(got.getText().toString().trim()); }
-                    catch (Exception e) { toast(T("over_remaining")); return; }
-                    if (typed <= 0) { toast(T("amount_received")); return; }
-                    if (typed > dueShown) { toast(T("over_remaining")); return; }
-                    if (k.payments.size() >= Store.MAX_PAYMENTS) { toast(T("too_many_payments")); return; }
-                    // Dollars in, euro on the ledger: the same number the guest handed over, stored in
-                    // the one field the rules already allow.
-                    final long amt = usd ? Math.round(typed / 1.10) : typed;
-                    // Editing what a booking has paid is an admin act: show the new numbers and ask once more.
-                    Store.User me = store.session();
-                    String by = me == null ? "" : me.name;
-                    confirmCollect(k, amt, typed, by, opId, dlg);
-                }
-            }, dlg), lp(10));
-        }
+        }, dlg), lp(10));
         dlg.show();
     }
 
 
-    /** Last look at a payment edit before it is written: the amount, and what the booking owes after it. */
-    void confirmCollect(final Store.Booking k, final long amt, final long shown, final String by, final String opId, final Dialog parent) {
-        LinearLayout f = new LinearLayout(this);
-        f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), 0);
-        f.addView(tv(T("confirm_collect"), 20, NAVY, true));
-        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 12, MUTED, false), lp(4));
-        // The three figures are the ones the desk just typed, in the unit the booking reads in.
-        final boolean usd = k.usdLedger();
-        final String unit = usd ? "USD" : "EUR";
-        f.addView(tv(String.format(T("collect_confirm_body"),
-                amountWithCode(usd ? shown : amt, unit),
-                amountWithCode(usd ? k.paidUsd() + shown : k.paidTotal() + amt, unit),
-                amountWithCode(usd ? Math.max(0, k.dueUsd() - shown) : Math.max(0, k.due() - amt), unit)), 13, INK, false), lp(10));
-        final Dialog dlg = sheet(f);
-        final Button go = btn(T("confirm_collect"), GREENOK);
-        go.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (busy) return;
-                busy = true;
-                // One tap, one write: the button goes flat and says what it is doing until the server
-                // answers. A retry reuses the same opId, so a lost reply can never pay twice.
-                go.setEnabled(false);
-                go.setAlpha(0.55f);
-                go.setText(T("saving"));
-                if (store.cloud != null) {
-                    store.cloud.collect(k.id, amt, by, opId, new CloudStore.Done<Void>() {
-                        public void ok(Void x) { busy = false; dlg.dismiss(); parent.dismiss(); toast(T("payment_added")); render(); }
-                        public void fail(Exception e) {
-                            busy = false;
-                            go.setEnabled(true);
-                            go.setAlpha(1f);
-                            go.setText(T("confirm_collect"));
-                            showError(e);
-                        }
-                    });
-                } else {
-                    Store.Payment pay = new Store.Payment();
-                    pay.amount = amt;
-                    pay.ts = System.currentTimeMillis();
-                    pay.by = by;
-                    pay.opId = opId;
-                    if (!k.hasOp(opId)) k.payments.add(pay);
-                    store.saveBooking(k);
-                    busy = false;
-                    dlg.dismiss();
-                    parent.dismiss();
-                    toast(T("payment_added"));
-                    render();
-                }
-            }
-        });
-        LinearLayout arow = new LinearLayout(this);
-        arow.setOrientation(LinearLayout.HORIZONTAL);
-        arow.setGravity(Gravity.CENTER_VERTICAL);
-        arow.setPadding(dp(18), dp(6), dp(18), dp(18));
-        TextView back = tv(T("cancel"), 15, MUTED, true);
-        back.setGravity(Gravity.CENTER);
-        back.setPadding(dp(16), dp(12), dp(16), dp(12));
-        back.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { dlg.dismiss(); }
-        });
-        arow.addView(back, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        arow.addView(go, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
-        f.addView(arow, lp(10));
-        dlg.show();
+    /** Records the cash on this phone only, with the id that will make the server write safe to replay. */
+    void recordCash(Store.Booking k, long amt, String by, String opId) {
+        Store.Payment pay = new Store.Payment();
+        pay.amount = amt;
+        pay.ts = System.currentTimeMillis();
+        pay.by = by;
+        pay.opId = opId;
+        if (!k.hasOp(opId)) k.payments.add(pay);
+        store.saveBooking(k);
+        Store.PendingPay p = new Store.PendingPay();
+        p.bookingId = k.id;
+        p.amount = amt;
+        p.by = by;
+        p.opId = opId;
+        p.ts = pay.ts;
+        store.addPendingPay(p);
+    }
+
+
+    /** A write that failed because there is no network, as opposed to one the server refused. */
+    static boolean offlineError(Exception e) {
+        if (e == null) return false;
+        String n = e.getClass().getName().toLowerCase(java.util.Locale.US);
+        String msg = e.getMessage() == null ? "" : e.getMessage().toLowerCase(java.util.Locale.US);
+        if (n.contains("network") || n.contains("unavailable")) return true;
+        return msg.contains("unavailable") || msg.contains("network") || msg.contains("offline")
+                || msg.contains("timeout") || msg.contains("timed out") || msg.contains("failed to connect");
     }
 
 

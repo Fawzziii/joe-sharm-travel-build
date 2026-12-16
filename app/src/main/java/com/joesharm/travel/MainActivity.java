@@ -218,6 +218,8 @@ public class MainActivity extends BookingScreens {
                 public void fail(Exception e) { }
             });
         }
+        // ADM-19: cash taken while the marina had no signal goes up as soon as there is one.
+        flushPendingPays();
         boolean staffShell = staffUi() && "home".equals(screen);
         if (!"login".equals(screen) && !staffShell && !customerHome() && !customerTabs() && !customerTrip() && !customerBook() && !customerConfirm()) root.addView(header());
         final boolean firstLoad = store.cloud != null && store.session() != null
@@ -255,6 +257,11 @@ public class MainActivity extends BookingScreens {
         else if ("terms".equals(screen)) Info.screen(this, body, 2);
         else if ("compare".equals(screen)) compareScreen(body);
         else if ("support".equals(screen)) supportScreen(body);
+        else if ("manifest".equals(screen)) AdminExtra.manifestScreen(this, body);
+        else if ("scanlog".equals(screen)) AdminExtra.scanLogScreen(this, body);
+        else if ("roles".equals(screen)) AdminExtra.rolesScreen(this, body);
+        else if ("settings".equals(screen)) AdminExtra.settingsScreen(this, body);
+        else if ("walkin".equals(screen)) AdminExtra.walkInScreen(this, body);
         if (store.cloud != null && store.cloud.fromCache) body.addView(offlineBanner(), 0);
         sv.addView(body);
         root.addView(sv, new LinearLayout.LayoutParams(
@@ -430,6 +437,37 @@ public class MainActivity extends BookingScreens {
             enter(sv, 0);
         }
         if (!busy && !draftOpen && store.cloud != null && store.cloud.isAdmin()) store.healDepartures();
+    }
+
+
+    /** The build the desk is holding, for the settings screen. */
+    String appVersion() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+        catch (Exception e) { return "1.0"; }
+    }
+
+    private boolean flushingPays = false;
+    private long lastFlushTry = 0;
+
+    /** Sends one queued offline payment, then the next one on the render that follows. */
+    void flushPendingPays() {
+        if (flushingPays || store == null || store.cloud == null || store.cloud.offline) return;
+        final java.util.List<Store.PendingPay> q = store.pendingPays();
+        if (q.isEmpty()) return;
+        long now = System.currentTimeMillis();
+        if (now - lastFlushTry < 60000L) return;
+        lastFlushTry = now;
+        flushingPays = true;
+        final Store.PendingPay p = q.get(0);
+        store.cloud.collect(p.bookingId, p.amount, p.by, p.opId, new CloudStore.Done<Void>() {
+            public void ok(Void x) {
+                flushingPays = false;
+                store.removePendingPay(p.opId);
+                toast(T("saved_synced"));
+                render();
+            }
+            public void fail(Exception e) { flushingPays = false; }
+        });
     }
 
 

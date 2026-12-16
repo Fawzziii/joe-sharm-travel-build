@@ -1321,11 +1321,15 @@ abstract class UiBase extends Activity {
 
 
     /** In-app toast: navy pill above the tab bar, fades in and out; the system toast only as a fallback. */
-    void toast(String m) {
+    void toast(String m) { toastColor(m, NAVY); }
+
+
+    /** The same toast in another colour, for a state that is neither success nor failure. */
+    void toastColor(String m, int bg) {
         try {
             final android.view.ViewGroup root = (android.view.ViewGroup) getWindow().getDecorView();
             final TextView v = tv(m, 13, Color.WHITE, true);
-            v.setBackground(round(NAVY, 18));
+            v.setBackground(round(bg, 18));
             v.setPadding(dp(18), dp(11), dp(18), dp(11));
             v.setGravity(Gravity.CENTER);
             v.setElevation(dp(6));

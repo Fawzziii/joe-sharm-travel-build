@@ -131,6 +131,11 @@ abstract class AuthScreens extends UiHelpers {
         if ("terms".equals(screen)) return L4("Terms", "\u0423\u0441\u043b\u043e\u0432\u0438\u044f", "Termini", "\u0627\u0644\u0634\u0631\u0648\u0637");
         if ("compare".equals(screen)) return L4("Compare", "\u0421\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435", "Confronta", "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629");
         if ("support".equals(screen)) return L4("Support", "\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430", "Supporto", "\u0627\u0644\u062f\u0639\u0645");
+        if ("manifest".equals(screen)) return T("manifest");
+        if ("scanlog".equals(screen)) return T("scan_log");
+        if ("roles".equals(screen)) return T("roles");
+        if ("settings".equals(screen)) return T("settings");
+        if ("walkin".equals(screen)) return T("add_booking");
         return "";
     }
 
@@ -798,6 +803,7 @@ abstract class AuthScreens extends UiHelpers {
             homeGreeting(b);
             homeSearch(b);
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);
+            if (adminUi()) AdminExtra.toolsCard((MainActivity) this, b);
             homeListSection(b);
             if (adminUi()) AdminExtra.exportButton((MainActivity) this, b);
         } else if (tab == 1) {

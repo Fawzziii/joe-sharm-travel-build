@@ -712,5 +712,288 @@ class AdminExtra {
         }, dlg));
         dlg.show();
     }
-}
 
+
+    // ---------- the screens the desk asked for that were missing (ADM-01 / 07 / 09 / 10) ----------
+
+    /** One card with the way in to each of them. */
+    static void toolsCard(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(6));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        c.addView(m.tv(m.T("admin_tools"), 15, MainActivity.INK, true));
+        line(m, c, m.T("add_booking"), "\u203a", new Runnable() { public void run() { m.screen = "walkin"; m.render(); } });
+        line(m, c, m.T("manifest"), "\u203a", new Runnable() { public void run() { m.screen = "manifest"; m.render(); } });
+        line(m, c, m.T("scan_log"), "\u203a", new Runnable() { public void run() { m.screen = "scanlog"; m.render(); } });
+        line(m, c, m.T("roles"), "\u203a", new Runnable() { public void run() { m.screen = "roles"; m.render(); } });
+        line(m, c, m.T("settings"), "\u203a", new Runnable() { public void run() { m.screen = "settings"; m.render(); } });
+        b.addView(c, m.lp(8));
+    }
+
+
+    /** ADM-01: who is on the boat. One block per departure, names with the check-in mark. */
+    static void manifestScreen(final MainActivity m, LinearLayout b) {
+        List<Store.Booking> all = m.staffBookings();
+        String today = today();
+        java.util.TreeMap<String, List<Store.Booking>> byStart = new java.util.TreeMap<String, List<Store.Booking>>();
+        for (Store.Booking k : all) {
+            if (!"confirmed".equals(k.status)) continue;
+            String day = k.date == null ? "" : k.date.substring(0, Math.min(10, k.date.length()));
+            if (day.isEmpty() || day.compareTo(today) < 0) continue;
+            List<Store.Booking> row = byStart.get(k.date);
+            if (row == null) { row = new java.util.ArrayList<Store.Booking>(); byStart.put(k.date, row); }
+            row.add(k);
+        }
+        if (byStart.isEmpty()) {
+            b.addView(m.tv(m.T("manifest_empty"), 14, MainActivity.MUTED, false), m.lp(16));
+            return;
+        }
+        int shown = 0;
+        for (java.util.Map.Entry<String, List<Store.Booking>> e : byStart.entrySet()) {
+            if (shown++ >= 20) break;
+            List<Store.Booking> rows = e.getValue();
+            int people = 0, in = 0;
+            for (Store.Booking k : rows) { people += k.seats; if (k.usedAt > 0) in++; }
+            LinearLayout c = new LinearLayout(m);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(10));
+            c.setBackground(m.round(0xFFFFFFFF, 20));
+            c.setElevation(m.dp(2));
+            String title = rows.get(0).title;
+            TextView head = m.tv(title, 15, MainActivity.INK, true);
+            head.setMaxLines(2);
+            c.addView(head);
+            String meta = Dates.fmt(e.getKey(), m.LN[m.li]) + "  \u00b7  " + m.peopleCount(people)
+                    + "  \u00b7  " + m.nd(String.valueOf(in)) + " " + m.T("checked_in");
+            c.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(3));
+            for (Store.Booking k : rows) {
+                LinearLayout row = new LinearLayout(m);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight(m.dp(44));
+                TextView nm = m.tv(m.friendlyName(k.name) + "  \u00b7  " + m.peopleCount(k.seats), 14, MainActivity.INK, false);
+                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                TextView mark = k.usedAt > 0
+                        ? m.tv(m.T("checked_in"), 12, 0xFF157347, true)
+                        : m.tv(m.T("not_checked_in"), 12, 0xFF8A6A1F, false);
+                row.addView(mark);
+                if (m.rtl()) m.mirrorRow(row);
+                c.addView(row);
+            }
+            b.addView(c, m.lp(8));
+        }
+    }
+
+
+    /** ADM-07: who was checked in, when, and by whom. Read off the bookings the desk already has. */
+    static void scanLogScreen(final MainActivity m, LinearLayout b) {
+        List<Store.Booking> hits = new java.util.ArrayList<Store.Booking>();
+        for (Store.Booking k : m.staffBookings()) if (k.usedAt > 0) hits.add(k);
+        java.util.Collections.sort(hits, new java.util.Comparator<Store.Booking>() {
+            public int compare(Store.Booking a, Store.Booking c) { return Long.compare(c.usedAt, a.usedAt); }
+        });
+        if (hits.isEmpty()) {
+            b.addView(m.tv(m.T("scanlog_empty"), 14, MainActivity.MUTED, false), m.lp(16));
+            return;
+        }
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        int shown = 0;
+        for (final Store.Booking k : hits) {
+            if (shown++ >= 40) break;
+            LinearLayout row = new LinearLayout(m);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setMinimumHeight(m.dp(60));
+            row.setPadding(0, m.dp(8), 0, m.dp(8));
+            row.addView(m.tv(m.friendlyName(k.name) + "  \u00b7  " + k.code, 15, MainActivity.INK, true));
+            String by = k.scannedBy == null || k.scannedBy.isEmpty() ? "" : "  \u00b7  " + k.scannedBy;
+            row.addView(m.tv(Dates.ts(k.usedAt, m.LN[m.li]) + by, 13, 0xFF4A5560, false), m.lp(2));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { m.bookingDetailSheet(k); }
+            });
+            c.addView(row);
+            if (shown < hits.size()) {
+                View rule = new View(m);
+                rule.setBackgroundColor(0xFFEDE6D6);
+                c.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
+            }
+        }
+        b.addView(c, m.lp(8));
+    }
+
+
+    /** ADM-09: who is an admin and who is not. Read only: an admin document is written in the console. */
+    private static com.google.firebase.firestore.ListenerRegistration rolesWatch = null;
+
+    static void rolesScreen(final MainActivity m, LinearLayout b) {
+        b.addView(m.tv(m.T("roles_note"), 13, 0xFF4A5560, false), m.lp(8));
+        final LinearLayout list = new LinearLayout(m);
+        list.setOrientation(LinearLayout.VERTICAL);
+        b.addView(list, m.lp(0));
+        if (m.store.cloud == null) {
+            list.addView(m.tv(m.T("no_users"), 14, MainActivity.MUTED, false), m.lp(12));
+            return;
+        }
+        // One watch at a time: every render rebuilds this screen.
+        if (rolesWatch != null) { rolesWatch.remove(); rolesWatch = null; }
+        rolesWatch = m.store.cloud.watchUsers(new CloudStore.Done<List<Store.User>>() {
+            public void ok(List<Store.User> users) { fillRoles(m, list, users); }
+            public void fail(Exception e) { m.showError(e); }
+        });
+    }
+
+
+    static void fillRoles(final MainActivity m, LinearLayout list, List<Store.User> users) {
+        list.removeAllViews();
+        if (users.isEmpty()) {
+            list.addView(m.tv(m.T("no_users"), 14, MainActivity.MUTED, false), m.lp(12));
+            return;
+        }
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        for (Store.User u : users) {
+            LinearLayout row = new LinearLayout(m);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(m.dp(56));
+            LinearLayout col = new LinearLayout(m);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
+            col.addView(m.tv(u.email, 12, 0xFF4A5560, false), m.lp(2));
+            row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            boolean isAdmin = "admin".equals(u.role);
+            TextView badge = m.tv(isAdmin ? m.T("r_admin") : m.T("r_tourist"), 12,
+                    isAdmin ? 0xFF157347 : 0xFF4A5560, true);
+            badge.setBackground(m.round(isAdmin ? 0xFFE6F0E9 : 0xFFF1F0EC, 8));
+            badge.setPadding(m.dp(8), m.dp(4), m.dp(8), m.dp(4));
+            row.addView(badge);
+            if (m.rtl()) m.mirrorRow(row);
+            c.addView(row);
+        }
+        list.addView(c, m.lp(8));
+        list.addView(m.tv(m.T("roles_console"), 12, MainActivity.MUTED, false), m.lp(10));
+    }
+
+
+
+
+    private static String walkTripId = "", walkDate = "";
+
+    /** ADM-04: a guest at the marina with no booking. Trip, departure, party, name and phone, then
+     *  the cash - which has to be a second write, because a booking is created with no payments. */
+    static void walkInScreen(final MainActivity m, LinearLayout b) {
+        Store.Trip sel = walkTripId.isEmpty() ? null : m.store.trip(walkTripId);
+        if (sel == null) { walkTripId = ""; walkDate = ""; }
+        if (sel == null) {
+            b.addView(m.tv(m.T("walkin_pick_trip"), 13, 0xFF4A5560, false), m.lp(8));
+            LinearLayout c = new LinearLayout(m);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
+            c.setBackground(m.round(0xFFFFFFFF, 20));
+            c.setElevation(m.dp(2));
+            for (final Store.Trip t : m.store.trips()) {
+                if (!t.active) continue;
+                LinearLayout row = new LinearLayout(m);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight(m.dp(56));
+                TextView nm = m.tv(t.title(m.li), 15, MainActivity.INK, true);
+                nm.setMaxLines(1);
+                nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(m.tv(m.money(t.price), 15, MainActivity.INK, true));
+                if (m.rtl()) m.mirrorRow(row);
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { walkTripId = t.id; walkDate = ""; m.render(); }
+                });
+                c.addView(row);
+            }
+            b.addView(c, m.lp(8));
+            return;
+        }
+        // The trip is chosen: the departures with room left on them.
+        b.addView(m.tv(sel.title(m.li), 15, MainActivity.INK, true), m.lp(8));
+        if (walkDate.isEmpty()) {
+            b.addView(m.tv(m.T("walkin_pick_date"), 13, 0xFF4A5560, false), m.lp(6));
+            LinearLayout c = new LinearLayout(m);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setPadding(m.dp(16), m.dp(6), m.dp(16), m.dp(6));
+            c.setBackground(m.round(0xFFFFFFFF, 20));
+            c.setElevation(m.dp(2));
+            int shown = 0;
+            for (final Store.Departure d : m.store.departures(walkTripId)) {
+                if (d.seatsLeft <= 0) continue;
+                if (shown++ >= 12) break;
+                LinearLayout row = new LinearLayout(m);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight(m.dp(56));
+                TextView nm = m.tv(Dates.fmt(d.start, m.LN[m.li]), 15, MainActivity.INK, false);
+                row.addView(nm, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                row.addView(m.tv(m.nd(String.valueOf(d.seatsLeft)) + " " + m.T("seats_left"), 12, 0xFF4A5560, false));
+                if (m.rtl()) m.mirrorRow(row);
+                row.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { walkDate = d.start; m.render(); }
+                });
+                c.addView(row);
+            }
+            b.addView(c, m.lp(8));
+            return;
+        }
+        // The departure is chosen: who is going and how many.
+        b.addView(m.tv(Dates.fmt(walkDate, m.LN[m.li]), 13, 0xFF4A5560, false), m.lp(6));
+        final EditText name = m.field(m.T("name_lbl"), false);
+        b.addView(name, m.lp(8));
+        final EditText phone = m.field(m.T("phone"), false);
+        phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+        phone.setTextDirection(View.TEXT_DIRECTION_LTR);
+        b.addView(phone, m.lp(8));
+        final EditText seats = m.field(m.T("seats"), false);
+        seats.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        seats.setText("1");
+        b.addView(seats, m.lp(8));
+        Button go = m.btn(m.T("add_booking"), MainActivity.CORAL);
+        go.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (m.busy) return;
+                int n;
+                try { n = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception e) { n = 0; }
+                if (n < 1 || n > 20) { m.toast(m.T("bad_seats")); return; }
+                String nm = name.getText().toString().trim();
+                if (nm.isEmpty()) { m.toast(m.T("name_lbl")); return; }
+                m.busy = true;
+                m.store.bookWalkIn(walkTripId, n, walkDate, nm, phone.getText().toString(), "", m.li,
+                        new CloudStore.Done<Store.Booking>() {
+                    public void ok(Store.Booking b) {
+                        m.busy = false;
+                        m.toast(m.T("booking_added"));
+                        walkTripId = ""; walkDate = "";
+                        m.render();
+                        if (b != null) m.collectSheet(b);
+                    }
+                    public void fail(Exception e) { m.busy = false; m.showError(e); }
+                });
+            }
+        });
+        b.addView(go, m.btnLp(12, 54));
+    }
+
+
+    /** ADM-10: the numbers the tourists call, and what this build is. */
+    static void settingsScreen(final MainActivity m, LinearLayout b) {
+        m.contactsEditor(b);
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        line(m, c, m.T("currency_lbl"), "USD");
+        line(m, c, m.T("version_lbl"), m.appVersion());
+        b.addView(c, m.lp(8));
+    }
+
+}

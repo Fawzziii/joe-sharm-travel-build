@@ -569,11 +569,18 @@ final class CloudStore {
     /** Server-confirmed admin only. A cached role never satisfies this. */
     boolean isAdmin(){return me!=null && "admin".equals(me.role);}
     private Map<String,String> contactMap=Store.contactsFrom(null);
-    Map<String,String> contacts(){return new LinkedHashMap<>(contactMap);}
+    /** The contact numbers come from the server; the business name is this phone's own, because the
+     *  settings document only accepts the three numbers and a fourth key would sink the whole write. */
+    Map<String,String> contacts(){
+        Map<String,String> m=new LinkedHashMap<>(contactMap);
+        String bz=prefs.getString("business","");
+        m.put("business",bz.isEmpty()?Store.DEFAULT_BUSINESS:bz);
+        return m;
+    }
     void setContacts(Map<String,String> m,Done<Void> done){
         Map<String,Object> w=new HashMap<>();
         for(String r:Store.CONTACT_ROLES){String n=Store.cleanPhone(m.get(r));if(n.isEmpty()){done.fail(new IllegalArgumentException("Enter a valid phone number."));return;}w.put(r,n);}
-        String bz=m.get("business");w.put("business",bz==null?"":bz.trim());
+        String bz=m.get("business");prefs.edit().putString("business",bz==null?"":bz.trim()).apply();
         db.collection("settings").document("contacts").set(w).addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
     }
     List<Store.Trip> trips(){return new ArrayList<>(trips);}
@@ -827,6 +834,48 @@ final class CloudStore {
             return b;
         }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /** ADM-04: the desk books a guest who walked up to the marina. The booking belongs to the
+     *  admin account that made it, and the guest's name and phone are what the manifest shows. */
+    void bookWalkIn(String tripId,int seats,String date,String guestName,String guestPhone,String pickup,int language,Done<Store.Booking> done){
+        if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(guestName==null||guestName.trim().isEmpty()){done.fail(new IllegalArgumentException("Enter the guest's name."));return;}
+        final DocumentReference tRef=db.collection("trips").document(tripId);
+        final DocumentReference dRef=tRef.collection("dates").document(date);
+        final DocumentReference bRef=db.collection("bookings").document();
+        final Store.Booking b=new Store.Booking();
+        b.id=bRef.getId();b.tripId=tripId;b.uid=writeUid();
+        String nm=guestName.trim();b.name=nm.length()>80?nm.substring(0,80):nm;
+        b.phone=guestPhone==null?"":Store.cleanPhone(guestPhone);
+        b.seats=seats;b.pickup=pickup==null||pickup.trim().isEmpty()?"Marina":pickup.trim();
+        b.date=date;b.ts=System.currentTimeMillis();
+        java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();
+        for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));
+        b.code=code.toString();
+        tx(tx->{
+            DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
+            DocumentSnapshot dSnap=tx.get(dRef);if(!dSnap.exists())throw new IllegalStateException("That departure is no longer available.");
+            Store.Trip t=Store.Trip.from(new JSONObject(tSnap.getData()));
+            String start=dSnap.getString("start"), endsAt=dSnap.getString("endsAt");
+            Long leftL=dSnap.getLong("seatsLeft");
+            int left=leftL==null?0:leftL.intValue();
+            if(start==null||start.isEmpty())start=date;
+            if(!start.equals(date))throw new IllegalStateException("That departure is no longer available.");
+            if(!t.active||seats<1||seats>20||seats>left)throw new IllegalStateException("Not enough seats on that departure.");
+            b.title=t.title(language);b.endsAt=endsAt==null?"":endsAt;
+            b.amount=t.price*seats;b.discount=0;
+            java.util.Map<String,Object> bdata=map(b.j());
+            // Same create-time field set as a tourist booking: anything else and the whole write fails.
+            bdata.remove("refundAmount"); bdata.remove("refunded");
+            bdata.remove("usedAt"); bdata.remove("scannedBy"); bdata.remove("phone");
+            bdata.remove("tripDocId"); bdata.remove("departureKey");
+            java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
+            if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
+            tx.set(bRef,bdata);
+            tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
+            return b;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
+
     /** The seasonal cut on one booking, from the trip's own season window. */
     static long seasonCut(Store.Trip t,String date,long base){
         if(t==null||t.seasonPercent<=0||date==null||date.length()<10)return 0;

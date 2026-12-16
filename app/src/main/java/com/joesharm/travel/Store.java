@@ -697,6 +697,73 @@ public class Store {
         all.add(b); saveBookings(all);
     }
 
+    // ---------- cash taken with no signal (ADM-19) ----------
+    /** A payment the desk took while the marina had no network: written to the phone now, sent later. */
+    public static class PendingPay {
+        public String bookingId = "", by = "", opId = "";
+        public long amount = 0, ts = 0;
+
+        public JSONObject j() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("bookingId", bookingId); o.put("by", by); o.put("opId", opId);
+                o.put("amount", amount); o.put("ts", ts);
+            } catch (Exception e) { android.util.Log.w("JSStore", "pending payment could not be written", e); }
+            return o;
+        }
+
+        public static PendingPay from(JSONObject o) {
+            PendingPay p = new PendingPay();
+            p.bookingId = o.optString("bookingId", "");
+            p.by = o.optString("by", "");
+            p.opId = o.optString("opId", "");
+            p.amount = o.optLong("amount", 0);
+            p.ts = o.optLong("ts", 0);
+            return p;
+        }
+    }
+
+    public List<PendingPay> pendingPays() { return pendingPays(sp); }
+
+    public void addPendingPay(PendingPay p) { addPendingPay(sp, p); }
+
+    public void removePendingPay(String opId) { removePendingPay(sp, opId); }
+
+    public boolean hasPendingPay(String bookingId) { return hasPendingPay(sp, bookingId); }
+
+    /** The same queue over any prefs file, so the screen adapter can hold it without a Store. */
+    public static List<PendingPay> pendingPays(SharedPreferences sp) {
+        List<PendingPay> out = new ArrayList<PendingPay>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("pendingPays", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(PendingPay.from(a.getJSONObject(i)));
+        } catch (Exception e) { android.util.Log.w("JSStore", "pending payments could not be read", e); }
+        return out;
+    }
+
+    private static void savePendingPays(SharedPreferences sp, List<PendingPay> list) {
+        JSONArray a = new JSONArray();
+        for (PendingPay p : list) a.put(p.j());
+        sp.edit().putString("pendingPays", a.toString()).apply();
+    }
+
+    public static void addPendingPay(SharedPreferences sp, PendingPay p) {
+        List<PendingPay> all = pendingPays(sp);
+        for (PendingPay q : all) if (q.opId.equals(p.opId)) return;
+        all.add(p);
+        savePendingPays(sp, all);
+    }
+
+    public static void removePendingPay(SharedPreferences sp, String opId) {
+        List<PendingPay> all = pendingPays(sp);
+        for (int i = 0; i < all.size(); i++) if (all.get(i).opId.equals(opId)) { all.remove(i); savePendingPays(sp, all); return; }
+    }
+
+    public static boolean hasPendingPay(SharedPreferences sp, String bookingId) {
+        for (PendingPay p : pendingPays(sp)) if (p.bookingId.equals(bookingId)) return true;
+        return false;
+    }
+
     public String newCode() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < 6; i++) sb.append(CODE_CHARS.charAt(rnd.nextInt(CODE_CHARS.length())));

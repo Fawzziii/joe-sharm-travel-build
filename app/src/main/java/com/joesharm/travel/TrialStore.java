@@ -9,10 +9,17 @@ final class TrialStore {
     private final Store local;
     final CloudStore cloud;
     private final android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper());
+    private final android.content.SharedPreferences prefs;
     TrialStore(Context c,boolean testMode){
         local=testMode?new Store(c):null;
         cloud=testMode?null:new CloudStore(c,ClientConfig.API_KEY,ClientConfig.APP_ID);
+        prefs=c.getSharedPreferences("jst_data",Context.MODE_PRIVATE);
     }
+    /** Cash taken with no network: kept on the phone and sent when there is one. */
+    List<Store.PendingPay> pendingPays(){return Store.pendingPays(prefs);}
+    void addPendingPay(Store.PendingPay p){Store.addPendingPay(prefs,p);}
+    void removePendingPay(String opId){Store.removePendingPay(prefs,opId);}
+    boolean hasPendingPay(String bookingId){return Store.hasPendingPay(prefs,bookingId);}
     Store.User guestOverride;
     void guest(){if(cloud!=null)cloud.startGuest();else{Store.User g=new Store.User();g.uid="";g.email="";g.name="";g.role="guest";guestOverride=g;}}
     Store.User session(){if(guestOverride!=null)return guestOverride;return cloud==null?local.session():cloud.session();}
@@ -61,6 +68,12 @@ final class TrialStore {
     void book(String id,int n,int children,int language,String pickup,String date,CloudStore.Done<Store.Booking>d){
         if(cloud!=null){cloud.book(id,n,children,language,pickup,date,d);return;}
         String code=local.book(id,local.session(),n,language,pickup,date);
+        if(code==null){d.fail(new IllegalStateException("Not enough seats"));return;}
+        Store.Booking b=new Store.Booking();b.code=code;d.ok(b);
+    }
+    void bookWalkIn(String tripId,int seats,String date,String name,String phone,String pickup,int language,CloudStore.Done<Store.Booking>d){
+        if(cloud!=null){cloud.bookWalkIn(tripId,seats,date,name,phone,pickup,language,d);return;}
+        String code=local.book(tripId,local.session(),seats,language,pickup,date);
         if(code==null){d.fail(new IllegalStateException("Not enough seats"));return;}
         Store.Booking b=new Store.Booking();b.code=code;d.ok(b);
     }
