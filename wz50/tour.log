@@ -1,0 +1,304 @@
+Performing Streamed Install
+Success
+    versionCode=45 minSdk=24 targetSdk=36
+    versionName=1.43
+##### STAGE 0: version check #####
+    versionCode=45 minSdk=24 targetSdk=36
+    versionName=1.43
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.37
+ VERSIONCODE MISMATCH not 39
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+##### create the QA account first (Sign Up) #####
+ tapx 'sign up' at [540 1638]
+ == A20-signup-form
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A20-signup-form
+shot A20-signup-form
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ SIGNUP FIELDS: 4
+tap field 0 at [592 716]
+tap field 1 at [592 911]
+tap field 2 at [530 1106]
+tap field 3 at [592 1301]
+ == A20b-signup-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A20b-signup-filled
+shot A20b-signup-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ tapx 'sign up' at [540 1489]
+ == A21-after-signup
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A21-after-signup
+shot A21-after-signup
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ SIGNUP_RESULT: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account? | Sign in
+ NEEDS_CODE: []
+MISS text among: Skip Next تخطي
+MISS text among: Continue as guest تصفح كضيف
+MISS text among: Skip Next تخطي
+ == A2-home-top
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A2-home-top
+shot A2-home-top
+##### A6 zero result FIRST (low band) #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ MISS band low
+ APPLY at [927 1183]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+##### A5 mid band #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ MISS band mid
+ MISS apply
+ == A5-filters-active
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A5-filters-active
+shot A5-filters-active
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+##### reset filters #####
+ MISS desc 'Filters'
+ MISS Filters desc
+ MISS exact 'clear all'
+ MISS apply
+##### A3 home scrolled + cards #####
+ SCROLL: no change
+ == A3-home-scrolled-1
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: no change
+ == A3-home-scrolled-2
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ CARDS(home-scrolled):
+##### A9 trip + booking form #####
+ MISS text 'Tiran Island boat trip'
+ == A9-trip-top
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A9-trip-top
+shot A9-trip-top
+ MISS text 'book now'
+ == A12-booking-form-top
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ MISS text '17 december'
+ SCROLL: no change
+ == A13-booking-form-bottom-1
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ SCROLL: no change
+ == A13-booking-form-bottom-2
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A13-booking-form-bottom-2
+shot A13-booking-form-bottom-2
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+##### fill the booking form (guest) #####
+ MISS field hint 'hotel name or address'
+ MISS field hint 'email'
+ == A13c-booking-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A13c-booking-filled
+shot A13c-booking-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+##### confirm booking (1.42: Sign in to confirm for guests) #####
+ MISS exact 'sign in to confirm'
+ MISS exact 'confirm booking'
+ MISS confirm CTA
+ == A14a-after-confirm
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A14a-after-confirm
+shot A14a-after-confirm
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ ---- what happened ----
+ AFTERCONFIRM: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account? | Sign in
+ BOOKINGCODES: []
+##### sign in at the end if asked #####
+ no sign-in step shown
+##### A14 success #####
+ bottom CTA at [540 1729]
+ == A14d-final
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A14d-final
+shot A14d-final
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+ ---- success text ----
+ SUCCESSTXT: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account? | Sign in
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14e-success
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A14e-success
+shot A14e-success
+##### A16 bookings #####
+MISS text among: Bookings حجوزاتي
+ == A16-bookings
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up | Continue with Google | Already have an account?  | Sign in
+##### A17 details #####
+ booking card at [592 716]
+ == A17-booking-details
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up
+##### A18 cancel sheet #####
+ SCROLL: moved
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com By | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com By | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Hide | Phone number | Sign Up
+ (cancel NOT confirmed)
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2090]
+tap 'تخطي' at [149 319]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | تسجيل الدخول | بتتصفح كضيف  ·   | دور على رحلة أو جزيرة | ⁧⁦2,912 ج.م⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | شوف الكل | رحلات أخرى | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦3,204 ج.م⁩ | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦3,204 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁦3,495 ج.م⁩ | شوف الكل | رحلات قريبة | رحلة مسائية بالمركب | ⁦2,621 ج.م⁩ | جميع الرحلات | رحلة مركب لجزيرة تيران | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | جديد | ⁦2,621 ج.م⁩ | شوف الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦2,330 ج.م⁩ | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ tap text 'رحلة مركب لجزيرة تيران' at [466 731]
+ == ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: إلغاء مجاني | ✓ | استلام من الفندق | وجبة | مشروبات | مرشد | معدات | حمّام | تأمين | مناسب للأطفال | برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | ● | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | 14:00 | تاني وقفة | شعاب الجزيرة من الناحية الهادية | 16:30 | الرجوع | قبل المغرب بساعة | صور الرحلة | جهّز شنطتك | مايوه أو شورت سباحة | فوطة بحر | واقي شمس (مرطب ومقاوم للمياه) | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ tap text 'احجز' at [841 2215]
+ == ar-A12-booking-form-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | سجّل دخولك وأكد | إجمالي الحجز
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: moved
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦2,912 ج.م⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | سجّل دخولك وأكد | إجمالي الحجز
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 7964
+-rw-r--r-- 1 runner runner  109500 Dec 16 03:13 A1-welcome.png
+-rw-r--r-- 1 runner runner    9229 Dec 16 03:13 A1-welcome.xml
+-rw-r--r-- 1 runner runner  146516 Dec 16 03:17 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:17 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  146995 Dec 16 03:18 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:18 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  146980 Dec 16 03:18 A13-booking-form-bottom-2.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:18 A13-booking-form-bottom-2.xml
+-rw-r--r-- 1 runner runner  146995 Dec 16 03:18 A13c-booking-filled.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:18 A13c-booking-filled.xml
+-rw-r--r-- 1 runner runner  146864 Dec 16 03:19 A14a-after-confirm.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:19 A14a-after-confirm.xml
+-rw-r--r-- 1 runner runner  146864 Dec 16 03:19 A14d-final.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:19 A14d-final.xml
+-rw-r--r-- 1 runner runner  146879 Dec 16 03:19 A14e-success.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:19 A14e-success.xml
+-rw-r--r-- 1 runner runner  146925 Dec 16 03:20 A16-bookings.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:19 A16-bookings.xml
+-rw-r--r-- 1 runner runner  192555 Dec 16 03:20 A17-booking-details.png
+-rw-r--r-- 1 runner runner   12552 Dec 16 03:20 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  187541 Dec 16 03:20 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner   12555 Dec 16 03:20 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  138169 Dec 16 03:16 A2-home-top.png
+-rw-r--r-- 1 runner runner   13963 Dec 16 03:16 A2-home-top.xml
+-rw-r--r-- 1 runner runner  119843 Dec 16 03:14 A20-signup-form.png
+-rw-r--r-- 1 runner runner   13519 Dec 16 03:14 A20-signup-form.xml
+-rw-r--r-- 1 runner runner  131489 Dec 16 03:14 A20b-signup-filled.png
+-rw-r--r-- 1 runner runner   13593 Dec 16 03:14 A20b-signup-filled.xml
+-rw-r--r-- 1 runner runner  138064 Dec 16 03:15 A21-after-signup.png
+-rw-r--r-- 1 runner runner   13963 Dec 16 03:15 A21-after-signup.xml
+-rw-r--r-- 1 runner runner  146466 Dec 16 03:17 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:17 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  146472 Dec 16 03:17 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:17 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  146870 Dec 16 03:16 A5-filters-active.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:16 A5-filters-active.xml
+-rw-r--r-- 1 runner runner  146855 Dec 16 03:16 A6-zero-results.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:16 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  146524 Dec 16 03:17 A9-trip-top.png
+-rw-r--r-- 1 runner runner   13924 Dec 16 03:17 A9-trip-top.xml
+-rw-r--r-- 1 runner runner  153282 Dec 16 03:23 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   21114 Dec 16 03:23 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  500584 Dec 16 03:23 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   20175 Dec 16 03:23 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  194008 Dec 16 03:23 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   15370 Dec 16 03:23 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  170237 Dec 16 03:24 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   15950 Dec 16 03:24 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  517069 Dec 16 03:22 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   25515 Dec 16 03:22 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  502242 Dec 16 03:22 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28171 Dec 16 03:22 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  468456 Dec 16 03:22 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   29993 Dec 16 03:22 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  621146 Dec 16 03:23 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   15221 Dec 16 03:23 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1549924 Dec 16 03:24 lc.txt
