@@ -1,0 +1,344 @@
+Performing Streamed Install
+Success
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+##### STAGE 0: version check #####
+    versionCode=47 minSdk=24 targetSdk=36
+    versionName=1.45
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.45
+ VERSIONCODE OK 47
+ SCREEN H=2400
+ NAVCUT=2140
+##### sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == P1-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  44 USD | Speed boat adventure | › | More trips | See all | Super Safari | Half day  ·  19 left | 66 USD | New | Tiran Island boat trip | Full day  ·  20 left | 55 USD | Submarine | Half day  ·  20 seats left | Home | Explore | Bookings | Account
+saved xml P1-home
+shot P1-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  44 USD | Speed boat adventure | › | More trips | See all | Super Safari | Half day  ·  19 left | 66 USD | New | Tiran Island boat trip | Full day  ·  20 left | 55 USD | Submarine | Half day  ·  20 seats left | Home | Explore | Bookings | Account
+##### carousel + card sizes #####
+ CARDS(home-top):
+   card [42,527] 996x515 px = 379.4 x 196.2 dp
+   card [42,1232] 415x604 px = 158.1 x 230.1 dp
+   card [489,1232] 415x604 px = 158.1 x 230.1 dp
+ SCROLL: moved
+ == P1-home-scrolled-1
+ ON SCREEN: Super Safari | Half day  ·  19 left | 66 USD | New | Tiran Island boat trip | Full day  ·  20 left | 55 USD | Submarine | Half day  ·  20 seats left | 33 USD | Nearby trips | See all | Boat trip to Ras Mohammed and White Island | 61 USD | Evening cruise | Half day  ·  20 left | 50 USD | Bedouin dinner with camel ride | 39 USD | All trips | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml P1-home-scrolled-1
+shot P1-home-scrolled-1
+ CARDS(home-scrolled):
+   card [42,128] 415x396 px = 158.1 x 150.9 dp
+   card [489,128] 415x396 px = 158.1 x 150.9 dp
+   card [42,604] 996x377 px = 379.4 x 143.6 dp
+   card [42,1166] 415x604 px = 158.1 x 230.1 dp
+   card [489,1166] 415x604 px = 158.1 x 230.1 dp
+##### A16 card #####
+tap 'Bookings' at [671 2267]
+ == P1-A16-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+saved xml P1-A16-bookings
+shot P1-A16-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+##### A17 details (tap the card) #####
+ card at [540 1487]
+ == P1-A17-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+saved xml P1-A17-top
+shot P1-A17-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ TXT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | 55 USD | Booking total | Confirm booking
+ CODES: []
+ CTA_AT_TOP: False
+ == P1-A17-scroll-1
+ ON SCREEN: Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Booking total | Confirm booking
+saved xml P1-A17-scroll-1
+shot P1-A17-scroll-1
+ == P1-A17-scroll-2
+ ON SCREEN: Show all 90 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+saved xml P1-A17-scroll-2
+shot P1-A17-scroll-2
+ == P1-A17-scroll-3
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+saved xml P1-A17-scroll-3
+shot P1-A17-scroll-3
+ == P1-A17-scroll-4
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+saved xml P1-A17-scroll-4
+shot P1-A17-scroll-4
+ TXT: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+ CODES: []
+ CTA_AT_TOP: False
+ == P1-A17-bottom
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+saved xml P1-A17-bottom
+shot P1-A17-bottom
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+ TXT: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+ CODES: []
+ CTA_AT_TOP: False
+##### A18 cancel sheet from inside A17 #####
+ MISS exact 'cancel booking'
+ MISS text 'cancel booking'
+ MISS cancel booking
+ == P1-A18-sheet
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+saved xml P1-A18-sheet
+shot P1-A18-sheet
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+ TXT: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Confirm booking
+ CODES: []
+ CTA_AT_TOP: False
+ (dismiss, keep the booking)
+ MISS exact 'keep booking'
+ (no keep button on screen)
+ == P1-A18-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+saved xml P1-A18-after-dismiss
+shot P1-A18-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | D3SZKM | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 09:13 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | XGC4GH | Home | Explore | Account
+no crash
+--- EN done ---
+##### AR fresh start #####
+ tapx 'تسجيل الدخول' at [438 1959]
+ == P2-ar-signin
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+saved xml P2-ar-signin
+shot P2-ar-signin
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | إظهار | كلمة السر | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | إنشاء حساب | جديد عندنا؟ 
+ AR FIELDS: 2
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+ tapx 'تسجيل الدخول' at [540 1404]
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+ == P2-ar-home
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | ‹ | مغامرة قارب السرعة | شوف الكل | رحلات أخرى | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦55 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 19 مقعدًا | ⁦66 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml P2-ar-home
+shot P2-ar-home
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | ‹ | مغامرة قارب السرعة | شوف الكل | رحلات أخرى | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦55 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 19 مقعدًا | ⁦66 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | حسابي | حجوزاتي | استكشف | الرئيسية
+ CARDS(ar-home):
+   card [42,527] 996x515 px = 379.4 x 196.2 dp
+   card [74,1232] 415x604 px = 158.1 x 230.1 dp
+   card [489,1232] 415x604 px = 158.1 x 230.1 dp
+##### AR A16 #####
+tap 'حجوزاتي' at [409 2267]
+ == P2-ar-A16
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | D3SZKM | ⁨Test DesignReview⁩  ·  ⁧⁦1⁩ مقعد⁩ | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 09:13 | محجوز | ⁦55 دولار⁩ | إجمالي الحجز | ⁦0 دولار⁩ | المدفوع | الباقي | اعرض الـQR | إلغاء الحجز | احجز تاني | تغيير عدد الأشخاص | XGC4GH | حسابي | استكشف | الرئيسية
+saved xml P2-ar-A16
+shot P2-ar-A16
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | D3SZKM | ⁨Test DesignReview⁩  ·  ⁧⁦1⁩ مقعد⁩ | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 09:13 | محجوز | ⁦55 دولار⁩ | إجمالي الحجز | ⁦0 دولار⁩ | المدفوع | الباقي | اعرض الـQR | إلغاء الحجز | احجز تاني | تغيير عدد الأشخاص | XGC4GH | حسابي | استكشف | الرئيسية
+##### AR A17 #####
+ == P2-ar-A17-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | أكد الحجز | ⁦55 دولار⁩ | إجمالي الحجز
+saved xml P2-ar-A17-top
+shot P2-ar-A17-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | أكد الحجز | ⁦55 دولار⁩ | إجمالي الحجز
+ TXT: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | أكد الحجز | ⁦55 دولار⁩ | إجمالي الحجز
+ CODES: []
+ CTA_AT_TOP: False
+ == P2-ar-A17-scroll-1
+ ON SCREEN: الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A17-scroll-1
+shot P2-ar-A17-scroll-1
+ == P2-ar-A17-scroll-2
+ ON SCREEN: الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A17-scroll-2
+shot P2-ar-A17-scroll-2
+ == P2-ar-A17-scroll-3
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A17-scroll-3
+shot P2-ar-A17-scroll-3
+ == P2-ar-A17-scroll-4
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A17-scroll-4
+shot P2-ar-A17-scroll-4
+ == P2-ar-A17-bottom
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A17-bottom
+shot P2-ar-A17-bottom
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+ TXT: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+ CODES: []
+ CTA_AT_TOP: False
+##### AR A18 #####
+ MISS exact 'إلغاء الحجز'
+ MISS text 'إلغاء الحجز'
+ MISS AR cancel
+ == P2-ar-A18
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+saved xml P2-ar-A18
+shot P2-ar-A18
+ ON SCREEN: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+ TXT: المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦55 دولار⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | أكد الحجز | إجمالي الحجز
+ CODES: []
+ CTA_AT_TOP: False
+no crash
+--- AR done ---
+total 7096
+-rw-r--r-- 1 runner runner  207930 Dec 16 10:40 P1-A16-bookings.png
+-rw-r--r-- 1 runner runner   17138 Dec 16 10:40 P1-A16-bookings.xml
+-rw-r--r-- 1 runner runner  150165 Dec 16 10:41 P1-A17-bottom.png
+-rw-r--r-- 1 runner runner   13036 Dec 16 10:41 P1-A17-bottom.xml
+-rw-r--r-- 1 runner runner  182150 Dec 16 10:40 P1-A17-scroll-1.png
+-rw-r--r-- 1 runner runner   18476 Dec 16 10:40 P1-A17-scroll-1.xml
+-rw-r--r-- 1 runner runner  158847 Dec 16 10:40 P1-A17-scroll-2.png
+-rw-r--r-- 1 runner runner   14383 Dec 16 10:40 P1-A17-scroll-2.xml
+-rw-r--r-- 1 runner runner  150190 Dec 16 10:40 P1-A17-scroll-3.png
+-rw-r--r-- 1 runner runner   13036 Dec 16 10:40 P1-A17-scroll-3.xml
+-rw-r--r-- 1 runner runner  150165 Dec 16 10:41 P1-A17-scroll-4.png
+-rw-r--r-- 1 runner runner   13036 Dec 16 10:41 P1-A17-scroll-4.xml
+-rw-r--r-- 1 runner runner  177445 Dec 16 10:40 P1-A17-top.png
+-rw-r--r-- 1 runner runner   16125 Dec 16 10:40 P1-A17-top.xml
+-rw-r--r-- 1 runner runner  207959 Dec 16 10:41 P1-A18-after-dismiss.png
+-rw-r--r-- 1 runner runner   17138 Dec 16 10:41 P1-A18-after-dismiss.xml
+-rw-r--r-- 1 runner runner  150165 Dec 16 10:41 P1-A18-sheet.png
+-rw-r--r-- 1 runner runner   13036 Dec 16 10:41 P1-A18-sheet.xml
+-rw-r--r-- 1 runner runner  706331 Dec 16 10:39 P1-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   38322 Dec 16 10:39 P1-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  779633 Dec 16 10:39 P1-home.png
+-rw-r--r-- 1 runner runner   29971 Dec 16 10:39 P1-home.xml
+-rw-r--r-- 1 runner runner  194161 Dec 16 10:44 P2-ar-A16.png
+-rw-r--r-- 1 runner runner   17268 Dec 16 10:44 P2-ar-A16.xml
+-rw-r--r-- 1 runner runner  152027 Dec 16 10:45 P2-ar-A17-bottom.png
+-rw-r--r-- 1 runner runner   13216 Dec 16 10:45 P2-ar-A17-bottom.xml
+-rw-r--r-- 1 runner runner  191421 Dec 16 10:44 P2-ar-A17-scroll-1.png
+-rw-r--r-- 1 runner runner   18356 Dec 16 10:44 P2-ar-A17-scroll-1.xml
+-rw-r--r-- 1 runner runner  172117 Dec 16 10:44 P2-ar-A17-scroll-2.png
+-rw-r--r-- 1 runner runner   15967 Dec 16 10:44 P2-ar-A17-scroll-2.xml
+-rw-r--r-- 1 runner runner  151372 Dec 16 10:44 P2-ar-A17-scroll-3.png
+-rw-r--r-- 1 runner runner   13216 Dec 16 10:44 P2-ar-A17-scroll-3.xml
+-rw-r--r-- 1 runner runner  152027 Dec 16 10:45 P2-ar-A17-scroll-4.png
+-rw-r--r-- 1 runner runner   13216 Dec 16 10:45 P2-ar-A17-scroll-4.xml
+-rw-r--r-- 1 runner runner  193944 Dec 16 10:44 P2-ar-A17-top.png
+-rw-r--r-- 1 runner runner   16436 Dec 16 10:44 P2-ar-A17-top.xml
+-rw-r--r-- 1 runner runner  152027 Dec 16 10:45 P2-ar-A18.png
+-rw-r--r-- 1 runner runner   13216 Dec 16 10:45 P2-ar-A18.xml
+-rw-r--r-- 1 runner runner  787134 Dec 16 10:43 P2-ar-home.png
+-rw-r--r-- 1 runner runner   30225 Dec 16 10:43 P2-ar-home.xml
+-rw-r--r-- 1 runner runner  113154 Dec 16 10:42 P2-ar-signin.png
+-rw-r--r-- 1 runner runner   10947 Dec 16 10:42 P2-ar-signin.xml
+-rw-r--r-- 1 runner runner 1518476 Dec 16 10:45 lc.txt
