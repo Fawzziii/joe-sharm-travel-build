@@ -1,0 +1,164 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == X0-home-before
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X0-home-before
+shot X0-home-before
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### A: open WV7P2R and cancel #####
+tap 'Bookings' at [532 611]
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ == S-WV7P2R-list
+ ON SCREEN: All bookings | WV7P2R | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+saved xml S-WV7P2R-list
+shot S-WV7P2R-list
+ TXT: All bookings | WV7P2R | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ FIELDS: 1
+ card at []
+MISS text among: Cancel booking
+ MISS cancel booking
+MISS text among: Yes, cancel
+ no Yes,cancel - trying a reason chip first
+ reason chip at [147 2234]
+ == X1b-reason
+ ON SCREEN: Welcome | Joe Sharm Admin | J | WV7P2R | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X1b-reason
+shot X1b-reason
+ TXT: Welcome | Joe Sharm Admin | J | WV7P2R | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+MISS text among: Yes, cancel
+MISS text among: Cancel booking
+ bottom CTA at [283 1797]
+ shot X2-after-yes
+ == X3-after-cancel
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml X3-after-cancel
+shot X3-after-cancel
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+##### B: counters right after #####
+tap 'Home' at [147 2267]
+ == X4-home-after
+ ON SCREEN: Welcome | Joe Sharm Admin | J | WV7P2R | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X4-home-after
+shot X4-home-after
+ TXT: Welcome | Joe Sharm Admin | J | WV7P2R | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### C: force-stop + relaunch, is it still cancelled? #####
+ == X5-after-relaunch
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X5-after-relaunch
+shot X5-after-relaunch
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+tap 'Home' at [147 2267]
+ == X6-home-reload
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X6-home-reload
+shot X6-home-reload
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+tap 'Bookings' at [532 611]
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ == S-WV7P2R-list
+ ON SCREEN: All bookings | WV7P2R | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+saved xml S-WV7P2R-list
+shot S-WV7P2R-list
+ TXT: All bookings | WV7P2R | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ FIELDS: 1
+ card at []
+##### D: scan WV7P2R right after cancel #####
+MISS text among: Home الرئيسية
+MISS text among: Scan ticket امسح التذكرة
+ MISS scan
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == X7-scan-after-cancel
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml X7-scan-after-cancel
+shot X7-scan-after-cancel
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+##### E: cancel UGHTCT again and scan #####
+MISS text among: Bookings الحجوزات
+ MISS field hint 'search name or code'
+ == S-UGHTCT-list
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-UGHTCT-list
+shot S-UGHTCT-list
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ card at []
+MISS text among: Cancel booking
+MISS text among: Yes, cancel
+MISS text among: Home الرئيسية
+MISS text among: Scan ticket امسح التذكرة
+ MISS scan2
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == X11-scan-ughtct
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml X11-scan-ughtct
+shot X11-scan-ughtct
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+MISS text among: Home الرئيسية
+ == X12-home-final
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml X12-home-final
+shot X12-home-final
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+no crash
+--- cancel persistence done ---
+total 13956
+-rw-r--r-- 1 runner runner 1393682 Dec 16 13:52 S-UGHTCT-list.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:52 S-UGHTCT-list.xml
+-rw-r--r-- 1 runner runner   98327 Dec 16 13:51 S-WV7P2R-list.png
+-rw-r--r-- 1 runner runner   12892 Dec 16 13:51 S-WV7P2R-list.xml
+-rw-r--r-- 1 runner runner  188559 Dec 16 13:48 X0-home-before.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 13:48 X0-home-before.xml
+-rw-r--r-- 1 runner runner   53593 Dec 16 13:54 X11-scan-ughtct.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:54 X11-scan-ughtct.xml
+-rw-r--r-- 1 runner runner 1393550 Dec 16 13:54 X12-home-final.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:54 X12-home-final.xml
+-rw-r--r-- 1 runner runner  183181 Dec 16 13:49 X1b-reason.png
+-rw-r--r-- 1 runner runner   24019 Dec 16 13:49 X1b-reason.xml
+-rw-r--r-- 1 runner runner  161688 Dec 16 13:49 X2-after-yes.png
+-rw-r--r-- 1 runner runner  161688 Dec 16 13:49 X3-after-cancel.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 13:49 X3-after-cancel.xml
+-rw-r--r-- 1 runner runner  183255 Dec 16 13:50 X4-home-after.png
+-rw-r--r-- 1 runner runner   24019 Dec 16 13:50 X4-home-after.xml
+-rw-r--r-- 1 runner runner  188600 Dec 16 13:50 X5-after-relaunch.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 13:50 X5-after-relaunch.xml
+-rw-r--r-- 1 runner runner  188600 Dec 16 13:50 X6-home-reload.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 13:50 X6-home-reload.xml
+-rw-r--r-- 1 runner runner   53777 Dec 16 13:52 X7-scan-after-cancel.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:52 X7-scan-after-cancel.xml
+-rw-r--r-- 1 runner runner 9806660 Dec 16 13:54 lc.txt
