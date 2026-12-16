@@ -1,0 +1,274 @@
+Performing Streamed Install
+Success
+    versionCode=51 minSdk=24 targetSdk=36
+    versionName=1.49
+##### STAGE 0: version check #####
+    versionCode=51 minSdk=24 targetSdk=36
+    versionName=1.49
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.49
+ VERSIONCODE OK 51
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == S-00-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+saved xml S-00-home
+shot S-00-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Still to collect | 396 USD | Money | Bookings still to collect | 7 bookings | Manage prices | › | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### A: scan YAS2CR (ready to board) #####
+tap 'Scan ticket' at [283 1546]
+ == S-A0-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml S-A0-scanner
+shot S-A0-scanner
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == S-A1-ready
+ ON SCREEN: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+saved xml S-A1-ready
+shot S-A1-ready
+ TXT: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### B: check in #####
+tap 'Check in' at [540 1741]
+ == S-B1-checked
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+saved xml S-B1-checked
+shot S-B1-checked
+ TXT: Action could not finish | You are not allowed to do this. | Close
+ FIELDS: 0
+##### C: same code again -> already checked in #####
+MISS text among: Scan next امسح التالي
+ == S-C0-scanner2
+ ON SCREEN: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+saved xml S-C0-scanner2
+shot S-C0-scanner2
+ TXT: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [540 1874]
+ == S-C1-already
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 person | hi | Remaining: 66 USD | Tiran Island boat trip  ·  2026-12-17 08:30 | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Remaining: 55 USD | Home | Manage | Bookings | Profile
+saved xml S-C1-already
+shot S-C1-already
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Super Safari  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 person | hi | Remaining: 66 USD | Tiran Island boat trip  ·  2026-12-17 08:30 | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Remaining: 55 USD | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### D: fake code ZZZZZZ #####
+MISS text among: Try again حاول تاني
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan next امسح التالي
+ == S-D0-scanner3
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-D0-scanner3
+shot S-D0-scanner3
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == S-D1-notfound
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml S-D1-notfound
+shot S-D1-notfound
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+##### E: cancelled booking UGHTCT #####
+MISS text among: Close إغلاق
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan next امسح التالي
+ == S-E0-scanner4
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-E0-scanner4
+shot S-E0-scanner4
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == S-E1-cancelled
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml S-E1-cancelled
+shot S-E1-cancelled
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+##### F: reset check-in #####
+MISS text among: Close إغلاق
+MISS text among: Bookings الحجوزات
+ == S-F0-bookings
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-F0-bookings
+shot S-F0-bookings
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+MISS text among: YAS2CR
+ == S-F1-detail
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-F1-detail
+shot S-F1-detail
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+MISS text among: Reset check-in
+ MISS field hint 'reason'
+ == S-F3-reason-typed
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-F3-reason-typed
+shot S-F3-reason-typed
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+MISS text among: Reset check-in
+MISS text among: Confirm تأكيد
+ == S-F4-reset-done
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-F4-reset-done
+shot S-F4-reset-done
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan ticket امسح التذكرة
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [414 1615]
+ == S-F5-ready-again
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml S-F5-ready-again
+shot S-F5-ready-again
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+##### G: move to another date style #####
+MISS text among: Move to another date
+##### H: confirm cash received from dashboard #####
+MISS text among: Home الرئيسية
+MISS text among: Confirm cash received
+ == S-H1-cash
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml S-H1-cash
+shot S-H1-cash
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+##### I: admin booking detail #####
+MISS text among: Bookings الحجوزات
+ card at []
+MISS text among: YAS2CR
+##### J: tourist side — price + copy #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+tap 'Bookings' at [671 2267]
+ tourist card at [540 789]
+ == S-J1-tourist-booking
+ ON SCREEN: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+saved xml S-J1-tourist-booking
+shot S-J1-tourist-booking
+ TXT: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ FIELDS: 0
+ copy node at [665 1227]
+ shot S-J2-copy-04
+ shot S-J3-copy-12
+ shot S-J4-copy-30
+ == S-J5-copy-after
+ ON SCREEN: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+saved xml S-J5-copy-after
+shot S-J5-copy-after
+ TXT: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ FIELDS: 0
+ CLIP: No shell command implementation. 
+##### K: phone field +20 #####
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ tap text 'Tiran Island boat trip' at [249 1719]
+ tap text 'book now' at [841 2218]
+ tap field 'hotel name or address' at [540 1573]
+ typed 'hotel name or address' OK
+ tapx 'sign in to confirm' at [801 2221]
+ == S-K0-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml S-K0-gate
+shot S-K0-gate
+ TXT: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here? | Sign Up
+ FIELDS: 2
+ tapx 'sign up' at [641 1915]
+ == S-K1-signup
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20  | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+saved xml S-K1-signup
+shot S-K1-signup
+ TXT: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20 | Sign Up | Continue with Google | Already have an account? | Sign in | By signing up you agree to the | Terms
+ FIELDS: 4
+ FIELDS: 4
+tap field 3 at [592 1487]
+ == S-K2-phone
+ ON SCREEN: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20 101 234 5678 | Sign Up
+saved xml S-K2-phone
+shot S-K2-phone
+ TXT: ← | Joe Sharm Travel | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Full name | Email | Password | Show | At least 6 characters. | +20 101 234 5678 | Sign Up
+ FIELDS: 4
+no crash
+--- 1.49 suite done ---
+total 13604
+-rw-r--r-- 1 runner runner  713138 Dec 16 12:42 S-00-home.png
+-rw-r--r-- 1 runner runner   22658 Dec 16 12:42 S-00-home.xml
+-rw-r--r-- 1 runner runner  163435 Dec 16 12:42 S-A0-scanner.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 12:42 S-A0-scanner.xml
+-rw-r--r-- 1 runner runner  126642 Dec 16 12:43 S-A1-ready.png
+-rw-r--r-- 1 runner runner   13265 Dec 16 12:43 S-A1-ready.xml
+-rw-r--r-- 1 runner runner  119305 Dec 16 12:43 S-B1-checked.png
+-rw-r--r-- 1 runner runner    2834 Dec 16 12:43 S-B1-checked.xml
+-rw-r--r-- 1 runner runner  126582 Dec 16 12:43 S-C0-scanner2.png
+-rw-r--r-- 1 runner runner   13265 Dec 16 12:43 S-C0-scanner2.xml
+-rw-r--r-- 1 runner runner  201255 Dec 16 12:44 S-C1-already.png
+-rw-r--r-- 1 runner runner   18141 Dec 16 12:44 S-C1-already.xml
+-rw-r--r-- 1 runner runner 1393654 Dec 16 12:44 S-D0-scanner3.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:44 S-D0-scanner3.xml
+-rw-r--r-- 1 runner runner   54488 Dec 16 12:45 S-D1-notfound.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 12:45 S-D1-notfound.xml
+-rw-r--r-- 1 runner runner 1393911 Dec 16 12:45 S-E0-scanner4.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:45 S-E0-scanner4.xml
+-rw-r--r-- 1 runner runner   54528 Dec 16 12:46 S-E1-cancelled.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 12:46 S-E1-cancelled.xml
+-rw-r--r-- 1 runner runner 1393973 Dec 16 12:46 S-F0-bookings.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:46 S-F0-bookings.xml
+-rw-r--r-- 1 runner runner 1393973 Dec 16 12:46 S-F1-detail.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:46 S-F1-detail.xml
+-rw-r--r-- 1 runner runner 1393723 Dec 16 12:47 S-F3-reason-typed.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:47 S-F3-reason-typed.xml
+-rw-r--r-- 1 runner runner 1393821 Dec 16 12:47 S-F4-reset-done.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:47 S-F4-reset-done.xml
+-rw-r--r-- 1 runner runner   54640 Dec 16 12:48 S-F5-ready-again.png
+-rw-r--r-- 1 runner runner    7107 Dec 16 12:48 S-F5-ready-again.xml
+-rw-r--r-- 1 runner runner 1394140 Dec 16 12:48 S-H1-cash.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 12:48 S-H1-cash.xml
+-rw-r--r-- 1 runner runner  156976 Dec 16 12:52 S-J1-tourist-booking.png
+-rw-r--r-- 1 runner runner   16704 Dec 16 12:52 S-J1-tourist-booking.xml
+-rw-r--r-- 1 runner runner  165935 Dec 16 12:52 S-J2-copy-04.png
+-rw-r--r-- 1 runner runner  171258 Dec 16 12:52 S-J3-copy-12.png
+-rw-r--r-- 1 runner runner  171258 Dec 16 12:52 S-J4-copy-30.png
+-rw-r--r-- 1 runner runner  156976 Dec 16 12:52 S-J5-copy-after.png
+-rw-r--r-- 1 runner runner   16704 Dec 16 12:52 S-J5-copy-after.xml
+-rw-r--r-- 1 runner runner  121087 Dec 16 12:54 S-K0-gate.png
+-rw-r--r-- 1 runner runner   11932 Dec 16 12:54 S-K0-gate.xml
+-rw-r--r-- 1 runner runner  148570 Dec 16 12:55 S-K1-signup.png
+-rw-r--r-- 1 runner runner   15654 Dec 16 12:55 S-K1-signup.xml
+-rw-r--r-- 1 runner runner  178602 Dec 16 12:55 S-K2-phone.png
+-rw-r--r-- 1 runner runner   13263 Dec 16 12:55 S-K2-phone.xml
+-rw-r--r-- 1 runner runner  916637 Dec 16 12:55 lc.txt
