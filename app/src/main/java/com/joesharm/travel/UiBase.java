@@ -1037,17 +1037,6 @@ abstract class UiBase extends Activity {
     }
 
 
-    /**
-     * DS-14.1: a row is laid out in the reader's direction. Set explicitly, because a row built
-     * before it is attached did not always inherit the screen's direction and came out left to right
-     * in Arabic. Nothing reverses children by hand any more.
-     */
-    <T extends View> T dir(T v) {
-        v.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-        return v;
-    }
-
-
     /** DS-9: a plain row is 56dp tall whatever the text inside it says. */
     LinearLayout plainRow() {
         LinearLayout r = new LinearLayout(this);
@@ -1055,7 +1044,6 @@ abstract class UiBase extends Activity {
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setMinimumHeight(dp(56));
         r.setPadding(dp(16), 0, dp(16), 0);
-        r.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         return r;
     }
 
@@ -1258,6 +1246,11 @@ abstract class UiBase extends Activity {
 
     void applyDirection(View root) {
         root.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        // Temporary probe for the Arabic pass: read it with  adb logcat -s JSDIR
+        android.util.Log.i("JSDIR", "applyDirection rtl=" + rtl()
+                + " root=" + root.getLayoutDirection()
+                + " config=" + root.getResources().getConfiguration().getLayoutDirection()
+                + " supportsRtl=" + (getApplicationInfo().flags != 0));
     }
 
 

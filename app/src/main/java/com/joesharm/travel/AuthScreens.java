@@ -703,7 +703,9 @@ abstract class AuthScreens extends UiHelpers {
         bar.setBackground(bg);
         bar.setElevation(dp(8));
         for (int n = 0; n < keys.length; n++) {
-            final int i = rtl() ? keys.length - 1 - n : n;
+            // The framework lays the row out right to left in Arabic, so the items stay in their
+            // logical order: reversing them here as well put Home on the wrong edge.
+            final int i = n;
             final boolean on = i == tab;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);

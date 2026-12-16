@@ -86,6 +86,9 @@ abstract class BookingScreens extends ExtraScreens {
         final String shownPhone = k.phone != null && !k.phone.isEmpty() ? k.phone : store.localPhone(k.id);
         if (adminUi() && !shownPhone.isEmpty()) drow(who, T("phone"), ltrBlock(shownPhone), INK);
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
+        // Temporary probe for the cancelled-by line: read it with  adb logcat -s JSDIR
+        android.util.Log.i("JSDIR", "cancelledBy=[" + k.cancelledBy + "] bookingUid=[" + k.uid
+                + "] name=[" + k.name + "] resolved=[" + adminName(k.cancelledBy) + "]");
         if (!live && !k.cancelledBy.isEmpty()) {
             String by = k.cancelledBy.equals(k.uid) || "tourist".equals(k.cancelledBy) ? k.name
                     : adminName(k.cancelledBy);
@@ -271,7 +274,7 @@ abstract class BookingScreens extends ExtraScreens {
         }
         for (int i = 0; i < trips.size(); i++) {
             final Store.Trip t = trips.get(i);
-            LinearLayout row = dir(new LinearLayout(this));
+            LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(72));
             row.setPadding(dp(16), dp(8), dp(16), dp(8));
@@ -867,7 +870,7 @@ abstract class BookingScreens extends ExtraScreens {
     View dateFilterChips() {
         android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = dir(new LinearLayout(this));
+        LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         final String[] keys = {"", "today", "tomorrow"};
         // The pay row already has an "All": this one says what it clears, the date.

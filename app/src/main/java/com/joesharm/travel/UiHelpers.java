@@ -836,7 +836,7 @@ abstract class UiHelpers extends UiWidgets {
     View payFilterChips() {
         android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = dir(new LinearLayout(this));
+        LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         final String[] keys = {"", "unpaid", "deposit", "paid", "cancelled"};
         String[] labels = {T("all"), T("unpaid_chip"), T("deposit_chip"), T("paid_tag"), T("cancelled_tag")};
@@ -918,7 +918,7 @@ abstract class UiHelpers extends UiWidgets {
 
 
     void kv(LinearLayout box, String key, String val, int valColor) {
-        LinearLayout row = dir(new LinearLayout(this));
+        LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView kt = tv(key, 13, MUTED, false);
         row.addView(kt, new LinearLayout.LayoutParams(-2, -2));

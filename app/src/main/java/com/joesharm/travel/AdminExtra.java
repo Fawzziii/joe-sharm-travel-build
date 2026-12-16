@@ -216,7 +216,7 @@ class AdminExtra {
         last.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go.run(); } });
     }
     static void line(MainActivity m, LinearLayout c, String label, String value) {
-        LinearLayout r = m.dir(new LinearLayout(m));
+        LinearLayout r = new LinearLayout(m);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(0, m.dp(5), 0, m.dp(5));
         TextView l = m.tv(label, 13, MainActivity.MUTED, false);
@@ -914,7 +914,7 @@ class AdminExtra {
             c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(10));
             c.setBackground(m.round(0xFFFFFFFF, 20));
             c.setElevation(m.dp(2));
-            LinearLayout head = m.dir(new LinearLayout(m));
+            LinearLayout head = new LinearLayout(m);
             head.setGravity(Gravity.CENTER_VERTICAL);
             TextView title = m.tv(rows.get(0).title, 15, MainActivity.INK, true);
             title.setMaxLines(2);
@@ -924,6 +924,11 @@ class AdminExtra {
             head.addView(count);
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
+            // Temporary probe for the Arabic pass: read it with  adb logcat -s JSDIR
+            head.post(new Runnable() { public void run() {
+                android.util.Log.i("JSDIR", "manifest head dir=" + head.getLayoutDirection()
+                        + " children=" + head.getChildCount());
+            } });
             // A 4dp bar says the same thing at a glance: how much of the boat has boarded.
             FrameLayout track = new FrameLayout(m);
             track.setBackground(m.round(0xFFEDE6D6, 2));
@@ -952,11 +957,11 @@ class AdminExtra {
                 }
                 firstRow = false;
                 // Two lines: the name with its state beside it, then who and when underneath.
-                LinearLayout row = m.dir(new LinearLayout(m));
+                LinearLayout row = new LinearLayout(m);
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setMinimumHeight(m.dp(56));
                 row.setPadding(0, m.dp(8), 0, m.dp(8));
-                LinearLayout top = m.dir(new LinearLayout(m));
+                LinearLayout top = new LinearLayout(m);
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 TextView who = m.tv(m.friendlyName(k.name), 17, MainActivity.INK, true);
                 who.setMaxLines(1);
@@ -995,7 +1000,7 @@ class AdminExtra {
         String[][] kinds = {{"today", "scanlog_today"}, {"week", "this_week"}, {"all", "all_kinds"}};
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(m);
         hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips = m.dir(new LinearLayout(m));
+        LinearLayout chips = new LinearLayout(m);
         chips.setGravity(Gravity.CENTER_VERTICAL);
         for (final String[] k : kinds) {
             TextView c = m.pickChip(m.T(k[1]), scanLogRange.equals(k[0]));
@@ -1124,7 +1129,7 @@ class AdminExtra {
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setMinimumHeight(m.dp(56));
                 row.setPadding(0, m.dp(8), 0, m.dp(8));
-                LinearLayout top = m.dir(new LinearLayout(m));
+                LinearLayout top = new LinearLayout(m);
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 String nm = bk != null ? m.friendlyName(bk.name) : ref;
                 top.addView(m.tv(nm + (bk != null ? "  \u00b7  " + bk.code : ""), 15, MainActivity.INK, true),
@@ -1285,7 +1290,7 @@ class AdminExtra {
                 card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
             }
             first = false;
-            LinearLayout row = m.dir(new LinearLayout(m));
+            LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(56));
             LinearLayout col = new LinearLayout(m);
