@@ -1,0 +1,73 @@
+Performing Streamed Install
+Success
+    versionCode=64 minSdk=24 targetSdk=36
+    versionName=1.62
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=64 minSdk=24 targetSdk=36
+    versionName=1.62
+    versionCode=64 minSdk=24 targetSdk=36
+    versionName=1.62
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.62
+ VERSIONCODE OK 64
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+shot 162-admin-en-profile-version
+saved xml 162-admin-en-profile-version
+ md5-ok 162-admin-en-profile-version
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 5 | Boarded | 1 | Cancelled | 8 | Expected revenue | 341 USD | Collected cash | 121 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+##### switch to AR: create a QA booking then shoot the AR cancel sheet #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 5 | Boarded | 1 | Cancelled | 8 | Expected revenue | 341 USD | Collected cash | 121 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TAP 'AR' at [894 909]
+ AR LANG OK
+ TAP 'إضافة حجز' at [546 1472]
+ TAP 'رحلة مركب لجزيرة تيران' at [666 522]
+shot 162-admin-ar-qa-form
+saved xml 162-admin-ar-qa-form
+ md5-ok 162-admin-ar-qa-form
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | رحلة مركب لجزيرة تيران@[638,376] | تغيير الرحلة@[140,377] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[540,515] | تغيير الموعد@[540,628] | الاسم@[540,759] | أحمد حسن@[540,884] | رقم التليفون@[540,1031] | +20 100 000 0000@[540,1156] | مكان الاستلام@[540,1303] | اسم الفندق أو العنوان@[540,1428] | عدد المقاعد@[540,1575] | 1@[540,1700] | المطلوب تحصيله@[607,1900] | ⁦55 دولار⁩@[151,1900] | إضافة حجز@[540,2081] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ edit #1 at [540 884]
+ edit #2 at [540 1156]
+ bottom CTA at [540 2081]
+shot 162-admin-ar-qa-after-create
+saved xml 162-admin-ar-qa-after-create
+ md5-ok 162-admin-ar-qa-after-create
+ ON SCREEN: الحجز اتضاف | ‪SVXB7U‬ | TEST - 1.62 Review  ·  شخص واحد | رحلة مركب لجزيرة تيران  ·  السبت، 26 ديسمبر · ⁦8:30⁩ ص | تم | الحجز بتاعي
+ TXT: الحجز اتضاف | ‪SVXB7U‬ | TEST - 1.62 Review  ·  شخص واحد | رحلة مركب لجزيرة تيران  ·  السبت، 26 ديسمبر · ⁦8:30⁩ ص | تم | الحجز بتاعي
+ NODES: الحجز اتضاف@[540,1680] | ‪SVXB7U‬@[540,1839] | TEST - 1.62 Review  ·  شخص واحد@[540,1969] | رحلة مركب لجزيرة تيران  ·  السبت، 26@[540,2046] | تم@[797,2199] | الحجز بتاعي@[357,2199]
+ QA CODE: SVXB7U
+ edit #1 at [540 424]
+ CODE 'SVXB7U' at [540 1095]
+shot 162-admin-ar-qa-detail
+saved xml 162-admin-ar-qa-detail
+ md5-ok 162-admin-ar-qa-detail
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪SVXB7U‬ | محجوز | الرحلة | التاريخ والوقت | السبت، 26 ديسمبر · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.62 Review | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 16 ديسمبر 2026 · 11:45 م | كلّم العميل واتساب | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩
+ TAP 'إلغاء الحجز' at []
+ MISS AR cancel button
+##### switch to EN #####
+shot L0-profile-en
+saved xml L0-profile-en
+ md5-ok L0-profile-en
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 15 | الحجوزات الشغالة | 6 | اتسجل حضورهم | 1 | الملغية | 8 | الدخل المتوقع | ⁦396 دولار⁩ | الكاش المحصل | ⁦121 دولار⁩ | عدد الرحلات | كل الحسابات بحجوزاتها | المستخدمين | ‹ | الرئيسية | الإدارة | الحجوزات
+ TAP 'EN' at [894 909]
+ EN LANG OK
+##### EN prices #####
