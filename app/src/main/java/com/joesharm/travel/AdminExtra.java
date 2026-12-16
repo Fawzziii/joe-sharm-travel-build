@@ -216,7 +216,7 @@ class AdminExtra {
         last.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go.run(); } });
     }
     static void line(MainActivity m, LinearLayout c, String label, String value) {
-        LinearLayout r = new LinearLayout(m);
+        LinearLayout r = m.dir(new LinearLayout(m));
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setPadding(0, m.dp(5), 0, m.dp(5));
         TextView l = m.tv(label, 13, MainActivity.MUTED, false);
@@ -914,7 +914,7 @@ class AdminExtra {
             c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(10));
             c.setBackground(m.round(0xFFFFFFFF, 20));
             c.setElevation(m.dp(2));
-            LinearLayout head = new LinearLayout(m);
+            LinearLayout head = m.dir(new LinearLayout(m));
             head.setGravity(Gravity.CENTER_VERTICAL);
             TextView title = m.tv(rows.get(0).title, 15, MainActivity.INK, true);
             title.setMaxLines(2);
@@ -952,11 +952,11 @@ class AdminExtra {
                 }
                 firstRow = false;
                 // Two lines: the name with its state beside it, then who and when underneath.
-                LinearLayout row = new LinearLayout(m);
+                LinearLayout row = m.dir(new LinearLayout(m));
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setMinimumHeight(m.dp(56));
                 row.setPadding(0, m.dp(8), 0, m.dp(8));
-                LinearLayout top = new LinearLayout(m);
+                LinearLayout top = m.dir(new LinearLayout(m));
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 TextView who = m.tv(m.friendlyName(k.name), 17, MainActivity.INK, true);
                 who.setMaxLines(1);
@@ -973,9 +973,11 @@ class AdminExtra {
                 if (m.rtl()) m.mirrorRow(top);
                 row.addView(top);
                 String meta = m.peopleCount(k.seats)
-                        + (k.usedAt > 0 ? "  \u00b7  " + new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH)
-                            .format(new java.util.Date(k.usedAt)) : "");
-                row.addView(m.tv(meta, 13, 0xFF4A5560, false), m.lp(2));
+                        + (k.usedAt > 0 ? "  \u00b7  " + m.clockTime(k.usedAt) : "");
+                TextView metaLine = m.tv(meta, 13, 0xFF4A5560, false);
+                metaLine.setGravity(Gravity.START);
+                metaLine.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                row.addView(metaLine, m.lp(2));
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { m.bookingDetailSheet(k); }
                 });
@@ -993,7 +995,7 @@ class AdminExtra {
         String[][] kinds = {{"today", "scanlog_today"}, {"week", "this_week"}, {"all", "all_kinds"}};
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(m);
         hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips = new LinearLayout(m);
+        LinearLayout chips = m.dir(new LinearLayout(m));
         chips.setGravity(Gravity.CENTER_VERTICAL);
         for (final String[] k : kinds) {
             TextView c = m.pickChip(m.T(k[1]), scanLogRange.equals(k[0]));
@@ -1122,7 +1124,7 @@ class AdminExtra {
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setMinimumHeight(m.dp(56));
                 row.setPadding(0, m.dp(8), 0, m.dp(8));
-                LinearLayout top = new LinearLayout(m);
+                LinearLayout top = m.dir(new LinearLayout(m));
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 String nm = bk != null ? m.friendlyName(bk.name) : ref;
                 top.addView(m.tv(nm + (bk != null ? "  \u00b7  " + bk.code : ""), 15, MainActivity.INK, true),
@@ -1136,8 +1138,13 @@ class AdminExtra {
                 if (m.rtl()) m.mirrorRow(top);
                 row.addView(top);
                 if (bk != null) row.addView(m.tv(bk.title + "  \u00b7  " + m.peopleCount(bk.seats), 13, 0xFF4A5560, false), m.lp(2));
-                String time = new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(ts));
-                row.addView(m.tv(time + (who.isEmpty() ? "" : "  \u00b7  " + m.T("by_word") + " " + who), 13, 0xFF4A5560, false), m.lp(2));
+                String time = m.clockTime(ts);
+                // The person comes first in the sentence, the time after it: one order in every language.
+                String meta = (who.isEmpty() ? "" : m.T("by_word") + " " + who + "  \u00b7  ") + time;
+                TextView metaTv = m.tv(meta, 13, 0xFF4A5560, false);
+                metaTv.setGravity(Gravity.START);
+                metaTv.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                row.addView(metaTv, m.lp(2));
                 if (bk != null) {
                     final Store.Booking target = bk;
                     row.setOnClickListener(new View.OnClickListener() {
@@ -1278,7 +1285,7 @@ class AdminExtra {
                 card.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, m.dp(1)));
             }
             first = false;
-            LinearLayout row = new LinearLayout(m);
+            LinearLayout row = m.dir(new LinearLayout(m));
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(56));
             LinearLayout col = new LinearLayout(m);

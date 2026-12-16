@@ -1579,6 +1579,32 @@ abstract class UiWidgets extends UiBase {
     double rateOf(String c) { return "EUR".equals(c) ? 1.0 : FX; }
 
 
+    /**
+     * A time of day in the reader's own language: "8:30 AM" in English, "8:30 ص" in Arabic.
+     * The hardcoded English formatter put "3:31 PM" inside Arabic screens.
+     */
+    String clockTime(long millis) {
+        if (millis <= 0) return "";
+        String pat; java.util.Locale lc;
+        if (li == 1) { pat = "H:mm"; lc = new java.util.Locale("ru"); }
+        else if (li == 2) { pat = "H:mm"; lc = java.util.Locale.ITALIAN; }
+        else if (li == 3) { pat = "h:mm a"; lc = java.util.Locale.forLanguageTag("ar-u-nu-latn"); }
+        else { pat = "h:mm a"; lc = java.util.Locale.ENGLISH; }
+        return new java.text.SimpleDateFormat(pat, lc).format(new java.util.Date(millis));
+    }
+
+
+    /**
+     * DS-14.5: a code, a phone number or a price is one left-to-right block. Wrapping it keeps the
+     * "+" on the left of the number and stops the code from being reordered inside an Arabic line.
+     * In English the marks are invisible and harmless, so they are only added when the app is Arabic.
+     */
+    String ltrBlock(String s) {
+        if (s == null || s.isEmpty() || !rtl()) return s == null ? "" : s;
+        return "\u202A" + s + "\u202C";
+    }
+
+
     /** Numbers stay in Latin digits in every language. */
     String nd(String x) { return LocalizedLabels.latinDigits(x); }
 

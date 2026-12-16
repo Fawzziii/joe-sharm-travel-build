@@ -836,7 +836,7 @@ abstract class UiHelpers extends UiWidgets {
     View payFilterChips() {
         android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = dir(new LinearLayout(this));
         row.setGravity(Gravity.CENTER_VERTICAL);
         final String[] keys = {"", "unpaid", "deposit", "paid", "cancelled"};
         String[] labels = {T("all"), T("unpaid_chip"), T("deposit_chip"), T("paid_tag"), T("cancelled_tag")};
@@ -918,7 +918,7 @@ abstract class UiHelpers extends UiWidgets {
 
 
     void kv(LinearLayout box, String key, String val, int valColor) {
-        LinearLayout row = new LinearLayout(this);
+        LinearLayout row = dir(new LinearLayout(this));
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView kt = tv(key, 13, MUTED, false);
         row.addView(kt, new LinearLayout.LayoutParams(-2, -2));
@@ -1099,10 +1099,10 @@ abstract class UiHelpers extends UiWidgets {
         int discBg; int markColor; String mark; int titleColor = NAVY;
         String title; String sub;
         if (notFound) { discBg = 0xFFEDE6D6; markColor = 0xFF4A5560; mark = "?"; title = T("scan_not_found"); sub = scanCode; }
-        else if (cancelled) { discBg = 0xFFFBEAE9; markColor = 0xFFC0392B; mark = "\u00d7"; title = T("scan_cancelled"); sub = k.code; }
-        else if (used) { discBg = 0xFFFBF3DF; markColor = 0xFF8A6A1F; mark = "!"; title = T("scan_used"); sub = k.code; }
-        else if (done) { discBg = 0xFF157347; markColor = 0xFFFFFFFF; mark = "\u2713"; title = T("scan_checked_in"); sub = k == null ? "" : k.code; }
-        else { discBg = 0xFFE6F0E9; markColor = 0xFF157347; mark = "\u2713"; title = T("scan_ready"); sub = k == null ? "" : k.code; }
+        else if (cancelled) { discBg = 0xFFFBEAE9; markColor = 0xFFC0392B; mark = "\u00d7"; title = T("scan_cancelled"); sub = ltrBlock(k.code); }
+        else if (used) { discBg = 0xFFFBF3DF; markColor = 0xFF8A6A1F; mark = "!"; title = T("scan_used"); sub = ltrBlock(k.code); }
+        else if (done) { discBg = 0xFF157347; markColor = 0xFFFFFFFF; mark = "\u2713"; title = T("scan_checked_in"); sub = k == null ? "" : ltrBlock(k.code); }
+        else { discBg = 0xFFE6F0E9; markColor = 0xFF157347; mark = "\u2713"; title = T("scan_ready"); sub = k == null ? "" : ltrBlock(k.code); }
 
         LinearLayout centre = new LinearLayout(this);
         centre.setOrientation(LinearLayout.VERTICAL);
@@ -1155,7 +1155,7 @@ abstract class UiHelpers extends UiWidgets {
                 // The proof that the boarding was recorded: time and the admin who did it.
                 String by = k.scannedBy == null || k.scannedBy.isEmpty() ? "" : k.scannedBy;
                 card.addView(tv(String.format(java.util.Locale.US, T("checked_in_proof"),
-                        new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH).format(new java.util.Date(k.usedAt)), by),
+                        clockTime(k.usedAt), by),
                         13, 0xFF157347, true), lp(6));
             }
             if (cancelled) {
@@ -1318,7 +1318,7 @@ abstract class UiHelpers extends UiWidgets {
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(24), dp(24), dp(24), dp(20));
         f.addView(tv(k.title, 20, NAVY, true));
-        f.addView(tv(k.code + "  \u00b7  " + friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats),
+        f.addView(tv(ltrBlock(k.code) + "  \u00b7  " + friendlyName(k.name) + "  \u00b7  " + peopleCount(k.seats),
                 13, 0xFF4A5560, false), lp(4));
         f.addView(tv(Dates.fmt(k.date, LN[li]), 13, 0xFF4A5560, false), lp(2));
         final boolean cancelled = k.cancelled();
