@@ -1,0 +1,370 @@
+Performing Streamed Install
+Success
+    versionCode=44 minSdk=24 targetSdk=36
+    versionName=1.42
+##### STAGE 0: version check #####
+    versionCode=44 minSdk=24 targetSdk=36
+    versionName=1.42
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.37
+ VERSIONCODE MISMATCH not 39
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+##### create the QA account first (Sign Up) #####
+ tapx 'sign up' at [540 1638]
+ == A20-signup-form
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A20-signup-form
+shot A20-signup-form
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+ SIGNUP FIELDS: 4
+tap field 0 at [592 536]
+tap field 1 at [592 731]
+tap field 2 at [530 926]
+tap field 3 at [592 1121]
+ == A20b-signup-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A20b-signup-filled
+shot A20b-signup-filled
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+ tapx 'sign up' at [540 1313]
+ == A21-after-signup
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A21-after-signup
+shot A21-after-signup
+ ON SCREEN: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account?  | Sign in | Continue as guest
+ SIGNUP_RESULT: Joe Sharm Travel | qa16dec@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | •••••••••••••••••••• | Show | Phone number | Sign Up | G   Continue with Google | Already have an account? | Sign in | Continue as guest
+ NEEDS_CODE: []
+MISS text among: Skip Next تخطي
+tap 'Continue as guest' at [540 1842]
+tap 'Skip' at [940 319]
+MISS text among: Skip Next تخطي
+ == A2-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | New | Super Safari | Home | Explore | Bookings | Account
+saved xml A2-home-top
+shot A2-home-top
+##### A6 zero result FIRST (low band) #####
+ tap desc 'Filters' at [975 564]
+ band low at [560 1154]
+ APPLY at [641 1980]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### A5 mid band #####
+ tap desc 'Filters' at [975 564]
+ MISS band mid
+ APPLY at [641 1980]
+ FILTER UI CLOSED OK
+ == A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+saved xml A5-filters-active
+shot A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 27 USD | × | Clear all | No trips match your filters | Try a different price range or clear the filters. | Clear filters | Home | Explore | Bookings | Account
+##### reset filters #####
+ tap desc 'Filters' at [975 564]
+ tapx 'clear all' at [284 1980]
+ MISS apply
+##### A3 home scrolled + cards #####
+ SCROLL: moved
+ == A3-home-scrolled-1
+ ON SCREEN: Super Safari | Half day  ·  20 seats left | New | 66 USD | Nearby trips | See all | Evening cruise | Half day  ·  20 left | 50 USD | All trips | Tiran Island boat trip | Full day  ·  20 seats left | 55 USD | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: moved
+ == A3-home-scrolled-2
+ ON SCREEN: All trips | Tiran Island boat trip | Full day  ·  20 seats left | New | 55 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | Half day  ·  7 seats left | 44 USD | Super Safari | Half day  ·  20 seats left | 66 USD | Submarine | 33 USD | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ CARDS(home-scrolled):
+   card [42,167] 996x388 px = 379.4 x 147.8 dp
+   card [42,587] 996x388 px = 379.4 x 147.8 dp
+   card [42,1007] 996x388 px = 379.4 x 147.8 dp
+   card [42,1427] 996x388 px = 379.4 x 147.8 dp
+##### A9 trip + booking form #####
+ tap text 'Tiran Island boat trip' at [506 455]
+ == A9-trip-top
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 seats left | Free cancellation up to 12 hours before the trip | Wed, 16 Dec · 8:30 AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | 55 USD | per person | Book now
+saved xml A9-trip-top
+shot A9-trip-top
+ PARA 996x178 px (67.8 dp tall) bounds=[42,1503][1038,1681] text='Sunbathe, snorkel or dive in the clear water around Tiran Is'
+ tap text 'book now' at [841 2215]
+ == A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | Booking total | Sign in to confirm
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Wed
+16 December | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | Booking total | Sign in to confirm
+ tap text '17 december' at [539 798]
+ SCROLL: moved
+ == A13-booking-form-bottom-1
+ ON SCREEN: Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+ ON SCREEN: Mon
+28 December | Tue
+29 December | Show all 90 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ SCROLL: moved
+ == A13-booking-form-bottom-2
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-2
+shot A13-booking-form-bottom-2
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+##### fill the booking form (guest) #####
+ tap field 'hotel name or address' at [540 1396]
+ typed 'hotel name or address' OK
+ MISS field hint 'email'
+ == A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13c-booking-filled
+shot A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total · 1 person | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+##### confirm booking (1.42: Sign in to confirm for guests) #####
+ tapx 'sign in to confirm' at [801 2200]
+ == A14a-after-confirm
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14a-after-confirm
+shot A14a-after-confirm
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ sign-in gate after confirm -> signing in
+ tap field 'email' at [592 630]
+ typed 'email' OK
+ tap field 'password' at [530 825]
+ typed 'password' NOT CONFIRMED
+ == A14a2-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14a2-signin-filled
+shot A14a2-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ tapx 'sign in' at [540 1125]
+ == A14a3-after-signin
+ ON SCREEN: Sign-in didn't work | Wrong password. Try again, or use Forgot password. | Close
+saved xml A14a3-after-signin
+shot A14a3-after-signin
+ ON SCREEN: Sign-in didn't work | Wrong password. Try again, or use Forgot password. | Close
+ back on the form? confirm again
+ MISS exact 'confirm booking'
+ MISS exact 'sign in to confirm'
+ MISS second confirm
+ == A14a4-after-confirm2
+ ON SCREEN: Sign-in didn't work | Wrong password. Try again, or use Forgot password. | Close
+saved xml A14a4-after-confirm2
+shot A14a4-after-confirm2
+ ON SCREEN: Sign-in didn't work | Wrong password. Try again, or use Forgot password. | Close
+ ---- what happened ----
+ AFTERCONFIRM: Sign-in didn't work | Wrong password. Try again, or use Forgot password. | Close
+ BOOKINGCODES: []
+##### sign in at the end if asked #####
+ no sign-in step shown
+##### A14 success #####
+ bottom CTA at [540 1353]
+ == A14d-final
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14d-final
+shot A14d-final
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ ---- success text ----
+ SUCCESSTXT: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here? | Sign Up | Continue as guest
+ BOOKINGCODES: []
+ SUCCESSWORD: []
+ == A14e-success
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A14e-success
+shot A14e-success
+##### A16 bookings #####
+MISS text among: Bookings حجوزاتي
+ == A16-bookings
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A16-bookings
+shot A16-bookings
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+##### A17 details #####
+ booking card at [592 630]
+ == A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A17-booking-details
+shot A17-booking-details
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+##### A18 cancel sheet #####
+ SCROLL: moved
+ MISS text 'cancel booking'
+ MISS text 'cancel'
+ == A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com by | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+saved xml A18-cancel-sheet
+shot A18-cancel-sheet
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com by | •••••••••••••••••••• | Show | Forgot password? | Sign in | G   Continue with Google | New here?  | Sign Up | Continue as guest
+ (cancel NOT confirmed)
+no crash
+--- EN done ---
+##### AR fresh start #####
+tap 'تصفح كضيف' at [540 2090]
+tap 'تخطي' at [149 319]
+MISS text among: تخطي Skip
+##### ar A2 home top #####
+ == ar-A2-home-top
+ ON SCREEN: أهلا بيك | ضيف | ♡ | ض | تسجيل الدخول | بتتصفح كضيف  ·   | دور على رحلة أو جزيرة | ⁧⁦2,912 ج.م⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | شوف الكل | رحلات أخرى | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦3,204 ج.م⁩ | سوبر سفاري | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A2-home-top
+shot ar-A2-home-top
+##### ar A3 home scrolled #####
+ SCROLL: moved
+ == ar-A3-home-scrolled-1
+ ON SCREEN: رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦3,204 ج.م⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁦3,495 ج.م⁩ | شوف الكل | رحلات قريبة | رحلة مسائية بالمركب | ⁦2,621 ج.م⁩ | جميع الرحلات | رحلة مركب لجزيرة تيران | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-1
+shot ar-A3-home-scrolled-1
+ SCROLL: moved
+ == ar-A3-home-scrolled-2
+ ON SCREEN: رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | جديد | ⁦2,621 ج.م⁩ | شوف الكل | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦2,912 ج.م⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦3,204 ج.م⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | ⁦2,330 ج.م⁩ | سوبر سفاري | ⁦3,495 ج.م⁩ | حسابي | حجوزاتي | استكشف | الرئيسية
+saved xml ar-A3-home-scrolled-2
+shot ar-A3-home-scrolled-2
+##### ar A9 trip top #####
+ tap text 'رحلة مركب لجزيرة تيران' at [466 702]
+ == ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A9-trip-top
+shot ar-A9-trip-top
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ♡ | ↗ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | سنوركلينج | يوم كامل | الأربعاء، 16 ديسمبر · 8:30 ص | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+##### ar A10 trip scrolled #####
+ SCROLL: moved
+ == ar-A10-trip-scrolled-1
+ ON SCREEN: تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | إلغاء مجاني | ✓ | استلام من الفندق | وجبة | مشروبات | مرشد | معدات | حمّام | تأمين | مناسب للأطفال | برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-1
+shot ar-A10-trip-scrolled-1
+ SCROLL: moved
+ == ar-A10-trip-scrolled-2
+ ON SCREEN: برنامج الرحلة | 08:00 | تحميل اليخت | فطار خفيف وسلامة | ● | 09:30 | أول وقفة عند تيران | سنوركلينج على شعاب محمية | 12:00 | غدا على الظهر | ساخن، ومعاه سلطة ومشروب | 14:00 | تاني وقفة | شعاب الجزيرة من الناحية الهادية | 16:30 | الرجوع | قبل المغرب بساعة | صور الرحلة | ⁦2,912 ج.م⁩ | للفرد | احجز الآن
+saved xml ar-A10-trip-scrolled-2
+shot ar-A10-trip-scrolled-2
+##### ar A12 booking form #####
+ tap text 'احجز' at [841 2215]
+ == ar-A12-booking-form-top
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | التاريخ والموعد | ديسمبر 2026 | الجمعة
+18 ديسمبر | الخميس
+17 ديسمبر | الأربعاء
+16 ديسمبر | الاثنين
+21 ديسمبر | الأحد
+20 ديسمبر | السبت
+19 ديسمبر | الخميس
+24 ديسمبر | الأربعاء
+23 ديسمبر | الثلاثاء
+22 ديسمبر | الأحد
+27 ديسمبر | السبت
+26 ديسمبر | الجمعة
+25 ديسمبر | الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | سجّل دخولك وأكد | إجمالي الحجز
+saved xml ar-A12-booking-form-top
+shot ar-A12-booking-form-top
+ SCROLL: moved
+ == ar-A13-booking-form-bottom-1
+ ON SCREEN: الثلاثاء
+29 ديسمبر | الاثنين
+28 ديسمبر | اعرض كل التواريخ (90) | المغادرة | المغادرة  ·  8:30 ص | + | 1 | − | عدد الأشخاص | السعر | ⁦2,912 ج.م⁩ | للفرد | الإجمالي · 1 شخص | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | هنأكد ميعاد الاستقبال يوم قبلها. | سجّل دخولك وأكد | إجمالي الحجز
+saved xml ar-A13-booking-form-bottom-1
+shot ar-A13-booking-form-bottom-1
+ ---- AR english leak check ----
+ AR_ENGLISH_LEAKS: []
+no crash
+--- AR done ---
+total 10608
+-rw-r--r-- 1 runner runner  111132 Dec 16 02:57 A1-welcome.png
+-rw-r--r-- 1 runner runner    9229 Dec 16 02:57 A1-welcome.xml
+-rw-r--r-- 1 runner runner  163108 Dec 16 03:02 A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   15073 Dec 16 03:02 A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  176450 Dec 16 03:02 A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   15739 Dec 16 03:02 A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  151001 Dec 16 03:02 A13-booking-form-bottom-2.png
+-rw-r--r-- 1 runner runner   13039 Dec 16 03:02 A13-booking-form-bottom-2.xml
+-rw-r--r-- 1 runner runner  137052 Dec 16 03:03 A13c-booking-filled.png
+-rw-r--r-- 1 runner runner   13041 Dec 16 03:03 A13c-booking-filled.xml
+-rw-r--r-- 1 runner runner  115341 Dec 16 03:03 A14a-after-confirm.png
+-rw-r--r-- 1 runner runner   10863 Dec 16 03:03 A14a-after-confirm.xml
+-rw-r--r-- 1 runner runner  119184 Dec 16 03:04 A14a2-signin-filled.png
+-rw-r--r-- 1 runner runner   10926 Dec 16 03:04 A14a2-signin-filled.xml
+-rw-r--r-- 1 runner runner  112941 Dec 16 03:04 A14a3-after-signin.png
+-rw-r--r-- 1 runner runner    2844 Dec 16 03:04 A14a3-after-signin.xml
+-rw-r--r-- 1 runner runner  112941 Dec 16 03:04 A14a4-after-confirm2.png
+-rw-r--r-- 1 runner runner    2844 Dec 16 03:04 A14a4-after-confirm2.xml
+-rw-r--r-- 1 runner runner  119374 Dec 16 03:05 A14d-final.png
+-rw-r--r-- 1 runner runner   10926 Dec 16 03:05 A14d-final.xml
+-rw-r--r-- 1 runner runner  119416 Dec 16 03:05 A14e-success.png
+-rw-r--r-- 1 runner runner   10926 Dec 16 03:05 A14e-success.xml
+-rw-r--r-- 1 runner runner  119432 Dec 16 03:05 A16-bookings.png
+-rw-r--r-- 1 runner runner   10926 Dec 16 03:05 A16-bookings.xml
+-rw-r--r-- 1 runner runner  191011 Dec 16 03:05 A17-booking-details.png
+-rw-r--r-- 1 runner runner   10925 Dec 16 03:05 A17-booking-details.xml
+-rw-r--r-- 1 runner runner  192575 Dec 16 03:06 A18-cancel-sheet.png
+-rw-r--r-- 1 runner runner   10928 Dec 16 03:06 A18-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  758747 Dec 16 02:59 A2-home-top.png
+-rw-r--r-- 1 runner runner   25300 Dec 16 02:59 A2-home-top.xml
+-rw-r--r-- 1 runner runner  132208 Dec 16 02:57 A20-signup-form.png
+-rw-r--r-- 1 runner runner   13538 Dec 16 02:57 A20-signup-form.xml
+-rw-r--r-- 1 runner runner  143489 Dec 16 02:58 A20b-signup-filled.png
+-rw-r--r-- 1 runner runner   13612 Dec 16 02:58 A20b-signup-filled.xml
+-rw-r--r-- 1 runner runner  150474 Dec 16 02:58 A21-after-signup.png
+-rw-r--r-- 1 runner runner   13980 Dec 16 02:58 A21-after-signup.xml
+-rw-r--r-- 1 runner runner  633838 Dec 16 03:01 A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28295 Dec 16 03:01 A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  523730 Dec 16 03:01 A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   28410 Dec 16 03:01 A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  136663 Dec 16 03:00 A5-filters-active.png
+-rw-r--r-- 1 runner runner   19291 Dec 16 03:00 A5-filters-active.xml
+-rw-r--r-- 1 runner runner  136663 Dec 16 03:00 A6-zero-results.png
+-rw-r--r-- 1 runner runner   19291 Dec 16 03:00 A6-zero-results.xml
+-rw-r--r-- 1 runner runner  616109 Dec 16 03:02 A9-trip-top.png
+-rw-r--r-- 1 runner runner   14023 Dec 16 03:02 A9-trip-top.xml
+-rw-r--r-- 1 runner runner  146286 Dec 16 03:09 ar-A10-trip-scrolled-1.png
+-rw-r--r-- 1 runner runner   19840 Dec 16 03:09 ar-A10-trip-scrolled-1.xml
+-rw-r--r-- 1 runner runner  481143 Dec 16 03:09 ar-A10-trip-scrolled-2.png
+-rw-r--r-- 1 runner runner   18828 Dec 16 03:09 ar-A10-trip-scrolled-2.xml
+-rw-r--r-- 1 runner runner  183149 Dec 16 03:09 ar-A12-booking-form-top.png
+-rw-r--r-- 1 runner runner   15370 Dec 16 03:09 ar-A12-booking-form-top.xml
+-rw-r--r-- 1 runner runner  179298 Dec 16 03:09 ar-A13-booking-form-bottom-1.png
+-rw-r--r-- 1 runner runner   15954 Dec 16 03:09 ar-A13-booking-form-bottom-1.xml
+-rw-r--r-- 1 runner runner  789202 Dec 16 03:08 ar-A2-home-top.png
+-rw-r--r-- 1 runner runner   25515 Dec 16 03:08 ar-A2-home-top.xml
+-rw-r--r-- 1 runner runner  690580 Dec 16 03:08 ar-A3-home-scrolled-1.png
+-rw-r--r-- 1 runner runner   28171 Dec 16 03:08 ar-A3-home-scrolled-1.xml
+-rw-r--r-- 1 runner runner  484856 Dec 16 03:08 ar-A3-home-scrolled-2.png
+-rw-r--r-- 1 runner runner   30678 Dec 16 03:08 ar-A3-home-scrolled-2.xml
+-rw-r--r-- 1 runner runner  622550 Dec 16 03:08 ar-A9-trip-top.png
+-rw-r--r-- 1 runner runner   14194 Dec 16 03:08 ar-A9-trip-top.xml
+-rw-r--r-- 1 runner runner 1495731 Dec 16 03:09 lc.txt
