@@ -1,0 +1,116 @@
+##### H: A14f booking confirmed (AR) - QA booking #####
+ pick a 25/26 Dec departure
+ departure at []
+shot Z17-toast-ar
+ BOOKED CODE: 
+Performing Streamed Install
+Success
+    versionCode=58 minSdk=24 targetSdk=36
+    versionName=1.56
+##### STAGE 0: version check #####
+    versionCode=58 minSdk=24 targetSdk=36
+    versionName=1.56
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.56
+ VERSIONCODE OK 58
+ SCREEN H=2400
+ NAVCUT=2140
+##### tourist sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == Z0-home-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml Z0-home-en
+shot Z0-home-en
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### A: switch to Arabic #####
+ TAP 'Profile' at []
+ == Z1-profile-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml Z1-profile-en
+shot Z1-profile-en
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+ TAP 'AR' at [503 424]
+ == Z2-after-ar
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml Z2-after-ar
+shot Z2-after-ar
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### B: relaunch in Arabic #####
+ == Z3-home-ar
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml Z3-home-ar
+shot Z3-home-ar
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+ NODES: Welcome@[42,176,732x72] | Test DesignReview@[42,253,732x111] | ♡@[774,212,116x116] | T@[901,212,116x116] | Search trips or islands@[163,364,681x121] | Full day  ·  55 USD@[84,719,332x92] | Tiran Island boat trip@[84,893,844x111] | ›@[928,893,68x111] | More trips@[42,1105,887x111] | See all@[929,1124,109x72] | Submarine@[74,1532,351x110] | Half day  ·  20 left@[74,1663,351x72] | 33 USD@[74,1756,151x63] | New@[246,1758,112x58] | Boat trip to Ras Mohammed and Whit@[521,1532,351x110] | Full day  ·  20 left@[521,1663,351x72] | 61 USD@[521,1756,151x63] | New@[693,1758,112x58] | Speed boat adventure@[315,1983,681x83] | Half day  ·  20 left@[315,2077,548x59] | New@[884,2084,112x52] | Home@[16,2234,262x66] | Explore@[278,2234,262x66] | Bookings@[540,2234,262x66] | Account@[802,2234,262x66]
+ DESC: Favourites@[774,212,116x116] | Filters@[912,364,126x126]
+##### C: A16 my bookings (AR) #####
+ TAP 'حجوزاتي' at []
+ TAP 'الحجوزات' at []
+ TAP '@tab_tickets@' at []
+ == Z4-A16-bookings-ar
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+saved xml Z4-A16-bookings-ar
+shot Z4-A16-bookings-ar
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+ NODES: Welcome@[42,176,732x72] | Test DesignReview@[42,253,732x111] | ♡@[774,212,116x116] | T@[901,212,116x116] | Search trips or islands@[163,364,681x121] | Full day  ·  55 USD@[84,719,332x92] | Tiran Island boat trip@[84,893,844x111] | ›@[928,893,68x111] | More trips@[42,1105,887x111] | See all@[929,1124,109x72] | Submarine@[74,1532,351x110] | Half day  ·  20 left@[74,1663,351x72] | 33 USD@[74,1756,151x63] | New@[246,1758,112x58] | Boat trip to Ras Mohammed and Whit@[521,1532,351x110] | Full day  ·  20 left@[521,1663,351x72] | 61 USD@[521,1756,151x63] | New@[693,1758,112x58] | Speed boat adventure@[315,1983,681x83] | Half day  ·  20 left@[315,2077,548x59] | New@[884,2084,112x52] | Home@[16,2234,262x66] | Explore@[278,2234,262x66] | Bookings@[540,2234,262x66] | Account@[802,2234,262x66]
+ DESC: Favourites@[774,212,116x116] | Filters@[912,364,126x126]
+ == Z5-A16-bookings-ar-2
+ ON SCREEN: Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | 44 USD | Nearby trips | Super Safari | Evening cruise | Bedouin dinner with camel ride | Home | Explore | Bookings | Account
+saved xml Z5-A16-bookings-ar-2
+shot Z5-A16-bookings-ar-2
+ TXT: Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | 44 USD | Nearby trips | Super Safari | Evening cruise | Bedouin dinner with camel ride | Home | Explore | Bookings | Account
+##### D: A17 booking details (AR) #####
+ TAP 'اعرض الـQR' at []
+ no QR button - tapping first booking card by code
+ card code=
+##### E: A18 cancel sheet (AR) - keep the booking #####
+ TAP 'إلغاء الحجز' at []
+##### F: A12 trip page (AR) - back arrow #####
+ TAP 'الرئيسية' at []
+ TAP 'Tiran Island boat trip' at []
+ == Z11-A12-trip-ar-2
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml Z11-A12-trip-ar-2
+shot Z11-A12-trip-ar-2
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ NODES: Calendar@[57,725,241x315] | Camera@[298,725,242x315] | Chrome@[540,725,241x315] | Clock@[781,725,242x315] | Contacts@[57,1040,241x315] | Drive@[298,1040,242x315] | Files@[540,1040,241x315] | Gmail@[781,1040,242x315] | Google@[57,1355,241x315] | Joe Sharm Travel@[298,1355,242x315] | Maps@[540,1355,241x315] | Messages@[781,1355,242x315] | Phone@[57,1670,241x315] | Photos@[298,1670,242x315] | Settings@[540,1670,241x315] | TMoble@[781,1670,242x315] | YouTube@[57,1985,241x315] | YT Music@[298,1985,242x315] | YouTube@[57,328,241x283] | Settings@[298,328,241x283] | Photos@[539,328,242x283] | Gmail@[781,328,242x283] | Search apps, web and more@[246,156,588x145]
+ DESC: Calendar@[57,725,241x315] | Camera@[298,725,242x315] | Chrome@[540,725,241x315] | Clock@[781,725,242x315] | Contacts@[57,1040,241x315] | Drive@[298,1040,242x315] | Files@[540,1040,241x315] | Gmail@[781,1040,242x315] | Google@[57,1355,241x315] | Joe Sharm Travel@[298,1355,242x315] | Maps@[540,1355,241x315] | Messages@[781,1355,242x315] | Phone@[57,1670,241x315] | Photos@[298,1670,242x315] | Settings@[540,1670,241x315] | TMoble@[781,1670,242x315] | YouTube@[57,1985,241x315] | YT Music@[298,1985,242x315] | YouTube@[57,328,241x283] | Settings@[298,328,241x283] | Photos@[539,328,242x283] | Gmail@[781,328,242x283] | Search@[98,146,884x165] | Google app@[109,165,126x126]
+##### G: tourist navbar + home AR #####
+ TAP 'الرئيسية' at []
+ == Z12-home-final-ar
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml Z12-home-final-ar
+shot Z12-home-final-ar
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ NODES: Wed, Dec 16@[99,292,924x62] | Gmail@[309,1479,210x272] | Photos@[561,1479,210x272] | YouTube@[813,1479,210x272] | Phone@[76,1873,173x195] | Messages@[328,1873,173x195] | Chrome@[580,1873,173x195] | Joe Sharm Travel@[832,1873,172x195]
+ DESC: Wed, Dec 16@[99,292,924x62] | Gmail@[309,1479,210x272] | Photos@[561,1479,210x272] | YouTube@[813,1479,210x272] | Home@[0,128,1080x2209] | Phone@[76,1873,173x195] | Messages@[328,1873,173x195] | Chrome@[580,1873,173x195] | Predicted app: Joe Sharm Tra@[832,1873,172x195] | Search@[75,2125,929x165] | Google app@[86,2144,126x126] | Voice search@[741,2125,126x165] | Google Lens@[867,2125,126x165]
+no crash
+--- 1.56 AR tourist pass done ---
+total 13880
+-rw-r--r-- 1 runner runner  723279 Dec 16 17:24 Z0-home-en.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 17:24 Z0-home-en.xml
+-rw-r--r-- 1 runner runner  723279 Dec 16 17:24 Z1-profile-en.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 17:24 Z1-profile-en.xml
+-rw-r--r-- 1 runner runner  306203 Dec 16 17:26 Z11-A12-trip-ar-2.png
+-rw-r--r-- 1 runner runner   17868 Dec 16 17:26 Z11-A12-trip-ar-2.xml
+-rw-r--r-- 1 runner runner 1394118 Dec 16 17:26 Z12-home-final-ar.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 17:26 Z12-home-final-ar.xml
+-rw-r--r-- 1 runner runner  550122 Dec 16 17:21 Z17-toast-ar.png
+-rw-r--r-- 1 runner runner  705645 Dec 16 17:25 Z2-after-ar.png
+-rw-r--r-- 1 runner runner   29994 Dec 16 17:25 Z2-after-ar.xml
+-rw-r--r-- 1 runner runner  722569 Dec 16 17:25 Z3-home-ar.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 17:25 Z3-home-ar.xml
+-rw-r--r-- 1 runner runner  722569 Dec 16 17:25 Z4-A16-bookings-ar.png
+-rw-r--r-- 1 runner runner   29995 Dec 16 17:25 Z4-A16-bookings-ar.xml
+-rw-r--r-- 1 runner runner  870559 Dec 16 17:26 Z5-A16-bookings-ar-2.png
+-rw-r--r-- 1 runner runner   32964 Dec 16 17:26 Z5-A16-bookings-ar-2.xml
+-rw-r--r-- 1 runner runner 7236318 Dec 16 17:26 lc.txt
