@@ -1,0 +1,153 @@
+Performing Streamed Install
+Success
+    versionCode=54 minSdk=24 targetSdk=36
+    versionName=1.52
+##### STAGE 0: version check #####
+    versionCode=54 minSdk=24 targetSdk=36
+    versionName=1.52
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.52
+ VERSIONCODE OK 54
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == C0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml C0-home
+shot C0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### A: Add booking #####
+ 'Add booking' at [533 2050]
+ == C1-addbooking
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml C1-addbooking
+shot C1-addbooking
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ 'Tiran Island boat trip' at [473 511]
+ == C2-dates
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 seats left | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml C2-dates
+shot C2-dates
+ TXT: ← | Add booking | Tiran Island boat trip | Which departure? | Thu, 17 Dec · 8:30 AM | 16 seats left | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+ '8:30 AM' at [445 610]
+ == C3-form
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | Name | Phone number | 1 | Home | Manage | Bookings | Profile
+saved xml C3-form
+shot C3-form
+ TXT: ← | Add booking | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | Name | Phone number | 1 | Home | Manage | Bookings | Profile
+ FIELDS: 3
+ tap field 'name' at [540 594]
+ typed 'name' OK
+ tap field 'phone' at [540 762]
+ typed 'phone' OK
+ == C4-filled
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | TEST - Design Review | 1012345678 | 1 | Home | Manage | Bookings | Profile
+saved xml C4-filled
+shot C4-filled
+ TXT: ← | Add booking | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | TEST - Design Review | 1012345678 | 1 | Home | Manage | Bookings | Profile
+ MISS exact 'create'
+ MISS exact 'add'
+ bottom CTA at [540 1107]
+ == C5-created
+ ON SCREEN: Collect cash | Remaining 55 USD | TEST - Design Review  ·  NSTNM3 | 55 | USD | Cancel | Confirm cash received
+saved xml C5-created
+shot C5-created
+ TXT: Collect cash | Remaining 55 USD | TEST - Design Review  ·  NSTNM3 | 55 | USD | Cancel | Confirm cash received
+ NEW CODE: 
+##### B: cancel the new booking #####
+ MISS field hint 'search name or code'
+ == C6-list
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml C6-list
+shot C6-list
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ 'Tiran Island boat trip' at [473 511]
+ == C7-detail
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Which departure? | Thu, 17 Dec · 8:30 AM | 15 seats left | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml C7-detail
+shot C7-detail
+ TXT: ← | Add booking | Tiran Island boat trip | Which departure? | Thu, 17 Dec · 8:30 AM | 15 seats left | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+ 'Cancel booking' at []
+ == C8-sheet
+ ON SCREEN: ← | Add booking | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml C8-sheet
+shot C8-sheet
+ TXT: ← | Add booking | Fri, 18 Dec · 8:30 AM | 20 seats left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 seats left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Mon, 28 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+MISS text among: Yes, cancel
+##### C: counters + restart #####
+ == C11-home-after
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml C11-home-after
+shot C11-home-after
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ == C12-relaunch
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml C12-relaunch
+shot C12-relaunch
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### D: scan the cancelled code #####
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == C13-scan-cancelled
+ ON SCREEN: × | ? | Code not found | Try again | Close | Home | Manage | Bookings | Profile
+saved xml C13-scan-cancelled
+shot C13-scan-cancelled
+ TXT: × | ? | Code not found | Try again | Close | Home | Manage | Bookings | Profile
+##### E: Scan log + Roles #####
+tap 'Close' at [540 1132]
+ 'Scan log' at []
+ == C14-scanlog
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml C14-scanlog
+shot C14-scanlog
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ 'Roles' at []
+ == C15-roles
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml C15-roles
+shot C15-roles
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+no crash
+--- 1.52 cycle done --- CODE=
+total 11300
+-rw-r--r-- 1 runner runner  189256 Dec 16 15:29 C0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:29 C0-home.xml
+-rw-r--r-- 1 runner runner  144620 Dec 16 15:29 C1-addbooking.png
+-rw-r--r-- 1 runner runner   16985 Dec 16 15:29 C1-addbooking.xml
+-rw-r--r-- 1 runner runner  189489 Dec 16 15:31 C11-home-after.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:31 C11-home-after.xml
+-rw-r--r-- 1 runner runner  188518 Dec 16 15:32 C12-relaunch.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:32 C12-relaunch.xml
+-rw-r--r-- 1 runner runner   65029 Dec 16 15:32 C13-scan-cancelled.png
+-rw-r--r-- 1 runner runner   10143 Dec 16 15:32 C13-scan-cancelled.xml
+-rw-r--r-- 1 runner runner  188070 Dec 16 15:33 C14-scanlog.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:33 C14-scanlog.xml
+-rw-r--r-- 1 runner runner  188070 Dec 16 15:33 C15-roles.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:33 C15-roles.xml
+-rw-r--r-- 1 runner runner  223155 Dec 16 15:29 C2-dates.png
+-rw-r--r-- 1 runner runner   20474 Dec 16 15:29 C2-dates.xml
+-rw-r--r-- 1 runner runner   84729 Dec 16 15:29 C3-form.png
+-rw-r--r-- 1 runner runner   10191 Dec 16 15:29 C3-form.xml
+-rw-r--r-- 1 runner runner   85442 Dec 16 15:30 C4-filled.png
+-rw-r--r-- 1 runner runner   10204 Dec 16 15:30 C4-filled.xml
+-rw-r--r-- 1 runner runner  145360 Dec 16 15:30 C5-created.png
+-rw-r--r-- 1 runner runner    4854 Dec 16 15:30 C5-created.xml
+-rw-r--r-- 1 runner runner  144795 Dec 16 15:31 C6-list.png
+-rw-r--r-- 1 runner runner   16985 Dec 16 15:31 C6-list.xml
+-rw-r--r-- 1 runner runner  223100 Dec 16 15:31 C7-detail.png
+-rw-r--r-- 1 runner runner   20474 Dec 16 15:31 C7-detail.xml
+-rw-r--r-- 1 runner runner  211493 Dec 16 15:31 C8-sheet.png
+-rw-r--r-- 1 runner runner   19773 Dec 16 15:31 C8-sheet.xml
+-rw-r--r-- 1 runner runner 9002459 Dec 16 15:33 lc.txt
