@@ -1,0 +1,255 @@
+Performing Streamed Install
+Success
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+##### STAGE 0: version check #####
+    versionCode=50 minSdk=24 targetSdk=36
+    versionName=1.48
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.48
+ VERSIONCODE OK 50
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == AD-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-home
+shot AD-home
+ ON SCREEN: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+ TXT: Welcome | Joe Sharm Admin | ♡ | J | Search trips or islands | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 seat | 60 EUR | Still to collect | 410 EUR | Bookings still to collect | 8 bookings | Scan ticket | Confirm cash received | Historical & city tours | 28 USD | Sharm El Sheikh city tour | Mon, 21 Dec · 9:30 AM  ·  Half day | Home | Manage | Bookings | Reviews | Profile
+##### ALL BOOKINGS (scroll to the end) #####
+tap 'Bookings' at [448 991]
+ == AD-bookings-top
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-top
+shot AD-bookings-top
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Reviews | Profile
+ CODES: ['SVWMWT']
+ == AD-bookings-s1
+ ON SCREEN: Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s1
+shot AD-bookings-s1
+ == AD-bookings-s2
+ ON SCREEN: Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | UGHTCT | Booked on: 16 Dec 2026 · 11:37 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s2
+shot AD-bookings-s2
+ == AD-bookings-s3
+ ON SCREEN: 50 EUR | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | UGHTCT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:37 AM | Booking total | Paid so far | 0 EUR | Remaining | WV7P2R | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s3
+shot AD-bookings-s3
+ == AD-bookings-s4
+ ON SCREEN: Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:37 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | WV7P2R | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Booked on: 16 Dec 2026 · 11:20 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s4
+shot AD-bookings-s4
+ == AD-bookings-s5
+ ON SCREEN: Collect cash | Cancel booking | Tiran Island boat trip | Booked | WV7P2R | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:20 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | A6SBB4 | Booked on: 16 Dec 2026 · 9:31 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s5
+shot AD-bookings-s5
+ == AD-bookings-s6
+ ON SCREEN: Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | A6SBB4 | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 9:31 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s6
+shot AD-bookings-s6
+ == AD-bookings-s7
+ ON SCREEN: Tiran Island boat trip | Booked | A6SBB4 | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 9:31 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Cash on the day | Collect cash | Cancel booking | D3SZKM | Booked on: 16 Dec 2026 · 9:13 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s7
+shot AD-bookings-s7
+ == AD-bookings-s8
+ ON SCREEN: Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | D3SZKM | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 9:13 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Super Safari | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-bookings-s8
+shot AD-bookings-s8
+ TXT: Cash on the day | Collect cash | Cancel booking | Tiran Island boat trip | Booked | D3SZKM | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 9:13 AM | Booking total | 50 EUR | Paid so far | 0 EUR | Remaining | Super Safari | HE9MYX | Abdeelatif Fawzi  ·  1 person  ·  Wed, 16 Dec · 2:30 PM | Pickup point: hi | Home | Manage | Bookings | Reviews | Profile
+ CODES: ['D3SZKM', 'HE9MYX']
+##### back home via tab #####
+tap 'Home' at [120 2267]
+##### MANAGE #####
+tap 'Manage' at [329 2267]
+ == AD-manage
+ ON SCREEN: Manage trips | Super Safari | Wed, 16 Dec · 2:30 PM | 19 of 20 left | Visible | Edit | ⋯ | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-manage
+shot AD-manage
+ ON SCREEN: Manage trips | Super Safari | Wed, 16 Dec · 2:30 PM | 19 of 20 left | Visible | Edit | ⋯ | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Home | Manage | Bookings | Reviews | Profile
+ TXT: Manage trips | Super Safari | Wed, 16 Dec · 2:30 PM | 19 of 20 left | Visible | Edit | ⋯ | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Home | Manage | Bookings | Reviews | Profile
+ == AD-manage-s1
+ ON SCREEN: Edit | ⋯ | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM | 20 of 20 left | Visible | Submarine | Fri, 18 Dec · 10:00 AM | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | 7 of 20 left | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-manage-s1
+shot AD-manage-s1
+ == AD-manage-s2
+ ON SCREEN: Submarine | Fri, 18 Dec · 10:00 AM | 20 of 20 left | Visible | Edit | ⋯ | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | 7 of 20 left | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-manage-s2
+shot AD-manage-s2
+ TXT: Submarine | Fri, 18 Dec · 10:00 AM | 20 of 20 left | Visible | Edit | ⋯ | Boat trip to Ras Mohammed and White Island | Sat, 19 Dec · 9:00 AM | Speed boat adventure | Sat, 19 Dec · 11:00 AM | 7 of 20 left | Bedouin dinner with camel ride | Sat, 19 Dec · 3:30 PM | Home | Manage | Bookings | Reviews | Profile
+tap 'Home' at [120 2267]
+##### REVIEWS #####
+tap 'Reviews' at [749 2267]
+ == AD-reviews
+ ON SCREEN: Reviews | No reviews yet | Reviews from tourists will show up here. | Home | Manage | Bookings | Profile
+saved xml AD-reviews
+shot AD-reviews
+ ON SCREEN: Reviews | No reviews yet | Reviews from tourists will show up here. | Home | Manage | Bookings | Profile
+ TXT: Reviews | No reviews yet | Reviews from tourists will show up here. | Home | Manage | Bookings | Profile
+tap 'Home' at [120 2267]
+##### PROFILE #####
+tap 'Profile' at [959 2267]
+ == AD-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 9 | Cancelled | 3 | Expected revenue | 460 EUR | Collected cash | 50 EUR | Trips | 8 | Reviews | 0 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+saved xml AD-profile
+shot AD-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 9 | Cancelled | 3 | Expected revenue | 460 EUR | Collected cash | 50 EUR | Trips | 8 | Reviews | 0 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 12 | Active bookings | 9 | Cancelled | 3 | Expected revenue | 460 EUR | Collected cash | 50 EUR | Trips | 8 | Reviews | 0 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+tap 'Home' at [120 2267]
+##### SCAN TICKET #####
+tap 'Scan ticket' at [283 1172]
+ == AD-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml AD-scanner
+shot AD-scanner
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+##### admin booking detail #####
+tap 'Bookings' at [448 991]
+ == AD-booking-detail
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-booking-detail
+shot AD-booking-detail
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+ CODES: ['SVWMWT']
+ == AD-booking-detail-s1
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-booking-detail-s1
+shot AD-booking-detail-s1
+ == AD-booking-detail-s2
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+saved xml AD-booking-detail-s2
+shot AD-booking-detail-s2
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | SVWMWT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Home | Manage | Bookings | Reviews | Profile
+ CODES: ['SVWMWT']
+no crash
+--- ADMIN EN done ---
+##### admin AR #####
+ tapx 'تسجيل الدخول' at [438 1959]
+ AR FIELDS: 2
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+ tapx 'تسجيل الدخول' at [540 1404]
+tap 'تخطي' at [145 316]
+MISS text among: تخطي Skip
+ == ADar-home
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦410 يورو⁩ | لسه متحصّلش | 8 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-home
+shot ADar-home
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦410 يورو⁩ | لسه متحصّلش | 8 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ TXT: أهلا بيك | Joe Sharm Admin | ♡ | J | دور على رحلة أو جزيرة | النهاردة  ·  الأربعاء 16 ديسمبر | ⁦60 يورو⁩ | Super Safari | 14:30  ·  1 مقعد | ⁦410 يورو⁩ | لسه متحصّلش | 8 حجوزات | حجوزات لسه متحصلش | تأكيد التحصيل | امسح التذكرة | جولات تاريخية وفي المدينة | ⁦28 دولار⁩ | جولة في مدينة شرم الشيخ | الاثنين، 21 ديسمبر · 9:30 ص  ·  نصف يوم | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+##### AR all bookings #####
+tap 'حجوزاتي' at [539 2267]
+ == ADar-bookings
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-bookings
+shot ADar-bookings
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغية | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦60 يورو⁩ | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ == ADar-bookings-s1
+ ON SCREEN: حاجزين النهاردة | سوبر سفاري  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  شخص واحد | hi | الباقي: ⁦60 يورو⁩ | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-17 08:30 | Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-bookings-s1
+shot ADar-bookings-s1
+ == ADar-bookings-s2
+ ON SCREEN: Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | Test DesignReview  ·  شخص واحد | محجوز | رحلة مركب لجزيرة تيران | SVWMWT | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-bookings-s2
+shot ADar-bookings-s2
+ == ADar-bookings-s3
+ ON SCREEN: Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | Test DesignReview  ·  شخص واحد | محجوز | رحلة مركب لجزيرة تيران | SVWMWT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | ⁦50 يورو⁩ | إجمالي الحجز | ⁦0 يورو⁩ | المدفوع | الباقي | الدفع يوم الرحلة | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-bookings-s3
+shot ADar-bookings-s3
+ == ADar-bookings-s4
+ ON SCREEN: Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | محجوز | رحلة مركب لجزيرة تيران | SVWMWT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | ⁦50 يورو⁩ | إجمالي الحجز | ⁦0 يورو⁩ | المدفوع | الباقي | الدفع يوم الرحلة | تحصيل الكاش | إلغاء الحجز | YAS2CR | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-bookings-s4
+shot ADar-bookings-s4
+ TXT: Test DesignReview  ·  شخص واحد | Sunrise Hotel, Naama Bay | الباقي: ⁦50 يورو⁩ | محجوز | رحلة مركب لجزيرة تيران | SVWMWT | ⁨Test DesignReview⁩  ·  شخص واحد | الخميس، 17 ديسمبر | 8:30 ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | ⁦50 يورو⁩ | إجمالي الحجز | ⁦0 يورو⁩ | المدفوع | الباقي | الدفع يوم الرحلة | تحصيل الكاش | إلغاء الحجز | YAS2CR | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ CODES: ['SVWMWT', 'YAS2CR']
+##### AR manage #####
+tap 'الرئيسية' at [959 2267]
+tap 'الإدارة' at [749 2267]
+ == ADar-manage
+ ON SCREEN: إدارة الرحلات | سوبر سفاري | الأربعاء، 16 ديسمبر · 2:30 م | 19 من 20 متاح | ظاهرة | ⋯ | تعديل | رحلة مركب لجزيرة تيران | الخميس، 17 ديسمبر · 8:30 ص | 20 من 20 متاح | الغواصة | الجمعة، 18 ديسمبر · 10:00 ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+saved xml ADar-manage
+shot ADar-manage
+ ON SCREEN: إدارة الرحلات | سوبر سفاري | الأربعاء، 16 ديسمبر · 2:30 م | 19 من 20 متاح | ظاهرة | ⋯ | تعديل | رحلة مركب لجزيرة تيران | الخميس، 17 ديسمبر · 8:30 ص | 20 من 20 متاح | الغواصة | الجمعة، 18 ديسمبر · 10:00 ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+ TXT: إدارة الرحلات | سوبر سفاري | الأربعاء، 16 ديسمبر · 2:30 م | 19 من 20 متاح | ظاهرة | ⋯ | تعديل | رحلة مركب لجزيرة تيران | الخميس، 17 ديسمبر · 8:30 ص | 20 من 20 متاح | الغواصة | الجمعة، 18 ديسمبر · 10:00 ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | حسابي | التقييمات | حجوزاتي | الإدارة | الرئيسية
+##### AR scanner #####
+tap 'الرئيسية' at [959 2267]
+tap 'امسح التذكرة' at [797 1172]
+ == ADar-scanner
+ ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+saved xml ADar-scanner
+shot ADar-scanner
+ ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+ TXT: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | إلغاء | ابحث عن الحجز
+no crash
+--- ADMIN AR done ---
+total 10280
+-rw-r--r-- 1 runner runner  203087 Dec 16 11:53 AD-booking-detail-s1.png
+-rw-r--r-- 1 runner runner   16356 Dec 16 11:53 AD-booking-detail-s1.xml
+-rw-r--r-- 1 runner runner  203081 Dec 16 11:53 AD-booking-detail-s2.png
+-rw-r--r-- 1 runner runner   16356 Dec 16 11:53 AD-booking-detail-s2.xml
+-rw-r--r-- 1 runner runner  203087 Dec 16 11:53 AD-booking-detail.png
+-rw-r--r-- 1 runner runner   16356 Dec 16 11:53 AD-booking-detail.xml
+-rw-r--r-- 1 runner runner  201948 Dec 16 11:49 AD-bookings-s1.png
+-rw-r--r-- 1 runner runner   20416 Dec 16 11:49 AD-bookings-s1.xml
+-rw-r--r-- 1 runner runner  223493 Dec 16 11:49 AD-bookings-s2.png
+-rw-r--r-- 1 runner runner   21868 Dec 16 11:49 AD-bookings-s2.xml
+-rw-r--r-- 1 runner runner  203483 Dec 16 11:49 AD-bookings-s3.png
+-rw-r--r-- 1 runner runner   20136 Dec 16 11:49 AD-bookings-s3.xml
+-rw-r--r-- 1 runner runner  199278 Dec 16 11:49 AD-bookings-s4.png
+-rw-r--r-- 1 runner runner   21147 Dec 16 11:49 AD-bookings-s4.xml
+-rw-r--r-- 1 runner runner  223328 Dec 16 11:49 AD-bookings-s5.png
+-rw-r--r-- 1 runner runner   19839 Dec 16 11:49 AD-bookings-s5.xml
+-rw-r--r-- 1 runner runner  197183 Dec 16 11:49 AD-bookings-s6.png
+-rw-r--r-- 1 runner runner   20742 Dec 16 11:49 AD-bookings-s6.xml
+-rw-r--r-- 1 runner runner  217757 Dec 16 11:50 AD-bookings-s7.png
+-rw-r--r-- 1 runner runner   22209 Dec 16 11:50 AD-bookings-s7.xml
+-rw-r--r-- 1 runner runner  212007 Dec 16 11:50 AD-bookings-s8.png
+-rw-r--r-- 1 runner runner   19461 Dec 16 11:50 AD-bookings-s8.xml
+-rw-r--r-- 1 runner runner  208255 Dec 16 11:48 AD-bookings-top.png
+-rw-r--r-- 1 runner runner   20756 Dec 16 11:48 AD-bookings-top.xml
+-rw-r--r-- 1 runner runner  890984 Dec 16 11:48 AD-home.png
+-rw-r--r-- 1 runner runner   23022 Dec 16 11:48 AD-home.xml
+-rw-r--r-- 1 runner runner  410226 Dec 16 11:50 AD-manage-s1.png
+-rw-r--r-- 1 runner runner   24374 Dec 16 11:50 AD-manage-s1.xml
+-rw-r--r-- 1 runner runner  442311 Dec 16 11:51 AD-manage-s2.png
+-rw-r--r-- 1 runner runner   24378 Dec 16 11:51 AD-manage-s2.xml
+-rw-r--r-- 1 runner runner  350940 Dec 16 11:50 AD-manage.png
+-rw-r--r-- 1 runner runner   22676 Dec 16 11:50 AD-manage.xml
+-rw-r--r-- 1 runner runner  168975 Dec 16 11:51 AD-profile.png
+-rw-r--r-- 1 runner runner   23657 Dec 16 11:51 AD-profile.xml
+-rw-r--r-- 1 runner runner   74534 Dec 16 11:51 AD-reviews.png
+-rw-r--r-- 1 runner runner   10208 Dec 16 11:51 AD-reviews.xml
+-rw-r--r-- 1 runner runner  420107 Dec 16 11:52 AD-scanner.png
+-rw-r--r-- 1 runner runner    4247 Dec 16 11:52 AD-scanner.xml
+-rw-r--r-- 1 runner runner  224004 Dec 16 11:56 ADar-bookings-s1.png
+-rw-r--r-- 1 runner runner   18470 Dec 16 11:56 ADar-bookings-s1.xml
+-rw-r--r-- 1 runner runner  229088 Dec 16 11:56 ADar-bookings-s2.png
+-rw-r--r-- 1 runner runner   20130 Dec 16 11:56 ADar-bookings-s2.xml
+-rw-r--r-- 1 runner runner  220305 Dec 16 11:56 ADar-bookings-s3.png
+-rw-r--r-- 1 runner runner   21491 Dec 16 11:56 ADar-bookings-s3.xml
+-rw-r--r-- 1 runner runner  213912 Dec 16 11:56 ADar-bookings-s4.png
+-rw-r--r-- 1 runner runner   20744 Dec 16 11:56 ADar-bookings-s4.xml
+-rw-r--r-- 1 runner runner  210939 Dec 16 11:56 ADar-bookings.png
+-rw-r--r-- 1 runner runner   19372 Dec 16 11:56 ADar-bookings.xml
+-rw-r--r-- 1 runner runner  890309 Dec 16 11:55 ADar-home.png
+-rw-r--r-- 1 runner runner   23262 Dec 16 11:55 ADar-home.xml
+-rw-r--r-- 1 runner runner  367379 Dec 16 11:57 ADar-manage.png
+-rw-r--r-- 1 runner runner   22935 Dec 16 11:57 ADar-manage.xml
+-rw-r--r-- 1 runner runner  434710 Dec 16 11:57 ADar-scanner.png
+-rw-r--r-- 1 runner runner    4360 Dec 16 11:57 ADar-scanner.xml
+-rw-r--r-- 1 runner runner 1862441 Dec 16 11:58 lc.txt
