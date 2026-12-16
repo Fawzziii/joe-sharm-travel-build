@@ -1,0 +1,96 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == Q0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml Q0-home
+shot Q0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### A: Scan log #####
+ MISS text 'Scan log'
+##### B: Roles #####
+ MISS text 'Roles'
+##### C: booking detail -> Reset check-in #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == Q3-actions
+ ON SCREEN: Sunrise Hotel, Naama Bay | Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date | Reset check-in | Collect cash | Edit pickup point | Cancel booking
+saved xml Q3-actions
+shot Q3-actions
+ TXT: Sunrise Hotel, Naama Bay | Directions | Add to calendar | Tourist | Name | Test DesignReview | Booked on | 2026-12-16 11:47 | Payment | Payment status | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | sec_actions | Move to another date | Reset check-in | Collect cash | Edit pickup point | Cancel booking
+ FIELDS: 0
+ tap text 'Reset check-in' at [540 1764]
+ == Q4-reset-sheet
+ ON SCREEN: Reset check-in | Say why, so the record shows it. | Reason | Cancel
+saved xml Q4-reset-sheet
+shot Q4-reset-sheet
+ TXT: Reset check-in | Say why, so the record shows it. | Reason | Cancel
+ FIELDS: 1
+ tap field 'reason' at [539 1195]
+ typed 'reason' OK
+ == Q5-reason
+ ON SCREEN: Reset check-in | Say why, so the record shows it. | QA reset test | Cancel
+saved xml Q5-reason
+shot Q5-reason
+ TXT: Reset check-in | Say why, so the record shows it. | QA reset test | Cancel
+ FIELDS: 1
+ tap text 'Reset' at [539 941]
+ == Q6-reset-done
+ ON SCREEN: Reset check-in | Say why, so the record shows it. | QA reset test | Cancel
+saved xml Q6-reset-done
+shot Q6-reset-done
+ TXT: Reset check-in | Say why, so the record shows it. | QA reset test | Cancel
+ FIELDS: 1
+##### D: rescan YAS2CR #####
+MISS text among: Scan ticket امسح التذكرة
+MISS text among: Scan next امسح التالي
+ MISS field hint 'ticket code'
+ MISS exact 'find booking'
+ bottom CTA at [540 1957]
+ == Q7-ready-again
+ ON SCREEN: Collect cash | Remaining 50 EUR | Test DesignReview  ·  YAS2CR | 50 | EUR | Cancel | Confirm cash received
+saved xml Q7-ready-again
+shot Q7-ready-again
+ TXT: Collect cash | Remaining 50 EUR | Test DesignReview  ·  YAS2CR | 50 | EUR | Cancel | Confirm cash received
+ FIELDS: 1
+##### E: Manifest after reset #####
+MISS text among: Close إغلاق
+ MISS text 'Manifest'
+no crash
+--- reset done ---
+total 9704
+-rw-r--r-- 1 runner runner  188865 Dec 16 14:43 Q0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 14:43 Q0-home.xml
+-rw-r--r-- 1 runner runner  148990 Dec 16 14:45 Q3-actions.png
+-rw-r--r-- 1 runner runner   13952 Dec 16 14:45 Q3-actions.xml
+-rw-r--r-- 1 runner runner  147502 Dec 16 14:45 Q4-reset-sheet.png
+-rw-r--r-- 1 runner runner    3499 Dec 16 14:45 Q4-reset-sheet.xml
+-rw-r--r-- 1 runner runner  148561 Dec 16 14:45 Q5-reason.png
+-rw-r--r-- 1 runner runner    3504 Dec 16 14:45 Q5-reason.xml
+-rw-r--r-- 1 runner runner  148692 Dec 16 14:46 Q6-reset-done.png
+-rw-r--r-- 1 runner runner    3504 Dec 16 14:46 Q6-reset-done.xml
+-rw-r--r-- 1 runner runner  169578 Dec 16 14:47 Q7-ready-again.png
+-rw-r--r-- 1 runner runner    4851 Dec 16 14:47 Q7-ready-again.xml
+-rw-r--r-- 1 runner runner 8901040 Dec 16 14:47 lc.txt
