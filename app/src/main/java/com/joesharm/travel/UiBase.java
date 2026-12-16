@@ -212,6 +212,13 @@ abstract class UiBase extends Activity {
     boolean bkFocusPickup = false;
     /** Set when the gate was opened by Confirm, so the form continues to the booking once signed in. */
     boolean bkAutoConfirm = false;
+    /** The navigation bar height, so a pinned bar can carry its own background under it. */
+    int navInset = 0;
+    /** The booking the details screen shows. */
+    String curBookingId = "";
+    /** The trip the gate was opened for, read before logout empties the trip cache. */
+    String bkCtxTitle = "";
+    long bkCtxUsd = 0;
 
 
     /** Where a finished sign-in lands. UiHelpers overrides this to resume an interrupted booking. */
@@ -438,7 +445,7 @@ abstract class UiBase extends Activity {
 
 
 
-    String lastCode = "", lastWhen = "", lastPickup = "";
+    String lastCode = "", lastWhen = "", lastPickup = "", lastBookingId = "";
 
 
     int lastCount = 1;
@@ -1339,9 +1346,27 @@ abstract class UiBase extends Activity {
     boolean roleReady() { return store.roleKnown(); }
 
 
-    /** First departure with a free seat, or "" when the trip has none. */
+    /**
+     * 144-A17-03: a departure whose time has already passed is not bookable, however today's date is.
+     * A trip on the 16th at 08:30 was still offered at 16:07 on the 16th, and a booking was allowed.
+     */
+    boolean pastSlot(String start) {
+        if (start == null) return false;
+        String s = start.trim();
+        if (s.length() < 16) return false;   // a day with no time is bookable until it ends
+        try {
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US);
+            f.setLenient(false);
+            java.util.Date d = f.parse(s.substring(0, 16));
+            return d != null && d.getTime() <= System.currentTimeMillis();
+        } catch (Exception e) { return false; }
+    }
+
+
+    /** First departure that has not gone yet and has a free seat, or "" when the trip has none. */
     String firstOpenStart(String tripId) {
-        for (Store.Departure d : store.departures(tripId)) if (d.seatsLeft > 0) return d.start;
+        for (Store.Departure d : store.departures(tripId))
+            if (d.seatsLeft > 0 && !pastSlot(d.start)) return d.start;
         return "";
     }
 
@@ -1397,7 +1422,15 @@ abstract class UiBase extends Activity {
                     top = insets.getSystemWindowInsetTop();
                     bottom = insets.getSystemWindowInsetBottom();
                 }
-                v.setPadding(0, top, 0, bottom);
+                // A screen with a pinned bottom bar keeps the bar's own background running to the
+                // very edge of the screen: the bar takes the navigation inset as its own padding, so
+                // the cream strip under it disappears. Every other screen pads the root as before.
+                boolean pinned = ("book".equals(screen) && !staffUi()) || "publish".equals(screen);
+                v.setPadding(0, top, 0, pinned ? 0 : bottom);
+                if (navInset != bottom) {
+                    navInset = bottom;
+                    v.post(new Runnable() { public void run() { render(); } });
+                }
                 return insets;
             }
         });
@@ -1453,6 +1486,23 @@ abstract class UiBase extends Activity {
         View ic;
         if (k == 1) { ImageView m = vicon(R.drawable.ic_mail, NAVY, 20); ic = m; }
         else if (k == 0) { ImageView m = vicon(R.drawable.ic_person, NAVY, 20); ic = m; }
+        else if (k == 3) {
+            // A phone field with a padlock on it reads as "secret", which it is not.
+            ic = new View(this) {
+                protected void onDraw(android.graphics.Canvas cv) {
+                    android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                    p.setColor(NAVY);
+                    p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeWidth(getWidth() * 0.11f);
+                    p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                    float w = getWidth(), h = getHeight();
+                    cv.drawArc(new android.graphics.RectF(w * 0.16f, h * 0.16f, w * 0.84f, h * 0.84f), 200, 140, false, p);
+                    p.setStyle(android.graphics.Paint.Style.FILL);
+                    cv.drawCircle(w * 0.26f, h * 0.72f, w * 0.09f, p);
+                    cv.drawCircle(w * 0.74f, h * 0.72f, w * 0.09f, p);
+                }
+            };
+        }
         else {
             ic = new View(this) {
                 protected void onDraw(android.graphics.Canvas cv) {
@@ -1674,7 +1724,14 @@ abstract class UiBase extends Activity {
 
 
     /** Sends a guest back to the sign-in sheet. */
-    void promptSignIn() { store.logout(); authMode = "signin"; screen = "login"; render(); }
+    void promptSignIn() {
+        // logout() empties the trip cache, so the gate's context line is read first: it used to
+        // render with a null trip and lose the trip name and the price.
+        Store.Trip ctx = store.trip(curTrip);
+        bkCtxTitle = ctx == null ? "" : ctx.title(li).trim();
+        bkCtxUsd = ctx == null ? 0 : ctx.usdPrice();
+        store.logout(); authMode = "signin"; screen = "login"; render();
+    }
 
 
 

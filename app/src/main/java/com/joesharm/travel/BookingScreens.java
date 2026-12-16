@@ -169,6 +169,143 @@ abstract class BookingScreens extends ExtraScreens {
     }
 
 
+    /** A17 - Your booking: the code and QR the guide scans, what the booking covers, and its actions. */
+    void bookingScreen(LinearLayout b) {
+        final Store.Booking k = bookingById(curBookingId);
+        if (k == null) { screen = "home"; tab = 1; render(); return; }
+        Store.Trip t = store.trip(k.tripId);
+        String title = k.title == null ? "" : k.title;
+        if (t != null) title = t.title(li);
+        final String place = k.pickup == null ? "" : k.pickup.trim();
+
+        // 1. the trip
+        LinearLayout tc = whiteCard(16);
+        TextView nm = tv(title, 20, INK, true);
+        nm.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        tc.addView(nm);
+        TextView when = tv(Dates.fmt(k.date, LN[li]), 15, 0xFF4A5560, false);
+        when.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        tc.addView(when, lp(6));
+        tc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
+                tv(seatCount(k.seats), 15, NAVY, true)), lp(6));
+        if (!place.isEmpty())
+            tc.addView(kvRow(T("pickup"), tv(place, 15, NAVY, true)), lp(6));
+        b.addView(tc, lp(10));
+
+        // 2. the code - the thing the tourist holds up to the guide
+        LinearLayout head = whiteCard(16);
+        head.setGravity(Gravity.CENTER_HORIZONTAL);
+        ImageView qr = new ImageView(this);
+        qr.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        Bitmap bm = qrBitmap(qrText(k.code, title, k.date, k.seats), (int) (200 * d));
+        if (bm != null) qr.setImageBitmap(bm);
+        head.addView(qr, new LinearLayout.LayoutParams(dp(200), dp(200)));
+        LinearLayout codeRow = new LinearLayout(this);
+        codeRow.setGravity(Gravity.CENTER);
+        TextView code = tv(k.code, 20, INK, true);
+        code.setLetterSpacing(0.12f);
+        codeRow.addView(code);
+        ImageView cp = new ImageView(this);
+        cp.setImageResource(R.drawable.ic_copy);
+        cp.setColorFilter(0xFF4A5560);
+        cp.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { copyCode(k.code); }
+        });
+        LinearLayout.LayoutParams cpl = new LinearLayout.LayoutParams(dp(24), dp(24));
+        cpl.leftMargin = dp(8);
+        codeRow.addView(cp, cpl);
+        head.addView(codeRow, lp(10));
+        TextView hint = tv(L4("Show this code to the guide", "\u041f\u043e\u043a\u0430\u0436\u0438\u0442\u0435 \u043a\u043e\u0434 \u0433\u0438\u0434\u0443", "Mostra questo codice alla guida", "\u0627\u0639\u0631\u0636 \u0627\u0644\u0643\u0648\u062f \u062f\u0647 \u0644\u0644\u0645\u0631\u0634\u062f"), 13, 0xFF4A5560, false);
+        hint.setGravity(Gravity.CENTER);
+        head.addView(hint, lp(6));
+        b.addView(head, lp(10));
+
+        // 3. what the booking covers
+        LinearLayout dc = whiteCard(16);
+        dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
+                tv(Dates.fmt(k.date, LN[li]), 15, NAVY, true)), lp(8));
+        dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
+                tv(seatCount(k.seats), 15, NAVY, true)), lp(8));
+        if (!place.isEmpty())
+            dc.addView(kvRow(T("pickup"), tv(place, 15, NAVY, true)), lp(8));
+        if (k.ts > 0)
+            dc.addView(kvRow(L4("Booked on", "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043e", "Prenotato il", "\u0627\u062a\u062d\u062c\u0632 \u0641\u064a"),
+                    tv(bookedAt(k), 15, NAVY, true)), lp(8));
+        dc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
+                tv(bookingTotalMoney(k), 24, NAVY, true)), lp(10));
+        b.addView(dc, lp(10));
+
+        // 4. cash only, said once and plainly
+        TextView cash = tv(L4("Cash only - pay the guide on the day of the trip.", "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 - \u043e\u043f\u043b\u0430\u0442\u0430 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.", "Solo contanti - paga la guida il giorno della gita.", "\u0643\u0627\u0634 \u0628\u0633 - \u0627\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 13, 0xFF4A5560, false);
+        b.addView(cash, lp(4));
+
+        // 5. actions
+        if ("confirmed".equals(k.status)) {
+            Button cal = btnOutline(L4("Add to calendar", "\u0412 \u043a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c", "Aggiungi al calendario", "\u0636\u064a\u0641 \u0644\u0644\u062a\u0642\u0648\u064a\u0645"), 0xFFEDE6D6);
+            cal.setTextColor(NAVY);
+            cal.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { addToCalendar(k, k.title, place); }
+            });
+            b.addView(cal, btnLp(14, 54));
+            Button chg = btnOutline(T("change_people"), 0xFFEDE6D6);
+            chg.setTextColor(NAVY);
+            chg.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { changePeople(k); }
+            });
+            b.addView(chg, btnLp(12, 54));
+            TextView cx = textLink(T("cancel_book"));
+            cx.setTextColor(0xFFB3261E);
+            cx.setGravity(Gravity.CENTER);
+            cx.setPadding(0, dp(24), 0, 0);
+            cx.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { confirmCancelBooking(k, false); }
+            });
+            b.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        // 6. need help
+        LinearLayout help = new LinearLayout(this);
+        help.setGravity(Gravity.CENTER_VERTICAL);
+        help.setPadding(0, dp(18), 0, 0);
+        TextView need = tv(L4("Need help?", "\u041d\u0443\u0436\u043d\u0430 \u043f\u043e\u043c\u043e\u0449\u044c?", "Serve aiuto?", "\u0645\u062d\u062a\u0627\u062c \u0645\u0633\u0627\u0639\u062f\u0629\u061f"), 13, 0xFF4A5560, false);
+        need.setPadding(0, 0, dp(10), 0);
+        help.addView(need);
+        final String support = store.contacts().get("support");
+        TextView wa = textLink("WhatsApp");
+        wa.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openWhatsApp(support, ""); }
+        });
+        help.addView(wa);
+        TextView call = textLink(L4("Call", "\u0417\u0432\u043e\u043d\u043e\u043a", "Chiama", "\u0627\u062a\u0635\u0644"));
+        call.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dialNumber(support); }
+        });
+        help.addView(call);
+        TextView numTxt = tv(fmtPhone(support), 13, 0xFF4A5560, false);
+        numTxt.setTextDirection(View.TEXT_DIRECTION_LTR);
+        numTxt.setPadding(dp(10), 0, 0, 0);
+        help.addView(numTxt);
+        if (rtl()) mirrorRow(help);
+        b.addView(help, lp(0));
+    }
+
+
+    /** Copying the code is the point of A17, so it is one tap and it says so. */
+    void copyCode(String code) {
+        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("code", code));
+        toast(L4("Copied", "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e", "Copiato", "\u0627\u062a\u0646\u0633\u062e"));
+    }
+
+
+    /** The booking the details screen is showing, by id. */
+    Store.Booking bookingById(String id) {
+        if (id == null || id.isEmpty()) return null;
+        for (Store.Booking k : store.bookings()) if (id.equals(k.id)) return k;
+        return null;
+    }
+
+
     void bookingsList(LinearLayout b) {
         Store.User bu = store.session();
         boolean staff = bu != null && "admin".equals(bu.role);
@@ -521,9 +658,22 @@ abstract class BookingScreens extends ExtraScreens {
             }
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
-            c.addView(tv("confirmed".equals(k.status) ? T("st_booked") : T("cancelled_tag"), 12,
-                    "confirmed".equals(k.status) ? GREEN_TXT : RED, true), lp(3));
-            c.addView(moneyBlock(k), lp(8));
+            if ("confirmed".equals(k.status)) {
+                // A16: the status is a pill, not a line of coloured text.
+                TextView pill = tv(T("st_booked"), 12, GREEN_TXT, true);
+                pill.setBackground(round(0xFFE6F0E9, 10));
+                pill.setPadding(dp(10), dp(4), dp(10), dp(4));
+                LinearLayout pw = new LinearLayout(this);
+                pw.setOrientation(LinearLayout.HORIZONTAL);
+                pw.setPadding(0, dp(6), 0, dp(2));
+                pw.addView(pill);
+                c.addView(pw);
+            } else {
+                c.addView(tv(T("cancelled_tag"), 12, RED, true), lp(3));
+            }
+            if (staff) c.addView(moneyBlock(k), lp(8));
+            else c.addView(kvRow(L4("Booking total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
+                    tv(bookingTotalMoney(k), 15, NAVY, true)), lp(8));
             if (staff) c.addView(tv(payLabel(k)
                     + (overdue(k) ? "  \u00b7  " + T("overdue_tag") : ""), 12, payColor(k), true), lp(2));
             if (!k.payments.isEmpty()) {
@@ -538,33 +688,32 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { bookingDetailSheet(k); }
             });
             if (!staff && "confirmed".equals(k.status)) {
-                // The tourist cancels from here: QR and cancel side by side, the same action the
-                // dead ticketsList() used to carry, so a booking can be given up from the phone.
-                LinearLayout row = new LinearLayout(this);
-                Button qr = btn(T("show_qr"), NAVY);
+                // A16: one filled action (Show QR), then two text links. The card itself opens the
+                // booking details - it used to open a new booking form, which is not what a tap on
+                // your own booking means.
+                c.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { curBookingId = k.id; screen = "booking"; render(); }
+                });
+                Button qr = btn(T("show_qr"), CORAL);
                 qr.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
                 });
-                row.addView(qr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                Button cx = btnOutline(T("cancel_book"), 0xFF7A7F86);
-                cx.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { confirmCancelBooking(k, false); }
-                });
-                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0,
-                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                cp.leftMargin = dp(8);
-                row.addView(cx, cp);
-                c.addView(row, lp(8));
-                Button again = btn(T("rebook"), GREENOK);
+                c.addView(qr, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54)));
+                LinearLayout links = new LinearLayout(this);
+                links.setGravity(Gravity.CENTER_VERTICAL);
+                TextView again = textLink(T("rebook"));
                 again.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { rebook(k); }
                 });
-                c.addView(again, lp(8));
-                Button chg = btn(T("change_people"), MUTED);
-                chg.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { changePeople(k); }
+                TextView cx = textLink(T("cancel_book"));
+                cx.setTextColor(0xFFB3261E);
+                cx.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { confirmCancelBooking(k, false); }
                 });
-                c.addView(chg, lp(8));
+                links.addView(again, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                links.addView(cx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (rtl()) mirrorRow(links);
+                c.addView(links, lp(6));
                 Store.Trip rt = store.trip(k.tripId);
                 if (rt != null && tripEnded(k) && !reviewed(k.tripId)) {
                     Button rv = btn(T("review_prompt"), 0xFFC8A24A);

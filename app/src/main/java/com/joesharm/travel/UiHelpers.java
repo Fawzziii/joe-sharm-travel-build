@@ -427,17 +427,14 @@ abstract class UiHelpers extends UiWidgets {
         Store.Trip t = store.trip(curTrip);
         String lead = L4("Sign in to confirm your booking", "\u0412\u043e\u0439\u0434\u0438\u0442\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u044c", "Accedi per confermare la prenotazione", "\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f \u0627\u0644\u062d\u062c\u0632");
         StringBuilder sb = new StringBuilder(lead);
-        if (t != null) {
-            String title = t.title(li).trim();
-            if (!title.isEmpty()) sb.append("  \u00b7  ").append(title);
-        }
+        if (!bkCtxTitle.isEmpty()) sb.append("  \u00b7  ").append(bkCtxTitle);
         String day = bkDate == null ? "" : bkDate.trim();
         try {
             day = new java.text.SimpleDateFormat("d MMM", java.util.Locale.ENGLISH)
                     .format(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(day));
         } catch (Exception e) { }
         if (!day.isEmpty()) sb.append("  \u00b7  ").append(day);
-        if (t != null) sb.append("  \u00b7  ").append(tripMoney(t));
+        if (bkCtxUsd > 0) sb.append("  \u00b7  ").append(amountWithCode(bkCtxUsd, "USD"));
         return sb.toString();
     }
 
@@ -485,6 +482,7 @@ abstract class UiHelpers extends UiWidgets {
     void showConfirm(Store.Trip t, Store.Booking b, int n, String pk, String when) {
         curTrip = t.id;
         lastCode = b.code;
+        lastBookingId = b.id;
         lastCount = Math.max(1, n);
         lastPickup = pk == null ? "" : pk;
         lastWhen = when == null ? "" : when;
@@ -547,6 +545,7 @@ abstract class UiHelpers extends UiWidgets {
         for (Store.Departure d : store.departures(t.id)) if (d != null && d.start != null) slots.add(d.start);
         if (slots.isEmpty()) slots = slotList(t);
         for (String s : slots) {
+            if (pastSlot(s)) continue;
             String day = s.length() >= 10 ? s.substring(0, 10) : s;
             if (day.compareTo(today) < 0) continue;
             String tm = s.length() > 11 ? s.substring(11).trim() : "";
@@ -593,6 +592,7 @@ abstract class UiHelpers extends UiWidgets {
             return;
         }
         if (bkSlot().isEmpty()) { toast(T("pick_dep")); return; }
+        if (pastSlot(bkSlot())) { toast(T("dep_passed")); render(); return; }
         Store.Departure d = store.departure(t.id, bkSlot());
         if (d == null || d.soldOut()) { toast(T("no_seats")); return; }
         final int count = Math.max(1, Math.min(bkSeats, d.seatsLeft));
@@ -710,7 +710,7 @@ abstract class UiHelpers extends UiWidgets {
         f.addView(cd, lp(8));
         Store.User me = store.session();
         if (me != null && me.phone != null && !me.phone.trim().isEmpty()) {
-            TextView ph = tv(T("phone") + ": " + me.phone, 12, MUTED, false);
+            TextView ph = tv(T("phone") + ": " + fmtPhone(me.phone.trim()), 12, MUTED, false);
             ph.setGravity(Gravity.CENTER);
             f.addView(ph, lp(2));
         }

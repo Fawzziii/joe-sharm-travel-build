@@ -9,6 +9,10 @@
     <item name="android:navigationBarColor">@color/js_cream</item>
     <item name="android:windowLightStatusBar">true</item>
     <item name="android:windowLightNavigationBar">true</item>
+    <!-- 143-A13-01: the text cursor and its handles carry the brand, not Material's default teal
+         (#008577), which is not in this palette. Navy handle, gold selection at 30%. -->
+    <item name="android:colorControlActivated">@color/js_navy</item>
+    <item name="android:textColorHighlight">@color/js_sel_gold</item>
   </style>
 </resources>
 

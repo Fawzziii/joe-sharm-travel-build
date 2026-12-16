@@ -63,18 +63,40 @@ abstract class AuthScreens extends UiHelpers {
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { barBack(); }
         });
-        h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
-        TextView title = tv(barTitle(), 20, NAVY, true);
+        TextView title = tv(barTitle(), "booking".equals(screen) ? 24 : 20, NAVY, true);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         tp.leftMargin = dp(12);
-        h.addView(title, tp);
-        h.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        // DS-14: the arrow sits on the side reading starts from and points that way, so in Arabic it
+        // is on the right and points right. The order is fixed here rather than left to the layout
+        // direction, which had put it on the far left pointing right - it read as "next".
+        if (rtl()) {
+            title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            h.addView(title, tp);
+            h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        } else {
+            h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
+            h.addView(title, tp);
+        }
+        if ("booking".equals(screen)) {
+            Store.Booking bk = null;
+            for (Store.Booking b2 : store.bookings()) if (curBookingId.equals(b2.id)) { bk = b2; break; }
+            if (bk != null) {
+                boolean live = "confirmed".equals(bk.status);
+                TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
+                        live ? 0xFF157347 : 0xFFB3261E, true);
+                pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
+                pill.setPadding(dp(8), dp(4), dp(8), dp(4));
+                h.addView(pill);
+            }
+        }
+        h.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         return h;
     }
 
     /** What the bar says: the screen's own name, in the reader's language. */
     String barTitle() {
+        if ("booking".equals(screen)) return L4("Your booking", "\u0412\u0430\u0448\u0430 \u0431\u0440\u043e\u043d\u044c", "La tua prenotazione", "\u062d\u062c\u0632\u0643");
         if ("publish".equals(screen)) return L4("Publish", "\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u044f", "Pubblica", "\u0646\u0634\u0631");
         if ("users".equals(screen)) return L4("Users", "\u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0438", "Utenti", "\u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\u0648\u0646");
         if ("articles".equals(screen)) return L4("Articles", "\u0421\u0442\u0430\u0442\u044c\u0438", "Articoli", "\u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a");
@@ -90,7 +112,9 @@ abstract class AuthScreens extends UiHelpers {
     /** Back from the bar goes to the screen that opened it, not always to Home. */
     void barBack() {
         if ("article".equals(screen)) { go("articles"); return; }
-        if ("privacy".equals(screen) || "terms".equals(screen)) { go("account"); return; }
+        // From the sign-up form the terms came out of auth, so back returns there, not to Account.
+        if ("privacy".equals(screen) || "terms".equals(screen)) { go(store.session() == null ? "login" : "account"); return; }
+        if ("booking".equals(screen)) { tab = 1; go("home"); return; }
         go("home");
     }
 
@@ -217,6 +241,7 @@ abstract class AuthScreens extends UiHelpers {
         s.addView(tv(T("phone_title"), 20, NAVY, true), lp(6));
         s.addView(tv(T("phone_note"), 13, MUTED, false), lp(8));
         final EditText phone = glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE);
+        egyptPhone(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);
         s.addView(fieldCard(0, phone), lp(10));
@@ -327,6 +352,7 @@ abstract class AuthScreens extends UiHelpers {
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
         final EditText phone = signup ? glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE) : null;
+        if (phone != null) egyptPhone(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);
         pass.setAutofillHints(android.view.View.AUTOFILL_HINT_PASSWORD);
@@ -369,7 +395,12 @@ abstract class AuthScreens extends UiHelpers {
                 }
             }
         });
-        if (signup) { s.addView(fieldCard(3, phone), lp(10)); s.addView(phoneErr, lp(4)); }
+        if (signup) {
+            TextView rule = tv(T("pw_rule_line"), 12, MUTED, false);
+            s.addView(rule, lp(4));
+            s.addView(fieldCard(3, phone), lp(10));
+            s.addView(phoneErr, lp(4));
+        }
         if (!signup) {
             TextView fg = textLink(T("auth_forgot"));
             fg.setPadding(dp(4), dp(8), dp(4), dp(2));
@@ -411,6 +442,17 @@ abstract class AuthScreens extends UiHelpers {
         row.setPadding(0, dp(10), 0, dp(2));
         c.setOnClickListener(v -> { authMode = signup ? "signin" : "signup"; render(); });
         s.addView(row, lp(4));
+        if (signup) {
+            // The terms sit under the press, as one line with the words that open them.
+            LinearLayout tl = new LinearLayout(this);
+            tl.setGravity(Gravity.CENTER);
+            TextView pre = tv(T("terms_prefix") + " ", 12, MUTED, false);
+            TextView tlink = textLink(T("terms_title"));
+            tl.addView(pre); tl.addView(tlink);
+            if (rtl()) mirrorRow(tl);
+            tlink.setOnClickListener(v -> { screen = "terms"; render(); });
+            s.addView(tl, lp(6));
+        }
         // A14-02: no guest escape from the booking gate. Browsing as a guest starts on the welcome
         // sheet, never here, so a half-made booking is never dropped by one press.
     }
@@ -822,13 +864,28 @@ abstract class AuthScreens extends UiHelpers {
         }
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
-        f.setPadding(dp(20), dp(20), dp(20), dp(4));
-        f.addView(tv(T("cancel_book"), 20, NAVY, true));
-        f.addView(tv(T("cancel_book_q"), 15, MUTED, false), lp(6));
-        if (!byAdmin) contactBlock(f, "cancel", String.format(T("cancel_wa_msg"), k.code, k.title));
-        final Dialog dlg = cardDialog(f);
-        f.addView(dialogActions(T("cancel_book"), RED, T("keep_booking"), new Runnable() {
-            public void run() {
+        f.setPadding(dp(24), dp(24), dp(24), dp(20));
+        TextView ct = tv(T("cancel_title"), 20, NAVY, true);
+        ct.setGravity(Gravity.CENTER_HORIZONTAL);
+        f.addView(ct);
+        TextView cb = tv(T("cancel_body"), 13, 0xFF4A5560, false);
+        cb.setGravity(Gravity.CENTER_HORIZONTAL);
+        f.addView(cb, lp(8));
+        final Dialog dlg = cardDialog(f, 312);
+        // A18: the safe choice is the filled button; cancelling is a red text link under it.
+        Button keep = btn(T("keep_booking"), CORAL);
+        keep.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54));
+        kp.setMargins(0, dp(18), 0, 0);
+        f.addView(keep, kp);
+        TextView yes = textLink(T("yes_cancel"));
+        yes.setTextColor(0xFFB3261E);
+        yes.setGravity(Gravity.CENTER);
+        yes.setPadding(0, dp(16), 0, 0);
+        yes.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
                 dlg.dismiss();
                 if (busy) return;
                 busy = true;
@@ -838,7 +895,8 @@ abstract class AuthScreens extends UiHelpers {
                 };
                 if (byAdmin) store.adminCancel(k.id, d); else store.cancel(k.id, d);
             }
-        }, dlg));
+        });
+        f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 

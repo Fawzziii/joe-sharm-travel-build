@@ -143,6 +143,71 @@ abstract class UiWidgets extends UiBase {
 
 
 
+    /** An Egyptian mobile field: the +20 prefix is fixed, the digits group 3-3-4. */
+    void egyptPhone(EditText e) {
+        final boolean[] guard = {false};
+        e.setText("+20 ");
+        e.setSelection(e.getText().length());
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            public void afterTextChanged(android.text.Editable s) {
+                if (guard[0]) return;
+                guard[0] = true;
+                String digits = s.toString().replaceAll("[^0-9]", "");
+                if (digits.startsWith("20")) digits = digits.substring(2);
+                if (digits.length() > 10) digits = digits.substring(0, 10);
+                StringBuilder out = new StringBuilder("+20");
+                if (!digits.isEmpty()) out.append(' ');
+                for (int i = 0; i < digits.length(); i++) {
+                    if (i == 3 || i == 6) out.append(' ');
+                    out.append(digits.charAt(i));
+                }
+                s.replace(0, s.length(), out.toString());
+                guard[0] = false;
+            }
+        });
+    }
+
+
+    /** Full-width press with a chosen height, and its gap above. */
+    LinearLayout.LayoutParams btnLp(int topDp, int hDp) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(hDp));
+        p.topMargin = dp(topDp);
+        return p;
+    }
+
+
+    /** One number format everywhere: +20 then 3-3-4. Anything else is left as it is. */
+    static String fmtPhone(String raw) {
+        if (raw == null) return "";
+        String digits = raw.replaceAll("[^0-9]", "");
+        if (!digits.startsWith("20") || digits.length() != 12) return raw;
+        String rest = digits.substring(2);
+        return "+20 " + rest.substring(0, 3) + " " + rest.substring(3, 6) + " " + rest.substring(6);
+    }
+
+
+    /** Puts a booking in the phone's own calendar, with the code in the notes. */
+    void addToCalendar(Store.Booking k, String title, String place) {
+        try {
+            java.util.Date dt = Dates.parse(k.date);
+            if (dt == null) { toast(T("err_generic")); return; }
+            java.util.Calendar st = java.util.Calendar.getInstance();
+            st.setTime(dt);
+            Intent i = new Intent(Intent.ACTION_INSERT);
+            i.setData(CalendarContract.Events.CONTENT_URI);
+            i.putExtra(CalendarContract.Events.TITLE, title);
+            i.putExtra(CalendarContract.Events.EVENT_LOCATION, place == null ? "" : place);
+            i.putExtra(CalendarContract.Events.DESCRIPTION, T("booking_code") + ": " + k.code);
+            i.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, st.getTimeInMillis());
+            i.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, st.getTimeInMillis() + 4L * 60 * 60 * 1000);
+            startActivity(i);
+        } catch (Exception e) { toast(T("err_generic")); }
+    }
+
+
     /** Opens WhatsApp (or the browser fallback) on a number, optionally with a message. */
     void openWhatsApp(String number, String msg) {
         String digits = number.replace("+", "");
@@ -691,7 +756,11 @@ abstract class UiWidgets extends UiBase {
 
     /** Rounded white dialog that replaces the stock AlertDialog frame. */
     /** DS-10.2: the one centred dialog - 320dp wide, 24dp corners, 40% navy scrim. */
-    Dialog cardDialog(View content) {
+    Dialog cardDialog(View content) { return cardDialog(content, 320); }
+
+
+    /** A18: the cancel dialog is 312dp wide, everything else keeps the 320dp dialog. */
+    Dialog cardDialog(View content, int widthDp) {
         Dialog d = new Dialog(this);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout card = new LinearLayout(this);
@@ -706,7 +775,7 @@ abstract class UiWidgets extends UiBase {
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
             int sw = getResources().getDisplayMetrics().widthPixels;
-            w.setLayout(Math.min(dp(320), sw - dp(40)), ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setLayout(Math.min(dp(widthDp), sw - dp(40)), ViewGroup.LayoutParams.WRAP_CONTENT);
             w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             w.setDimAmount(0.4f);
         }
@@ -1132,9 +1201,9 @@ abstract class UiWidgets extends UiBase {
     String priceBandLabel() {
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
-        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
-        if (priceBand == 1) return "\u2264 " + amountWithCode(bandLimit(25) - 1, code);
-        if (priceBand == 2) return lo + " \u2013 " + amountWithCode(bandLimit(50) - 1, code);
+        String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
+        if (priceBand == 1) return "\u2264 " + amountWithCode(bandLimit(40) - 1, code);
+        if (priceBand == 2) return lo + " \u2013 " + amountWithCode(bandLimit(55) - 1, code);
         return "\u2265 " + hi;
     }
 
@@ -1223,8 +1292,8 @@ abstract class UiWidgets extends UiBase {
         root.addView(tv(T("price_range"), 15, NAVY, true), lp(12));
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
-        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
-        String loTop = amountWithCode(bandLimit(25) - 1, code), hiTop = amountWithCode(bandLimit(50) - 1, code);
+        String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
+        String loTop = amountWithCode(bandLimit(40) - 1, code), hiTop = amountWithCode(bandLimit(55) - 1, code);
         // A4-02: the bands do not overlap. 54 used to sit in "27-54" and in ">= 54" at once.
         final String[] bands = {T("any_price"), "\u2264 " + loTop, lo + " \u2013 " + hiTop, "\u2265 " + hi};
         for (int i = 0; i < 4; i++) {
@@ -1357,9 +1426,9 @@ abstract class UiWidgets extends UiBase {
         for (Store.Trip t : store.trips()) {
             if (!tripVisible(t, u) || !matchesQuery(t)) continue;
             long shown = usdOf(t);
-            boolean ok = band == 0 || (band == 1 && shown < bandLimit(25))
-                    || (band == 2 && shown >= bandLimit(25) && shown < bandLimit(50))
-                    || (band == 3 && shown >= bandLimit(50));
+            boolean ok = band == 0 || (band == 1 && shown < bandLimit(40))
+                    || (band == 2 && shown >= bandLimit(40) && shown < bandLimit(55))
+                    || (band == 3 && shown >= bandLimit(55));
             if (ok) n++;
         }
         return n;
@@ -1495,11 +1564,8 @@ abstract class UiWidgets extends UiBase {
         double rate = rateOf(curCode());
         return rate <= 0 ? eur : Math.round(eur * rate);
     }
-    /** A euro limit, in the currency on screen, so the filter and the prices agree. */
-    long bandLimit(int eur) {
-        double rate = rateOf(curCode());
-        return rate <= 0 ? eur : Math.round(eur * rate);
-    }
+    /** A price-band edge in the currency on screen. The bands are stated in dollars: 40 / 55. */
+    long bandLimit(int usd) { return usd; }
 
     /** One amount format across trip cards, details and booking screens. */
     String money(long eur) { return moneyTimes(eur, 1); }
@@ -1802,8 +1868,10 @@ abstract class UiWidgets extends UiBase {
         LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
         lpz.topMargin = dp(6);
         body.addView(priceRow, lpz);
-        // 12 padding + 42 title + 6 + 18 meta + 6 + 24 price + 12 padding = 120, plus a 110dp photo.
-        c.addView(body, new LinearLayout.LayoutParams(w, dp(120)));
+        // The body is as tall as its own lines, not a fixed 120dp: the price row was landing on the
+        // card's bottom edge and being cut in half. The title always takes two lines, so every card
+        // in a row still comes out the same height.
+        c.addView(body, new LinearLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT));
         tap(c, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return c;
     }
@@ -1934,10 +2002,10 @@ abstract class UiWidgets extends UiBase {
         // The band is a limit in the currency on screen, converted with the same rate the prices use,
         // so a chip can never say one currency while the list shows another.
         long shown = usdOf(t);
-        if (priceBand == 1 && shown >= bandLimit(25)) return false;
+        if (priceBand == 1 && shown >= bandLimit(40)) return false;
         // The band is [min, max): the same test the counter uses, so the list and the count agree.
-        if (priceBand == 2 && (shown < bandLimit(25) || shown >= bandLimit(50))) return false;
-        if (priceBand == 3 && shown <= bandLimit(50)) return false;
+        if (priceBand == 2 && (shown < bandLimit(40) || shown >= bandLimit(55))) return false;
+        if (priceBand == 3 && shown <= bandLimit(55)) return false;
         return true;
     }
 
@@ -1966,7 +2034,7 @@ abstract class UiWidgets extends UiBase {
         // the tourist is actually shown, and that currency is named in the chip.
         String code = curCode();
         if (rateOf(code) <= 0) code = "EUR";
-        String lo = amountWithCode(bandLimit(25), code), hi = amountWithCode(bandLimit(50), code);
+        String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
         final String[] bands = {T("any_price"), "\u2264 " + lo, lo + " \u2013 " + hi, "\u2265 " + hi};
         // The caret says "this opens a choice" instead of looking like one more filter.
         TextView pr = chip(bands[priceBand] + "  \u25be", priceBand > 0 ? NAVY : 0x14000000, priceBand > 0 ? Color.WHITE : INK, 12);

@@ -346,18 +346,46 @@ abstract class ExtraScreens extends TouristScreens {
 
         LinearLayout hero = whiteCard(18);
         hero.setGravity(Gravity.CENTER_HORIZONTAL);
-        hero.addView(new Fx.Done(this, motion), new LinearLayout.LayoutParams(-1, dp(70)));
+        // 144-A14f-02: a 96dp disc with a 32dp check, in the palette's green - not a 70dp pill.
+        FrameLayout disc = new FrameLayout(this);
+        GradientDrawable dg = new GradientDrawable();
+        dg.setShape(GradientDrawable.OVAL);
+        dg.setColor(0xFFE6F0E9);
+        disc.setBackground(dg);
+        ImageView chk = new ImageView(this);
+        chk.setImageResource(R.drawable.ic_check);
+        chk.setColorFilter(0xFF157347);
+        disc.addView(chk, new FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER));
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(96), dp(96));
+        dlp.gravity = Gravity.CENTER_HORIZONTAL;
+        hero.addView(disc, dlp);
         TextView h1 = tv(L4("Booking confirmed", "\u0411\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e", "Prenotazione confermata", "\u062a\u0645 \u062a\u0623\u0643\u064a\u062f \u0627\u0644\u062d\u062c\u0632"), 24, NAVY, true);
         h1.setGravity(Gravity.CENTER);
         hero.addView(h1, lp(6));
-        TextView h2 = tv(t == null ? "" : t.title(li), 13, MUTED, false);
+        TextView h2 = tv(t == null ? "" : t.title(li), 15, 0xFF4A5560, false);
         h2.setGravity(Gravity.CENTER);
         hero.addView(h2, lp(2));
         TextView code = tv(lastCode, 24, INK, true);
         code.setLetterSpacing(0.12f);
         code.setGravity(Gravity.CENTER);
         code.setGravity(Gravity.CENTER);
-        hero.addView(code, lp(8));
+        LinearLayout codeRow = new LinearLayout(this);
+        codeRow.setGravity(Gravity.CENTER);
+        codeRow.addView(code);
+        TextView copy = tv(L4("Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e"), 13, 0xFF8A6A1F, true);
+        copy.setPaintFlags(copy.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+        copy.setPadding(dp(10), dp(4), dp(10), dp(4));
+        copy.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("code", lastCode));
+                toast(L4("Booking code copied", "\u041a\u043e\u0434 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d", "Codice copiato", "\u0627\u062a\u0646\u0633\u062e \u0643\u0648\u062f \u0627\u0644\u062d\u062c\u0632"));
+            }
+        });
+        LinearLayout.LayoutParams cplp = new LinearLayout.LayoutParams(-2, -2);
+        cplp.leftMargin = dp(6);
+        codeRow.addView(copy, cplp);
+        hero.addView(codeRow, lp(8));
         TextView cl = tv(L4("Booking code", "\u041a\u043e\u0434 \u0431\u0440\u043e\u043d\u0438", "Codice prenotazione", "\u0643\u0648\u062f \u0627\u0644\u062d\u062c\u0632"), 12, MUTED, false);
         cl.setGravity(Gravity.CENTER);
         hero.addView(cl);
@@ -369,7 +397,8 @@ abstract class ExtraScreens extends TouristScreens {
         dc.addView(dl);
         dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
                 tv(Dates.fmt(lastWhen, LN[li]), 15, NAVY, true)), lp(10));
-        dc.addView(kvRow(T("seats"), tv(nd(String.valueOf(lastCount)), 13, NAVY, true)), lp(8));
+        dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
+                tv(nd(String.valueOf(lastCount)), 15, NAVY, true)), lp(8));
         if (!lastPickup.isEmpty()) dc.addView(kvRow(T("pickup"), tv(lastPickup, 15, NAVY, true)), lp(8));
         b.addView(dc, lp(10));
 
@@ -382,10 +411,8 @@ abstract class ExtraScreens extends TouristScreens {
                 tv(perOne, 13, MUTED, true)), lp(10));
         pc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                 tv(tripMoneyTimes(t, lastCount), 15, NAVY, true)), lp(8));
-        pc.addView(kvRow(L4("Paid now", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e \u0441\u0435\u0439\u0447\u0430\u0441", "Pagato ora", "\u0627\u0644\u0645\u062f\u0641\u0648\u0639 \u0627\u0644\u0622\u0646"),
-                tv(amountWithCode(0, "USD"), 15, MUTED, true)), lp(8));
-        pc.addView(kvRow(L4("Remaining", "\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c", "Da saldare", "\u0627\u0644\u0645\u062a\u0628\u0642\u064a"),
-                tv(tripMoneyTimes(t, lastCount), 15, TEAL, true)), lp(6));
+        // 144-A14f-03: a cash booking says what it costs and how it is paid, not a paid/remaining split.
+
         TextView note = tv(L4("Cash only \u2014 pay the guide on the day of the trip.",
                 "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u2014 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.",
                 "Solo contanti \u2014 alla guida il giorno del viaggio.",
@@ -394,16 +421,11 @@ abstract class ExtraScreens extends TouristScreens {
         pc.addView(note, lp(12));
         b.addView(pc, lp(10));
 
-        Button mb = btnOutline(T("nav_bookings"), NAVY);
-        tap(mb, new Runnable() { public void run() { tab = 1; screen = "home"; render(); } });
-        b.addView(mb, lp(16));
-
-        Button q = btn(T("show_qr"), NAVY);
+        // The ways out live in the pinned bar now, so the body ends with the guide.
         final String cc = lastCode, ti = t == null ? "" : t.title(li), wh = lastWhen, pk = lastPickup;
         final int nn = lastCount;
-        tap(q, new Runnable() { public void run() { showQr(cc, ti, wh, nn); } });
-        b.addView(q, lp(10));
-        if (t != null) contactBlock(b, "guide", String.format(T("wa_msg"), ti, wh, "" + nn, pk, cc));
+        b.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(6)));
+        // Communication lives in the booking details screen; the confirmation screen only confirms.
     }
 
 
@@ -464,8 +486,20 @@ abstract class ExtraScreens extends TouristScreens {
             idc.setPadding(dp(14), dp(12), dp(14), dp(12));
             idc.addView(vicon(R.drawable.ic_person, 0xFF8A6A1F, 18), new LinearLayout.LayoutParams(dp(18), dp(18)));
             String who = me.name == null ? "" : me.name.trim();
-            TextView idt = tv(L4("Booking for", "\u0411\u0440\u043e\u043d\u044c \u0434\u043b\u044f", "Prenotazione per", "\u0627\u0644\u062d\u062c\u0632 \u0628\u0627\u0633\u0645")
-                    + "  \u00b7  " + who + "  \u00b7  " + me.phone.trim(), 13, NAVY, false);
+            android.text.SpannableStringBuilder idb = new android.text.SpannableStringBuilder();
+            String label = L4("Booking for", "\u0411\u0440\u043e\u043d\u044c \u0434\u043b\u044f", "Prenotazione per", "\u0627\u0644\u062d\u062c\u0632 \u0628\u0627\u0633\u0645") + "  \u00b7  ";
+            idb.append(label);
+            idb.setSpan(new android.text.style.ForegroundColorSpan(0xFF4A5560), 0, idb.length(), 0);
+            int ns = idb.length();
+            idb.append(who);
+            idb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), ns, idb.length(), 0);
+            idb.setSpan(new android.text.style.ForegroundColorSpan(NAVY), ns, idb.length(), 0);
+            idb.append("  \u00b7  ");
+            int ps = idb.length();
+            idb.append(fmtPhone(me.phone.trim()));
+            idb.setSpan(new android.text.style.ForegroundColorSpan(0xFF4A5560), ps, idb.length(), 0);
+            TextView idt = tv("", 13, NAVY, false);
+            idt.setText(idb);
             idt.setSingleLine(true);
             idt.setEllipsize(android.text.TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams idlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -478,16 +512,24 @@ abstract class ExtraScreens extends TouristScreens {
         // 1. the day and the departure, straight from the trip schedule
         LinearLayout dc = (LinearLayout) card(14);
         dc.setBackground(round(Color.WHITE, 20));
-        TextView dl = tv(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"), 13, TEAL, true);
-        dl.setGravity(ga);
-        dc.addView(dl);
+        LinearLayout dlRow = new LinearLayout(this);
+        dlRow.setGravity(Gravity.CENTER_VERTICAL);
+        dlRow.addView(vicon(R.drawable.ic_calendar_month, 0xFF8A6A1F, 20),
+                new LinearLayout.LayoutParams(dp(20), dp(20)));
+        TextView dl = tv(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"), 15, NAVY, true);
+        LinearLayout.LayoutParams dllp = new LinearLayout.LayoutParams(-2, -2);
+        dllp.leftMargin = dp(8);
+        dlRow.addView(dl, dllp);
+        if (rtl()) mirrorRow(dlRow);
+        dc.addView(dlRow);
         // Dates wrap onto a second line instead of scrolling, so no date is ever cut off.
         bkDatesRow = new Flow(this, rtl(), dp(8));
         // A12-03: the grid says which month it is showing.
         bkMonthLbl = tv("", 15, NAVY, true);
         bkMonthLbl.setGravity(ga);
         dc.addView(bkMonthLbl, lp(12));
-        bkDatesRow.cols = 3;
+        // 5 x 3: fifteen dates in a grid, no horizontal scrolling and no clipped chip.
+        bkDatesRow.cols = 5;
         dc.addView(bkDatesRow, lp(10));
         bkMoreBox = new LinearLayout(this);
         bkMoreBox.setOrientation(LinearLayout.VERTICAL);
@@ -705,11 +747,11 @@ abstract class ExtraScreens extends TouristScreens {
             }
         }
         bkDatesRow.removeAllViews();
-        // Fourteen dates fit without a wall of chips; the rest sit behind one month picker.
+        // Fifteen dates fill the 5 x 3 grid; the rest sit behind one month picker.
         final int dayKeysAll = days.size();
         java.util.List<String> dayKeys = new java.util.ArrayList<String>(days.keySet());
-        final boolean more = dayKeys.size() > 14;
-        if (more && !datesExpanded) dayKeys = dayKeys.subList(0, 14);
+        final boolean more = dayKeys.size() > 15;
+        if (more && !datesExpanded) dayKeys = dayKeys.subList(0, 15);
         for (final String day : dayKeys) {
             int dLeft = dayLeft.get(day) == null ? 0 : dayLeft.get(day);
             boolean full = dLeft <= 0;
@@ -835,8 +877,8 @@ abstract class ExtraScreens extends TouristScreens {
         bkLeftTxt.setVisibility(noSlot ? View.VISIBLE : View.GONE);
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
         if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
-        bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")
-                + " \u00b7 " + bkSeats + " " + peopleWord(bkSeats)));
+        // The label is the total, full stop: the number of people sits on its own row above.
+        bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")));
         bkTotalTxt.setText(tripMoneyTimes(t, bkSeats));
         if (bkBarTotal != null) bkBarTotal.setText(tripMoneyTimes(t, bkSeats));
     }

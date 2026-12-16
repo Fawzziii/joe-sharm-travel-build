@@ -215,7 +215,7 @@ public class Strings {
         P("code_not_found", "No booking with this code.", "Брони с таким кодом нет.", "Nessuna prenotazione con questo codice.", "لا يوجد حجز بهذا الكود.");
         P("st_boarded", "Boarded", "Посадка пройдена", "Imbarcato", "ركب");
         P("pay_cash", "Pay cash to the guide", "Оплата гиду наличными", "Paghi in contanti alla guida", "الدفع كاش للمرشد");
-        P("no_bookings", "No bookings yet.", "Броней пока нет.", "Ancora nessuna prenotazione.", "مفيش حجوزات.");
+        P("no_bookings", "No bookings yet", "Броней пока нет.", "Ancora nessuna prenotazione.", "مفيش حجوزات.");
         P("enter_code", "Enter the ticket code", "Введите код билета", "Inserisci il codice del biglietto", "اكتب كود التذكرة");
         P("check", "Check", "Проверить", "Controlla", "فحص");
         P("checking", "Checking...", "Проверка...", "Controllo...", "جاري الفحص...");
@@ -316,6 +316,11 @@ public class Strings {
         P("cancel_wa_msg", "Hello, I would like to cancel booking %1$s (%2$s).", "Здравствуйте, я хочу отменить бронь %1$s (%2$s).", "Salve, vorrei annullare la prenotazione %1$s (%2$s).", "السلام عليكم، عايز ألغي الحجز %1$s (%2$s).");
         P("cancel_book_q", "Cancel this booking? Its seats go back on sale.", "Отменить эту бронь? Места снова поступят в продажу.", "Annullare questa prenotazione? I posti tornano in vendita.", "تلغي الحجز ده؟ الأماكن هترجع تتباع تاني.");
         P("keep_booking", "Keep booking", "Оставить бронь", "Mantieni la prenotazione", "خلّي الحجز");
+        P("pw_rule_line", "At least 6 characters.", "\u041c\u0438\u043d\u0438\u043c\u0443\u043c 6 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432.", "Almeno 6 caratteri.", "6 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.");
+        P("terms_prefix", "By signing up you agree to the", "\u0421\u043e\u0437\u0434\u0430\u0432\u0430\u044f \u0430\u043a\u043a\u0430\u0443\u043d\u0442, \u0432\u044b \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0435", "Registrandoti accetti i", "\u0628\u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0628\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649");
+        P("cancel_title", "Cancel this booking?", "\u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u044d\u0442\u0443 \u0431\u0440\u043e\u043d\u044c?", "Annullare questa prenotazione?", "\u062a\u0644\u063a\u064a \u0627\u0644\u062d\u062c\u0632 \u062f\u0647\u061f");
+        P("cancel_body", "Your seats go back on sale. This can't be undone.", "\u0412\u0430\u0448\u0438 \u043c\u0435\u0441\u0442\u0430 \u0441\u043d\u043e\u0432\u0430 \u043f\u043e\u0441\u0442\u0443\u043f\u044f\u0442 \u0432 \u043f\u0440\u043e\u0434\u0430\u0436\u0443. \u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u044d\u0442\u043e \u0431\u0443\u0434\u0435\u0442 \u043d\u0435\u043b\u044c\u0437\u044f.", "I tuoi posti tornano in vendita. Non si pu\u00f2 annullare.", "\u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0628\u062a\u0627\u0639\u062a\u0643 \u0647\u062a\u0631\u062c\u0639 \u062a\u062a\u0628\u0627\u0639 \u062a\u0627\u0646\u064a\u060c \u0648\u0645\u0641\u064a\u0634 \u0631\u062c\u0648\u0639 \u0628\u0639\u062f \u0643\u062f\u0647.");
+        P("yes_cancel", "Yes, cancel", "\u0414\u0430, \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c", "S\u00ec, annulla", "\u0623\u064a\u0648\u0647\u060c \u0627\u0644\u063a\u064a");
         P("cancel_done", "Booking cancelled", "Бронь отменена", "Prenotazione annullata", "الحجز اتلغى");
         P("cancel_confirm", "Cancel this booking?", "Отменить эту бронь?", "Annullare questa prenotazione?", "تلغي الحجز؟");
         P("cancel_ok", "Booking cancelled, seats returned", "Бронь отменена, места возвращены", "Prenotazione annullata, posti restituiti", "تم إلغاء الحجز ورجعت المقاعد");
@@ -685,7 +690,10 @@ public class Strings {
         P("busy_cancel", "Cancelling your booking...", "\u041e\u0442\u043c\u0435\u043d\u044f\u0435\u043c \u0431\u0440\u043e\u043d\u044c...", "Annullo la prenotazione...", "\u062c\u0627\u0631\u064a \u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u062d\u062c\u0632...");
         P("loading_now", "Loading...", "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430...", "Caricamento...", "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644");
         P("checking_access", "Checking access...", "Проверяем доступ...", "Verifico l'accesso...", "بنتأكد من الصلاحية...");
-        P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الموعد");
+        P("dep_passed", "This departure has passed", "\u042d\u0442\u043e\u0442 \u0440\u0435\u0439\u0441 \u0443\u0436\u0435 \u0443\u0448\u0435\u043b", "Questa partenza \u00e8 passata", "\u0627\u0644\u0645\u0648\u0639\u062f \u062f\u0647 \u0639\u062f\u0651\u0649");
+  P("view_booking", "View booking", "\u041c\u043e\u044f \u0431\u0440\u043e\u043d\u044c", "La mia prenotazione", "\u0627\u0644\u062d\u062c\u0632 \u0628\u062a\u0627\u0639\u064a");
+  P("back_home", "Back to home", "\u041d\u0430 \u0433\u043b\u0430\u0432\u043d\u0443\u044e", "Torna alla home", "\u0631\u062c\u0648\u0639 \u0644\u0644\u0631\u0626\u064a\u0633\u064a\u0629");
+  P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الموعد");
         P("add_date", "+ Add date and time", "+ Добавить дату и время", "+ Aggiungi data e ora", "+ ضيف تاريخ وميعاد");
         P("set_time", "Set time", "Указать время", "Imposta ora", "حدد الميعاد");
         P("edit_sched_hint", "Tap a mode, then set the time and the days.", "Выберите режим, затем время и дни.", "Scegli un modo, poi ora e giorni.", "اختار الطريقة، وبعدين الميعاد والأيام.");

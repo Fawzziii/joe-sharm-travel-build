@@ -233,6 +233,7 @@ public class MainActivity extends BookingScreens {
         if ("trip".equals(screen) && !staffUi()) padBottom += 72;
         // A13-01: the pinned booking bar is 88dp, so the last line of the form clears it.
         else if ("book".equals(screen) && !staffUi()) padBottom += 88;
+        else if ("confirm".equals(screen) && !staffUi()) padBottom += 88;
         else if ("publish".equals(screen)) padBottom += 72;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
@@ -240,6 +241,7 @@ public class MainActivity extends BookingScreens {
         else if ("home".equals(screen)) homeScreen(body);
         else if ("trip".equals(screen)) tripScreen(body);
         else if ("book".equals(screen)) bookScreen(body);
+        else if ("booking".equals(screen)) bookingScreen(body);
         else if ("confirm".equals(screen)) confirmScreen(body);
         else if ("loading".equals(screen)) loadingScreen(body);
         else if ("publish".equals(screen)) publishScreen(body);
@@ -261,7 +263,7 @@ public class MainActivity extends BookingScreens {
             saveBar.setGravity(Gravity.CENTER_VERTICAL);
             saveBar.setBackgroundColor(0xFFFFFFFF);
             saveBar.setElevation(dp(10));
-            saveBar.setPadding(dp(16), dp(8), dp(16), dp(8));
+            saveBar.setPadding(dp(16), dp(8), dp(16), dp(8) + navInset);
             Button saveBtn = btn(editTripId == null || editTripId.isEmpty() ? T("save") : T("save_changes"), TEAL);
             final Runnable act = tripSaveAction;
             saveBtn.setOnClickListener(new View.OnClickListener() {
@@ -282,19 +284,28 @@ public class MainActivity extends BookingScreens {
             bbar.setBackgroundColor(0xFFFFFFFF);
             bbar.setElevation(dp(10));
             // A13-01: 88dp bar, a 54dp press, 17dp above and below it.
-            bbar.setMinimumHeight(dp(88));
-            bbar.setPadding(dp(16), dp(17), dp(16), dp(17));
+            // 143-A13-02: the bar's background runs under the navigation bar; its content clears it.
+            bbar.setMinimumHeight(dp(88) + navInset);
+            bbar.setPadding(dp(16), dp(17), dp(16), dp(17) + navInset);
+            // One row: the label at the reading start, the amount at the end (DS-19 price line).
             LinearLayout bcol = new LinearLayout(this);
-            bcol.setOrientation(LinearLayout.VERTICAL);
+            bcol.setOrientation(LinearLayout.HORIZONTAL);
+            bcol.setGravity(Gravity.CENTER_VERTICAL);
+            TextView blabel = tv(T("total_lbl"), 13, MUTED, false);
+            bcol.addView(blabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // The amount is written when the bar is built, not left to a later paint: paintBooking()
             // runs inside bookScreen(), before this bar exists, so the bar used to open empty - and in
             // Arabic that was the only thing on it, so the tourist saw a total with no number at all.
             Store.Trip barTripNow = store.trip(curTrip);
             TextView btot = tv(barTripNow == null ? "" : tripMoneyTimes(barTripNow, bkSeats), 24, NAVY, true);
             btot.setSingleLine(true);
+            btot.setHorizontallyScrolling(true);
+            btot.setGravity(rtl() ? Gravity.LEFT : Gravity.RIGHT);
             bkBarTotal = btot;
-            bcol.addView(btot);
-            bcol.addView(tv(T("total_lbl"), 13, MUTED, false));
+            LinearLayout.LayoutParams btlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(24));
+            btlp.leftMargin = dp(8);
+            bcol.addView(btot, btlp);
+            if (rtl()) mirrorRow(bcol);
             bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // Sign-in is required before a booking exists: a guest is told so on the press itself.
             Button bconfirm = btn(isGuest() ? T("signin_to_confirm") : T("confirm_booking"), CORAL);
@@ -352,8 +363,41 @@ public class MainActivity extends BookingScreens {
         }
         // A9-04: the trip page has one primary action; the pinned bar takes the nav bar's place.
         // A12-01: booking is a focused step, so the bottom nav is off the trip and booking screens.
-        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip() && !customerBook()) {
+        if (navUser != null && !"login".equals(screen) && !"loading".equals(screen) && !customerTrip() && !customerBook() && !customerConfirm()) {
             root.addView(bottomNav(navUser), new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        // A14f is the end of the booking flow: no tab bar, and one bar with the two ways out.
+        if ("confirm".equals(screen) && !staffUi()) {
+            View chair = new View(this);
+            chair.setBackgroundColor(0xFFEDE6D6);
+            root.addView(chair, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            LinearLayout cbar = new LinearLayout(this);
+            cbar.setGravity(Gravity.CENTER_VERTICAL);
+            cbar.setBackgroundColor(0xFFFFFFFF);
+            cbar.setElevation(dp(10));
+            cbar.setMinimumHeight(dp(80) + navInset);
+            cbar.setPadding(dp(16), dp(13), dp(16), dp(13) + navInset);
+            Button view = btn(T("view_booking"), CORAL);
+            view.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    curBookingId = lastBookingId;
+                    tab = 1;
+                    screen = "booking";
+                    render();
+                }
+            });
+            Button home = btnOutline(T("back_home"), NAVY);
+            home.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { screen = "home"; tab = 0; render(); }
+            });
+            LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, dp(54), 1f);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(0, dp(54), 1f);
+            hlp.leftMargin = dp(10);
+            cbar.addView(view, vlp);
+            cbar.addView(home, hlp);
+            if (rtl()) mirrorRow(cbar);
+            root.addView(cbar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         applyDirection(root);
