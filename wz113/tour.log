@@ -1,0 +1,141 @@
+Performing Streamed Install
+Success
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+##### STAGE 0: version check #####
+    versionCode=60 minSdk=24 targetSdk=36
+    versionName=1.58
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.58
+ VERSIONCODE OK 60
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### A: Add booking TEST - Rules Check (26 Dec) #####
+ TAP 'Add booking' at [533 1018]
+ == R1-trips
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml R1-trips
+shot R1-trips
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Which trip?@[540,373] | Tiran Island boat trip@[413,522] | 55 USD@[869,522] | Submarine@[413,693] | 33 USD@[869,693] | Boat trip to Ras Mohammed and White @[413,865] | 61 USD@[869,864] | Speed boat adventure@[413,1035] | 44 USD@[869,1035] | Super Safari@[413,1206] | 66 USD@[869,1206] | Bedouin dinner with camel ride@[413,1377] | 39 USD@[869,1377] | Evening cruise@[413,1548] | 50 USD@[869,1548] | Sharm El Sheikh city tour@[413,1719] | 28 USD@[869,1719] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'Boat trip to Ras Mohammed' at [413 865]
+ == R2-departures
+ ON SCREEN: ← | Add booking | Boat trip to Ras Mohammed and White Island | Change trip | Which departure? | Sat, 19 Dec · 9:00 AM | 20 left | Mon, 21 Dec · 9:00 AM | Wed, 23 Dec · 9:00 AM | Sat, 26 Dec · 9:00 AM | Mon, 28 Dec · 9:00 AM | Wed, 30 Dec · 9:00 AM | Sat, 2 Jan · 9:00 AM 2027 | Mon, 4 Jan · 9:00 AM 2027 | Wed, 6 Jan · 9:00 AM 2027 | Sat, 9 Jan · 9:00 AM 2027 | Mon, 11 Jan · 9:00 AM 2027 | Home | Manage | Bookings | Profile
+saved xml R2-departures
+shot R2-departures
+ TXT: ← | Add booking | Boat trip to Ras Mohammed and White Island | Change trip | Which departure? | Sat, 19 Dec · 9:00 AM | 20 left | Mon, 21 Dec · 9:00 AM | Wed, 23 Dec · 9:00 AM | Sat, 26 Dec · 9:00 AM | Mon, 28 Dec · 9:00 AM | Wed, 30 Dec · 9:00 AM | Sat, 2 Jan · 9:00 AM 2027 | Mon, 4 Jan · 9:00 AM 2027 | Wed, 6 Jan · 9:00 AM 2027 | Sat, 9 Jan · 9:00 AM 2027 | Mon, 11 Jan · 9:00 AM 2027 | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Boat trip to Ras Mohammed and White @[424,376] | Change trip@[922,377] | Which departure?@[540,515] | Sat, 19 Dec · 9:00 AM@[382,654] | 20 left@[838,654] | Mon, 21 Dec · 9:00 AM@[382,804] | 20 left@[838,804] | Wed, 23 Dec · 9:00 AM@[382,954] | 20 left@[838,954] | Sat, 26 Dec · 9:00 AM@[382,1104] | 20 left@[838,1104] | Mon, 28 Dec · 9:00 AM@[382,1254] | 20 left@[838,1254] | Wed, 30 Dec · 9:00 AM@[382,1404] | 20 left@[838,1404] | Sat, 2 Jan · 9:00 AM 2027@[382,1554] | 20 left@[838,1554] | Mon, 4 Jan · 9:00 AM 2027@[382,1704] | 20 left@[838,1704] | Wed, 6 Jan · 9:00 AM 2027@[382,1854] | 20 left@[838,1854] | Sat, 9 Jan · 9:00 AM 2027@[382,2004] | 20 left@[838,2004] | Mon, 11 Jan · 9:00 AM 2027@[382,2124] | 20 left@[838,2127] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ departure 26 Dec at [382 1104]
+ == R3-form
+ ON SCREEN: ← | Add booking | Boat trip to Ras Mohammed and White Island | Change trip | Sat, 26 Dec · 9:00 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 61 USD | Home | Manage | Bookings | Profile
+saved xml R3-form
+shot R3-form
+ TXT: ← | Add booking | Boat trip to Ras Mohammed and White Island | Change trip | Sat, 26 Dec · 9:00 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 61 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Boat trip to Ras Mohammed and White @[424,376] | Change trip@[922,377] | Sat, 26 Dec · 9:00 AM@[540,515] | Change departure@[540,628] | Name@[540,759] | Ahmed Hassan@[540,884] | Phone number@[540,1031] | +20 100 000 0000@[540,1156] | Number of seats@[540,1303] | 1@[540,1428] | To collect@[473,1628] | 61 USD@[929,1628] | Add booking@[540,1828] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ tap field 'name' at [540 759]
+ typed 'name' NOT CONFIRMED
+ MISS field 'phone'
+ == R4-filled
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml R4-filled
+shot R4-filled
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ MISS exact 'create'
+ MISS exact 'add'
+ bottom CTA at [414 1615]
+ == R5-created
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml R5-created
+shot R5-created
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ NODES: New in Gmail@[539,1642] | All the features you love with a fre@[540,1755] | GOT IT@[540,2263]
+ NEW CODE: 
+##### B: Collect cash 5 USD #####
+MISS text among: Close Done إغلاق
+ TAP 'Collect cash' at []
+ TAP 'Collect cash' at []
+ == R7-collect-sheet
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml R7-collect-sheet
+shot R7-collect-sheet
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ NODES: Calendar@[177,882] | Camera@[419,882] | Chrome@[660,882] | Clock@[902,882] | Contacts@[177,1197] | Drive@[419,1197] | Files@[660,1197] | Gmail@[902,1197] | Google@[177,1512] | Joe Sharm Travel@[419,1512] | Maps@[660,1512] | Messages@[902,1512] | Phone@[177,1827] | Photos@[419,1827] | Settings@[660,1827] | TMoble@[902,1827] | YouTube@[177,2142] | YT Music@[419,2142] | YouTube@[177,469] | Settings@[418,469] | Photos@[660,469] | Gmail@[902,469] | Search apps, web and more@[540,228]
+ amount field at [540 228]
+ == R8-amount
+ ON SCREEN: 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 5
+saved xml R8-amount
+shot R8-amount
+ TXT: 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 5
+ MISS exact 'confirm'
+ MISS exact 'collect'
+ bottom CTA at [550 228]
+shot R9-toast
+ == R10-after-collect
+ ON SCREEN: 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 5
+saved xml R10-after-collect
+shot R10-after-collect
+ TXT: 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 5
+ NODES: 50@[141,401] | 50@[254,401] | 51@[141,548] | 51@[254,548] | 52@[141,695] | 52@[254,695] | 53@[141,842] | 53@[254,842] | 54@[141,989] | 54@[254,989] | 55@[141,1136] | 55@[254,1136] | 56@[141,1283] | 56@[254,1283] | 57@[141,1430] | 57@[254,1430] | 58@[141,1577] | 58@[254,1577] | 59@[141,1724] | 59@[254,1724] | 5@[550,228]
+##### C: force-stop then verify payment persisted #####
+ tapx 'bookings' at [671 2267]
+ == R12-reopen-scrolled
+ ON SCREEN: Guests going today | Super Safari  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 person | hi | Remaining: 66 USD | Guests going tomorrow | Tiran Island boat trip  ·  2026-12-17 08:30 | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Remaining: 55 USD | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml R12-reopen-scrolled
+shot R12-reopen-scrolled
+ TXT: Guests going today | Super Safari  ·  2026-12-16 14:30 | Abdeelatif Fawzi  ·  1 person | hi | Remaining: 66 USD | Guests going tomorrow | Tiran Island boat trip  ·  2026-12-17 08:30 | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Remaining: 55 USD | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+##### D: cancel TEST - Rules Check (reason Other) #####
+ TAP 'Cancel booking' at []
+ TAP 'Cancel booking' at []
+ == R13-cancel-confirm
+ ON SCREEN: Remaining: 55 USD | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Paid | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+saved xml R13-cancel-confirm
+shot R13-cancel-confirm
+ TXT: Remaining: 55 USD | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Paid | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+MISS text among: Yes, cancel
+ TAP 'Other' at []
+ TAP 'Other reason' at []
+shot R15-toast
+ == R16-cancelled
+ ON SCREEN: Remaining: 55 USD | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Paid | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+saved xml R16-cancelled
+shot R16-cancelled
+ TXT: Remaining: 55 USD | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Tiran Island boat trip | Cancelled | NSTNM3 | TEST - Design Review  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Marina | Booked on: 16 Dec 2026 · 3:30 PM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  3:30 PM | Paid | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+no crash
+--- 1.59 RULES check done --- CODE=
+total 12700
+-rw-r--r-- 1 runner runner  149414 Dec 16 19:39 R1-trips.png
+-rw-r--r-- 1 runner runner   19248 Dec 16 19:39 R1-trips.xml
+-rw-r--r-- 1 runner runner  141883 Dec 16 19:42 R10-after-collect.png
+-rw-r--r-- 1 runner runner   22115 Dec 16 19:42 R10-after-collect.xml
+-rw-r--r-- 1 runner runner  208311 Dec 16 19:42 R12-reopen-scrolled.png
+-rw-r--r-- 1 runner runner   18293 Dec 16 19:42 R12-reopen-scrolled.xml
+-rw-r--r-- 1 runner runner  214148 Dec 16 19:43 R13-cancel-confirm.png
+-rw-r--r-- 1 runner runner   19922 Dec 16 19:43 R13-cancel-confirm.xml
+-rw-r--r-- 1 runner runner  214148 Dec 16 19:43 R15-toast.png
+-rw-r--r-- 1 runner runner  214148 Dec 16 19:43 R16-cancelled.png
+-rw-r--r-- 1 runner runner   19922 Dec 16 19:43 R16-cancelled.xml
+-rw-r--r-- 1 runner runner  200289 Dec 16 19:40 R2-departures.png
+-rw-r--r-- 1 runner runner   24360 Dec 16 19:40 R2-departures.xml
+-rw-r--r-- 1 runner runner  131230 Dec 16 19:40 R3-form.png
+-rw-r--r-- 1 runner runner   13605 Dec 16 19:40 R3-form.xml
+-rw-r--r-- 1 runner runner 1393648 Dec 16 19:40 R4-filled.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 19:40 R4-filled.xml
+-rw-r--r-- 1 runner runner   53363 Dec 16 19:41 R5-created.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 19:41 R5-created.xml
+-rw-r--r-- 1 runner runner  305260 Dec 16 19:41 R7-collect-sheet.png
+-rw-r--r-- 1 runner runner   17868 Dec 16 19:41 R7-collect-sheet.xml
+-rw-r--r-- 1 runner runner  141496 Dec 16 19:41 R8-amount.png
+-rw-r--r-- 1 runner runner   22115 Dec 16 19:41 R8-amount.xml
+-rw-r--r-- 1 runner runner  141883 Dec 16 19:42 R9-toast.png
+-rw-r--r-- 1 runner runner 9248044 Dec 16 19:43 lc.txt
