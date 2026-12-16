@@ -1,0 +1,164 @@
+Performing Streamed Install
+Success
+    versionCode=48 minSdk=24 targetSdk=36
+    versionName=1.46
+##### STAGE 0: version check #####
+    versionCode=48 minSdk=24 targetSdk=36
+    versionName=1.46
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.46
+ VERSIONCODE OK 48
+ SCREEN H=2400
+ NAVCUT=2140
+##### A1 welcome #####
+ == A1-welcome
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+saved xml A1-welcome
+shot A1-welcome
+tap 'Continue as guest' at [540 2090]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next تخطي
+ == A2-home-top
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | Half day  ·  66 USD | Super Safari | › | More trips | See all | Tiran Island boat trip | Full day  ·  20 left | 55 USD | New | Submarine | Half day  ·  20 left | 33 USD | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+saved xml A2-home-top
+shot A2-home-top
+##### filter chips #####
+ tap desc 'Filters' at [975 559]
+ PRICE_CHIPS: ['≤ 39\xa0USD', '40\xa0USD – 54\xa0USD', '≥ 55\xa0USD']
+##### A6 zero result FIRST (low band) #####
+ band low at [561 1150]
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 39 USD | × | Clear all | Half day  ·  33 USD | Submarine | › | More trips | See all | Bedouin dinner with camel ride | Half day  ·  20 left | 39 USD | New | Sharm El Sheikh city tour | 28 USD | Home | Explore | Bookings | Account
+saved xml A6-zero-results
+shot A6-zero-results
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 39 USD | × | Clear all | Half day  ·  33 USD | Submarine | › | More trips | See all | Bedouin dinner with camel ride | Half day  ·  20 left | 39 USD | New | Sharm El Sheikh city tour | 28 USD | Home | Explore | Bookings | Account
+##### A5 mid band #####
+ tap desc 'Filters' at [975 559]
+ MISS band mid
+ APPLY at [635 1962]
+ FILTER UI CLOSED OK
+ == A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 39 USD | × | Clear all | Half day  ·  33 USD | Submarine | › | More trips | See all | Bedouin dinner with camel ride | Half day  ·  20 left | 39 USD | New | Sharm El Sheikh city tour | 28 USD | Home | Explore | Bookings | Account
+saved xml A5-filters-active
+shot A5-filters-active
+ ON SCREEN: Welcome | Guest | ♡ | G | Browsing as a guest  ·   | Sign in | Search trips or islands | 1 | ≤ 39 USD | × | Clear all | Half day  ·  33 USD | Submarine | › | More trips | See all | Bedouin dinner with camel ride | Half day  ·  20 left | 39 USD | New | Sharm El Sheikh city tour | 28 USD | Home | Explore | Bookings | Account
+##### reset filters #####
+ tap desc 'Filters' at [975 559]
+ tapx 'clear all' at [279 1962]
+ MISS apply
+##### A3 home scrolled + cards #####
+ SCROLL: moved
+ == A3-home-scrolled-1
+ ON SCREEN: Tiran Island boat trip | Full day  ·  20 left | 55 USD | New | Submarine | Half day  ·  20 left | 33 USD | Boat trip to Ras Mohammed and White Island | Full day  ·  20 seats left | 61 USD | Nearby trips | See all | Speed boat adventure | Half day  ·  7 left | 44 USD | Evening cruise | 50 USD | Bedouin dinner with camel ride | 39 USD | All trips | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-1
+shot A3-home-scrolled-1
+ SCROLL: moved
+ == A3-home-scrolled-2
+ ON SCREEN: Speed boat adventure | Half day  ·  7 left | 44 USD | New | Evening cruise | Half day  ·  20 left | 50 USD | Bedouin dinner with camel ride | 39 USD | All trips | See all | Super Safari | Half day  ·  19 seats left | 66 USD | Tiran Island boat trip | Full day  ·  20 seats left | 55 USD | Submarine | Half day  ·  20 seats left | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Home | Explore | Bookings | Account
+saved xml A3-home-scrolled-2
+shot A3-home-scrolled-2
+ CARDS(home-scrolled):
+   card [42,601] 996x377 px = 379.4 x 143.6 dp
+   card [42,1010] 996x377 px = 379.4 x 143.6 dp
+   card [42,1419] 996x377 px = 379.4 x 143.6 dp
+   card [42,1828] 996x308 px = 379.4 x 117.3 dp
+##### A9 trip + booking form #####
+ tap text 'Tiran Island boat trip' at [249 1630]
+ == A9-trip-top
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 seats left | Free cancellation up to 12 hours before the trip | Thu, 17 Dec · 8:30 AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 55 USD | per person | Book now
+saved xml A9-trip-top
+shot A9-trip-top
+ PARA 996x138 px (52.6 dp tall) bounds=[42,1493][1038,1631] text='Sunbathe, snorkel or dive in the clear water around Tiran Is'
+ tap text 'book now' at [841 2218]
+ == A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | Booking total | 55 USD | Sign in to confirm
+saved xml A12-booking-form-top
+shot A12-booking-form-top
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | Booking total | 55 USD | Sign in to confirm
+ DATE_CHIPS: 1 ['55\xa0USD']
+ HAS_16DEC: False
+ SHOWALL: ['Show all 89 dates']
+ tap text '17 december' at [162 799]
+ SCROLL: moved
+ == A13-booking-form-bottom-1
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-1
+shot A13-booking-form-bottom-1
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ SCROLL: no change
+ == A13-booking-form-bottom-2
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13-booking-form-bottom-2
+shot A13-booking-form-bottom-2
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Hotel name or address | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+##### fill the booking form (guest) #####
+ tap field 'hotel name or address' at [540 1441]
+ typed 'hotel name or address' OK
+ == A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+saved xml A13c-booking-filled
+shot A13c-booking-filled
+ ON SCREEN: Departure | Departure  ·  8:30 AM | Number of people | − | 1 | + | Price | per person | 55 USD | Total | No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends. | Pickup point  ·  Required | Sunrise Hotel, Naama Bay | We'll confirm the pickup time the day before. | Booking total | Sign in to confirm
+ BOTTOMBAR_NODES: Booking total @y2185-2257 x42-326 || 55 USD @y2189-2252 x347-565 || Sign in to confirm @y2150-2292 x565-1038
+##### A14a confirm -> sign-in gate #####
+ tapx 'sign in to confirm' at [801 2221]
+ == A14a-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml A14a-gate
+shot A14a-gate
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+text="Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD"
+ SIGN-IN GATE shown -> signing in with the QA account
+ tap field 'email' at [592 1067]
+ typed 'email' OK
+ tap field 'password' at [530 1262]
+ typed 'password' NOT CONFIRMED
+ == A14b-signin-filled
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml A14b-signin-filled
+shot A14b-signin-filled
+ ON SCREEN: ← | Joe Sharm Travel | Welcome back | Sign in to confirm your booking  ·  Tiran Island boat trip  ·  17 Dec  ·  55 USD | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign in' at [540 1564]
+ == A14a-submitting
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | UGHTCT | Copy | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Cash only — pay the guide on the day of the trip. | View booking | Back to home
+saved xml A14a-submitting
+shot A14a-submitting
+ == A14c-after-signin
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | UGHTCT | Copy | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Cash only — pay the guide on the day of the trip. | View booking | Back to home
+saved xml A14c-after-signin
+shot A14c-after-signin
+ ON SCREEN: Joe Sharm Travel | Booking confirmed | Tiran Island boat trip | UGHTCT | Copy | Booking code | Your booking | Date and departure | Thu, 17 Dec · 8:30 AM | Number of people | 1 | Pickup point | Sunrise Hotel, Naama Bay | Payment | Price per person | 55 USD | Total | Cash only — pay the guide on the day of the trip. | View booking | Back to home
