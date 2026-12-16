@@ -1,0 +1,79 @@
+Performing Streamed Install
+Success
+    versionCode=46 minSdk=24 targetSdk=36
+    versionName=1.44
+##### STAGE 0: version check #####
+    versionCode=46 minSdk=24 targetSdk=36
+    versionName=1.44
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.44
+ VERSIONCODE OK 46
+ SCREEN H=2400
+ NAVCUT=2140
+##### sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ == S1-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+saved xml S1-signin-filled
+shot S1-signin-filled
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa16dec@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == S2-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | New | Super Safari | Half day  ·  20 seats left | Home | Explore | Bookings | Account
+saved xml S2-home
+shot S2-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | New | Super Safari | Half day  ·  20 seats left | Home | Explore | Bookings | Account
+##### S3 bookings tab #####
+tap 'Bookings' at [671 2267]
+ == S3-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | XGC4GH | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 04:07 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | Home | Explore | Account
+saved xml S3-bookings
+shot S3-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | XGC4GH | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 04:07 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | Home | Explore | Account
+##### S4 show QR #####
+ tapx 'show qr' at [301 1316]
+ == S4-show-qr
+ ON SCREEN: Ticket | XGC4GH | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | Close
+saved xml S4-show-qr
+shot S4-show-qr
+ ON SCREEN: Ticket | XGC4GH | Tiran Island boat trip  ·  Thu, 17 Dec · 8:30 AM | Close
+##### S5 cancel sheet (open only, never confirm) #####
+ tapx 'cancel booking' at [778 1316]
+ == S5-cancel-sheet
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+saved xml S5-cancel-sheet
+shot S5-cancel-sheet
+ ON SCREEN: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+ CANCELSHEET: Cancel booking | Cancel this booking? Its seats go back on sale. | Cancellations | +201015194515 | WhatsApp | Call | Keep booking
+##### dismiss the sheet (keep the booking) #####
+ == S6-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | XGC4GH | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 04:07 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | Home | Explore | Account
+saved xml S6-after-dismiss
+shot S6-after-dismiss
+ ON SCREEN: Bookings | Tiran Island boat trip | XGC4GH | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 04:07 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | Home | Explore | Account
+##### verify the booking still exists #####
+ STILL_BOOKED: True | CARD: Bookings | Tiran Island boat trip | XGC4GH | Test DesignReview  ·  1 seat  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 04:07 | Booked | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Show QR | Cancel booking | Book again | Change the number of people | Home | Explore | Account
+no crash
+--- booking screens done ---
+total 8564
+-rw-r--r-- 1 runner runner  109736 Dec 16 04:21 S1-signin-filled.png
+-rw-r--r-- 1 runner runner   10911 Dec 16 04:21 S1-signin-filled.xml
+-rw-r--r-- 1 runner runner  552631 Dec 16 04:22 S2-home.png
+-rw-r--r-- 1 runner runner   26312 Dec 16 04:22 S2-home.xml
+-rw-r--r-- 1 runner runner  168129 Dec 16 04:22 S3-bookings.png
+-rw-r--r-- 1 runner runner   15362 Dec 16 04:22 S3-bookings.xml
+-rw-r--r-- 1 runner runner   95959 Dec 16 04:22 S4-show-qr.png
+-rw-r--r-- 1 runner runner    4166 Dec 16 04:22 S4-show-qr.xml
+-rw-r--r-- 1 runner runner  168182 Dec 16 04:23 S5-cancel-sheet.png
+-rw-r--r-- 1 runner runner    5546 Dec 16 04:23 S5-cancel-sheet.xml
+-rw-r--r-- 1 runner runner  168793 Dec 16 04:23 S6-after-dismiss.png
+-rw-r--r-- 1 runner runner   15362 Dec 16 04:23 S6-after-dismiss.xml
+-rw-r--r-- 1 runner runner 7398191 Dec 16 04:23 lc.txt
