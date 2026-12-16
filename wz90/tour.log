@@ -1,0 +1,40 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == S0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml S0-home
+shot S0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### A: Scan log #####
+ 'Scan log' at []
+ MISS 'Scan log'
+##### B: Roles #####
+ 'Roles' at []
+ MISS 'Roles'
+no crash
+--- logs done ---
+total 7332
+-rw-r--r-- 1 runner runner  188197 Dec 16 15:13 S0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:13 S0-home.xml
+-rw-r--r-- 1 runner runner 7292411 Dec 16 15:13 lc.txt
