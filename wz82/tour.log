@@ -1,0 +1,136 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == Y0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml Y0-home
+shot Y0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### tools: Manifest #####
+ tap text 'Manifest' at [533 2124]
+ == Y1-manifest
+ ON SCREEN: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+saved xml Y1-manifest
+shot Y1-manifest
+ TXT: ← | Manifest | Super Safari | Wed, 16 Dec · 2:30 PM  ·  1 person  ·  0 Checked in | Abdeelatif Fawzi  ·  1 person | Not checked in | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  5 people  ·  0 Checked in | Test DesignReview  ·  1 person | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### tools: Scan log #####
+ MISS text 'Scan log'
+ MISS tool 'Scan log'
+##### tools: Roles #####
+ MISS text 'Roles'
+ MISS tool 'Roles'
+##### tools: scroll for Settings #####
+ == Y3b-home-scrolled
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml Y3b-home-scrolled
+shot Y3b-home-scrolled
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ FIELDS: 1
+ tap text 'Settings' at [660 1827]
+ == Y3c-settings
+ ON SCREEN: Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Assistant, recent apps, default apps | Notifications | Notification history, conversations | Battery | 100% | Storage | 37% used - 5.03 GB free | Sound & vibration | Volume, haptics, Do Not Disturb
+saved xml Y3c-settings
+shot Y3c-settings
+ TXT: Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Assistant, recent apps, default apps | Notifications | Notification history, conversations | Battery | 100% | Storage | 37% used - 5.03 GB free | Sound & vibration | Volume, haptics, Do Not Disturb
+ FIELDS: 0
+##### Manage prices #####
+ MISS text 'Manage prices'
+##### tools: Settings (profile) #####
+MISS text among: Profile حسابي
+ == Y4-profile
+ ON SCREEN: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+saved xml Y4-profile
+shot Y4-profile
+ TXT: Calendar | Camera | Chrome | Clock | Contacts | Drive | Files | Gmail | Google | Joe Sharm Travel | Maps | Messages | Phone | Photos | Settings | TMoble | YouTube | YT Music | Search apps, web and more
+ FIELDS: 1
+ tap text 'Settings' at [660 1827]
+ == Y5-settings
+ ON SCREEN: Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Assistant, recent apps, default apps | Notifications | Notification history, conversations | Battery | 100% | Storage | 37% used - 5.03 GB free | Sound & vibration | Volume, haptics, Do Not Disturb
+saved xml Y5-settings
+shot Y5-settings
+ TXT: Settings | Search settings | Network & internet | Mobile, Wi‑Fi, hotspot | Connected devices | Bluetooth, pairing | Apps | Assistant, recent apps, default apps | Notifications | Notification history, conversations | Battery | 100% | Storage | 37% used - 5.03 GB free | Sound & vibration | Volume, haptics, Do Not Disturb
+ FIELDS: 0
+##### walk-in via Add booking #####
+MISS text among: Home الرئيسية
+ MISS text 'Add booking'
+ MISS add booking
+ == Y6-walkin
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml Y6-walkin
+shot Y6-walkin
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS text 'Tiran Island boat trip'
+ MISS text 'tiran'
+ == Y7-trip
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml Y7-trip
+shot Y7-trip
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ FIELDS: 0
+ MISS field hint 'name'
+ tap field 'phone' at [162 1970]
+ typed 'phone' NOT CONFIRMED
+ == Y8-filled
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml Y8-filled
+shot Y8-filled
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ FIELDS: 0
+ MISS exact 'create'
+ MISS exact 'add booking'
+ bottom CTA at [414 1615]
+ == Y9-created
+ ON SCREEN: New in Gmail | All the features you love with a fresh new look | GOT IT
+saved xml Y9-created
+shot Y9-created
+ TXT: New in Gmail | All the features you love with a fresh new look | GOT IT
+ FIELDS: 0
+ MISS text 'Collect cash'
+no crash
+--- 1.50 C done ---
+total 14392
+-rw-r--r-- 1 runner runner  188481 Dec 16 13:49 Y0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 13:49 Y0-home.xml
+-rw-r--r-- 1 runner runner  189059 Dec 16 13:50 Y1-manifest.png
+-rw-r--r-- 1 runner runner   16505 Dec 16 13:50 Y1-manifest.xml
+-rw-r--r-- 1 runner runner  306680 Dec 16 13:50 Y3b-home-scrolled.png
+-rw-r--r-- 1 runner runner   17868 Dec 16 13:50 Y3b-home-scrolled.xml
+-rw-r--r-- 1 runner runner  148163 Dec 16 13:51 Y3c-settings.png
+-rw-r--r-- 1 runner runner   23463 Dec 16 13:51 Y3c-settings.xml
+-rw-r--r-- 1 runner runner  306026 Dec 16 13:51 Y4-profile.png
+-rw-r--r-- 1 runner runner   17867 Dec 16 13:51 Y4-profile.xml
+-rw-r--r-- 1 runner runner  148163 Dec 16 13:51 Y5-settings.png
+-rw-r--r-- 1 runner runner   23463 Dec 16 13:51 Y5-settings.xml
+-rw-r--r-- 1 runner runner 1393744 Dec 16 13:52 Y6-walkin.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:52 Y6-walkin.xml
+-rw-r--r-- 1 runner runner 1393744 Dec 16 13:52 Y7-trip.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:52 Y7-trip.xml
+-rw-r--r-- 1 runner runner 1393810 Dec 16 13:53 Y8-filled.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 13:53 Y8-filled.xml
+-rw-r--r-- 1 runner runner   53916 Dec 16 13:53 Y9-created.png
+-rw-r--r-- 1 runner runner    7106 Dec 16 13:53 Y9-created.xml
+-rw-r--r-- 1 runner runner 8994585 Dec 16 13:53 lc.txt
