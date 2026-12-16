@@ -1,0 +1,137 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == U0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml U0-home
+shot U0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### A: cancel NSTNM3 #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == U1-detail
+ ON SCREEN: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+saved xml U1-detail
+shot U1-detail
+ TXT: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+ 'Cancel booking' at []
+ == U2-sheet
+ ON SCREEN: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+saved xml U2-sheet
+shot U2-sheet
+ TXT: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+MISS text among: Yes, cancel
+##### B: counters + restart #####
+ == U5-home-after
+ ON SCREEN: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+saved xml U5-home-after
+shot U5-home-after
+ TXT: Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point
+ == U6-relaunch
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml U6-relaunch
+shot U6-relaunch
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+##### C: scan the cancelled code #####
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == U7-scan-cancelled
+ ON SCREEN: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+saved xml U7-scan-cancelled
+shot U7-scan-cancelled
+ TXT: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+##### D: Scan log + Roles #####
+tap 'Close' at [540 1638]
+ 'Scan log' at [533 1514]
+ == U8-scanlog
+ ON SCREEN: ← | Scan log | Guests going today | This week | All | Wed, 16 Dec · 12:00 AM | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | 3:31 PM  ·  by zezofawzi1+zzadmin@gmail.com | Reset | 3:00 PM  ·  by zezofawzi1+zzadmin@gmail.com | 2:12 PM  ·  by zezofawzi1+zzadmin@gmail.com | Home | Manage | Bookings | Profile
+saved xml U8-scanlog
+shot U8-scanlog
+ TXT: ← | Scan log | Guests going today | This week | All | Wed, 16 Dec · 12:00 AM | Test DesignReview  ·  YAS2CR | Tiran Island boat trip  ·  1 person | 3:31 PM  ·  by zezofawzi1+zzadmin@gmail.com | Reset | 3:00 PM  ·  by zezofawzi1+zzadmin@gmail.com | 2:12 PM  ·  by zezofawzi1+zzadmin@gmail.com | Home | Manage | Bookings | Profile
+ 'Roles' at [533 1204]
+ == U9-roles
+ ON SCREEN: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+saved xml U9-roles
+shot U9-roles
+ TXT: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+##### E: Add booking 3 steps #####
+ 'Add booking' at [533 1337]
+ == U10-step1
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+saved xml U10-step1
+shot U10-step1
+ TXT: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+MISS text among: Change trip
+ 'Tiran Island boat trip' at [473 512]
+ == U12-step2
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 15 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+saved xml U12-step2
+shot U12-step2
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · 8:30 AM | 15 left | Fri, 18 Dec · 8:30 AM | 20 left | Sat, 19 Dec · 8:30 AM | Sun, 20 Dec · 8:30 AM | Mon, 21 Dec · 8:30 AM | Tue, 22 Dec · 8:30 AM | Wed, 23 Dec · 8:30 AM | Thu, 24 Dec · 8:30 AM | Fri, 25 Dec · 8:30 AM | 19 left | Sat, 26 Dec · 8:30 AM | Sun, 27 Dec · 8:30 AM | Home | Manage | Bookings | Profile
+MISS text among: Change departure
+ '8:30 AM' at [490 643]
+ == U14-step3
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Thu, 17 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+saved xml U14-step3
+shot U14-step3
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Thu, 17 Dec · 8:30 AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Number of seats | 1 | To collect | 55 USD | Home | Manage | Bookings | Profile
+ tap field 'name' at [540 725]
+ typed 'name' NOT CONFIRMED
+ tap field 'phone' at [162 1970]
+ typed 'phone' NOT CONFIRMED
+ == U15-filled
+ ON SCREEN: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+saved xml U15-filled
+shot U15-filled
+ TXT: Wed, Dec 16 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+no crash
+--- 1.53 B done ---
+total 12972
+-rw-r--r-- 1 runner runner  189118 Dec 16 15:48 U0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:48 U0-home.xml
+-rw-r--r-- 1 runner runner  144875 Dec 16 15:48 U1-detail.png
+-rw-r--r-- 1 runner runner   16585 Dec 16 15:48 U1-detail.xml
+-rw-r--r-- 1 runner runner  145227 Dec 16 15:51 U10-step1.png
+-rw-r--r-- 1 runner runner   19248 Dec 16 15:51 U10-step1.xml
+-rw-r--r-- 1 runner runner  195998 Dec 16 15:51 U12-step2.png
+-rw-r--r-- 1 runner runner   24319 Dec 16 15:51 U12-step2.xml
+-rw-r--r-- 1 runner runner  124617 Dec 16 15:52 U14-step3.png
+-rw-r--r-- 1 runner runner   13585 Dec 16 15:52 U14-step3.xml
+-rw-r--r-- 1 runner runner 1394082 Dec 16 15:52 U15-filled.png
+-rw-r--r-- 1 runner runner   12656 Dec 16 15:52 U15-filled.xml
+-rw-r--r-- 1 runner runner  144823 Dec 16 15:48 U2-sheet.png
+-rw-r--r-- 1 runner runner   16585 Dec 16 15:48 U2-sheet.xml
+-rw-r--r-- 1 runner runner  144726 Dec 16 15:49 U5-home-after.png
+-rw-r--r-- 1 runner runner   16585 Dec 16 15:49 U5-home-after.xml
+-rw-r--r-- 1 runner runner  189045 Dec 16 15:49 U6-relaunch.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 15:49 U6-relaunch.xml
+-rw-r--r-- 1 runner runner  104003 Dec 16 15:50 U7-scan-cancelled.png
+-rw-r--r-- 1 runner runner   12214 Dec 16 15:50 U7-scan-cancelled.xml
+-rw-r--r-- 1 runner runner  180654 Dec 16 15:50 U8-scanlog.png
+-rw-r--r-- 1 runner runner   17123 Dec 16 15:50 U8-scanlog.xml
+-rw-r--r-- 1 runner runner  230678 Dec 16 15:51 U9-roles.png
+-rw-r--r-- 1 runner runner   26437 Dec 16 15:51 U9-roles.xml
+-rw-r--r-- 1 runner runner 9813700 Dec 16 15:52 lc.txt
