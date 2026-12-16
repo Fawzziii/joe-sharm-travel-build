@@ -1,0 +1,117 @@
+Performing Streamed Install
+Success
+    versionCode=62 minSdk=24 targetSdk=36
+    versionName=1.60
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=62 minSdk=24 targetSdk=36
+    versionName=1.60
+    versionCode=62 minSdk=24 targetSdk=36
+    versionName=1.60
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.60
+ VERSIONCODE OK 62
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof shot (EN profile, About card) #####
+shot 160-admin-en-profile-version
+saved xml 160-admin-en-profile-version
+ md5-ok 160-admin-en-profile-version
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ NODES: Profile@[540,263] | J@[157,520] | Joe Sharm Admin@[632,445] | zezofawzi1+zzadmin@​gmail.com@[632,525] | Admin@[339,605] | Language@[540,788] | EN@[186,909] | RU@[422,909] | IT@[658,909] | AR@[894,909] | Statistics@[540,1124] | Total bookings@[201,1234] | 14@[657,1234] | Active bookings@[210,1322] | 7@[666,1322] | Boarded@[152,1410] | 1@[608,1410] | Cancelled@[161,1498] | 6@[617,1498] | Expected revenue@[225,1586] | 451 USD@[681,1586] | Collected cash@[198,1674] | 121 USD@[654,1674] | Trips@[123,1762] | 8@[579,1762] | Every account that signed in, with i@[540,1943] | Users@[584,2096] | ›@[988,2089] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 160-admin-en-profile-version-2
+saved xml 160-admin-en-profile-version-2
+ md5-ok 160-admin-en-profile-version-2
+ ON SCREEN: Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Home | Manage | Bookings | Profile
+ TXT: Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Home | Manage | Bookings | Profile
+shot 160-admin-en-profile-version-3
+saved xml 160-admin-en-profile-version-3
+ md5-ok 160-admin-en-profile-version-3
+ ON SCREEN: Who changed what, newest first. Only an admin sees it. | Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | Home | Manage | Bookings | Profile
+ TXT: Who changed what, newest first. Only an admin sees it. | Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | Home | Manage | Bookings | Profile
+shot 160-admin-en-profile-version-4
+saved xml 160-admin-en-profile-version-4
+ md5-ok 160-admin-en-profile-version-4
+ ON SCREEN: Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Manage trips | › | Home | Manage | Bookings | Profile
+ TXT: Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Manage trips | › | Home | Manage | Bookings | Profile
+##### switch to AR #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ !! DUP L0-profile-ar identical to 160-admin-en-profile-version-4.png
+ ON SCREEN: Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 231 USD | Still owed: 330 USD | To hand back: 0 USD | Open the log | Best selling trips | Tiran Island boat trip | 7 seats  ·  385 USD | Super Safari | 1 seats  ·  66 USD | Quick links | Manage trips | › | Home | Manage | Bookings | Profile
+ TAP 'AR' at [540 154]
+##### AR tools screens #####
+shot 160-admin-ar-home
+saved xml 160-admin-ar-home
+ md5-ok 160-admin-ar-home
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+shot 160-admin-ar-home-scrolled
+saved xml 160-admin-ar-home-scrolled
+ md5-ok 160-admin-ar-home-scrolled
+ ON SCREEN: Language | EN | RU | IT | AR | Statistics | Total bookings | 14 | Active bookings | 7 | Boarded | 1 | Cancelled | 6 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Home | Manage | Bookings | Profile
+ TAP 'كشف الركاب' at []
+ RETRY 160-admin-ar-manifest
+ TAP 'كشف الركاب' at []
+ WRONG SCREEN 160-admin-ar-manifest (wanted كشف الركاب)
+shot 160-admin-ar-manifest-WRONG
+saved xml 160-admin-ar-manifest-WRONG
+ md5-ok 160-admin-ar-manifest-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'سجل المسح' at []
+ RETRY 160-admin-ar-scanlog
+ TAP 'سجل المسح' at []
+ WRONG SCREEN 160-admin-ar-scanlog (wanted سجل المسح)
+shot 160-admin-ar-scanlog-WRONG
+saved xml 160-admin-ar-scanlog-WRONG
+ md5-ok 160-admin-ar-scanlog-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'الأدوار' at []
+ RETRY 160-admin-ar-roles
+ TAP 'الأدوار' at []
+ WRONG SCREEN 160-admin-ar-roles (wanted الأدوار)
+shot 160-admin-ar-roles-WRONG
+saved xml 160-admin-ar-roles-WRONG
+ md5-ok 160-admin-ar-roles-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'إدارة الأسعار' at []
+ RETRY 160-admin-ar-prices
+ TAP 'إدارة الأسعار' at []
+ WRONG SCREEN 160-admin-ar-prices (wanted الأسعار)
+shot 160-admin-ar-prices-WRONG
+saved xml 160-admin-ar-prices-WRONG
+ !! DUP 160-admin-ar-prices-WRONG identical to 160-admin-ar-roles-WRONG.png
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'امسح التذكرة' at []
+ RETRY 160-admin-ar-scan-result
+ TAP 'امسح التذكرة' at []
+ WRONG SCREEN 160-admin-ar-scan-result (wanted امسح التذكرة)
+shot 160-admin-ar-scan-result-WRONG
+saved xml 160-admin-ar-scan-result-WRONG
+ md5-ok 160-admin-ar-scan-result-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TAP 'الإعدادات' at []
+ WRONG SCREEN business-details
+shot 160-admin-ar-business-details-WRONG
+saved xml 160-admin-ar-business-details-WRONG
+ md5-ok 160-admin-ar-business-details-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ WRONG SCREEN profile
+shot 160-admin-ar-profile-WRONG
+saved xml 160-admin-ar-profile-WRONG
+ md5-ok 160-admin-ar-profile-WRONG
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+##### AR add booking 3 steps #####
