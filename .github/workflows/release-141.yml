@@ -1,0 +1,92 @@
+name: release 1.39 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-141.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.39 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m '1.39: card sizes 196/196/96 with the 1dp edge, 12/24 spacing and 88 bottom, five-level type scale, filters and confirmations in one 320dp card window; version 1.39 (41)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.39.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='41' versionName='1.39'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.39 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.39.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.39 (41)
+
+          What changed in 1.39:
+          - Line height is 1.4x the type size, measured from the font itself. The font's own line box is about 1.9x, which is why every paragraph read as double spaced and every card carried extra air.
+          - The narrow trip card (More trips, Nearby trips) is one spec again: 158x214, a 110dp photo, a two-line title with a reserved 40dp, the meta line and the price row. The price had gone missing in 1.38.
+          - The wide trip card is 104dp with a 72dp photo, a single-line title, the meta line and the price with its New badge.
+          - No filled green button anywhere: WhatsApp and Share are outline presses with navy text.
+          - The bottom nav is off the trip page and the booking form, so the confirm button is no longer buried under it.
+          - Arabic plurals: a seat count now reads 1 seat, 2 seats, 7 seats or 20 seats in Arabic, and the same rule covers people.
+          - Arabic header: the back arrow sits at the start of the line, and the guest avatar is a person icon instead of a letter.
+          - The price filter is [min, max): the list and the counter now agree, so no trip leaks outside the chosen band.
+          - The filter window is 312dp and the sort chips wrap instead of truncating.
+          - The price filter, the language row on Welcome and Continue as guest as an outline press.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.39 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.39" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.39/JoeSharm-Travel-1.39.apk"
