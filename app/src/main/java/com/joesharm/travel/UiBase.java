@@ -575,7 +575,15 @@ abstract class UiBase extends Activity {
 
 
     /** The head count for a booking: 1 person, 2 people - never the word seat. */
-    String peopleCount(int n) { return LocalizedLabels.seatCount(n, peopleWord(n), rtl()); }
+    String peopleCount(int n) {
+        if (li == 3) {
+            if (n == 1) return "\u0634\u062e\u0635 \u0648\u0627\u062d\u062f";
+            if (n == 2) return "\u0634\u062e\u0635\u0627\u0646";
+            if (n <= 10) return n + " \u0623\u0634\u062e\u0627\u0635";
+            return n + " \u0634\u062e\u0635\u064b\u0627";
+        }
+        return LocalizedLabels.seatCount(n, peopleWord(n), false);
+    }
 
 
 

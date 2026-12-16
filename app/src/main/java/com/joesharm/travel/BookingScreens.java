@@ -200,13 +200,18 @@ abstract class BookingScreens extends ExtraScreens {
         TextView code = tv(k.code, 20, INK, true);
         code.setLetterSpacing(0.12f);
         codeRow.addView(code);
-        ImageView cp = new ImageView(this);
-        cp.setImageResource(R.drawable.ic_copy);
-        cp.setColorFilter(0xFF4A5560);
+        final TextView cp = textLink(L4("Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e"));
         cp.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { copyCode(k.code); }
+            public void onClick(View v) {
+                copyCode(k.code);
+                final String was = L4("Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e");
+                cp.setText(L4("Copied", "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e", "Copiato", "\u0627\u062a\u0646\u0633\u062e"));
+                cp.postDelayed(new Runnable() {
+                    public void run() { cp.setText(was); }
+                }, 1500);
+            }
         });
-        LinearLayout.LayoutParams cpl = new LinearLayout.LayoutParams(dp(24), dp(24));
+        LinearLayout.LayoutParams cpl = new LinearLayout.LayoutParams(-2, -2);
         cpl.leftMargin = dp(8);
         codeRow.addView(cp, cpl);
         head.addView(codeRow, lp(10));

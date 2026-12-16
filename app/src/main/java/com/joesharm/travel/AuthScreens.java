@@ -59,6 +59,9 @@ abstract class AuthScreens extends UiHelpers {
         h.setMinimumHeight(dp(56));
         TextView back = tv(rtl() ? "\u2192" : "\u2190", 24, NAVY, false);
         back.setGravity(Gravity.CENTER);
+        // The arrow sits 16dp from the reading edge in both directions.
+        if (rtl()) h.setPadding(dp(12), dp(6), dp(6), dp(6));
+        else h.setPadding(dp(6), dp(6), dp(12), dp(6));
         back.setContentDescription(T("back"));
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { barBack(); }
@@ -72,27 +75,39 @@ abstract class AuthScreens extends UiHelpers {
         // direction, which had put it on the far left pointing right - it read as "next".
         if (rtl()) {
             title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+            // Badge at the far left, the title, then the arrow on the right edge.
+            if ("booking".equals(screen)) {
+                View bp = bookingStatusPill();
+                if (bp != null) h.addView(bp);
+            }
             h.addView(title, tp);
             h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
         } else {
             h.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
             h.addView(title, tp);
         }
-        if ("booking".equals(screen)) {
-            Store.Booking bk = null;
-            for (Store.Booking b2 : store.bookings()) if (curBookingId.equals(b2.id)) { bk = b2; break; }
-            if (bk != null) {
-                boolean live = "confirmed".equals(bk.status);
-                TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
-                        live ? 0xFF157347 : 0xFFB3261E, true);
-                pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
-                pill.setPadding(dp(8), dp(4), dp(8), dp(4));
-                h.addView(pill);
-            }
+        if (!rtl() && "booking".equals(screen)) {
+            View bp = bookingStatusPill();
+            if (bp != null) h.addView(bp);
         }
         h.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         return h;
     }
+
+    /** The status pill the booking details screen carries in its app bar. */
+    View bookingStatusPill() {
+        Store.Booking bk = null;
+        for (Store.Booking b2 : store.bookings()) if (curBookingId.equals(b2.id)) { bk = b2; break; }
+        if (bk == null) return null;
+        boolean live = "confirmed".equals(bk.status);
+        TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
+                live ? 0xFF157347 : 0xFFB3261E, true);
+        pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
+        pill.setGravity(Gravity.CENTER);
+        pill.setPadding(dp(8), dp(4), dp(8), dp(4));
+        return pill;
+    }
+
 
     /** What the bar says: the screen's own name, in the reader's language. */
     String barTitle() {

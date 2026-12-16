@@ -393,6 +393,7 @@ public class MainActivity extends BookingScreens {
                 }
             });
             Button home = btnQuiet(T("back_home"));
+            home.setTextSize(17);
             home.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { screen = "home"; tab = 0; render(); }
             });

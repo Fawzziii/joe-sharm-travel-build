@@ -336,13 +336,13 @@ abstract class ExtraScreens extends TouristScreens {
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
 
         LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        TextView wm = tv("Joe Sharm Travel", 12, NAVY, true);
-        wm.setLetterSpacing(0.03f);
+        top.setGravity(Gravity.CENTER);
+        TextView wm = tv("Joe Sharm Travel", 13, 0xFF4A5560, true);
+        wm.setLetterSpacing(0.04f);
         top.addView(wm, new LinearLayout.LayoutParams(-2, -2));
-        if (rtl()) mirrorRow(top);
-        b.addView(top, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams wmlp = new LinearLayout.LayoutParams(-1, -2);
+        wmlp.topMargin = dp(16);
+        b.addView(top, wmlp);
 
         LinearLayout hero = whiteCard(18);
         hero.setGravity(Gravity.CENTER_HORIZONTAL);

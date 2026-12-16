@@ -65,13 +65,18 @@ abstract class UiWidgets extends UiBase {
     }
     String bookedAt(Store.Booking k) {
         if (k.ts <= 0) return "";
-        return T("booked_at") + ": " + new java.text.SimpleDateFormat("d MMM yyyy \u00B7 h:mm a", loc())
-                .format(new java.util.Date(k.ts));
+        return T("booked_at") + ": " + bookedOnValue(k);
     }
     /** The booked-on value alone: A17 already prints the label, so the value carries no label. */
     String bookedOnValue(Store.Booking k) {
         if (k.ts <= 0) return "";
-        return new java.text.SimpleDateFormat("d MMM yyyy \u00B7 h:mm a", loc()).format(new java.util.Date(k.ts));
+        // 12-hour everywhere, with the am/pm the reader's language uses.
+        String pat; java.util.Locale lc;
+        if (li == 3) { pat = "d MMMM yyyy \u00B7 h:mm a"; lc = java.util.Locale.forLanguageTag("ar-u-nu-latn"); }
+        else if (li == 1) { pat = "d MMM yyyy \u00B7 h:mm a"; lc = new java.util.Locale("ru"); }
+        else if (li == 2) { pat = "d MMM yyyy \u00B7 h:mm a"; lc = java.util.Locale.ITALIAN; }
+        else { pat = "d MMM yyyy \u00B7 h:mm a"; lc = java.util.Locale.ENGLISH; }
+        return new java.text.SimpleDateFormat(pat, lc).format(new java.util.Date(k.ts));
     }
 
 
