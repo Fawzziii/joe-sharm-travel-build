@@ -948,7 +948,19 @@ abstract class ExtraScreens extends TouristScreens {
         ScrollView sc = new ScrollView(this);
         sc.addView(f);
         final Dialog dlg = sheet(sc);
-        f.addView(dialogActions(T("confirm"), CORAL, new Runnable() {
+        // DS-23.1: the button that commits the booking states the total it commits, from the same
+        // function the confirmation card reads, and it follows the seat field.
+        final Button bookBtn = btn(String.format(java.util.Locale.US, T("book_for_btn"), tripMoneyTimes(t, 1)), CORAL);
+        seats.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable e) {
+                int n;
+                try { n = Integer.parseInt(e.toString().trim()); } catch (Exception x) { n = 0; }
+                bookBtn.setText(String.format(java.util.Locale.US, T("book_for_btn"), tripMoneyTimes(t, Math.max(1, n))));
+            }
+            public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+            public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+        });
+        f.addView(dialogActionsOf(bookBtn, new Runnable() {
             public void run() {
                 int n;
                 try { n = Integer.parseInt(seats.getText().toString().trim()); }

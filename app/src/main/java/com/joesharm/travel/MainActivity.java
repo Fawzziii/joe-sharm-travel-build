@@ -193,6 +193,9 @@ public class MainActivity extends BookingScreens {
 
 
     void render() {
+        // The desk reads every timestamp in Sharm time, whatever its phone is set to; a guest reads
+        // its own. Set once here, before any screen formats a time.
+        Dates.setDisplayZone(staffUi() ? "Africa/Cairo" : null);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFFF7F2E8, 0xFFF7F2E8, 0xFFF7F2E8}));

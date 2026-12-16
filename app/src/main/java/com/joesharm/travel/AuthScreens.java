@@ -950,13 +950,26 @@ abstract class AuthScreens extends UiHelpers {
         // The line states what the policy says, not what the desk hopes: money back inside the
         // free-cancellation window, nothing back outside it.
         Store.Trip pol = store.trip(k.tripId);
-        boolean freeCancelTrip = pol != null && ("," + pol.am + ",").contains(",cancel,");
-        boolean refundable = freeCancelTrip && Store.cancelAllowed(k);
-        String moneyLine = paidBooking
-                ? String.format(java.util.Locale.US, T(refundable ? "cancel_money_paid" : "cancel_money_no_refund"),
-                        amountWithCode(paidShown, "USD"))
-                : T("no_payment_recorded");
-        f.addView(tv(moneyLine, 13, 0xFF4A5560, false), lp(4));
+        // One number, from the function the cancel write also uses. A missing trip is not "no refund":
+        // it is an unknown policy, and the sheet says so instead of promising or denying money.
+        long refundDue = Store.refundDue(k, pol != null, pol == null ? "" : pol.am);
+        String moneyLine;
+        boolean unknown = paidBooking && pol == null;
+        if (!paidBooking) moneyLine = T("no_payment_recorded");
+        else if (unknown) moneyLine = T("refund_unknown");
+        else moneyLine = String.format(java.util.Locale.US,
+                T(refundDue > 0 ? "cancel_money_paid" : "cancel_money_no_refund"),
+                amountWithCode(paidShown, "USD"));
+        // The result, in the amber the desk reads as "money", bold: the answer to "what do we owe".
+        TextView moneyTv = tv(moneyLine, 13, 0xFF8A6A1F, true);
+        f.addView(moneyTv, lp(4));
+        // The reason under it, quiet: the deadline itself while it is still open. A closed window is
+        // already said by the result line, so it is not repeated here.
+        long deadline = Store.cancelDeadlineMillis(k);
+        if (paidBooking && !unknown && refundDue > 0 && deadline > System.currentTimeMillis()) {
+            f.addView(tv(String.format(java.util.Locale.US, T("cancel_window_until"), Dates.ts(deadline, LN[li])),
+                    13, 0xFF4A5560, false), lp(2));
+        }
         final Dialog dlg = cardDialog(f, 312);
         // A18: the safe choice is the filled button; cancelling is a red text link under it.
         Button keep = btn(T("keep_booking"), CORAL);

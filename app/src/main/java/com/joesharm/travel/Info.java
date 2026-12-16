@@ -31,7 +31,7 @@ final class Info {
             }
             if (m.rtl()) {
                 h.setGravity(android.view.Gravity.START);
-                h.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                h.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
             }
             b.addView(c, m.lp(10));
         }

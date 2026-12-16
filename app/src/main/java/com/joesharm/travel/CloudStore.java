@@ -1061,8 +1061,26 @@ final class CloudStore {
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             long paid=booking.paidTotal();
-            // Only these three keys: the booking rules reject any other field on a cancel.
-            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis());
+            // What the desk owes back, from the one function the cancel sheet also reads: the promise
+            // on screen and the record behind it are the same number, or neither is worth anything.
+            // The trip policy lives on the trip document, so the transaction reads it: the same inputs
+            // the sheet used, no second rule.
+            boolean tripKnown=false; String amenities="";
+            DocumentSnapshot tr=null;
+            if(booking.tripId!=null&&!booking.tripId.isEmpty()){
+                try{ tr=tx.get(db.collection("trips").document(booking.tripId)); }catch(Exception e){ tr=null; }
+            }
+            if(tr!=null&&tr.exists()){ tripKnown=true; Object am=tr.get("am"); amenities=am==null?"":String.valueOf(am); }
+            long refund=Store.refundDue(booking,tripKnown,amenities);
+            // Three states, three records: a decided amount, a decided zero, and no decision at all.
+            // "No decision" is written by leaving the key out - the rules cap refundAmount at >= 0, so
+            // there is no sentinel, and an empty field would later read as "nothing owed".
+            Map<String,Object> upd=new HashMap<>();
+            upd.put("status","cancelled");
+            upd.put("cancelledBy",writeUid());
+            upd.put("cancelledAt",System.currentTimeMillis());
+            if(tripKnown){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
+            tx.update(b,upd);
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");

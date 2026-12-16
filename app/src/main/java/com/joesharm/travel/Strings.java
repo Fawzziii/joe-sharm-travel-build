@@ -186,6 +186,8 @@ public class Strings {
         // The home row holds two buttons side by side: this one has to fit on one line.
         // DS-23.1: the money button carries the amount it records.
         P("collect_amount_btn", "Collect %s", "\u0421\u043e\u0431\u0440\u0430\u0442\u044c %s", "Incassa %s", "\u062a\u062d\u0635\u064a\u0644 %s");
+        // The guest's commit button carries the total it commits.
+        P("book_for_btn", "Book for %s", "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0437\u0430 %s", "Prenota per %s", "\u0627\u062d\u062c\u0632 \u0628\u0640%s");
         P("save_price_btn", "Save %s", "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c %s", "Salva %s", "\u062d\u0641\u0638 %s");
         P("done_btn", "Done", "\u0413\u043e\u0442\u043e\u0432\u043e", "Fatto", "\u062a\u0645");
         P("confirm_cash_short", "Confirm cash", "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c", "Conferma", "\u062a\u0623\u0643\u064a\u062f");
@@ -698,6 +700,11 @@ public class Strings {
         P("refund_owed", "refund owed", "\u043a \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0443", "da rimborsare", "\u0645\u0633\u062a\u062d\u0642 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
         P("cancel_money_paid", "%1$s paid \u2014 refund owed", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e %1$s \u2014 \u043a \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0443", "%1$s pagati \u2014 da rimborsare", "%1$s \u0645\u062f\u0641\u0648\u0639\u0629 \u2014 \u0645\u0633\u062a\u062d\u0642\u0629 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
         P("cancel_money_no_refund", "%1$s paid \u00b7 no refund", "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e %1$s \u00b7 \u0431\u0435\u0437 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430", "%1$s pagati \u00b7 nessun rimborso", "%1$s \u0645\u062f\u0641\u0648\u0639\u0629 \u00b7 \u0645\u0641\u064a\u0634 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
+        // The window that decides it, and the honest answer when the trip policy is unknown.
+        P("cancel_window_until", "Free cancellation until %1$s", "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430 \u0434\u043e %1$s", "Cancellazione gratuita fino al %1$s", "\u0625\u0644\u063a\u0627\u0621 \u0645\u062c\u0627\u0646\u064a \u062d\u062a\u0649 %1$s");
+        P("cancel_window_closed", "Cancellation window closed", "\u041e\u043a\u043d\u043e \u043e\u0442\u043c\u0435\u043d\u044b \u0437\u0430\u043a\u0440\u044b\u0442\u043e", "Finestra di cancellazione chiusa", "\u0645\u062f\u0629 \u0627\u0644\u0625\u0644\u063a\u0627\u0621 \u0627\u062a\u0642\u0641\u0644\u062a");
+        // An unknown policy is an instruction to a person, not a claim about money.
+        P("refund_unknown", "Check refund with the office", "\u0423\u0442\u043e\u0447\u043d\u0438\u0442\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u0432 \u043e\u0444\u0438\u0441\u0435", "Verifica il rimborso in ufficio", "\u0631\u0627\u062c\u0639 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0645\u0639 \u0627\u0644\u0645\u0643\u062a\u0628");
         P("admin_generic", "Signed-in admin", "\u0410\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440 \u0432 \u0441\u0438\u0441\u0442\u0435\u043c\u0435", "Amministratore collegato", "\u0623\u062f\u0645\u0646 \u0645\u0633\u062c\u0644 \u062f\u062e\u0648\u0644");
         P("no_payment_recorded", "No payment recorded", "\u041e\u043f\u043b\u0430\u0442\u0430 \u043d\u0435 \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u0430", "Nessun pagamento registrato", "\u0645\u0641\u064a\u0634 \u062f\u0641\u0639 \u0645\u0633\u062c\u0651\u0644");
         P("cancel_reason_q", "Why is this booking cancelled?", "\u041f\u043e\u0447\u0435\u043c\u0443 \u043e\u0442\u043c\u0435\u043d\u0430?", "Perch\u00e9 annullare?", "\u0627\u0644\u062d\u062c\u0632 \u0627\u062a\u0644\u063a\u0649 \u0644\u064a\u0647\u061f");

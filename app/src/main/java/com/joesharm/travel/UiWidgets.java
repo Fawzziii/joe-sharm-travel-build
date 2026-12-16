@@ -1621,7 +1621,10 @@ abstract class UiWidgets extends UiBase {
         else if (li == 2) { pat = "H:mm"; lc = java.util.Locale.ITALIAN; }
         else if (li == 3) { pat = "h:mm a"; lc = java.util.Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "h:mm a"; lc = java.util.Locale.ENGLISH; }
-        return new java.text.SimpleDateFormat(pat, lc).format(new java.util.Date(millis));
+        java.text.SimpleDateFormat f = new java.text.SimpleDateFormat(pat, lc);
+        java.util.TimeZone z = Dates.displayZone();
+        if (z != null) f.setTimeZone(z);
+        return f.format(new java.util.Date(millis));
     }
 
 
@@ -2305,7 +2308,7 @@ abstract class UiWidgets extends UiBase {
         cta.setPadding(dp(16), dp(8), dp(16), dp(8));
         LinearLayout.LayoutParams cl2 = new LinearLayout.LayoutParams(-2, -2); cl2.topMargin = dp(10);
         tx.addView(cta, cl2);
-        if (rtl()) { tt.setGravity(Gravity.START); tt.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); }
+        if (rtl()) { tt.setGravity(Gravity.START); tt.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); }
         FrameLayout.LayoutParams tl = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(214));
         f.addView(tx, tl);
         tap(f, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });

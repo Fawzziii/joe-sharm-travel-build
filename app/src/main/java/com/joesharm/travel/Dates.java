@@ -63,6 +63,24 @@ public class Dates {
 
     public static String fmt(String iso) { return fmt(iso, "en"); }
 
+    /**
+     * The zone epoch timestamps are read in. The desk works to Sharm time whatever its phone is set
+     * to, and a departure time is stored as Sharm wall-clock, so a payment at 9:58 PM must not read
+     * 7:58 PM because the phone is on UTC. Guests keep their own device zone.
+     * Held per thread: the push service formats on its own thread and must not inherit the desk's.
+     */
+    private static final ThreadLocal<java.util.TimeZone> DISPLAY = new ThreadLocal<java.util.TimeZone>();
+
+    /** Pin the zone epoch timestamps are shown in, or null for the device's own. */
+    public static void setDisplayZone(String id) {
+        DISPLAY.set(id == null ? null : java.util.TimeZone.getTimeZone(id));
+    }
+
+
+    /** The zone a new formatter must use, or null for the device default. */
+    static java.util.TimeZone displayZone() { return DISPLAY.get(); }
+
+
     /** Formats an epoch-millis timestamp ("d MMM · h:mm a") per language, for payment history. */
     public static String ts(long millis, String lang) {
         String pat; Locale loc;
@@ -70,7 +88,10 @@ public class Dates {
         else if ("it".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
         else if ("ar".equals(lang)) { pat = "d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
         else { pat = "d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
-        return new SimpleDateFormat(pat, loc).format(new Date(millis));
+        SimpleDateFormat f = new SimpleDateFormat(pat, loc);
+        java.util.TimeZone z = DISPLAY.get();
+        if (z != null) f.setTimeZone(z);
+        return f.format(new Date(millis));
     }
 
     static Date parse(String s) {

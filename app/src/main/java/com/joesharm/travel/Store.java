@@ -282,6 +282,8 @@ public class Store {
         /** Money taken off the list price: child seats plus a seasonal cut. Never more than the total. */
         public long discount = 0;
         public long refundAmount = 0;
+        /** False when no refund decision was ever recorded, which is not the same as "nothing owed". */
+        public boolean refundKnown = true;
         /** Set by the admin once the cash actually went back to the tourist. */
         public boolean refunded = false;
 
@@ -332,7 +334,8 @@ public class Store {
                 if (!departureKey.isEmpty()) o.put("departureKey", departureKey);
                 // New bookings carry the guest-facing USD total; older ones simply have none.
                 if (amountUsd > 0) o.put("amountUSD", amountUsd);
-                o.put("refundAmount", refundAmount); o.put("refunded", refunded);
+                if (refundKnown) o.put("refundAmount", refundAmount);
+                o.put("refunded", refunded);
                 JSONArray pa = new JSONArray();
                 for (Payment p : payments) pa.put(p.j());
                 o.put("payments", pa);
@@ -349,7 +352,9 @@ public class Store {
             b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.cancelledAt = o.optLong("cancelledAt");
-            b.refundAmount = o.optLong("refundAmount"); b.refunded = o.optBoolean("refunded");
+            b.refundKnown = o.has("refundAmount");
+            b.refundAmount = o.optLong("refundAmount");
+            b.refunded = o.optBoolean("refunded");
             b.discount = o.optLong("discount", 0);
             JSONArray pa = o.optJSONArray("payments");
             if (pa != null) for (int i = 0; i < pa.length(); i++) {
@@ -846,10 +851,51 @@ public class Store {
         return (t.getTime() - System.currentTimeMillis()) / 3600000.0;
     }
 
-    /** Cancelling closes 12 hours before departure. Unknown start times are allowed through. */
+    /** The cancellation window, in hours before departure. One number, one place. */
+    public static final int CANCEL_WINDOW_HOURS = 12;
+
+    /**
+     * Cancelling closes CANCEL_WINDOW_HOURS before departure. A departure whose time cannot be read
+     * is not a licence to cancel: without a real deadline there is no way to say a refund is due.
+     */
     public static boolean cancelAllowed(Booking b) {
         double h = hoursToStart(b);
-        return Double.isNaN(h) || h >= 12;
+        return !Double.isNaN(h) && h >= CANCEL_WINDOW_HOURS;
+    }
+
+
+    /** The instant the free-cancellation window closes, or 0 when the departure time is unreadable. */
+    public static long cancelDeadlineMillis(Booking b) {
+        if (b == null) return 0;
+        String when = b.date == null ? "" : b.date.trim();
+        if (when.length() == 10) when = when + " 23:59";
+        java.util.Date t = Dates.parse(when);
+        return t == null ? 0 : t.getTime() - CANCEL_WINDOW_HOURS * 3600000L;
+    }
+
+
+    /**
+     * What the desk owes back if this booking is cancelled right now, in the ledger's euro.
+     * The single source of truth: the cancel sheet shows this number and the cancel write stores it,
+     * so a promise on screen and the record behind it can never disagree.
+     * 0 means nothing is due - no trip policy, a trip that does not promise the money back, or a
+     * booking already past the window.
+     */
+    public long refundDue(Booking b) {
+        Trip t = b == null ? null : trip(b.tripId);
+        return refundDue(b, t != null, t == null ? "" : t.am);
+    }
+
+
+    /**
+     * The same decision from data the caller already holds, so the cancel write (which runs inside a
+     * transaction and has no Store) reaches the same answer as the sheet.
+     */
+    public static long refundDue(Booking b, boolean tripKnown, String amenities) {
+        if (b == null || b.cancelled() || !tripKnown) return 0;
+        if (amenities == null || !("," + amenities + ",").contains(",cancel,")) return 0;
+        if (!cancelAllowed(b)) return 0;
+        return b.paidTotal();
     }
 
     /** True when this trip promises the money back. The admin ticks the "cancel" amenity on the trip. */
@@ -867,7 +913,7 @@ public class Store {
         // recorded as the tourist. "tourist" stays only for a device with no account at all.
         User who = session();
         b.cancelledBy = who != null && who.uid != null && !who.uid.isEmpty() ? who.uid : "tourist";
-        b.refundAmount = freeCancel(trip(b.tripId)) ? b.paidTotal() : 0;
+        b.refundAmount = refundDue(b);
         b.refunded = b.refundAmount == 0;
         List<Booking> all = bookings();
         for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(b.id)) all.set(i, b);

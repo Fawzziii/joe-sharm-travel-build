@@ -700,6 +700,10 @@ class AdminExtra {
             if (k.cancelled() && k.refundAmount > 0) {
                 rows.add(new Row(k.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  "
                         + (k.refunded ? m.T("money_refunded") : m.T("money_refund_owed")), k.refundAmount, true));
+            } else if (k.cancelled() && !k.refundKnown) {
+                // No decision was ever recorded. Saying nothing would read as "nothing owed", which is
+                // a claim nobody made; this row is an instruction instead.
+                rows.add(new Row(k.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  " + m.T("refund_unknown"), 0, true));
             }
         }
         java.util.Collections.sort(rows, new java.util.Comparator<Row>() {
@@ -947,8 +951,8 @@ class AdminExtra {
             String startIso = rows.get(0).date == null ? "" : rows.get(0).date;
             String clock = startIso.length() >= 16 ? Dates.time(startIso.substring(11, 16), m.LN[m.li]) : "";
             if (!clock.isEmpty()) {
-                // Time first, isolated so a bidi run cannot push it to the far end: the gate acts on it.
-                c.addView(m.tv(m.ltrBlock(clock) + "  \u00b7  " + m.peopleCount(people), 13, 0xFF4A5560, false), m.lp(6));
+                // Time first, isolated, and its own view: the gate acts on it, so it must not move.
+                c.addView(metaRow(m, clock, m.peopleCount(people)), m.lp(6));
             }
             boolean firstRow = true;
             for (final Store.Booking k : rows) {
@@ -979,13 +983,11 @@ class AdminExtra {
                 top.addView(mark, mkp);
                 if (m.rtl()) m.mirrorRow(top);
                 row.addView(top);
-                String meta = k.usedAt > 0
-                        ? m.ltrBlock(m.clockTime(k.usedAt)) + "  \u00b7  " + m.peopleCount(k.seats)
-                        : m.peopleCount(k.seats);
-                TextView metaLine = m.tv(meta, 13, 0xFF4A5560, false);
-                metaLine.setGravity(Gravity.START);
-                metaLine.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-                row.addView(metaLine, m.lp(2));
+                if (k.usedAt > 0) {
+                    row.addView(metaRow(m, m.clockTime(k.usedAt), m.peopleCount(k.seats)), m.lp(2));
+                } else {
+                    row.addView(m.atStart(m.tv(m.peopleCount(k.seats), 13, 0xFF4A5560, false)), m.lp(2));
+                }
                 row.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { m.bookingDetailSheet(k); }
                 });
@@ -1151,7 +1153,7 @@ class AdminExtra {
                 String meta = (who.isEmpty() ? "" : m.T("by_word") + " " + who + "  \u00b7  ") + time;
                 TextView metaTv = m.tv(meta, 13, 0xFF4A5560, false);
                 metaTv.setGravity(Gravity.START);
-                metaTv.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+                metaTv.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
                 row.addView(metaTv, m.lp(2));
                 if (bk != null) {
                     final Store.Booking target = bk;
@@ -1550,4 +1552,19 @@ class AdminExtra {
         return v;
     }
 
+
+
+    /**
+     * Time, a dot and a count as three views. One bidi string reordered itself differently on every
+     * row, so the same line read two ways on the same screen. Each piece is its own view and the
+     * clock is isolated, which leaves the layout direction to do the flipping.
+     */
+    static LinearLayout metaRow(final MainActivity m, String clock, String count) {
+        LinearLayout row = new LinearLayout(m);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(m.tv(m.ltrBlock(clock), 13, 0xFF4A5560, false));
+        row.addView(m.tv("  \u00b7  ", 13, 0xFF4A5560, false));
+        row.addView(m.tv(count, 13, 0xFF4A5560, false));
+        return row;
+    }
 }

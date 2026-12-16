@@ -895,8 +895,11 @@ abstract class UiBase extends Activity {
         t.setIncludeFontPadding(false);
         // DS-14.3: a bare TextView falls back to the left, which put every row's text at the middle
         // of its box once the containers mirrored. Start is the row's opening edge in both directions.
+        // Alignment stays on GRAVITY, never VIEW_START: textAlignment wins over gravity, so pinning it
+        // here silently ignored every later setGravity(CENTER) - the avatar letter and the two home
+        // buttons were drawn against the edge of their own boxes because of exactly that.
         t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }
 
@@ -1974,7 +1977,7 @@ abstract class UiBase extends Activity {
     TextView label(String s) {
         TextView t = tv(s, 13, INK, true);
         t.setPadding(dp(4), 0, dp(4), 0);
-        if (rtl()) { t.setGravity(Gravity.START); t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START); }
+        if (rtl()) { t.setGravity(Gravity.START); t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY); }
         return t;
     }
 
@@ -1982,7 +1985,7 @@ abstract class UiBase extends Activity {
     /** DS-14.3: the text that opens the row. Explicit, because a bare TextView falls back to the left. */
     TextView atStart(TextView t) {
         t.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }
 
@@ -1990,7 +1993,7 @@ abstract class UiBase extends Activity {
     /** DS-14.3: the value that closes the row. */
     TextView atEnd(TextView t) {
         t.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_END);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
         return t;
     }
 
