@@ -69,7 +69,7 @@ jobs:
           SIZE="$(stat -c%s "$apk")"
           COMMIT="$(git rev-parse HEAD)"
           cat > notes.md <<NOTES
-Joe Sharm Travel 1.59 (61)
+          Joe Sharm Travel 1.59 (61)
 
           What changed in 1.59:
           - Every row now sets its own alignment: the text that opens the row is pinned to the start edge, the value that closes it to the end edge. In Arabic that is right and left; in English it is unchanged.
