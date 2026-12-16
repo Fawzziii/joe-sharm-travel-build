@@ -391,7 +391,6 @@ abstract class AuthScreens extends UiHelpers {
 
         TextView body = tv(T("verify_msg"), 13, MUTED, false);
         body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 1.45f);
         LinearLayout.LayoutParams mlp = lp(8);
         mlp.leftMargin = dp(6); mlp.rightMargin = dp(6);
         card.addView(body, mlp);
@@ -516,7 +515,6 @@ abstract class AuthScreens extends UiHelpers {
         final TextView ttl = tv("", 24, NAVY, true);
         final TextView body = tv("", 15, MUTED, false);
         ttl.setGravity(Gravity.CENTER); body.setGravity(Gravity.CENTER);
-        body.setLineSpacing(0, 1.45f);
         txt.addView(ttl, lp(0));
         txt.addView(body, lp(14));
         col.addView(txt, new LinearLayout.LayoutParams(-1, -2));

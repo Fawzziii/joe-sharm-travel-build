@@ -127,6 +127,7 @@ public class Strings {
         P("meeting", "Meeting point", "Место встречи", "Punto d'incontro", "نقطة التجمع");
         P("cur", "EUR", "EUR", "EUR", "يورو");
         P("seats_left", "seats left", "мест осталось", "posti rimasti", "مقاعد متاحة");
+        P("left_word", "left", "своб.", "liberi", "متاح");
         P("book", "Book now", "Забронировать", "Prenota ora", "احجز الآن");
         P("book_in_app", "Book it in the app", "Забронируйте в приложении", "Prenota nell'app", "احجز من التطبيق");
         P("call_customer", "WhatsApp the customer", "Написать клиенту в WhatsApp", "Scrivi al cliente su WhatsApp", "كلّم العميل واتساب");
@@ -155,6 +156,7 @@ public class Strings {
         P("overdue_tag", "Unpaid after the trip", "Не оплачено после поездки", "Non saldato dopo la gita", "لم يُحصّل بعد الرحلة");
         P("total_lbl", "Booking total", "Стоимость брони", "Totale prenotazione", "إجمالي الحجز");
         P("confirm_booking", "Confirm booking", "Подтвердить бронь", "Conferma prenotazione", "أكد الحجز");
+        P("signin_to_confirm", "Sign in to confirm", "Войти и подтвердить", "Accedi e conferma", "سجّل دخولك وأكد");
         P("paid_lbl", "Paid so far", "Оплачено", "Pagato finora", "المدفوع");
         P("due_lbl", "Remaining", "Остаток", "Da saldare", "الباقي");
         P("amount_received", "Amount received", "Полученная сумма", "Importo ricevuto", "المبلغ المستلم");

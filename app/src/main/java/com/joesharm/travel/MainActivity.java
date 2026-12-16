@@ -229,7 +229,8 @@ public class MainActivity extends BookingScreens {
         // DS-8: 88dp clears the 64dp nav bar with a 24dp gap.
         int padBottom = 88;
         if ("trip".equals(screen) && !staffUi()) padBottom += 72;
-        else if ("book".equals(screen) && !staffUi()) padBottom += 40;
+        // A13-01: the pinned booking bar is 88dp, so the last line of the form clears it.
+        else if ("book".equals(screen) && !staffUi()) padBottom += 88;
         else if ("publish".equals(screen)) padBottom += 72;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
@@ -287,7 +288,8 @@ public class MainActivity extends BookingScreens {
             bcol.addView(btot);
             bcol.addView(tv(T("total_lbl"), 13, MUTED, false));
             bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            Button bconfirm = btn(T("confirm_booking"), CORAL);
+            // Sign-in is required before a booking exists: a guest is told so on the press itself.
+            Button bconfirm = btn(isGuest() ? T("signin_to_confirm") : T("confirm_booking"), CORAL);
             final Runnable bAct = bkConfirmAction;
             bconfirm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bAct.run(); }

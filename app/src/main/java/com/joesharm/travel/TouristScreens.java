@@ -48,7 +48,6 @@ abstract class TouristScreens extends AuthScreens {
         f.setPadding(dp(20), dp(20), dp(20), dp(4));
         f.addView(tv(T("delete_q1"), 20, NAVY, true));
         TextView body = tv(T("delete_account_long"), 15, INK, false);
-        body.setLineSpacing(0, 1.4f);
         f.addView(body, lp(12));
         final Dialog dlg = cardDialog(f);
         Button del = btn(T("delete_yes"), RED);

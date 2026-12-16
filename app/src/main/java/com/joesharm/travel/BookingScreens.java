@@ -315,7 +315,6 @@ abstract class BookingScreens extends ExtraScreens {
         f.setPadding(dp(20), dp(18), dp(20), 0);
         f.addView(tv(T("change_people"), 20, NAVY, true));
         TextView note = tv(T("change_people_note"), 13, MUTED, false);
-        note.setLineSpacing(0, 1.45f);
         f.addView(note, lp(6));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);

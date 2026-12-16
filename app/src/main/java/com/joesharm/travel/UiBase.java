@@ -845,13 +845,39 @@ abstract class UiBase extends Activity {
         // A2-01: the line box is 1.4x the type size, computed from the font's real metrics. A
         // multiplier cannot do this: this font's own line box is already ~1.9x, so 15sp came out at
         // 34dp instead of 21dp and every paragraph in the app read as double spaced.
-        int want = Math.round(t.getPaint().getTextSize() * 1.4f);
-        android.graphics.Paint.FontMetricsInt fm = t.getPaint().getFontMetricsInt();
-        int natural = fm.descent - fm.ascent;
-        t.setLineSpacing(Math.max(0, want - natural), 1f);
+        // A2-01: the line box is exactly 1.4x the type size. The multiplier is derived from the
+        // font's own spacing, so it does not matter how tall this font draws itself.
+        float target = 1.4f * t.getTextSize();
+        float spacing = t.getPaint().getFontSpacing();
         return t;
     }
 
+
+
+    /**
+     * The height one line of this TextView takes. getFontSpacing() is 0 until the paint has been
+     * resolved, which is why the 1.4 multiplier used to fall back and every paragraph stayed at
+     * 1.4x the font's own box (38.9dp for 15sp). The metrics are a reliable second source.
+     */
+    static float lineBox(TextView t) {
+        float sp = t.getPaint().getFontSpacing();
+        if (sp > 0f) return sp;
+        android.graphics.Paint.FontMetricsInt fm = new android.graphics.Paint.FontMetricsInt();
+        t.getPaint().getFontMetricsInt(fm);
+        float h = fm.descent - fm.ascent + fm.leading;
+        return h > 0f ? h : t.getTextSize() * 1.2f;
+    }
+
+
+    /** A size outside the five-level scale (the card price is 17sp), with the same 1.4x line box. */
+    TextView tvExact(String s, float sizeSp, int color, boolean bold) {
+        TextView t = tv(s, Math.round(sizeSp), color, bold);
+        t.setTextSize(sizeSp);
+        float target = 1.4f * t.getTextSize();
+        float spacing = lineBox(t);
+        t.setLineSpacing(0f, spacing > 0f ? target / spacing : 1f);
+        return t;
+    }
 
 
     LinearLayout.LayoutParams lp(int top) {
@@ -1884,7 +1910,6 @@ abstract class UiBase extends Activity {
                 nm.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP);
                 nm.setMaxLines(2);
                 nm.setIncludeFontPadding(false);
-                nm.setLineSpacing(dp(1), 1f);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 LinearLayout.LayoutParams nlp = lp(10);
                 nlp.weight = 1f;

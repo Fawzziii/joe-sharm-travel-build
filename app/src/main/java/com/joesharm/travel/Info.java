@@ -27,7 +27,6 @@ final class Info {
             c.addView(h);
             if (parts.length > 1) {
                 TextView t = m.tv(parts[1], 13, MainActivity.MUTED, false);
-                t.setLineSpacing(0, 1.45f);
                 c.addView(t, m.lp(8));
             }
             if (m.rtl()) {

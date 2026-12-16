@@ -907,15 +907,22 @@ abstract class UiWidgets extends UiBase {
         TextView ty = tv(wideMeta, 13, MUTED, false);
         ty.setGravity(ga); ty.setMaxLines(1);
         ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        col.addView(ty, lp(4));
+        LinearLayout metaRow2 = new LinearLayout(this);
+        metaRow2.setGravity(Gravity.CENTER_VERTICAL);
+        metaRow2.addView(ty, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout badge2 = ratingBadge(t);
+        LinearLayout.LayoutParams b2lp = new LinearLayout.LayoutParams(-2, -2);
+        b2lp.leftMargin = dp(8);
+        metaRow2.addView(badge2, b2lp);
+        if (rtl()) mirrorRow(metaRow2);
+        ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        col.addView(metaRow2, lp(4));
         LinearLayout last = new LinearLayout(this);
         last.setGravity(Gravity.CENTER_VERTICAL);
         TextView price = tv(cardMoney(t.price), 20, NAVY, true);
         price.setGravity(ga);
         price.setSingleLine(true);
-        last.addView(price, new LinearLayout.LayoutParams(-2, -2));
-        last.addView(ratingBadge(t));
-        if (rtl()) mirrorRow(last);
+        last.addView(price, new LinearLayout.LayoutParams(-1, -2));
         col.addView(last, lp(6));
         summary.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (rtl()) mirrorRow(summary);
@@ -1759,14 +1766,14 @@ abstract class UiWidgets extends UiBase {
         c.setElevation(dp(2));
         // A2-04: 158x214 = a 110dp photo and a 104dp body. The height is fixed, so every card in a
         // row matches, and the body is measured to hold all four lines without clipping the price.
-        c.setMinimumHeight(dp(214));
+        c.setMinimumHeight(dp(230));
         int w = dp(widthDp);
         FrameLayout ph = photo(t.photos().get(0), 110, 20, true);
         scrim(ph, 64, false);
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(110)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(12), dp(5), dp(12), dp(5));
+        body.setPadding(dp(12), dp(12), dp(12), dp(12));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);
@@ -1775,25 +1782,32 @@ abstract class UiWidgets extends UiBase {
         nm.setMaxLines(2);
         nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(40)));
-        TextView meta = tv(T(t.durKey) + "  \u00b7  " + seatsLeftLine(t), 13, MUTED, false);
+        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(42)));
+        // 134dp of card cannot hold "Full day - 20 seats left", so the narrow card says "20 left".
+        String narrowMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t).replace(" " + T("seats_left"), " " + T("left_word"));
+        TextView meta = tv(narrowMeta, 13, MUTED, false);
         meta.setMaxLines(1); meta.setGravity(ga);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, -2);
-        ml.topMargin = dp(8);
+        ml.topMargin = dp(6);
         body.addView(meta, ml);
-        LinearLayout last = new LinearLayout(this);
-        last.setGravity(Gravity.CENTER_VERTICAL);
-        TextView price = tv(cardMoney(t.price), 20, NAVY, true);
+        // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
+        LinearLayout priceRow = new LinearLayout(this);
+        priceRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView price = tvExact(cardMoney(t.price), 17f, NAVY, true);
         price.setGravity(ga);
         price.setSingleLine(true);
-        last.addView(price, new LinearLayout.LayoutParams(0, -2, 1f));
-        last.addView(ratingBadge(t));
-        if (rtl()) mirrorRow(last);
-        LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, -2);
+        priceRow.addView(price, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout badge = ratingBadge(t);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
+        blp.leftMargin = dp(8);
+        priceRow.addView(badge, blp);
+        if (rtl()) mirrorRow(priceRow);
+        LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
         lpz.topMargin = dp(6);
-        body.addView(last, lpz);
-        c.addView(body, new LinearLayout.LayoutParams(w, dp(104)));
+        body.addView(priceRow, lpz);
+        // 12 padding + 42 title + 6 + 18 meta + 6 + 24 price + 12 padding = 120, plus a 110dp photo.
+        c.addView(body, new LinearLayout.LayoutParams(w, dp(120)));
         tap(c, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return c;
     }
@@ -1825,7 +1839,7 @@ abstract class UiWidgets extends UiBase {
         if (rtl()) java.util.Collections.reverse(l);
         // A3-01: the carousel card is 146dp, not the 158dp of the 2xN grid. 146 + 12 + 146 + 24 = 328,
         // so two cards fit and 24dp of the third shows, which is what tells a tourist the row scrolls.
-        final int cardW = 146;
+        final int cardW = rowCardW();
         final android.widget.HorizontalScrollView hs = new SnapRow(this, dp(cardW + 12));
         LinearLayout row = new LinearLayout(this);
         for (int k = 0; k < l.size(); k++) {

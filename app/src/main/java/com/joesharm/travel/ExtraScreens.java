@@ -53,7 +53,6 @@ abstract class ExtraScreens extends TouristScreens {
             if (v.isEmpty()) continue;
             TextView row = tv((colour == CORAL ? "\u2022 " : "\u2713 ") + v, 13, INK, false);
             row.setGravity(g);
-            row.setLineSpacing(0, 1.1f);
             c.addView(row, lp(6));
         }
         return c;
@@ -125,8 +124,9 @@ abstract class ExtraScreens extends TouristScreens {
             TextView shareMark = tv("\u2197", 20, NAVY, false);
             shareMark.setGravity(Gravity.CENTER);
             shareBox.addView(shareMark, new FrameLayout.LayoutParams(dp(44), dp(44)));
+            // A9-04: both actions share the trailing corner, 8dp apart; the leading corner is the back arrow.
             FrameLayout.LayoutParams shp = new FrameLayout.LayoutParams(dp(44), dp(44),
-                    Gravity.TOP | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
+                    Gravity.TOP | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
             shp.topMargin = dp(12); shp.leftMargin = dp(64); shp.rightMargin = dp(64);
             hero.addView(shareBox, shp);
             tap(shareBox, new Runnable() { public void run() {
@@ -163,7 +163,7 @@ abstract class ExtraScreens extends TouristScreens {
             sum.addView(srem, srlp);
         }
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
-            TextView sfree = tv(T("free_cancel_12"), 12, TEAL, true);
+            TextView sfree = tv(T("free_cancel_12"), 13, 0xFF4A5560, false);
             sfree.setGravity(ga);
             sum.addView(sfree, lp(4));
         }
@@ -196,7 +196,6 @@ abstract class ExtraScreens extends TouristScreens {
         body.setGravity(ga);
         // 1.45 read as a blank line between the lines of a paragraph on this block; 1.15 keeps
         // the text tight and still leaves the Arabic tails their room.
-        body.setLineSpacing(0, 1.15f);
         body.setMaxLines(6);
         body.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(body, lp(6));
@@ -277,7 +276,6 @@ abstract class ExtraScreens extends TouristScreens {
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
             boolean freeCancel = ("," + t.am + ",").contains(",cancel,");
             TextView pol = tv(T(freeCancel ? "cancel_policy" : "cancel_no_free"), 12, MUTED, false);
-            pol.setLineSpacing(0, 1.45f);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
             // A9-01: the pinned bar at the bottom is the only Book press on this page.
@@ -622,15 +620,6 @@ abstract class ExtraScreens extends TouristScreens {
         kc.addView(pickHelp, lp(6));
         b.addView(kc, lp(14));
 
-        if (isGuest()) {
-            // Said before the tap, not after it: the choices stay and the form comes back.
-            TextView need = tv(L4("You'll sign in at the end to confirm. Nothing is charged now.",
-                    "\u0412\u043e\u0439\u0442\u0438 \u043d\u0443\u0436\u043d\u043e \u0432 \u043a\u043e\u043d\u0446\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c. \u0421\u0435\u0439\u0447\u0430\u0441 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0441\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442\u0441\u044f.",
-                    "Accedi alla fine per confermare. Ora non paghi nulla.",
-                    "\u0647\u062a\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0641\u064a \u0627\u0644\u0622\u062e\u0631 \u0639\u0634\u0627\u0646 \u062a\u0623\u0643\u062f. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062f\u0641\u0639 \u062f\u0644\u0648\u0642\u062a\u064a."), 13, 0xFF4A5560, false);
-            need.setGravity(ga);
-            b.addView(need, lp(14));
-        }
         // A12-01: the confirm press lives in the pinned bar, not at the end of a long form.
         final Button okb = btn(T("confirm"), CORAL);
         tap(okb, new Runnable() { public void run() { confirmBooking(t, okb); } });
@@ -796,16 +785,24 @@ abstract class ExtraScreens extends TouristScreens {
         if (ts == null || ts.isEmpty()) {
             bkTimesBox.addView(tv(L4("Whole day", "\u0412\u0435\u0441\u044c \u0434\u0435\u043d\u044c", "Tutto il giorno", "\u0627\u0644\u064a\u0648\u0645 \u0643\u0644\u0647"), 12, MUTED, false));
         } else {
-            for (final String tm : ts) {
-                boolean sel = tm.equals(bkTime);
-                TextView c = tv(Dates.time(tm, LN[li]), 13, NAVY, true);
-                c.setBackground(round(sel ? CORAL : 0xFFEFE8D8, 16));
-                c.setPadding(dp(14), dp(8), dp(14), dp(8));
-                c.setGravity(Gravity.CENTER);
-                c.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { bkTime = tm; bkSeats = 1; paintBooking(); }
-                });
-                bkTimesBox.addView(c);
+            if (ts.size() == 1) {
+                // A13-02: one departure is a fact, not a choice - read it as a line.
+                TextView one = tv(L4("Departure", "\u041e\u0442\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435", "Partenza", "\u0627\u0644\u0645\u063a\u0627\u062f\u0631\u0629")
+                        + "  \u00b7  " + Dates.time(ts.get(0), LN[li]), 15, NAVY, true);
+                one.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+                bkTimesBox.addView(one);
+            } else {
+                for (final String tm : ts) {
+                    boolean sel = tm.equals(bkTime);
+                    TextView c = tv(Dates.time(tm, LN[li]), 13, NAVY, true);
+                    c.setBackground(round(sel ? CORAL : 0xFFEFE8D8, 16));
+                    c.setPadding(dp(14), dp(8), dp(14), dp(8));
+                    c.setGravity(Gravity.CENTER);
+                    c.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { bkTime = tm; bkSeats = 1; paintBooking(); }
+                    });
+                    bkTimesBox.addView(c);
+                }
             }
         }
         Store.Departure d = store.departure(t.id, bkSlot());

@@ -153,7 +153,6 @@ class Extras {
             }
             if (rows[i].length > 2 && !rows[i][2].isEmpty()) {
                 TextView dd = m.tv(rows[i][2], 13, MainActivity.MUTED, false);
-                dd.setLineSpacing(0, 0.95f);
                 col.addView(dd, m.lp(3));
             }
             row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -284,14 +283,12 @@ class Extras {
             LinearLayout head = new LinearLayout(m);
             head.setGravity(Gravity.CENTER_VERTICAL);
             TextView q = m.tv(TripContent.faqQ(i, m.li), 15, MainActivity.INK, true);
-            q.setLineSpacing(0, 0.9f);
             head.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             final TextView sign = m.tv("+", 20, GOLD_TEXT, true);
             head.addView(sign, new LinearLayout.LayoutParams(m.dp(24), ViewGroup.LayoutParams.WRAP_CONTENT));
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
             final TextView a = m.tv(TripContent.faqA(i, m.li), 15, MainActivity.MUTED, false);
-            a.setLineSpacing(0, 1.0f);
             a.setVisibility(View.GONE);
             c.addView(a, m.lp(10));
             final LinearLayout cardRef = c;
@@ -337,7 +334,6 @@ class Extras {
 
     static void articles(MainActivity m, LinearLayout b) {
         TextView intro = m.tv(m.T("articles_intro"), 15, MainActivity.MUTED, false);
-        intro.setLineSpacing(0, 1.0f);
         intro.setGravity(m.rtl() ? Gravity.RIGHT : Gravity.LEFT);
         b.addView(intro, m.lp(10));
         for (String id : TripContent.ARTICLE_IDS) {
@@ -345,7 +341,6 @@ class Extras {
             LinearLayout c = cardBox(m, 14);
             c.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD_TEXT, true));
             TextView t = m.tv(TripContent.articleTitle(id, m.li), 20, MainActivity.INK, true);
-            t.setLineSpacing(0, 0.9f);
             c.addView(t, m.lp(6));
             c.addView(m.tv(m.T("read_more"), 13, MainActivity.CORAL, true), m.lp(8));
             m.tap(c, new Runnable() { public void run() { m.openArticle(fid); } });
@@ -356,14 +351,12 @@ class Extras {
     static void article(MainActivity m, LinearLayout b, String id) {
         b.addView(m.tv(TripContent.articleKicker(id, m.li), 12, GOLD_TEXT, true), m.lp(4));
         TextView t = m.tv(TripContent.articleTitle(id, m.li), 24, MainActivity.INK, true);
-        t.setLineSpacing(0, 0.9f);
         b.addView(t, m.lp(10));
         String body = TripContent.articleBody(id, m.li);
         String[] paras = body.split("\n\n");
         for (int i = 0; i < paras.length; i++) {
             if (paras[i].trim().isEmpty()) continue;
             TextView p = m.tv(paras[i].trim(), 15, MainActivity.INK, false);
-            p.setLineSpacing(0, 1.05f);
             b.addView(p, m.lp(12));
         }
     }
