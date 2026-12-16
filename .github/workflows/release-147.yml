@@ -1,0 +1,87 @@
+name: release 1.45 (one-time)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/release-147.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply the 1.45 patch, compile and commit
+        run: |
+          set -eu
+          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m '1.45: a booking survives sign-in and sign-up, the bar total is written when the bar is built, the trip card is 158dp again, Arabic prices read as words, and the ticket QR is cut on whole parts; version 1.45 (47)'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.45.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='47' versionName='1.45'" /tmp/badging.txt
+          sha256sum "$apk" | tee out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - name: Publish the v1.45 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.45.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.45 (47)
+
+          What changed in 1.45:
+          - A booking is never lost at sign-in again. Sign in, sign up and Google all land back on the booking form with the date, the seats and the pickup point kept, then the booking carries on by itself - the tourist already pressed Confirm, the gate only asked who they are. If the trip list has not arrived yet the app waits for it instead of dropping to Home.
+          - The total is written when the booking bar is built, so it is there the moment the form opens - in English and in Arabic, and on the re-booking form too. It is 24sp bold.
+          - The trip card is 158dp wide again: the width helper returned pixels and every caller converted it to dp a second time, which made one card fill the screen. Two cards and a 67dp peek on a 411dp phone.
+          - Arabic prices read as words: 55 دولار, number first, no thousands separator.
+          - The ticket QR carries whole parts only - code, trip, departure, seats - and drops the last part entirely instead of cutting a name or a date in half.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.45 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.45" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.45/JoeSharm-Travel-1.45.apk"
