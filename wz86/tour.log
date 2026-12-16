@@ -1,0 +1,137 @@
+Performing Streamed Install
+Success
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+##### STAGE 0: version check #####
+    versionCode=53 minSdk=24 targetSdk=36
+    versionName=1.51
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.51
+ VERSIONCODE OK 53
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ == CI-0-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml CI-0-home
+shot CI-0-home
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### A: scan YAS2CR -> Ready to board #####
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == CI-1-ready
+ ON SCREEN: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+saved xml CI-1-ready
+shot CI-1-ready
+ TXT: ← | × | ✓ | Ready to board | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Check in | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### B: Check in #####
+tap 'Check in' at [540 1741]
+ == CI-2-checked
+ ON SCREEN: ← | × | ✓ | Checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Scan next | Home | Manage | Bookings | Profile
+saved xml CI-2-checked
+shot CI-2-checked
+ TXT: ← | × | ✓ | Checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Scan next | Home | Manage | Bookings | Profile
+ FIELDS: 0
+##### C: Manifest after check-in #####
+ MISS text 'Manifest'
+##### D: Scan log after check-in #####
+ MISS text 'Scan log'
+##### E: same code again -> Already checked in #####
+MISS text among: Scan ticket امسح التذكرة
+tap 'Scan next' at [540 1741]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == CI-5-already
+ ON SCREEN: ← | × | ! | Already checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Checked in  16 Dec · 2:12 PM  ·  Joe Sharm Admin | Close | Home | Manage | Bookings | Profile
+saved xml CI-5-already
+shot CI-5-already
+ TXT: ← | × | ! | Already checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Checked in  16 Dec · 2:12 PM  ·  Joe Sharm Admin | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+tap 'Close' at [540 1849]
+##### F: booking detail actions + Move to another date #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ card at [540 827]
+ == CI-6-detail
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+saved xml CI-6-detail
+shot CI-6-detail
+ TXT: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Cancel | Find booking
+ FIELDS: 1
+ == CI-7-actions
+ ON SCREEN: All bookings | YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+saved xml CI-7-actions
+shot CI-7-actions
+ TXT: All bookings | YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ FIELDS: 1
+MISS text among: Move to another date
+MISS text among: Close إغلاق
+##### G: Reset check-in #####
+ MISS field hint 'search name or code'
+MISS text among: Reset check-in
+ MISS field hint 'reason'
+ == CI-10-reason
+ ON SCREEN: YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+saved xml CI-10-reason
+shot CI-10-reason
+ TXT: YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ FIELDS: 1
+MISS text among: Reset check-in
+MISS text among: Confirm تأكيد
+ == CI-11-reset-done
+ ON SCREEN: YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+saved xml CI-11-reset-done
+shot CI-11-reset-done
+ TXT: YAS2CR | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ FIELDS: 1
+##### H: rescan YAS2CR -> Ready to board again #####
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == CI-12-ready-again
+ ON SCREEN: ← | × | ! | Already checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Checked in  16 Dec · 2:12 PM  ·  Joe Sharm Admin | Close | Home | Manage | Bookings | Profile
+saved xml CI-12-ready-again
+shot CI-12-ready-again
+ TXT: ← | × | ! | Already checked in | YAS2CR | Tiran Island boat trip | Test DesignReview  ·  1 person | Thu, 17 Dec · 8:30 AM | Pickup point: Sunrise Hotel, Naama Bay | Cash on the day  ·  55 USD | Checked in  16 Dec · 2:12 PM  ·  Joe Sharm Admin | Close | Home | Manage | Bookings | Profile
+ FIELDS: 0
+tap 'Close' at [540 1849]
+##### I: Roles #####
+ MISS text 'Roles'
+no crash
+--- check-in verdict done ---
+total 9104
+-rw-r--r-- 1 runner runner  187959 Dec 16 14:11 CI-0-home.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 14:11 CI-0-home.xml
+-rw-r--r-- 1 runner runner  125414 Dec 16 14:12 CI-1-ready.png
+-rw-r--r-- 1 runner runner   13265 Dec 16 14:12 CI-1-ready.xml
+-rw-r--r-- 1 runner runner  167109 Dec 16 14:15 CI-10-reason.png
+-rw-r--r-- 1 runner runner   19394 Dec 16 14:15 CI-10-reason.xml
+-rw-r--r-- 1 runner runner  167285 Dec 16 14:16 CI-11-reset-done.png
+-rw-r--r-- 1 runner runner   19394 Dec 16 14:16 CI-11-reset-done.xml
+-rw-r--r-- 1 runner runner  132352 Dec 16 14:17 CI-12-ready-again.png
+-rw-r--r-- 1 runner runner   13312 Dec 16 14:17 CI-12-ready-again.xml
+-rw-r--r-- 1 runner runner  121472 Dec 16 14:12 CI-2-checked.png
+-rw-r--r-- 1 runner runner   12931 Dec 16 14:12 CI-2-checked.xml
+-rw-r--r-- 1 runner runner  132345 Dec 16 14:14 CI-5-already.png
+-rw-r--r-- 1 runner runner   13312 Dec 16 14:14 CI-5-already.xml
+-rw-r--r-- 1 runner runner  166234 Dec 16 14:15 CI-6-detail.png
+-rw-r--r-- 1 runner runner    4255 Dec 16 14:15 CI-6-detail.xml
+-rw-r--r-- 1 runner runner  175568 Dec 16 14:15 CI-7-actions.png
+-rw-r--r-- 1 runner runner   19741 Dec 16 14:15 CI-7-actions.xml
+-rw-r--r-- 1 runner runner 7773131 Dec 16 14:17 lc.txt
