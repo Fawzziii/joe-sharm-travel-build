@@ -1,0 +1,99 @@
+Performing Streamed Install
+Success
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+##### STAGE 0: version check #####
+    versionCode=55 minSdk=24 targetSdk=36
+    versionName=1.53
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.53
+ VERSIONCODE OK 55
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### open NSTNM3 #####
+ tap field 'search name or code' at [540 424]
+ typed 'search name or code' OK
+ tap text 'Tiran Island boat trip' at [450 1007]
+ == X1-top
+ ON SCREEN: Tiran Island boat trip | NSTNM3 | Booked | Paid | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Booking total | 55 USD | Paid so far
+saved xml X1-top
+shot X1-top
+ TXT: Tiran Island boat trip | NSTNM3 | Booked | Paid | Trip | Date and time | Thu, 17 Dec · 8:30 AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Booking total | 55 USD | Paid so far
+ swipe 1
+ == X2-s1
+ ON SCREEN: Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD
+saved xml X2-s1
+shot X2-s1
+ CLICKABLE: WhatsApp the customer@[540,1105]
+ swipe 2
+ == X3-s2
+ ON SCREEN: Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point | Cancel booking | Close
+saved xml X3-s2
+shot X3-s2
+ CLICKABLE: WhatsApp the customer@[540,512] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ swipe 3
+ == X4-s3
+ ON SCREEN: Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point | Cancel booking | Close
+saved xml X4-s3
+shot X4-s3
+ TXT: Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | WhatsApp the customer | Payment | Payment status | Paid | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | 16 Dec · 3:30 PM  ·  Joe Sharm Admin | + 55 USD | Move to another date | Edit pickup point | Cancel booking | Close
+ CLICKABLE: WhatsApp the customer@[540,512] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+##### cancel #####
+ cancel at [540 2099]
+ == X5-sheet
+ ON SCREEN: Cancel this booking? | TEST - Design Review  ·  NSTNM3 | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  1 person | 55 USD paid — refund owed | Keep booking | Yes, cancel
+saved xml X5-sheet
+shot X5-sheet
+ TXT: Cancel this booking? | TEST - Design Review  ·  NSTNM3 | Tiran Island boat trip | Thu, 17 Dec · 8:30 AM  ·  1 person | 55 USD paid — refund owed | Keep booking | Yes, cancel
+tap 'Yes, cancel' at [539 1591]
+ == X7-after
+ ON SCREEN: Why is this booking cancelled? | TEST - Design Review  ·  NSTNM3 | Customer asked | › | Bad weather | Boat or engine problem | Illness | Other | Cancel
+saved xml X7-after
+shot X7-after
+ TXT: Why is this booking cancelled? | TEST - Design Review  ·  NSTNM3 | Customer asked | › | Bad weather | Boat or engine problem | Illness | Other | Cancel
+##### restart + scan #####
+ == X8-relaunch
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+saved xml X8-relaunch
+shot X8-relaunch
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 1 bookings today are still unpaid | › | 1 departures tomorrow still have seats | Today  ·  Wed 16 Dec | Super Safari | 14:30  ·  1 person | 66 USD | Money | Still to collect | 341 USD | Bookings still to collect | 6 bookings | Manage prices | Scan ticket | Confirm cash received | Admin tools | Add booking | Manifest | Home | Manage | Bookings | Profile
+tap 'Scan ticket' at [283 1797]
+ tap field 'ticket code' at [540 1879]
+ typed 'ticket code' OK
+ tapx 'find booking' at [722 2215]
+ == X9-scan
+ ON SCREEN: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+saved xml X9-scan
+shot X9-scan
+ TXT: × | Ready to board | NSTNM3 | Tiran Island boat trip | TEST - Design Review  ·  1 person | Thu, 17 Dec · 8:30 AM | Paid | Check in | Close | Home | Manage | Bookings | Profile
+no crash
+--- deep cancel done ---
+total 8640
+-rw-r--r-- 1 runner runner  144415 Dec 16 16:25 X1-top.png
+-rw-r--r-- 1 runner runner   17231 Dec 16 16:25 X1-top.xml
+-rw-r--r-- 1 runner runner  145878 Dec 16 16:25 X2-s1.png
+-rw-r--r-- 1 runner runner   17564 Dec 16 16:25 X2-s1.xml
+-rw-r--r-- 1 runner runner  143909 Dec 16 16:25 X3-s2.png
+-rw-r--r-- 1 runner runner   14574 Dec 16 16:25 X3-s2.xml
+-rw-r--r-- 1 runner runner  143909 Dec 16 16:25 X4-s3.png
+-rw-r--r-- 1 runner runner   14574 Dec 16 16:25 X4-s3.xml
+-rw-r--r-- 1 runner runner  174518 Dec 16 16:26 X5-sheet.png
+-rw-r--r-- 1 runner runner    4584 Dec 16 16:26 X5-sheet.xml
+-rw-r--r-- 1 runner runner  147093 Dec 16 16:26 X7-after.png
+-rw-r--r-- 1 runner runner    7899 Dec 16 16:26 X7-after.xml
+-rw-r--r-- 1 runner runner  188893 Dec 16 16:26 X8-relaunch.png
+-rw-r--r-- 1 runner runner   24377 Dec 16 16:26 X8-relaunch.xml
+-rw-r--r-- 1 runner runner  103290 Dec 16 16:27 X9-scan.png
+-rw-r--r-- 1 runner runner   12214 Dec 16 16:27 X9-scan.xml
+-rw-r--r-- 1 runner runner 7504471 Dec 16 16:27 lc.txt
