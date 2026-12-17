@@ -1,0 +1,3 @@
+release v1.76
+/tmp/apk/v164.apk 6835712
+ba6dc951e098f38430bfbb920d4264679d20d98d48a247092e5675930fdaf05b  /tmp/apk/v164.apk
