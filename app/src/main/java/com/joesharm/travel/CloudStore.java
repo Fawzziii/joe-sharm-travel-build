@@ -147,7 +147,11 @@ final class CloudStore {
         if (d.isEmpty()) return "";
         if (plus.isEmpty()) {
             if (d.startsWith("00")) d = d.substring(2);
+            // An Egyptian number typed the local way: 01xxxxxxxxx, or the same ten digits with the
+            // leading zero dropped. A bare ten-digit number starting with 1 is never a full
+            // international number, so reading it as Egyptian cannot swallow a foreign one.
             else if (d.startsWith("0") && d.length() == 11) d = "20" + d.substring(1);
+            else if (d.length() == 10 && d.startsWith("1")) d = "20" + d;
         }
         if (d.length() < 8 || d.length() > 15) return "";
         return "+" + d;

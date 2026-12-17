@@ -124,7 +124,12 @@ public class Store {
         // deliberately not machine translated; they need their own field-by-field shape first.
         /** Pickup points, one per line as "place|time". Empty means the single meeting note is used. */
         public String pickups = "";
+        /** Where the trip actually is, when the data says so. NaN means unknown, and unknown is
+         *  shown as nothing: a made-up distance is worse than no distance. */
+        public double lat = Double.NaN, lon = Double.NaN;
         public List<String> customPhotos = new ArrayList<String>();
+
+        public boolean hasGeo() { return !Double.isNaN(lat) && !Double.isNaN(lon); }
 
         public String title(int li) { return pick(tEn, tRu, tIt, tAr, li); }        public String desc(int li) { return pick(dEn, dRu, dIt, dAr, li); }
         public String inc(int li) { return pick(incEn, incRu, incIt, incAr, li); }
@@ -200,6 +205,8 @@ public class Store {
         static Trip from(JSONObject o) {
             Trip t = new Trip();
             t.id = o.optString("id");
+            t.lat = o.has("lat") ? o.optDouble("lat", Double.NaN) : Double.NaN;
+            t.lon = o.has("lon") ? o.optDouble("lon", Double.NaN) : Double.NaN;
             t.tEn = o.optString("tEn"); t.tRu = o.optString("tRu"); t.tIt = o.optString("tIt"); t.tAr = o.optString("tAr");
             t.dEn = o.optString("dEn"); t.dRu = o.optString("dRu"); t.dIt = o.optString("dIt"); t.dAr = o.optString("dAr");
             t.mEn = o.optString("mEn"); t.mRu = o.optString("mRu"); t.mIt = o.optString("mIt"); t.mAr = o.optString("mAr");

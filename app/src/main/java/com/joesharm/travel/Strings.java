@@ -11,6 +11,16 @@ public class Strings {
   public static synchronized void init() {
     if (filled) return;
     filled = true;
+        P("phone_hint", "+20 100 123 4567", "+7 916 123 45 67", "+39 333 123 4567", "+20 100 123 4567");
+        P("near_denied", "Location was not allowed, so no distance is shown.", "\u0413\u0435\u043e\u043b\u043e\u043a\u0430\u0446\u0438\u044f \u043d\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0430, \u0440\u0430\u0441\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u043d\u0435 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442\u0441\u044f.", "Posizione non consentita: nessuna distanza mostrata.", "\u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0634 \u0645\u0633\u0645\u0648\u062d\u060c \u0641\u0645\u0641\u064a\u0634 \u0645\u0633\u0627\u0641\u0629 \u0628\u062a\u062a\u0639\u0631\u0636.");
+        P("near_none", "We could not read your location just now.", "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0430\u0448\u0443 \u0433\u0435\u043e\u043f\u043e\u0437\u0438\u0446\u0438\u044e.", "Non riesco a leggere la tua posizione.", "\u0645\u0639\u0631\u0641\u0646\u0627\u0634 \u0646\u0642\u0631\u0627 \u0645\u0648\u0642\u0639\u0643 \u062f\u0644\u0648\u0642\u062a\u064a.");
+        P("fill_name", "Enter the trip title", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u0435", "Inserisci il titolo", "\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0627\u0644\u0631\u062d\u0644\u0629");
+        P("fill_price", "Enter the price", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0446\u0435\u043d\u0443", "Inserisci il prezzo", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0633\u0639\u0631");
+        P("price_bad", "The price must be a whole number above zero.", "\u0426\u0435\u043d\u0430 \u0434\u043e\u043b\u0436\u043d\u0430 \u0431\u044b\u0442\u044c \u0446\u0435\u043b\u044b\u043c \u0447\u0438\u0441\u043b\u043e\u043c \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0443\u043b\u044f.", "Il prezzo deve essere un numero intero maggiore di zero.", "\u0627\u0644\u0633\u0639\u0631 \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646 \u0631\u0642\u0645 \u0635\u062d\u064a\u062d \u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631.");
+        P("child_price_bad", "The child price must be a whole number, or empty.", "\u0414\u0435\u0442\u0441\u043a\u0430\u044f \u0446\u0435\u043d\u0430 - \u0446\u0435\u043b\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u0438\u043b\u0438 \u043f\u0443\u0441\u0442\u043e.", "Prezzo bambino: intero o vuoto.", "\u0633\u0639\u0631 \u0627\u0644\u0637\u0641\u0644 \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646 \u0631\u0642\u0645 \u0635\u062d\u064a\u062d \u0623\u0648 \u0641\u0627\u0636\u064a.");
+        P("season_pct_bad", "The season increase must be between 0 and 60.", "\u0421\u0435\u0437\u043e\u043d\u043d\u0430\u044f \u043d\u0430\u0434\u0431\u0430\u0432\u043a\u0430 \u043e\u0442 0 \u0434\u043e 60.", "Aumento stagionale tra 0 e 60.", "\u0632\u064a\u0627\u062f\u0629 \u0627\u0644\u0645\u0648\u0633\u0645 \u0645\u0646 \u0660 \u0644\u062d\u062f \u0666\u0660.");
+        P("seats_bad", "Seats must be a whole number, one or more.", "\u041c\u0435\u0441\u0442\u0430: \u0446\u0435\u043b\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u043e\u0442 \u043e\u0434\u043d\u043e\u0433\u043e.", "I posti devono essere un numero intero, almeno uno.", "\u0639\u062f\u062f \u0627\u0644\u0645\u0642\u0627\u0639\u062f \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646 \u0631\u0642\u0645 \u0635\u062d\u064a\u062d \u0648\u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631.");
+        P("hours_bad", "Hours must be a whole number, one or more.", "\u0427\u0430\u0441\u044b: \u0446\u0435\u043b\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u043e\u0442 \u043e\u0434\u043d\u043e\u0433\u043e.", "Le ore devono essere un numero intero, almeno una.", "\u0639\u062f\u062f \u0627\u0644\u0633\u0627\u0639\u0627\u062a \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646 \u0631\u0642\u0645 \u0635\u062d\u064a\u062d \u0648\u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631.");
         P("take_photo", "Take a photo", "\u0421\u0434\u0435\u043b\u0430\u0442\u044c \u0444\u043e\u0442\u043e", "Scatta una foto", "\u0627\u062e\u062f \u0635\u0648\u0631\u0629");
         P("choose_photo", "Choose a photo", "\u0412\u044b\u0431\u0440\u0430\u0442\u044c \u0444\u043e\u0442\u043e", "Scegli una foto", "\u0627\u062e\u062a\u0627\u0631 \u0635\u0648\u0631\u0629");
         P("no_camera", "This device has no camera app.", "\u041d\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0435 \u043d\u0435\u0442 \u043a\u0430\u043c\u0435\u0440\u044b.", "Nessuna app fotocamera.", "\u0627\u0644\u062c\u0647\u0627\u0632 \u0645\u0641\u064a\u0647\u0648\u0634 \u0643\u0627\u0645\u064a\u0631\u0627.");
@@ -76,11 +86,9 @@ public class Strings {
   P("sort_by", "Sort by", "Сортировка", "Ordina per", "الترتيب");
   P("price_range", "Price", "Цена", "Prezzo", "السعر");
   P("trip_type", "Trip type", "Тип поездки", "Tipo di gita", "نوع الرحلة");
-  P("duration", "Duration", "Длительность", "Durata", "المدة");
   P("depart_time", "Departure time", "Время выезда", "Ora di partenza", "وقت المغادرة");
   P("seats_available", "Has seats available", "Есть свободные места", "Posti disponibili", "فيه مقاعد متاحة");
   P("full_day", "Full day", "Полный день", "Giornata intera", "يوم كامل");
-  P("half_day", "Half day", "Полдня", "Mezza giornata", "نص يوم");
   P("sunset", "Sunset", "Закат", "Tramonto", "الغروب");
   P("multi_day", "More than a day", "Больше дня", "Più di un giorno", "أكتر من يوم");
   P("morning", "Morning", "Утро", "Mattina", "صباح");
@@ -94,9 +102,7 @@ public class Strings {
   P("chat_with_us", "Chat with us", "Написать нам", "Scrivici", "كلّمنا");
   P("help", "Help", "Помощь", "Aiuto", "مساعدة");
   P("replay_tour", "Replay app tour", "Повторить тур", "Rivedi il tour", "شوف الجولة التعريفية تاني");
-  P("sign_out", "Sign out", "Выйти", "Esci", "تسجيل الخروج");
   P("delete_my_account", "Delete my account", "Удалить аккаунт", "Elimina il mio account", "احذف حسابي");
-  P("delete_account_note", "Clears your profile. Bookings stay on record.", "Профиль удалится, брони останутся.", "Cancella il profilo. Le prenotazioni restano.", "هيمسح بروفايلك. الحجوزات هتفضل مسجلة.");
   P("delete_account_long", "This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone.", "Профиль, избранное и сохранённые данные удалятся, и вы выйдете из аккаунта. Уже сделанные брони останутся у гида и в офисе. Отменить это нельзя.", "Cancella profilo, preferiti e dati salvati e ti disconnette. Le prenotazioni già fatte restano per la guida e l'ufficio. Non si può annullare.", "ده هيمسح بروفايلك ومفضلتك وبياناتك المحفوظة، وهيسجّل خروجك. الحجوزات اللي عملتها قبل كده هتفضل مسجلة عند المرشد والمكتب. مفيش رجوع بعد كده.");
   P("keep_my_account", "Keep my account", "Оставить аккаунт", "Mantieni l'account", "سيب حسابي");
   P("tourist_badge", "Tourist", "Турист", "Turista", "سائح");
@@ -113,7 +119,6 @@ public class Strings {
   P("sort_1", "Price: low to high", "Цена: по возрастанию", "Prezzo: crescente", "السعر: الأقل أولاً");
   P("sort_2", "Price: high to low", "Цена: по убыванию", "Prezzo: decrescente", "السعر: الأعلى أولاً");
   P("sort_3", "Top rated first", "Сначала лучшие", "Prima le più votate", "الأعلى تقييماً أولاً");
-  P("no_match", "No trips match your search", "Ничего не найдено", "Nessuna gita trovata", "مفيش رحلة مطابقة للبحث");
   P("guest_name", "traveler", "путешественник", "viaggiatore", "يا مسافر");
   P("register", "Sign up", "Регистрация", "Registrati", "تسجيل");
         P("no_account", "No account? Sign up", "Нет аккаунта? Зарегистрируйтесь", "Non hai un account? Registrati", "مفيش حساب؟ سجّل حساب جديد");
@@ -175,7 +180,6 @@ public class Strings {
         P("no_enough", "Not enough seats", "Недостаточно мест", "Posti insufficienti", "المقاعد مش كفاية");
         P("booked_toast", "Booked. Ticket code: ", "Забронировано. Код билета: ", "Prenotato. Codice biglietto: ", "تم الحجز. كود التذكرة: ");
         P("ticket_code", "Ticket code", "Код билета", "Codice biglietto", "كود التذكرة");
-        P("st_boarded", "Boarded", "\u041d\u0430 \u0431\u043e\u0440\u0442\u0443", "A bordo", "حضر");
         P("payment_method", "Payment method", "\u0421\u043f\u043e\u0441\u043e\u0431 \u043e\u043f\u043b\u0430\u0442\u044b", "Metodo di pagamento", "طريقة الدفع");
         P("st_booked", "Booked", "Забронировано", "Prenotato", "محجوز");
         P("close", "Close", "Закрыть", "Chiudi", "إغلاق");
@@ -328,7 +332,7 @@ public class Strings {
         P("f_seats", "Number of seats", "Количество мест", "Numero di posti", "عدد المقاعد");
         P("f_image", "Trip photo link (optional)", "Ссылка на фото (необязательно)", "Link foto della gita (facoltativo)", "رابط صورة الرحلة (اختياري)");
         P("save", "Save trip", "Сохранить", "Salva gita", "حفظ الرحلة");
-        P("saved", "Trip saved", "Поездка сохранена", "Gita salvata", "تم حفظ الرحلة");
+        P("trip_saved", "Trip saved", "Поездка сохранена", "Gita salvata", "تم حفظ الرحلة");
         P("fill_trip", "Enter title, price and seats", "Введите название, цену и места", "Inserisci titolo, prezzo e posti", "اكتب الاسم والسعر وعدد المقاعد");
         P("server_err", "Could not reach the server", "Нет связи с сервером", "Impossibile raggiungere il server", "تعذر الاتصال بالخادم");
         P("google_btn", "Continue with Google", "Войти через Google", "Continua con Google", "الدخول بحساب جوجل");
@@ -371,7 +375,6 @@ public class Strings {
         P("ticket", "Ticket", "Билет", "Biglietto", "التذكرة");
         P("scan_hint", "The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here.", "Турист показывает QR. Отсканируйте камерой или введите код здесь.", "Il turista mostra il QR sul telefono. Scansionalo con la fotocamera per leggere il codice, oppure scrivilo qui.", "الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا.");
         P("forgot", "Forgot password?", "Забыли пароль?", "Password dimenticata?", "نسيت كلمة السر؟");
-        P("reset_sent", "Password reset email sent", "Письмо для сброса пароля отправлено", "Email di reimpostazione inviata", "بعتنالك إيميل لإعادة تعيين كلمة السر");
         P("err_email", "Enter your email first", "Сначала введите почту", "Inserisci prima la tua email", "اكتب الإيميل الأول");
         P("seed_done", "3 trips added", "Добавлены 3 поездки", "3 gite aggiunte", "اتضافت 3 رحلات");
         P("role_change", "Change role", "Изменить роль", "Cambia ruolo", "تغيير الدور");
@@ -464,7 +467,6 @@ public class Strings {
         P("compare_pick", "Pick a second trip to compare", "Выберите вторую поездку для сравнения", "Scegli una seconda gita da confrontare", "اختار رحلة تانية للمقارنة");
         P("near_me", "Near me", "Рядом со мной", "Vicino a me", "قريب مني");
         P("near_km", "km from you", "км от вас", "km da te", "كم من مكانك");
-        P("guide", "Your guide", "Ваш гид", "La tua guida", "المرشد");
         P("support_chat", "Chat with us", "Написать нам", "Scrivici", "كلّمنا في الشات");
         P("reminder_title", "Your trip is tomorrow", "Ваша поездка завтра", "La tua gita è domani", "رحلتك بكرة");
         P("change_people_note", "Changing the head count cancels this booking and books the same trip again for the new number of people. Any cash you already paid is handled by the guide on the day.", "Смена числа гостей отменяет эту бронь и бронирует ту же поездку на новое число.", "Cambiando il numero di persone questa prenotazione viene annullata e rifatta per il nuovo numero.", "تغيير العدد بيلغي الحجز الحالي ويحجز نفس الرحلة بالعدد الجديد. أي كاش اتدفع بيتظبط مع المرشد يوم الرحلة.");
@@ -504,7 +506,6 @@ public class Strings {
         P("am_kids", "Kids friendly", "Для детей", "Adatto ai bambini", "مناسب للأطفال");
         P("am_private", "Private group", "Частная группа", "Gruppo privato", "مجموعة خاصة");
         P("reviews", "Reviews", "Отзывы", "Recensioni", "التقييمات");
-        P("new_trip", "New", "Новый", "Nuovo", "جديد");
         P("no_reviews", "No reviews yet", "Отзывов пока нет", "Ancora nessuna recensione", "مفيش تقييمات لسه");
         P("write_review", "Write a review", "Написать отзыв", "Scrivi una recensione", "اكتب تقييم");
         P("review_hint", "Your comment", "Ваш комментарий", "Il tuo commento", "تعليقك");
@@ -814,7 +815,7 @@ public class Strings {
         P("no_departures_now", "No departures available right now", "\u0421\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0445 \u0434\u0430\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u043d\u0435\u0442", "Nessuna data disponibile al momento", "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0648\u0627\u0639\u064a\u062f \u0645\u063a\u0627\u062f\u0631\u0629 \u0645\u062a\u0627\u062d\u0629 \u062d\u0627\u0644\u064a\u064b\u0627");
         P("check_back_later", "Please check back later.", "\u0417\u0430\u0433\u043b\u044f\u043d\u0438\u0442\u0435 \u043f\u043e\u0437\u0436\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430.", "Riprova pi\u00f9 tardi.", "\u064a\u064f\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649 \u0644\u0627\u062d\u0642\u064b\u0627.");
         P("no_departures_btn", "No departures", "\u041d\u0435\u0442 \u0432\u044b\u0435\u0437\u0434\u043e\u0432", "Nessuna data", "\u0644\u0627 \u0645\u0648\u0627\u0639\u064a\u062f");
-        P("free_cancel_12", "Free cancellation up to 24 hours before the trip", "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430 \u0437\u0430 24 \u0447\u0430\u0441\u043e\u0432 \u0434\u043e \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Cancellazione gratuita fino a 24 ore prima del viaggio", "\u0625\u0644\u063a\u0627\u0621 \u0645\u062c\u0627\u0646\u064a \u062d\u062a\u0649 12 \u0633\u0627\u0639\u0629 \u0642\u0628\u0644 \u0627\u0644\u0631\u062d\u0644\u0629");
+        P("free_cancel_12", "Free cancellation up to 24 hours before the trip", "\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u0430\u044f \u043e\u0442\u043c\u0435\u043d\u0430 \u0437\u0430 24 \u0447\u0430\u0441\u043e\u0432 \u0434\u043e \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Cancellazione gratuita fino a 24 ore prima del viaggio", "\u0625\u0644\u063a\u0627\u0621 \u0645\u062c\u0627\u0646\u064a \u062d\u062a\u0649 \u0662\u0664 \u0633\u0627\u0639\u0629 \u0642\u0628\u0644 \u0627\u0644\u0631\u062d\u0644\u0629");
         P("dep_left", "%1$d of %2$d left", "%1$d из %2$d свободно", "%1$d di %2$d liberi", "%1$d من %2$d متاح");
         P("sched", "Schedule", "Расписание", "Orario", "المواعيد");
         P("mode_dates", "Specific dates", "Конкретные даты", "Date precise", "تواريخ محددة");

@@ -363,13 +363,14 @@ class Extras {
     /** On: the chat reads and writes support/{uid}/messages, live. Off falls back to WhatsApp only. */
     static final boolean SUPPORT_ON = true;
 
+    /**
+     * Where the trip is, or null when the data does not say. This used to return a fixed point per
+     * category, which put a confident "3 km" under every trip in the same section; a wrong distance
+     * is worse than none, so a trip without coordinates shows no distance at all.
+     */
     static double[] destOf(Store.Trip t) {
-        String cat = Store.catOf(t);
-        if ("sea-excursions".equals(cat)) return new double[]{27.7300, 34.2500};
-        if ("safari-excursions".equals(cat)) return new double[]{27.9700, 34.3600};
-        if ("adventures-trips".equals(cat)) return new double[]{27.8600, 34.3000};
-        if ("spa-turkish-bath".equals(cat)) return new double[]{27.9100, 34.3300};
-        return new double[]{27.9157, 34.3300};
+        if (t == null || !t.hasGeo()) return null;
+        return new double[]{t.lat, t.lon};
     }
 
     static double km(double lat1, double lon1, double lat2, double lon2) {
@@ -384,6 +385,7 @@ class Extras {
     static String kmLine(MainActivity m, Store.Trip t, double[] me) {
         if (me == null) return "";
         double[] d = destOf(t);
+        if (d == null) return "";
         return m.nd(String.valueOf(Math.round(km(me[0], me[1], d[0], d[1])))) + " " + m.T("near_km");
     }
 

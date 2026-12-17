@@ -163,30 +163,13 @@ abstract class UiWidgets extends UiBase {
 
 
 
-    /** An Egyptian mobile field: the +20 prefix is fixed, the digits group 3-3-4. */
-    void egyptPhone(EditText e) {
-        final boolean[] guard = {false};
-        e.setText("+20 ");
-        e.setSelection(e.getText().length());
-        e.addTextChangedListener(new android.text.TextWatcher() {
-            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            public void onTextChanged(CharSequence s, int a, int b, int c) { }
-            public void afterTextChanged(android.text.Editable s) {
-                if (guard[0]) return;
-                guard[0] = true;
-                String digits = s.toString().replaceAll("[^0-9]", "");
-                if (digits.startsWith("20")) digits = digits.substring(2);
-                if (digits.length() > 10) digits = digits.substring(0, 10);
-                StringBuilder out = new StringBuilder("+20");
-                if (!digits.isEmpty()) out.append(' ');
-                for (int i = 0; i < digits.length(); i++) {
-                    if (i == 3 || i == 6) out.append(' ');
-                    out.append(digits.charAt(i));
-                }
-                s.replace(0, s.length(), out.toString());
-                guard[0] = false;
-            }
-        });
+    /**
+     * A phone field that accepts any country. The sample lives in the hint and never in the value:
+     * a fixed +20 typed into the box rewrote a Russian number into an Egyptian one and saved it.
+     */
+    void phoneField(EditText e) {
+        e.setHint(T("phone_hint"));
+        e.setInputType(InputType.TYPE_CLASS_PHONE);
     }
 
 

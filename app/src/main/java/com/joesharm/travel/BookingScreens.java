@@ -1601,19 +1601,47 @@ abstract class BookingScreens extends ExtraScreens {
         final Button save = btn(isNew ? T("save") : T("save_changes"), TEAL);
         save.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if (tEn.getText().toString().trim().isEmpty() || price.getText().toString().trim().isEmpty()) {
-                    toast(T("fill_trip")); return;
+                // The message names the field that is missing, not a list of four the code never checked.
+                final String titleIn = tEn.getText().toString().trim();
+                final String priceIn = price.getText().toString().trim();
+                if (titleIn.isEmpty()) { toast(T("fill_name")); tEn.requestFocus(); return; }
+                if (priceIn.isEmpty()) { toast(T("fill_price")); price.requestFocus(); return; }
+                final long priceVal;
+                try { priceVal = Long.parseLong(priceIn); }
+                catch (Exception e) { toast(T("price_bad")); price.requestFocus(); return; }
+                if (priceVal <= 0) { toast(T("price_bad")); price.requestFocus(); return; }
+                final String childIn = childPrice.getText().toString().trim();
+                long childVal = 0;
+                if (!childIn.isEmpty()) {
+                    try { childVal = Long.parseLong(childIn); }
+                    catch (Exception e) { toast(T("child_price_bad")); childPrice.requestFocus(); return; }
+                    if (childVal < 0) { toast(T("child_price_bad")); childPrice.requestFocus(); return; }
                 }
+                final String seasonIn = seasonPct.getText().toString().trim();
+                int seasonVal = 0;
+                if (!seasonIn.isEmpty()) {
+                    try { seasonVal = Integer.parseInt(seasonIn); }
+                    catch (Exception e) { toast(T("season_pct_bad")); seasonPct.requestFocus(); return; }
+                    if (seasonVal < 0 || seasonVal > 60) { toast(T("season_pct_bad")); seasonPct.requestFocus(); return; }
+                }
+                final String seatsIn = seats.getText().toString().trim();
+                final int seatsVal;
+                try { seatsVal = Integer.parseInt(seatsIn); }
+                catch (Exception e) { toast(T("seats_bad")); seats.requestFocus(); return; }
+                if (seatsVal < 1) { toast(T("seats_bad")); seats.requestFocus(); return; }
+                final String hoursIn = hours.getText().toString().trim();
+                final int hoursVal;
+                try { hoursVal = Integer.parseInt(hoursIn); }
+                catch (Exception e) { toast(T("hours_bad")); hours.requestFocus(); return; }
+                if (hoursVal < 1) { toast(T("hours_bad")); hours.requestFocus(); return; }
                 final Store.Trip t = isNew ? new Store.Trip() : editing;
                 t.tEn = tEn.getText().toString().trim();
                 t.dEn = dEn.getText().toString().trim();
                 t.incEn = incEn.getText().toString().trim();
                 t.exEn = exEn.getText().toString().trim();
-                try { t.price = Long.parseLong(price.getText().toString().trim()); } catch (Exception e) { t.price = 0; }
-                try { t.childPrice = Long.parseLong(childPrice.getText().toString().trim()); } catch (Exception e) { t.childPrice = 0; }
-                try { t.seasonPercent = Integer.parseInt(seasonPct.getText().toString().trim()); } catch (Exception e) { t.seasonPercent = 0; }
-                if (t.seasonPercent < 0) t.seasonPercent = 0;
-                if (t.seasonPercent > 60) t.seasonPercent = 60;
+                t.price = priceVal;
+                t.childPrice = childVal;
+                t.seasonPercent = seasonVal;
                 t.seasonFrom = seasonFrom.getText().toString().trim();
                 t.seasonTo = seasonTo.getText().toString().trim();
                 if (!t.seasonFrom.isEmpty() && !t.seasonTo.isEmpty()
@@ -1621,9 +1649,8 @@ abstract class BookingScreens extends ExtraScreens {
                     toast(T("season_range_bad"));
                     return;
                 }
-                try { t.seatsTotal = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception e) { t.seatsTotal = 10; }
-                try { t.durMin = Math.max(1, Integer.parseInt(hours.getText().toString().trim())) * 60; }
-                catch (Exception e) { t.durMin = 480; }
+                t.seatsTotal = seatsVal;
+                t.durMin = hoursVal * 60;
                 t.mEn = meet.getText().toString().trim();
                 t.guideName = guideName.getText().toString().trim();
                 t.guidePhone = guidePhone.getText().toString().trim();
@@ -1664,7 +1691,8 @@ abstract class BookingScreens extends ExtraScreens {
                 final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
                     public void ok(Void n) {
                         busy = false; draftOpen = false; editTripId = ""; tab = 1; screen = "home";
-                        toast(T("saved")); render();
+                        // The trip form says the trip was saved, not a bare "Saved".
+                        toast(T("trip_saved")); render();
                     }
                     public void fail(Exception e) { busy = false; save.setEnabled(true); showError(e); }
                 };

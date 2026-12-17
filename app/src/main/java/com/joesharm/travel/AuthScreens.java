@@ -262,9 +262,9 @@ abstract class AuthScreens extends UiHelpers {
     /** "" when the number is usable, else the string key to show. A number is required to book. */
     String phoneProblem(String phone) {
         String d = phone == null ? "" : phone.replaceAll("[^0-9+]", "");
-        String digits = d.replace("+", "");
-        if (digits.isEmpty()) return "err_phone_empty";
-        if (digits.length() < 8 || digits.length() > 15) return "err_phone_short";
+        if (d.replace("+", "").isEmpty()) return "err_phone_empty";
+        // The same reader the save uses, so the screen and the record agree on what a number is.
+        if (CloudStore.e164(d).isEmpty()) return "err_phone_short";
         return "";
     }
 
@@ -273,7 +273,7 @@ abstract class AuthScreens extends UiHelpers {
         s.addView(tv(T("phone_title"), 20, NAVY, true), lp(6));
         s.addView(tv(T("phone_note"), 13, MUTED, false), lp(8));
         final EditText phone = glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE);
-        egyptPhone(phone);
+        phoneField(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);
         s.addView(fieldCard(0, phone), lp(10));
@@ -384,7 +384,7 @@ abstract class AuthScreens extends UiHelpers {
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
         final EditText phone = signup ? glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE) : null;
-        if (phone != null) egyptPhone(phone);
+        if (phone != null) phoneField(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);
         pass.setAutofillHints(android.view.View.AUTOFILL_HINT_PASSWORD);

@@ -1083,8 +1083,16 @@ abstract class TouristScreens extends AuthScreens {
         });
         b.addView(searchField(e, T("search_trips"), 18, Color.WHITE), lp(12));
         Flow chips = new Flow(this, rtl(), dp(6));
-        String[] keys = {"filter_fav", "filter_cheap", "filter_soon", "near_me"};
-        String[] vals = {"fav", "cheap", "soon", "near"};
+        // "Near me" only appears when a trip actually carries coordinates. A filter that cannot
+        // measure anything is a promise the app cannot keep.
+        boolean anyGeo = false;
+        for (Store.Trip t : store.trips()) if (t.hasGeo()) { anyGeo = true; break; }
+        String[] keys = anyGeo
+                ? new String[]{"filter_fav", "filter_cheap", "filter_soon", "near_me"}
+                : new String[]{"filter_fav", "filter_cheap", "filter_soon"};
+        String[] vals = anyGeo
+                ? new String[]{"fav", "cheap", "soon", "near"}
+                : new String[]{"fav", "cheap", "soon"};
         for (int i = 0; i < keys.length; i++) {
             final String v = vals[i];
             boolean on = v.equals(exploreFilter);

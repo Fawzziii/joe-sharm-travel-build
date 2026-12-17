@@ -234,6 +234,10 @@ abstract class UiHelpers extends UiWidgets {
             if (me != null) java.util.Collections.sort(hits, new java.util.Comparator<Store.Trip>() {
                 public int compare(Store.Trip a, Store.Trip c) {
                     double[] da = Extras.destOf(a), dc = Extras.destOf(c);
+                    // A trip with no coordinates cannot be compared: it goes last, never first.
+                    if (da == null && dc == null) return 0;
+                    if (da == null) return 1;
+                    if (dc == null) return -1;
                     return Double.compare(Extras.km(me[0], me[1], da[0], da[1]),
                             Extras.km(me[0], me[1], dc[0], dc[1]));
                 }
@@ -359,6 +363,22 @@ abstract class UiHelpers extends UiWidgets {
             return;
         }
         exploreFilter = "near".equals(exploreFilter) ? "" : "near";
+        render();
+    }
+
+    /**
+     * The answer to the location question. Without this the permission was asked and its answer
+     * went nowhere: the tourist allowed location and the screen did not move.
+     */
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req != 78) return;
+        boolean granted = res != null && res.length > 0
+                && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (!granted) { toast(T("near_denied")); return; }
+        if (myLoc() == null) { toast(T("near_none")); return; }
+        exploreFilter = "near";
         render();
     }
 
