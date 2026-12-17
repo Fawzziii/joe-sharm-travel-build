@@ -1,0 +1,3 @@
+release v1.78
+/tmp/apk/v167.apk 6835708
+ac770bc8b66160bf6d21eaaacbf2b8198e5023aee34b8b17b03630fc66d6ce18  /tmp/apk/v167.apk
