@@ -1,0 +1,230 @@
+Performing Streamed Install
+Success
+    versionCode=70 minSdk=24 targetSdk=36
+    versionName=1.68
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=70 minSdk=24 targetSdk=36
+    versionName=1.68
+    versionCode=70 minSdk=24 targetSdk=36
+    versionName=1.68
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.68
+ VERSIONCODE OK 70
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=70 minSdk=24 targetSdk=36
+    versionName=1.68
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### create the QA booking (26 Dec, 20 left) #####
+ TAP 'Add booking' at [533 1569]
+ TAP 'Tiran Island boat trip' at [413 522]
+ edit #1 at [540 884]
+ edit #2 at [540 1156]
+ edit #3 at [540 1322]
+shot 168-admin-en-refund-1-form
+saved xml 168-admin-en-refund-1-form
+ md5-ok 168-admin-en-refund-1-form
+ ON SCREEN: ← | Add booking | Change departure | Name | TEST - 1.68 Refund | Phone number | 01000009999 | Pickup point | Marina | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Change departure@[540,292] | Name@[540,381] | TEST - 1.68 Refund@[540,506] | Phone number@[540,653] | 01000009999@[540,778] | Pickup point@[540,925] | Marina@[540,1050] | Number of seats@[540,1197] | 1@[540,1322] | To collect@[473,1522] | 55 USD@[929,1522] | Book for 55 USD@[540,2036] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ bottom CTA at [540 2036]
+shot 168-admin-en-refund-2-created
+saved xml 168-admin-en-refund-2-created
+ md5-ok 168-admin-en-refund-2-created
+ ON SCREEN: Booking added | QA39E9 | TEST - 1.68 Refund  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ TXT: Booking added | QA39E9 | TEST - 1.68 Refund  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ NODES: Booking added@[540,1680] | QA39E9@[540,1839] | TEST - 1.68 Refund  ·  1 person@[540,1969] | Tiran Island boat trip  ·  Sat, 26 D@[540,2046] | Done@[283,2199] | View booking@[722,2199]
+ REFUND BOOKING CODE: QA39E9
+##### collect cash on it #####
+ edit #1 at [540 424]
+ CODE 'QA39E9' at [540 1095]
+shot 168-admin-en-refund-3-detail
+saved xml 168-admin-en-refund-3-detail
+ md5-ok 168-admin-en-refund-3-detail
+ ON SCREEN: Tiran Island boat trip | QA39E9 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+shot 168-admin-en-refund-4-detail-2
+saved xml 168-admin-en-refund-4-detail-2
+ md5-ok 168-admin-en-refund-4-detail-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ NODES: Pickup point@[194,130] | Marina@[639,133] | Tourist@[540,278] | Name@[143,417] | TEST - 1.68 Refund@[588,417] | Phone number@[215,564] | +201000009999@[612,564] | Booked on@[181,714] | 17 Dec 2026 · 10:23 AM@[626,714] | Payment@[463,882] | Unpaid@[950,882] | Payment method@[233,1008] | Cash on the day@[678,1008] | Booking total@[202,1158] | 55 USD@[647,1158] | Paid so far@[180,1308] | 0 USD@[625,1308] | Remaining@[181,1458] | 55 USD@[626,1458] | Payment history@[540,1693] | No payments recorded@[540,1811] | Collect cash@[540,1978] | Move to another date@[540,2141] | Edit pickup point@[540,2281]
+ TAP 'Collect cash' at [540 1978]
+shot 168-admin-en-refund-5-collect-sheet
+saved xml 168-admin-en-refund-5-collect-sheet
+ md5-ok 168-admin-en-refund-5-collect-sheet
+ ON SCREEN: Collect cash | TEST - 1.68 Refund  ·  QA39E9 | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ TXT: Collect cash | TEST - 1.68 Refund  ·  QA39E9 | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ NODES: Collect cash@[540,1584] | TEST - 1.68 Refund  ·  QA39E9@[540,1697] | Tiran Island boat trip  ·  Sat, 26 D@[540,1780] | Remaining 55 USD@[540,1862] | 55@[501,2021] | USD@[946,2020] | Cancel@[283,2211] | Collect 55 USD@[722,2211]
+ BOUNDS: Collect cash@[53,1529][1027,1640] w=974 h=111 | TEST - 1.68 Refund  ·  QA39E9@[53,1656][1027,1739] w=974 h=83 | Tiran Island boat trip  ·  Sat@[53,1744][1027,1816] w=974 h=72 | Remaining 55 USD@[53,1821][1027,1904] w=974 h=83 | 55@[95,1936][907,2106] w=812 h=170 | USD@[907,1979][985,2062] w=78 h=83 | Cancel@[100,2148][466,2274] w=366 h=126 | Collect 55 USD@[466,2148][979,2274] w=513 h=126
+ bottom CTA at [501 2021]
+shot 168-admin-en-refund-6-collected
+saved xml 168-admin-en-refund-6-collected
+ md5-ok 168-admin-en-refund-6-collected
+ ON SCREEN: Collect cash | TEST - 1.68 Refund  ·  QA39E9 | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ TXT: Collect cash | TEST - 1.68 Refund  ·  QA39E9 | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ NODES: Collect cash@[540,880] | TEST - 1.68 Refund  ·  QA39E9@[540,993] | Tiran Island boat trip  ·  Sat, 26 D@[540,1076] | Remaining 55 USD@[540,1158] | 55@[501,1317] | USD@[946,1316] | Cancel@[283,1507] | Collect 55 USD@[722,1507]
+##### cancel it #####
+ edit #1 at [540 424]
+ CODE 'QA39E9' at [540 1095]
+shot 168-admin-en-refund-7-before-cancel
+saved xml 168-admin-en-refund-7-before-cancel
+ md5-ok 168-admin-en-refund-7-before-cancel
+ ON SCREEN: Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ TXT: Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ NODES: Marina@[639,129] | Tourist@[540,270] | Name@[143,409] | TEST - 1.68 Refund@[588,409] | Phone number@[215,556] | +201000009999@[612,556] | Booked on@[181,706] | 17 Dec 2026 · 10:23 AM@[626,706] | Payment@[463,874] | Unpaid@[950,874] | Payment method@[233,1000] | Cash on the day@[678,1000] | Booking total@[202,1150] | 55 USD@[647,1150] | Paid so far@[180,1300] | 0 USD@[625,1300] | Remaining@[181,1450] | 55 USD@[626,1450] | Payment history@[540,1685] | No payments recorded@[540,1803] | Collect cash@[540,1970] | Move to another date@[540,2133] | Edit pickup point@[540,2277]
+ TAP 'Cancel booking' at []
+ MISS Cancel booking
+##### reopen cancelled - is there a refund button #####
+ edit #1 at [540 424]
+ CODE 'QA39E9' at [540 1095]
+shot 168-admin-en-refund-10-cancelled-top
+saved xml 168-admin-en-refund-10-cancelled-top
+ md5-ok 168-admin-en-refund-10-cancelled-top
+ ON SCREEN: Tiran Island boat trip | QA39E9 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ TXT: Tiran Island boat trip | QA39E9 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ NODES: Tiran Island boat trip@[540,230] | QA39E9@[132,356] | Booked@[312,356] | Trip@[540,491] | Date and time@[208,630] | Sat, 26 Dec · ⁦8:30⁩ AM@[653,630] | Number of seats@[228,780] | 1@[673,780] | Pickup point@[194,930] | Marina@[639,930] | Tourist@[540,1111] | Name@[143,1250] | TEST - 1.68 Refund@[588,1250] | Phone number@[215,1397] | +201000009999@[612,1397] | Booked on@[181,1547] | 17 Dec 2026 · 10:23 AM@[626,1547] | Payment@[463,1715] | Unpaid@[950,1715] | Payment method@[233,1841] | Cash on the day@[678,1841] | Booking total@[202,1991] | 55 USD@[647,1991] | Paid so far@[180,2141] | 0 USD@[625,2141] | Remaining@[181,2291] | 55 USD@[626,2291]
+ BOUNDS: Tiran Island boat trip@[53,175][1027,286] w=974 h=111 | QA39E9@[53,312][212,400] w=159 h=88 | Booked@[233,312][391,400] w=158 h=88 | Trip@[53,437][1027,546] w=974 h=109 | Date and time@[95,594][321,666] w=226 h=72 | Sat, 26 Dec · ⁦8:30⁩ AM@[347,589][959,672] w=612 h=83 | Number of seats@[95,744][361,816] w=266 h=72 | 1@[387,739][959,822] w=572 h=83 | Pickup point@[95,894][294,966] w=199 h=72 | Marina@[320,889][959,972] w=639 h=83 | Tourist@[53,1057][1027,1166] w=974 h=109 | Name@[95,1214][191,1286] w=96 h=72 | TEST - 1.68 Refund@[217,1209][959,1292] w=742 h=83 | Phone number@[95,1361][335,1433] w=240 h=72 | +201000009999@[335,1356][890,1439] w=555 h=83 | Booked on@[95,1511][268,1583] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,1506][959,1589] w=665 h=83 | Payment@[53,1674][874,1757] w=821 h=83 | Unpaid@[874,1674][1027,1756] w=153 h=82 | Payment method@[95,1805][371,1877] w=276 h=72 | Cash on the day@[397,1800][959,1883] w=562 h=83 | Booking total@[95,1955][310,2027] w=215 h=72 | 55 USD@[336,1950][959,2033] w=623 h=83 | Paid so far@[95,2105][265,2177] w=170 h=72 | 0 USD@[291,2100][959,2183] w=668 h=83 | Remaining@[95,2255][267,2327] w=172 h=72 | 55 USD@[293,2250][959,2333] w=666 h=83
+shot 168-admin-en-refund-11-cancelled-2
+saved xml 168-admin-en-refund-11-cancelled-2
+ md5-ok 168-admin-en-refund-11-cancelled-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ NODES: Pickup point@[194,134] | Marina@[639,137] | Tourist@[540,286] | Name@[143,425] | TEST - 1.68 Refund@[588,425] | Phone number@[215,572] | +201000009999@[612,572] | Booked on@[181,722] | 17 Dec 2026 · 10:23 AM@[626,722] | Payment@[463,890] | Unpaid@[950,890] | Payment method@[233,1016] | Cash on the day@[678,1016] | Booking total@[202,1166] | 55 USD@[647,1166] | Paid so far@[180,1316] | 0 USD@[625,1316] | Remaining@[181,1466] | 55 USD@[626,1466] | Payment history@[540,1701] | No payments recorded@[540,1819] | Collect cash@[540,1986] | Move to another date@[540,2149] | Edit pickup point@[540,2285]
+ BOUNDS: Pickup point@[95,128][294,141] w=199 h=13 | Marina@[320,128][959,147] w=639 h=19 | Tourist@[53,232][1027,341] w=974 h=109 | Name@[95,389][191,461] w=96 h=72 | TEST - 1.68 Refund@[217,384][959,467] w=742 h=83 | Phone number@[95,536][335,608] w=240 h=72 | +201000009999@[335,531][890,614] w=555 h=83 | Booked on@[95,686][268,758] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,681][959,764] w=665 h=83 | Payment@[53,849][874,932] w=821 h=83 | Unpaid@[874,849][1027,931] w=153 h=82 | Payment method@[95,980][371,1052] w=276 h=72 | Cash on the day@[397,975][959,1058] w=562 h=83 | Booking total@[95,1130][310,1202] w=215 h=72 | 55 USD@[336,1125][959,1208] w=623 h=83 | Paid so far@[95,1280][265,1352] w=170 h=72 | 0 USD@[291,1275][959,1358] w=668 h=83 | Remaining@[95,1430][267,1502] w=172 h=72 | 55 USD@[293,1425][959,1508] w=666 h=83 | Payment history@[53,1647][1027,1756] w=974 h=109 | No payments recorded@[53,1783][1027,1855] w=974 h=72 | Collect cash@[53,1913][1027,2060] w=974 h=147 | Move to another date@[53,2086][1027,2212] w=974 h=126 | Edit pickup point@[53,2233][1027,2337] w=974 h=104
+shot 168-admin-en-refund-12-cancelled-3
+saved xml 168-admin-en-refund-12-cancelled-3
+ md5-ok 168-admin-en-refund-12-cancelled-3
+ ON SCREEN: Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ TXT: Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Name@[143,134] | TEST - 1.68 Refund@[588,137] | Phone number@[215,252] | +201000009999@[612,252] | Booked on@[181,402] | 17 Dec 2026 · 10:23 AM@[626,402] | Payment@[463,570] | Unpaid@[950,570] | Payment method@[233,696] | Cash on the day@[678,696] | Booking total@[202,846] | 55 USD@[647,846] | Paid so far@[180,996] | 0 USD@[625,996] | Remaining@[181,1146] | 55 USD@[626,1146] | Payment history@[540,1381] | No payments recorded@[540,1499] | Collect cash@[540,1666] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ BOUNDS: Name@[95,128][191,141] w=96 h=13 | TEST - 1.68 Refund@[217,128][959,147] w=742 h=19 | Phone number@[95,216][335,288] w=240 h=72 | +201000009999@[335,211][890,294] w=555 h=83 | Booked on@[95,366][268,438] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,361][959,444] w=665 h=83 | Payment@[53,529][874,612] w=821 h=83 | Unpaid@[874,529][1027,611] w=153 h=82 | Payment method@[95,660][371,732] w=276 h=72 | Cash on the day@[397,655][959,738] w=562 h=83 | Booking total@[95,810][310,882] w=215 h=72 | 55 USD@[336,805][959,888] w=623 h=83 | Paid so far@[95,960][265,1032] w=170 h=72 | 0 USD@[291,955][959,1038] w=668 h=83 | Remaining@[95,1110][267,1182] w=172 h=72 | 55 USD@[293,1105][959,1188] w=666 h=83 | Payment history@[53,1327][1027,1436] w=974 h=109 | No payments recorded@[53,1463][1027,1535] w=974 h=72 | Collect cash@[53,1593][1027,1740] w=974 h=147 | Move to another date@[53,1766][1027,1892] w=974 h=126 | Edit pickup point@[53,1913][1027,2039] w=974 h=126 | Cancel booking@[53,2039][1027,2159] w=974 h=120 | Close@[53,2159][1027,2295] w=974 h=136
+##### any refund text on screen #####
+Refund
+ TAP 'Mark as refunded' at []
+ TAP 'Refund' at [588 137]
+shot 168-admin-en-refund-13-after-tap
+saved xml 168-admin-en-refund-13-after-tap
+ !! DUP 168-admin-en-refund-13-after-tap identical to 168-admin-en-refund-12-cancelled-3.png
+ ON SCREEN: Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ TXT: Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Name@[143,134] | TEST - 1.68 Refund@[588,137] | Phone number@[215,252] | +201000009999@[612,252] | Booked on@[181,402] | 17 Dec 2026 · 10:23 AM@[626,402] | Payment@[463,570] | Unpaid@[950,570] | Payment method@[233,696] | Cash on the day@[678,696] | Booking total@[202,846] | 55 USD@[647,846] | Paid so far@[180,996] | 0 USD@[625,996] | Remaining@[181,1146] | 55 USD@[626,1146] | Payment history@[540,1381] | No payments recorded@[540,1499] | Collect cash@[540,1666] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ BOUNDS: Name@[95,128][191,141] w=96 h=13 | TEST - 1.68 Refund@[217,128][959,147] w=742 h=19 | Phone number@[95,216][335,288] w=240 h=72 | +201000009999@[335,211][890,294] w=555 h=83 | Booked on@[95,366][268,438] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,361][959,444] w=665 h=83 | Payment@[53,529][874,612] w=821 h=83 | Unpaid@[874,529][1027,611] w=153 h=82 | Payment method@[95,660][371,732] w=276 h=72 | Cash on the day@[397,655][959,738] w=562 h=83 | Booking total@[95,810][310,882] w=215 h=72 | 55 USD@[336,805][959,888] w=623 h=83 | Paid so far@[95,960][265,1032] w=170 h=72 | 0 USD@[291,955][959,1038] w=668 h=83 | Remaining@[95,1110][267,1182] w=172 h=72 | 55 USD@[293,1105][959,1188] w=666 h=83 | Payment history@[53,1327][1027,1436] w=974 h=109 | No payments recorded@[53,1463][1027,1535] w=974 h=72 | Collect cash@[53,1593][1027,1740] w=974 h=147 | Move to another date@[53,1766][1027,1892] w=974 h=126 | Edit pickup point@[53,1913][1027,2039] w=974 h=126 | Cancel booking@[53,2039][1027,2159] w=974 h=120 | Close@[53,2159][1027,2295] w=974 h=136
+##### logcat around the refund tap #####
+12-17 10:24:39.513  8241  8241 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@46561; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 10:24:41.553  8260  8260 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@46562; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 10:26:48.204  8908  8908 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4e283; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 10:26:50.217  8928  8928 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4e293; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 10:28:04.344  9327  9327 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4674e; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 10:28:06.367  9344  9344 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@46753; boundsInParent: Rect(0, 0 - 932, 66); boundsInScreen: Rect(74, 2236 - 1006, 2136); boundsInWindow: Rect(74, 2236 - 1006, 2136); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: TEST - 1.68 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+##### reload - does the refund state persist #####
+ edit #1 at [540 424]
+ CODE 'QA39E9' at [540 1095]
+shot 168-admin-en-refund-14-reload-top
+saved xml 168-admin-en-refund-14-reload-top
+ md5-ok 168-admin-en-refund-14-reload-top
+ ON SCREEN: Tiran Island boat trip | QA39E9 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ TXT: Tiran Island boat trip | QA39E9 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+ NODES: Tiran Island boat trip@[540,230] | QA39E9@[132,356] | Booked@[312,356] | Trip@[540,491] | Date and time@[208,630] | Sat, 26 Dec · ⁦8:30⁩ AM@[653,630] | Number of seats@[228,780] | 1@[673,780] | Pickup point@[194,930] | Marina@[639,930] | Tourist@[540,1111] | Name@[143,1250] | TEST - 1.68 Refund@[588,1250] | Phone number@[215,1397] | +201000009999@[612,1397] | Booked on@[181,1547] | 17 Dec 2026 · 10:23 AM@[626,1547] | Payment@[463,1715] | Unpaid@[950,1715] | Payment method@[233,1841] | Cash on the day@[678,1841] | Booking total@[202,1991] | 55 USD@[647,1991] | Paid so far@[180,2141] | 0 USD@[625,2141] | Remaining@[181,2291] | 55 USD@[626,2291]
+ BOUNDS: Tiran Island boat trip@[53,175][1027,286] w=974 h=111 | QA39E9@[53,312][212,400] w=159 h=88 | Booked@[233,312][391,400] w=158 h=88 | Trip@[53,437][1027,546] w=974 h=109 | Date and time@[95,594][321,666] w=226 h=72 | Sat, 26 Dec · ⁦8:30⁩ AM@[347,589][959,672] w=612 h=83 | Number of seats@[95,744][361,816] w=266 h=72 | 1@[387,739][959,822] w=572 h=83 | Pickup point@[95,894][294,966] w=199 h=72 | Marina@[320,889][959,972] w=639 h=83 | Tourist@[53,1057][1027,1166] w=974 h=109 | Name@[95,1214][191,1286] w=96 h=72 | TEST - 1.68 Refund@[217,1209][959,1292] w=742 h=83 | Phone number@[95,1361][335,1433] w=240 h=72 | +201000009999@[335,1356][890,1439] w=555 h=83 | Booked on@[95,1511][268,1583] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,1506][959,1589] w=665 h=83 | Payment@[53,1674][874,1757] w=821 h=83 | Unpaid@[874,1674][1027,1756] w=153 h=82 | Payment method@[95,1805][371,1877] w=276 h=72 | Cash on the day@[397,1800][959,1883] w=562 h=83 | Booking total@[95,1955][310,2027] w=215 h=72 | 55 USD@[336,1950][959,2033] w=623 h=83 | Paid so far@[95,2105][265,2177] w=170 h=72 | 0 USD@[291,2100][959,2183] w=668 h=83 | Remaining@[95,2255][267,2327] w=172 h=72 | 55 USD@[293,2250][959,2333] w=666 h=83
+shot 168-admin-en-refund-15-reload-2
+saved xml 168-admin-en-refund-15-reload-2
+ md5-ok 168-admin-en-refund-15-reload-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.68 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:23 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ NODES: Pickup point@[194,131] | Marina@[639,134] | Tourist@[540,280] | Name@[143,419] | TEST - 1.68 Refund@[588,419] | Phone number@[215,566] | +201000009999@[612,566] | Booked on@[181,716] | 17 Dec 2026 · 10:23 AM@[626,716] | Payment@[463,884] | Unpaid@[950,884] | Payment method@[233,1010] | Cash on the day@[678,1010] | Booking total@[202,1160] | 55 USD@[647,1160] | Paid so far@[180,1310] | 0 USD@[625,1310] | Remaining@[181,1460] | 55 USD@[626,1460] | Payment history@[540,1695] | No payments recorded@[540,1813] | Collect cash@[540,1980] | Move to another date@[540,2143] | Edit pickup point@[540,2282]
+ BOUNDS: Pickup point@[95,128][294,135] w=199 h=7 | Marina@[320,128][959,141] w=639 h=13 | Tourist@[53,226][1027,335] w=974 h=109 | Name@[95,383][191,455] w=96 h=72 | TEST - 1.68 Refund@[217,378][959,461] w=742 h=83 | Phone number@[95,530][335,602] w=240 h=72 | +201000009999@[335,525][890,608] w=555 h=83 | Booked on@[95,680][268,752] w=173 h=72 | 17 Dec 2026 · 10:23 AM@[294,675][959,758] w=665 h=83 | Payment@[53,843][874,926] w=821 h=83 | Unpaid@[874,843][1027,925] w=153 h=82 | Payment method@[95,974][371,1046] w=276 h=72 | Cash on the day@[397,969][959,1052] w=562 h=83 | Booking total@[95,1124][310,1196] w=215 h=72 | 55 USD@[336,1119][959,1202] w=623 h=83 | Paid so far@[95,1274][265,1346] w=170 h=72 | 0 USD@[291,1269][959,1352] w=668 h=83 | Remaining@[95,1424][267,1496] w=172 h=72 | 55 USD@[293,1419][959,1502] w=666 h=83 | Payment history@[53,1641][1027,1750] w=974 h=109 | No payments recorded@[53,1777][1027,1849] w=974 h=72 | Collect cash@[53,1907][1027,2054] w=974 h=147 | Move to another date@[53,2080][1027,2206] w=974 h=126 | Edit pickup point@[53,2227][1027,2337] w=974 h=110
+##### departure management screens (for the move/cancel test) #####
+shot 168-admin-en-manage
+saved xml 168-admin-en-manage
+ md5-ok 168-admin-en-manage
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ NODES: Manage trips@[482,263] | +@[980,263] | Tiran Island boat trip@[563,435] | 55 USD  ·  per person@[563,518] | Fri, 18 Dec · ⁦8:30⁩ AM@[563,595] | 20 of 20 left@[563,663] | Visible@[365,749] | ⋯@[943,593] | Submarine@[563,924] | 33 USD  ·  per person@[563,1007] | Fri, 18 Dec · ⁦10:00⁩ AM@[563,1084] | 20 of 20 left@[563,1152] | Visible@[365,1238] | ⋯@[943,1082] | Boat trip to Ras Mohammed and White @[563,1441] | 61 USD  ·  per person@[563,1551] | Sat, 19 Dec · ⁦9:00⁩ AM@[563,1628] | 20 of 20 left@[563,1696] | Visible@[365,1782] | ⋯@[943,1599] | Speed boat adventure@[563,1957] | 44 USD  ·  per person@[563,2040] | Sat, 19 Dec · ⁦11:00⁩ AM@[563,2110] | ⋯@[943,2094] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'Tiran Island boat trip' at [563 435]
+shot 168-admin-en-manage-trip
+saved xml 168-admin-en-manage-trip
+ md5-ok 168-admin-en-manage-trip
+ ON SCREEN: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Edit trip@[540,363] | Details@[540,536] | Existing bookings are kept. Seats st@[540,635] | Times: Sharm El Sheikh (Africa/Cairo@[540,712] | Title in English@[540,823] | Tiran Island boat trip@[540,959] | Short description@[540,1106] | Sunbathe, snorkel or dive in the cle@[540,1279] | Included in the price, one per line@[540,1463] | Included in the price, one per line@[540,1636] | Paid extra in cash, one per line@[540,1820] | Paid extra in cash, one per line@[540,1915] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'Edit trip' at [606 201]
+shot 168-admin-en-trip-edit
+saved xml 168-admin-en-trip-edit
+ !! DUP 168-admin-en-trip-edit identical to 168-admin-en-manage-trip.png
+ ON SCREEN: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Edit trip@[540,363] | Details@[540,536] | Existing bookings are kept. Seats st@[540,635] | Times: Sharm El Sheikh (Africa/Cairo@[540,712] | Title in English@[540,823] | Tiran Island boat trip@[540,959] | Short description@[540,1106] | Sunbathe, snorkel or dive in the cle@[540,1279] | Included in the price, one per line@[540,1463] | Included in the price, one per line@[540,1636] | Paid extra in cash, one per line@[540,1820] | Paid extra in cash, one per line@[540,1915] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 168-admin-en-trip-edit-2
+saved xml 168-admin-en-trip-edit-2
+ md5-ok 168-admin-en-trip-edit-2
+ ON SCREEN: ← | Edit trip | Included in the price, one per line | Paid extra in cash, one per line | Price and schedule | Price in USD | 50 | Seats | 20 | Hours | 8 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | Season to (yyyy-mm-dd) | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Included in the price, one per line | Paid extra in cash, one per line | Price and schedule | Price in USD | 50 | Seats | 20 | Hours | 8 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | Season to (yyyy-mm-dd) | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Included in the price, one per line@[540,386] | Paid extra in cash, one per line@[540,570] | Paid extra in cash, one per line@[540,743] | Price and schedule@[540,971] | Price in USD@[201,1091] | 50@[201,1219] | Seats@[540,1091] | 20@[540,1219] | Hours@[879,1091] | 8@[879,1219] | Child price (per child, USD)@[540,1366] | 0@[540,1502] | Season discount %@[540,1649] | 0@[540,1785] | Season from (yyyy-mm-dd)@[285,1913] | Season to (yyyy-mm-dd)@[794,1913] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 168-admin-en-trip-edit-3
+saved xml 168-admin-en-trip-edit-3
+ md5-ok 168-admin-en-trip-edit-3
+ ON SCREEN: ← | Edit trip | Price and schedule | Price in USD | 50 | Seats | 20 | Hours | 8 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | yyyy-mm-dd | Season to (yyyy-mm-dd) | Clear | Pickup point | Hotel name or address | Guide name | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Price and schedule | Price in USD | 50 | Seats | 20 | Hours | 8 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | yyyy-mm-dd | Season to (yyyy-mm-dd) | Clear | Pickup point | Hotel name or address | Guide name | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Price and schedule@[540,314] | Price in USD@[201,417] | 50@[201,545] | Seats@[540,417] | 20@[540,545] | Hours@[879,417] | 8@[879,545] | Child price (per child, USD)@[540,692] | 0@[540,828] | Season discount %@[540,975] | 0@[540,1111] | Season from (yyyy-mm-dd)@[285,1250] | yyyy-mm-dd@[285,1384] | Season to (yyyy-mm-dd)@[794,1250] | yyyy-mm-dd@[794,1384] | Clear@[540,1517] | Pickup point@[540,1645] | Hotel name or address@[540,1781] | Guide name@[540,1914] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+no crash
+--- 1.68 refund flow done ---
+total 9060
+-rw-r--r-- 1 runner runner  167049 Dec 17 10:32 168-admin-en-manage-trip.png
+-rw-r--r-- 1 runner runner   13155 Dec 17 10:32 168-admin-en-manage-trip.xml
+-rw-r--r-- 1 runner runner  395060 Dec 17 10:31 168-admin-en-manage.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 10:31 168-admin-en-manage.xml
+-rw-r--r-- 1 runner runner   98641 Dec 17 10:23 168-admin-en-refund-1-form.png
+-rw-r--r-- 1 runner runner   13546 Dec 17 10:23 168-admin-en-refund-1-form.xml
+-rw-r--r-- 1 runner runner  149383 Dec 17 10:28 168-admin-en-refund-10-cancelled-top.png
+-rw-r--r-- 1 runner runner   18605 Dec 17 10:28 168-admin-en-refund-10-cancelled-top.xml
+-rw-r--r-- 1 runner runner  149117 Dec 17 10:28 168-admin-en-refund-11-cancelled-2.png
+-rw-r--r-- 1 runner runner   16599 Dec 17 10:28 168-admin-en-refund-11-cancelled-2.xml
+-rw-r--r-- 1 runner runner  143275 Dec 17 10:29 168-admin-en-refund-12-cancelled-3.png
+-rw-r--r-- 1 runner runner   15581 Dec 17 10:29 168-admin-en-refund-12-cancelled-3.xml
+-rw-r--r-- 1 runner runner  143275 Dec 17 10:29 168-admin-en-refund-13-after-tap.png
+-rw-r--r-- 1 runner runner   15581 Dec 17 10:29 168-admin-en-refund-13-after-tap.xml
+-rw-r--r-- 1 runner runner  148521 Dec 17 10:30 168-admin-en-refund-14-reload-top.png
+-rw-r--r-- 1 runner runner   18605 Dec 17 10:30 168-admin-en-refund-14-reload-top.xml
+-rw-r--r-- 1 runner runner  148591 Dec 17 10:31 168-admin-en-refund-15-reload-2.png
+-rw-r--r-- 1 runner runner   16599 Dec 17 10:31 168-admin-en-refund-15-reload-2.xml
+-rw-r--r-- 1 runner runner  160378 Dec 17 10:24 168-admin-en-refund-2-created.png
+-rw-r--r-- 1 runner runner    4220 Dec 17 10:24 168-admin-en-refund-2-created.xml
+-rw-r--r-- 1 runner runner  148966 Dec 17 10:25 168-admin-en-refund-3-detail.png
+-rw-r--r-- 1 runner runner   18605 Dec 17 10:25 168-admin-en-refund-3-detail.xml
+-rw-r--r-- 1 runner runner  149144 Dec 17 10:25 168-admin-en-refund-4-detail-2.png
+-rw-r--r-- 1 runner runner   16599 Dec 17 10:25 168-admin-en-refund-4-detail-2.xml
+-rw-r--r-- 1 runner runner  168217 Dec 17 10:25 168-admin-en-refund-5-collect-sheet.png
+-rw-r--r-- 1 runner runner    5232 Dec 17 10:25 168-admin-en-refund-5-collect-sheet.xml
+-rw-r--r-- 1 runner runner  167598 Dec 17 10:26 168-admin-en-refund-6-collected.png
+-rw-r--r-- 1 runner runner    5223 Dec 17 10:26 168-admin-en-refund-6-collected.xml
+-rw-r--r-- 1 runner runner  149256 Dec 17 10:27 168-admin-en-refund-7-before-cancel.png
+-rw-r--r-- 1 runner runner   16261 Dec 17 10:27 168-admin-en-refund-7-before-cancel.xml
+-rw-r--r-- 1 runner runner  148060 Dec 17 10:32 168-admin-en-trip-edit-2.png
+-rw-r--r-- 1 runner runner   16686 Dec 17 10:32 168-admin-en-trip-edit-2.xml
+-rw-r--r-- 1 runner runner  147319 Dec 17 10:32 168-admin-en-trip-edit-3.png
+-rw-r--r-- 1 runner runner   17621 Dec 17 10:32 168-admin-en-trip-edit-3.xml
+-rw-r--r-- 1 runner runner  167049 Dec 17 10:32 168-admin-en-trip-edit.png
+-rw-r--r-- 1 runner runner   13155 Dec 17 10:32 168-admin-en-trip-edit.xml
+-rw-r--r-- 1 runner runner 5977512 Dec 17 10:32 lc.txt

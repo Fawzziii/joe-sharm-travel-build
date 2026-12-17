@@ -1,0 +1,3 @@
+release v1.68
+/tmp/apk/v142.apk 6802940
+b60ccb352398fcc09df98ee450b9cabc818076afaee9b4a052655cff156d844c  /tmp/apk/v142.apk
