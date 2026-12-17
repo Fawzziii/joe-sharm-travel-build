@@ -1,0 +1,177 @@
+Performing Streamed Install
+Success
+    versionCode=71 minSdk=24 targetSdk=36
+    versionName=1.69
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=71 minSdk=24 targetSdk=36
+    versionName=1.69
+    versionCode=71 minSdk=24 targetSdk=36
+    versionName=1.69
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.69
+ VERSIONCODE OK 71
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=71 minSdk=24 targetSdk=36
+    versionName=1.69
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### create the refund QA booking #####
+ TAP 'Add booking' at [533 1575]
+ TAP 'Tiran Island boat trip' at [413 522]
+ edit #1 at [540 884]
+ edit #2 at [540 1156]
+ edit #3 at [540 1322]
+ bottom CTA at [540 2036]
+shot 169-refund-1-created
+saved xml 169-refund-1-created
+ md5-ok 169-refund-1-created
+ ON SCREEN: Booking added | XJ5BVW | TEST - 1.69 Refund  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ TXT: Booking added | XJ5BVW | TEST - 1.69 Refund  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ NODES: Booking added@[540,1680] | XJ5BVW@[540,1839] | TEST - 1.69 Refund  ·  1 person@[540,1969] | Tiran Island boat trip  ·  Sat, 26 D@[540,2046] | Done@[283,2199] | View booking@[722,2199]
+ REFUND CODE: XJ5BVW
+##### collect cash by tapping the sheet button #####
+ edit #1 at [540 424]
+ CODE 'XJ5BVW' at [540 1095]
+shot 169-refund-2-detail
+saved xml 169-refund-2-detail
+ md5-ok 169-refund-2-detail
+ ON SCREEN: Tiran Island boat trip | XJ5BVW | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+shot 169-refund-3-detail-2
+saved xml 169-refund-3-detail-2
+ md5-ok 169-refund-3-detail-2
+ ON SCREEN: Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking
+ TXT: Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking
+ NODES: Tourist@[540,257] | Name@[143,396] | TEST - 1.69 Refund@[588,396] | Phone number@[215,543] | +201000009999@[612,543] | Booked on@[181,693] | 17 Dec 2026 · 10:54 AM@[626,693] | Payment@[463,861] | Unpaid@[950,861] | Payment method@[233,987] | Cash on the day@[678,987] | Booking total@[202,1137] | 55 USD@[647,1137] | Paid so far@[180,1287] | 0 USD@[625,1287] | Remaining@[181,1437] | 55 USD@[626,1437] | Payment history@[540,1672] | No payments recorded@[540,1790] | Collect cash@[540,1957] | Move to another date@[540,2120] | Edit pickup point@[540,2267] | Cancel booking@[540,2333]
+ TAP 'Collect cash' at [540 1957]
+shot 169-refund-4-collect-sheet
+saved xml 169-refund-4-collect-sheet
+ md5-ok 169-refund-4-collect-sheet
+ ON SCREEN: Collect cash | TEST - 1.69 Refund  ·  XJ5BVW | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ TXT: Collect cash | TEST - 1.69 Refund  ·  XJ5BVW | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Remaining 55 USD | 55 | USD | Cancel | Collect 55 USD
+ NODES: Collect cash@[540,1584] | TEST - 1.69 Refund  ·  XJ5BVW@[540,1697] | Tiran Island boat trip  ·  Sat, 26 D@[540,1780] | Remaining 55 USD@[540,1862] | 55@[501,2021] | USD@[946,2020] | Cancel@[283,2211] | Collect 55 USD@[722,2211]
+ TAP 'Collect 55 USD' at [722 2211]
+shot 169-refund-5-collected
+saved xml 169-refund-5-collected
+ md5-ok 169-refund-5-collected
+ ON SCREEN: All bookings | XJ5BVW | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - 1.69 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Pickup point: Marina | Booked on: 17 Dec 2026 · 10:54 AM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  12:57 PM | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+ TXT: All bookings | XJ5BVW | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | Booked | TEST - 1.69 Refund  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Pickup point: Marina | Booked on: 17 Dec 2026 · 10:54 AM | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Collected by Joe Sharm Admin  ·  12:57 PM | Payment history:  +55 USD | Home | Manage | Bookings | Profile
+ NODES: All bookings@[540,263] | XJ5BVW@[540,424] | All@[82,563] | Unpaid@[215,563] | Deposit@[387,563] | Paid@[537,563] | Cancelled@[703,563] | Any date@[131,677] | Guests going today@[406,677] | Guests going tomorrow@[792,677] | Scan ticket@[540,827] | Tiran Island boat trip@[450,1007] | Booked@[927,1007] | XJ5BVW@[540,1095] | TEST - 1.69 Refund  ·  1 person  ·  @[540,1178] | Pickup point: Marina@[540,1252] | Booked on: 17 Dec 2026 · 10:54 AM@[540,1326] | Booking total@[473,1458] | 55 USD@[897,1458] | Paid so far@[473,1557] | 55 USD@[897,1557] | Remaining@[484,1656] | 0 USD@[908,1656] | Collected by Joe Sharm Admin  ·  12:@[540,1776] | Paid@[540,1850] | Payment history:  +55 USD@[540,1921] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### cancel it - scroll until the button is on screen #####
+ edit #1 at [540 424]
+ CODE 'XJ5BVW' at [540 1095]
+shot 169-refund-6-before-cancel
+saved xml 169-refund-6-before-cancel
+ md5-ok 169-refund-6-before-cancel
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | + 55 USD | Joe Sharm Admin  ·  17 Dec · 12:57 PM | Move to another date | Edit pickup point | Cancel booking
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | + 55 USD | Joe Sharm Admin  ·  17 Dec · 12:57 PM | Move to another date | Edit pickup point | Cancel booking
+ NODES: Pickup point@[194,130] | Marina@[639,133] | Tourist@[540,278] | Name@[143,417] | TEST - 1.69 Refund@[588,417] | Phone number@[215,564] | +201000009999@[612,564] | Booked on@[181,714] | 17 Dec 2026 · 10:54 AM@[626,714] | Payment@[485,882] | Paid@[972,882] | Payment method@[233,1008] | Paid@[678,1008] | Booking total@[202,1158] | 55 USD@[647,1158] | Paid so far@[180,1308] | 55 USD@[625,1308] | Remaining@[181,1458] | 0 USD@[626,1458] | Payment history@[540,1693] | + 55 USD@[239,1832] | Joe Sharm Admin  ·  17 Dec · 12:57 P@[684,1832] | Move to another date@[540,2027] | Edit pickup point@[540,2174] | Cancel booking@[540,2287]
+ TAP 'Cancel booking' at [540 2287]
+shot 169-refund-7-cancel-dialog
+saved xml 169-refund-7-cancel-dialog
+ md5-ok 169-refund-7-cancel-dialog
+ ON SCREEN: Cancel this booking? | TEST - 1.69 Refund  ·  XJ5BVW | Tiran Island boat trip | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person | 55 USD paid — refund owed | Free cancellation until 25 Dec · 10:30 AM | Keep booking | Yes, cancel
+ TXT: Cancel this booking? | TEST - 1.69 Refund  ·  XJ5BVW | Tiran Island boat trip | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person | 55 USD paid — refund owed | Free cancellation until 25 Dec · 10:30 AM | Keep booking | Yes, cancel
+ NODES: Cancel this booking?@[539,837] | TEST - 1.69 Refund  ·  XJ5BVW@[539,981] | Tiran Island boat trip@[539,1058] | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person@[539,1135] | 55 USD paid — refund owed@[539,1265] | Free cancellation until 25 Dec · 10:@[539,1342] | Keep booking@[539,1496] | Yes, cancel@[539,1629]
+ BOUNDS: Cancel this booking?@[193,782][886,893] w=693 h=111 | TEST - 1.69 Refund  ·  XJ5BVW@[225,945][854,1017] w=629 h=72 | Tiran Island boat trip@[225,1022][854,1094] w=629 h=72 | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 @[225,1099][854,1171] w=629 h=72 | 55 USD paid — refund owed@[193,1229][886,1301] w=693 h=72 | Free cancellation until 25 Dec@[193,1306][886,1378] w=693 h=72 | Keep booking@[193,1425][886,1567] w=693 h=142 | Yes, cancel@[193,1567][886,1692] w=693 h=125
+ TAP 'Yes, cancel' at [539 1629]
+shot 169-refund-8-cancelled
+saved xml 169-refund-8-cancelled
+ md5-ok 169-refund-8-cancelled
+ ON SCREEN: Why is this booking cancelled? | TEST - 1.69 Refund  ·  XJ5BVW | Customer asked | Bad weather | Boat or engine problem | Illness | Other | Pick a reason to continue. | Confirm cancellation | Back
+ TXT: Why is this booking cancelled? | TEST - 1.69 Refund  ·  XJ5BVW | Customer asked | Bad weather | Boat or engine problem | Illness | Other | Pick a reason to continue. | Confirm cancellation | Back
+ NODES: Why is this booking cancelled?@[540,1116] | TEST - 1.69 Refund  ·  XJ5BVW@[540,1219] | Customer asked@[508,1323] | Bad weather@[508,1460] | Boat or engine problem@[508,1597] | Illness@[508,1734] | Other@[508,1871] | Pick a reason to continue.@[540,1997] | Confirm cancellation@[540,2103] | Back@[540,2239]
+##### reopen cancelled - refund button #####
+ edit #1 at [540 424]
+ CODE 'XJ5BVW' at [540 1095]
+shot 169-refund-9-cancelled-detail
+saved xml 169-refund-9-cancelled-detail
+ md5-ok 169-refund-9-cancelled-detail
+ ON SCREEN: Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | + 55 USD | Joe Sharm Admin  ·  17 Dec · 12:57 PM | Move to another date | Edit pickup point | Cancel booking | Close
+ TXT: Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Payment history | + 55 USD | Joe Sharm Admin  ·  17 Dec · 12:57 PM | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Tourist@[540,131] | Name@[143,219] | TEST - 1.69 Refund@[588,219] | Phone number@[215,366] | +201000009999@[612,366] | Booked on@[181,516] | 17 Dec 2026 · 10:54 AM@[626,516] | Payment@[485,684] | Paid@[972,684] | Payment method@[233,810] | Paid@[678,810] | Booking total@[202,960] | 55 USD@[647,960] | Paid so far@[180,1110] | 55 USD@[625,1110] | Remaining@[181,1260] | 0 USD@[626,1260] | Payment history@[540,1495] | + 55 USD@[239,1634] | Joe Sharm Admin  ·  17 Dec · 12:57 P@[684,1634] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ BOUNDS: Tourist@[53,128][1027,135] w=974 h=7 | Name@[95,183][191,255] w=96 h=72 | TEST - 1.69 Refund@[217,178][959,261] w=742 h=83 | Phone number@[95,330][335,402] w=240 h=72 | +201000009999@[335,325][890,408] w=555 h=83 | Booked on@[95,480][268,552] w=173 h=72 | 17 Dec 2026 · 10:54 AM@[294,475][959,558] w=665 h=83 | Payment@[53,643][918,726] w=865 h=83 | Paid@[918,643][1027,725] w=109 h=82 | Payment method@[95,774][371,846] w=276 h=72 | Paid@[397,769][959,852] w=562 h=83 | Booking total@[95,924][310,996] w=215 h=72 | 55 USD@[336,919][959,1002] w=623 h=83 | Paid so far@[95,1074][265,1146] w=170 h=72 | 55 USD@[291,1069][959,1152] w=668 h=83 | Remaining@[95,1224][267,1296] w=172 h=72 | 0 USD@[293,1219][959,1302] w=666 h=83 | Payment history@[53,1441][1027,1550] w=974 h=109 | + 55 USD@[95,1593][383,1676] w=288 h=83 | Joe Sharm Admin  ·  17 Dec · 1@[383,1598][985,1670] w=602 h=72 | Move to another date@[53,1766][1027,1892] w=974 h=126 | Edit pickup point@[53,1913][1027,2039] w=974 h=126 | Cancel booking@[53,2039][1027,2159] w=974 h=120 | Close@[53,2159][1027,2295] w=974 h=136
+##### refund texts on screen #####
+ refund button candidate: []
+##### reload - does it persist #####
+ edit #1 at [540 424]
+ CODE 'XJ5BVW' at [540 1095]
+shot 169-refund-11-reload
+saved xml 169-refund-11-reload
+ md5-ok 169-refund-11-reload
+ ON SCREEN: Tiran Island boat trip | XJ5BVW | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD
+ TXT: Tiran Island boat trip | XJ5BVW | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.69 Refund | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 10:54 AM | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD
+ NODES: Tiran Island boat trip@[540,230] | XJ5BVW@[134,356] | Booked@[315,356] | Trip@[540,491] | Date and time@[208,630] | Sat, 26 Dec · ⁦8:30⁩ AM@[653,630] | Number of seats@[228,780] | 1@[673,780] | Pickup point@[194,930] | Marina@[639,930] | Tourist@[540,1111] | Name@[143,1250] | TEST - 1.69 Refund@[588,1250] | Phone number@[215,1397] | +201000009999@[612,1397] | Booked on@[181,1547] | 17 Dec 2026 · 10:54 AM@[626,1547] | Payment@[485,1715] | Paid@[972,1715] | Payment method@[233,1841] | Paid@[678,1841] | Booking total@[202,1991] | 55 USD@[647,1991] | Paid so far@[180,2141] | 55 USD@[625,2141] | Remaining@[181,2291] | 0 USD@[626,2291]
+ BOUNDS: Tiran Island boat trip@[53,175][1027,286] w=974 h=111 | XJ5BVW@[53,312][215,400] w=162 h=88 | Booked@[236,312][394,400] w=158 h=88 | Trip@[53,437][1027,546] w=974 h=109 | Date and time@[95,594][321,666] w=226 h=72 | Sat, 26 Dec · ⁦8:30⁩ AM@[347,589][959,672] w=612 h=83 | Number of seats@[95,744][361,816] w=266 h=72 | 1@[387,739][959,822] w=572 h=83 | Pickup point@[95,894][294,966] w=199 h=72 | Marina@[320,889][959,972] w=639 h=83 | Tourist@[53,1057][1027,1166] w=974 h=109 | Name@[95,1214][191,1286] w=96 h=72 | TEST - 1.69 Refund@[217,1209][959,1292] w=742 h=83 | Phone number@[95,1361][335,1433] w=240 h=72 | +201000009999@[335,1356][890,1439] w=555 h=83 | Booked on@[95,1511][268,1583] w=173 h=72 | 17 Dec 2026 · 10:54 AM@[294,1506][959,1589] w=665 h=83 | Payment@[53,1674][918,1757] w=865 h=83 | Paid@[918,1674][1027,1756] w=109 h=82 | Payment method@[95,1805][371,1877] w=276 h=72 | Paid@[397,1800][959,1883] w=562 h=83 | Booking total@[95,1955][310,2027] w=215 h=72 | 55 USD@[336,1950][959,2033] w=623 h=83 | Paid so far@[95,2105][265,2177] w=170 h=72 | 55 USD@[291,2100][959,2183] w=668 h=83 | Remaining@[95,2255][267,2327] w=172 h=72 | 0 USD@[293,2250][959,2333] w=666 h=83
+##### departures: Manage -> trip -> menus #####
+shot 169-manage-list
+saved xml 169-manage-list
+ md5-ok 169-manage-list
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ NODES: Manage trips@[482,263] | +@[980,263] | Tiran Island boat trip@[563,435] | 55 USD  ·  per person@[563,518] | Fri, 18 Dec · ⁦8:30⁩ AM@[563,595] | 20 of 20 left@[563,663] | Visible@[365,749] | ⋯@[943,593] | Submarine@[563,924] | 33 USD  ·  per person@[563,1007] | Fri, 18 Dec · ⁦10:00⁩ AM@[563,1084] | 20 of 20 left@[563,1152] | Visible@[365,1238] | ⋯@[943,1082] | Boat trip to Ras Mohammed and White @[563,1441] | 61 USD  ·  per person@[563,1551] | Sat, 19 Dec · ⁦9:00⁩ AM@[563,1628] | 20 of 20 left@[563,1696] | Visible@[365,1782] | ⋯@[943,1599] | Speed boat adventure@[563,1957] | 44 USD  ·  per person@[563,2040] | Sat, 19 Dec · ⁦11:00⁩ AM@[563,2110] | ⋯@[943,2094] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'Tiran Island boat trip' at [563 435]
+shot 169-manage-trip
+saved xml 169-manage-trip
+ md5-ok 169-manage-trip
+ ON SCREEN: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Tiran Island boat trip | Short description | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Edit trip@[540,363] | Details@[540,536] | Existing bookings are kept. Seats st@[540,635] | Times: Sharm El Sheikh (Africa/Cairo@[540,712] | Title in English@[540,823] | Tiran Island boat trip@[540,959] | Short description@[540,1106] | Sunbathe, snorkel or dive in the cle@[540,1279] | Included in the price, one per line@[540,1463] | Included in the price, one per line@[540,1636] | Paid extra in cash, one per line@[540,1820] | Paid extra in cash, one per line@[540,1915] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Edit trip@[164,146][1048,257] w=884 h=111 | Edit trip@[42,308][1038,419] w=996 h=111 | Details@[42,482][1038,591] w=996 h=109 | Existing bookings are kept. Se@[42,602][1038,668] w=996 h=66 | Times: Sharm El Sheikh (Africa@[42,679][1038,745] w=996 h=66 | Title in English@[42,771][1038,875] w=996 h=104 | Tiran Island boat trip@[42,886][1038,1033] w=996 h=147 | Short description@[42,1054][1038,1158] w=996 h=104 | Sunbathe, snorkel or dive in t@[42,1169][1038,1390] w=996 h=221 | Included in the price, one per@[42,1411][1038,1515] w=996 h=104 | Included in the price, one per@[42,1526][1038,1747] w=996 h=221 | Paid extra in cash, one per li@[42,1768][1038,1872] w=996 h=104 | Paid extra in cash, one per li@[42,1883][1038,1947] w=996 h=64 | Save changes@[42,1968][1038,2115] w=996 h=147 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+##### clickable nodes on the trip page #####
+ CLICKABLE: ←@[74,202] | Tiran Island boat trip@[540,959] | Sunbathe, snorkel or dive in t@[540,1279] | Included in the price, one per@[540,1636] | Paid extra in cash, one per li@[540,1915] | Save changes@[540,2041]
+ CLICKABLE: ←@[74,202] | Tiran Island boat trip@[540,959] | Sunbathe, snorkel or dive in t@[540,1279] | Included in the price, one per@[540,1636] | Paid extra in cash, one per li@[540,1915] | Save changes@[540,2041]
+ TAP 'Change departure' at []
+ no Change departure
+ TAP 'Departures' at []
+ no Departures label
+no crash
+--- 1.69 refund + departures done ---
+total 7128
+-rw-r--r-- 1 runner runner  394296 Dec 17 11:03 169-manage-list.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 11:03 169-manage-list.xml
+-rw-r--r-- 1 runner runner  165720 Dec 17 11:03 169-manage-trip.png
+-rw-r--r-- 1 runner runner   13155 Dec 17 11:03 169-manage-trip.xml
+-rw-r--r-- 1 runner runner  160347 Dec 17 10:55 169-refund-1-created.png
+-rw-r--r-- 1 runner runner    4220 Dec 17 10:55 169-refund-1-created.xml
+-rw-r--r-- 1 runner runner  143531 Dec 17 11:02 169-refund-11-reload.png
+-rw-r--r-- 1 runner runner   18592 Dec 17 11:02 169-refund-11-reload.xml
+-rw-r--r-- 1 runner runner  148815 Dec 17 10:56 169-refund-2-detail.png
+-rw-r--r-- 1 runner runner   18605 Dec 17 10:56 169-refund-2-detail.xml
+-rw-r--r-- 1 runner runner  149038 Dec 17 10:56 169-refund-3-detail-2.png
+-rw-r--r-- 1 runner runner   16265 Dec 17 10:56 169-refund-3-detail-2.xml
+-rw-r--r-- 1 runner runner  169612 Dec 17 10:56 169-refund-4-collect-sheet.png
+-rw-r--r-- 1 runner runner    5232 Dec 17 10:56 169-refund-4-collect-sheet.xml
+-rw-r--r-- 1 runner runner  198180 Dec 17 10:57 169-refund-5-collected.png
+-rw-r--r-- 1 runner runner   19769 Dec 17 10:57 169-refund-5-collected.xml
+-rw-r--r-- 1 runner runner  147927 Dec 17 10:58 169-refund-6-before-cancel.png
+-rw-r--r-- 1 runner runner   17611 Dec 17 10:58 169-refund-6-before-cancel.xml
+-rw-r--r-- 1 runner runner  185994 Dec 17 10:59 169-refund-7-cancel-dialog.png
+-rw-r--r-- 1 runner runner    4960 Dec 17 10:59 169-refund-7-cancel-dialog.xml
+-rw-r--r-- 1 runner runner  147682 Dec 17 10:59 169-refund-8-cancelled.png
+-rw-r--r-- 1 runner runner    8572 Dec 17 10:59 169-refund-8-cancelled.xml
+-rw-r--r-- 1 runner runner  144702 Dec 17 11:01 169-refund-9-cancelled-detail.png
+-rw-r--r-- 1 runner runner   16592 Dec 17 11:01 169-refund-9-cancelled-detail.xml
+-rw-r--r-- 1 runner runner 4910996 Dec 17 11:03 lc.txt

@@ -1,0 +1,3 @@
+release v1.69
+/tmp/apk/v145.apk 6802944
+cf64783eef80ad8025ad628e12213138592f74605148accd3e81ff28c0be55f0  /tmp/apk/v145.apk
