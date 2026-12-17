@@ -1,0 +1,273 @@
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.63
+ VERSIONCODE OK 65
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+shot 163-admin-en-profile-version
+saved xml 163-admin-en-profile-version
+ md5-ok 163-admin-en-profile-version
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 15 | Active bookings | 6 | Boarded | 1 | Cancelled | 8 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+##### switch to AR: create a QA booking then shoot the AR cancel sheet #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 15 | Active bookings | 6 | Boarded | 1 | Cancelled | 8 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TAP 'AR' at [894 909]
+ AR LANG OK
+ TAP 'إضافة حجز' at [546 1562]
+ TAP 'رحلة مركب لجزيرة تيران' at [666 522]
+shot 163-admin-ar-qa-form
+saved xml 163-admin-ar-qa-form
+ md5-ok 163-admin-ar-qa-form
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | رحلة مركب لجزيرة تيران@[638,376] | تغيير الرحلة@[140,377] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[540,515] | تغيير الموعد@[540,628] | الاسم@[540,759] | أحمد حسن@[540,884] | رقم التليفون@[540,1031] | +20 100 000 0000@[540,1156] | مكان الاستلام@[540,1303] | اسم الفندق أو العنوان@[540,1428] | عدد المقاعد@[540,1575] | 1@[540,1700] | المطلوب تحصيله@[607,1900] | ⁦55 دولار⁩@[151,1900] | احجز بـ⁦55 دولار⁩@[540,2081] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ BOUNDS: إضافة حجز@[64,146][948,257] w=884 h=111 | →@[948,144][1064,260] w=116 h=116 | رحلة مركب لجزيرة تيران@[238,335][1038,418] w=800 h=83 | تغيير الرحلة@[42,319][238,435] w=196 h=116 | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[42,461][1038,570] w=996 h=109 | تغيير الموعد@[42,570][1038,686] w=996 h=116 | الاسم@[42,723][1038,795] w=996 h=72 | أحمد حسن@[42,811][1038,958] w=996 h=147 | رقم التليفون@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | مكان الاستلام@[42,1267][1038,1339] w=996 h=72 | اسم الفندق أو العنوان@[42,1355][1038,1502] w=996 h=147 | عدد المقاعد@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | المطلوب تحصيله@[218,1864][996,1936] w=778 h=72 | ⁦55 دولار⁩@[84,1859][218,1942] w=134 h=83 | احجز بـ⁦55 دولار⁩@[42,2027][1038,2136] w=996 h=109 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | الإدارة@[540,2234][802,2300] w=262 h=66 | الحجوزات@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+ edit #1 at [540 884]
+ edit #2 at [540 1156]
+ bottom CTA at [540 2081]
+shot 163-admin-ar-qa-after-create
+saved xml 163-admin-ar-qa-after-create
+ md5-ok 163-admin-ar-qa-after-create
+ ON SCREEN: الحجز اتضاف | ‪UQZCHH‬ | TEST - 1.62 Review  ·  شخص واحد | رحلة مركب لجزيرة تيران  ·  السبت، 26 ديسمبر · ⁦8:30⁩ ص | تم | الحجز بتاعي
+ TXT: الحجز اتضاف | ‪UQZCHH‬ | TEST - 1.62 Review  ·  شخص واحد | رحلة مركب لجزيرة تيران  ·  السبت، 26 ديسمبر · ⁦8:30⁩ ص | تم | الحجز بتاعي
+ NODES: الحجز اتضاف@[540,1680] | ‪UQZCHH‬@[540,1839] | TEST - 1.62 Review  ·  شخص واحد@[540,1969] | رحلة مركب لجزيرة تيران  ·  السبت، 26@[540,2046] | تم@[797,2199] | الحجز بتاعي@[357,2199]
+ QA CODE: 
+##### AR move sheet (year check) #####
+ edit #1 at [540 424]
+ CODE 'HE9MYX' at [540 1095]
+shot 163-admin-ar-booking-detail-b
+saved xml 163-admin-ar-booking-detail-b
+ md5-ok 163-admin-ar-booking-detail-b
+ ON SCREEN: سوبر سفاري | ‪HE9MYX‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 16 ديسمبر · ⁦2:30⁩ م | عدد المقاعد | 1 | مكان الاستلام | hi | السائح | الاسم | Abdeelatif Fawzi | رقم التليفون | وقت الحجز | 16 ديسمبر 2026 · 8:51 ص | الدفع | مدفوع | طريقة الدفع | إجمالي الحجز | ⁦66 دولار⁩ | المدفوع | الباقي | ⁦0 دولار⁩
+ TAP 'تحويل لتاريخ تاني' at [540 2099]
+shot 163-admin-ar-move
+saved xml 163-admin-ar-move
+ md5-ok 163-admin-ar-move
+ ON SCREEN: تحويل الحجز | × | سوبر سفاري  ·  الأربعاء، 16 ديسمبر · ⁦2:30⁩ م | السبت | 19 ديسمبر | ⁦2:30⁩ م | فاضل 20 مقعدًا | الأربعاء | 23 ديسمبر | 26 ديسمبر | 30 ديسمبر | 2 يناير 2027 | 6 يناير 2027 | 9 يناير 2027 | 13 يناير 2027
+ TXT: تحويل الحجز | × | سوبر سفاري  ·  الأربعاء، 16 ديسمبر · ⁦2:30⁩ م | السبت | 19 ديسمبر | ⁦2:30⁩ م | فاضل 20 مقعدًا | الأربعاء | 23 ديسمبر | 26 ديسمبر | 30 ديسمبر | 2 يناير 2027 | 6 يناير 2027 | 9 يناير 2027 | 13 يناير 2027
+ NODES: تحويل الحجز@[598,258] | ×@[111,258] | سوبر سفاري  ·  الأربعاء، 16 ديسمبر ·@[540,366] | السبت@[729,483] | 19 ديسمبر@[729,557] | ⁦2:30⁩ م@[729,635] | فاضل 20 مقعدًا@[316,560] | الأربعاء@[729,707] | 23 ديسمبر@[729,781] | ⁦2:30⁩ م@[729,859] | فاضل 20 مقعدًا@[316,784] | السبت@[729,931] | 26 ديسمبر@[729,1005] | ⁦2:30⁩ م@[729,1083] | فاضل 20 مقعدًا@[316,1008] | الأربعاء@[729,1155] | 30 ديسمبر@[729,1229] | ⁦2:30⁩ م@[729,1307] | فاضل 20 مقعدًا@[316,1232] | السبت@[729,1379] | 2 يناير 2027@[729,1453] | ⁦2:30⁩ م@[729,1531] | فاضل 20 مقعدًا@[316,1456] | الأربعاء@[729,1603] | 6 يناير 2027@[729,1677] | ⁦2:30⁩ م@[729,1755] | فاضل 20 مقعدًا@[316,1680] | السبت@[729,1827] | 9 يناير 2027@[729,1901] | ⁦2:30⁩ م@[729,1979] | فاضل 20 مقعدًا@[316,1904] | الأربعاء@[729,2051] | 13 يناير 2027@[729,2125] | ⁦2:30⁩ م@[729,2203] | فاضل 20 مقعدًا@[316,2128] | السبت@[729,2263] | فاضل 20 مقعدًا@[316,2263]
+ BOUNDS: تحويل الحجز@[169,203][1027,314] w=858 h=111 | ×@[53,192][169,325] w=116 h=133 | سوبر سفاري  ·  الأربعاء، 16 دي@[53,330][1027,402] w=974 h=72 | السبت@[474,450][985,516] w=511 h=66 | 19 ديسمبر@[474,516][985,599] w=511 h=83 | ⁦2:30⁩ م@[474,599][985,671] w=511 h=72 | فاضل 20 مقعدًا@[190,524][442,596] w=252 h=72 | الأربعاء@[474,674][985,740] w=511 h=66 | 23 ديسمبر@[474,740][985,823] w=511 h=83 | ⁦2:30⁩ م@[474,823][985,895] w=511 h=72 | فاضل 20 مقعدًا@[190,748][442,820] w=252 h=72 | السبت@[474,898][985,964] w=511 h=66 | 26 ديسمبر@[474,964][985,1047] w=511 h=83 | ⁦2:30⁩ م@[474,1047][985,1119] w=511 h=72 | فاضل 20 مقعدًا@[190,972][442,1044] w=252 h=72 | الأربعاء@[474,1122][985,1188] w=511 h=66 | 30 ديسمبر@[474,1188][985,1271] w=511 h=83 | ⁦2:30⁩ م@[474,1271][985,1343] w=511 h=72 | فاضل 20 مقعدًا@[190,1196][442,1268] w=252 h=72 | السبت@[474,1346][985,1412] w=511 h=66 | 2 يناير 2027@[474,1412][985,1495] w=511 h=83 | ⁦2:30⁩ م@[474,1495][985,1567] w=511 h=72 | فاضل 20 مقعدًا@[190,1420][442,1492] w=252 h=72 | الأربعاء@[474,1570][985,1636] w=511 h=66 | 6 يناير 2027@[474,1636][985,1719] w=511 h=83 | ⁦2:30⁩ م@[474,1719][985,1791] w=511 h=72 | فاضل 20 مقعدًا@[190,1644][442,1716] w=252 h=72 | السبت@[474,1794][985,1860] w=511 h=66 | 9 يناير 2027@[474,1860][985,1943] w=511 h=83 | ⁦2:30⁩ م@[474,1943][985,2015] w=511 h=72 | فاضل 20 مقعدًا@[190,1868][442,1940] w=252 h=72 | الأربعاء@[474,2018][985,2084] w=511 h=66 | 13 يناير 2027@[474,2084][985,2167] w=511 h=83 | ⁦2:30⁩ م@[474,2167][985,2239] w=511 h=72 | فاضل 20 مقعدًا@[190,2092][442,2164] w=252 h=72 | السبت@[474,2242][985,2284] w=511 h=42 | فاضل 20 مقعدًا@[190,2242][442,2284] w=252 h=42
+##### switch to EN #####
+shot L0-profile-en
+saved xml L0-profile-en
+ md5-ok L0-profile-en
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 16 | الحجوزات الشغالة | 7 | اتسجل حضورهم | 1 | الملغية | 8 | الدخل المتوقع | ⁦451 دولار⁩ | الكاش المحصل | ⁦121 دولار⁩ | عدد الرحلات | كل الحسابات بحجوزاتها | المستخدمين | ‹ | الرئيسية | الإدارة | الحجوزات
+ TAP 'EN' at [894 909]
+ EN LANG OK
+##### EN prices #####
+ TAP 'Manage prices' at [532 1116]
+shot 163-admin-en-prices
+saved xml 163-admin-en-prices
+ md5-ok 163-admin-en-prices
+ ON SCREEN: ← | Prices | Price per person, in USD. Changes apply to new bookings only. | Tiran Island boat trip | 55 USD | Edit | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ TXT: ← | Prices | Price per person, in USD. Changes apply to new bookings only. | Tiran Island boat trip | 55 USD | Edit | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Prices@[606,201] | Price per person, in USD. Changes ap@[540,410] | Tiran Island boat trip@[435,611] | 55 USD@[743,610] | Edit@[906,611] | Submarine@[435,807] | 33 USD@[743,807] | Edit@[906,807] | Boat trip to Ras Mohammed and White @[435,1004] | 61 USD@[743,1003] | Edit@[906,1004] | Speed boat adventure@[435,1205] | 44 USD@[743,1204] | Edit@[906,1205] | Super Safari@[435,1401] | 66 USD@[743,1401] | Edit@[906,1401] | Bedouin dinner with camel ride@[435,1598] | 39 USD@[743,1597] | Edit@[906,1598] | Evening cruise@[435,1794] | 50 USD@[743,1794] | Edit@[906,1794] | Sharm El Sheikh city tour@[435,1991] | 28 USD@[743,1990] | Edit@[906,1991] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Prices@[164,146][1048,257] w=884 h=111 | Price per person, in USD. Chan@[42,350][1038,470] w=996 h=120 | Tiran Island boat trip@[232,533][639,689] w=407 h=156 | 55 USD@[671,566][816,655] w=145 h=89 | Edit@[848,553][964,669] w=116 h=116 | Submarine@[232,760][639,854] w=407 h=94 | 33 USD@[671,763][816,852] w=145 h=89 | Edit@[848,749][964,865] w=116 h=116 | Boat trip to Ras Mohammed and @[232,926][639,1082] w=407 h=156 | 61 USD@[671,959][816,1048] w=145 h=89 | Edit@[848,946][964,1062] w=116 h=116 | Speed boat adventure@[232,1127][639,1283] w=407 h=156 | 44 USD@[671,1160][816,1249] w=145 h=89 | Edit@[848,1147][964,1263] w=116 h=116 | Super Safari@[232,1354][639,1448] w=407 h=94 | 66 USD@[671,1357][816,1446] w=145 h=89 | Edit@[848,1343][964,1459] w=116 h=116 | Bedouin dinner with camel ride@[232,1520][639,1676] w=407 h=156 | 39 USD@[671,1553][816,1642] w=145 h=89 | Edit@[848,1540][964,1656] w=116 h=116 | Evening cruise@[232,1747][639,1841] w=407 h=94 | 50 USD@[671,1750][816,1839] w=145 h=89 | Edit@[848,1736][964,1852] w=116 h=116 | Sharm El Sheikh city tour@[232,1913][639,2069] w=407 h=156 | 28 USD@[671,1946][816,2035] w=145 h=89 | Edit@[848,1933][964,2049] w=116 h=116 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+##### EN manage trips + trip edit #####
+shot 163-admin-en-manage-top
+saved xml 163-admin-en-manage-top
+ md5-ok 163-admin-en-manage-top
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Thu, 17 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Thu, 17 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+shot 163-admin-en-manage-bottom
+saved xml 163-admin-en-manage-bottom
+ md5-ok 163-admin-en-manage-bottom
+ ON SCREEN: Sat, 19 Dec · ⁦3:30⁩ PM | 20 of 20 left | Visible | ⋯ | Evening cruise | 50 USD  ·  per person | Sun, 20 Dec · ⁦5:30⁩ PM | Sharm El Sheikh city tour | 28 USD  ·  per person | Mon, 21 Dec · ⁦9:30⁩ AM | + Add trip | Chat with us | Home | Manage | Bookings | Profile
+ TXT: Sat, 19 Dec · ⁦3:30⁩ PM | 20 of 20 left | Visible | ⋯ | Evening cruise | 50 USD  ·  per person | Sun, 20 Dec · ⁦5:30⁩ PM | Sharm El Sheikh city tour | 28 USD  ·  per person | Mon, 21 Dec · ⁦9:30⁩ AM | + Add trip | Chat with us | Home | Manage | Bookings | Profile
+ CLICKABLE: ⋯@[943,154] | ⋯@[943,634] | ⋯@[943,1123] | + Add trip@[540,1461] | Chat with us@[540,1788]
+ dots button at [943 634]
+shot 163-admin-en-trip-menu
+saved xml 163-admin-en-trip-menu
+ md5-ok 163-admin-en-trip-menu
+ ON SCREEN: More actions | Edit trip | Change price | Hide from guests
+ TXT: More actions | Edit trip | Change price | Hide from guests
+ CLICKABLE: Edit trip@[540,1202] | Change price@[540,1318] | Hide from guests@[540,1434]
+ TAP 'Edit trip' at [540 1202]
+shot 163-admin-en-trip-edit
+saved xml 163-admin-en-trip-edit
+ md5-ok 163-admin-en-trip-edit
+ ON SCREEN: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Evening cruise | Short description | An evening on the open Red Sea. Oriental music, a show and a romantic dinner, with the lights of Sharm on the coast. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Details | Existing bookings are kept. Seats stay with each departure. | Times: Sharm El Sheikh (Africa/Cairo) | Title in English | Evening cruise | Short description | An evening on the open Red Sea. Oriental music, a show and a romantic dinner, with the lights of Sharm on the coast. | Included in the price, one per line | Paid extra in cash, one per line | Save changes | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Edit trip@[606,201] | Edit trip@[540,363] | Details@[540,536] | Existing bookings are kept. Seats st@[540,635] | Times: Sharm El Sheikh (Africa/Cairo@[540,712] | Title in English@[540,823] | Evening cruise@[540,959] | Short description@[540,1106] | An evening on the open Red Sea. Orie@[540,1279] | Included in the price, one per line@[540,1463] | Included in the price, one per line@[540,1636] | Paid extra in cash, one per line@[540,1820] | Paid extra in cash, one per line@[540,1915] | Save changes@[540,2041] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 163-admin-en-trip-edit-2
+saved xml 163-admin-en-trip-edit-2
+ md5-ok 163-admin-en-trip-edit-2
+ ON SCREEN: ← | Edit trip | Short description | An evening on the open Red Sea. Oriental music, a show and a romantic dinner, with the lights of Sharm on the coast. | Included in the price, one per line | Paid extra in cash, one per line | Price and schedule | Price in USD | 45 | Seats | 20 | Hours | 5 | Child price (per child, USD) | 0 | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Short description | An evening on the open Red Sea. Oriental music, a show and a romantic dinner, with the lights of Sharm on the coast. | Included in the price, one per line | Paid extra in cash, one per line | Price and schedule | Price in USD | 45 | Seats | 20 | Hours | 5 | Child price (per child, USD) | 0 | Save changes | Home | Manage | Bookings | Profile
+shot 163-admin-en-trip-edit-3
+saved xml 163-admin-en-trip-edit-3
+ md5-ok 163-admin-en-trip-edit-3
+ ON SCREEN: ← | Edit trip | Paid extra in cash, one per line | Price and schedule | Price in USD | 45 | Seats | 20 | Hours | 5 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | yyyy-mm-dd | Season to (yyyy-mm-dd) | Clear | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Edit trip | Paid extra in cash, one per line | Price and schedule | Price in USD | 45 | Seats | 20 | Hours | 5 | Child price (per child, USD) | 0 | Season discount % | Season from (yyyy-mm-dd) | yyyy-mm-dd | Season to (yyyy-mm-dd) | Clear | Save changes | Home | Manage | Bookings | Profile
+##### EN tools screens #####
+ TAP 'Manifest' at [533 1603]
+shot 163-admin-en-manifest
+saved xml 163-admin-en-manifest
+ md5-ok 163-admin-en-manifest
+ ON SCREEN: ← | Manifest | Thu, 17 Dec | Tiran Island boat trip | 0 of 3 checked in | ⁦8:30⁩ AM |   ·   | 3 people | Test DesignReview | Not checked in | 1 person | Home | Manage | Bookings | Profile
+ TAP 'Scan log' at [533 1723]
+shot 163-admin-en-scanlog
+saved xml 163-admin-en-scanlog
+ md5-ok 163-admin-en-scanlog
+ ON SCREEN: ← | Scan log | Today | This week | All | Nobody has been checked in yet | Every check-in and reset lands here. | Home | Manage | Bookings | Profile
+ TAP 'Roles' at [533 1787]
+shot 163-admin-en-roles
+saved xml 163-admin-en-roles
+ md5-ok 163-admin-en-roles
+ ON SCREEN: ← | Roles | Who is an admin and who is a tourist. This list is read only. | Search name or email | Admins  3 | Fawzi Abdallatif | zezofawzi1@gmail.com | Admin | Joe Fun | joefun102030@gmail.com | Joe Sharm Admin | zezofawzi1+zzadmin@gmail.com | Tourists  8 | Abdeelatif Fawzi | fawziqp@gmail.com | Tourist | Gemy | gemy151515@gmail.com | QA OneTwenty | zezofawzi1+zz1201797259903@gmail.com | Test DesignReview | qa16dec.b@gmail.com | qa16dec.c@gmail.com | Home | Manage | Bookings | Profile
+ TAP 'Scan ticket' at [283 1256]
+shot 163-admin-en-scan-sheet
+saved xml 163-admin-en-scan-sheet
+ md5-ok 163-admin-en-scan-sheet
+ ON SCREEN: Scan ticket | The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here. | Ticket code | Scan QR with camera | Find booking
+shot 163-admin-en-profile
+saved xml 163-admin-en-profile
+ md5-ok 163-admin-en-profile
+ ON SCREEN: × | ? | Code not found | Try again | Close | Home | Manage | Bookings | Profile
+ TAP 'Settings' at [533 1871]
+ TAP 'Business details' at [540 554]
+shot 163-admin-en-business-details
+saved xml 163-admin-en-business-details
+ md5-ok 163-admin-en-business-details
+ ON SCREEN: ← | Settings | Business | Business details | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save numbers | App | Home | Manage | Bookings | Profile
+##### EN add booking 3 steps #####
+ TAP 'Add booking' at [533 1463]
+shot 163-admin-en-addbooking-1
+saved xml 163-admin-en-addbooking-1
+ md5-ok 163-admin-en-addbooking-1
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ TAP 'Tiran Island boat trip' at [413 522]
+shot 163-admin-en-addbooking-2
+saved xml 163-admin-en-addbooking-2
+ md5-ok 163-admin-en-addbooking-2
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · ⁦8:30⁩ AM | 17 left | Fri, 18 Dec · ⁦8:30⁩ AM | 20 left | Sat, 19 Dec · ⁦8:30⁩ AM | Sun, 20 Dec · ⁦8:30⁩ AM | Mon, 21 Dec · ⁦8:30⁩ AM | Tue, 22 Dec · ⁦8:30⁩ AM | Wed, 23 Dec · ⁦8:30⁩ AM | Thu, 24 Dec · ⁦8:30⁩ AM | Fri, 25 Dec · ⁦8:30⁩ AM | 19 left | Sat, 26 Dec · ⁦8:30⁩ AM | 18 left | Sun, 27 Dec · ⁦8:30⁩ AM | Home | Manage | Bookings | Profile
+shot 163-admin-en-addbooking-3
+saved xml 163-admin-en-addbooking-3
+ md5-ok 163-admin-en-addbooking-3
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Pickup point | Hotel name or address | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Tiran Island boat trip@[424,376] | Change trip@[922,377] | Sat, 26 Dec · ⁦8:30⁩ AM@[540,515] | Change departure@[540,628] | Name@[540,759] | Ahmed Hassan@[540,884] | Phone number@[540,1031] | +20 100 000 0000@[540,1156] | Pickup point@[540,1303] | Hotel name or address@[540,1428] | Number of seats@[540,1575] | 1@[540,1700] | To collect@[473,1900] | 55 USD@[929,1900] | Book for 55 USD@[540,2081] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Add booking@[164,146][1048,257] w=884 h=111 | Tiran Island boat trip@[42,335][807,418] w=765 h=83 | Change trip@[807,319][1038,435] w=231 h=116 | Sat, 26 Dec · ⁦8:30⁩ AM@[42,461][1038,570] w=996 h=109 | Change departure@[42,570][1038,686] w=996 h=116 | Name@[42,723][1038,795] w=996 h=72 | Ahmed Hassan@[42,811][1038,958] w=996 h=147 | Phone number@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | Pickup point@[42,1267][1038,1339] w=996 h=72 | Hotel name or address@[42,1355][1038,1502] w=996 h=147 | Number of seats@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | To collect@[84,1864][863,1936] w=779 h=72 | 55 USD@[863,1859][996,1942] w=133 h=83 | Book for 55 USD@[42,2027][1038,2136] w=996 h=109 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+##### EN paid detail + move #####
+ edit #1 at [540 424]
+ CODE 'HE9MYX' at [540 1095]
+shot 163-admin-en-booking-detail
+saved xml 163-admin-en-booking-detail
+ md5-ok 163-admin-en-booking-detail
+ ON SCREEN: Super Safari | HE9MYX | Booked | Trip | Date and time | Wed, 16 Dec · ⁦2:30⁩ PM | Number of seats | 1 | Pickup point | hi | Tourist | Name | Abdeelatif Fawzi | Phone number | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Paid | Payment method | Booking total | 66 USD | Paid so far | Remaining | 0 USD
+shot 163-admin-en-booking-detail-2
+saved xml 163-admin-en-booking-detail-2
+ md5-ok 163-admin-en-booking-detail-2
+ ON SCREEN: Tourist | Name | Abdeelatif Fawzi | Phone number | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Paid | Payment method | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | + 66 USD | Fawzi Abdallatif  ·  16 Dec · 9:58 PM | Move to another date | Edit pickup point | Cancel booking | Close
+ TXT: Tourist | Name | Abdeelatif Fawzi | Phone number | Booked on | 16 Dec 2026 · 8:51 AM | Payment | Paid | Payment method | Booking total | 66 USD | Paid so far | Remaining | 0 USD | Payment history | + 66 USD | Fawzi Abdallatif  ·  16 Dec · 9:58 PM | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Tourist@[540,244] | Name@[143,383] | Abdeelatif Fawzi@[588,383] | Phone number@[215,533] | Booked on@[181,683] | 16 Dec 2026 · 8:51 AM@[626,683] | Payment@[485,851] | Paid@[972,851] | Payment method@[233,977] | Paid@[678,977] | Booking total@[202,1127] | 66 USD@[647,1127] | Paid so far@[180,1277] | 66 USD@[625,1277] | Remaining@[181,1427] | 0 USD@[626,1427] | Payment history@[540,1662] | + 66 USD@[261,1801] | Fawzi Abdallatif  ·  16 Dec · 9:58 P@[706,1801] | Move to another date@[540,1996] | Edit pickup point@[540,2143] | Cancel booking@[540,2266] | Close@[540,2331]
+ BOUNDS: Tourist@[53,190][1027,299] w=974 h=109 | Name@[95,347][191,419] w=96 h=72 | Abdeelatif Fawzi@[217,342][959,425] w=742 h=83 | Phone number@[95,497][335,569] w=240 h=72 | Booked on@[95,647][268,719] w=173 h=72 | 16 Dec 2026 · 8:51 AM@[294,642][959,725] w=665 h=83 | Payment@[53,810][918,893] w=865 h=83 | Paid@[918,810][1027,892] w=109 h=82 | Payment method@[95,941][371,1013] w=276 h=72 | Paid@[397,936][959,1019] w=562 h=83 | Booking total@[95,1091][310,1163] w=215 h=72 | 66 USD@[336,1086][959,1169] w=623 h=83 | Paid so far@[95,1241][265,1313] w=170 h=72 | 66 USD@[291,1236][959,1319] w=668 h=83 | Remaining@[95,1391][267,1463] w=172 h=72 | 0 USD@[293,1386][959,1469] w=666 h=83 | Payment history@[53,1608][1027,1717] w=974 h=109 | + 66 USD@[95,1760][428,1843] w=333 h=83 | Fawzi Abdallatif  ·  16 Dec · @[428,1765][985,1837] w=557 h=72 | Move to another date@[53,1933][1027,2059] w=974 h=126 | Edit pickup point@[53,2080][1027,2206] w=974 h=126 | Cancel booking@[53,2206][1027,2326] w=974 h=120 | Close@[53,2326][1027,2337] w=974 h=11
+ TAP 'Move to another date' at [540 1996]
+shot 163-admin-en-move
+saved xml 163-admin-en-move
+ md5-ok 163-admin-en-move
+ ON SCREEN: Move this booking | × | Super Safari  ·  Wed, 16 Dec · ⁦2:30⁩ PM | Sat | 19 Dec | ⁦2:30⁩ PM | 20 left | Wed | 23 Dec | 26 Dec | 30 Dec | 2 Jan 2027 | 6 Jan 2027 | 9 Jan 2027 | 13 Jan 2027
+##### EN cancelled booking scrolled to the bottom (Cancelled on + Refund) #####
+ edit #1 at [540 424]
+ CODE 'NSTNM3' at [540 1095]
+shot 163-admin-en-cancelled-top
+saved xml 163-admin-en-cancelled-top
+ md5-ok 163-admin-en-cancelled-top
+ ON SCREEN: Tiran Island boat trip | NSTNM3 | Cancelled | Trip | Date and time | Thu, 17 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled on | 16 Dec · 6:37 PM | Cancelled by | Payment | Paid | Payment method | Booking total | 55 USD
+shot 163-admin-en-cancelled-2
+saved xml 163-admin-en-cancelled-2
+ md5-ok 163-admin-en-cancelled-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled on | 16 Dec · 6:37 PM | Cancelled by | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Refund | Check refund with the office | Payment history
+ TXT: Pickup point | Marina | Tourist | Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled on | 16 Dec · 6:37 PM | Cancelled by | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Refund | Check refund with the office | Payment history
+ NODES: Pickup point@[194,213] | Marina@[639,213] | Tourist@[540,394] | Name@[143,533] | TEST - Design Review@[588,533] | Phone number@[215,680] | +1012345678@[612,680] | Booked on@[181,830] | 16 Dec 2026 · 3:30 PM@[626,830] | Cancelled on@[197,980] | 16 Dec · 6:37 PM@[642,980] | Cancelled by@[195,1130] | TEST - Design Review@[640,1130] | Payment@[485,1298] | Paid@[972,1298] | Payment method@[233,1424] | Paid@[678,1424] | Booking total@[202,1574] | 55 USD@[647,1574] | Paid so far@[180,1724] | 55 USD@[625,1724] | Remaining@[181,1874] | 0 USD@[626,1874] | Refund@[152,2024] | Check refund with the office@[597,2024] | Payment history@[540,2259]
+shot 163-admin-en-cancelled-3
+saved xml 163-admin-en-cancelled-3
+ md5-ok 163-admin-en-cancelled-3
+ ON SCREEN: Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled on | 16 Dec · 6:37 PM | Cancelled by | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Refund | Check refund with the office | Payment history | + 55 USD | Joe Sharm Admin  ·  16 Dec · 5:30 PM | Close
+ TXT: Name | TEST - Design Review | Phone number | +1012345678 | Booked on | 16 Dec 2026 · 3:30 PM | Cancelled on | 16 Dec · 6:37 PM | Cancelled by | Payment | Paid | Payment method | Booking total | 55 USD | Paid so far | Remaining | 0 USD | Refund | Check refund with the office | Payment history | + 55 USD | Joe Sharm Admin  ·  16 Dec · 5:30 PM | Close
+no crash
+--- 1.59 admin screens AR + detail done ---
+total 18424
+-rw-r--r-- 1 runner runner   143002 Dec 16 23:58 163-admin-ar-booking-detail-b.png
+-rw-r--r-- 1 runner runner    18742 Dec 16 23:58 163-admin-ar-booking-detail-b.xml
+-rw-r--r-- 1 runner runner   205202 Dec 16 23:58 163-admin-ar-move.png
+-rw-r--r-- 1 runner runner    27515 Dec 16 23:58 163-admin-ar-move.xml
+-rw-r--r-- 1 runner runner   170771 Dec 16 23:57 163-admin-ar-qa-after-create.png
+-rw-r--r-- 1 runner runner     4286 Dec 16 23:57 163-admin-ar-qa-after-create.xml
+-rw-r--r-- 1 runner runner   145231 Dec 16 23:56 163-admin-ar-qa-form.png
+-rw-r--r-- 1 runner runner    14486 Dec 16 23:56 163-admin-ar-qa-form.xml
+-rw-r--r-- 1 runner runner   149614 Dec 17 00:06 163-admin-en-addbooking-1.png
+-rw-r--r-- 1 runner runner    19247 Dec 17 00:06 163-admin-en-addbooking-1.xml
+-rw-r--r-- 1 runner runner   192200 Dec 17 00:06 163-admin-en-addbooking-2.png
+-rw-r--r-- 1 runner runner    24396 Dec 17 00:06 163-admin-en-addbooking-2.xml
+-rw-r--r-- 1 runner runner   138029 Dec 17 00:06 163-admin-en-addbooking-3.png
+-rw-r--r-- 1 runner runner    14286 Dec 17 00:06 163-admin-en-addbooking-3.xml
+-rw-r--r-- 1 runner runner   143257 Dec 17 00:08 163-admin-en-booking-detail-2.png
+-rw-r--r-- 1 runner runner    17225 Dec 17 00:08 163-admin-en-booking-detail-2.xml
+-rw-r--r-- 1 runner runner   133703 Dec 17 00:08 163-admin-en-booking-detail.png
+-rw-r--r-- 1 runner runner    18535 Dec 17 00:08 163-admin-en-booking-detail.xml
+-rw-r--r-- 1 runner runner   144129 Dec 17 00:05 163-admin-en-business-details.png
+-rw-r--r-- 1 runner runner    12969 Dec 17 00:05 163-admin-en-business-details.xml
+-rw-r--r-- 1 runner runner   150780 Dec 17 00:09 163-admin-en-cancelled-2.png
+-rw-r--r-- 1 runner runner    20572 Dec 17 00:09 163-admin-en-cancelled-2.xml
+-rw-r--r-- 1 runner runner   158272 Dec 17 00:10 163-admin-en-cancelled-3.png
+-rw-r--r-- 1 runner runner    19271 Dec 17 00:10 163-admin-en-cancelled-3.xml
+-rw-r--r-- 1 runner runner   153119 Dec 17 00:09 163-admin-en-cancelled-top.png
+-rw-r--r-- 1 runner runner    18622 Dec 17 00:09 163-admin-en-cancelled-top.xml
+-rw-r--r-- 1 runner runner   333908 Dec 17 00:01 163-admin-en-manage-bottom.png
+-rw-r--r-- 1 runner runner    19015 Dec 17 00:01 163-admin-en-manage-bottom.xml
+-rw-r--r-- 1 runner runner   394076 Dec 17 00:01 163-admin-en-manage-top.png
+-rw-r--r-- 1 runner runner    22477 Dec 17 00:01 163-admin-en-manage-top.xml
+-rw-r--r-- 1 runner runner   127265 Dec 17 00:03 163-admin-en-manifest.png
+-rw-r--r-- 1 runner runner    17253 Dec 17 00:03 163-admin-en-manifest.xml
+-rw-r--r-- 1 runner runner   170248 Dec 17 00:08 163-admin-en-move.png
+-rw-r--r-- 1 runner runner    27152 Dec 17 00:08 163-admin-en-move.xml
+-rw-r--r-- 1 runner runner   427237 Dec 17 00:00 163-admin-en-prices.png
+-rw-r--r-- 1 runner runner    27228 Dec 17 00:00 163-admin-en-prices.xml
+-rw-r--r-- 1 runner runner   171909 Dec 16 23:53 163-admin-en-profile-version.png
+-rw-r--r-- 1 runner runner    22650 Dec 16 23:53 163-admin-en-profile-version.xml
+-rw-r--r-- 1 runner runner    65543 Dec 17 00:04 163-admin-en-profile.png
+-rw-r--r-- 1 runner runner    10143 Dec 17 00:04 163-admin-en-profile.xml
+-rw-r--r-- 1 runner runner   232346 Dec 17 00:04 163-admin-en-roles.png
+-rw-r--r-- 1 runner runner    27100 Dec 17 00:04 163-admin-en-roles.xml
+-rw-r--r-- 1 runner runner   153875 Dec 17 00:04 163-admin-en-scan-sheet.png
+-rw-r--r-- 1 runner runner     3584 Dec 17 00:04 163-admin-en-scan-sheet.xml
+-rw-r--r-- 1 runner runner    88236 Dec 17 00:03 163-admin-en-scanlog.png
+-rw-r--r-- 1 runner runner    11892 Dec 17 00:03 163-admin-en-scanlog.xml
+-rw-r--r-- 1 runner runner   173093 Dec 17 00:02 163-admin-en-trip-edit-2.png
+-rw-r--r-- 1 runner runner    15442 Dec 17 00:02 163-admin-en-trip-edit-2.xml
+-rw-r--r-- 1 runner runner   142258 Dec 17 00:02 163-admin-en-trip-edit-3.png
+-rw-r--r-- 1 runner runner    17320 Dec 17 00:02 163-admin-en-trip-edit-3.xml
+-rw-r--r-- 1 runner runner   175542 Dec 17 00:02 163-admin-en-trip-edit.png
+-rw-r--r-- 1 runner runner    13174 Dec 17 00:02 163-admin-en-trip-edit.xml
+-rw-r--r-- 1 runner runner   248601 Dec 17 00:01 163-admin-en-trip-menu.png
+-rw-r--r-- 1 runner runner     3474 Dec 17 00:01 163-admin-en-trip-menu.xml
+-rw-r--r-- 1 runner runner   171433 Dec 16 23:54 L0-profile-ar.png
+-rw-r--r-- 1 runner runner    22650 Dec 16 23:54 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner   172156 Dec 16 23:59 L0-profile-en.png
+-rw-r--r-- 1 runner runner    22800 Dec 16 23:59 L0-profile-en.xml
+-rw-r--r-- 1 runner runner 12966616 Dec 17 00:10 lc.txt
