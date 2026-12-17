@@ -1,5 +1,5 @@
-# re-run after the worker commit landed on the same branch
-name: release 1.80 (one-time)
+# 1.81: the push writes the bell row even on a cold start
+name: release 1.81 (one-time)
 
 on:
   push:
@@ -27,51 +27,72 @@ jobs:
           [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
           yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
-      - name: Apply the 1.80 patch, compile and commit
+      - name: Apply the 1.81 patch, compile and commit
         run: |
           set -eu
           cat > /tmp/wave.b64 <<'B64'
-          H4sIAIErJGsC/81Za3fbNhL97l+B6ENNrUVakt/2pqlsy6m3fuT4kZw9u3t8IBKyEFOkCoCS1TT97b0D6EFJtB3bbbf8EJkgBjO4
-          M3NngESy3Wa+fysN46u811ttZTKOglvFo1iw1sLQkkwicc+2d1oirG8HwUa1zau1DVarVjfX15d83y9YZ2llZaVorR9+YP5mZZut
-          0D944UmkUhmxL0uMHsyPZciNTJPjiC2HaTf4nArd4aprFO+LOMCMZTe3K5PL6I7V192r4epWGBpZ21zyaaQvlMZCB2kk2HZtZuyM
-          dwVbrgVbO8tLKwtz6zNj47nb1ZHi1VW2VvdbwO9+e5NJzUQ3i7lJlZ8m8ZC2xCLBI5YmrNdJE6F3GTbZ68nklkHI8DuhmekI1vjw
-          E2urtMt+29xhp/vMpOy3jSr+CiaKmjBiyJTgsVuL1AGMzXW/v82Zlyq7UBpHQtG44C3p97d4uWLNoG9GaDOxkMRh9M3m+khFAry+
-          MEgdydhgv2w5t8pyxb46ZfTiRJfZ16VoPoi0Cle7XCarn3mfr8Jxq2PHrTrPrR7EaRZdwggR0JxRdDxbbhSOYX1zc2urFQRbrTXB
-          N2qL4fj8lacx+3xZCuxarb5T2WEr9hcZgrG2TOC6MOZas6nIONzHj2wzL5bw09u3LMniuMzCNDEyycRe8cRA6ma3Z4ZeuTy/Fj0d
-          xIuIAh5FHqZG5T0X0PnHGeY2cKVkjxn65y0ze4vL3YpEKG7EoehxZTIltGcqLBEDdoiQ/OdHJPD3XqEh9PSyFnKa9SnN0zuPZrM+
-          ZiOK/Kfmt7mMveZ9KHpECUxYMZcZlAzcGAEYWA/Rb+2nP7TQlLaLWx6l1PkTghXWygx216eUYlrGIjGkbRdvSrQzLSI2UNIIwKzE
-          g2qQRYlLc6ugwzVLUhDDGELYwHgcjxMVbzQFFBALBBh0IdBCERSv/wRGxUKWYB3fBpmRcXCS3gbCK/3rcurYUoWVJjaOHU/LHjWO
-          T5qHrJ2OACs9rGP8rNiZiD/8VdplJfyIolCk5+ti7Hwtz4Vibs6LCOhafpIRaoR+Hv/Mio3op71Wr4drVaqGrVoYbbyEfuYWfg77
-          zIkS+WzXK6gdK/hxzMNbmiLIjMhnIsHEvRFJRCP7XFsqcrjaYGql6R3q1FlqZHtUiL19N4ZSlEBhs89EfybZHYlca+RLBgbR9nWU
-          TB6c6Oey4gr5IBMfu2Rxeltx5Y+SRFOVFaTCJQOajbQ7qpMtniAOA5u5oc0ZnTIU7zry0UhE7YwKkqD1kU3cJapirSEyL8ZklGDT
-          QRGMJbEAMs/ulBKBgMxl28hWlQ5gr7NCkOaJwTlbP2easrfXQ7pEgZVzJlO5TVKD8s8HiaWL3RkNtM4gVXeWfMgnHJmtOzbLhK38
-          xHJpmybCVfBCpB1hcMAXUlOQauKqe0PMgVy4RXjMqKAFRqYOUjJm4lfNBtJ07DAlE4zDJBnpgDWsJvcZnGVN0iAMp04HU9dP0CNY
-          bIB43ikitxEa2ZdmWLZoVyhicslMVUz0A6sEFW82vvYvzhuHB43LqwUew24arKVSHoUcuwa25F0EM7nXej1CT7isWQqwbQRgfcfj
-          mvbGx/gGs7xiNxHQ1h4yPmiRxitpYjF93U+jIaqgjLAX9FtulYMfb86any7nqQtxmqlkL09g/jehgcVuLpofj5ufCA5/vhd4Y7d8
-          LakPGOuYmeRy80L0Jaq1QnZCk7JvhRNtJ6DMJIuJwD1lf46j8oKIonxSDhjIqEkDw96xUokR5/83q1b3tyz5KxMYmokOZn6pp1xw
-          5ZVs6N44229MqVwp7h5UkBCToOIwq1TjXKCxBSpjyW3ZmjFy5KLrRkjPGbcAbM55+QZqFjUKE+fKAvhG0NGHMXh57PKy9vMuK8bu
-          ydjZPz//6fjsPfvuO5YLlS8vRD95FPqc1RMf5Nyf+6wFRyEafz903ydgFHlmvA9Kv+Y9Cht9zyPxlYkYFPkoIAeNs4PmCbUxeTgW
-          N4OvXjZxx6+/sjdZkKFpEj9nPNZ5z4Y8CVEWRLQ/LL8CV7fMy6F9FDq36z8QuYy9GUGDl5xlOYgsXsXIfhuWr4VymGaPwDnNuzkg
-          D3HK0UG7a/KGRRissJOz/8Tyf+U/C+HT84/PRPflGHXTvvhmdCw8rS32CnxGyfsqfD40/n3aPLt6HUKjps72mrYDpK4hjFMc6WxL
-          ajsde1+ld923NMLWBh00QVxGFTsmE9SUuGu7JdsZLuggKRZmCh1VOLRCyeQg6LrY3BpK8EhPW+BBR4Yd27MM+JA6Oq6U7KOtLCrX
-          H/jQrhH3XGUfI9Fz43p6TVDs6XcOxt1CWRwWvKJxLX8ROO37rDZfKOMUNS3T8J61aFLOqtDgxb2Ad9MsMdeY8D3G3rGZoV12yk0n
-          UHiPppPZP9Do16rlFzcMMPuRUJ/hH/JajvTnPk2xHDc387J5LnkA8OnR+AlGJxRp6PrysPTUUt4kYRdtLC4TD8Hxkrq7lP+ZHDo/
-          Ur9p0t4BV5E30yVRa+xuy3a21yubbKW2s75TqVefeWbNPy266SKN3kDxXgVx5dXXy9/Qg6/MHC1c6cCJp4XOHufFUEYiGh/hOMNp
-          VPNbsUtJSWcPnNuQo5LayoAdG6YlDOUtcKvNZhxv6QAyo8NJ2hvbxJ0t7fkRiklFS7Aux2EwspxQoSMwz7BbfOtQtzjAAWZs1VCY
-          3GHVXebJhC60kghzL0Q7I7zeTtscIkvXnoZ0Dznh0Hf50WBG/hDK6BCvIb3LqrmrG6LqOVVI6YUT2wk4lqsTjmqMXcIaLz9SxsYR
-          HbXN+UuhEA2i2efh3a1jA/dv9f7o6Gi/2Wg2Kqy2XZ4XukKM2Kjr0N07+um+57rsAKfpLjeePeCP7r1wdBbB9aXlCWU3gN5WANgb
-          OKVERSwaS/d5nInz9tx20e3Bio0KI6sOqms79X0QvcrE4l7GsUl2PfwV5i7YorMW2VKrV9jp9VXzsMLaKG7IXorw9XIhbOfJQSzD
-          uxOpDV3eeXRLSwqC+Q+F14Qzd7VOwLOg2gtbw1sAtr43viWibsD9vwGGS6XJOMrSdHjS1uG7DpVALcRoJ+0KDKBCRmTLXj4Zx5d/
-          K8U5HtrtzwbA16XnXJEvhCWBlB/0qIjM84eDV0kUQXcvlpcIPjYvro4PGieQInKrV6tVIjWw29YOWO7/QG7+X0Bu/p9Hbv5fTW7+
-          0+Tmv4zc/JeQm//3JDf/UXLz/0hy819Hbv7fidz8eXLznyQ3/wFyK4rz2fAPsoSSzDZxFN6j6GWFEcUhjoDCK8L3jvxEeXqD4Rta
-          pLRANfhCvnivODXcnjKxbTdH78HF8fsfr5BR4/eT5tEVlvgd99jgIHYgAAA=
+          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
+          VOCPy96QbsRv/Q+qooemvygAAA==
           B64
           base64 --decode /tmp/wave.b64 | gunzip > /tmp/wave.patch
           git apply --index /tmp/wave.patch
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
-          git commit -m '1.80: one event is one notification - the open app writes the bell row and leaves the banner to the push - a refund decision waiting is drawn above an empty log, and a refused departure generation leaves a log line'
+          git commit -m '1.81: the push writes its bell row even when it starts the app cold - one second for the session, then an outbox on the phone that goes up the next time the app opens - and every write leaves a log line'
           git push origin HEAD:qa-1.20
       - name: Build and verify the signed APK
         env:
@@ -88,34 +109,33 @@ jobs:
           unset KS_B64
           bash ./gradlew :app:assembleRelease --no-daemon
           mkdir -p out
-          apk=out/JoeSharm-Travel-1.80.apk
+          apk=out/JoeSharm-Travel-1.81.apk
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           bt="$ANDROID_HOME/build-tools/34.0.0"
           "$bt/apksigner" verify --print-certs "$apk" | head -4
           "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
-          grep "^package: name='com.joesharmtravel.app' versionCode='82' versionName='1.80'" /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='83' versionName='1.81'" /tmp/badging.txt
           sha256sum "$apk" | tee out/sha.txt
           stat -c '%n %s bytes' "$apk"
-      - name: Publish the v1.80 release
+      - name: Publish the v1.81 release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          apk=out/JoeSharm-Travel-1.80.apk
+          apk=out/JoeSharm-Travel-1.81.apk
           SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
           SIZE="$(stat -c%s "$apk")"
           COMMIT="$(git rev-parse HEAD)"
           cat > notes.md <<NOTES
-          Joe Sharm Travel 1.80 (82)
+          Joe Sharm Travel 1.81 (83)
 
-          What changed in 1.80:
-          - One event is now one notification. With the app open, the app writes the row in the bell and leaves the banner to the push instead of posting a second one with a different id.
-          - The bell counted a refund decision waiting and then showed an empty screen. That item is drawn above the log, so a number on the bell always has a row that explains it.
-          - A refused departure generation now leaves a log line with the trip and the reason, instead of failing in silence.
+          What changed in 1.81:
+          - A push that arrives while the app is closed could write nothing to the bell: the app was started cold and had no signed-in user yet. It now starts Firebase itself, waits up to a second for the session, and if the session is still missing it keeps the row on the phone and sends it up the next time the app opens with an account. The bell no longer loses what the push already told the phone.
+          - Every notification write now leaves a log line when it succeeds, fails or is held back, so a missing row can be traced on the phone.
           Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
           Source commit: $COMMIT
           APK SHA-256: $SHA
           Size: $SIZE bytes
           NOTES
-          gh release create v1.80 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.80" --notes-file notes.md --latest
-          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.80/JoeSharm-Travel-1.80.apk"
+          gh release create v1.81 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.81" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.81/JoeSharm-Travel-1.81.apk"
