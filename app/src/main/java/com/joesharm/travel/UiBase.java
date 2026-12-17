@@ -420,6 +420,12 @@ abstract class UiBase extends Activity {
 
 
     EditText bkPickup;
+    /** L-08: the number a guest gives on the booking form when the profile has none. */
+    EditText bkPhone;
+    /** The walk-in form's pinned commit bar: set by the form, built by the activity. */
+    Runnable walkInAction;
+    Button walkInBar;
+    String walkInLabel = "";
 
 
     /** What the tourist typed in the pickup box, kept across a rotation. */

@@ -292,6 +292,24 @@ public class MainActivity extends BookingScreens {
             root.addView(saveBar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        // The walk-in form keeps its commit press pinned too: the form is long and the button is
+        // the one thing the desk must never have to scroll to find.
+        if ("walkin".equals(screen) && walkInAction != null) {
+            View whair = new View(this);
+            whair.setBackgroundColor(0xFFEDE6D6);
+            root.addView(whair, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            LinearLayout wbar = new LinearLayout(this);
+            wbar.setPadding(dp(16), dp(10), dp(16), dp(10));
+            wbar.setBackgroundColor(android.graphics.Color.WHITE);
+            walkInBar = btn(walkInLabel == null || walkInLabel.isEmpty() ? T("add_booking") : walkInLabel, CORAL);
+            walkInBar.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { Runnable a = walkInAction; if (a != null) a.run(); }
+            });
+            wbar.addView(walkInBar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(56)));
+            root.addView(wbar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         // A12-01: the booking form keeps its total and its confirm press pinned at the bottom.
         if ("book".equals(screen) && !staffUi() && bkConfirmAction != null) {
             View bhair = new View(this);
@@ -328,16 +346,14 @@ public class MainActivity extends BookingScreens {
             btlp.leftMargin = dp(12);
             bcol.addView(btot, btlp);
             if (rtl()) mirrorRow(bcol);
-            bbar.addView(bcol, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // Sign-in is required before a booking exists: a guest is told so on the press itself.
             Button bconfirm = btn(isGuest() ? T("signin_to_confirm") : T("confirm_booking"), CORAL);
             final Runnable bAct = bkConfirmAction;
             bconfirm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bAct.run(); }
             });
-            // Confirm booking is the primary action: it fills the bar, the total hugs its number.
-            bbar.addView(bconfirm, new LinearLayout.LayoutParams(0, dp(54), 1f));
+            bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(54)));
             if (rtl()) mirrorRow(bbar);
             root.addView(bbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

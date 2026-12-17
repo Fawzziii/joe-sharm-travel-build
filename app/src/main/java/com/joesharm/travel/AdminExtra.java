@@ -1381,6 +1381,11 @@ class AdminExtra {
     /** ADM-04: a guest at the marina with no booking. Trip, departure, party, name and phone, then
      *  the cash - which has to be a second write, because a booking is created with no payments. */
     static void walkInScreen(final MainActivity m, LinearLayout b) {
+        // Each render starts with no pinned action: the trip and date steps have nothing to commit,
+        // so the bar must not carry the previous step's button.
+        m.walkInAction = null;
+        m.walkInLabel = "";
+        m.walkInBar = null;
         Store.Trip sel = walkTripId.isEmpty() ? null : m.store.trip(walkTripId);
         if (sel == null) { walkTripId = ""; walkDate = ""; }
         if (sel == null) {
@@ -1529,6 +1534,8 @@ class AdminExtra {
                 totalValue.setText(m.money(total));
                 // AR-20: a money button says the number it commits.
                 go.setText(String.format(m.T("book_for_amount"), m.money(total)));
+                m.walkInLabel = go.getText().toString();
+                if (m.walkInBar != null) m.walkInBar.setText(go.getText());
             }
         });
 
@@ -1577,9 +1584,10 @@ class AdminExtra {
                 });
             }
         });
-        b.addView(go, m.btnLp(16, 56));
-        // The nav bar is 64dp: this keeps the button's label clear of it at full scroll.
-        b.addView(new View(m), new LinearLayout.LayoutParams(1, m.dp(72)));
+        // The button is a pinned footer, not the last line of a long form: it is whole on the
+        // first frame instead of half under the navigation bar.
+        m.walkInAction = new Runnable() { public void run() { go.performClick(); } };
+        m.walkInLabel = go.getText().toString();
     }
 
 

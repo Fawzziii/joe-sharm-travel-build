@@ -670,11 +670,40 @@ abstract class ExtraScreens extends TouristScreens {
                 "\u0647\u0646\u0623\u0643\u062f \u0645\u064a\u0639\u0627\u062f \u0627\u0644\u0627\u0633\u062a\u0642\u0628\u0627\u0644 \u064a\u0648\u0645 \u0642\u0628\u0644\u0647\u0627."), 13, 0xFF4A5560, false);
         pickHelp.setGravity(ga);
         kc.addView(pickHelp, lp(6));
+        // L-08: the guide needs a number. A profile that has none gets the field, and it is required.
+        final String profilePhone = store.session() == null || store.session().phone == null ? "" : store.session().phone;
+        bkPhone = field("+20 100 000 0000", false);
+        if (!profilePhone.isEmpty()) bkPhone.setText(profilePhone);
+        bkPhone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+        bkPhone.setTextDirection(View.TEXT_DIRECTION_RTL);
+        bkPhone.setGravity(ga | Gravity.CENTER_VERTICAL);
+        if (profilePhone.isEmpty()) {
+            TextView phl = tv(T("phone") + "  \u00b7  " + T("required_lbl"), 13, TEAL, true);
+            phl.setGravity(ga);
+            b.addView(phl, lp(14));
+            b.addView(bkPhone, lp(6));
+        }
         b.addView(kc, lp(14));
 
         // A12-01: the confirm press lives in the pinned bar, not at the end of a long form.
         final Button okb = btn(T("confirm"), CORAL);
-        tap(okb, new Runnable() { public void run() { confirmBooking(t, okb); } });
+        tap(okb, new Runnable() { public void run() {
+            if (bkPhone != null) {
+                String typed = bkPhone.getText().toString().trim();
+                boolean known = store.session() != null && store.session().phone != null
+                        && !store.session().phone.isEmpty();
+                if (typed.isEmpty() && !known) { toast(T("phone_need")); return; }
+                if (!typed.isEmpty() && !typed.equals(store.session() == null ? "" : store.session().phone)
+                        && store.cloud != null) {
+                    store.cloud.savePhone(typed, new CloudStore.Done<Void>() {
+                        public void ok(Void x) { confirmBooking(t, okb); }
+                        public void fail(Exception e) { showError(e); }
+                    });
+                    return;
+                }
+            }
+            confirmBooking(t, okb);
+        } });
         okb.setVisibility(View.GONE);
         bkConfirmAction = new Runnable() { public void run() { okb.performClick(); } };
 
