@@ -1491,6 +1491,7 @@ class AdminExtra {
         phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         // The field opens on the reading edge like every other field; the digits stay Latin.
         phone.setTextDirection(View.TEXT_DIRECTION_RTL);
+        phone.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         b.addView(phone, m.lp(6));
         b.addView(m.tv(m.T("pickup"), 13, MainActivity.NAVY, true), m.lp(14));
         final EditText pickup = m.field(m.T("pickup_hint"), false);
@@ -1509,8 +1510,11 @@ class AdminExtra {
         // AR-20: a money button says the number it commits.
         final Button go = m.btn(String.format(m.T("book_for_amount"), m.money(sel.price)), MainActivity.CORAL);
         LinearLayout tr = m.plainRow();
-        tr.addView(m.tv(m.T("walkin_total"), 13, MainActivity.MUTED, false),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView totalLabel = m.tv(m.T("walkin_total"), 13, MainActivity.MUTED, false);
+        totalLabel.setSingleLine(true);
+        totalLabel.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        totalValue.setSingleLine(true);
+        tr.addView(totalLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         tr.addView(totalValue);
         if (m.rtl()) m.mirrorRow(tr);
         totalCard.addView(tr);

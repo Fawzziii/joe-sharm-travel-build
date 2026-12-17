@@ -328,14 +328,16 @@ public class MainActivity extends BookingScreens {
             btlp.leftMargin = dp(12);
             bcol.addView(btot, btlp);
             if (rtl()) mirrorRow(bcol);
-            bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            bbar.addView(bcol, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             // Sign-in is required before a booking exists: a guest is told so on the press itself.
             Button bconfirm = btn(isGuest() ? T("signin_to_confirm") : T("confirm_booking"), CORAL);
             final Runnable bAct = bkConfirmAction;
             bconfirm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bAct.run(); }
             });
-            bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(54)));
+            // Confirm booking is the primary action: it fills the bar, the total hugs its number.
+            bbar.addView(bconfirm, new LinearLayout.LayoutParams(0, dp(54), 1f));
             if (rtl()) mirrorRow(bbar);
             root.addView(bbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

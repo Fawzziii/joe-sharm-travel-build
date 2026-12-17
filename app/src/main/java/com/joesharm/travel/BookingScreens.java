@@ -110,8 +110,12 @@ abstract class BookingScreens extends ExtraScreens {
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
         if (!live && k.cancelledAt > 0) drow(who, T("cancelled_on"), Dates.ts(k.cancelledAt, LN[li]), INK);
         if (!live && !k.cancelledBy.isEmpty()) {
-            String by = k.cancelledBy.equals(k.uid) || "tourist".equals(k.cancelledBy) ? k.name
-                    : adminName(k.cancelledBy);
+            // Every cancel stores a uid. Resolving it through the user table is right for both a
+            // guest cancelling their own booking and an admin cancelling a walk-in, where the
+            // booking's owner and the canceller are the same account. Older rows fall back to the
+            // name the booking carries.
+            String by = adminName(k.cancelledBy);
+            if (T("admin_generic").equals(by) && k.name != null && !k.name.isEmpty()) by = k.name;
             drow(who, T("cancelled_by"), by, INK);
         }
         f.addView(who, lp(0));
