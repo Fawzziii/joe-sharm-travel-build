@@ -1,0 +1,299 @@
+Performing Streamed Install
+Success
+    versionCode=76 minSdk=24 targetSdk=36
+    versionName=1.74
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=76 minSdk=24 targetSdk=36
+    versionName=1.74
+    versionCode=76 minSdk=24 targetSdk=36
+    versionName=1.74
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.74
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=76 minSdk=24 targetSdk=36
+    versionName=1.74
+##### A. tourist sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 174-home-en
+saved xml 174-home-en
+ md5-ok 174-home-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  44 USD | Top rated | Speed boat adventure | › | See all | Tiran Island boat trip | Full day  ·  20 left | 55 USD | New | Submarine | Half day  ·  20 left | 33 USD | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  44 USD | Top rated | Speed boat adventure | › | See all | Tiran Island boat trip | Full day  ·  20 left | 55 USD | New | Submarine | Half day  ·  20 left | 33 USD | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+ CLICKABLE: Search trips or islands@[503,424] | See all@[983,1160]
+##### B. badge state on the home cards #####
+found 'Speed boat' at [506 982]
+shot 174-home-cards-en
+saved xml 174-home-cards-en
+ !! DUP 174-home-cards-en identical to 174-home-en.png
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  44 USD | Top rated | Speed boat adventure | › | See all | Tiran Island boat trip | Full day  ·  20 left | 55 USD | New | Submarine | Half day  ·  20 left | 33 USD | Boat trip to Ras Mohammed and White Island | Home | Explore | Bookings | Account
+  y= 176.. 248 x=  95.. 594 'Welcome'
+  y= 212.. 328 x= 594.. 710 '♡'
+  y= 212.. 328 x= 848.. 964 'T'
+  y= 253.. 364 x=  95.. 594 'Test DesignReview'
+  y= 364.. 485 x= 163.. 844 'Search trips or islands'
+  y= 719.. 811 x=  84.. 425 'Half day  ·  44\xa0USD'
+  y= 885.. 951 x=  84.. 996 'Top rated'
+  y= 959..1005 x=  84.. 928 'Speed boat adventure'
+  y= 959..1005 x= 928.. 996 '›'
+  y=1105..1216 x=  42.. 929 'Top rated'
+  y=1124..1196 x= 929..1038 'See all'
+  y=1532..1642 x=  74.. 425 'Tiran Island boat trip'
+  y=1532..1642 x= 521.. 872 'Submarine'
+  y=1663..1735 x=  74.. 425 'Full day  ·  20 left'
+  y=1663..1735 x= 521.. 872 'Half day  ·  20 left'
+  y=1756..1819 x=  74.. 225 '55\xa0USD'
+  y=1756..1819 x= 521.. 672 '33\xa0USD'
+  y=1758..1816 x= 246.. 358 'New'
+  y=1758..1816 x= 693.. 805 'New'
+  y=1983..2066 x= 315.. 996 'Boat trip to Ras Mohammed and White Island'
+  y=2077..2136 x= 315.. 863 'Full day  ·  20 left'
+  y=2084..2136 x= 884.. 996 'New'
+  y=2234..2300 x=  16.. 278 'Home'
+  y=2234..2300 x= 278.. 540 'Explore'
+  y=2234..2300 x= 540.. 802 'Bookings'
+  y=2234..2300 x= 802..1064 'Account'
+ HAS New: True | HAS star: False
+--- lc1-home size: 845938
+12-17 13:06:08.842  6737  6797 W FlagStore: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.indexOf(int)' on a null object reference
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3063)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-17 13:06:09.099  6737  6769 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":164285,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 13:06:18.574  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.576  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.578  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.582  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.600  1750  2392 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 13:06:19.386  5257  6405 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 13:06:19.560  5257  5324 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 13:06:19.560  5257  5324 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 13:06:19.560  5257  5324 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 13:07:28.552  1558  1998 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:07:48.471  6737  7239 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 13:07:49.554  6737  6737 E JSRev   : reviews snapshot n=7 admin=false fromCache=false
+12-17 13:08:12.012  1750  2392 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+--- end lc1-home
+##### C. open the speed boat trip page #####
+tap 'Speed boat adventure' at [506 982]
+shot 174-trip-page-en
+saved xml 174-trip-page-en
+ md5-ok 174-trip-page-en
+ ON SCREEN: ← | Speed boat adventure | ↗ | ♡ | 7 left | Free cancellation up to 24 hours before the trip | Sat, 19 Dec · ⁦11:00⁩ AM | Half day | All levels | About this trip | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 44 USD | per person | Book now
+ TXT: ← | Speed boat adventure | ↗ | ♡ | 7 left | Free cancellation up to 24 hours before the trip | Sat, 19 Dec · ⁦11:00⁩ AM | Half day | All levels | About this trip | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 44 USD | per person | Book now
+ CLICKABLE: ←@[100,233] | Read more@[540,1683] | Book now@[841,2218]
+##### D. reviews on the trip page #####
+ REVIEW TEXTS: NONE
+shot 174-trip-scroll-1
+saved xml 174-trip-scroll-1
+ md5-ok 174-trip-scroll-1
+ ON SCREEN: Sat, 19 Dec · ⁦11:00⁩ AM | Half day | All levels | About this trip | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Drinks | Guide | Equipment | Insurance | Photos and video | ITINERARY | ● | 09:00 | Marina and safety | Check in, life jackets, a short brief from the skipper | 09:30 | First snorkel stop | 44 USD | per person | Book now
+ TXT: Sat, 19 Dec · ⁦11:00⁩ AM | Half day | All levels | About this trip | A fast boat trip with a skilled captain. Life jackets are provided and you can bring your own snorkel kit. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Drinks | Guide | Equipment | Insurance | Photos and video | ITINERARY | ● | 09:00 | Marina and safety | Check in, life jackets, a short brief from the skipper | 09:30 | First snorkel stop | 44 USD | per person | Book now
+ REVIEW TEXTS: NONE
+shot 174-trip-scroll-1
+saved xml 174-trip-scroll-1
+ md5-ok 174-trip-scroll-1
+ ON SCREEN: Shallow reef, easy for beginners | ● | 10:45 | Dolphins | The boat runs quiet through the area they show up in | 11:30 | Second stop | Slightly deeper reef and calmer water | 12:30 | Fruit and a drink | On deck before the ride back | 13:00 | Back at the marina | Same point you left from | PHOTOS | WHAT TO PACK | Trainers or walking shoes | Comfortable clothes | Small backpack | 44 USD | per person | Book now
+ TXT: Shallow reef, easy for beginners | ● | 10:45 | Dolphins | The boat runs quiet through the area they show up in | 11:30 | Second stop | Slightly deeper reef and calmer water | 12:30 | Fruit and a drink | On deck before the ride back | 13:00 | Back at the marina | Same point you left from | PHOTOS | WHAT TO PACK | Trainers or walking shoes | Comfortable clothes | Small backpack | 44 USD | per person | Book now
+ REVIEW TEXTS: NONE
+shot 174-trip-scroll-1
+saved xml 174-trip-scroll-1
+ md5-ok 174-trip-scroll-1
+ ON SCREEN: Hat | A change of clothes in the car | GUIDE | J | Joe Sharm Travel | ★ 5.0  ·  7 reviews | WhatsApp | Departures | Seats are counted per departure | Sat, 19 Dec · ⁦11:00⁩ AM | 20 of 20 left | Wed, 23 Dec · ⁦11:00⁩ AM | Sat, 26 Dec · ⁦11:00⁩ AM | Wed, 30 Dec · ⁦11:00⁩ AM | Show all 25 dates | 44 USD | per person · Pay cash to the guide | 7 of 20 left | Free cancellation up to 24 hours before the start. | Reviews | per person | Book now
+ TXT: Hat | A change of clothes in the car | GUIDE | J | Joe Sharm Travel | ★ 5.0  ·  7 reviews | WhatsApp | Departures | Seats are counted per departure | Sat, 19 Dec · ⁦11:00⁩ AM | 20 of 20 left | Wed, 23 Dec · ⁦11:00⁩ AM | Sat, 26 Dec · ⁦11:00⁩ AM | Wed, 30 Dec · ⁦11:00⁩ AM | Show all 25 dates | 44 USD | per person · Pay cash to the guide | 7 of 20 left | Free cancellation up to 24 hours before the start. | Reviews | per person | Book now
+ REVIEW TEXTS: ★ 5.0  ·  7 reviews || Reviews
+shot 174-trip-scroll-1
+saved xml 174-trip-scroll-1
+ md5-ok 174-trip-scroll-1
+ ON SCREEN: Sat, 26 Dec · ⁦11:00⁩ AM | 20 of 20 left | Wed, 30 Dec · ⁦11:00⁩ AM | Show all 25 dates | 44 USD | per person · Pay cash to the guide | 7 of 20 left | Free cancellation up to 24 hours before the start. | Reviews | ★ 5.0  ·  7 | Newest | Highest rated | TEST Tourist C2  ★★★★★ | 17 Dec · 12:09 PM | TEST review — تجربة إشعارات | TEST Tourist C1  ★★★★★ | 17 Dec · 12:08 PM | TEST Tourist 5  ★★★★★ | 17 Dec · 11:37 AM | per person | Book now
+ TXT: Sat, 26 Dec · ⁦11:00⁩ AM | 20 of 20 left | Wed, 30 Dec · ⁦11:00⁩ AM | Show all 25 dates | 44 USD | per person · Pay cash to the guide | 7 of 20 left | Free cancellation up to 24 hours before the start. | Reviews | ★ 5.0  ·  7 | Newest | Highest rated | TEST Tourist C2  ★★★★★ | 17 Dec · 12:09 PM | TEST review — تجربة إشعارات | TEST Tourist C1  ★★★★★ | 17 Dec · 12:08 PM | TEST Tourist 5  ★★★★★ | 17 Dec · 11:37 AM | per person | Book now
+ REVIEW TEXTS: Reviews || ★ 5.0  ·  7 || TEST Tourist C2  ★★★★★ || TEST review — تجربة إشعارات || TEST Tourist C1  ★★★★★ || TEST Tourist 5  ★★★★★
+--- lc2-trip size: 1710256
+12-17 13:06:08.842  6737  6797 W FlagStore: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.indexOf(int)' on a null object reference
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3063)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-17 13:06:09.099  6737  6769 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":164285,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 13:06:18.574  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.576  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.578  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.582  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.600  1750  2392 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 13:06:19.386  5257  6405 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 13:06:19.560  5257  5324 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 13:06:19.560  5257  5324 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 13:06:19.560  5257  5324 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 13:07:28.552  1558  1998 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:07:48.471  6737  7239 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 13:07:49.554  6737  6737 E JSRev   : reviews snapshot n=7 admin=false fromCache=false
+12-17 13:08:12.012  1750  2392 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 13:08:46.983  5257  7144 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 13:08:46.986  1750  2392 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 13:08:47.125  5257  5292 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 13:08:47.125  5257  5292 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 13:08:47.125  5257  5292 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 13:08:58.565  7587  7587 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6b5; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:00.830  7607  7607 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6c3; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:02.794  7623  7623 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6cf; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:07.217  7645  7645 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6da; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:09.383  7667  7667 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6e5; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:11.366  7684  7684 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6f6; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:15.714  7707  7707 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba703; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:17.882  7728  7728 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba709; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:19.322   522   749 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-17 13:09:19.871  7746  7746 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba71d; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+--- end lc2-trip
+##### E. account tab: devices card #####
+shot 174-account-en
+saved xml 174-account-en
+ md5-ok 174-account-en
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TXT: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ CLICKABLE: EN@[194,920] | RU@[424,920] | IT@[654,920] | AR@[885,920] | Share on WhatsApp@[540,1801]
+ NODES: Account@[540,289] | T@[153,533] | Test DesignReview@[523,496] | qa16dec@gmail.com@[523,593] | Tourist@[894,533] | Language@[540,799] | EN@[194,920] | RU@[424,920] | IT@[654,920] | AR@[885,920] | Trip reminders@[477,1151] | Remind me 1 day before the trip@[477,1234] | Your invite code@[540,1419] | JS7SE72@[500,1552] | ⎘@[924,1552] | Share the code with a friend. They w@[540,1673] | Share on WhatsApp@[540,1801] | Replay app tour@[540,2010] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+ DEVICE TEXTS: NONE
+shot 174-account-scrolled-en
+saved xml 174-account-scrolled-en
+ md5-ok 174-account-scrolled-en
+ ON SCREEN: Chat with us | › | Frequently asked | App | Version 1.74 | Privacy | Terms | Replay app tour | Sign out | Delete my account | Clears your profile details and removes your sign-in. Trips you already booked stay on record for the guide, with the date, the amount and the name they were booked under. | Home | Explore | Bookings | Account
+ TXT: Chat with us | › | Frequently asked | App | Version 1.74 | Privacy | Terms | Replay app tour | Sign out | Delete my account | Clears your profile details and removes your sign-in. Trips you already booked stay on record for the guide, with the date, the amount and the name they were booked under. | Home | Explore | Bookings | Account
+ NODES: Chat with us@[584,166] | ›@[935,173] | Frequently asked@[553,334] | ›@[935,334] | App@[540,592] | Version 1.74@[540,733] | Privacy@[584,852] | ›@[935,852] | Terms@[584,1023] | ›@[935,1023] | Replay app tour@[584,1194] | ›@[935,1194] | Sign out@[540,1458] | Delete my account@[540,1594] | Clears your profile details and remo@[540,1755] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+ DEVICE TEXTS 2: NONE
+--- lc3-account size: 2010953
+12-17 13:06:08.842  6737  6797 W FlagStore: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.String.indexOf(int)' on a null object reference
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3063)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-17 13:06:08.842  6737  6797 W FlagStore: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-17 13:06:09.099  6737  6769 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":164285,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 13:06:18.574  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.576  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.578  1750  1750 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.582  1750  2933 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:06:18.600  1750  2392 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 13:06:19.386  5257  6405 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 13:06:19.560  5257  5324 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 13:06:19.560  5257  5324 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 13:06:19.560  5257  5324 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 13:07:28.552  1558  1998 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-17 13:07:48.471  6737  7239 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 13:07:49.554  6737  6737 E JSRev   : reviews snapshot n=7 admin=false fromCache=false
+12-17 13:08:12.012  1750  2392 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 13:08:46.983  5257  7144 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 13:08:46.986  1750  2392 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 13:08:47.125  5257  5292 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 13:08:47.125  5257  5292 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 13:08:47.125  5257  5292 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 13:08:58.565  7587  7587 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6b5; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:00.830  7607  7607 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6c3; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:02.794  7623  7623 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6cf; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 7482 - 1038, 2098); boundsInWindow: Rect(42, 7482 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:07.217  7645  7645 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6da; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:09.383  7667  7667 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6e5; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:11.366  7684  7684 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba6f6; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 6371 - 1038, 2098); boundsInWindow: Rect(42, 6371 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:15.714  7707  7707 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba703; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:17.882  7728  7728 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba709; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:19.322   522   749 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-17 13:09:19.871  7746  7746 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ba71d; boundsInParent: Rect(0, 0 - 996, 83); boundsInScreen: Rect(42, 4253 - 1038, 2098); boundsInWindow: Rect(42, 4253 - 1038, 2098); packageName: com.joesharmtravel.app; className: android.widget.TextView; text: Reviews; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-17 13:09:42.495  1750  2351 E ApplicationPropertiesBu: java.lang.NumberFormatException: For input string: "messages"
+12-17 13:09:42.499  1750  2351 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-17 13:09:42.499  1750  2351 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-17 13:09:42.499  1750  2351 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-17 13:09:42.499  1750  2351 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-17 13:09:43.230  1750  2331 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+--- end lc3-account
+##### F. notifications screen #####
+ bell at [779 270]
+shot 174-notifications
+saved xml 174-notifications
+ md5-ok 174-notifications
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Explore | Bookings | Account
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Explore | Bookings | Account
+ NODES: ←@[74,202] | Notifications@[606,201] | No notifications yet@[540,630] | Anything that happens to your bookin@[540,746] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### G. admin: meeting point edit #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TAP 'Manage' at [409 2267]
+shot 174-manage-en
+saved xml 174-manage-en
+ md5-ok 174-manage-en
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ trip menu dots at []
+shot 174-trip-menu-en
+saved xml 174-trip-menu-en
+ md5-ok 174-trip-menu-en
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ NODES: Manage trips@[482,263] | +@[980,263] | Tiran Island boat trip@[563,435] | 55 USD  ·  per person@[563,518] | Fri, 18 Dec · ⁦8:30⁩ AM@[563,595] | 20 of 20 left@[563,663] | Visible@[365,749] | ⋯@[943,593] | Submarine@[563,924] | 33 USD  ·  per person@[563,1007] | Fri, 18 Dec · ⁦10:00⁩ AM@[563,1084] | 20 of 20 left@[563,1152] | Visible@[365,1238] | ⋯@[943,1082] | Boat trip to Ras Mohammed and White @[563,1441] | 61 USD  ·  per person@[563,1551] | Sat, 19 Dec · ⁦9:00⁩ AM@[563,1628] | 20 of 20 left@[563,1696] | Visible@[365,1782] | ⋯@[943,1599] | Speed boat adventure@[563,1957] | 44 USD  ·  per person@[563,2040] | Sat, 19 Dec · ⁦11:00⁩ AM@[563,2110] | ⋯@[943,2094] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ TAP 'Edit trip' at []
+ TAP 'Edit' at []
+ TAP 'تعديل' at []
+shot 174-admin-trip-edit-en
+saved xml 174-admin-trip-edit-en
+ !! DUP 174-admin-trip-edit-en identical to 174-trip-menu-en.png
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ meeting-point field candidate: []
+ NO meeting-point field found
+no crash
+--- 1.74 badge reviews devices meeting point done ---
+no crash
+--- 1.74 badge reviews devices done ---
+total 9468
+-rw-r--r-- 1 runner runner  172577 Dec 17 13:09 174-account-en.png
+-rw-r--r-- 1 runner runner   18310 Dec 17 13:09 174-account-en.xml
+-rw-r--r-- 1 runner runner  143846 Dec 17 13:10 174-account-scrolled-en.png
+-rw-r--r-- 1 runner runner   19326 Dec 17 13:10 174-account-scrolled-en.xml
+-rw-r--r-- 1 runner runner  393387 Dec 17 13:13 174-admin-trip-edit-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 13:13 174-admin-trip-edit-en.xml
+-rw-r--r-- 1 runner runner  737701 Dec 17 13:08 174-home-cards-en.png
+-rw-r--r-- 1 runner runner   31001 Dec 17 13:08 174-home-cards-en.xml
+-rw-r--r-- 1 runner runner  737701 Dec 17 13:08 174-home-en.png
+-rw-r--r-- 1 runner runner   31001 Dec 17 13:08 174-home-en.xml
+-rw-r--r-- 1 runner runner  393326 Dec 17 13:13 174-manage-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 13:13 174-manage-en.xml
+-rw-r--r-- 1 runner runner   78389 Dec 17 13:10 174-notifications.png
+-rw-r--r-- 1 runner runner    9897 Dec 17 13:10 174-notifications.xml
+-rw-r--r-- 1 runner runner  393387 Dec 17 13:13 174-trip-menu-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 13:13 174-trip-menu-en.xml
+-rw-r--r-- 1 runner runner  746713 Dec 17 13:08 174-trip-page-en.png
+-rw-r--r-- 1 runner runner   15048 Dec 17 13:09 174-trip-page-en.xml
+-rw-r--r-- 1 runner runner  200324 Dec 17 13:09 174-trip-scroll-1.png
+-rw-r--r-- 1 runner runner   15921 Dec 17 13:09 174-trip-scroll-1.xml
+-rw-r--r-- 1 runner runner  865495 Dec 17 13:13 lc.txt
+-rw-r--r-- 1 runner runner  845938 Dec 17 13:08 lc1-home.txt
+-rw-r--r-- 1 runner runner 1710256 Dec 17 13:09 lc2-trip.txt
+-rw-r--r-- 1 runner runner 2010953 Dec 17 13:10 lc3-account.txt
