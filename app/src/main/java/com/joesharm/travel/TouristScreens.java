@@ -336,6 +336,7 @@ abstract class TouristScreens extends AuthScreens {
 
         quickLinksCard(b);
         pushDiagCard(b);
+        if (adminUi()) devicesCard(b);
         notifCard(b);
 
         if (!staffUi()) {
@@ -368,6 +369,66 @@ abstract class TouristScreens extends AuthScreens {
         b.addView(c3, lp(10));
     }
 
+
+    /**
+     * The phones signed in to this account. The cap is ten, and the device being held is never the
+     * one offered for removal: dropping your own phone by mistake leaves you with no notifications
+     * and no obvious way to find out why.
+     */
+    void devicesCard(LinearLayout b) {
+        final LinearLayout c = (LinearLayout) card(16);
+        c.addView(tv(T("notif_devices"), 15, INK, true));
+        final LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        c.addView(list, lp(4));
+        b.addView(c, lp(10));
+        if (store.cloud == null) return;
+        final String mine = store.cloud.thisDeviceKey();
+        store.cloud.devices(new CloudStore.Done<java.util.List<java.util.Map<String,Object>>>() {
+            public void ok(java.util.List<java.util.Map<String,Object>> devs) {
+                list.removeAllViews();
+                int n = devs.size();
+                list.addView(tv(n + " " + T("notif_devices_of") + " 10", 12, MUTED, false), lp(4));
+                if (n >= 10) list.addView(tv(T("notif_devices_full"), 12, RED, true), lp(6));
+                for (java.util.Map<String,Object> d : devs) {
+                    final String id = String.valueOf(d.get("id"));
+                    final boolean me = id.equals(mine);
+                    LinearLayout row = new LinearLayout(TouristScreens.this);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    LinearLayout col = new LinearLayout(TouristScreens.this);
+                    col.setOrientation(LinearLayout.VERTICAL);
+                    String nm = String.valueOf(d.get("name"));
+                    col.addView(tv(nm, 14, INK, me));
+                    Object ts = d.get("ts");
+                    long at = ts instanceof Number ? ((Number) ts).longValue() : 0L;
+                    String when = me ? T("notif_devices_this")
+                            : (at <= 0 ? "" : android.text.format.DateUtils.getRelativeTimeSpanString(
+                                    at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString());
+                    if (!when.isEmpty()) col.addView(tv(when, 12, MUTED, false), lp(2));
+                    row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                    if (!me) {
+                        TextView rm = tv(T("notif_device_remove"), 13, RED, true);
+                        rm.setPadding(dp(10), dp(6), 0, dp(6));
+                        rm.setOnClickListener(new View.OnClickListener() {
+                            public void onClick(View v) {
+                                if (store.cloud == null) return;
+                                store.cloud.removeDevice(id, new CloudStore.Done<Void>() {
+                                    public void ok(Void v2) { screen = "profile"; render(); }
+                                    public void fail(Exception e) { toast(T("load_failed")); }
+                                });
+                            }
+                        });
+                        row.addView(rm);
+                    }
+                    list.addView(row, lp(8));
+                }
+            }
+            public void fail(Exception e) {
+                list.removeAllViews();
+                list.addView(tv(T("load_failed"), 12, RED, true), lp(4));
+            }
+        });
+    }
 
     /** One card that tells the user, and support, whether pushes can reach this phone. */
     void pushDiagCard(LinearLayout b) {

@@ -32,6 +32,7 @@ public class PushService extends FirebaseMessagingService {
         TITLE_KEYS.put("chat_reply", "notif_chat_t");
         TITLE_KEYS.put("pickup", "notif_pickup_t");
         TITLE_KEYS.put("trip_time", "notif_trip_time_t");
+        TITLE_KEYS.put("digest", "notif_digest_t");
     }
 
 
@@ -51,7 +52,7 @@ public class PushService extends FirebaseMessagingService {
             if (!"admin".equals(role) && !"tourist".equals(role)) { lg("WARN: saved role is empty or unknown (" + role + "), showing the push anyway"); }
             if (type == null || id == null) { lg("SKIP: type or id null"); return; }
             boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
-                    || "full".equals(type);
+                    || "full".equals(type) || "digest".equals(type);
             boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type)
                     || "chat_reply".equals(type) || "pickup".equals(type) || "trip_time".equals(type);
             if (adminType && "tourist".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
@@ -95,6 +96,18 @@ public class PushService extends FirebaseMessagingService {
                 title = tr("notif_review_t", li);
                 body = name + "  " + MainActivity.stars(r) + (trip.isEmpty() ? "" : " \u00B7 " + trip);
                 channel = Notif.CH_REVIEW; kind = BookingEvents.NEW_REVIEW;
+            } else if ("digest".equals(type)) {
+                // One push standing in for a burst: the worker sends the counts, the app writes the
+                // sentence, so the same numbers read correctly in every language.
+                title = tr("notif_digest_t", li);
+                StringBuilder db = new StringBuilder();
+                appendCount(db, d.get("b"), tr("notif_new_t", li), tr("notif_new_pl", li), li);
+                appendCount(db, d.get("c"), tr("notif_cancel_t", li), tr("notif_cancel_pl", li), li);
+                appendCount(db, d.get("r"), tr("notif_review_t", li), tr("notif_review_pl", li), li);
+                appendCount(db, d.get("f"), tr("notif_full_t", li), tr("notif_full_pl", li), li);
+                if (trip != null && !trip.isEmpty()) db.append(db.length() > 0 ? " \u00B7 " : "").append(trip);
+                body = db.length() == 0 ? tr("notif_digest_t", li) : db.toString();
+                channel = Notif.CH_BOOKING; kind = 7;
             } else if ("cancel".equals(type)) {
                 title = tr("notif_cancel_t", li);
                 body = name + (trip.isEmpty() ? "" : " \u00B7 " + trip);
@@ -121,7 +134,8 @@ public class PushService extends FirebaseMessagingService {
             // produce the same notification id whatever the total happens to be at the time.
             String payKey = d.get("opId") != null && !d.get("opId").isEmpty()
                     ? "op:" + d.get("opId") : "ts:" + (d.get("ts") == null ? "" : d.get("ts"));
-            String key = kind == BookingEvents.NEW_REVIEW ? kind + "|" + id
+            String key = kind == 7 ? "digest|" + id
+                    : kind == BookingEvents.NEW_REVIEW ? kind + "|" + id
                     : kind == 5 || kind == 6 ? type + "|" + id + "|" + (d.get("when") == null ? "" : d.get("when"))
                     : kind == BookingEvents.PAYMENT ? kind + "|" + id + "|" + payKey
                     : kind + "|" + id + "|" + (d.get("paid") == null ? "0" : d.get("paid")) + "|"
@@ -190,6 +204,30 @@ public class PushService extends FirebaseMessagingService {
                     .addOnFailureListener(e -> android.util.Log.e("JSPush", "logNotif WRITE FAILED " + key + " : " + e, e));
         } catch (Throwable t) {
             android.util.Log.e("JSPush", "logNotif THREW: " + t, t);
+        }
+    }
+
+    /** "3 x New booking" - the count, then the label the app already has for that kind. */
+    /**
+     * "3 x label" everywhere except Arabic, which counts 3 to 10 with a plural noun and everything
+     * else with the singular: 3 \u062D\u062C\u0648\u0632\u0627\u062A \u062C\u062F\u064A\u062F\u0629 but 1 \u062D\u062C\u0632 \u062C\u062F\u064A\u062F and 11 \u062D\u062C\u0632 \u062C\u062F\u064A\u062F.
+     */
+    private static void appendCount(StringBuilder sb, String n, String label, String plural, int li) {
+        if (n == null || n.isEmpty() || "0".equals(n)) return;
+        if (sb.length() > 0) sb.append(" \u00B7 ");
+        int count = -1;
+        try { count = Integer.parseInt(n.trim()); } catch (Exception ignore) { }
+        if (li == 3) {
+            // Arabic, exactly as the design says: one is the bare singular with no number, two to
+            // ten take the number and the plural noun, eleven and up take the number and the
+            // singular. No dual form, and no multiplication sign anywhere.
+            // The number rides in an isolate and is followed by a non-breaking space, so it cannot
+            // jump to the far end of the line in the middle of Arabic text.
+            if (count == 1) { sb.append(label); return; }
+            boolean pluralForm = count >= 2 && count <= 10 && plural != null && !plural.isEmpty();
+            sb.append('\u2066').append(n).append('\u2069').append('\u00A0').append(pluralForm ? plural : label);
+        } else {
+            sb.append(n).append(" \u00D7 ").append(label);
         }
     }
 

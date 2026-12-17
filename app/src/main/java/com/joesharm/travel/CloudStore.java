@@ -372,14 +372,28 @@ final class CloudStore {
     /** One stable id per phone, so a new FCM token overwrites this phone's document instead of adding another. */
     private String deviceKey() {
         String id = prefs.getString("dev_key", "");
-        if (id == null || id.isEmpty()) {
-            try { id = android.provider.Settings.Secure.getString(appCtx.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); }
-            catch (Throwable ignore) { id = ""; }
-            if (id == null || id.isEmpty()) id = Long.toHexString(new java.util.Random().nextLong());
-            id = id.replace("_", "");
-            prefs.edit().putString("dev_key", id).apply();
+        if (id != null && !id.isEmpty()) return id;
+        // No stored key yet: this must be the one and only time one is chosen. A fresh random value
+        // on every launch would write a new token document each launch, which is how one admin
+        // account collected dozens of live tokens and pushed the worker past its subrequest cap.
+        String androidId = "";
+        try {
+            androidId = android.provider.Settings.Secure.getString(
+                    appCtx.getContentResolver(), android.provider.Settings.Secure.ANDROID_ID);
+        } catch (Throwable ignore) { androidId = ""; }
+        if (androidId != null) androidId = androidId.replace("_", "").trim();
+        // A known shared value on cloned devices, and null or empty on some emulator images.
+        if (androidId == null || androidId.isEmpty() || "9774d56d682e549c".equals(androidId)) androidId = "";
+        // Nothing stable to key on: return empty and let the caller write nothing. A missing token
+        // document is a device with no push; a fresh one every launch is a broken worker.
+        if (androidId.isEmpty()) {
+            android.util.Log.e("JSPush", "no stable device id: skipping the token write");
+            return "";
         }
-        return id;
+        // commit(), not apply(): the process can be killed before an async write lands, and losing
+        // this key is exactly what makes the next launch invent another one.
+        prefs.edit().putString("dev_key", androidId).commit();
+        return androidId;
     }
     /** Old documents were keyed by uid plus a hash of the token; remove the one for the previous token. */
     private void dropOld(String coll, String prefKey, String token) {
@@ -392,10 +406,16 @@ final class CloudStore {
     void saveAdminToken(String token, Runnable ok) {
         if (!signedIn() || !isAdmin()) return;
         dropOld("adminTokens", "fcm_admin_sent", token);
-        String id = uid() + "_" + deviceKey();
+        String dev = deviceKey();
+        if (dev.isEmpty()) return;
+        String id = uid() + "_" + dev;
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
-        db.collection("adminTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
+        // This build understands a digest push, so the worker may batch events for it.
+        m.put("digest", true);
+        db.collection("adminTokens").document(id).set(m)
+                .addOnSuccessListener(v -> { if (ok != null) ok.run(); saveDevice(); })
+                .addOnFailureListener(e -> android.util.Log.e("JSPush", "adminToken write FAILED " + id + ": " + e));
     }
     /**
      * Registers this device for the signed-in user, tourist or admin. The worker reads userTokens
@@ -405,13 +425,105 @@ final class CloudStore {
     void saveUserToken(String token, String lang, Runnable ok) {
         if (!signedIn()) return;
         dropOld("userTokens", "fcm_sent", token);
-        String id = uid() + "_" + deviceKey();
+        String dev = deviceKey();
+        if (dev.isEmpty()) return;
+        String id = uid() + "_" + dev;
         java.util.Map<String,Object> m = new java.util.HashMap<>();
         m.put("token", token); m.put("ts", System.currentTimeMillis());
         m.put("lang", lang == null ? "en" : lang); m.put("role", me.role); m.put("uid", uid());
-        db.collection("userTokens").document(id).set(m).addOnSuccessListener(v -> { if (ok != null) ok.run(); });
+        m.put("digest", true);
+        db.collection("userTokens").document(id).set(m)
+                .addOnSuccessListener(v -> { if (ok != null) ok.run(); saveDevice(); })
+                .addOnFailureListener(e -> android.util.Log.e("JSPush", "userToken write FAILED " + id + ": " + e));
     }
-    void logout() { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
+    /** This phone's id, so the device list can mark which row is the one being held. */
+    String thisDeviceKey() { return deviceKey(); }
+
+    /**
+     * One row per phone that registered for pushes: its name and when it was last seen. The push
+     * token itself never leaves userTokens/adminTokens, which a client cannot read, so this list can
+     * be shown without exposing one.
+     */
+    private void saveDevice() {
+        String k = deviceKey();
+        if (k.isEmpty() || !signedIn()) return;
+        Map<String,Object> m = new HashMap<String,Object>();
+        String nm = "";
+        try { nm = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim(); } catch (Throwable ignore) { }
+        if (nm.isEmpty()) nm = "Android";
+        m.put("name", nm.length() > 60 ? nm.substring(0, 60) : nm);
+        m.put("ts", System.currentTimeMillis());
+        m.put("role", isAdmin() ? "admin" : "tourist");
+        db.collection("devices").document(uid()).collection("list").document(k).set(m)
+                .addOnFailureListener(e -> android.util.Log.e("JSPush", "device row write FAILED: " + e));
+    }
+
+    /** The phones registered for this account, newest first, read once. */
+    void devices(final Done<List<Map<String,Object>>> done) {
+        if (!signedIn()) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        db.collection("devices").document(uid()).collection("list").get(Source.SERVER)
+                .addOnSuccessListener(qs -> done.ok(sortedDevices(qs)))
+                .addOnFailureListener(done::fail);
+    }
+
+    private static List<Map<String,Object>> sortedDevices(QuerySnapshot qs) {
+        List<Map<String,Object>> out = new ArrayList<>();
+        if (qs != null) for (DocumentSnapshot d : qs.getDocuments()) {
+            Map<String,Object> m = new HashMap<String,Object>();
+            if (d.getData() != null) m.putAll(d.getData());
+            m.put("id", d.getId());
+            out.add(m);
+        }
+        java.util.Collections.sort(out, (x, y) -> Long.compare(stamp(y.get("ts")), stamp(x.get("ts"))));
+        return out;
+    }
+
+    /** The phones registered for this account, newest first. */
+    ListenerRegistration watchDevices(final Done<List<Map<String,Object>>> done) {
+        if (!signedIn()) { done.fail(new IllegalStateException("Sign in first.")); return null; }
+        return db.collection("devices").document(uid()).collection("list")
+                .addSnapshotListener((qs, e) -> {
+                    if (e != null) { done.fail(e); return; }
+                    List<Map<String,Object>> out = new ArrayList<>();
+                    if (qs != null) for (DocumentSnapshot d : qs.getDocuments()) {
+                        Map<String,Object> m = new HashMap<String,Object>();
+                        if (d.getData() != null) m.putAll(d.getData());
+                        m.put("id", d.getId());
+                        out.add(m);
+                    }
+                    java.util.Collections.sort(out, (x, y) -> Long.compare(stamp(y.get("ts")), stamp(x.get("ts"))));
+                    done.ok(out);
+                });
+    }
+
+    private static long stamp(Object o) { return o instanceof Number ? ((Number) o).longValue() : 0L; }
+
+    /** Take a phone off the list: its row and its token, so it stops receiving pushes. */
+    void removeDevice(String key, Done<Void> done) {
+        if (!signedIn() || key == null || key.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        String u = uid();
+        db.collection("devices").document(u).collection("list").document(key).delete();
+        db.collection("userTokens").document(u + "_" + key).delete();
+        db.collection("adminTokens").document(u + "_" + key).delete()
+                .addOnSuccessListener(v -> done.ok(null))
+                .addOnFailureListener(done::fail);
+    }
+
+    void logout() {
+        // A signed-out phone must stop receiving pushes. The token documents are keyed by uid and
+        // this device, and the rules let the owner delete their own, so both go before the sign-out.
+        // Best effort: a failed delete must never block signing out.
+        try {
+            if (signedIn()) {
+                String u = uid(); String k = deviceKey();
+                if (k.isEmpty()) { stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply(); return; }
+                db.collection("userTokens").document(u + "_" + k).delete()
+                        .addOnFailureListener(x -> android.util.Log.e("JSPush", "sign-out userToken delete failed: " + x));
+                if (isAdmin()) db.collection("adminTokens").document(u + "_" + k).delete()
+                        .addOnFailureListener(x -> android.util.Log.e("JSPush", "sign-out adminToken delete failed: " + x));
+            }
+        } catch (Throwable t) { android.util.Log.e("JSPush", "sign-out token cleanup threw " + t); }
+        stop(); auth.signOut(); me=null; cachedRole=""; prefs.edit().remove("role").apply();
         trips.clear();bookings.clear();reviews.clear();deps.clear();healed.clear();ready=false;
         prevReviews.clear(); reviewsPrimed=false; recounted=false; }
     /** A trip load that failed says so on the browse screens, which offer this retry. */
@@ -454,8 +566,41 @@ final class CloudStore {
                 .addOnFailureListener(e -> deleteTokenThenAuth(fu, uid, done));
     }
 
+    /**
+     * A deleted account must not keep receiving pushes on any of its phones. The client cannot read
+     * the token collections (they are the worker's, and the rules never let a client list them), so
+     * it deletes this device directly and every device it knows from its own device list, then reads
+     * that list back: whatever is still there is reported instead of being assumed gone.
+     */
     private void deleteTokenThenAuth(final FirebaseUser fu, final String uid, final Done<Void> done) {
-        db.collection("userTokens").document(uid + "_" + deviceKey()).delete();
+        final String self = deviceKey();
+        if (!self.isEmpty()) {
+            db.collection("userTokens").document(uid + "_" + self).delete();
+            db.collection("adminTokens").document(uid + "_" + self).delete();
+        }
+        db.collection("devices").document(uid).collection("list").get(Source.SERVER)
+                .addOnSuccessListener(qs -> {
+                    for (DocumentSnapshot d : qs.getDocuments()) {
+                        db.collection("userTokens").document(uid + "_" + d.getId()).delete();
+                        db.collection("adminTokens").document(uid + "_" + d.getId()).delete();
+                        d.getReference().delete();
+                    }
+                    db.collection("devices").document(uid).collection("list").get(Source.SERVER)
+                            .addOnSuccessListener(after -> {
+                                if (!after.isEmpty())
+                                    android.util.Log.e("JSPush", "account delete left " + after.size()
+                                            + " device rows for " + uid + " - worker must purge the tokens");
+                                finishDeleteAccount(fu, done);
+                            })
+                            .addOnFailureListener(e -> finishDeleteAccount(fu, done));
+                })
+                .addOnFailureListener(e -> {
+                    android.util.Log.e("JSPush", "account delete could not read the device list: " + e);
+                    finishDeleteAccount(fu, done);
+                });
+    }
+
+    private void finishDeleteAccount(final FirebaseUser fu, final Done<Void> done) {
         fu.delete()
                 .addOnSuccessListener(v -> { me = null; stop(); done.ok(null); })
                 .addOnFailureListener(done::fail);

@@ -11,6 +11,12 @@ public class Strings {
   public static synchronized void init() {
     if (filled) return;
     filled = true;
+        P("notif_devices", "Notification devices", "Устройства уведомлений", "Dispositivi di notifica", "أجهزة الإشعارات");
+        P("notif_devices_of", "of", "из", "di", "من");
+        P("notif_devices_this", "including this one", "включая это", "incluso questo", "منهم هذا الجهاز");
+        P("notif_device_remove", "Remove", "Удалить", "Rimuovi", "إزالة");
+        P("notif_devices_full", "That is the limit: remove a device before a new one can receive notifications", "Это предел: удалите устройство, чтобы новое получало уведомления", "È il limite: rimuovi un dispositivo prima che un altro riceva notifiche", "وصلت للحد · امسح جهاز عشان جهاز جديد يستقبل إشعارات");
+        P("notif_digest_t", "Several updates", "\u041d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439", "Diversi aggiornamenti", "\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0645\u062a\u0639\u062f\u062f\u0629");
         P("notif_bcast_t", "Message from Joe Sharm", "\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u043e\u0442 Joe Sharm", "Messaggio da Joe Sharm", "\u0631\u0633\u0627\u0644\u0629 \u0645\u0646 \u062c\u0648 \u0634\u0627\u0631\u0645");
         P("notif_refund_t", "Refund needed", "\u041d\u0443\u0436\u0435\u043d \u0432\u043e\u0437\u0432\u0440\u0430\u0442", "Rimborso necessario", "\u0645\u0637\u0644\u0648\u0628 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
         P("t_hour1", "1 h ago", "1 \u0447 \u043d\u0430\u0437\u0430\u0434", "1 h fa", "\u0645\u0646 \u0633\u0627\u0639\u0629");
@@ -625,6 +631,11 @@ public class Strings {
         P("cat_offers", "Offers", "Акции", "Offerte", "عروض");
         P("f_cat", "Trip type", "Тип поездки", "Tipo di escursione", "نوع الرحلة");
         P("notif_new_t", "New booking", "Новая бронь", "Nuova prenotazione", "حجز جديد");
+        // Arabic counts 3-10 take a different noun form than the singular; 1 and 2 and 11+ use the singular line above.
+        P("notif_new_pl", "New bookings", "Новые брони", "Nuove prenotazioni", "حجوزات جديدة");
+        P("notif_cancel_pl", "Cancelled bookings", "Отменённые брони", "Prenotazioni annullate", "حجوزات اتلغت");
+        P("notif_review_pl", "New reviews", "Новые отзывы", "Nuove recensioni", "تقييمات جديدة");
+        P("notif_full_pl", "Trips filled", "Рейсы заполнены", "Viaggi al completo", "رحلات امتلت");
         P("notif_cancel_t", "Booking cancelled", "Бронь отменена", "Prenotazione annullata", "حجز اتلغى");
         P("notif_review_t", "New review", "Новый отзыв", "Nuova recensione", "تقييم جديد");
         P("stat_title", "Statistics", "Статистика", "Statistiche", "الإحصائيات");
@@ -663,7 +674,7 @@ public class Strings {
         P("notif_cancel_you_t", "Your booking was cancelled", "Ваша бронь отменена", "La tua prenotazione è stata annullata", "حجزك اتلغى");
         P("notif_pay_t", "Payment recorded", "Платёж записан", "Pagamento registrato", "تم تسجيل دفعة");
         P("notif_trip_change_t", "Trip changed", "Рейс изменён", "Viaggio modificato", "الرحلة اتغيرت");
-        P("notif_full_t", "Trip is full", "Рейс заполнен", "Viaggio al completo", "الرحلة اكتملت");
+        P("notif_full_t", "Trip is full", "Рейс заполнен", "Viaggio al completo", "الرحلة امتلت");
         P("fld_date", "date", "дата", "data", "التاريخ");
         P("fld_time", "time", "время", "orario", "الوقت");
         P("fld_price", "price", "цена", "prezzo", "السعر");
