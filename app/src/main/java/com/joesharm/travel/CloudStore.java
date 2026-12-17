@@ -1387,53 +1387,52 @@ final class CloudStore {
           .update("done",true,"doneAt",System.currentTimeMillis())
           .addOnSuccessListener(v->{logActivity("departure_done",tripId+" "+start,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
-    /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
+    /** How many bookings one move may carry before it is refused: bounded work, no silent runaway. */
+    static final int MAX_CASCADE = 50;
+
+    /**
+     * Moves a departure to a new time. Seats already sold do not stay behind: every booking moves to
+     * the first later departure of the same trip, by the clock, whatever time of day that is. One
+     * booking per write, through the move the rules already allow.
+     */
     void moveDeparture(final String tripId,final String oldStart,final String newStart,final Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        // A departure that already has bookings is not refused any more: its bookings follow it to
-        // the next departure at the same time of day, and each one moves through the same
-        // single-booking move the rules already allow.
         final List<Store.Booking> riding=new ArrayList<>();
         for(Store.Booking k:bookings)
             if(tripId.equals(k.tripId)&&!k.cancelled()&&oldStart.equals(k.date))riding.add(k);
         if(riding.isEmpty()){ moveDepartureDoc(tripId,oldStart,newStart,false,done); return; }
+        if(riding.size()>MAX_CASCADE){
+            done.fail(new IllegalStateException("This departure has " + riding.size()
+                + " bookings, more than one move can carry (" + MAX_CASCADE
+                + "). Nothing was changed."));
+            return;
+        }
         db.collection("trips").document(tripId).collection("dates").get()
           .addOnSuccessListener(snap->{
-              final String target;
-              if(sameClock(oldStart,newStart)) target=newStart;
-              else{
-                  String best=null;
-                  for(DocumentSnapshot d:snap.getDocuments()){
-                      String st=d.getString("start"); if(st==null||st.equals(oldStart))continue;
-                      if(!sameClock(st,oldStart)||st.compareTo(oldStart)<=0)continue;
-                      if(best==null||st.compareTo(best)<0)best=st;
-                  }
-                  target=best;
+              // The nearest departure of THIS trip that comes after the one going away. The time of
+              // day is not part of the choice: order in time is.
+              String best=null;
+              for(DocumentSnapshot d:snap.getDocuments()){
+                  String st=d.getString("start");
+                  if(st==null||st.equals(oldStart)||st.compareTo(oldStart)<=0)continue;
+                  Boolean dn=d.getBoolean("done");
+                  if(dn!=null&&dn.booleanValue())continue;          // a finished departure takes nobody
+                  if(best==null||st.compareTo(best)<0)best=st;
               }
-              if(target==null){
-                  done.fail(new IllegalStateException("There is no later departure at "
-                      + clock(oldStart) + " to move the " + riding.size()
-                      + " bookings on this one to. Nothing was changed."));
+              // The departure being moved is itself a candidate: it is the trip's own later slot.
+              if(newStart.compareTo(oldStart)>0&&(best==null||newStart.compareTo(best)<0))best=newStart;
+              if(best==null){
+                  done.fail(new IllegalStateException("This trip has no later departure to move the "
+                      + riding.size() + " bookings on this one to. Nothing was changed."));
                   return;
               }
-              final String to=target;
+              final String to=best;
               moveDepartureDoc(tripId,oldStart,newStart,true,new Done<Void>(){
                   public void ok(Void v){ cascade(tripId,riding,to,0,done); }
                   public void fail(Exception e){ done.fail(e); }
               });
           })
           .addOnFailureListener(done::fail);
-    }
-
-    /** The clock part of a departure id, "yyyy-MM-dd HH:mm" -> "HH:mm". */
-    static String clock(String start){
-        if(start==null)return "";
-        String t=start.trim();
-        return t.length()>=16?t.substring(11,16):"";
-    }
-    static boolean sameClock(String a,String b){
-        String ca=clock(a),cb=clock(b);
-        return !ca.isEmpty()&&ca.equals(cb);
     }
 
     /** One booking at a time, in order: the move rule allows exactly one booking per write. */
