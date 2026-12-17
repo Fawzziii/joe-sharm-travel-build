@@ -1802,6 +1802,69 @@ final class CloudStore {
           });
     }
 
+    private boolean outboxRunning = false;
+
+    /**
+     * Rows a push could not write while the app slept. They go up the moment there is an account,
+     * with the same dedupe key, so a row can never become two.
+     */
+    void flushNotifOutbox() {
+        if (outboxRunning || !signedIn()) return;
+        final String uid = writeUid();
+        if (uid.isEmpty()) return;
+        final android.content.SharedPreferences q = appCtx.getSharedPreferences("jst_notifq", android.content.Context.MODE_PRIVATE);
+        String raw = q.getString("q", "{}");
+        if (raw == null || raw.length() <= 2) return;
+        final org.json.JSONObject o;
+        try { o = new org.json.JSONObject(raw); } catch (Exception e) {
+            android.util.Log.e("JSNotif", "outbox unreadable, dropping: " + e);
+            q.edit().remove("q").apply();
+            return;
+        }
+        outboxRunning = true;
+        final java.util.Iterator<String> keys = o.keys();
+        final java.util.List<String> done = new java.util.ArrayList<String>();
+        while (keys.hasNext()) {
+            final String key = keys.next();
+            org.json.JSONObject one = o.optJSONObject(key);
+            if (one == null) { done.add(key); continue; }
+            Map<String,Object> m = new HashMap<String,Object>();
+            java.util.Iterator<String> f = one.keys();
+            while (f.hasNext()) {
+                String k = f.next();
+                Object v = one.opt(k);
+                if (v instanceof org.json.JSONObject) {
+                    Map<String,Object> sub = new HashMap<String,Object>();
+                    org.json.JSONObject jo = (org.json.JSONObject) v;
+                    java.util.Iterator<String> g = jo.keys();
+                    while (g.hasNext()) { String k2 = g.next(); sub.put(k2, jo.opt(k2)); }
+                    m.put(k, sub);
+                } else if (v instanceof org.json.JSONArray) {
+                    m.put(k, v);
+                } else {
+                    m.put(k, v);
+                }
+            }
+            db.collection("notifs").document(uid).collection("items").document(key)
+              .set(m, SetOptions.merge())
+              .addOnSuccessListener(x -> { synchronized (done) { done.add(key); } removeOutboxRow(appCtx, done); })
+              .addOnFailureListener(e -> android.util.Log.e("JSNotif", "outbox write FAILED " + key + ": " + e));
+        }
+        outboxRunning = false;
+    }
+
+    private static void removeOutboxRow(android.content.Context c, java.util.List<String> keys) {
+        if (keys.isEmpty()) return;
+        android.content.SharedPreferences q = c.getSharedPreferences("jst_notifq", android.content.Context.MODE_PRIVATE);
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(q.getString("q", "{}"));
+            synchronized (keys) { for (String k : keys) o.remove(k); keys.clear(); }
+            q.edit().putString("q", o.toString()).apply();
+        } catch (Exception e) {
+            android.util.Log.e("JSNotif", "outbox cleanup failed: " + e);
+        }
+    }
+
     /** Cancelled bookings that still carry money and no decision. Never drops until someone decides. */
     int pendingRefundDecisions() {
         int n = 0;
@@ -1814,6 +1877,8 @@ final class CloudStore {
      * somebody else; the app only ever writes into its own list (the test button).
      */
     void startNotifsWatch() {
+        // Anything a push could not write while the app slept goes up before the list is read.
+        flushNotifOutbox();
         if (notifsWatch != null) return;
         final String uid = writeUid();
         if (uid.isEmpty()) return;

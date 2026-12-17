@@ -170,13 +170,15 @@ public class PushService extends FirebaseMessagingService {
      */
     private static void logNotif(Context c, String type, String id, Map<String,String> d) {
         try {
-            com.google.firebase.auth.FirebaseUser fu =
-                    com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
-            android.util.Log.e("JSPush", "logNotif enter type=" + type + " id=" + id + " uid="
-                    + (fu == null ? "NULL" : fu.getUid()));
-            if (fu == null || fu.getUid() == null || fu.getUid().isEmpty()) {
-                android.util.Log.e("JSPush", "logNotif SKIP: no signed-in user, cannot own a row");
-                return;
+            // A push can start this process cold. Firebase Auth has not restored the session yet,
+            // so getCurrentUser() is null for the first moments and every row was skipped in
+            // silence. The app is initialized here, and the user is waited for once.
+            try {
+                if (com.google.firebase.FirebaseApp.getApps(c).isEmpty()) {
+                    com.google.firebase.FirebaseApp.initializeApp(c);
+                }
+            } catch (Throwable t) {
+                android.util.Log.e("JSPush", "logNotif init FAILED: " + t);
             }
             String titleKey = TITLE_KEYS.get(type);
             if (titleKey == null) {
@@ -205,15 +207,59 @@ public class PushService extends FirebaseMessagingService {
             n.put("count", 1);
             String key = type + "|" + id + "|" + NotifLog.bucket();
             n.put("dedupeKey", key);
-            android.util.Log.e("JSPush", "logNotif writing notifs/" + fu.getUid() + "/items/" + key
-                    + " keys=" + n.keySet());
-            com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                    .collection("notifs").document(fu.getUid()).collection("items").document(key)
-                    .set(n, com.google.firebase.firestore.SetOptions.merge())
-                    .addOnSuccessListener(v -> android.util.Log.e("JSPush", "logNotif written " + key))
-                    .addOnFailureListener(e -> android.util.Log.e("JSPush", "logNotif WRITE FAILED " + key + " : " + e, e));
+            writeOrQueue(c, key, n, 0);
         } catch (Throwable t) {
             android.util.Log.e("JSPush", "logNotif THREW: " + t, t);
+        }
+    }
+
+    /**
+     * Writes the row now, or keeps it for the next time the app opens with an account. One second
+     * of waiting for the session, then the row goes to the outbox rather than being lost: a push
+     * that arrived while the app slept must still be in the bell tomorrow.
+     */
+    private static void writeOrQueue(final Context c, final String key, final Map<String,Object> n, final int attempt) {
+        com.google.firebase.auth.FirebaseUser fu = null;
+        try { fu = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser(); } catch (Throwable ignore) { }
+        if (fu == null || fu.getUid() == null || fu.getUid().isEmpty()) {
+            if (attempt < 2) {
+                // The session is still loading. A second try after a second, then the outbox.
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+                        new Runnable() { public void run() { writeOrQueue(c, key, n, attempt + 1); } }, 1000);
+                return;
+            }
+            queueNotif(c, key, n);
+            return;
+        }
+        android.util.Log.e("JSPush", "logNotif writing notifs/" + fu.getUid() + "/items/" + key);
+        com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                .collection("notifs").document(fu.getUid()).collection("items").document(key)
+                .set(n, com.google.firebase.firestore.SetOptions.merge())
+                .addOnSuccessListener(v -> android.util.Log.e("JSPush", "logNotif written " + key))
+                .addOnFailureListener(e -> {
+                    android.util.Log.e("JSPush", "logNotif WRITE FAILED " + key + " : " + e, e);
+                    queueNotif(c, key, n);
+                });
+    }
+
+    /** The outbox: rows that could not be written at the moment the push arrived. */
+    private static void queueNotif(Context c, String key, Map<String,Object> n) {
+        try {
+            android.content.SharedPreferences sp = c.getSharedPreferences("jst_notifq", Context.MODE_PRIVATE);
+            String raw = sp.getString("q", "{}");
+            org.json.JSONObject o = new org.json.JSONObject(raw);
+            if (o.length() >= 50) {
+                // Bounded on purpose: an outbox that grows forever is a second problem.
+                java.util.Iterator<String> it = o.keys();
+                if (it.hasNext()) o.remove(it.next());
+            }
+            org.json.JSONObject one = new org.json.JSONObject();
+            for (Map.Entry<String,Object> e : n.entrySet()) one.put(e.getKey(), e.getValue());
+            o.put(key, one);
+            sp.edit().putString("q", o.toString()).apply();
+            android.util.Log.e("JSPush", "logNotif QUEUED " + key + " size=" + o.length());
+        } catch (Throwable t) {
+            android.util.Log.e("JSPush", "logNotif queue FAILED: " + t);
         }
     }
 
