@@ -696,12 +696,9 @@ abstract class UiWidgets extends UiBase {
     void statsCard(LinearLayout b) {
         List<Store.Booking> bs = staffBookings();
         int total = bs.size(), cancelled = 0, boarded = 0;
-        long revenue = 0, collected = 0;
         for (Store.Booking k : bs) {
             if (k.cancelled()) { cancelled++; continue; }
             if (k.usedAt > 0) boarded++;
-            revenue += k.amount;
-            collected += k.paidTotal();
         }
         List<Store.Review> rv = store.reviewsAll();
         int rsum = 0;
@@ -717,9 +714,10 @@ abstract class UiWidgets extends UiBase {
         statRow(g, T("stat_active"), "" + (total - cancelled - boarded));
         statRow(g, T("stat_boarded"), "" + boarded);
         statRow(g, T("stat_cancelled"), "" + cancelled);
-        statRow(g, T("stat_revenue"), money(revenue));
-        statRow(g, T("stat_collected"), money(collected));
+        // No money on this screen: the desk's five money numbers live in one block on the
+        // dashboard, under one name each. A second copy here is how 231 and 341 happened.
         statRow(g, T("stat_trips"), "" + store.trips().size());
+        statRow(g, T("stat_users"), "" + store.users().size());
         c.addView(g, lp(6));
         b.addView(c, lp(12));
     }
@@ -1928,7 +1926,9 @@ abstract class UiWidgets extends UiBase {
         android.widget.FrameLayout box = new android.widget.FrameLayout(this);
         box.addView(vicon(R.drawable.ic_bell, NAVY, 24),
                 new android.widget.FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+        // A refund decision nobody made is work in the same counter: it is not read until decided.
         int n = store.cloud == null ? 0 : store.cloud.unreadNotifs();
+        if (store.cloud != null && adminUi()) n += store.cloud.pendingRefundDecisions();
         if (n > 0) {
             TextView badge = tv(n > 9 ? "9+" : String.valueOf(n), 11, Color.WHITE, true);
             badge.setGravity(Gravity.CENTER);
@@ -1956,6 +1956,8 @@ abstract class UiWidgets extends UiBase {
 
     /** The log itself: newest first, unread marked, one tap reads a row. */
     void notifsScreen(LinearLayout b) {
+        // Opening the bell is a good moment to clear what has already expired, off the main thread.
+        if (store.cloud != null) store.cloud.cleanupExpiredNotifs();
         final java.util.List<java.util.Map<String,Object>> list =
                 store.cloud == null ? new java.util.ArrayList<java.util.Map<String,Object>>() : store.cloud.notifs();
         if (list.isEmpty() && store.cloud != null && store.cloud.notifsFailed) {
@@ -1997,6 +1999,20 @@ abstract class UiWidgets extends UiBase {
             wrap.addView(c);
             b.addView(wrap, lp(24));
             return;
+        }
+        // A cancel nobody decided is not a message: it is work waiting. It sits above the log and
+        // it is the one row that cannot be marked read, because nothing was decided yet.
+        final int pendingRefunds = adminUi() && store.cloud != null ? store.cloud.pendingRefundDecisions() : 0;
+        if (pendingRefunds > 0) {
+            LinearLayout c = (LinearLayout) card(16);
+            c.setBackground(round(0xFFFBEAEA, 18));
+            TextView head = tv(String.format(java.util.Locale.US, T("refund_needed_row"), nd(String.valueOf(pendingRefunds))), 15, 0xFFC0392B, true);
+            c.addView(head);
+            c.addView(tv(T("refund_needed_sub"), 12, MUTED, false), lp(4));
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { tab = 2; bookingDateFilter = ""; bookingPayFilter = "cancelled"; screen = "home"; render(); }
+            });
+            b.addView(c, lp(8));
         }
         if (store.cloud != null && store.cloud.unreadNotifs() > 0) {
             TextView all = textLink(T("mark_all_read"));

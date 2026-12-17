@@ -76,6 +76,8 @@ public class MainActivity extends BookingScreens {
         // The update gate reads settings/config, not a second source, and does nothing until that
         // document has actually been read. A read that fails leaves the app open, never locked.
         checkUpdateGate();
+        // Once per launch: expired rows belong to this account and nobody else can delete them.
+        if (store != null && store.cloud != null) store.cloud.cleanupExpiredNotifs();
         if (signedIn) {
             busy = true;
             store.resume(new CloudStore.Done<Store.User>() {

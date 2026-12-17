@@ -1347,13 +1347,10 @@ final class CloudStore {
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             DocumentSnapshot tripDoc=tx.get(db.collection("trips").document(booking.tripId));
-            boolean free=tripDoc.exists()&&String.valueOf(tripDoc.get("am")).contains(",cancel,");
-            long paid=booking.paidTotal();
-            long refund=free?paid:0;
-            // Only these three keys: the booking rules reject any other field on a cancel.
+            // A tourist never decides a refund: the office does. Writing no refundAmount is what
+            // records "no decision yet", and the desk gets one item it cannot lose until it decides.
             android.util.Log.d("JSCancel", "touristCancel by=" + writeUid() + " bookingUid=" + booking.uid);
-            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis(),
-                    "refundAmount",refund,"refunded",refund==0);
+            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis());
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -1372,13 +1369,13 @@ final class CloudStore {
                 b.status = "cancelled";
                 if (me != null) b.cancelledBy = writeUid();
                 b.cancelledAt = System.currentTimeMillis();
-                if (!b.refundKnown) { b.refundAmount = 0; b.refundKnown = true; }
-                b.refunded = b.refundAmount == 0;
+                // refundKnown stays as it was: a cancel does not decide anything by itself.
             }
         changed();
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
-    void adminCancel(String id,Done<Void> done){ adminCancel(id, "", done); }
+    void adminCancel(String id,Done<Void> done){ adminCancel(id, "", -1, done); }
+    void adminCancel(String id,String reason,Done<Void> done){ adminCancel(id, reason, -1, done); }
 
     /**
      * The desk handed the money back. Only the two refund keys move; the cancel record itself is
@@ -1403,7 +1400,8 @@ final class CloudStore {
     }
 
     /** ADM-05: the desk cancels, and the reason it picked goes into the log with the booking. */
-    void adminCancel(String id, final String reason, Done<Void> done){
+    /** The desk's decision travels with the cancel: -1 means no decision was made. */
+    void adminCancel(String id, final String reason, final long refundChoice, Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
@@ -1426,6 +1424,10 @@ final class CloudStore {
             }
             if(tr!=null&&tr.exists()){ tripKnown=true; Object am=tr.get("am"); amenities=am==null?"":String.valueOf(am); }
             long refund=Store.refundDue(booking,tripKnown,amenities);
+            // The desk decides the money, and the decision is the one on the sheet. It can never
+            // exceed what the guest actually paid.
+            boolean decided = refundChoice >= 0;
+            if (decided) refund = Math.min(refundChoice, paid);
             // Three states, three records: a decided amount, a decided zero, and no decision at all.
             // "No decision" is written by leaving the key out - the rules cap refundAmount at >= 0, so
             // there is no sentinel, and an empty field would later read as "nothing owed".
@@ -1434,7 +1436,7 @@ final class CloudStore {
             upd.put("cancelledBy",writeUid());
             android.util.Log.d("JSCancel", "adminCancel actingBy=" + writeUid() + " ownerUid=" + booking.uid);
             upd.put("cancelledAt",System.currentTimeMillis());
-            if(tripKnown){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
+            if(decided){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
             tx.update(b,upd);
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
@@ -1719,6 +1721,46 @@ final class CloudStore {
     int unreadNotifs() {
         int n = 0;
         for (Map<String,Object> m : notifs) if (!isNotifRead(m)) n++;
+        return n;
+    }
+
+    private boolean notifCleanupRunning = false;
+
+    /**
+     * The worker reads Firestore but cannot delete, so an expired row is nobody's job unless the
+     * app does it. Twenty at a time, in the background, and a failure costs nothing: the next
+     * launch tries again. The owner may delete their own rows, so no rule change is needed.
+     */
+    void cleanupExpiredNotifs() {
+        if (!signedIn() || notifCleanupRunning) return;
+        final String uid = writeUid();
+        if (uid.isEmpty()) return;
+        notifCleanupRunning = true;
+        final long now = System.currentTimeMillis();
+        db.collection("notifs").document(uid).collection("items")
+          .whereLessThan("expiresAt", now).limit(20).get()
+          .addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<com.google.firebase.firestore.QuerySnapshot>() {
+              public void onComplete(com.google.android.gms.tasks.Task<com.google.firebase.firestore.QuerySnapshot> t) {
+                  notifCleanupRunning = false;
+                  if (!t.isSuccessful() || t.getResult() == null) {
+                      android.util.Log.w("JSNotif", "expired notif cleanup could not read: " + t.getException());
+                      return;
+                  }
+                  for (com.google.firebase.firestore.DocumentSnapshot d : t.getResult().getDocuments()) {
+                      d.getReference().delete().addOnFailureListener(new com.google.android.gms.tasks.OnFailureListener() {
+                          public void onFailure(Exception e) {
+                              android.util.Log.w("JSNotif", "expired notif delete refused: " + e);
+                          }
+                      });
+                  }
+              }
+          });
+    }
+
+    /** Cancelled bookings that still carry money and no decision. Never drops until someone decides. */
+    int pendingRefundDecisions() {
+        int n = 0;
+        for (Store.Booking k : bookings) if (k.cancelled() && !k.refundKnown && k.paidTotal() > 0) n++;
         return n;
     }
 

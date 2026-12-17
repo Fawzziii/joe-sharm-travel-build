@@ -811,6 +811,7 @@ abstract class AuthScreens extends UiHelpers {
             homeSearch(b);
             if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);
+            if (adminUi()) AdminExtra.moneyCard((MainActivity) this, b);
             if (adminUi()) AdminExtra.toolsCard((MainActivity) this, b);
             if (!adminUi()) homeListSection(b);
             else b.addView(new View(this), new LinearLayout.LayoutParams(1, dp(24)));
@@ -1012,13 +1013,110 @@ abstract class AuthScreens extends UiHelpers {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
                     public void fail(Exception e) { busy = false; showError(e); }
                 };
-                if (byAdmin) store.adminCancel(k.id, "", d); else store.cancel(k.id, d);
+                // Nothing was paid, so the decision is already made: zero back.
+                if (byAdmin) store.adminCancel(k.id, "", 0, d); else store.cancel(k.id, d);
             }
         });
         f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 
+
+    /** Three choices, each with its amount on it, and the amount can never exceed what was paid. */
+    void refundDecisionSheet(final Store.Booking k, final String reason, final CloudStore.Done<Void> after) {
+        final long paid = k.paidTotal();
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), dp(12));
+        f.addView(tv(T("refund_decision_q"), 20, NAVY, true));
+        f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code + "  \u00b7  " + money(paid), 13, MUTED, false), lp(4));
+        final Dialog dlg = sheet(f);
+        final String[] labels = {
+                String.format(java.util.Locale.US, T("refund_all"), money(paid)),
+                T("refund_part"), T("refund_none")};
+        final int[] chosen = {-1};
+        final TextView[] rings = new TextView[labels.length];
+        final EditText part = field("0", false);
+        part.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        part.setText(String.valueOf(paid));
+        part.setVisibility(View.GONE);
+        final TextView err = tv(T("refund_over"), 13, RED, false);
+        err.setVisibility(View.GONE);
+        final TextView confirm = tv(T("confirm_cancellation"), 15, 0xFF9AA0A6, true);
+        confirm.setGravity(Gravity.CENTER);
+        confirm.setPadding(dp(8), dp(14), dp(8), dp(8));
+        confirm.setMinHeight(dp(44));
+        final Runnable paint = new Runnable() {
+            public void run() {
+                for (int i = 0; i < labels.length; i++) {
+                    boolean on = chosen[0] == i;
+                    GradientDrawable g = new GradientDrawable();
+                    g.setShape(GradientDrawable.OVAL);
+                    g.setColor(on ? NAVY : Color.TRANSPARENT);
+                    g.setStroke(dp(2), on ? NAVY : 0xFFEDE6D6);
+                    rings[i].setBackground(g);
+                    rings[i].setText(on ? "\u2713" : "");
+                    rings[i].setTextColor(Color.WHITE);
+                }
+                part.setVisibility(chosen[0] == 1 ? View.VISIBLE : View.GONE);
+                boolean ready = chosen[0] >= 0;
+                if (chosen[0] == 1) {
+                    long v = num(part.getText().toString());
+                    boolean over = v > paid;
+                    err.setVisibility(over ? View.VISIBLE : View.GONE);
+                    ready = ready && !over && v >= 0;
+                }
+                confirm.setTextColor(ready ? 0xFFC0392B : 0xFF9AA0A6);
+            }
+        };
+        for (int i = 0; i < labels.length; i++) {
+            final int idx = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(52));
+            row.addView(tv(labels[i], 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView ring = tv("", 13, Color.WHITE, true);
+            ring.setGravity(Gravity.CENTER);
+            ring.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+            rings[i] = ring;
+            row.addView(ring);
+            if (rtl()) mirrorRow(row);
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { chosen[0] = idx; paint.run(); }
+            });
+            f.addView(row);
+            if (i == 1) { f.addView(part, lp(6)); f.addView(err, lp(4)); }
+        }
+        part.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a2, int b2, int c2, int d2) { }
+            public void onTextChanged(CharSequence a2, int b2, int c2, int d2) { }
+            public void afterTextChanged(android.text.Editable a2) { paint.run(); }
+        });
+        confirm.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (chosen[0] < 0 || busy) return;
+                long amount = chosen[0] == 0 ? paid : (chosen[0] == 2 ? 0 : Math.min(num(part.getText().toString()), paid));
+                dlg.dismiss();
+                busy = true;
+                store.adminCancel(k.id, reason, amount, after);
+            }
+        });
+        f.addView(confirm, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView back = tv(T("back"), 15, NAVY, true);
+        back.setGravity(Gravity.CENTER);
+        back.setPadding(0, dp(12), 0, dp(6));
+        back.setMinHeight(dp(44));
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        f.addView(back, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        paint.run();
+        dlg.show();
+    }
+
+    static long num(String s) {
+        try { return Long.parseLong(s.trim()); } catch (Exception e) { return -1; }
+    }
 
     /** The five reasons the desk may cancel for. One tap picks it, and it goes into the log. */
     void cancelReasonSheet(final Store.Booking k) {
@@ -1081,10 +1179,13 @@ abstract class AuthScreens extends UiHelpers {
                 if (busy) return;
                 dlg.dismiss();
                 busy = true;
-                store.adminCancel(k.id, T(keys[chosen[0]]), new CloudStore.Done<Void>() {
+                final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
                     public void fail(Exception e) { busy = false; showError(e); }
-                });
+                };
+                // The money is decided before the booking leaves: a cancel with no decision is a
+                // promise nobody made. The amount is in the choice, so the desk sees it first.
+                refundDecisionSheet(k, T(keys[chosen[0]]), after);
             }
         });
         f.addView(confirm, new LinearLayout.LayoutParams(

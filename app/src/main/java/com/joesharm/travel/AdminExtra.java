@@ -112,18 +112,8 @@ class AdminExtra {
         // Money card, and repeating the desk total here made the same number look like the trip's.
         b.addView(c, m.lp(8));
 
-        // H02: the totals belong to the whole desk, not to one trip card, so they get their own card.
-        LinearLayout mc = new LinearLayout(m);
-        mc.setOrientation(LinearLayout.VERTICAL);
-        mc.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(14));
-        mc.setBackground(m.round(0xFFFFFFFF, 20));
-        mc.setElevation(m.dp(2));
-        mc.addView(m.tv(m.T("money_today"), 15, MainActivity.INK, true));
-        moneyLine(m, mc, m.T("owed"), m.money(owedAmount),
-                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
-        line(m, mc, m.T("owed_bookings"), m.nd(String.valueOf(owed)),
-                new Runnable() { public void run() { m.tab = 2; m.bookingDateFilter = ""; m.bookingPayFilter = "unpaid"; m.screen = "home"; m.render(); } });
-        b.addView(mc, m.lp(8));
+        // The desk total used to be repeated here under another name. One quantity, one name: what
+        // the desk still has to collect is E in the money block, so this card is gone.
 
         // An action is not a figure: prices get their own row under the card, not a line inside it.
         LinearLayout priceRow = new LinearLayout(m);
@@ -713,15 +703,41 @@ class AdminExtra {
         c.setBackground(m.round(0xFFFFFFFF, 20));
         c.setElevation(m.dp(2));
         c.addView(m.tv(m.T("money_title"), 15, MainActivity.INK, true));
-        long taken = 0, due = 0, back = 0;
+        // Five numbers, one name each, and nothing else:
+        //   A collected  = every payment, cancelled bookings included
+        //   B refunded   = refunds actually paid out
+        //   C net        = A - B
+        //   D owed back  = refunds still owed to guests
+        //   E to collect = what live bookings still owe
+        long A = 0, B = 0, D = 0, E = 0, unknown = 0, unknownMax = 0;
         for (Store.Booking k : m.staffBookings()) {
-            taken += k.paidTotal();
-            if (!k.cancelled()) due += k.due();
-            if (k.refundAmount > 0 && !k.refunded) back += k.refundAmount;
+            A += k.paidTotal();
+            if (k.refundAmount > 0) { if (k.refunded) B += k.refundAmount; else D += k.refundAmount; }
+            if (!k.cancelled()) E += k.due();
+            // A cancel nobody decided is owed at worst case, so D never understates what may leave.
+            if (k.cancelled() && !k.refundKnown && k.paidTotal() > 0) {
+                unknown++;
+                unknownMax += k.paidTotal();
+                D += k.paidTotal();
+            }
         }
-        c.addView(m.tv(m.T("money_taken") + ": " + m.money(taken), 13, MainActivity.TEAL, true), m.lp(8));
-        c.addView(m.tv(m.T("money_due") + ": " + m.money(due), 13, MainActivity.INK, true), m.lp(4));
-        c.addView(m.tv(m.T("money_back") + ": " + m.money(back), 13, back > 0 ? MainActivity.CORAL : MainActivity.MUTED, true), m.lp(4));
+        long C = A - B;
+        c.addView(m.tv(m.T("money_collected") + ": " + m.money(A), 13, MainActivity.TEAL, true), m.lp(8));
+        c.addView(m.tv(m.T("money_refunded_paid") + ": " + m.money(B), 13, MainActivity.INK, true), m.lp(4));
+        // The net is the point of the block, so it is the one number that is larger than the rest.
+        c.addView(m.tv(m.T("money_net") + ": " + m.money(C), 24, MainActivity.NAVY, true), m.lp(8));
+        c.addView(m.tv(m.T("money_owed_back") + ": " + m.money(D), 13, D > 0 ? MainActivity.CORAL : MainActivity.MUTED, true), m.lp(4));
+        c.addView(m.tv(m.T("money_still") + ": " + m.money(E), 13, MainActivity.INK, true), m.lp(4));
+        // Not a sixth number: what part of D is undecided, said under D.
+        if (unknown > 0) {
+            c.addView(m.tv(String.format(java.util.Locale.US, m.T("money_unknown_line"),
+                    m.nd(String.valueOf(unknown)), m.money(unknownMax)), 11, MainActivity.MUTED, false), m.lp(3));
+        }
+        // The invariant, checked where the money is read: D is zero only when nothing is undecided.
+        if (D == 0 && unknown > 0) {
+            c.addView(m.tv(String.format(java.util.Locale.US, m.T("money_health_warn"), m.nd(String.valueOf(unknown))),
+                    11, MainActivity.RED, true), m.lp(4));
+        }
         Button open = m.btn(m.T("money_open"), MainActivity.NAVY);
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { showMoney(m); }

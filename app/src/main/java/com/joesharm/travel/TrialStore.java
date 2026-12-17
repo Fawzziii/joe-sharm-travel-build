@@ -100,6 +100,8 @@ final class TrialStore {
     void saveBooking(Store.Booking b){if(local!=null)local.saveBooking(b);}
     void cancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.cancel(id,d);}
     void adminCancel(String id,String reason,CloudStore.Done<Void>d){ adminCancel(id,d); }
+    /** The desk's refund decision travels with the cancel; -1 means it was never made. */
+    void adminCancel(String id,String reason,long refund,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,reason,refund,d);}
     void adminCancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,d);}
     void addReview(String bookingId,String id,int rating,String text,List<String>photos,CloudStore.Done<Void>d){if(cloud==null){local.addReview(id,local.session(),rating,text,photos);d.ok(null);}else cloud.addReview(bookingId,id,rating,text,photos,d);}
     void addReview(String id,int rating,String text,List<String>photos,CloudStore.Done<Void>d){if(cloud==null){local.addReview(id,local.session(),rating,text,photos);d.ok(null);}else cloud.addReview(id,rating,text,photos,d);}
