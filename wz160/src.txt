@@ -1,0 +1,3 @@
+release v1.74
+/tmp/apk/v160.apk 6819324
+6efe9d2f7b6dec0722886057aa98ee75dd3a9accdd06db572a6458124d202787  /tmp/apk/v160.apk
