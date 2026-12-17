@@ -1,0 +1,98 @@
+Performing Streamed Install
+Success
+    versionCode=74 minSdk=24 targetSdk=36
+    versionName=1.72
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=74 minSdk=24 targetSdk=36
+    versionName=1.72
+    versionCode=74 minSdk=24 targetSdk=36
+    versionName=1.72
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.72
+ VERSIONCODE OK 74
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=74 minSdk=24 targetSdk=36
+    versionName=1.72
+##### A. tourist sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 172-home-en
+saved xml 172-home-en
+ md5-ok 172-home-en
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+ CLICKABLE: Search trips or islands@[503,424] | See all@[983,1160]
+##### B. badge on Speed boat adventure #####
+found 'Speed boat' at [655 2024]
+shot 172-badge-card-en
+saved xml 172-badge-card-en
+ !! DUP 172-badge-card-en identical to 172-home-en.png
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+ TXT: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+ TARGET CARD: ('Speed boat adventure', 315, 1983, 996, 2066)
+ NEAR: 'Half day  ·  7 left'@2077 || 'New'@2084 || 'Home'@2234 || 'Explore'@2234 || 'Bookings'@2234 || 'Account'@2234
+ HAS 'New': True | HAS star: False
+##### logcat: trip id mismatch #####
+##### C. open the trip page and read the cancel line #####
+ MISS exact 'Speed boat'
+ MISS Speed boat card tap
+##### D. same trip page in Arabic #####
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+tap 'تسجيل الدخول' at [540 1404]
+ ar post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+skip ar tour at [934 316]
+shot 172-home-ar
+saved xml 172-home-ar
+ md5-ok 172-home-ar
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | جديد | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦55 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | جديد | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦55 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | الرئيسية | استكشف | حجوزاتي | حسابي
+ CLICKABLE: دور على رحلة أو جزيرة@[629,424] | شوف الكل@[120,1160]
+found 'مركب' at [383 1587]
+shot 172-badge-card-ar
+saved xml 172-badge-card-ar
+ !! DUP 172-badge-card-ar identical to 172-home-ar.png
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | جديد | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦55 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦44 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | جديد | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | ⁦55 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | الرئيسية | استكشف | حجوزاتي | حسابي
+ TARGET CARD: NOT FOUND
+ HAS 'New': False | HAS star: False
+ MISS exact 'مركب'
+ MISS AR trip card tap
+no crash
+--- 1.72 badge + expired cancel done ---
+no crash
+--- 1.72 badge + expired cancel done ---
+total 3884
+-rw-r--r-- 1 runner runner 755371 Dec 17 12:23 172-badge-card-ar.png
+-rw-r--r-- 1 runner runner  31335 Dec 17 12:23 172-badge-card-ar.xml
+-rw-r--r-- 1 runner runner 722713 Dec 17 12:21 172-badge-card-en.png
+-rw-r--r-- 1 runner runner  30666 Dec 17 12:21 172-badge-card-en.xml
+-rw-r--r-- 1 runner runner 755371 Dec 17 12:23 172-home-ar.png
+-rw-r--r-- 1 runner runner  31335 Dec 17 12:23 172-home-ar.xml
+-rw-r--r-- 1 runner runner 722713 Dec 17 12:21 172-home-en.png
+-rw-r--r-- 1 runner runner  30666 Dec 17 12:21 172-home-en.xml
+-rw-r--r-- 1 runner runner 880151 Dec 17 12:23 lc.txt
