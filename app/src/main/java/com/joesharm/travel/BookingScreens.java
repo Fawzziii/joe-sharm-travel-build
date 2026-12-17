@@ -1662,6 +1662,9 @@ abstract class BookingScreens extends ExtraScreens {
                 t.incEn = incEn.getText().toString().trim();
                 t.exEn = exEn.getText().toString().trim();
                 t.price = priceVal;
+                // The field is labelled in USD, so the number typed is the price in USD: writing it
+                // to priceUSD too is what stops the legacy 10% conversion from touching a new trip.
+                t.priceUsd = priceVal;
                 t.childPrice = childVal;
                 t.seasonPercent = seasonVal;
                 t.seasonFrom = seasonFrom.getText().toString().trim();

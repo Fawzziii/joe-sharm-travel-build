@@ -471,7 +471,13 @@ final class CloudStore {
             Map<String,Object> m = new HashMap<String,Object>();
             boolean exists = t.isSuccessful() && t.getResult() != null && t.getResult().exists();
             String existingName = exists ? t.getResult().getString("name") : null;
-            m.put("name", existingName == null || existingName.trim().isEmpty() ? sys : existingName);
+            String existingSys = exists ? t.getResult().getString("sysName") : null;
+            // A name only survives when the desk typed it: it differs from the system name that was
+            // stored with it. Anything else follows the phone, so the same model never shows up
+            // twice in two spellings.
+            boolean renamed = existingSys != null && existingName != null
+                    && !existingName.trim().isEmpty() && !existingName.equals(existingSys);
+            m.put("name", renamed ? existingName : sys);
             m.put("sysName", sys);
             m.put("ts", now);
             m.put("role", isAdmin() ? "admin" : "tourist");

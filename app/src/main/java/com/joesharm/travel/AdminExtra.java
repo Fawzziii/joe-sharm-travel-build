@@ -1687,20 +1687,22 @@ class AdminExtra {
                                  EditText e, String metaLine) {
         c.addView(m.tv(label, 13, UiBase.NAVY, true), m.lp(14));
         c.addView(e, m.lp(6));
-        TextView last = m.tv(metaLine, 11, UiBase.MUTED, false);
-        if (metaLine != null && metaLine.length() > 0) c.addView(last, m.lp(4));
+        c.addView(m.tv(metaLine == null ? "" : metaLine, 11, UiBase.MUTED, false), m.lp(4));
     }
 
+    /** Always a line. No record is "—", so a missing record reads as missing, not as no feature. */
     private static String metaText(MainActivity m, CloudStore cs, String field) {
         Map<String,Object> mv = cs.configMeta().get(field);
-        if (mv == null) return "";
-        String by = mv.get("by") == null ? "" : String.valueOf(mv.get("by"));
-        String at = "";
-        Object ts = mv.get("at");
-        if (ts instanceof java.util.Date) {
-            at = new SimpleDateFormat("d MMM yyyy, h:mm a", Locale.US).format((java.util.Date) ts);
+        String by = "", at = "";
+        if (mv != null) {
+            if (mv.get("by") != null) by = String.valueOf(mv.get("by"));
+            Object ts = mv.get("at");
+            if (ts instanceof java.util.Date) {
+                at = new SimpleDateFormat("d MMM yyyy, h:mm a", Locale.US).format((java.util.Date) ts);
+            }
         }
-        if (by.isEmpty() && at.isEmpty()) return "";
+        if (by.trim().isEmpty()) by = "\u2014";
+        if (at.trim().isEmpty()) at = "\u2014";
         return String.format(Locale.US, m.T("cfg_last_change"), at, by);
     }
 
@@ -1714,6 +1716,7 @@ class AdminExtra {
         // ---- 1. activity data, which used to live on its own card in حسابي
         b.addView(m.sectionHead(m.T("activity_lbl")), m.lp(4));
         activityCard(m, b);
+        b.addView(new View(m), new LinearLayout.LayoutParams(1, m.dp(18)));
 
         // ---- 2. contact numbers: the editor that already validates every number keeps its own save
         b.addView(m.sectionHead(m.T("cfg_contacts")), m.lp(18));
@@ -1762,13 +1765,13 @@ class AdminExtra {
         // ---- 3. booking
         b.addView(m.sectionHead(m.T("cfg_booking")), m.lp(18));
         final LinearLayout book = m.cardPlain(20, 20);
-        final EditText chF = m.field("24", false);
+        final EditText chF = m.field("\u2014", false);
         chF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        chF.setText(String.valueOf(cs.cancelHours()));
+        if (cs.cancelHours() > 0) chF.setText(String.valueOf(cs.cancelHours()));
         cfgField(m, book, m.T("cfg_cancel_hours"), chF, metaText(m, cs, "cancelHours"));
-        final EditText capF = m.field("10", false);
+        final EditText capF = m.field("\u2014", false);
         capF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        capF.setText(String.valueOf(cs.adminDeviceCap()));
+        if (cs.adminDeviceCap() > 0) capF.setText(String.valueOf(cs.adminDeviceCap()));
         cfgField(m, book, m.T("cfg_device_cap"), capF, metaText(m, cs, "adminDeviceCap"));
         b.addView(book, m.lp(8));
 
@@ -1786,8 +1789,7 @@ class AdminExtra {
             }
         });
         nc.addView(onBtn, m.lp(0));
-        String nm = metaText(m, cs, "notificationsOn");
-        if (nm.length() > 0) nc.addView(m.tv(nm, 11, UiBase.MUTED, false), m.lp(4));
+        nc.addView(m.tv(metaText(m, cs, "notificationsOn"), 11, UiBase.MUTED, false), m.lp(4));
         b.addView(nc, m.lp(8));
 
         // ---- 5. update, last and tinted so it never reads like an everyday field
@@ -1800,7 +1802,7 @@ class AdminExtra {
         left.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams lw = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         left.setLayoutParams(lw);
-        final EditText nameF = m.field("1.75", false);
+        final EditText nameF = m.field("\u2014", false);
         nameF.setText(cs.latestVersionName());
         left.addView(m.tv(m.T("cfg_version"), 13, UiBase.NAVY, true), m.lp(0));
         left.addView(nameF, m.lp(6));
@@ -1809,21 +1811,23 @@ class AdminExtra {
         LinearLayout.LayoutParams rw = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         rw.leftMargin = m.dp(10);
         right.setLayoutParams(rw);
-        final EditText codeF = m.field("77", false);
+        final EditText codeF = m.field("\u2014", false);
         codeF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        codeF.setText(String.valueOf(cs.latestVersionCode()));
+        if (cs.latestVersionCode() > 0) codeF.setText(String.valueOf(cs.latestVersionCode()));
         right.addView(m.tv(m.T("cfg_build"), 13, UiBase.NAVY, true), m.lp(0));
         right.addView(codeF, m.lp(6));
         verRow.addView(left); verRow.addView(right);
         up.addView(verRow, m.lp(0));
-        up.addView(m.tv(String.format(Locale.US, m.T("cfg_version_hint"), cs.latestVersionName(), String.valueOf(cs.latestVersionCode())), 11, UiBase.MUTED, false), m.lp(6));
+        String shownName = cs.latestVersionName() == null || cs.latestVersionName().trim().isEmpty() ? "\u2014" : cs.latestVersionName().trim();
+        String shownCode = cs.latestVersionCode() > 0 ? String.valueOf(cs.latestVersionCode()) : "\u2014";
+        up.addView(m.tv(String.format(Locale.US, m.T("cfg_version_hint"), shownName, shownCode), 11, UiBase.MUTED, false), m.lp(6));
         final TextView amber = m.tv(m.T("cfg_old_build"), 11, 0xFFB26A00, false);
         amber.setVisibility(cs.latestVersionCode() > 0 && cs.latestVersionCode() <= BuildConfig.VERSION_CODE ? View.VISIBLE : View.GONE);
         up.addView(amber, m.lp(4));
         // إجباري من: the gate reads it, so the page has to be able to write it.
-        final EditText minF = m.field("0", false);
+        final EditText minF = m.field("\u2014", false);
         minF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        minF.setText(String.valueOf(cs.minVersionCode()));
+        if (cs.minVersionCode() > 0) minF.setText(String.valueOf(cs.minVersionCode()));
         cfgField(m, up, m.T("cfg_min_version"), minF, metaText(m, cs, "minVersionCode"));
         final EditText noteF = m.field("", true);
         noteF.setText(cs.updateNote());
