@@ -1,0 +1,244 @@
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.63
+ VERSIONCODE OK 65
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### logcat JSCancel - clear then open UQZCHH #####
+##### EN: UQZCHH cancelled detail - who cancelled it #####
+ edit #1 at [540 424]
+ CODE 'UQZCHH' at [540 1095]
+shot 163-admin-en-uqzchh-cancelled
+saved xml 163-admin-en-uqzchh-cancelled
+ md5-ok 163-admin-en-uqzchh-cancelled
+ ON SCREEN: Tiran Island boat trip | UQZCHH | Cancelled | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.62 Review | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 11:56 PM | Cancelled on | 17 Dec · 2:37 AM | Cancelled by | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD
+##### logcat after opening UQZCHH #####
+-- any cancel line in the whole buffer --
+12-17 01:06:16.420  5461  8091 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:16.421  5461  8091 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:16.421  5461  8091 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:16.502  5461  8024 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:16.509  5461  8024 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:16.509  5461  8024 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:16.554  5461  8072 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_PERIODIC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-17 01:06:16.554  5461  8072 I NearbyFastPair: TSS cancel footprints recon sync [CONTEXT service_id=265 ]
+12-17 01:06:16.555  5461  8072 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_RECON_SYNC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-17 01:06:16.651  5461  8089 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:16.651  5461  8089 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:16.655  5461  8089 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:17.031  5461  5575 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-17 01:06:17.080  5461  8097 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:17.081  5461  8097 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:17.081  5461  8097 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:17.169  5461  8089 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:17.169  5461  8089 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:17.170  5461  8089 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:17.197  5461  8089 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:17.197  5461  8089 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:17.197  5461  8089 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+12-17 01:06:17.268  5461  8097 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+12-17 01:06:17.270  5461  8097 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+12-17 01:06:17.270  5461  8097 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+shot 163-admin-en-uqzchh-cancelled-2
+saved xml 163-admin-en-uqzchh-cancelled-2
+ md5-ok 163-admin-en-uqzchh-cancelled-2
+ ON SCREEN: Tourist | Name | TEST - 1.62 Review | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 11:56 PM | Cancelled on | 17 Dec · 2:37 AM | Cancelled by | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+ TXT: Tourist | Name | TEST - 1.62 Review | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 11:56 PM | Cancelled on | 17 Dec · 2:37 AM | Cancelled by | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+ NODES: Tourist@[540,156] | Name@[143,268] | TEST - 1.62 Review@[588,268] | Phone number@[215,415] | +201000009999@[612,415] | Booked on@[181,565] | 16 Dec 2026 · 11:56 PM@[626,565] | Cancelled on@[197,715] | 17 Dec · 2:37 AM@[642,715] | Cancelled by@[195,865] | TEST - 1.62 Review@[640,865] | Payment@[463,1033] | Unpaid@[950,1033] | Payment method@[233,1159] | Cash on the day@[678,1159] | Booking total@[202,1309] | 55 USD@[647,1309] | Paid so far@[180,1459] | 0 USD@[625,1459] | Remaining@[181,1609] | 55 USD@[626,1609] | No refund@[177,1759] | 0 USD@[622,1759] | Payment history@[540,1994] | No payments recorded@[540,2112] | Close@[540,2227]
+ BOUNDS: Tourist@[53,128][1027,184] w=974 h=56 | Name@[95,232][191,304] w=96 h=72 | TEST - 1.62 Review@[217,227][959,310] w=742 h=83 | Phone number@[95,379][335,451] w=240 h=72 | +201000009999@[335,374][890,457] w=555 h=83 | Booked on@[95,529][268,601] w=173 h=72 | 16 Dec 2026 · 11:56 PM@[294,524][959,607] w=665 h=83 | Cancelled on@[95,679][300,751] w=205 h=72 | 17 Dec · 2:37 AM@[326,674][959,757] w=633 h=83 | Cancelled by@[95,829][296,901] w=201 h=72 | TEST - 1.62 Review@[322,824][959,907] w=637 h=83 | Payment@[53,992][874,1075] w=821 h=83 | Unpaid@[874,992][1027,1074] w=153 h=82 | Payment method@[95,1123][371,1195] w=276 h=72 | Cash on the day@[397,1118][959,1201] w=562 h=83 | Booking total@[95,1273][310,1345] w=215 h=72 | 55 USD@[336,1268][959,1351] w=623 h=83 | Paid so far@[95,1423][265,1495] w=170 h=72 | 0 USD@[291,1418][959,1501] w=668 h=83 | Remaining@[95,1573][267,1645] w=172 h=72 | 55 USD@[293,1568][959,1651] w=666 h=83 | No refund@[95,1723][259,1795] w=164 h=72 | 0 USD@[285,1718][959,1801] w=674 h=83 | Payment history@[53,1940][1027,2049] w=974 h=109 | No payments recorded@[53,2076][1027,2148] w=974 h=72 | Close@[53,2159][1027,2295] w=974 h=136
+shot 163-admin-en-uqzchh-cancelled-3
+saved xml 163-admin-en-uqzchh-cancelled-3
+ !! DUP 163-admin-en-uqzchh-cancelled-3 identical to 163-admin-en-uqzchh-cancelled-2.png
+ ON SCREEN: Tourist | Name | TEST - 1.62 Review | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 11:56 PM | Cancelled on | 17 Dec · 2:37 AM | Cancelled by | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+ TXT: Tourist | Name | TEST - 1.62 Review | Phone number | +201000009999 | Booked on | 16 Dec 2026 · 11:56 PM | Cancelled on | 17 Dec · 2:37 AM | Cancelled by | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+ NODES: Tourist@[540,156] | Name@[143,268] | TEST - 1.62 Review@[588,268] | Phone number@[215,415] | +201000009999@[612,415] | Booked on@[181,565] | 16 Dec 2026 · 11:56 PM@[626,565] | Cancelled on@[197,715] | 17 Dec · 2:37 AM@[642,715] | Cancelled by@[195,865] | TEST - 1.62 Review@[640,865] | Payment@[463,1033] | Unpaid@[950,1033] | Payment method@[233,1159] | Cash on the day@[678,1159] | Booking total@[202,1309] | 55 USD@[647,1309] | Paid so far@[180,1459] | 0 USD@[625,1459] | Remaining@[181,1609] | 55 USD@[626,1609] | No refund@[177,1759] | 0 USD@[622,1759] | Payment history@[540,1994] | No payments recorded@[540,2112] | Close@[540,2227]
+ BOUNDS: Tourist@[53,128][1027,184] w=974 h=56 | Name@[95,232][191,304] w=96 h=72 | TEST - 1.62 Review@[217,227][959,310] w=742 h=83 | Phone number@[95,379][335,451] w=240 h=72 | +201000009999@[335,374][890,457] w=555 h=83 | Booked on@[95,529][268,601] w=173 h=72 | 16 Dec 2026 · 11:56 PM@[294,524][959,607] w=665 h=83 | Cancelled on@[95,679][300,751] w=205 h=72 | 17 Dec · 2:37 AM@[326,674][959,757] w=633 h=83 | Cancelled by@[95,829][296,901] w=201 h=72 | TEST - 1.62 Review@[322,824][959,907] w=637 h=83 | Payment@[53,992][874,1075] w=821 h=83 | Unpaid@[874,992][1027,1074] w=153 h=82 | Payment method@[95,1123][371,1195] w=276 h=72 | Cash on the day@[397,1118][959,1201] w=562 h=83 | Booking total@[95,1273][310,1345] w=215 h=72 | 55 USD@[336,1268][959,1351] w=623 h=83 | Paid so far@[95,1423][265,1495] w=170 h=72 | 0 USD@[291,1418][959,1501] w=668 h=83 | Remaining@[95,1573][267,1645] w=172 h=72 | 55 USD@[293,1568][959,1651] w=666 h=83 | No refund@[95,1723][259,1795] w=164 h=72 | 0 USD@[285,1718][959,1801] w=674 h=83 | Payment history@[53,1940][1027,2049] w=974 h=109 | No payments recorded@[53,2076][1027,2148] w=974 h=72 | Close@[53,2159][1027,2295] w=974 h=136
+##### tourist sign in (EN, clean app) #####
+ tapx 'sign in' at [747 1959]
+shot 163-tourist-en-signin-form
+saved xml 163-tourist-en-signin-form
+ md5-ok 163-tourist-en-signin-form
+ ON SCREEN: Joe Sharm Travel | Welcome back | Email | Password | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TOURIST OK
+shot 163-tourist-en-home
+saved xml 163-tourist-en-home
+ md5-ok 163-tourist-en-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### EN A12 trip page #####
+ TAP 'Tiran Island boat trip' at [506 948]
+shot 163-tourist-en-A12-trip
+saved xml 163-tourist-en-A12-trip
+ md5-ok 163-tourist-en-A12-trip
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 left | Free cancellation up to 12 hours before the trip | Thu, 17 Dec · ⁦8:30⁩ AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 55 USD | per person | Book now
+ TXT: ← | Tiran Island boat trip | ↗ | ♡ | 20 left | Free cancellation up to 12 hours before the trip | Thu, 17 Dec · ⁦8:30⁩ AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 55 USD | per person | Book now
+ NODES: ←@[100,233] | Tiran Island boat trip@[598,233] | ↗@[812,429] | ♡@[948,429] | 20 left@[148,1040] | Free cancellation up to 12 hours bef@[540,1131] | Thu, 17 Dec · ⁦8:30⁩ AM@[249,1272] | Full day@[571,1272] | Snorkeling@[808,1272] | About this trip@[540,1421] | Sunbathe, snorkel or dive in the cle@[540,1562] | Read more@[540,1683] | What is included@[540,1860] | ✓@[115,1964] | Free cancellation@[579,1964] | ✓@[115,2062] | Hotel pickup@[579,2062] | 55 USD@[322,2177] | per person@[322,2274] | Book now@[841,2218]
+ BOUNDS: ←@[42,175][158,291] w=116 h=116 | Tiran Island boat trip@[190,178][1006,289] w=816 h=111 | ↗@[754,371][870,487] w=116 h=116 | ♡@[890,371][1006,487] w=116 h=116 | 20 left@[79,996][217,1084] w=138 h=88 | Free cancellation up to 12 hou@[79,1095][1001,1167] w=922 h=72 | Thu, 17 Dec · ⁦8:30⁩ AM@[42,1225][457,1319] w=415 h=94 | Full day@[473,1225][669,1319] w=196 h=94 | Snorkeling@[685,1225][931,1319] w=246 h=94 | About this trip@[42,1366][1038,1477] w=996 h=111 | Sunbathe, snorkel or dive in t@[42,1493][1038,1631] w=996 h=138 | Read more@[42,1631][1038,1735] w=996 h=104 | What is included@[84,1819][996,1902] w=912 h=83 | ✓@[84,1923][147,2006] w=63 h=83 | Free cancellation@[163,1923][996,2006] w=833 h=83 | ✓@[84,2027][147,2098] w=63 h=71 | Hotel pickup@[163,2027][996,2098] w=833 h=71 | 55 USD@[42,2122][602,2233] w=560 h=111 | per person@[42,2233][602,2316] w=560 h=83 | Book now@[644,2145][1038,2292] w=394 h=147
+shot 163-tourist-en-A12-trip-2
+saved xml 163-tourist-en-A12-trip-2
+ md5-ok 163-tourist-en-A12-trip-2
+ ON SCREEN: Thu, 17 Dec · ⁦8:30⁩ AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Meal | Drinks | Guide | Equipment | Toilet | Insurance | Kids friendly | ITINERARY | ● | 08:00 | Boarding | 55 USD | per person | Book now
+ TXT: Thu, 17 Dec · ⁦8:30⁩ AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | Meal | Drinks | Guide | Equipment | Toilet | Insurance | Kids friendly | ITINERARY | ● | 08:00 | Boarding | 55 USD | per person | Book now
+##### EN A16 my bookings #####
+shot 163-tourist-en-A16-bookings
+saved xml 163-tourist-en-A16-bookings
+ md5-ok 163-tourist-en-A16-bookings
+ ON SCREEN: Bookings | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Fri, 25 Dec · ⁦8:30⁩ AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Show QR | Book again | Cancel booking | UGHTCT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · ⁦8:30⁩ AM | Booked on: 16 Dec 2026 · 11:37 AM | Home | Explore | Account
+ TXT: Bookings | Tiran Island boat trip | Booked | YAS2CR | Test DesignReview  ·  1 person  ·  Fri, 25 Dec · ⁦8:30⁩ AM | Pickup point: Sunrise Hotel, Naama Bay | Booked on: 16 Dec 2026 · 11:47 AM | Booking total | 55 USD | Show QR | Book again | Cancel booking | UGHTCT | Test DesignReview  ·  1 person  ·  Thu, 17 Dec · ⁦8:30⁩ AM | Booked on: 16 Dec 2026 · 11:37 AM | Home | Explore | Account
+ NODES: Bookings@[540,263] | Tiran Island boat trip@[450,435] | Booked@[927,435] | YAS2CR@[540,523] | Test DesignReview  ·  1 person  ·  F@[540,606] | Pickup point: Sunrise Hotel, Naama B@[540,680] | Booked on: 16 Dec 2026 · 11:47 AM@[540,754] | Booking total@[473,849] | 55 USD@[939,849] | Show QR@[540,962] | Book again@[307,1116] | Cancel booking@[773,1116] | Tiran Island boat trip@[450,1321] | Booked@[927,1321] | UGHTCT@[540,1409] | Test DesignReview  ·  1 person  ·  T@[540,1492] | Pickup point: Sunrise Hotel, Naama B@[540,1566] | Booked on: 16 Dec 2026 · 11:37 AM@[540,1640] | Booking total@[473,1735] | 55 USD@[939,1735] | Show QR@[540,1848] | Book again@[307,2002] | Cancel booking@[773,2002] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### EN A17 booking detail #####
+ first booking code: YAS2CR
+ CODE 'YAS2CR' at [540 523]
+shot 163-tourist-en-A17-booking
+saved xml 163-tourist-en-A17-booking
+ md5-ok 163-tourist-en-A17-booking
+ ON SCREEN: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Fri, 25 Dec · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ TXT: ← | Your booking | Booked | Tiran Island boat trip | YAS2CR | Copy | Show this code to the guide | Date and departure | Fri, 25 Dec · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Home | Explore | Bookings | Account
+ NODES: ←@[74,210] | Your booking@[527,210] | Booked@[969,210] | Tiran Island boat trip@[540,422] | YAS2CR@[460,1227] | Copy@[665,1227] | Show this code to the guide@[540,1347] | Date and departure@[350,1555] | Fri, 25 Dec · ⁦8:30⁩ AM@[806,1555] | Number of people@[456,1659] | 1 person@[912,1659] | Pickup point@[287,1763] | Sunrise Hotel, Naama Bay@[743,1763] | Booked on@[326,1867] | 16 Dec 2026 · 11:47 AM@[782,1867] | Total@[431,2001] | 55 USD@[887,2001] | Cash only · pay the guide on the day@[540,2123] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+ BOUNDS: ←@[16,152][132,268] w=116 h=116 | Your booking@[164,144][890,277] w=726 h=133 | Booked@[890,166][1048,254] w=158 h=88 | Tiran Island boat trip@[42,367][1038,478] w=996 h=111 | YAS2CR@[346,1172][575,1283] w=229 h=111 | Copy@[596,1160][734,1295] w=138 h=135 | Show this code to the guide@[84,1311][996,1383] w=912 h=72 | Date and departure@[84,1519][616,1591] w=532 h=72 | Fri, 25 Dec · ⁦8:30⁩ AM@[616,1514][996,1597] w=380 h=83 | Number of people@[84,1623][829,1695] w=745 h=72 | 1 person@[829,1618][996,1701] w=167 h=83 | Pickup point@[84,1727][490,1799] w=406 h=72 | Sunrise Hotel, Naama Bay@[490,1722][996,1805] w=506 h=83 | Booked on@[84,1831][568,1903] w=484 h=72 | 16 Dec 2026 · 11:47 AM@[568,1826][996,1909] w=428 h=83 | Total@[84,1965][778,2037] w=694 h=72 | 55 USD@[778,1935][996,2068] w=218 h=133 | Cash only · pay the guide on t@[84,2110][996,2136] w=912 h=26 | Home@[16,2234][278,2300] w=262 h=66 | Explore@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Account@[802,2234][1064,2300] w=262 h=66
+shot 163-tourist-en-A17-booking-2
+saved xml 163-tourist-en-A17-booking-2
+ md5-ok 163-tourist-en-A17-booking-2
+ ON SCREEN: ← | Your booking | Booked | Show this code to the guide | Date and departure | Fri, 25 Dec · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Add to calendar | Change the number of people | Cancel booking | Need help? | WhatsApp | Call | +20 101 519 4515 | Home | Explore | Bookings | Account
+ TXT: ← | Your booking | Booked | Show this code to the guide | Date and departure | Fri, 25 Dec · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Sunrise Hotel, Naama Bay | Booked on | 16 Dec 2026 · 11:47 AM | Total | 55 USD | Cash only · pay the guide on the day of the trip. | Add to calendar | Change the number of people | Cancel booking | Need help? | WhatsApp | Call | +20 101 519 4515 | Home | Explore | Bookings | Account
+##### EN QR ticket #####
+ TAP 'QR' at []
+ TAP 'Ticket' at []
+ no QR button on this booking
+##### EN A18 profile #####
+shot 163-tourist-en-A18-profile
+saved xml 163-tourist-en-A18-profile
+ md5-ok 163-tourist-en-A18-profile
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TXT: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ NODES: Search with any image@[540,898] | Shop screenshots@[135,1296] | Identify plants@[405,1316] | Homework help@[675,1316] | Translate images@[945,1296] | Screenshots@[207,1433] | To search with your photos, allow ac@[624,1609] | Allow photo access@[624,1685] | Lens@[634,201]
+##### switch to AR #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ AR LANG OK
+shot 163-tourist-ar-home
+saved xml 163-tourist-ar-home
+ md5-ok 163-tourist-ar-home
+ ON SCREEN: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+##### AR A12 trip page #####
+ TAP 'رحلة مركب لجزيرة تيران' at []
+ TAP 'رحلة مركب' at []
+ WRONG SCREEN AR A12
+shot 163-tourist-ar-A12-trip-WRONG
+saved xml 163-tourist-ar-A12-trip-WRONG
+ !! DUP 163-tourist-ar-A12-trip-WRONG identical to 163-tourist-ar-home.png
+ ON SCREEN: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: الحساب | T | Test DesignReview | qa16dec@gmail.com | سائح | اللغة | EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: الحساب@[540,289] | T@[927,533] | Test DesignReview@[541,496] | qa16dec@gmail.com@[541,593] | سائح@[170,533] | اللغة@[540,799] | EN@[886,920] | RU@[656,920] | IT@[425,920] | AR@[194,920] | تنبيهات الرحلات@[603,1151] | فكّرني قبل الرحلة بيوم@[603,1234] | كود الدعوة بتاعك@[540,1419] | JS7SE72@[590,1552] | ⎘@[166,1552] | شارك الكود مع صاحبك، وهو بيكتبه وقت @[540,1673] | شارك على واتساب@[540,1801] | شوف الجولة التعريفية تاني@[540,2010] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ BOUNDS: الحساب@[42,223][1038,356] w=996 h=133 | T@[869,475][985,591] w=116 h=116 | Test DesignReview@[245,441][837,552] w=592 h=111 | qa16dec@gmail.com@[245,560][837,626] w=592 h=66 | سائح@[95,475][245,591] w=150 h=116 | اللغة@[95,758][985,841] w=890 h=83 | EN@[787,862][985,978] w=198 h=116 | RU@[557,862][755,978] w=198 h=116 | IT@[326,862][525,978] w=199 h=116 | AR@[95,862][294,978] w=199 h=116 | تنبيهات الرحلات@[221,1110][985,1193] w=764 h=83 | فكّرني قبل الرحلة بيوم@[221,1201][985,1267] w=764 h=66 | كود الدعوة بتاعك@[79,1383][1001,1455] w=922 h=72 | JS7SE72@[211,1497][969,1608] w=758 h=111 | ⎘@[121,1476][211,1629] w=90 h=153 | شارك الكود مع صاحبك، وهو بيكتب@[79,1640][1001,1706] w=922 h=66 | شارك على واتساب@[79,1738][1001,1864] w=922 h=126 | شوف الجولة التعريفية تاني@[84,1969][996,2052] w=912 h=83 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | استكشف@[540,2234][802,2300] w=262 h=66 | حجوزاتي@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+shot 163-tourist-ar-A12-trip-2
+saved xml 163-tourist-ar-A12-trip-2
+ md5-ok 163-tourist-ar-A12-trip-2
+ ON SCREEN: EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | مساعدة | كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: EN | RU | IT | AR | تنبيهات الرحلات | فكّرني قبل الرحلة بيوم | كود الدعوة بتاعك | JS7SE72 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | مساعدة | كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | الرئيسية | استكشف | حجوزاتي | حسابي
+##### AR A16 my bookings #####
+shot 163-tourist-ar-A16-bookings
+saved xml 163-tourist-ar-A16-bookings
+ md5-ok 163-tourist-ar-A16-bookings
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TXT: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ NODES: Search with any image@[540,898] | Shop screenshots@[135,1296] | Identify plants@[405,1316] | Homework help@[675,1316] | Translate images@[945,1296] | Screenshots@[207,1433] | To search with your photos, allow ac@[624,1609] | Allow photo access@[624,1685] | Lens@[634,201]
+##### AR A17 booking detail #####
+ first AR booking code: 
+ MISS AR tourist booking row
+shot 163-tourist-ar-A17-booking-2
+saved xml 163-tourist-ar-A17-booking-2
+ md5-ok 163-tourist-ar-A17-booking-2
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ TXT: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+##### AR A18 profile #####
+shot 163-tourist-ar-A18-profile
+saved xml 163-tourist-ar-A18-profile
+ md5-ok 163-tourist-ar-A18-profile
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+ NODES: Search…@[471,569] | Discover@[134,2300] | Snapshot@[337,2300] | Search@[540,2300] | Collections@[743,2300] | More@[946,2300]
+no crash
+--- 1.63 tourist screens EN+AR done ---
+total 8448
+-rw-r--r-- 1 runner runner  148697 Dec 17 01:06 163-admin-en-uqzchh-cancelled-2.png
+-rw-r--r-- 1 runner runner   18578 Dec 17 01:06 163-admin-en-uqzchh-cancelled-2.xml
+-rw-r--r-- 1 runner runner  148697 Dec 17 01:06 163-admin-en-uqzchh-cancelled-3.png
+-rw-r--r-- 1 runner runner   18578 Dec 17 01:06 163-admin-en-uqzchh-cancelled-3.xml
+-rw-r--r-- 1 runner runner  154559 Dec 17 01:06 163-admin-en-uqzchh-cancelled.png
+-rw-r--r-- 1 runner runner   18634 Dec 17 01:06 163-admin-en-uqzchh-cancelled.xml
+-rw-r--r-- 1 runner runner  162008 Dec 17 01:12 163-tourist-ar-A12-trip-2.png
+-rw-r--r-- 1 runner runner   19438 Dec 17 01:12 163-tourist-ar-A12-trip-2.xml
+-rw-r--r-- 1 runner runner  176065 Dec 17 01:12 163-tourist-ar-A12-trip-WRONG.png
+-rw-r--r-- 1 runner runner   18446 Dec 17 01:12 163-tourist-ar-A12-trip-WRONG.xml
+-rw-r--r-- 1 runner runner  697515 Dec 17 01:13 163-tourist-ar-A16-bookings.png
+-rw-r--r-- 1 runner runner   35581 Dec 17 01:13 163-tourist-ar-A16-bookings.xml
+-rw-r--r-- 1 runner runner  687368 Dec 17 01:13 163-tourist-ar-A17-booking-2.png
+-rw-r--r-- 1 runner runner   35571 Dec 17 01:13 163-tourist-ar-A17-booking-2.xml
+-rw-r--r-- 1 runner runner   78556 Dec 17 01:13 163-tourist-ar-A18-profile.png
+-rw-r--r-- 1 runner runner   23525 Dec 17 01:13 163-tourist-ar-A18-profile.xml
+-rw-r--r-- 1 runner runner  176065 Dec 17 01:12 163-tourist-ar-home.png
+-rw-r--r-- 1 runner runner   18446 Dec 17 01:12 163-tourist-ar-home.xml
+-rw-r--r-- 1 runner runner  164188 Dec 17 01:09 163-tourist-en-A12-trip-2.png
+-rw-r--r-- 1 runner runner   19347 Dec 17 01:09 163-tourist-en-A12-trip-2.xml
+-rw-r--r-- 1 runner runner  612048 Dec 17 01:09 163-tourist-en-A12-trip.png
+-rw-r--r-- 1 runner runner   15033 Dec 17 01:09 163-tourist-en-A12-trip.xml
+-rw-r--r-- 1 runner runner  218297 Dec 17 01:09 163-tourist-en-A16-bookings.png
+-rw-r--r-- 1 runner runner   18511 Dec 17 01:09 163-tourist-en-A16-bookings.xml
+-rw-r--r-- 1 runner runner  183776 Dec 17 01:10 163-tourist-en-A17-booking-2.png
+-rw-r--r-- 1 runner runner   17719 Dec 17 01:10 163-tourist-en-A17-booking-2.xml
+-rw-r--r-- 1 runner runner  156540 Dec 17 01:10 163-tourist-en-A17-booking.png
+-rw-r--r-- 1 runner runner   16711 Dec 17 01:10 163-tourist-en-A17-booking.xml
+-rw-r--r-- 1 runner runner  697464 Dec 17 01:10 163-tourist-en-A18-profile.png
+-rw-r--r-- 1 runner runner   35581 Dec 17 01:10 163-tourist-en-A18-profile.xml
+-rw-r--r-- 1 runner runner  722833 Dec 17 01:09 163-tourist-en-home.png
+-rw-r--r-- 1 runner runner   29993 Dec 17 01:09 163-tourist-en-home.xml
+-rw-r--r-- 1 runner runner  105997 Dec 17 01:07 163-tourist-en-signin-form.png
+-rw-r--r-- 1 runner runner   10848 Dec 17 01:07 163-tourist-en-signin-form.xml
+-rw-r--r-- 1 runner runner  171048 Dec 17 01:11 L0-profile-ar.png
+-rw-r--r-- 1 runner runner   18310 Dec 17 01:11 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner 2731972 Dec 17 01:13 lc.txt
