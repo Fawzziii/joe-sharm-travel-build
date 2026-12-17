@@ -940,6 +940,13 @@ abstract class ExtraScreens extends TouristScreens {
             f.addView(tv(T("children") + "  ·  " + tripChildMoney(t), 13, INK, true), lp(14));
             f.addView(kids, lp(8));
         }
+        // L-08: the guide needs a number, and a booking made from the app carried none.
+        f.addView(tv(T("phone"), 13, INK, true), lp(14));
+        final EditText phoneF = field("+20 100 000 0000", false);
+        phoneF.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+        String havePhone = store.session() == null ? "" : store.session().phone;
+        if (havePhone != null && !havePhone.isEmpty()) phoneF.setText(havePhone);
+        f.addView(phoneF, lp(8));
         ScrollView sc = new ScrollView(this);
         sc.addView(f);
         final Dialog dlg = sheet(sc);
@@ -974,8 +981,24 @@ abstract class ExtraScreens extends TouristScreens {
                 if (k < 0 || k > n) k = 0;
                 final int kidsCount = k;
                 final String selected = chosenSlot;
-                store.book(t.id, count, kidsCount, li, pk, selected, new CloudStore.Done<Store.Booking>() {
-                    public void ok(Store.Booking b) { busy = false; dlg.dismiss(); showConfirm(t, b, count, pk, selected); }
+                final String typedPhone = phoneF.getText().toString().trim();
+                final Runnable doBook = new Runnable() { public void run() {
+                    store.book(t.id, count, kidsCount, li, pk, selected, new CloudStore.Done<Store.Booking>() {
+                        public void ok(Store.Booking b) { busy = false; dlg.dismiss(); showConfirm(t, b, count, pk, selected); }
+                        public void fail(Exception e) { busy = false; showError(e); }
+                    });
+                } };
+                boolean known = store.session() != null && store.session().phone != null
+                        && !store.session().phone.isEmpty();
+                if (typedPhone.isEmpty() && !known) { busy = false; toast(T("phone_need")); return; }
+                if (typedPhone.isEmpty() || typedPhone.equals(store.session() == null ? "" : store.session().phone)) {
+                    doBook.run();
+                    return;
+                }
+                // The number goes on the profile first, so the booking copies it.
+                if (store.cloud == null) { doBook.run(); return; }
+                store.cloud.savePhone(typedPhone, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { doBook.run(); }
                     public void fail(Exception e) { busy = false; showError(e); }
                 });
             }

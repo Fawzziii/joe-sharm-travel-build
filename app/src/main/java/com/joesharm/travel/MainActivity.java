@@ -245,6 +245,8 @@ public class MainActivity extends BookingScreens {
         else if ("publish".equals(screen)) padBottom += 72;
         else if ("walkin".equals(screen)) padBottom += 72;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
+        android.util.Log.d("JSPad", "screen=" + screen + " padBottom=" + padBottom
+                + " bodyBottomPx=" + body.getPaddingBottom());
         if (firstLoad && !"login".equals(screen)) loadingBlock(body);
         else if ("login".equals(screen)) loginScreen(body);
         else if ("home".equals(screen)) homeScreen(body);

@@ -1489,7 +1489,8 @@ class AdminExtra {
         b.addView(m.tv(m.T("phone"), 13, MainActivity.NAVY, true), m.lp(14));
         final EditText phone = m.field("+20 100 000 0000", false);
         phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
-        phone.setTextDirection(View.TEXT_DIRECTION_LTR);
+        // The field opens on the reading edge like every other field; the digits stay Latin.
+        phone.setTextDirection(View.TEXT_DIRECTION_RTL);
         b.addView(phone, m.lp(6));
         b.addView(m.tv(m.T("pickup"), 13, MainActivity.NAVY, true), m.lp(14));
         final EditText pickup = m.field(m.T("pickup_hint"), false);
@@ -1573,6 +1574,8 @@ class AdminExtra {
             }
         });
         b.addView(go, m.btnLp(16, 56));
+        // The nav bar is 64dp: this keeps the button's label clear of it at full scroll.
+        b.addView(new View(m), new LinearLayout.LayoutParams(1, m.dp(72)));
     }
 
 

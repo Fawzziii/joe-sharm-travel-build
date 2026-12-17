@@ -278,10 +278,9 @@ abstract class TouristScreens extends AuthScreens {
         String pn = friendlyName(u.name);
         if (pn.isEmpty()) pn = friendlyName(u.email);
         if (pn.isEmpty()) pn = u.email;
-        String initial = pn.trim().isEmpty() ? "J" : pn.trim().substring(0, 1).toUpperCase(loc());
-        TextView av = tv(initial, 20, Color.WHITE, true);
-        av.setGravity(Gravity.CENTER);
-        av.setBackground(round(TEAL, 28));
+        // The account screen drew a letter even when the Google photo was already loaded on the
+        // home screen. Same avatar function as the home greeting, so the photo shows here too.
+        android.view.View av = avatar(u.photo, pn, 56);
         top.addView(av, new LinearLayout.LayoutParams(dp(56), dp(56)));
         LinearLayout tt = new LinearLayout(this);
         tt.setOrientation(LinearLayout.VERTICAL);

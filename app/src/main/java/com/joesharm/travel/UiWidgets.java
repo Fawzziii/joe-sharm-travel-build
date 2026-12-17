@@ -887,8 +887,10 @@ abstract class UiWidgets extends UiBase {
         ok.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { onConfirm.run(); }
         });
-        row.addView(cancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(ok, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+        cancel.setMinHeight(dp(48));
+        ok.setMinHeight(dp(48));
+        row.addView(cancel, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        row.addView(ok, new LinearLayout.LayoutParams(0, dp(48), 1.4f));
         return row;
     }
 
@@ -908,8 +910,10 @@ abstract class UiWidgets extends UiBase {
         ok.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { onConfirm.run(); }
         });
-        row.addView(cancel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(ok, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+        cancel.setMinHeight(dp(48));
+        ok.setMinHeight(dp(48));
+        row.addView(cancel, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        row.addView(ok, new LinearLayout.LayoutParams(0, dp(48), 1.4f));
         return row;
     }
 
@@ -1749,6 +1753,7 @@ abstract class UiWidgets extends UiBase {
      */
     String adminName(String uid) {
         if (uid == null || uid.isEmpty()) return "";
+        android.util.Log.d("JSCancel", "resolving cancelledBy=" + uid);
         for (Store.User u : store.users()) {
             if (u.uid != null && u.uid.equals(uid)) {
                 String nm = displayName(u);
@@ -1760,6 +1765,7 @@ abstract class UiWidgets extends UiBase {
             String nm = displayName(me);
             if (nm != null && !nm.isEmpty()) return nm;
         }
+        android.util.Log.d("JSCancel", "cancelledBy " + uid + " matched no profile, showing the generic name");
         return T("admin_generic");
     }
 

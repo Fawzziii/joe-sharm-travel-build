@@ -72,7 +72,9 @@ final class CloudStore {
     void onBookingEvents(BookingEventSink s) { eventSink = s; }
     void error(Exception e) { if(observer != null) observer.error(e); }
     void changed() {
-        try { recomputeSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recompute threw " + t); }
+        // L-01: seatsLeft comes from the departure document and is never recomputed here. A local
+        // count can only see this device's bookings, so overwriting the server number showed a
+        // tourist every departure as empty and refused the booking at the last step.
         try { recountSeats(); } catch (Throwable t) { android.util.Log.e("JSSeats", "recount threw " + t); }
         if (observer != null) observer.changed();
     }
@@ -971,7 +973,8 @@ final class CloudStore {
             Store.Booking bk=Store.Booking.from(new JSONObject(bs.getData()));
             if(bk.cancelled())throw new IllegalStateException("This booking is cancelled.");
             if(bk.hasOp(opKey))return (Void)null; // replay of the same confirm: already recorded
-            if(bk.usedAt>0)throw new IllegalStateException("This ticket was already used at boarding.");
+            // L-02: a ticket scanned at the gate still owes money at the desk. Collecting it is
+            // the normal case, not an error; the screen marks the booking as boarded.
             if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
             long due=bk.due();
             if(due<=0)throw new IllegalStateException("This booking is already paid in full.");
@@ -1027,7 +1030,9 @@ final class CloudStore {
             long paid=booking.paidTotal();
             long refund=free?paid:0;
             // Only these three keys: the booking rules reject any other field on a cancel.
-            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis());
+            android.util.Log.d("JSCancel", "touristCancel by=" + writeUid() + " bookingUid=" + booking.uid);
+            tx.update(b,"status","cancelled","cancelledBy",writeUid(),"cancelledAt",System.currentTimeMillis(),
+                    "refundAmount",refund,"refunded",refund==0);
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
                 Long total=ds.getLong("seatsTotal");
@@ -1042,7 +1047,13 @@ final class CloudStore {
     /** The card turns to cancelled the moment the server takes it; the next snapshot confirms it. */
     private void markCancelledLocal(String id) {
         for (Store.Booking b : bookings)
-            if (b.id.equals(id)) { b.status = "cancelled"; if (me != null) b.cancelledBy = writeUid(); }
+            if (b.id.equals(id)) {
+                b.status = "cancelled";
+                if (me != null) b.cancelledBy = writeUid();
+                b.cancelledAt = System.currentTimeMillis();
+                if (!b.refundKnown) { b.refundAmount = 0; b.refundKnown = true; }
+                b.refunded = b.refundAmount == 0;
+            }
         changed();
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
@@ -1078,6 +1089,8 @@ final class CloudStore {
             Map<String,Object> upd=new HashMap<>();
             upd.put("status","cancelled");
             upd.put("cancelledBy",writeUid());
+            android.util.Log.d("JSCancel", "adminCancel by=" + writeUid() + " bookingUid=" + booking.uid
+                    + " same=" + writeUid().equals(booking.uid));
             upd.put("cancelledAt",System.currentTimeMillis());
             if(tripKnown){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
             tx.update(b,upd);
@@ -1331,6 +1344,13 @@ final class CloudStore {
     /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
     void moveDeparture(String tripId,String oldStart,final String newStart,Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        // L-04: the bookings on this departure would keep the old date and the manifest would go
+        // blank. Refuse until they are moved, instead of orphaning them silently.
+        int riding = 0;
+        for (Store.Booking k : bookings)
+            if (tripId.equals(k.tripId) && !k.cancelled() && oldStart.equals(k.date)) riding++;
+        if (riding > 0) { done.fail(new IllegalStateException("This departure has " + riding
+                + " bookings. Move them to another date first, then change the departure.")); return; }
         final DocumentReference from=db.collection("trips").document(tripId).collection("dates").document(oldStart);
         final DocumentReference to=db.collection("trips").document(tripId).collection("dates").document(newStart);
         tx(tx->{

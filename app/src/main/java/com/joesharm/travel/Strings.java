@@ -133,6 +133,7 @@ public class Strings {
         P("book_in_app", "Book it in the app", "Забронируйте в приложении", "Prenota nell'app", "احجز من التطبيق");
         P("call_customer", "WhatsApp the customer", "Написать клиенту в WhatsApp", "Scrivi al cliente su WhatsApp", "كلّم العميل واتساب");
         P("phone_title", "Your phone number", "Ваш телефон", "Il tuo numero", "رقم تليفونك");
+        P("phone_need", "Enter your phone number so the guide can reach you", "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d, \u0447\u0442\u043e\u0431\u044b \u0433\u0438\u0434 \u043c\u043e\u0433 \u043f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u044c", "Inserisci il telefono cos\u00ec la guida pu\u00f2 chiamarti", "اكتب رقمك عشان المرشد يقدر يكلمك");
         P("phone_note", "The guide uses it only to reach you about a booking.", "Гид использует его только для связи по брони.", "La guida lo usa solo per contattarti sulla prenotazione.", "المرشد بيستخدمه بس للتواصل معاك بخصوص الحجز.");
         P("err_phone_empty", "Enter your phone number.", "Введите номер телефона.", "Inserisci il numero.", "اكتب رقم تليفونك");
         P("err_phone_short", "That number looks too short.", "Номер слишком короткий.", "Il numero è troppo corto.", "الرقم قصير أوي");
