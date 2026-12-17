@@ -1050,6 +1050,18 @@ abstract class ExtraScreens extends TouristScreens {
                     store.reviewCount(t.id)), 14, GOLDTX, true), lp(4));
         }
         List<Store.Review> rs = new ArrayList<Store.Review>(store.reviews(t.id, admin));
+        // A failed load is not "no reviews yet": the second sentence is what made an empty screen
+        // look like a healthy one for hours.
+        if (rs.isEmpty() && store.cloud != null && store.cloud.reviewsFailed) {
+            b.addView(tv(T("load_failed"), 14, NAVY, true), lp(4));
+            b.addView(tv(T("load_failed_sub"), 13, MUTED, false), lp(2));
+            Button again = btn(T("retry"), CORAL);
+            again.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.cloud.reloadTrips(); render(); }
+            });
+            b.addView(again, lp(10));
+            return;
+        }
         if (rs.size() > 1) {
             LinearLayout srt = new LinearLayout(this);
             final Button bNew = btn(T("rev_newest"), reviewSort == 0 ? NAVY : MUTED);

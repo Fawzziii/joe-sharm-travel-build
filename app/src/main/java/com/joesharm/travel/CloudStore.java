@@ -70,7 +70,13 @@ final class CloudStore {
     }
     void observe(Observer o) { observer = o; }
     void onBookingEvents(BookingEventSink s) { eventSink = s; }
-    void error(Exception e) { if(observer != null) observer.error(e); }
+    void error(Exception e) {
+        // A listener that fails silently is how a screen stays empty for hours with nobody knowing
+        // why. The code and the message go to the log before the observer hears about it.
+        android.util.Log.e("JSStore", "listener error: " + (e == null ? "null" : e.getClass().getSimpleName()
+                + " " + e.getMessage()), e);
+        if(observer != null) observer.error(e);
+    }
     void changed() {
         // L-01: seatsLeft comes from the departure document and is never recomputed here. A local
         // count can only see this device's bookings, so overwriting the server number showed a
@@ -471,15 +477,23 @@ final class CloudStore {
             if(e!=null){ tripsFailed = true; changed(); error(e); return; } if(s==null)return;
             tripsFailed = false; tripsLoaded = true;
             trips.clear();
+            android.util.Log.e("JSTrip", "trips snapshot n=" + s.getDocuments().size()
+                    + " fromCache=" + s.getMetadata().isFromCache());
             for(DocumentSnapshot d:s.getDocuments()){
-                Store.Trip tt=Store.Trip.from(new JSONObject(d.getData()));
-                // The document id is the identity, the same rule the bookings already follow: a
-                // document whose id field drifted made every review lookup miss and every card say New.
-                String field=tt.id==null?"":tt.id;
-                tt.id=d.getId();
-                if(!field.equals(tt.id))android.util.Log.w("JSTrips","trip id field '" + field
-                        + "' does not match the document id '" + tt.id + "'; using the document id");
-                trips.add(tt);
+                // One unreadable document must not take the whole list down with it.
+                try {
+                    Store.Trip tt=Store.Trip.from(new JSONObject(d.getData()));
+                    // The document id is the identity, the same rule the bookings already follow: a
+                    // document whose id field drifted made every review lookup miss and every card say New.
+                    String field=tt.id==null?"":tt.id;
+                    tt.id=d.getId();
+                    if(!field.equals(tt.id))android.util.Log.w("JSTrips","trip id field '" + field
+                            + "' does not match the document id '" + tt.id + "'; using the document id");
+                    if(trips.size()<30)android.util.Log.e("JSTrip","trip id=" + tt.id);
+                    trips.add(tt);
+                } catch (Exception one) {
+                    android.util.Log.e("JSTrip", "trip document " + d.getId() + " could not be read: " + one, one);
+                }
             }
             trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
             syncDepartureListeners();
@@ -497,11 +511,15 @@ final class CloudStore {
                     + " pending=" + s.getMetadata().hasPendingWrites());
             bookings.clear();
             for(DocumentSnapshot d:s.getDocuments()){
-                Store.Booking kb=Store.Booking.from(new JSONObject(d.getData()));
-                // The document id is the identity: an older document may carry no id field, or one that
-                // drifted, and every later write must still land on the right document.
-                kb.id=d.getId();
-                bookings.add(kb);
+                try {
+                    Store.Booking kb=Store.Booking.from(new JSONObject(d.getData()));
+                    // The document id is the identity: an older document may carry no id field, or one
+                    // that drifted, and every later write must still land on the right document.
+                    kb.id=d.getId();
+                    bookings.add(kb);
+                } catch (Exception one) {
+                    android.util.Log.e("JSBook", "booking document " + d.getId() + " could not be read: " + one, one);
+                }
             }
             // Events fire only on server-confirmed changes after the first load: a local write
             // echoes back with pending writes, and the first snapshot is the existing state.
@@ -517,12 +535,23 @@ final class CloudStore {
             contactMap=Store.contactsFrom(d.exists()?d.getData():null);
             changed(); }));
         listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
-            if(e!=null){error(e);return;} if(s==null)return;
+            if(e!=null){reviewsFailed=true;changed();error(e);return;} if(s==null)return;
+            reviewsFailed=false;
             reviews.clear();
+            // The two numbers that settle "why does every card say New": how many reviews arrived,
+            // and which trip each one names.
+            android.util.Log.e("JSRev", "reviews snapshot n=" + s.getDocuments().size()
+                    + " admin=" + isAdmin() + " fromCache=" + s.getMetadata().isFromCache());
             for(DocumentSnapshot d:s.getDocuments()){
-                Store.Review rr=Store.Review.from(new JSONObject(d.getData()));
-                rr.id=d.getId();
-                reviews.add(rr);
+                try {
+                    Store.Review rr=Store.Review.from(new JSONObject(d.getData()));
+                    rr.id=d.getId();
+                    if(reviews.size()<30)android.util.Log.e("JSRev","review id=" + rr.id
+                            + " tripId=" + rr.tripId + " hidden=" + rr.hidden + " rating=" + rr.rating);
+                    reviews.add(rr);
+                } catch (Exception one) {
+                    android.util.Log.e("JSRev", "review document " + d.getId() + " could not be read: " + one, one);
+                }
             }
             // Same rule as bookings: events only on server-confirmed changes after the first load.
             if (eventSink != null && reviewsPrimed && !s.getMetadata().hasPendingWrites()) {
@@ -1371,6 +1400,9 @@ final class CloudStore {
     /** The signed-in account's own log, newest first. Read live, never written by another client. */
     private List<Map<String,Object>> notifs = new ArrayList<>();
     private ListenerRegistration notifsWatch;
+    /** True when the last load failed: an empty list then means "we do not know", not "none". */
+    boolean notifsFailed = false;
+    boolean reviewsFailed = false;
 
     List<Map<String,Object>> notifs() { return notifs; }
 
@@ -1391,7 +1423,14 @@ final class CloudStore {
         notifsWatch = db.collection("notifs").document(uid).collection("items")
             .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100)
             .addSnapshotListener((qs, e) -> {
-                if (e != null || qs == null) return;
+                if (e != null) {
+                    notifsFailed = true;
+                    android.util.Log.e("JSNotif", "notifs listener failed: " + e, e);
+                    changed();
+                    return;
+                }
+                if (qs == null) return;
+                notifsFailed = false;
                 List<Map<String,Object>> out = new ArrayList<>();
                 for (DocumentSnapshot d : qs.getDocuments()) {
                     Map<String,Object> m = d.getData() == null ? new HashMap<String,Object>() : new HashMap<>(d.getData());
@@ -1411,6 +1450,13 @@ final class CloudStore {
         db.collection("notifs").document(writeUid()).collection("items").document(id)
           .update(m)
           .addOnFailureListener(e -> android.util.Log.w("JSNotif", "mark read failed", e));
+    }
+
+    /** Drops the failed listener and opens it again, for the retry button on an error state. */
+    void retryNotifs() {
+        if (notifsWatch != null) { notifsWatch.remove(); notifsWatch = null; }
+        notifsFailed = false;
+        startNotifsWatch();
     }
 
     void markAllNotifsRead() {

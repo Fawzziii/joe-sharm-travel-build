@@ -148,9 +148,17 @@ public class PushService extends FirebaseMessagingService {
         try {
             com.google.firebase.auth.FirebaseUser fu =
                     com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
-            if (fu == null || fu.getUid() == null || fu.getUid().isEmpty()) return;
+            android.util.Log.e("JSPush", "logNotif enter type=" + type + " id=" + id + " uid="
+                    + (fu == null ? "NULL" : fu.getUid()));
+            if (fu == null || fu.getUid() == null || fu.getUid().isEmpty()) {
+                android.util.Log.e("JSPush", "logNotif SKIP: no signed-in user, cannot own a row");
+                return;
+            }
             String titleKey = TITLE_KEYS.get(type);
-            if (titleKey == null) return;
+            if (titleKey == null) {
+                android.util.Log.e("JSPush", "logNotif SKIP: no title key for type " + type);
+                return;
+            }
             Map<String,Object> args = new HashMap<String,Object>();
             args.put("name", d.get("name") == null ? "" : d.get("name"));
             args.put("code", d.get("code") == null ? "" : d.get("code"));
@@ -173,11 +181,16 @@ public class PushService extends FirebaseMessagingService {
             n.put("count", 1);
             String key = type + "|" + id + "|" + NotifLog.bucket();
             n.put("dedupeKey", key);
+            android.util.Log.e("JSPush", "logNotif writing notifs/" + fu.getUid() + "/items/" + key
+                    + " keys=" + n.keySet());
             com.google.firebase.firestore.FirebaseFirestore.getInstance()
                     .collection("notifs").document(fu.getUid()).collection("items").document(key)
                     .set(n, com.google.firebase.firestore.SetOptions.merge())
-                    .addOnFailureListener(e -> lg("notif log write failed: " + e));
-        } catch (Throwable t) { lg("notif log threw: " + t); }
+                    .addOnSuccessListener(v -> android.util.Log.e("JSPush", "logNotif written " + key))
+                    .addOnFailureListener(e -> android.util.Log.e("JSPush", "logNotif WRITE FAILED " + key + " : " + e, e));
+        } catch (Throwable t) {
+            android.util.Log.e("JSPush", "logNotif THREW: " + t, t);
+        }
     }
 
     /** "date,price" from the trip save, as the labels the app already speaks. */

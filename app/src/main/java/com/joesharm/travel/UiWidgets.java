@@ -1958,6 +1958,30 @@ abstract class UiWidgets extends UiBase {
     void notifsScreen(LinearLayout b) {
         final java.util.List<java.util.Map<String,Object>> list =
                 store.cloud == null ? new java.util.ArrayList<java.util.Map<String,Object>>() : store.cloud.notifs();
+        if (list.isEmpty() && store.cloud != null && store.cloud.notifsFailed) {
+            // A failed load is not an empty log. Saying "nothing yet" here is how a broken screen
+            // passes for a working one.
+            LinearLayout c = new LinearLayout(this);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setGravity(Gravity.CENTER);
+            TextView t1 = tv(T("load_failed"), 16, NAVY, true);
+            t1.setGravity(Gravity.CENTER);
+            c.addView(t1, lp(10));
+            TextView t2 = tv(T("load_failed_sub"), 13, MUTED, false);
+            t2.setGravity(Gravity.CENTER);
+            c.addView(t2, lp(4));
+            Button again = btn(T("retry"), CORAL);
+            again.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.cloud.retryNotifs(); render(); }
+            });
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(dp(160), dp(48));
+            alp.topMargin = dp(14);
+            c.addView(again, alp);
+            LinearLayout wrap = (LinearLayout) card(24);
+            wrap.addView(c);
+            b.addView(wrap, lp(24));
+            return;
+        }
         if (list.isEmpty()) {
             LinearLayout c = new LinearLayout(this);
             c.setOrientation(LinearLayout.VERTICAL);
