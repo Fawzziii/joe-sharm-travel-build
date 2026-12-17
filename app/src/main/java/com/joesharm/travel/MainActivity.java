@@ -88,6 +88,10 @@ public class MainActivity extends BookingScreens {
     }
 
     private boolean gateShown = false;
+    /** The settings page hands its one save action here so the footer can own the button. */
+    Runnable cfgSaveAction = null;
+    boolean cfgSaveEnabled = false;
+    Button cfgSaveBtn = null;
 
     /** Once per launch: the gate is not something to stack up on every render. */
     void checkUpdateGate() {
@@ -257,6 +261,9 @@ public class MainActivity extends BookingScreens {
         else if ("confirm".equals(screen) && !staffUi()) padBottom += 88;
         else if ("publish".equals(screen)) padBottom += 72;
         else if ("walkin".equals(screen)) padBottom += 72;
+        // The settings page keeps its one save button pinned: it must be reachable from anywhere on
+        // a page this long, and a button inside the scroll is a button somebody never finds.
+        else if ("appcfg".equals(screen)) padBottom += 88;
         body.setPadding(dp(16), dp(12), dp(16), dp(padBottom));
         android.util.Log.d("JSPad", "screen=" + screen + " padBottom=" + padBottom
                 + " bodyBottomPx=" + body.getPaddingBottom());
@@ -291,6 +298,25 @@ public class MainActivity extends BookingScreens {
         root.addView(sv, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         // The trip form keeps its save on screen: 72dp bar, 56dp button, 8dp above and below.
+        if ("appcfg".equals(screen) && cfgSaveAction != null) {
+            LinearLayout bar = new LinearLayout(this);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setBackgroundColor(0xFFFFFFFF);
+            bar.setElevation(dp(10));
+            bar.setPadding(dp(16), dp(8), dp(16), dp(8) + navInset);
+            Button go = btn(T("cfg_save"), CORAL);
+            go.setMinHeight(dp(54));
+            go.setEnabled(cfgSaveEnabled);
+            go.setAlpha(cfgSaveEnabled ? 1f : 0.5f);
+            cfgSaveBtn = go;
+            go.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { if (cfgSaveAction != null) cfgSaveAction.run(); }
+            });
+            bar.addView(go, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(54)));
+            root.addView(bar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         if ("publish".equals(screen) && tripSaveAction != null) {
             LinearLayout saveBar = new LinearLayout(this);
             saveBar.setGravity(Gravity.CENTER_VERTICAL);

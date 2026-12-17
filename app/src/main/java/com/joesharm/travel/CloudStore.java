@@ -445,18 +445,51 @@ final class CloudStore {
      * token itself never leaves userTokens/adminTokens, which a client cannot read, so this list can
      * be shown without exposing one.
      */
-    private void saveDevice() {
-        String k = deviceKey();
-        if (k.isEmpty() || !signedIn()) return;
-        Map<String,Object> m = new HashMap<String,Object>();
+    /** The name the phone itself shows in Bluetooth and in Settings, not the model number. */
+    String systemDeviceName(Context c) {
         String nm = "";
-        try { nm = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim(); } catch (Throwable ignore) { }
-        if (nm.isEmpty()) nm = "Android";
-        m.put("name", nm.length() > 60 ? nm.substring(0, 60) : nm);
-        m.put("ts", System.currentTimeMillis());
-        m.put("role", isAdmin() ? "admin" : "tourist");
-        db.collection("devices").document(uid()).collection("list").document(k).set(m)
-                .addOnFailureListener(e -> android.util.Log.e("JSPush", "device row write FAILED: " + e));
+        try {
+            nm = android.provider.Settings.Global.getString(c.getContentResolver(), "device_name");
+        } catch (Throwable ignore) { }
+        if (nm == null || nm.trim().isEmpty()) {
+            try { nm = (android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL).trim(); } catch (Throwable ignore) { }
+        }
+        if (nm == null || nm.trim().isEmpty()) nm = "Android";
+        nm = nm.trim();
+        return nm.length() > 60 ? nm.substring(0, 60) : nm;
+    }
+
+    private void saveDevice() {
+        final String k = deviceKey();
+        if (k.isEmpty() || !signedIn()) return;
+        final String sys = systemDeviceName(appCtx);
+        final long now = System.currentTimeMillis();
+        final DocumentReference ref = db.collection("devices").document(uid()).collection("list").document(k);
+        // Read first: a name the desk typed, and the day the phone first appeared, are both facts
+        // that a later launch must not overwrite. ts is the only field that moves every time.
+        ref.get().addOnCompleteListener(t -> {
+            Map<String,Object> m = new HashMap<String,Object>();
+            boolean exists = t.isSuccessful() && t.getResult() != null && t.getResult().exists();
+            String existingName = exists ? t.getResult().getString("name") : null;
+            m.put("name", existingName == null || existingName.trim().isEmpty() ? sys : existingName);
+            m.put("sysName", sys);
+            m.put("ts", now);
+            m.put("role", isAdmin() ? "admin" : "tourist");
+            Object added = exists ? t.getResult().get("addedAt") : null;
+            m.put("addedAt", added instanceof Number ? ((Number) added).longValue() : now);
+            ref.set(m, SetOptions.merge())
+               .addOnFailureListener(e -> android.util.Log.e("JSPush", "device row write FAILED: " + e));
+        });
+    }
+
+    /** The desk's own name for one phone. Only the name moves; nothing else is rewritten. */
+    void renameDevice(String key, String name, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        String v = name == null ? "" : name.trim();
+        if (v.isEmpty()) { done.fail(new IllegalStateException("Enter a name.")); return; }
+        if (v.length() > 24) v = v.substring(0, 24);
+        db.collection("devices").document(uid()).collection("list").document(key).update("name", v)
+          .addOnSuccessListener(x -> done.ok(null)).addOnFailureListener(done::fail);
     }
 
     /** The phones registered for this account, newest first, read once. */

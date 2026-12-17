@@ -1830,12 +1830,9 @@ class AdminExtra {
         cfgField(m, up, m.T("cfg_note"), noteF, metaText(m, cs, "updateNote"));
         b.addView(up, m.lp(8));
 
-        // ---- the one save button
-        final Button save = m.btn(m.T("cfg_save"), UiBase.CORAL);
-        save.setEnabled(false);
-        save.setAlpha(0.5f);
-        save.setMinHeight(m.dp(54));
-        b.addView(save, m.lp(24));
+        // ---- the one save button lives in the pinned footer, not in the scroll
+        m.cfgSaveEnabled = false;
+        m.cfgSaveBtn = null;
         final LinearLayout undoRow = new LinearLayout(m);
         undoRow.setOrientation(LinearLayout.HORIZONTAL);
         undoRow.setVisibility(View.GONE);
@@ -1864,8 +1861,7 @@ class AdminExtra {
                     if (!Store.cleanPhone(cfs.get(r).getText().toString()).equals(m.store.contacts().get(r))) cdiff = true;
                 }
                 d = d || cdiff;
-                save.setEnabled(d);
-                save.setAlpha(d ? 1f : 0.5f);
+                cfgEnable(m, d);
             }
         };
         // typing a version must warn while typing, not after saving
@@ -1918,7 +1914,7 @@ class AdminExtra {
                 boolean cChanged = !cm.equals(m.store.contacts());
                 if (fields.isEmpty() && !cChanged) return;
                 saving[0] = true;
-                save.setEnabled(false);
+                cfgEnable(m, false);
                 final Runnable writeCfg = new Runnable() {
                     public void run() {
                         if (fields.isEmpty()) { saving[0] = false; m.toast(m.T("cfg_saved")); m.render(); return; }
@@ -1931,7 +1927,7 @@ class AdminExtra {
                             }
                             public void fail(Exception e) {
                                 saving[0] = false;
-                                save.setEnabled(true); save.setAlpha(1f);
+                                cfgEnable(m, true);
                                 m.showError(e);
                             }
                         });
@@ -1942,7 +1938,7 @@ class AdminExtra {
                         public void ok(Void x) { writeCfg.run(); }
                         public void fail(Exception e) {
                             saving[0] = false;
-                            save.setEnabled(true); save.setAlpha(1f);
+                            cfgEnable(m, true);
                             m.showError(e);
                         }
                     });
@@ -1950,8 +1946,8 @@ class AdminExtra {
             }
         };
 
-        save.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        m.cfgSaveAction = new Runnable() {
+            public void run() {
                 if (saving[0]) return;
                 int chv = num(chF.getText().toString(), cs.cancelHours());
                 int capv = num(capF.getText().toString(), cs.adminDeviceCap());
@@ -1980,7 +1976,16 @@ class AdminExtra {
                 }
                 commit[0].run();
             }
-        });
+        };
+    }
+
+    /** One place that decides whether the pinned save button is live. */
+    static void cfgEnable(MainActivity m, boolean on) {
+        m.cfgSaveEnabled = on;
+        if (m.cfgSaveBtn != null) {
+            m.cfgSaveBtn.setEnabled(on);
+            m.cfgSaveBtn.setAlpha(on ? 1f : 0.5f);
+        }
     }
 
     private static int num(String s, int fallback) {

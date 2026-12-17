@@ -381,6 +381,11 @@ abstract class TouristScreens extends AuthScreens {
         final LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         c.addView(list, lp(4));
+        // Removing a row is not access control, and saying so here is the difference between a desk
+        // that understands the limit and one that believes it revoked a phone.
+        TextView note = tv(T("device_remove_note"), 11, 0xFF4A5560, false);
+        note.setVisibility(View.GONE);
+        c.addView(note, lp(10));
         b.addView(c, lp(10));
         if (store.cloud == null) return;
         final String mine = store.cloud.thisDeviceKey();
@@ -390,35 +395,64 @@ abstract class TouristScreens extends AuthScreens {
                 int n = devs.size();
                 list.addView(tv(n + " " + T("notif_devices_of") + " 10", 12, MUTED, false), lp(4));
                 if (n >= 10) list.addView(tv(T("notif_devices_full"), 12, RED, true), lp(6));
+                // This phone first, then the most recently used: the oldest row is the one the desk
+                // is looking for, and it belongs at the bottom.
+                java.util.Collections.sort(devs, new java.util.Comparator<java.util.Map<String,Object>>() {
+                    public int compare(java.util.Map<String,Object> x, java.util.Map<String,Object> y) {
+                        boolean mx = String.valueOf(x.get("id")).equals(mine);
+                        boolean my = String.valueOf(y.get("id")).equals(mine);
+                        if (mx != my) return mx ? -1 : 1;
+                        return Long.compare(num(y.get("ts")), num(x.get("ts")));
+                    }
+                });
                 for (java.util.Map<String,Object> d : devs) {
                     final String id = String.valueOf(d.get("id"));
                     final boolean me = id.equals(mine);
+                    final String nm = String.valueOf(d.get("name"));
                     LinearLayout row = new LinearLayout(TouristScreens.this);
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     LinearLayout col = new LinearLayout(TouristScreens.this);
                     col.setOrientation(LinearLayout.VERTICAL);
-                    String nm = String.valueOf(d.get("name"));
                     col.addView(tv(nm, 14, INK, me));
-                    Object ts = d.get("ts");
-                    long at = ts instanceof Number ? ((Number) ts).longValue() : 0L;
-                    String when = me ? T("notif_devices_this")
-                            : (at <= 0 ? "" : android.text.format.DateUtils.getRelativeTimeSpanString(
-                                    at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString());
-                    if (!when.isEmpty()) col.addView(tv(when, 12, MUTED, false), lp(2));
+                    long at = num(d.get("ts"));
+                    long added = num(d.get("addedAt"));
+                    String sys = d.get("sysName") == null ? "" : String.valueOf(d.get("sysName"));
+                    LinearLayout facts = new LinearLayout(TouristScreens.this);
+                    facts.setOrientation(LinearLayout.HORIZONTAL);
+                    if (added > 0) {
+                        facts.addView(tv(String.format(java.util.Locale.US, T("device_added"),
+                                Dates.ts(added, LN[li])), 11, 0xFF4A5560, false));
+                    }
+                    String used = me ? T("notif_devices_this")
+                            : (at <= 0 ? "" : String.format(java.util.Locale.US, T("device_used"),
+                                android.text.format.DateUtils.getRelativeTimeSpanString(
+                                        at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS).toString()));
+                    if (!used.isEmpty()) {
+                        if (facts.getChildCount() > 0) facts.addView(tv("  \u00b7  ", 11, 0xFF4A5560, false));
+                        facts.addView(tv(used, 11, 0xFF4A5560, false));
+                    }
+                    if (facts.getChildCount() > 0) col.addView(facts, lp(2));
+                    // The system name stays visible under a name the desk typed, so two phones with
+                    // the same nickname can still be told apart.
+                    if (!sys.isEmpty() && !sys.equals(nm)) col.addView(tv(sys, 11, MUTED, false), lp(2));
                     row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                    TextView more = tv("\u22ef", 18, MUTED, true);
+                    more.setPadding(dp(10), dp(4), dp(10), dp(4));
+                    more.setMinWidth(dp(44));
+                    more.setGravity(Gravity.CENTER);
+                    more.setContentDescription(T("device_rename"));
+                    more.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { renameDeviceSheet(id, nm); }
+                    });
+                    row.addView(more);
                     if (!me) {
                         TextView rm = tv(T("notif_device_remove"), 13, RED, true);
                         rm.setPadding(dp(10), dp(6), 0, dp(6));
                         rm.setOnClickListener(new View.OnClickListener() {
-                            public void onClick(View v) {
-                                if (store.cloud == null) return;
-                                store.cloud.removeDevice(id, new CloudStore.Done<Void>() {
-                                    public void ok(Void v2) { screen = "profile"; render(); }
-                                    public void fail(Exception e) { toast(T("load_failed")); }
-                                });
-                            }
+                            public void onClick(View v) { confirmRemoveDevice(id); }
                         });
                         row.addView(rm);
+                        note.setVisibility(View.VISIBLE);
                     }
                     list.addView(row, lp(8));
                 }
@@ -428,6 +462,66 @@ abstract class TouristScreens extends AuthScreens {
                 list.addView(tv(T("load_failed"), 12, RED, true), lp(4));
             }
         });
+    }
+
+    static long num(Object o) { return o instanceof Number ? ((Number) o).longValue() : 0L; }
+
+    /** Removing says what it does and what it cannot do, in the same sentence. */
+    void confirmRemoveDevice(final String id) {
+        final Dialog dlg = new Dialog(this);
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), dp(12));
+        f.addView(tv(T("notif_device_remove"), 20, NAVY, true));
+        f.addView(tv(T("device_remove_q"), 14, INK, false), lp(8));
+        Button yes = btn(T("device_yes"), RED);
+        yes.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                dlg.dismiss();
+                if (store.cloud == null) return;
+                store.cloud.removeDevice(id, new CloudStore.Done<Void>() {
+                    public void ok(Void v2) { render(); }
+                    public void fail(Exception e) { toast(T("load_failed")); }
+                });
+            }
+        });
+        f.addView(yes, lp(18));
+        Button back = btn(T("back"), MUTED);
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        f.addView(back, lp(8));
+        dlg.setContentView(f);
+        dlg.show();
+    }
+
+    /** The last resort: only when the system name repeats. The system name stays under it. */
+    void renameDeviceSheet(final String id, String current) {
+        final Dialog dlg = new Dialog(this);
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(20), dp(20), dp(12));
+        f.addView(tv(T("device_rename"), 20, NAVY, true));
+        final EditText e = field(T("device_name_hint"), false);
+        e.setText(current);
+        e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
+        f.addView(e, lp(10));
+        Button save = btn(T("cfg_save"), CORAL);
+        save.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String v2 = e.getText().toString().trim();
+                if (v2.isEmpty() || store.cloud == null) return;
+                dlg.dismiss();
+                store.cloud.renameDevice(id, v2, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { render(); }
+                    public void fail(Exception e2) { toast(T("load_failed")); }
+                });
+            }
+        });
+        f.addView(save, lp(16));
+        Button back = btn(T("back"), MUTED);
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { dlg.dismiss(); } });
+        f.addView(back, lp(8));
+        dlg.setContentView(f);
+        dlg.show();
     }
 
     /** One card that tells the user, and support, whether pushes can reach this phone. */

@@ -369,6 +369,13 @@ public class Strings {
         P("money_unknown_line", "of which %1$s undecided \u00b7 up to %2$s", "of which %1$s undecided \u00b7 up to %2$s", "di cui %1$s da decidere \u00b7 fino a %2$s", "منها %1$s حجوزات مش محدد \u00b7 لحد %2$s");
         P("refund_decision_q", "Refund decision", "Refund decision", "Decisione rimborso", "قرار الاسترداد");
         P("refund_needed_row", "Needs a refund decision: %1$s", "Needs a refund decision: %1$s", "Serve una decisione: %1$s", "محتاج قرار استرداد: %1$s");
+        P("device_remove_note", "Removing stops the notifications on this device. If the device is not with you, sign out of the account on it.", "Removing stops the notifications on this device. If the device is not with you, sign out of the account on it.", "La rimozione ferma le notifiche su questo dispositivo.", "الإزالة بتوقف الإشعارات على الجهاز ده. لو الجهاز مش معاك، اعمل خروج للحساب من عليه.");
+        P("device_remove_q", "This stops the notifications on this device. If the account is still signed in on it, it will register itself again the next time the app opens.", "This stops the notifications on this device. If the account is still signed in on it, it will register itself again the next time the app opens.", "Ferma le notifiche su questo dispositivo.", "هتوقف الإشعارات على الجهاز ده. لو الحساب لسه مسجل عليه، هيرجع يسجّل نفسه أول ما يفتح التطبيق.");
+        P("device_yes", "Yes, stop it", "Yes, stop it", "Si, ferma", "أيوه، وقّفها");
+        P("device_added", "Added %1$s", "Added %1$s", "Aggiunto %1$s", "اتضاف في %1$s");
+        P("device_used", "Last used %1$s", "Last used %1$s", "Ultimo uso %1$s", "آخر استخدام من %1$s");
+        P("device_rename", "Name this device", "Name this device", "Dai un nome", "سمّي الجهاز");
+        P("device_name_hint", "A name you will recognise (24 characters)", "A name you will recognise (24 characters)", "Un nome riconoscibile", "اسم تعرفه (٢٤ حرف)");
         P("refund_needed_sub", "Cancelled bookings with money and no decision. They stay here until you decide.", "Cancelled bookings with money and no decision. They stay here until you decide.", "Prenotazioni cancellate senza decisione.", "حجوزات اتلغت وفيها فلوس ومحدش قرر. هتفضل هنا لحد ما تقرر.");
         P("refund_all", "Refund the full amount (%1$s)", "Refund the full amount (%1$s)", "Rimborsa tutto (%1$s)", "اترجّع كل المبلغ (%1$s)");
         P("refund_part", "Refund part of it", "Refund part of it", "Rimborsa in parte", "اترجّع جزء");
