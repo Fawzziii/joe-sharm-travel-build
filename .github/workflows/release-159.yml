@@ -1,4 +1,4 @@
-name: release 1.65 (one-time)
+name: release 1.66 (one-time)
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
           [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
           yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
-      - name: Apply the 1.65 patch, compile and commit
+      - name: Apply the 1.66 patch, compile and commit
         run: |
           set -eu
-          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
+          printf '%s' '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' | base64 --decode | gunzip > /tmp/wave.patch
           git apply --index /tmp/wave.patch
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
-          git commit -m '1.65: a cancel names the account that made it, the walk-in total stays on one line, the phone field opens on the reading edge, and Confirm booking fills the bar; version 1.65 (67)'
+          git commit -m '1.66: a guest booking asks for a phone number when the profile has none, and the walk-in form commits from a pinned bar instead of the end of a long scroll; version 1.66 (68)'
           git push origin HEAD:qa-1.20
       - name: Build and verify the signed APK
         env:
@@ -51,35 +51,33 @@ jobs:
           unset KS_B64
           bash ./gradlew :app:assembleRelease --no-daemon
           mkdir -p out
-          apk=out/JoeSharm-Travel-1.65.apk
+          apk=out/JoeSharm-Travel-1.66.apk
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           bt="$ANDROID_HOME/build-tools/34.0.0"
           "$bt/apksigner" verify --print-certs "$apk" | head -4
           "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
-          grep "^package: name='com.joesharmtravel.app' versionCode='67' versionName='1.65'" /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='68' versionName='1.66'" /tmp/badging.txt
           sha256sum "$apk" | tee out/sha.txt
           stat -c '%n %s bytes' "$apk"
-      - name: Publish the v1.65 release
+      - name: Publish the v1.66 release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          apk=out/JoeSharm-Travel-1.65.apk
+          apk=out/JoeSharm-Travel-1.66.apk
           SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
           SIZE="$(stat -c%s "$apk")"
           COMMIT="$(git rev-parse HEAD)"
           cat > notes.md <<NOTES
-          Joe Sharm Travel 1.65 (67)
+          Joe Sharm Travel 1.66 (68)
 
-          What changed in 1.65:
-          - A cancelled booking names the account that cancelled it. A walk-in is owned by the admin who created it, so the row used to show the guest's name as the canceller.
-          - The walk-in total stays on one line in Arabic, so the booking button is no longer pushed under the navigation bar.
-          - The phone field opens on the reading edge in Arabic.
-          - Confirm booking fills the bar on the trip page.
+          What changed in 1.66:
+          - A booking made from the app asks for a phone number when the profile has none, and the booking will not go through without one. The number is saved on the profile, so it is asked once.
+          - The walk-in form commits from a pinned bar, like the guest booking screen. The button used to sit at the end of a long form, half under the navigation bar on the first frame.
           Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
           Source commit: $COMMIT
           APK SHA-256: $SHA
           Size: $SIZE bytes
           NOTES
-          gh release create v1.65 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.65" --notes-file notes.md --latest
-          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.65/JoeSharm-Travel-1.65.apk"
+          gh release create v1.66 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.66" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.66/JoeSharm-Travel-1.66.apk"
