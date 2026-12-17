@@ -1,0 +1,241 @@
+Performing Streamed Install
+Success
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.64
+ VERSIONCODE OK 66
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+##### sign in as qa16dec.b (no phone expected) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TOURIST B OK
+shot 164b-tourist-en-home
+saved xml 164b-tourist-en-home
+ md5-ok 164b-tourist-en-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+##### account of qa16dec.b - is there a phone #####
+shot 164b-tourist-en-account
+saved xml 164b-tourist-en-account
+ md5-ok 164b-tourist-en-account
+ ON SCREEN: Account | T | Test DesignReview | qa16dec.b@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JSQL6V2 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TXT: Account | T | Test DesignReview | qa16dec.b@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JSQL6V2 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ NODES: Account@[540,289] | T@[153,533] | Test DesignReview@[523,496] | qa16dec.b@gmail.com@[523,593] | Tourist@[894,533] | Language@[540,799] | EN@[194,920] | RU@[424,920] | IT@[654,920] | AR@[885,920] | Trip reminders@[477,1151] | Remind me 1 day before the trip@[477,1234] | Your invite code@[540,1419] | JSQL6V2@[500,1552] | ⎘@[924,1552] | Share the code with a friend. They w@[540,1673] | Share on WhatsApp@[540,1801] | Replay app tour@[540,2010] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### booking form - does a phone input exist #####
+ TAP 'Tiran Island boat trip' at [506 948]
+ TAP 'Book now' at [841 2218]
+shot 164b-tourist-en-form
+saved xml 164b-tourist-en-form
+ md5-ok 164b-tourist-en-form
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ TXT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ NODES: ←@[100,233] | Book your trip@[598,233] | Tiran Island boat trip@[540,359] | Booking for  ·  Test DesignReview  ·@[576,495] | Date and departure@[346,678] | December 2026@[540,793] | Thu
+17 December@[162,961] | Fri
+18 December@[350,961] | Sat
+19 December@[538,961] | Sun
+20 December@[726,961] | Mon
+21 December@[914,961] | Tue
+22 December@[162,1182] | Wed
+23 December@[350,1182] | Thu
+24 December@[538,1182] | Fri
+25 December@[726,1182] | Sat
+26 December@[914,1182] | Sun
+27 December@[162,1403] | Mon
+28 December@[350,1403] | Tue
+29 December@[538,1403] | Wed
+30 December@[726,1403] | Thu
+31 December@[914,1403] | Show all 89 dates@[577,1632] | Departure time@[540,1764] | Departure  ·  ⁦8:30⁩ AM@[281,1862] | Number of people@[366,2066] | −@[717,2053] | 1@[827,2053] | +@[938,2053] | Booking total@[178,2220] | 55 USD@[456,2220] | Confirm booking@[801,2221]
+ BOUNDS: ←@[42,175][158,291] w=116 h=116 | Book your trip@[190,178][1006,289] w=816 h=111 | Tiran Island boat trip@[42,318][1038,401] w=996 h=83 | Booking for  ·  Test DesignRev@[152,459][1001,531] w=849 h=72 | Date and departure@[153,637][540,720] w=387 h=83 | December 2026@[79,752][1001,835] w=922 h=83 | Thu
+17 December@[79,861][246,1061] w=167 h=200 | Fri
+18 December@[267,861][434,1061] w=167 h=200 | Sat
+19 December@[455,861][622,1061] w=167 h=200 | Sun
+20 December@[643,861][810,1061] w=167 h=200 | Mon
+21 December@[831,861][998,1061] w=167 h=200 | Tue
+22 December@[79,1082][246,1282] w=167 h=200 | Wed
+23 December@[267,1082][434,1282] w=167 h=200 | Thu
+24 December@[455,1082][622,1282] w=167 h=200 | Fri
+25 December@[643,1082][810,1282] w=167 h=200 | Sat
+26 December@[831,1082][998,1282] w=167 h=200 | Sun
+27 December@[79,1303][246,1503] w=167 h=200 | Mon
+28 December@[267,1303][434,1503] w=167 h=200 | Tue
+29 December@[455,1303][622,1503] w=167 h=200 | Wed
+30 December@[643,1303][810,1503] w=167 h=200 | Thu
+31 December@[831,1303][998,1503] w=167 h=200 | Show all 89 dates@[410,1591][744,1674] w=334 h=83 | Departure time@[79,1728][1001,1800] w=922 h=72 | Departure  ·  ⁦8:30⁩ AM@[79,1821][484,1904] w=405 h=83 | Number of people@[79,2031][654,2102] w=575 h=71 | −@[654,2004][780,2102] w=126 h=98 | 1@[780,2004][875,2102] w=95 h=98 | +@[875,2004][1001,2102] w=126 h=98 | Booking total@[42,2184][315,2256] w=273 h=72 | 55 USD@[347,2154][565,2287] w=218 h=133 | Confirm booking@[565,2150][1038,2292] w=473 h=142
+ EDIT COUNT: 0
+##### confirm without a phone #####
+ TAP 'Confirm booking' at [801 2221]
+shot 164b-tourist-en-booked
+saved xml 164b-tourist-en-booked
+ md5-ok 164b-tourist-en-booked
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ TXT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ NODES: ←@[100,233] | Book your trip@[598,233] | Tiran Island boat trip@[540,359] | Booking for  ·  Test DesignReview  ·@[576,495] | Date and departure@[346,678] | December 2026@[540,793] | Thu
+17 December@[162,961] | Fri
+18 December@[350,961] | Sat
+19 December@[538,961] | Sun
+20 December@[726,961] | Mon
+21 December@[914,961] | Tue
+22 December@[162,1182] | Wed
+23 December@[350,1182] | Thu
+24 December@[538,1182] | Fri
+25 December@[726,1182] | Sat
+26 December@[914,1182] | Sun
+27 December@[162,1403] | Mon
+28 December@[350,1403] | Tue
+29 December@[538,1403] | Wed
+30 December@[726,1403] | Thu
+31 December@[914,1403] | Show all 89 dates@[577,1632] | Departure time@[540,1764] | Departure  ·  ⁦8:30⁩ AM@[281,1862] | Number of people@[366,2066] | −@[717,2053] | 1@[827,2053] | +@[938,2053] | Booking total@[178,2220] | 55 USD@[456,2220] | Confirm booking@[801,2221]
+ BOOKED CODE: 
+##### EN bookings list #####
+ WRONG SCREEN EN bookings
+shot 164b-tourist-en-bookings-WRONG
+saved xml 164b-tourist-en-bookings-WRONG
+ md5-ok 164b-tourist-en-bookings-WRONG
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+##### switch to AR #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Account | T | Test DesignReview | qa16dec.b@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JSQL6V2 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ AR LANG OK
+shot 164b-tourist-ar-bookings
+saved xml 164b-tourist-ar-bookings
+ md5-ok 164b-tourist-ar-bookings
+ ON SCREEN: حجوزاتي | مفيش حجوزات. | حجوزاتك هتظهر هنا. | استكشف الرحلات | الرئيسية | استكشف | حسابي
+ TXT: حجوزاتي | مفيش حجوزات. | حجوزاتك هتظهر هنا. | استكشف الرحلات | الرئيسية | استكشف | حسابي
+ NODES: حجوزاتي@[540,263] | مفيش حجوزات.@[540,779] | حجوزاتك هتظهر هنا.@[540,897] | استكشف الرحلات@[540,1065] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### AR booking detail #####
+ AR code on screen: 
+ MISS AR booking row
+shot 164b-tourist-ar-booking-2
+saved xml 164b-tourist-ar-booking-2
+ !! DUP 164b-tourist-ar-booking-2 identical to 164b-tourist-ar-bookings.png
+ ON SCREEN: حجوزاتي | مفيش حجوزات. | حجوزاتك هتظهر هنا. | استكشف الرحلات | الرئيسية | استكشف | حسابي
+ TXT: حجوزاتي | مفيش حجوزات. | حجوزاتك هتظهر هنا. | استكشف الرحلات | الرئيسية | استكشف | حسابي
+##### cleanup: admin cancels the QA booking #####
+ no code - nothing to cancel
+no crash
+--- 1.64 tourist b done ---
+total 4280
+-rw-r--r-- 1 runner runner   81475 Dec 17 02:25 164b-tourist-ar-booking-2.png
+-rw-r--r-- 1 runner runner    9931 Dec 17 02:25 164b-tourist-ar-booking-2.xml
+-rw-r--r-- 1 runner runner   81475 Dec 17 02:25 164b-tourist-ar-bookings.png
+-rw-r--r-- 1 runner runner    9931 Dec 17 02:25 164b-tourist-ar-bookings.xml
+-rw-r--r-- 1 runner runner  174545 Dec 17 02:22 164b-tourist-en-account.png
+-rw-r--r-- 1 runner runner   18312 Dec 17 02:22 164b-tourist-en-account.xml
+-rw-r--r-- 1 runner runner  170919 Dec 17 02:23 164b-tourist-en-booked.png
+-rw-r--r-- 1 runner runner   19153 Dec 17 02:23 164b-tourist-en-booked.xml
+-rw-r--r-- 1 runner runner  170564 Dec 17 02:24 164b-tourist-en-bookings-WRONG.png
+-rw-r--r-- 1 runner runner   19153 Dec 17 02:24 164b-tourist-en-bookings-WRONG.xml
+-rw-r--r-- 1 runner runner  204463 Dec 17 02:23 164b-tourist-en-form.png
+-rw-r--r-- 1 runner runner   19153 Dec 17 02:23 164b-tourist-en-form.xml
+-rw-r--r-- 1 runner runner  720606 Dec 17 02:22 164b-tourist-en-home.png
+-rw-r--r-- 1 runner runner   29992 Dec 17 02:22 164b-tourist-en-home.xml
+-rw-r--r-- 1 runner runner  174876 Dec 17 02:24 L0-profile-ar.png
+-rw-r--r-- 1 runner runner   18312 Dec 17 02:24 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner 2436677 Dec 17 02:25 lc.txt
