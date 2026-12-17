@@ -1179,7 +1179,11 @@ abstract class UiWidgets extends UiBase {
         return box;
     }
 
-    /** Downloads once, crops to a circle at the size asked for, and remembers the result. */
+    /**
+     * Loads once, crops to a circle at the size asked for, and remembers the result. Two sources:
+     * a link (the Google photo) or a b64: JPEG the tourist shot themselves. Anything unreadable
+     * leaves the letter in place rather than breaking the circle.
+     */
     void loadCirclePhoto(final String url, final int px, final CloudStore.Done<android.graphics.Bitmap> done) {
         final String key = url + "@" + px;
         android.graphics.Bitmap hit = PHOTO_CACHE.get(key);
@@ -1187,12 +1191,18 @@ abstract class UiWidgets extends UiBase {
         new Thread(new Runnable() { public void run() {
             android.graphics.Bitmap out = null;
             try {
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                c.setConnectTimeout(8000); c.setReadTimeout(8000);
-                c.setInstanceFollowRedirects(true);
-                java.io.InputStream in = c.getInputStream();
-                android.graphics.Bitmap raw = android.graphics.BitmapFactory.decodeStream(in);
-                in.close();
+                android.graphics.Bitmap raw = null;
+                if (url.startsWith("b64:")) {
+                    byte[] bytes = android.util.Base64.decode(url.substring(4), android.util.Base64.DEFAULT);
+                    raw = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                } else {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                    c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                    c.setInstanceFollowRedirects(true);
+                    java.io.InputStream in = c.getInputStream();
+                    raw = android.graphics.BitmapFactory.decodeStream(in);
+                    in.close();
+                }
                 if (raw != null) {
                     int side = Math.min(raw.getWidth(), raw.getHeight());
                     android.graphics.Bitmap sq = android.graphics.Bitmap.createBitmap(raw, (raw.getWidth()-side)/2, (raw.getHeight()-side)/2, side, side);

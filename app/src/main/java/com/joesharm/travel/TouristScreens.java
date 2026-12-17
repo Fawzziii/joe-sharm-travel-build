@@ -281,6 +281,11 @@ abstract class TouristScreens extends AuthScreens {
         // The account screen drew a letter even when the Google photo was already loaded on the
         // home screen. Same avatar function as the home greeting, so the photo shows here too.
         android.view.View av = avatar(u.photo, pn, 56);
+        // The photo is the tourist's own choice: tapping the circle offers the camera and the
+        // gallery, and neither is required - without them the Google photo and the letter stay.
+        av.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { avatarSheet(); }
+        });
         top.addView(av, new LinearLayout.LayoutParams(dp(56), dp(56)));
         LinearLayout tt = new LinearLayout(this);
         tt.setOrientation(LinearLayout.VERTICAL);
@@ -1194,5 +1199,25 @@ abstract class TouristScreens extends AuthScreens {
             b.addView(or, lp(8));
             contactBlock(b, "support", "");
         }
+    }
+
+    /** Camera, gallery, or nothing: three ways out, and the last one changes nothing. */
+    void avatarSheet() {
+        new AlertDialog.Builder(this)
+            .setItems(new String[]{ T("take_photo"), T("choose_photo"), T("cancel") },
+                new android.content.DialogInterface.OnClickListener() {
+                    public void onClick(android.content.DialogInterface d, int w) {
+                        if (w == 0) {
+                            try {
+                                startActivityForResult(
+                                    new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE), 43);
+                            } catch (Exception e) { toast(T("no_camera")); }
+                        } else if (w == 1) {
+                            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                            i.setType("image/*");
+                            startActivityForResult(i, 44);
+                        }
+                    }
+                }).show();
     }
 }

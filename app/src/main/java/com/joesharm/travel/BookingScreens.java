@@ -1164,6 +1164,22 @@ abstract class BookingScreens extends ExtraScreens {
                 c.addView(cx, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
+            // Money the desk still owes: the booking is cancelled, an amount was decided, and it has
+            // not been handed back. One tap records that it was, and the row stops asking.
+            if (staff && k.cancelled() && k.refundAmount > 0 && !k.refunded) {
+                Button back = btn(T("refund_paid_btn"), GREENOK);
+                back.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        if (busy) return;
+                        busy = true;
+                        store.cloud.markRefunded(k.id, new CloudStore.Done<Void>() {
+                            public void ok(Void x) { busy = false; toast(T("refund_paid_done")); render(); }
+                            public void fail(Exception e) { busy = false; showError(e); }
+                        });
+                    }
+                });
+                c.addView(back, lp(8));
+            }
             if (!focusBooking.isEmpty() && k.id.equals(focusBooking)) {
                 GradientDrawable gd = round(0xFFFFFFFF, 14);
                 gd.setStroke(dp(2), 0xFFC8A24A);

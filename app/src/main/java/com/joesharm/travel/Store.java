@@ -852,7 +852,8 @@ public class Store {
     }
 
     /** The cancellation window, in hours before departure. One number, one place. */
-    public static final int CANCEL_WINDOW_HOURS = 12;
+    /** The free-cancellation window, in hours before departure. One number, one place. */
+    public static final int CANCEL_WINDOW_HOURS = 24;
 
     /**
      * Cancelling closes CANCEL_WINDOW_HOURS before departure. A departure whose time cannot be read

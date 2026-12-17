@@ -177,6 +177,28 @@ final class CloudStore {
      * an account whose profile document is missing gets one created here instead of failing: an
      * update on a document that does not exist is refused by the rules, not by the server.
      */
+    /**
+     * The tourist's own photo, shot with the camera or picked from the gallery: a square JPEG at
+     * 256 px in the same b64: form review photos use. It lives on the profile document, so it
+     * follows the account instead of the device.
+     */
+    void savePhoto(String data, Done<Void> done) {
+        if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        if (data == null || !data.startsWith("b64:") || data.length() < 100) {
+            done.fail(new IllegalArgumentException("That photo could not be read.")); return;
+        }
+        final String uid = writeUid();
+        if (uid.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        Map<String,Object> patch = new HashMap<String,Object>();
+        patch.put("photo", data);
+        db.collection("profiles").document(uid).set(patch, SetOptions.merge())
+            .addOnSuccessListener(x -> {
+                me.photo = data;
+                prefs.edit().putString("photo", data).apply();
+                done.ok(null);
+            })
+            .addOnFailureListener(done::fail);
+    }
     void savePhone(String phone, Done<Void> done) {
         if (me == null) { done.fail(new IllegalStateException("Sign in first.")); return; }
         final String v = e164(phone);
@@ -214,7 +236,10 @@ final class CloudStore {
             // so the avatar is the same person in every screen, and keep the document in step.
             String photo = u.getPhotoUrl()==null ? "" : u.getPhotoUrl().toString();
             String stored = p.getResult().getString("photo");
-            user.photo = photo.isEmpty() ? (stored==null?"":stored) : photo;
+            // A photo the tourist chose themselves wins over the Google one: that is the face they
+            // asked for. Otherwise the Google photo, otherwise the letter.
+            boolean own = stored != null && stored.startsWith("b64:");
+            user.photo = own ? stored : (photo.isEmpty() ? (stored==null?"":stored) : photo);
             if (!photo.isEmpty() && !photo.equals(stored)) {
                 db.collection("profiles").document(u.getUid()).update("photo", photo);
             }
@@ -1022,7 +1047,7 @@ final class CloudStore {
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
             if(me==null||!writeUid().equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
             if(booking.cancelled())return (Void)null;   // already cancelled: the state the caller wanted
-            if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 12 hours before the trip.");
+            if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 24 hours before the trip.");
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             DocumentSnapshot tripDoc=tx.get(db.collection("trips").document(booking.tripId));
@@ -1058,6 +1083,28 @@ final class CloudStore {
     }
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
     void adminCancel(String id,Done<Void> done){ adminCancel(id, "", done); }
+
+    /**
+     * The desk handed the money back. Only the two refund keys move; the cancel record itself is
+     * never rewritten, so the amount owed and the amount paid stay separate facts.
+     */
+    void markRefunded(final String id, Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        final DocumentReference b=db.collection("bookings").document(id);
+        tx((Transaction.Function<Void>) t->{
+            DocumentSnapshot bs=t.get(b);
+            if(!bs.exists())throw new IllegalStateException("This booking no longer exists.");
+            Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
+            booking.id=bs.getId();
+            if(!booking.cancelled())throw new IllegalStateException("Cancel the booking first.");
+            if(booking.refunded)return (Void)null;                 // already recorded: the state the caller wanted
+            Map<String,Object> upd=new HashMap<>();
+            upd.put("refunded",true);
+            upd.put("refundedAt",System.currentTimeMillis());
+            t.update(b,upd);
+            return (Void)null;
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
 
     /** ADM-05: the desk cancels, and the reason it picked goes into the log with the booking. */
     void adminCancel(String id, final String reason, Done<Void> done){
@@ -1341,15 +1388,69 @@ final class CloudStore {
           .addOnSuccessListener(v->{logActivity("departure_done",tripId+" "+start,0);done.ok(v);}).addOnFailureListener(done::fail);
     }
     /** Moves a departure to a new time: seats already sold travel with it, the old date disappears. */
-    void moveDeparture(String tripId,String oldStart,final String newStart,Done<Void> done){
+    void moveDeparture(final String tripId,final String oldStart,final String newStart,final Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
-        // L-04: the bookings on this departure would keep the old date and the manifest would go
-        // blank. Refuse until they are moved, instead of orphaning them silently.
-        int riding = 0;
-        for (Store.Booking k : bookings)
-            if (tripId.equals(k.tripId) && !k.cancelled() && oldStart.equals(k.date)) riding++;
-        if (riding > 0) { done.fail(new IllegalStateException("This departure has " + riding
-                + " bookings. Move them to another date first, then change the departure.")); return; }
+        // A departure that already has bookings is not refused any more: its bookings follow it to
+        // the next departure at the same time of day, and each one moves through the same
+        // single-booking move the rules already allow.
+        final List<Store.Booking> riding=new ArrayList<>();
+        for(Store.Booking k:bookings)
+            if(tripId.equals(k.tripId)&&!k.cancelled()&&oldStart.equals(k.date))riding.add(k);
+        if(riding.isEmpty()){ moveDepartureDoc(tripId,oldStart,newStart,false,done); return; }
+        db.collection("trips").document(tripId).collection("dates").get()
+          .addOnSuccessListener(snap->{
+              final String target;
+              if(sameClock(oldStart,newStart)) target=newStart;
+              else{
+                  String best=null;
+                  for(DocumentSnapshot d:snap.getDocuments()){
+                      String st=d.getString("start"); if(st==null||st.equals(oldStart))continue;
+                      if(!sameClock(st,oldStart)||st.compareTo(oldStart)<=0)continue;
+                      if(best==null||st.compareTo(best)<0)best=st;
+                  }
+                  target=best;
+              }
+              if(target==null){
+                  done.fail(new IllegalStateException("There is no later departure at "
+                      + clock(oldStart) + " to move the " + riding.size()
+                      + " bookings on this one to. Nothing was changed."));
+                  return;
+              }
+              final String to=target;
+              moveDepartureDoc(tripId,oldStart,newStart,true,new Done<Void>(){
+                  public void ok(Void v){ cascade(tripId,riding,to,0,done); }
+                  public void fail(Exception e){ done.fail(e); }
+              });
+          })
+          .addOnFailureListener(done::fail);
+    }
+
+    /** The clock part of a departure id, "yyyy-MM-dd HH:mm" -> "HH:mm". */
+    static String clock(String start){
+        if(start==null)return "";
+        String t=start.trim();
+        return t.length()>=16?t.substring(11,16):"";
+    }
+    static boolean sameClock(String a,String b){
+        String ca=clock(a),cb=clock(b);
+        return !ca.isEmpty()&&ca.equals(cb);
+    }
+
+    /** One booking at a time, in order: the move rule allows exactly one booking per write. */
+    private void cascade(final String tripId,final List<Store.Booking> list,final String to,final int i,final Done<Void> done){
+        if(i>=list.size()){ done.ok(null); return; }
+        Store.Booking b=list.get(i);
+        moveBooking(b,to,new Done<Void>(){
+            public void ok(Void v){ cascade(tripId,list,to,i+1,done); }
+            public void fail(Exception e){
+                done.fail(new IllegalStateException("Moved " + i + " of " + list.size()
+                    + " bookings, then stopped: " + (e.getMessage()==null?"unknown error":e.getMessage())));
+            }
+        });
+    }
+
+    private void moveDepartureDoc(final String tripId,final String oldStart,final String newStart,
+                                  final boolean handOverSeats,final Done<Void> done){
         final DocumentReference from=db.collection("trips").document(tripId).collection("dates").document(oldStart);
         final DocumentReference to=db.collection("trips").document(tripId).collection("dates").document(newStart);
         tx(tx->{
@@ -1360,7 +1461,9 @@ final class CloudStore {
             Map<String,Object> m=new HashMap<>();
             m.put("start",newStart);
             m.put("seatsTotal",total==null?0:total.intValue());
-            m.put("seatsLeft",left==null?0:left.intValue());
+            // The bookings are moved one by one afterwards, and each one takes its seats with it,
+            // so the new document starts full or every seat would be counted twice.
+            m.put("seatsLeft",handOverSeats?(total==null?0:total.intValue()):(left==null?0:left.intValue()));
             m.put("endsAt",ends==null?"":ends);
             m.put("done",false);
             m.put("movedFrom",oldStart);

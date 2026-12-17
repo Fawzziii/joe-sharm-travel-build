@@ -772,9 +772,45 @@ abstract class UiHelpers extends UiWidgets {
 
 
 
+    /** A square 256 px JPEG at quality 80 in the b64: form: about 6-8 KB, small enough to keep on the profile. */
+    String avatarB64(Bitmap bm) throws Exception {
+        if (bm == null) return null;
+        int side = Math.min(bm.getWidth(), bm.getHeight());
+        Bitmap sq = Bitmap.createBitmap(bm, (bm.getWidth() - side) / 2, (bm.getHeight() - side) / 2, side, side);
+        Bitmap out = Bitmap.createScaledBitmap(sq, 256, 256, true);
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        out.compress(Bitmap.CompressFormat.JPEG, 80, bo);
+        if (bo.size() > 60000) { bo.reset(); out.compress(Bitmap.CompressFormat.JPEG, 60, bo); }
+        if (bo.size() > 60000) throw new IllegalArgumentException(T("photo_too_big"));
+        return "b64:" + android.util.Base64.encodeToString(bo.toByteArray(), android.util.Base64.NO_WRAP);
+    }
+
+    /** The profile photo came back from the camera (43) or the gallery (44). */
+    void saveAvatarResult(int req, Intent data) {
+        Bitmap bm = null;
+        try {
+            if (req == 43) {
+                Object o = data == null || data.getExtras() == null ? null : data.getExtras().get("data");
+                if (o instanceof Bitmap) bm = (Bitmap) o;
+            } else if (data != null && data.getData() != null) {
+                java.io.InputStream in = getContentResolver().openInputStream(data.getData());
+                bm = BitmapFactory.decodeStream(in);
+                if (in != null) in.close();
+            }
+            String b64 = avatarB64(bm);
+            if (b64 == null || store.cloud == null) { toast(T("photo_failed")); return; }
+            store.cloud.savePhoto(b64, new CloudStore.Done<Void>() {
+                public void ok(Void x) { toast(T("photo_saved")); render(); }
+                public void fail(Exception e) { showError(e); }
+            });
+        } catch (Exception e) { toast(T("photo_failed")); }
+    }
+
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        // The camera returns the picture in the extras, not as a Uri, so it is read before the guard.
+        if ((req == 43 || req == 44) && res == RESULT_OK) { saveAvatarResult(req, data); return; }
         if ((req != 41 && req != 42) || res != RESULT_OK || data == null || data.getData() == null) return;
         try {
             String b64 = compress(data.getData());

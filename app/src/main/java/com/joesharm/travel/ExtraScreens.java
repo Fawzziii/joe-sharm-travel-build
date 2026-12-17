@@ -693,6 +693,7 @@ abstract class ExtraScreens extends TouristScreens {
                 boolean known = store.session() != null && store.session().phone != null
                         && !store.session().phone.isEmpty();
                 if (typed.isEmpty() && !known) { toast(T("phone_need")); return; }
+                if (!typed.isEmpty() && CloudStore.e164(typed).isEmpty()) { toast(T("phone_bad")); return; }
                 if (!typed.isEmpty() && !typed.equals(store.session() == null ? "" : store.session().phone)
                         && store.cloud != null) {
                     store.cloud.savePhone(typed, new CloudStore.Done<Void>() {
@@ -1020,6 +1021,7 @@ abstract class ExtraScreens extends TouristScreens {
                 boolean known = store.session() != null && store.session().phone != null
                         && !store.session().phone.isEmpty();
                 if (typedPhone.isEmpty() && !known) { busy = false; toast(T("phone_need")); return; }
+                if (!typedPhone.isEmpty() && CloudStore.e164(typedPhone).isEmpty()) { busy = false; toast(T("phone_bad")); return; }
                 if (typedPhone.isEmpty() || typedPhone.equals(store.session() == null ? "" : store.session().phone)) {
                     doBook.run();
                     return;

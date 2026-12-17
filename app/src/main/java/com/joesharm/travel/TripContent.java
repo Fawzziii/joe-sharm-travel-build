@@ -212,8 +212,8 @@ public class TripContent {
                 ? "الدفع كاش للمرشد يوم الرحلة، بالجنيه أو بالدولار. مفيش دفع أونلاين، ومفيش أي رسوم زيادة على السعر اللي شايفه في التطبيق. لو محتاج طريقة تانية كلّمنا على واتساب قبل الرحلة."
                 : "Payment is cash to your guide on the day, in Egyptian pounds or US dollars. There is no online payment and no extra fee on top of the price you see in the app. If you need another arrangement, message us on WhatsApp before the trip.";
         if (i == 1) return a
-                ? "تقدر تلغي من «حجوزاتي» في أي وقت. الإلغاء مجاني لحد ١٢ ساعة قبل ميعاد الرحلة، وبعد كده بنحتاج نكلّم المرشد لأن المقعد بقى محجوز باسمك. المبلغ المدفوع بيرجع كاش من المرشد في نفس اليوم."
-                : "You can cancel from My Bookings at any time. Cancellation is free up to 12 hours before the start; after that we need to speak to the guide, because the seat is held for you. Any cash already paid is returned by the guide the same day.";
+                ? "تقدر تلغي من «حجوزاتي» في أي وقت. الإلغاء مجاني لحد ٢٤ ساعة قبل ميعاد الرحلة، وبعد كده بنحتاج نكلّم المرشد لأن المقعد بقى محجوز باسمك. المبلغ المدفوع بيرجع كاش من المرشد في نفس اليوم."
+                : "You can cancel from My Bookings at any time. Cancellation is free up to 24 hours before the start; after that we need to speak to the guide, because the seat is held for you. Any cash already paid is returned by the guide the same day.";
         if (i == 2) return a
                 ? "المرشد بيستقبلك من فندقك أو من العنوان اللي كتبته وقت الحجز، والتوقيت بيتبعتلك في رسالة تأكيد. لو مكانك بعيد عن المنطقة، كلّمنا وبنظبط نقطة قريبة منك. بيفضل تبقى جاهز قبل الميعاد بـ ١٠ دقايق."
                 : "Your guide picks you up from your hotel or the address you wrote when booking, and the time is in your confirmation. If you are staying outside the area, message us and we will arrange a nearby point. Please be ready 10 minutes before the time.";
