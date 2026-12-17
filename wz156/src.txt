@@ -1,0 +1,3 @@
+release v1.73
+/tmp/apk/v156.apk 6819324
+817b01ee9bbed4d003dc0f01c212915bcab9a5746eb51dca44f0f2d0be280cc0  /tmp/apk/v156.apk

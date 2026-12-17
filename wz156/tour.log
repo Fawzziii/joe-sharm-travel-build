@@ -1,0 +1,272 @@
+Performing Streamed Install
+Success
+    versionCode=75 minSdk=24 targetSdk=36
+    versionName=1.73
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=75 minSdk=24 targetSdk=36
+    versionName=1.73
+    versionCode=75 minSdk=24 targetSdk=36
+    versionName=1.73
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.73
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=75 minSdk=24 targetSdk=36
+    versionName=1.73
+##### A. admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 173-admin-home
+saved xml 173-admin-home
+ md5-ok 173-admin-home
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 3 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Thu 17 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 0 of 3 checked in | 165 USD | Money | Still to collect | 946 USD | Bookings still to collect | 13 | Manage prices | Scan ticket | Collect cash  ·  13 | Admin tools | Home | Manage | Bookings | Profile
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 3 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Thu 17 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 0 of 3 checked in | 165 USD | Money | Still to collect | 946 USD | Bookings still to collect | 13 | Manage prices | Scan ticket | Collect cash  ·  13 | Admin tools | Home | Manage | Bookings | Profile
+ CLICKABLE: Search booking, name or code@[503,424] | Scan ticket@[283,1983] | Collect cash  ·  13@[797,1983]
+##### B. Manage tab #####
+ TAP 'Manage' at [409 2267]
+shot 173-manage-en
+saved xml 173-manage-en
+ md5-ok 173-manage-en
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ NODES: Manage trips@[482,263] | +@[980,263] | Tiran Island boat trip@[563,435] | 55 USD  ·  per person@[563,518] | Fri, 18 Dec · ⁦8:30⁩ AM@[563,595] | 20 of 20 left@[563,663] | Visible@[365,749] | ⋯@[943,593] | Submarine@[563,924] | 33 USD  ·  per person@[563,1007] | Fri, 18 Dec · ⁦10:00⁩ AM@[563,1084] | 20 of 20 left@[563,1152] | Visible@[365,1238] | ⋯@[943,1082] | Boat trip to Ras Mohammed and White @[563,1441] | 61 USD  ·  per person@[563,1551] | Sat, 19 Dec · ⁦9:00⁩ AM@[563,1628] | 20 of 20 left@[563,1696] | Visible@[365,1782] | ⋯@[943,1599] | Speed boat adventure@[563,1957] | 44 USD  ·  per person@[563,2040] | Sat, 19 Dec · ⁦11:00⁩ AM@[563,2110] | ⋯@[943,2094] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+--- lc1-manage size: 918535
+12-17 12:37:43.357  3238  6723 W ProvidersCache: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-17 12:37:44.221  6743  6783 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":167081,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 12:37:55.489  5478  6832 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:37:55.640  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:37:55.640  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:37:55.640  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 12:38:31.345  1695  2125 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:38:55.790  6743  7172 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 12:39:19.047  1695  2127 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 12:39:19.348  1695  2127 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+--- end lc1-manage
+##### C. open trip 1 and read its name #####
+ row0 at []
+shot 173-trip1-open-en
+saved xml 173-trip1-open-en
+ md5-ok 173-trip1-open-en
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ NODES: Manage trips@[482,263] | +@[980,263] | Tiran Island boat trip@[563,435] | 55 USD  ·  per person@[563,518] | Fri, 18 Dec · ⁦8:30⁩ AM@[563,595] | 20 of 20 left@[563,663] | Visible@[365,749] | ⋯@[943,593] | Submarine@[563,924] | 33 USD  ·  per person@[563,1007] | Fri, 18 Dec · ⁦10:00⁩ AM@[563,1084] | 20 of 20 left@[563,1152] | Visible@[365,1238] | ⋯@[943,1082] | Boat trip to Ras Mohammed and White @[563,1441] | 61 USD  ·  per person@[563,1551] | Sat, 19 Dec · ⁦9:00⁩ AM@[563,1628] | 20 of 20 left@[563,1696] | Visible@[365,1782] | ⋯@[943,1599] | Speed boat adventure@[563,1957] | 44 USD  ·  per person@[563,2040] | Sat, 19 Dec · ⁦11:00⁩ AM@[563,2110] | ⋯@[943,2094] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+--- lc2-trip1 size: 1031909
+12-17 12:37:43.357  3238  6723 W ProvidersCache: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-17 12:37:44.221  6743  6783 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":167081,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 12:37:55.489  5478  6832 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:37:55.640  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:37:55.640  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:37:55.640  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 12:38:31.345  1695  2125 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:38:55.790  6743  7172 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 12:39:19.047  1695  2127 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 12:39:19.348  1695  2127 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+--- end lc2-trip1
+##### D. edit trip 1 #####
+ TAP 'Edit trip' at []
+ TAP 'Edit' at []
+ TAP 'تعديل' at []
+shot 173-trip1-edit-en
+saved xml 173-trip1-edit-en
+ !! DUP 173-trip1-edit-en identical to 173-trip1-open-en.png
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ CLICKABLE: +@[980,263] | ⋯@[943,593] | ⋯@[943,1082] | ⋯@[943,1599] | ⋯@[943,2094]
+ FIELD COUNT: 0
+##### E. change the price by one and save #####
+ price change plan: '' -> ''
+ SKIPPED: no numeric price
+shot 173-trip1-price-typed
+saved xml 173-trip1-price-typed
+ !! DUP 173-trip1-price-typed identical to 173-trip1-edit-en.png
+ ON SCREEN: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ TXT: Manage trips | + | Tiran Island boat trip | 55 USD  ·  per person | Fri, 18 Dec · ⁦8:30⁩ AM | 20 of 20 left | Visible | ⋯ | Submarine | 33 USD  ·  per person | Fri, 18 Dec · ⁦10:00⁩ AM | Boat trip to Ras Mohammed and White Island | 61 USD  ·  per person | Sat, 19 Dec · ⁦9:00⁩ AM | Speed boat adventure | 44 USD  ·  per person | Sat, 19 Dec · ⁦11:00⁩ AM | Home | Manage | Bookings | Profile
+ FIELD COUNT: 0
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ TAP 'حفظ' at []
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ TAP 'حفظ' at []
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ TAP 'حفظ' at []
+ SAVE BUTTON TAPPED: 0
+shot 173-trip1-after-save
+saved xml 173-trip1-after-save
+ md5-ok 173-trip1-after-save
+ ON SCREEN: Sat, 19 Dec · ⁦3:30⁩ PM | 20 of 20 left | Visible | ⋯ | Evening cruise | 50 USD  ·  per person | Sun, 20 Dec · ⁦5:30⁩ PM | Sharm El Sheikh city tour | 28 USD  ·  per person | Mon, 21 Dec · ⁦9:30⁩ AM | + Add trip | Chat with us | Home | Manage | Bookings | Profile
+ TXT: Sat, 19 Dec · ⁦3:30⁩ PM | 20 of 20 left | Visible | ⋯ | Evening cruise | 50 USD  ·  per person | Sun, 20 Dec · ⁦5:30⁩ PM | Sharm El Sheikh city tour | 28 USD  ·  per person | Mon, 21 Dec · ⁦9:30⁩ AM | + Add trip | Chat with us | Home | Manage | Bookings | Profile
+ CLICKABLE: ⋯@[943,154] | ⋯@[943,634] | ⋯@[943,1123] | + Add trip@[540,1461] | Chat with us@[540,1788]
+ NODES: Sat, 19 Dec · ⁦3:30⁩ PM@[563,154] | 20 of 20 left@[563,215] | Visible@[365,301] | ⋯@[943,154] | Evening cruise@[563,476] | 50 USD  ·  per person@[563,559] | Sun, 20 Dec · ⁦5:30⁩ PM@[563,636] | 20 of 20 left@[563,704] | Visible@[365,790] | ⋯@[943,634] | Sharm El Sheikh city tour@[563,965] | 28 USD  ·  per person@[563,1048] | Mon, 21 Dec · ⁦9:30⁩ AM@[563,1125] | 20 of 20 left@[563,1193] | Visible@[365,1279] | ⋯@[943,1123] | + Add trip@[540,1461] | Chat with us@[540,1645] | Chat with us@[540,1788] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+--- lc3-save1 size: 1475973
+12-17 12:37:43.357  3238  6723 W ProvidersCache: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-17 12:37:44.221  6743  6783 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":167081,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 12:37:55.489  5478  6832 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:37:55.640  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:37:55.640  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:37:55.640  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 12:38:31.345  1695  2125 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:38:55.790  6743  7172 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 12:39:19.047  1695  2127 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 12:39:19.348  1695  2127 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:40:24.615  5478  7427 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:40:24.798  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:40:24.798  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:40:24.798  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+--- end lc3-save1
+##### F. put the price back #####
+ TAP 'Edit trip' at []
+ TAP 'Edit' at []
+ TAP 'تعديل' at []
+ FIELD COUNT: 0
+ original price was ''
+ NO ORIGINAL PRICE CAPTURED
+##### G. second trip: save with no change #####
+ TAP 'Manage' at []
+ row1 at [666 1615]
+shot 173-trip2-open-en
+saved xml 173-trip2-open-en
+ md5-ok 173-trip2-open-en
+ ON SCREEN: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ TXT: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ CLICKABLE: Sign in to back up@[540,2020]
+ NODES: Keep your memories safe@[540,1705] | Your photos & videos will be securel@[540,1812] | Sign in to back up@[540,2020] | Your photos & videos will back up in@[540,2187]
+ TAP 'Edit trip' at []
+ TAP 'Edit' at []
+ TAP 'تعديل' at []
+shot 173-trip2-edit-en
+saved xml 173-trip2-edit-en
+ !! DUP 173-trip2-edit-en identical to 173-trip2-open-en.png
+ ON SCREEN: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ TXT: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ FIELD COUNT: 0
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ TAP 'Save changes' at []
+ TAP 'Save trip' at []
+ TAP 'Save' at []
+ SAVE BUTTON TAPPED (trip2): 0
+shot 173-trip2-after-save
+saved xml 173-trip2-after-save
+ md5-ok 173-trip2-after-save
+ ON SCREEN: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ TXT: Keep your memories safe | Your photos & videos will be securely backed up to Google Photos | Sign in to back up | Your photos & videos will back up in Original quality. You can turn off or manage backup at any time in Settings. Google Photos uses face grouping. Learn more
+ CLICKABLE: Sign in to back up@[540,2020]
+--- lc5-save2 size: 1937167
+12-17 12:37:43.357  3238  6723 W ProvidersCache: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-17 12:37:44.221  6743  6783 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":167081,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-17 12:37:55.489  5478  6832 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:37:55.640  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:37:55.640  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:37:55.640  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 12:38:31.345  1695  2125 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:38:55.790  6743  7172 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-17 12:39:19.047  1695  2127 E cr_CronetUrlRequestContext: Exception in upload method
+12-17 12:39:19.348  1695  2127 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:40:24.615  5478  7427 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-17 12:40:24.798  5478  5642 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-17 12:40:24.798  5478  5642 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-17 12:40:24.798  5478  5642 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-17 12:41:11.688  1695  2125 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@ece468b)
+12-17 12:41:11.734  1695  2127 W A       : DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@ece468b)
+12-17 12:41:11.798  1695  1695 W A       : com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@ece468b)
+12-17 12:41:11.798  1695  1695 W A       : Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@ece468b)
+12-17 12:41:12.247  1695  2100 E ApplicationPropertiesBu: java.lang.NumberFormatException: For input string: "messages"
+12-17 12:41:12.265  1695  2100 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-17 12:41:12.265  1695  2100 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-17 12:41:12.265  1695  2100 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.launcherx].
+12-17 12:41:12.265  1695  2100 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-17 12:41:12.925  1695  2102 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:41:12.930  1695  2102 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:41:12.930  1695  2100 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:41:12.930  1695  2100 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-17 12:41:22.548   520  1653 V SplashScreenExceptionList: SplashScreen checking exception for package com.google.android.apps.photos (target sdk:33) -> false
+12-17 12:41:24.694   520   752 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-17 12:41:24.696   520   752 E WifiStaIfaceAidlImpl: setDtimMultiplier failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+--- end lc5-save2
+##### H. Arabic names of the two trips #####
+shot 173-home-ar
+saved xml 173-home-ar
+ md5-ok 173-home-ar
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 3 حجز النهارده لسه متحصّلش | ‹ | رحلة مركب لجزيرة تيران بكرة · 20 مقاعد فاضلة  ·  +1 كمان | النهاردة  ·  الخميس 17 ديسمبر | ⁦8:30⁩ ص | رحلة مركب لجزيرة تيران | 0 من 3 حضروا | ⁦165 دولار⁩ | الفلوس | لسه متحصّلش | ⁦946 دولار⁩ | حجوزات لسه ما اتحصّلتش | 13 | إدارة الأسعار | امسح التذكرة | تحصيل الكاش  ·  13 | أدوات الأدمن | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 3 حجز النهارده لسه متحصّلش | ‹ | رحلة مركب لجزيرة تيران بكرة · 20 مقاعد فاضلة  ·  +1 كمان | النهاردة  ·  الخميس 17 ديسمبر | ⁦8:30⁩ ص | رحلة مركب لجزيرة تيران | 0 من 3 حضروا | ⁦165 دولار⁩ | الفلوس | لسه متحصّلش | ⁦946 دولار⁩ | حجوزات لسه ما اتحصّلتش | 13 | إدارة الأسعار | امسح التذكرة | تحصيل الكاش  ·  13 | أدوات الأدمن | الرئيسية | الإدارة | الحجوزات | حسابي
+ TAP 'الإدارة' at [671 2267]
+shot 173-manage-ar
+saved xml 173-manage-ar
+ md5-ok 173-manage-ar
+ ON SCREEN: إدارة الرحلات | + | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦8:30⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | الغواصة | ⁦33 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦9:00⁩ ص | مغامرة قارب السرعة | ⁦44 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦11:00⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: إدارة الرحلات | + | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦8:30⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | الغواصة | ⁦33 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦9:00⁩ ص | مغامرة قارب السرعة | ⁦44 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦11:00⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ CLICKABLE: +@[100,263] | ⋯@[137,593] | ⋯@[137,1082] | ⋯@[137,1599] | ⋯@[137,2094]
+ NODES: إدارة الرحلات@[598,263] | +@[100,263] | رحلة مركب لجزيرة تيران@[516,435] | ⁦55 دولار⁩  ·  للفرد@[516,518] | الجمعة، 18 ديسمبر · ⁦8:30⁩ ص@[516,595] | 20 من 20 متاح@[516,663] | ظاهرة@[724,749] | ⋯@[137,593] | الغواصة@[516,924] | ⁦33 دولار⁩  ·  للفرد@[516,1007] | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص@[516,1084] | 20 من 20 متاح@[516,1152] | ظاهرة@[724,1238] | ⋯@[137,1082] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[516,1441] | ⁦61 دولار⁩  ·  للفرد@[516,1551] | السبت، 19 ديسمبر · ⁦9:00⁩ ص@[516,1628] | 20 من 20 متاح@[516,1696] | ظاهرة@[724,1782] | ⋯@[137,1599] | مغامرة قارب السرعة@[516,1957] | ⁦44 دولار⁩  ·  للفرد@[516,2040] | السبت، 19 ديسمبر · ⁦11:00⁩ ص@[516,2110] | ⋯@[137,2094] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+##### I. settings screen #####
+shot 173-profile-ar
+saved xml 173-profile-ar
+ md5-ok 173-profile-ar
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 29 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 13 | الدخل المتوقع | ⁦1122 دولار⁩ | الكاش المحصل | ⁦176 دولار⁩ | عدد الرحلات | 8 | كل الحسابات بحجوزاتها | المستخدمين | ‹ | الرئيسية | الإدارة | الحجوزات
+ TXT: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | EN | RU | IT | AR | الإحصائيات | كل الحجوزات | 29 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 13 | الدخل المتوقع | ⁦1122 دولار⁩ | الكاش المحصل | ⁦176 دولار⁩ | عدد الرحلات | 8 | كل الحسابات بحجوزاتها | المستخدمين | ‹ | الرئيسية | الإدارة | الحجوزات
+ CLICKABLE: EN@[894,909] | RU@[658,909] | IT@[422,909] | AR@[186,909]
+no crash
+--- 1.73 save trip done ---
+no crash
+--- 1.73 save trip done ---
+total 10980
+-rw-r--r-- 1 runner runner  190509 Dec 17 12:39 173-admin-home.png
+-rw-r--r-- 1 runner runner   23729 Dec 17 12:39 173-admin-home.xml
+-rw-r--r-- 1 runner runner  207649 Dec 17 12:42 173-home-ar.png
+-rw-r--r-- 1 runner runner   23994 Dec 17 12:42 173-home-ar.xml
+-rw-r--r-- 1 runner runner  400425 Dec 17 12:42 173-manage-ar.png
+-rw-r--r-- 1 runner runner   22801 Dec 17 12:42 173-manage-ar.xml
+-rw-r--r-- 1 runner runner  395019 Dec 17 12:39 173-manage-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 12:40 173-manage-en.xml
+-rw-r--r-- 1 runner runner  173702 Dec 17 12:43 173-profile-ar.png
+-rw-r--r-- 1 runner runner   23136 Dec 17 12:43 173-profile-ar.xml
+-rw-r--r-- 1 runner runner  334239 Dec 17 12:40 173-trip1-after-save.png
+-rw-r--r-- 1 runner runner   19015 Dec 17 12:40 173-trip1-after-save.xml
+-rw-r--r-- 1 runner runner  394622 Dec 17 12:40 173-trip1-edit-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 12:40 173-trip1-edit-en.xml
+-rw-r--r-- 1 runner runner  394622 Dec 17 12:40 173-trip1-open-en.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 12:40 173-trip1-open-en.xml
+-rw-r--r-- 1 runner runner  394622 Dec 17 12:40 173-trip1-price-typed.png
+-rw-r--r-- 1 runner runner   22477 Dec 17 12:40 173-trip1-price-typed.xml
+-rw-r--r-- 1 runner runner  117434 Dec 17 12:42 173-trip2-after-save.png
+-rw-r--r-- 1 runner runner    8547 Dec 17 12:42 173-trip2-after-save.xml
+-rw-r--r-- 1 runner runner  117399 Dec 17 12:41 173-trip2-edit-en.png
+-rw-r--r-- 1 runner runner    8547 Dec 17 12:41 173-trip2-edit-en.xml
+-rw-r--r-- 1 runner runner  117399 Dec 17 12:41 173-trip2-open-en.png
+-rw-r--r-- 1 runner runner    8547 Dec 17 12:41 173-trip2-open-en.xml
+-rw-r--r-- 1 runner runner 2356279 Dec 17 12:43 lc.txt
+-rw-r--r-- 1 runner runner  918535 Dec 17 12:40 lc1-manage.txt
+-rw-r--r-- 1 runner runner 1031909 Dec 17 12:40 lc2-trip1.txt
+-rw-r--r-- 1 runner runner 1475973 Dec 17 12:41 lc3-save1.txt
+-rw-r--r-- 1 runner runner 1937167 Dec 17 12:42 lc5-save2.txt
