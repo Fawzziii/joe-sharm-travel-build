@@ -1088,6 +1088,7 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(r.name + "  " + stars(r.rating) + (r.hidden ? "  [" + T("hidden_tag") + "]" : ""),
                     13, INK, true));
             if (r.ts > 0) c.addView(tv(Dates.ts(r.ts, LN[li]), 12, MUTED, false), lp(2));
+            if (r.editedAt > 0) c.addView(tv(T("edited_tag"), 11, MUTED, false), lp(2));
             if (!r.comment.isEmpty()) c.addView(tv(r.comment, 13, INK, false), lp(4));
             if (!r.photos.isEmpty()) {
                 LinearLayout ph = new LinearLayout(this);
@@ -1170,16 +1171,68 @@ abstract class ExtraScreens extends TouristScreens {
     }
 
 
-    /** The review the tourist already wrote, read back: words, stars and photos, nothing editable. */
+    /** Seven days from the first write: after that the review is history. */
+    static boolean reviewEditable(Store.Review r) {
+        return r != null && r.ts > 0 && System.currentTimeMillis() - r.ts <= 7L * 24 * 3600 * 1000;
+    }
+
+    /**
+     * The review the tourist already wrote: read back, and still theirs to change for seven days.
+     * ts never moves, so the window closes on the first write and not on the last edit.
+     */
     void showMyReview(final Store.Review r) {
+        if (reviewEditable(r) && r.id != null && !r.id.isEmpty()) { editReviewDialog(r); return; }
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(10), dp(20), 0);
         f.addView(tv(stars(r.rating), 24, GOLDTX, false));
+        if (r.editedAt > 0) f.addView(tv(T("edited_tag"), 11, MUTED, false), lp(2));
         if (r.comment != null && !r.comment.isEmpty()) f.addView(tv(r.comment, 14, INK, false), lp(8));
         if (r.reply != null && !r.reply.isEmpty()) f.addView(replyBox(r), lp(10));
         new AlertDialog.Builder(this).setTitle(T("see_review")).setView(f)
                 .setPositiveButton(T("close"), null).show();
+    }
+
+    /** The same stars and words, opened on what was already written. One save, no second entry. */
+    void editReviewDialog(final Store.Review r) {
+        draftOpen = true;
+        final int[] rating = {Math.max(1, Math.min(5, r.rating))};
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), 0);
+        final TextView st = tv(stars(rating[0]), 24, GOLDTX, false);
+        f.addView(st);
+        st.setOnTouchListener(new View.OnTouchListener() {
+            public boolean onTouch(View v, android.view.MotionEvent e) {
+                int n = (int) Math.ceil(5.0 * Math.max(1, Math.min(v.getWidth(), e.getX())) / Math.max(1, v.getWidth()));
+                rating[0] = Math.max(1, Math.min(5, n));
+                st.setText(stars(rating[0]));
+                return true;
+            }
+        });
+        if (r.editedAt > 0) f.addView(tv(T("edited_tag"), 11, MUTED, false), lp(2));
+        final EditText cm = field(T("review_hint"), false);
+        cm.setSingleLine(false);
+        cm.setMinLines(3);
+        cm.setText(r.comment == null ? "" : r.comment);
+        f.addView(cm, lp(8));
+        ScrollView sc = new ScrollView(this);
+        sc.addView(f);
+        final AlertDialog dlg = new AlertDialog.Builder(this).setTitle(T("rate_trip")).setView(sc)
+                .setPositiveButton(T("cfg_save"), null).setNegativeButton(T("cancel"), null).create();
+        dlg.setOnDismissListener(di -> { draftOpen = false; });
+        dlg.setOnShowListener(di -> dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            if (busy) return;
+            busy = true;
+            dlg.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+            String text = cm.getText().toString().trim();
+            if (text.length() > 1000) { busy = false; dlg.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true); toast(T("bad_data")); return; }
+            store.cloud.editReview(r.id, rating[0], text, new CloudStore.Done<Void>() {
+                public void ok(Void n) { busy = false; draftOpen = false; dlg.dismiss(); toast(T("review_ok")); render(); }
+                public void fail(Exception e) { busy = false; dlg.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true); showError(e); }
+            });
+        }));
+        dlg.show();
     }
 
     void ticketsList(LinearLayout b) {
@@ -1197,7 +1250,6 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(k.cancelled() ? T("cancelled_tag") : T("st_booked"), 12,
                     !k.cancelled() ? GREEN_TXT : RED, true), lp(4));
             // A boarded booking says so, so the review it earns reads as earned.
-            if (k.usedAt > 0 && !k.cancelled()) c.addView(tv(T("verified_visit"), 11, TEAL, true), lp(2));
             c.addView(moneyBlock(k), lp(8));
             if (!k.payments.isEmpty()) {
                 StringBuilder ph = new StringBuilder();
@@ -1211,7 +1263,7 @@ abstract class ExtraScreens extends TouristScreens {
             // One primary button, and it changes with the trip: the ticket before, the review after,
             // and the review once written. There is no fourth button and no review entry anywhere else.
             final Store.Review mine = store.cloud == null ? null : store.cloud.reviewFor(k.id);
-            if (!k.cancelled() && tripEnded(k)) {
+            if (reviewOpen(k)) {
                 Button rv = mine == null ? btn(T("rate_trip"), NAVY) : btnOutline(T("see_review"), TEAL);
                 rv.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {

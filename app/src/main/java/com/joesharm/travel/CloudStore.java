@@ -67,6 +67,7 @@ final class CloudStore {
         prefs = context.getSharedPreferences("jst", Context.MODE_PRIVATE);
         appCtx = context.getApplicationContext();
         cachedRole = prefs.getString("role", "");
+        loadCachedConfig();
     }
     void observe(Observer o) { observer = o; }
     void onBookingEvents(BookingEventSink s) { eventSink = s; }
@@ -509,6 +510,100 @@ final class CloudStore {
                 .addOnFailureListener(done::fail);
     }
 
+    // ---------- settings/config ----------
+    private int cfgCancelHours = 24, cfgAdminDeviceCap = 10, cfgMinVersion = 0, cfgLatestVersion = 0;
+    private String cfgLatestName = "", cfgUpdateNote = "";
+    private boolean cfgNotificationsOn = true, cfgLoaded = false;
+    /** meta.<field> = {by, at}: who touched each setting last and when. */
+    private Map<String,Map<String,Object>> cfgMeta = new HashMap<String,Map<String,Object>>();
+
+    Map<String,Map<String,Object>> configMeta() {
+        return cfgMeta == null ? new HashMap<String,Map<String,Object>>() : cfgMeta;
+    }
+
+    /** True once the document has been read at least once, from the server or from the last cache. */
+    boolean configLoaded() { return cfgLoaded; }
+    int cancelHours() { return cfgCancelHours; }
+    int adminDeviceCap() { return cfgAdminDeviceCap; }
+    int minVersionCode() { return cfgMinVersion; }
+    int latestVersionCode() { return cfgLatestVersion; }
+    String latestVersionName() { return cfgLatestName; }
+    String updateNote() { return cfgUpdateNote; }
+    boolean notificationsOn() { return cfgNotificationsOn; }
+
+    /**
+     * Every field is optional and every wrong value falls back to the default: a missing document,
+     * a half-written one, or one edited straight in the console can never leave the app without a
+     * usable value. The last good read is cached so a cold start with no network still knows it.
+     */
+    private void applyConfig(Map<String,Object> d) {
+        int ch = 24, cap = 10, minV = 0, latestV = 0;
+        String name = "", note = "";
+        boolean on = true;
+        if (d != null) {
+            Object v;
+            v = d.get("cancelHours"); if (v instanceof Number) { int x = ((Number) v).intValue(); if (x >= 0 && x <= 72) ch = x; }
+            v = d.get("adminDeviceCap"); if (v instanceof Number) { int x = ((Number) v).intValue(); if (x >= 1 && x <= 10) cap = x; }
+            v = d.get("notificationsOn"); if (v instanceof Boolean) on = ((Boolean) v).booleanValue();
+            v = d.get("latestVersionName"); if (v instanceof String) name = ((String) v).trim();
+            v = d.get("latestVersionCode"); if (v instanceof Number) latestV = ((Number) v).intValue();
+            v = d.get("minVersionCode"); if (v instanceof Number) minV = ((Number) v).intValue();
+            v = d.get("updateNote"); if (v instanceof String) note = ((String) v);
+        }
+        Map<String,Map<String,Object>> mm = new HashMap<String,Map<String,Object>>();
+        if (d != null) {
+            Object mv = d.get("meta");
+            if (mv instanceof Map) {
+                for (Object k : ((Map) mv).keySet()) {
+                    Object vv = ((Map) mv).get(k);
+                    if (vv instanceof Map) mm.put(String.valueOf(k), (Map<String,Object>) vv);
+                }
+            }
+        }
+        cfgMeta = mm;
+        cfgCancelHours = ch; cfgAdminDeviceCap = cap; cfgNotificationsOn = on;
+        cfgLatestName = name; cfgLatestVersion = latestV; cfgMinVersion = minV; cfgUpdateNote = note;
+        cfgLoaded = true;
+        prefs.edit().putInt("cfg_cancel_h", ch).putInt("cfg_cap", cap)
+                .putBoolean("cfg_on", on).putString("cfg_name", name)
+                .putInt("cfg_latest", latestV).putInt("cfg_min", minV)
+                .putString("cfg_note", note).putBoolean("cfg_loaded", true).apply();
+    }
+
+    /** The last good read, so the first frame after a cold start already knows the settings. */
+    private void loadCachedConfig() {
+        if (!prefs.getBoolean("cfg_loaded", false)) return;
+        Map<String,Object> d = new HashMap<String,Object>();
+        d.put("cancelHours", prefs.getInt("cfg_cancel_h", 24));
+        d.put("adminDeviceCap", prefs.getInt("cfg_cap", 10));
+        d.put("notificationsOn", prefs.getBoolean("cfg_on", true));
+        d.put("latestVersionName", prefs.getString("cfg_name", ""));
+        d.put("latestVersionCode", prefs.getInt("cfg_latest", 0));
+        d.put("minVersionCode", prefs.getInt("cfg_min", 0));
+        d.put("updateNote", prefs.getString("cfg_note", ""));
+        applyConfig(d);
+    }
+
+    /**
+     * Writes the fields the admin changed, and stamps who changed which one and when. The stamp is
+     * written as meta.<field> so it merges instead of replacing the other fields' stamps.
+     */
+    void saveConfig(Map<String,Object> fields, String by, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> patch = new HashMap<String,Object>();
+        long now = System.currentTimeMillis();
+        String who = by == null ? "" : (by.length() > 60 ? by.substring(0, 60) : by);
+        for (Map.Entry<String,Object> e : fields.entrySet()) {
+            patch.put(e.getKey(), e.getValue());
+            Map<String,Object> stamp = new HashMap<String,Object>();
+            stamp.put("by", who); stamp.put("at", now);
+            patch.put("meta." + e.getKey(), stamp);
+        }
+        db.collection("settings").document("config").set(patch, SetOptions.merge())
+                .addOnSuccessListener(v -> { logActivity("settings_saved", "config", 0); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
     void logout() {
         // A signed-out phone must stop receiving pushes. The token documents are keyed by uid and
         // this device, and the rules let the owner delete their own, so both go before the sign-out.
@@ -678,6 +773,12 @@ final class CloudStore {
         listeners.add(db.collection("settings").document("contacts").addSnapshotListener((d,e)->{
             if(e!=null||d==null)return;
             contactMap=Store.contactsFrom(d.exists()?d.getData():null);
+            changed(); }));
+        // The one document the admin edits: the cancellation window, the device cap, whether
+        // notifications are on, and which build is current. A failed read keeps the last values.
+        listeners.add(db.collection("settings").document("config").addSnapshotListener((d,e)->{
+            if(e!=null){ android.util.Log.e("JSCfg", "config read failed: " + e); return; }
+            applyConfig(d!=null&&d.exists()?d.getData():null);
             changed(); }));
         listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){reviewsFailed=true;changed();error(e);return;} if(s==null)return;
@@ -1395,6 +1496,21 @@ final class CloudStore {
         r.tripId=tripId;r.uid=writeUid();r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
+    /**
+     * A tourist may change the words and the stars for seven days after the first write. ts is the
+     * first write and never moves; editedAt says when it last changed. Only the owner's fields move.
+     */
+    void editReview(String bookingId, int rating, String text, Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        if(bookingId==null||bookingId.isEmpty()){done.fail(new IllegalStateException("No booking."));return;}
+        Map<String,Object> w=new HashMap<String,Object>();
+        w.put("rating", Math.max(1, Math.min(5, rating)));
+        w.put("comment", text == null ? "" : (text.length() > 1000 ? text.substring(0, 1000) : text));
+        w.put("editedAt", System.currentTimeMillis());
+        db.collection("reviews").document(bookingId).set(w, SetOptions.merge())
+                .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+    }
+
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
         addReview("", tripId, rating, text, photos, done);
     }

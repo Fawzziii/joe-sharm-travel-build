@@ -33,6 +33,7 @@ public class PushService extends FirebaseMessagingService {
         TITLE_KEYS.put("pickup", "notif_pickup_t");
         TITLE_KEYS.put("trip_time", "notif_trip_time_t");
         TITLE_KEYS.put("digest", "notif_digest_t");
+        TITLE_KEYS.put("review_nudge", "notif_nudge_t");
     }
 
 
@@ -54,10 +55,14 @@ public class PushService extends FirebaseMessagingService {
             boolean adminType = "review".equals(type) || "cancel".equals(type) || "booking".equals(type)
                     || "full".equals(type) || "digest".equals(type);
             boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type)
-                    || "chat_reply".equals(type) || "pickup".equals(type) || "trip_time".equals(type);
+                    || "chat_reply".equals(type) || "pickup".equals(type) || "trip_time".equals(type)
+                    || "review_nudge".equals(type);
             if (adminType && "tourist".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
             if (touristType && "admin".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
             if (!adminType && !touristType) { lg("SKIP: unknown type " + type); return; }
+            // One switch in the app settings stops every push: a closed switch that still rings is
+            // worse than no switch at all.
+            if (!sp.getBoolean("cfg_on", true)) { lg("SKIP: notifications are off in the app settings"); return; }
             Strings.init();
             int li = Math.max(0, java.util.Arrays.asList(MainActivity.LN).indexOf(sp.getString("lang", "en")));
             String name = d.get("name") == null ? "" : d.get("name");
@@ -120,6 +125,10 @@ public class PushService extends FirebaseMessagingService {
                 title = tr("notif_pickup_t", li);
                 body = (trip.isEmpty() ? "" : trip + " \u00B7 ") + (d.get("pickup") == null ? "" : d.get("pickup"));
                 channel = Notif.CH_BOOKING; kind = 5;
+            } else if ("review_nudge".equals(type)) {
+                title = tr("notif_nudge_t", li);
+                body = (trip.isEmpty() ? "" : trip + " \u00b7 ") + (d.get("date") == null ? "" : d.get("date"));
+                channel = Notif.CH_NUDGE; kind = 8;
             } else if ("trip_time".equals(type)) {
                 title = tr("notif_trip_time_t", li);
                 body = (trip.isEmpty() ? "" : trip + " \u00B7 ") + (d.get("date") == null ? "" : d.get("date"));
@@ -144,7 +153,8 @@ public class PushService extends FirebaseMessagingService {
             if (nid == Notif.SUMMARY_ID) nid = 1001;
             lg("calling Notif.post channel=" + channel + " nid=" + nid);
             android.os.Bundle ex = new android.os.Bundle();
-            ex.putString("jst_bk", id);
+            // A nudge carries rvn:<bookingId> as its id; the card it opens is the booking itself.
+            ex.putString("jst_bk", id.startsWith("rvn:") ? id.substring(4) : id);
             if (d.get("date") != null) ex.putString("jst_date", d.get("date"));
             Notif.post(c, title, body, nid, channel, ex);
             // Every push also becomes a row in the bell's log, so a closed app is covered too. The

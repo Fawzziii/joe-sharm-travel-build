@@ -26,6 +26,8 @@ final class Notif {
     static final String CH_BOOKING = "jst_booking_v2";
     static final String CH_REVIEW = "jst_review_v2";
     static final String CH_CANCEL = "jst_cancel_v2";
+    /** A reminder to rate a trip: quiet on purpose, it is never urgent. */
+    static final String CH_NUDGE = "jst_nudge_v1";
     /** One message the owner sends to every phone. */
     static final String CH_NEWS = "jst_news_v1";
     /** Silent low channel for the group summary, so the summary never plays a second sound. */
@@ -46,6 +48,7 @@ final class Notif {
         channel(c, nm, CH_REVIEW, "Joe Sharm: reviews", R.raw.snd_new_review);
         channel(c, nm, CH_CANCEL, "Joe Sharm: cancellations", R.raw.snd_cancel_booking);
         channel(c, nm, CH_NEWS, "Joe Sharm: news", R.raw.snd_new_booking);
+        channel(c, nm, CH_NUDGE, "Joe Sharm: rate your trip", R.raw.snd_new_review);
         if (nm.getNotificationChannel(CH_MISC) == null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CH_MISC, "Joe Sharm Travel", NotificationManager.IMPORTANCE_LOW));
@@ -75,6 +78,7 @@ final class Notif {
     static int soundFor(String channelId) {
         if (CH_REVIEW.equals(channelId)) return R.raw.snd_new_review;
         if (CH_CANCEL.equals(channelId)) return R.raw.snd_cancel_booking;
+        if (CH_NUDGE.equals(channelId)) return R.raw.snd_new_review;
         return R.raw.snd_new_booking;
     }
 

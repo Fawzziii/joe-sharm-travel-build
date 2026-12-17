@@ -278,6 +278,8 @@ public class Store {
         public long cancelledAt = 0;
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
         public String endsAt = "";
+        /** When the boat leaves. Written by the web form; older bookings only carry endsAt or date. */
+        public String startAt = "";
         /** The trip document this booking belongs to, written at booking time. */
         public String tripDocId = "";
         /** The departure key exactly as the trip stores it, written at booking time. */
@@ -361,6 +363,7 @@ public class Store {
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
             b.noShowAt = o.optLong("noShowAt", 0); b.noShowBy = o.optString("noShowBy", "");
+            b.startAt = o.optString("startAt", "");
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
             b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
@@ -416,6 +419,8 @@ public class Store {
         public int rating = 5;
         public boolean hidden = false;
         public long ts = 0;
+        /** When the tourist last changed the words or the stars. ts stays the first write. */
+        public long editedAt = 0;
         /** The owner's public answer to this review, empty until they write one. */
         public String reply = "";
         public long replyTs = 0;
@@ -427,6 +432,7 @@ public class Store {
                 o.put("id", id); o.put("tripId", tripId); o.put("uid", uid); o.put("name", name);
                 o.put("comment", comment); o.put("rating", rating); o.put("hidden", hidden); o.put("ts", ts);
                 o.put("reply", reply); o.put("replyTs", replyTs);
+                if (editedAt > 0) o.put("editedAt", editedAt);
                 // Only when it is known: the create rule ties the document id to this field.
                 if (bookingId != null && !bookingId.isEmpty()) o.put("bookingId", bookingId);
                 JSONArray a = new JSONArray(); for (String p : photos) a.put(p); o.put("photos", a);

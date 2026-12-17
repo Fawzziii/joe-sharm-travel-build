@@ -1025,6 +1025,20 @@ abstract class UiHelpers extends UiWidgets {
 
 
 
+    /**
+     * The review opens from the departure time, not the end: by the end the phone is in a bag.
+     * A booking with no startAt falls back to endsAt, then to date, and never opens without a time.
+     * A no-show never opens: someone who never came cannot rate a trip they never saw.
+     */
+    boolean reviewOpen(Store.Booking k) {
+        if (k == null || k.cancelled() || k.noShowAt > 0) return false;
+        String at = k.startAt != null && !k.startAt.isEmpty() ? k.startAt
+                : (k.endsAt != null && !k.endsAt.isEmpty() ? k.endsAt : k.date);
+        if (at == null || at.length() < 10) return false;
+        String now = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(new java.util.Date());
+        return at.compareTo(now) <= 0;
+    }
+
     boolean reviewed(String tripId) {
         Store.User u = store.session();
         if (u == null || u.uid.isEmpty()) return true;

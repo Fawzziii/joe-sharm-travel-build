@@ -907,6 +907,68 @@ class AdminExtra {
 
     // ---------- the screens the desk asked for that were missing (ADM-01 / 07 / 09 / 10) ----------
 
+    /** Admins only: a closed notification switch is invisible until someone says it out loud. */
+    static void notifsOffBanner(final MainActivity m, LinearLayout b) {
+        CloudStore cs = m.store.cloud;
+        if (cs == null || !cs.configLoaded() || cs.notificationsOn()) return;
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.HORIZONTAL);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(m.dp(16), m.dp(12), m.dp(16), m.dp(12));
+        c.setBackground(m.round(0xFFFBEAEA, 14));
+        c.addView(m.tv(m.T("notifs_off_banner"), 13, 0xFFC0392B, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView open = m.tv(m.T("open_it"), 13, MainActivity.NAVY, true);
+        open.setPadding(m.dp(10), m.dp(4), m.dp(10), m.dp(4));
+        open.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.go("appcfg"); } });
+        c.addView(open);
+        b.addView(c, m.lp(6));
+    }
+
+    /** The way into the app settings from حسابي: the summary says the state without opening it. */
+    static void appSettingsRow(final MainActivity m, LinearLayout b) {
+        CloudStore cs = m.store.cloud;
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(12));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        LinearLayout r = new LinearLayout(m);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.addView(m.tv(m.T("app_settings"), 15, MainActivity.INK, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        // A red dot only when something on that page needs a decision, never as decoration.
+        boolean risky = cs.configLoaded() && ((cs.minVersionCode() > 0 && BuildConfig.VERSION_CODE < cs.minVersionCode())
+                || !cs.notificationsOn());
+        if (risky) {
+            View dot = new View(m);
+            dot.setBackground(m.round(0xFFC0392B, 4));
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(m.dp(8), m.dp(8));
+            dlp.rightMargin = m.dp(8);
+            r.addView(dot, dlp);
+        }
+        r.addView(m.tv("\u203a", 18, MainActivity.MUTED, false));
+        c.addView(r);
+        String sum;
+        if (!cs.configLoaded()) sum = "";
+        // Two values straight off the document: no arithmetic, so a wrong build number shows up as
+        // the wrong build number instead of being dressed up as a version nobody typed.
+        else if (cs.minVersionCode() > 0) sum = String.format(Locale.US, m.T("cfg_summary"), cs.latestVersionName(), String.valueOf(cs.minVersionCode()));
+        else sum = m.T("cfg_summary_none");
+        if (sum.length() > 0) c.addView(m.tv(sum, 12, MainActivity.MUTED, false), m.lp(4));
+        r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.go("appcfg"); } });
+        b.addView(c, m.lp(8));
+    }
+
+    /** The old settings screen is the notifications screen: that is what it actually holds. */
+    static void notifSettingsRow(final MainActivity m, LinearLayout b) {
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(6));
+        c.setBackground(m.round(0xFFFFFFFF, 20));
+        c.setElevation(m.dp(2));
+        line(m, c, m.T("notifs_screen"), "\u203a", new Runnable() { public void run() { m.screen = "settings"; m.render(); } });
+        b.addView(c, m.lp(8));
+    }
+
     /** One card with the way in to each of them. */
     static void toolsCard(final MainActivity m, LinearLayout b) {
         LinearLayout c = new LinearLayout(m);
@@ -919,7 +981,6 @@ class AdminExtra {
         line(m, c, m.T("manifest"), "\u203a", new Runnable() { public void run() { m.screen = "manifest"; m.render(); } });
         line(m, c, m.T("scan_log"), "\u203a", new Runnable() { public void run() { m.screen = "scanlog"; m.render(); } });
         line(m, c, m.T("roles"), "\u203a", new Runnable() { public void run() { m.screen = "roles"; m.render(); } });
-        line(m, c, m.T("settings"), "\u203a", new Runnable() { public void run() { m.screen = "settings"; m.render(); } });
         line(m, c, m.T("export_csv"), "\u203a", new Runnable() { public void run() {
             Intent i = new Intent(Intent.ACTION_SEND);
             i.setType("text/plain");
@@ -1600,8 +1661,388 @@ class AdminExtra {
 
 
     /** ADM-10: the numbers the tourists call, and what this build is. */
+
+    // ------------------------------------------------------------------ app settings (1.76)
+    // One scrollable page, four sections, one save button. Every value here is written to
+    // settings/config, and the page refuses to draw from a guess: it waits for that document.
+
+    /** A 13sp/600 label, the field under it, and the last change line under that. */
+    private static void cfgField(final MainActivity m, LinearLayout c, String label,
+                                 EditText e, String metaLine) {
+        c.addView(m.tv(label, 13, UiBase.NAVY, true), m.lp(14));
+        c.addView(e, m.lp(6));
+        TextView last = m.tv(metaLine, 11, UiBase.MUTED, false);
+        if (metaLine != null && metaLine.length() > 0) c.addView(last, m.lp(4));
+    }
+
+    private static String metaText(MainActivity m, CloudStore cs, String field) {
+        Map<String,Object> mv = cs.configMeta().get(field);
+        if (mv == null) return "";
+        String by = mv.get("by") == null ? "" : String.valueOf(mv.get("by"));
+        String at = "";
+        Object ts = mv.get("at");
+        if (ts instanceof java.util.Date) {
+            at = new SimpleDateFormat("d MMM yyyy, h:mm a", Locale.US).format((java.util.Date) ts);
+        }
+        if (by.isEmpty() && at.isEmpty()) return "";
+        return String.format(Locale.US, m.T("cfg_last_change"), at, by);
+    }
+
+    static void appConfigScreen(final MainActivity m, LinearLayout b) {
+        final CloudStore cs = m.store.cloud;
+        final Runnable[] dirtyRun = new Runnable[1];
+        if (!cs.configLoaded()) {
+            b.addView(m.tv(m.T("loading"), 14, UiBase.MUTED, false), m.lp(24));
+            return;
+        }
+        // ---- 1. activity data, which used to live on its own card in حسابي
+        b.addView(m.sectionHead(m.T("activity_lbl")), m.lp(4));
+        activityCard(m, b);
+
+        // ---- 2. contact numbers: the editor that already validates every number keeps its own save
+        b.addView(m.sectionHead(m.T("cfg_contacts")), m.lp(18));
+        // The numbers are fields in this one form, not an editor with its own save: two primary
+        // buttons on one page is how an admin saves one thing and loses the other.
+        final LinearLayout cc = m.cardPlain(20, 20);
+        final Map<String, EditText> cfs = new java.util.LinkedHashMap<String, EditText>();
+        Map<String, String> cur = m.store.contacts();
+        cc.addView(m.tv(m.T("biz_name"), 13, UiBase.NAVY, true));
+        final EditText bizF = m.field(Store.DEFAULT_BUSINESS, false);
+        bizF.setText(cur.get("business"));
+        cc.addView(bizF, m.lp(6));
+        for (String r : Store.CONTACT_ROLES) {
+            cc.addView(m.tv(m.T("contact_" + r), 13, UiBase.NAVY, true), m.lp(14));
+            final EditText e = m.field("+20 100 000 0000", false);
+            e.setText(cur.get(r));
+            e.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+            e.setTextDirection(View.TEXT_DIRECTION_LTR);
+            cfs.put(r, e);
+            cc.addView(e, m.lp(6));
+            // The E.164 check moves with the field: a number the app cannot store says so here.
+            final TextView err = m.tv(m.T("bad_phone_short"), 13, UiBase.RED, false);
+            err.setVisibility(View.GONE);
+            cc.addView(err, m.lp(4));
+            e.addTextChangedListener(new android.text.TextWatcher() {
+                boolean rewriting = false;
+                public void beforeTextChanged(CharSequence x, int y, int z, int w) { }
+                public void onTextChanged(CharSequence x, int y, int z, int w) { }
+                public void afterTextChanged(android.text.Editable x) {
+                    if (rewriting) return;
+                    String raw = x.toString();
+                    String clean = Store.cleanPhone(raw);
+                    err.setVisibility(!raw.trim().isEmpty() && clean.isEmpty() ? View.VISIBLE : View.GONE);
+                    String pretty = clean.isEmpty() ? raw : m.fmtPhone(clean);
+                    if (!pretty.equals(raw)) {
+                        rewriting = true;
+                        e.setText(pretty);
+                        e.setSelection(pretty.length());
+                        rewriting = false;
+                    }
+                }
+            });
+        }
+        b.addView(cc, m.lp(8));
+
+        // ---- 3. booking
+        b.addView(m.sectionHead(m.T("cfg_booking")), m.lp(18));
+        final LinearLayout book = m.cardPlain(20, 20);
+        final EditText chF = m.field("24", false);
+        chF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        chF.setText(String.valueOf(cs.cancelHours()));
+        cfgField(m, book, m.T("cfg_cancel_hours"), chF, metaText(m, cs, "cancelHours"));
+        final EditText capF = m.field("10", false);
+        capF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        capF.setText(String.valueOf(cs.adminDeviceCap()));
+        cfgField(m, book, m.T("cfg_device_cap"), capF, metaText(m, cs, "adminDeviceCap"));
+        b.addView(book, m.lp(8));
+
+        // ---- 4. notifications
+        b.addView(m.sectionHead(m.T("cfg_notifs")), m.lp(18));
+        final LinearLayout nc = m.cardPlain(20, 20);
+        final boolean[] onVal = new boolean[]{cs.notificationsOn()};
+        final Button onBtn = m.btn(cs.notificationsOn() ? m.T("cfg_notifs_on") : m.T("off"), cs.notificationsOn() ? UiBase.CORAL : UiBase.MUTED);
+        onBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                onVal[0] = !onVal[0];
+                onBtn.setText(onVal[0] ? m.T("cfg_notifs_on") : m.T("off"));
+                onBtn.setBackgroundColor(onVal[0] ? UiBase.CORAL : UiBase.MUTED);
+                if (dirtyRun[0] != null) dirtyRun[0].run();
+            }
+        });
+        nc.addView(onBtn, m.lp(0));
+        String nm = metaText(m, cs, "notificationsOn");
+        if (nm.length() > 0) nc.addView(m.tv(nm, 11, UiBase.MUTED, false), m.lp(4));
+        b.addView(nc, m.lp(8));
+
+        // ---- 5. update, last and tinted so it never reads like an everyday field
+        b.addView(m.sectionHead(m.T("cfg_update")), m.lp(24));
+        final LinearLayout up = m.cardPlain(20, 20);
+        up.setBackgroundColor(0xFFFBEAEA);
+        LinearLayout verRow = new LinearLayout(m);
+        verRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout left = new LinearLayout(m);
+        left.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams lw = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        left.setLayoutParams(lw);
+        final EditText nameF = m.field("1.75", false);
+        nameF.setText(cs.latestVersionName());
+        left.addView(m.tv(m.T("cfg_version"), 13, UiBase.NAVY, true), m.lp(0));
+        left.addView(nameF, m.lp(6));
+        LinearLayout right = new LinearLayout(m);
+        right.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams rw = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        rw.leftMargin = m.dp(10);
+        right.setLayoutParams(rw);
+        final EditText codeF = m.field("77", false);
+        codeF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        codeF.setText(String.valueOf(cs.latestVersionCode()));
+        right.addView(m.tv(m.T("cfg_build"), 13, UiBase.NAVY, true), m.lp(0));
+        right.addView(codeF, m.lp(6));
+        verRow.addView(left); verRow.addView(right);
+        up.addView(verRow, m.lp(0));
+        up.addView(m.tv(String.format(Locale.US, m.T("cfg_version_hint"), cs.latestVersionName(), String.valueOf(cs.latestVersionCode())), 11, UiBase.MUTED, false), m.lp(6));
+        final TextView amber = m.tv(m.T("cfg_old_build"), 11, 0xFFB26A00, false);
+        amber.setVisibility(cs.latestVersionCode() > 0 && cs.latestVersionCode() <= BuildConfig.VERSION_CODE ? View.VISIBLE : View.GONE);
+        up.addView(amber, m.lp(4));
+        // إجباري من: the gate reads it, so the page has to be able to write it.
+        final EditText minF = m.field("0", false);
+        minF.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        minF.setText(String.valueOf(cs.minVersionCode()));
+        cfgField(m, up, m.T("cfg_min_version"), minF, metaText(m, cs, "minVersionCode"));
+        final EditText noteF = m.field("", true);
+        noteF.setText(cs.updateNote());
+        cfgField(m, up, m.T("cfg_note"), noteF, metaText(m, cs, "updateNote"));
+        b.addView(up, m.lp(8));
+
+        // ---- the one save button
+        final Button save = m.btn(m.T("cfg_save"), UiBase.CORAL);
+        save.setEnabled(false);
+        save.setAlpha(0.5f);
+        save.setMinHeight(m.dp(54));
+        b.addView(save, m.lp(24));
+        final LinearLayout undoRow = new LinearLayout(m);
+        undoRow.setOrientation(LinearLayout.HORIZONTAL);
+        undoRow.setVisibility(View.GONE);
+        b.addView(undoRow, m.lp(8));
+        final android.text.TextWatcher tw = new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int x, int y, int z) { }
+            public void onTextChanged(CharSequence a, int x, int y, int z) { }
+            public void afterTextChanged(android.text.Editable a) { if (dirtyRun[0] != null) dirtyRun[0].run(); }
+        };
+        nameF.addTextChangedListener(tw); codeF.addTextChangedListener(tw);
+        bizF.addTextChangedListener(tw);
+        for (EditText ce : cfs.values()) ce.addTextChangedListener(tw);
+        chF.addTextChangedListener(tw); capF.addTextChangedListener(tw); noteF.addTextChangedListener(tw);
+        dirtyRun[0] = new Runnable() {
+            public void run() {
+                boolean d = !nameF.getText().toString().trim().equals(cs.latestVersionName())
+                        || !codeF.getText().toString().trim().equals(String.valueOf(cs.latestVersionCode()))
+                        || !chF.getText().toString().trim().equals(String.valueOf(cs.cancelHours()))
+                        || !capF.getText().toString().trim().equals(String.valueOf(cs.adminDeviceCap()))
+                        || !minF.getText().toString().trim().equals(String.valueOf(cs.minVersionCode()))
+                        || !noteF.getText().toString().trim().equals(cs.updateNote() == null ? "" : cs.updateNote().trim())
+                        || onVal[0] != cs.notificationsOn();
+                // a changed phone number is a change too, or the button lies about it
+                boolean cdiff = !bizF.getText().toString().trim().equals(m.store.contacts().get("business"));
+                for (String r : Store.CONTACT_ROLES) {
+                    if (!Store.cleanPhone(cfs.get(r).getText().toString()).equals(m.store.contacts().get(r))) cdiff = true;
+                }
+                d = d || cdiff;
+                save.setEnabled(d);
+                save.setAlpha(d ? 1f : 0.5f);
+            }
+        };
+        // typing a version must warn while typing, not after saving
+        codeF.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a, int x, int y, int z) { }
+            public void onTextChanged(CharSequence a, int x, int y, int z) { }
+            public void afterTextChanged(android.text.Editable a) {
+                int v = num(a.toString(), 0);
+                amber.setVisibility(v > 0 && v <= BuildConfig.VERSION_CODE ? View.VISIBLE : View.GONE);
+            }
+        });
+
+        final boolean[] saving = new boolean[]{false};
+        final Runnable[] commit = new Runnable[1];
+        commit[0] = new Runnable() {
+            public void run() {
+                if (saving[0]) return;
+                final Map<String,Object> fields = new java.util.LinkedHashMap<String,Object>();
+                String nm = nameF.getText().toString().trim();
+                int cd = num(codeF.getText().toString(), cs.latestVersionCode());
+                int chv = num(chF.getText().toString(), cs.cancelHours());
+                int capv = num(capF.getText().toString(), cs.adminDeviceCap());
+                String note = noteF.getText().toString().trim();
+                int minv = num(minF.getText().toString(), cs.minVersionCode());
+                if (!nm.equals(cs.latestVersionName())) fields.put("latestVersionName", nm);
+                if (cd != cs.latestVersionCode()) fields.put("latestVersionCode", Integer.valueOf(cd));
+                if (chv != cs.cancelHours()) fields.put("cancelHours", Integer.valueOf(chv));
+                if (capv != cs.adminDeviceCap()) fields.put("adminDeviceCap", Integer.valueOf(capv));
+                if (onVal[0] != cs.notificationsOn()) fields.put("notificationsOn", Boolean.valueOf(onVal[0]));
+                if (minv != cs.minVersionCode()) fields.put("minVersionCode", Integer.valueOf(minv));
+                if (!note.equals(cs.updateNote() == null ? "" : cs.updateNote().trim())) fields.put("updateNote", note);
+                // the old values, so تراجع can put them back without asking again
+                final Map<String,Object> prev = new java.util.LinkedHashMap<String,Object>();
+                prev.put("latestVersionName", cs.latestVersionName());
+                prev.put("latestVersionCode", Integer.valueOf(cs.latestVersionCode()));
+                prev.put("cancelHours", Integer.valueOf(cs.cancelHours()));
+                prev.put("adminDeviceCap", Integer.valueOf(cs.adminDeviceCap()));
+                prev.put("notificationsOn", Boolean.valueOf(cs.notificationsOn()));
+                prev.put("minVersionCode", Integer.valueOf(cs.minVersionCode()));
+                prev.put("updateNote", cs.updateNote() == null ? "" : cs.updateNote());
+                final Map<String, String> cm = new java.util.LinkedHashMap<String, String>();
+                for (String r : Store.CONTACT_ROLES) {
+                    String n = Store.cleanPhone(cfs.get(r).getText().toString());
+                    if (n.isEmpty()) { m.toast(m.T("contacts_bad")); return; }
+                    cm.put(r, n);
+                }
+                String bname = bizF.getText().toString().trim();
+                if (bname.isEmpty()) { m.toast(m.T("contacts_bad")); return; }
+                cm.put("business", bname);
+                boolean cChanged = !cm.equals(m.store.contacts());
+                if (fields.isEmpty() && !cChanged) return;
+                saving[0] = true;
+                save.setEnabled(false);
+                final Runnable writeCfg = new Runnable() {
+                    public void run() {
+                        if (fields.isEmpty()) { saving[0] = false; m.toast(m.T("cfg_saved")); m.render(); return; }
+                        cs.saveConfig(fields, "admin", new CloudStore.Done<Void>() {
+                            public void ok(Void x) {
+                                saving[0] = false;
+                                m.toast(m.T("cfg_saved"));
+                                showUndo(m, undoRow, cs, prev);
+                                m.render();
+                            }
+                            public void fail(Exception e) {
+                                saving[0] = false;
+                                save.setEnabled(true); save.setAlpha(1f);
+                                m.showError(e);
+                            }
+                        });
+                    }
+                };
+                if (cChanged) {
+                    m.store.setContacts(cm, new CloudStore.Done<Void>() {
+                        public void ok(Void x) { writeCfg.run(); }
+                        public void fail(Exception e) {
+                            saving[0] = false;
+                            save.setEnabled(true); save.setAlpha(1f);
+                            m.showError(e);
+                        }
+                    });
+                } else writeCfg.run();
+            }
+        };
+
+        save.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (saving[0]) return;
+                int chv = num(chF.getText().toString(), cs.cancelHours());
+                int capv = num(capF.getText().toString(), cs.adminDeviceCap());
+                String nm = nameF.getText().toString().trim();
+                int minv = num(minF.getText().toString(), cs.minVersionCode());
+                // a gate that closes the app on other people is never a silent save
+                if (minv > cs.minVersionCode() && minv > 0) {
+                    String what = nameF.getText().toString().trim();
+                    if (what.length() == 0) what = String.valueOf(minv);
+                    ask(m, String.format(Locale.US, m.T("cfg_confirm_min"), "v" + what), m.T("cfg_yes_close"), commit[0]);
+                    return;
+                }
+                // only three things are worth a question, and this page carries two of them
+                if (onVal[0] != cs.notificationsOn() && !onVal[0]) {
+                    ask(m, m.T("cfg_confirm_off"), m.T("cfg_yes_off"), commit[0]);
+                    return;
+                }
+                if (capv < cs.adminDeviceCap()) {
+                    ask(m, String.format(Locale.US, m.T("cfg_confirm_cap"), String.valueOf(cs.adminDeviceCap()), String.valueOf(capv)), m.T("cfg_yes"), commit[0]);
+                    return;
+                }
+                // a link that 404s is a broken update for every device: check it before saving
+                if (!nm.isEmpty() && !nm.equals(cs.latestVersionName())) {
+                    checkLink(m, nm, commit[0]);
+                    return;
+                }
+                commit[0].run();
+            }
+        });
+    }
+
+    private static int num(String s, int fallback) {
+        try { return Integer.parseInt(s.trim()); } catch (Exception e) { return fallback; }
+    }
+
+    /** A yes/no the admin can back out of, with the result stated in the question. */
+    private static void ask(final MainActivity m, String msg, String yes, final Runnable then) {
+        final Dialog d = new Dialog(m);
+        LinearLayout c = new LinearLayout(m);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(m.dp(20), m.dp(20), m.dp(20), m.dp(16));
+        c.setBackgroundColor(0xFFFFFFFF);
+        c.addView(m.tv(msg, 15, UiBase.NAVY, false));
+        Button go = m.btn(yes, UiBase.RED);
+        c.addView(go, m.lp(18));
+        Button back = m.btn(m.T("back"), UiBase.MUTED);
+        c.addView(back, m.lp(8));
+        go.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { d.dismiss(); then.run(); } });
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } });
+        d.setContentView(c);
+        d.show();
+    }
+
+    /** HEAD on the download link the update dialog would hand out. */
+    private static void checkLink(final MainActivity m, final String name, final Runnable then) {
+        final String url = Update.url(name);
+        new Thread(new Runnable() {
+            public void run() {
+                boolean ok = false;
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                    c.setRequestMethod("HEAD");
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(8000);
+                    c.connect();
+                    ok = c.getResponseCode() == 200;
+                    c.disconnect();
+                } catch (Exception e) { ok = false; }
+                final boolean good = ok;
+                m.runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (good) then.run();
+                        else m.toast(m.T("cfg_link_missing"));
+                    }
+                });
+            }
+        }).start();
+    }
+
+    /** Five seconds to take it back, and the write back carries its own meta. */
+    private static void showUndo(final MainActivity m, LinearLayout row, final CloudStore cs, final Map<String,Object> prev) {
+        row.removeAllViews();
+        row.setVisibility(View.VISIBLE);
+        Button u = m.btn(m.T("cfg_undo"), UiBase.MUTED);
+        u.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                row.setVisibility(View.GONE);
+                cs.saveConfig(prev, "admin", new CloudStore.Done<Void>() {
+                    public void ok(Void x) { m.render(); }
+                    public void fail(Exception e) { m.showError(e); }
+                });
+            }
+        });
+        row.addView(u);
+        row.postDelayed(new Runnable() { public void run() { row.setVisibility(View.GONE); } }, 5000);
+    }
+
     static void settingsScreen(final MainActivity m, LinearLayout b) {
-        b.addView(m.sectionHead(m.T("settings_biz")), m.lp(4));
+        // 1.76: the settings page is its own screen, and this is the only way in from حسابي.
+        Button openCfg = m.btn(m.T("app_settings"), UiBase.CORAL);
+        openCfg.setMinHeight(m.dp(54));
+        openCfg.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { m.go("appcfg"); }
+        });
+        b.addView(openCfg, m.lp(4));
+        b.addView(m.sectionHead(m.T("settings_biz")), m.lp(16));
         m.contactsEditor(b);
         b.addView(m.sectionHead(m.T("settings_app")), m.lp(12));
         // DS-9: read-only facts are 56dp rows with a 1dp hairline between them.

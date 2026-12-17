@@ -2079,6 +2079,10 @@ abstract class UiWidgets extends UiBase {
         t.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
         row.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
         TextView all = tv(L4("See all", "\u0412\u0441\u0435 \u0440\u0430\u0437\u0434\u0435\u043b\u044b", "Vedi tutto", "\u0634\u0648\u0641 \u0627\u0644\u0643\u0644"), 13, 0xFF8A6A1F, true);
+        // A 13sp label with no padding measured 27dp: under the 48dp touch target. The height comes
+        // from the row, not the font, so the words look the same and the finger gets a real target.
+        all.setMinHeight(dp(48));
+        all.setGravity(Gravity.CENTER_VERTICAL);
         all.setOnClickListener(v -> { tab = 1; render(); });
         row.addView(all);
         if (rtl()) mirrorRow(row);

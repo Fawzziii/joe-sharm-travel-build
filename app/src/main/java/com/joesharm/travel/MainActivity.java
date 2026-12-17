@@ -57,7 +57,7 @@ public class MainActivity extends BookingScreens {
         Strings.init();
         store = new TrialStore(this, testMode);
         if(store.cloud != null) {
-            store.cloud.observe(new CloudStore.Observer(){ public void changed(){ scheduleRender(); Push.maybe(MainActivity.this, store.cloud); } public void error(Exception e){ showError(e); }});
+            store.cloud.observe(new CloudStore.Observer(){ public void changed(){ scheduleRender(); checkUpdateGate(); Push.maybe(MainActivity.this, store.cloud); } public void error(Exception e){ showError(e); }});
             store.cloud.onBookingEvents(new CloudStore.BookingEventSink() {
                 public void onEvent(BookingEvents.Ev ev) { bookingNotification(ev); }
             });
@@ -73,10 +73,9 @@ public class MainActivity extends BookingScreens {
         if (getIntent() != null && "loading".equals(getIntent().getStringExtra("jst_screen"))) screen = "loading";
         openFromNotification(getIntent());
         render();
-        // Background update check. Never blocks the first screen and fails silently.
-        if (!testMode) Update.check(this, BuildConfig.VERSION_CODE, new Update.Ready() {
-            public void show(int v, String url, boolean force) { Update.dialog(MainActivity.this, url, force, sp.getString("lang", "en")); }
-        });
+        // The update gate reads settings/config, not a second source, and does nothing until that
+        // document has actually been read. A read that fails leaves the app open, never locked.
+        checkUpdateGate();
         if (signedIn) {
             busy = true;
             store.resume(new CloudStore.Done<Store.User>() {
@@ -84,6 +83,18 @@ public class MainActivity extends BookingScreens {
                 public void fail(Exception e) { busy = false; screen = "login"; showError(e); }
             });
         }
+    }
+
+    private boolean gateShown = false;
+
+    /** Once per launch: the gate is not something to stack up on every render. */
+    void checkUpdateGate() {
+        if (gateShown || testMode || store == null || store.cloud == null) return;
+        if (!store.cloud.configLoaded()) return;
+        if (store.cloud.minVersionCode() <= 0 || BuildConfig.VERSION_CODE >= store.cloud.minVersionCode()) return;
+        gateShown = true;
+        String support = store.cloud.contacts().get("support");
+        Update.gate(this, store.cloud, sp.getString("lang", "en"), support);
     }
 
     @Override protected void onDestroy(){
@@ -270,6 +281,7 @@ public class MainActivity extends BookingScreens {
         else if ("scanlog".equals(screen)) AdminExtra.scanLogScreen(this, body);
         else if ("roles".equals(screen)) AdminExtra.rolesScreen(this, body);
         else if ("settings".equals(screen)) AdminExtra.settingsScreen(this, body);
+        else if ("appcfg".equals(screen)) AdminExtra.appConfigScreen(this, body);
         else if ("notifs".equals(screen)) notifsScreen(body);
         else if ("walkin".equals(screen)) AdminExtra.walkInScreen(this, body);
         if (store.cloud != null && store.cloud.fromCache) body.addView(offlineBanner(), 0);

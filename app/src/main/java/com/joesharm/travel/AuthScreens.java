@@ -807,6 +807,7 @@ abstract class AuthScreens extends UiHelpers {
         }
         if (tab == 0) {
             homeGreeting(b);
+            if (adminUi()) AdminExtra.notifsOffBanner((MainActivity) this, b);
             homeSearch(b);
             if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);

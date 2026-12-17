@@ -328,7 +328,8 @@ abstract class TouristScreens extends AuthScreens {
 
         if (adminUi()) statsCard(b);
         if (adminUi()) AdminExtra.usersCard((MainActivity) this, b);
-        if (adminUi()) AdminExtra.activityCard((MainActivity) this, b);
+        if (adminUi()) AdminExtra.notifSettingsRow((MainActivity) this, b);
+        if (adminUi()) AdminExtra.appSettingsRow((MainActivity) this, b);
         if (adminUi()) AdminExtra.guidesCard((MainActivity) this, b);
         if (adminUi()) AdminExtra.broadcastCard((MainActivity) this, b);
         if (adminUi()) AdminExtra.moneyCard((MainActivity) this, b);
