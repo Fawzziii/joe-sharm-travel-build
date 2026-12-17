@@ -4,6 +4,11 @@
 // userTokens only. The service account key lives only in the SA secret.
 const PROJECT = 'joe-sharm-travel-demo';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+// Money display lives here, once. USD_PER_EUR is the app's own fixed rate (Store.rateOf(): the
+// ledger is euro, the screens are dollars), a fixed rate by Fawzi's decision, not a live feed, so
+// the two sides must agree. The push prints the amount as "<number> USD" (never "$55"), and the
+// currency code is written in the app's pay line; nothing here converts for any other purpose.
+const USD_PER_EUR = 1.1;
 let cached = { token: '', exp: 0 };
 // Dedupe state kept in ONE KV value ("sent") so a run costs 1 read + 1 write
 // instead of two subrequests per event per device (free plan caps at 50).
@@ -89,11 +94,14 @@ async function isAdmin(tok, uid) {
 }
 const sv = (f, k) => (f[k] && (f[k].stringValue ?? f[k].integerValue)) ?? '';
 const idOf = (doc) => doc.name.split('/').pop();
+// The newest payment, with the dollars the app recorded beside the euro the ledger has always
+// carried. `amountUsd` is written only when the guest paid in dollars (CloudStore.collect), so an
+// older payment has euro alone and `usd` comes back 0. `opId` is the payment's own operation id.
 const lastPay = (f) => { try {
-  const v = f.payments.arrayValue.values || []; let best = 0, amt = 0;
-  for (const p of v) { const m = p.mapValue.fields; const ts = Number(m.ts.integerValue); if (ts >= best) { best = ts; amt = Number(m.amount.integerValue); } }
-  return { ts: best, amount: amt };
-} catch (e) { return { ts: 0, amount: 0 }; } };
+  const v = f.payments.arrayValue.values || []; let best = -1, ts = 0, amt = 0, usd = 0, opId = '';
+  for (const p of v) { const m = p.mapValue.fields; const t = Number(m.ts.integerValue); if (t >= best) { best = t; ts = t; amt = Number(m.amount.integerValue); usd = Number((m.amountUsd && m.amountUsd.integerValue) || 0); opId = (m.opId && m.opId.stringValue) || ''; } }
+  return { ts, amount: amt, usd, opId };
+} catch (e) { return { ts: 0, amount: 0, usd: 0, opId: '' }; } };
 const paidOf = (f) => { try { return (f.payments.arrayValue.values || []).reduce((a, v) => a + Number(v.mapValue.fields.amount.integerValue), 0); } catch (e) { return 0; } };
 
 // The last FCM rejection, so a refused push is visible in the KV `err` key instead of vanishing.
@@ -157,7 +165,19 @@ export async function run(env, dry, scheduledTime) {
     const f = d.fields; p = Math.max(p, Number(sv(f, 'lastPaymentTs')));
     const uid = sv(f, 'uid'); if (!uid) continue;
     const lp = lastPay(f);
-    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: { type: 'pay', id: idOf(d), trip: sv(f, 'title'), paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR' } });
+    // The guest's real dollars when the app recorded them, unrounded. A payment that predates that
+    // field keeps the old fixed-rate estimate, so older bookings read exactly as they did before.
+    const lastUsd = lp.usd > 0 ? lp.usd : Math.round(lp.amount * USD_PER_EUR);
+    // `code` is the guest-facing booking code the desk reads on the ticket (the document id is
+    // only the address), and `id` stays the document id the app opens the booking with.
+    // `paid` and `amount` stay in euro: an older install builds the notification id from `paid`, and
+    // converting it there makes one instalment arrive as two notices. The dollars ride in display
+    // fields only. `opId`/`ts` are the payment's own identity, which the app's notification id uses
+    // so the closed-app push and the in-app notice for one payment are one notification.
+    personal.push({ uid, k: 'p:' + idOf(d) + ':' + lp.ts, data: {
+      type: 'pay', id: idOf(d), code: sv(f, 'code') || idOf(d), name: sv(f, 'name'), trip: sv(f, 'title'),
+      paid: String(paidOf(f)), amount: String(lp.amount), cur: 'EUR',
+      lastUsd: String(lastUsd), opId: lp.opId, ts: String(lp.ts) } });
   }
   // A new answer in a support thread: the admin stamps support/{uid}.adminTs when they reply,
   // so one cheap query finds every fresh reply without reading whole threads.
