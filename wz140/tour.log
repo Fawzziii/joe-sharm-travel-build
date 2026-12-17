@@ -1,0 +1,97 @@
+Performing Streamed Install
+Success
+    versionCode=68 minSdk=24 targetSdk=36
+    versionName=1.66
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=68 minSdk=24 targetSdk=36
+    versionName=1.66
+    versionCode=68 minSdk=24 targetSdk=36
+    versionName=1.66
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.66
+ VERSIONCODE OK 68
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=68 minSdk=24 targetSdk=36
+    versionName=1.66
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### EN: open UZ4DLG #####
+ edit #1 at [540 424]
+ CODE 'UZ4DLG' at [540 1095]
+shot 166-admin-en-uz4dlg
+saved xml 166-admin-en-uz4dlg
+ md5-ok 166-admin-en-uz4dlg
+ ON SCREEN: Tiran Island boat trip | UZ4DLG | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+shot 166-admin-en-uz4dlg-2
+saved xml 166-admin-en-uz4dlg-2
+ md5-ok 166-admin-en-uz4dlg-2
+ ON SCREEN: Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ TXT: Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ NODES: Name@[143,134] | TEST - 1.66 Cancel@[588,137] | Phone number@[215,252] | +201000009999@[612,252] | Booked on@[181,402] | 17 Dec 2026 · 3:54 AM@[626,402] | Payment@[463,570] | Unpaid@[950,570] | Payment method@[233,696] | Cash on the day@[678,696] | Booking total@[202,846] | 55 USD@[647,846] | Paid so far@[180,996] | 0 USD@[625,996] | Remaining@[181,1146] | 55 USD@[626,1146] | Payment history@[540,1381] | No payments recorded@[540,1499] | Collect cash@[540,1666] | Move to another date@[540,1829] | Edit pickup point@[540,1976] | Cancel booking@[540,2099] | Close@[540,2227]
+ TAP 'Cancel booking' at [540 2099]
+shot 166-admin-en-uz4dlg-cancel-confirm
+saved xml 166-admin-en-uz4dlg-cancel-confirm
+ md5-ok 166-admin-en-uz4dlg-cancel-confirm
+ ON SCREEN: Cancel this booking? | TEST - 1.66 Cancel  ·  UZ4DLG | Tiran Island boat trip | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person | No payment recorded | Keep booking | Yes, cancel
+ TXT: Cancel this booking? | TEST - 1.66 Cancel  ·  UZ4DLG | Tiran Island boat trip | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person | No payment recorded | Keep booking | Yes, cancel
+ NODES: Cancel this booking?@[539,876] | TEST - 1.66 Cancel  ·  UZ4DLG@[539,1020] | Tiran Island boat trip@[539,1097] | Sat, 26 Dec · ⁦8:30⁩ AM  ·  1 person@[539,1174] | No payment recorded@[539,1304] | Keep booking@[539,1458] | Yes, cancel@[539,1591]
+ bottom CTA at [539 1591]
+shot 166-admin-en-uz4dlg-cancelled
+saved xml 166-admin-en-uz4dlg-cancelled
+ md5-ok 166-admin-en-uz4dlg-cancelled
+ ON SCREEN: All bookings | UZ4DLG | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | TEST - 1.66 Cancel  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Pickup point: Marina | Booked on: 17 Dec 2026 · 3:54 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ TXT: All bookings | UZ4DLG | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Tiran Island boat trip | TEST - 1.66 Cancel  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Pickup point: Marina | Booked on: 17 Dec 2026 · 3:54 AM | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ NODES: All bookings@[540,263] | UZ4DLG@[540,424] | All@[82,563] | Unpaid@[215,563] | Deposit@[387,563] | Paid@[537,563] | Cancelled@[703,563] | Any date@[131,677] | Guests going today@[406,677] | Guests going tomorrow@[792,677] | Scan ticket@[540,827] | Tiran Island boat trip@[434,1007] | Cancelled@[910,1007] | UZ4DLG@[540,1095] | TEST - 1.66 Cancel  ·  1 person  ·  @[540,1178] | Pickup point: Marina@[540,1252] | Booked on: 17 Dec 2026 · 3:54 AM@[540,1326] | Booking total@[473,1458] | 55 USD@[897,1458] | Paid so far@[484,1557] | 0 USD@[908,1557] | Remaining@[473,1656] | 55 USD@[897,1656] | Cash on the day@[540,1773] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### verify it reads Cancelled #####
+ edit #1 at [540 424]
+ CODE 'UZ4DLG' at [540 1095]
+shot 166-admin-en-uz4dlg-verified
+saved xml 166-admin-en-uz4dlg-verified
+ md5-ok 166-admin-en-uz4dlg-verified
+ ON SCREEN: Tiran Island boat trip | UZ4DLG | Cancelled | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD
+ TXT: Tiran Island boat trip | UZ4DLG | Cancelled | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD
+ NODES: Tiran Island boat trip@[540,230] | UZ4DLG@[135,356] | Cancelled@[333,356] | Trip@[540,491] | Date and time@[208,630] | Sat, 26 Dec · ⁦8:30⁩ AM@[653,630] | Number of seats@[228,780] | 1@[673,780] | Pickup point@[194,930] | Marina@[639,930] | Tourist@[540,1111] | Name@[143,1250] | TEST - 1.66 Cancel@[588,1250] | Phone number@[215,1397] | +201000009999@[612,1397] | Booked on@[181,1547] | 17 Dec 2026 · 3:54 AM@[626,1547] | Cancelled on@[197,1697] | 17 Dec · 6:28 AM@[642,1697] | Cancelled by@[195,1847] | Joe Sharm Admin@[640,1847] | Payment@[463,2015] | Unpaid@[950,2015] | Payment method@[233,2141] | Cash on the day@[678,2141] | Booking total@[202,2291] | 55 USD@[647,2291]
+shot 166-admin-en-uz4dlg-verified-2
+saved xml 166-admin-en-uz4dlg-verified-2
+ md5-ok 166-admin-en-uz4dlg-verified-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history | No payments recorded | Close
+no crash
+--- 1.66 cancel UZ4DLG done ---
+total 3608
+-rw-r--r-- 1 runner runner  142487 Dec 17 04:27 166-admin-en-uz4dlg-2.png
+-rw-r--r-- 1 runner runner   15580 Dec 17 04:27 166-admin-en-uz4dlg-2.xml
+-rw-r--r-- 1 runner runner  168950 Dec 17 04:28 166-admin-en-uz4dlg-cancel-confirm.png
+-rw-r--r-- 1 runner runner    4580 Dec 17 04:28 166-admin-en-uz4dlg-cancel-confirm.xml
+-rw-r--r-- 1 runner runner  175360 Dec 17 04:28 166-admin-en-uz4dlg-cancelled.png
+-rw-r--r-- 1 runner runner   19057 Dec 17 04:28 166-admin-en-uz4dlg-cancelled.xml
+-rw-r--r-- 1 runner runner  151932 Dec 17 04:30 166-admin-en-uz4dlg-verified-2.png
+-rw-r--r-- 1 runner runner   19924 Dec 17 04:30 166-admin-en-uz4dlg-verified-2.xml
+-rw-r--r-- 1 runner runner  156457 Dec 17 04:29 166-admin-en-uz4dlg-verified.png
+-rw-r--r-- 1 runner runner   18630 Dec 17 04:29 166-admin-en-uz4dlg-verified.xml
+-rw-r--r-- 1 runner runner  146612 Dec 17 04:27 166-admin-en-uz4dlg.png
+-rw-r--r-- 1 runner runner   18604 Dec 17 04:27 166-admin-en-uz4dlg.xml
+-rw-r--r-- 1 runner runner 2633417 Dec 17 04:30 lc.txt
