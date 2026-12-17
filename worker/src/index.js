@@ -70,11 +70,31 @@ async function tokensFor(tok, uid) {
   const docs = await queryEq(tok, 'userTokens', 'uid', uid);
   return docs.filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
 }
+// Every admin device, not just the first page: pageSize alone left 94 of 144 tokens unread, so
+// those phones never received a push at all.
 async function allTokens(tok) {
-  const r = await f2(FS + '/adminTokens?pageSize=50', { headers: { authorization: 'Bearer ' + tok } });
-  if (!r.ok) throw new Error('tokens ' + r.status);
-  const j = await r.json();
-  return (j.documents || []).filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
+  const out = [];
+  let pageToken = '';
+  for (let page = 0; page < 40; page++) {
+    const url = FS + '/adminTokens?pageSize=100' + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+    const r = await f2(url, { headers: { authorization: 'Bearer ' + tok } });
+    if (!r.ok) throw new Error('tokens ' + r.status);
+    const j = await r.json();
+    for (const d of j.documents || []) {
+      if (tokenOf(d)) out.push({ id: docId(d.name), name: d.name, token: tokenOf(d) });
+    }
+    pageToken = j.nextPageToken || '';
+    if (!pageToken) break;
+  }
+  return out;
+}
+
+// Token ids are "<uid>_<deviceKey>", so the device part is the device itself: one event reaches
+// one phone once, however many tokens that phone ever registered.
+function deviceOf(id) {
+  const s = String(id || '');
+  const i = s.indexOf('_');
+  return i >= 0 ? s.slice(i + 1) : s;
 }
 
 // A token document that can never receive a push again is deleted, not just skipped.
@@ -280,13 +300,14 @@ export async function run(env, dry, scheduledTime) {
           if (sreq >= SREQ_MAX) { capped = true; break; }
           // One push per event per device, remembered in KV so a restart, an overlapping
           // run or a lost watermark can never send the same booking twice.
-          const mk = 'n:' + e.k + '|' + d.id;
+          const mk = 'n:' + e.k + '|' + deviceOf(d.id);
           if (seenAt(mk)) { dedup++; continue; }
           const res = await send(tok, d.token, e.data);
           if (res.status === 200) { sent++; markSeen(mk); continue; }
           if (res.unregistered) {
+            // A dead token belongs to one phone: the rest of the admins still get the event.
             if (await dropToken(tok, d.name)) gone.push('adminTokens/' + d.id + ' deleted: fcm UNREGISTERED');
-            break;
+            continue;
           }
         }
       }
@@ -295,7 +316,7 @@ export async function run(env, dry, scheduledTime) {
       if (capped) break;
       for (const d of await tokensFor(tok, pe.uid)) {
         if (sreq >= SREQ_MAX) { capped = true; break; }
-        const mk = 'n:' + pe.k + '|' + d.id;
+        const mk = 'n:' + pe.k + '|' + deviceOf(d.id);
         if (seenAt(mk)) { dedup++; continue; }
         const res = await send(tok, d.token, pe.data);
         if (res.status === 200) { sent++; markSeen(mk); continue; }
