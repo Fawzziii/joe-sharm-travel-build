@@ -82,49 +82,14 @@ abstract class UiWidgets extends UiBase {
 
     void bookingNotification(BookingEvents.Ev ev) {
         Store.User u = store.session();
-        // The in-app log, from the same event that becomes the banner. One call, so 1.72 retires
-        // the app as a writer by deleting this line and NotifLog.java.
+        // The row in the bell, from the event that just happened. The banner is not drawn here:
+        // the worker sends a push for every one of these kinds, and a local post next to it gave
+        // one event two notifications with two different ids. A kind with no push still posts.
         NotifLog.fromEvent((MainActivity) this, ev);
         if (ev.kind == BookingEvents.BROADCAST) {
+            // A broadcast is written by the admin's own app and never sent as a push.
             Notif.post((MainActivity) this, ev.bcastTitle, ev.bcastBody, nid(ev), Notif.CH_NEWS);
             return;
-        }
-        if (ev.kind == BookingEvents.NEW_REVIEW) {
-            if (!adminUi()) return;
-            Store.Review r = ev.review;
-            Store.Trip rt = store.trip(r.tripId);
-            String rtTitle = rt == null ? "" : " \u00B7 " + rt.title(li);
-            Notif.post((MainActivity) this, T("notif_review_t"),
-                    r.name + "  " + stars(r.rating) + rtTitle, nid(ev), Notif.CH_REVIEW);
-            return;
-        }
-        Store.Trip t = store.trip(ev.booking.tripId);
-        String tripTitle = t == null ? ev.booking.title : t.title(li);
-        if (ev.kind == BookingEvents.NEW_BOOKING && adminUi()) {
-            Notif.post((MainActivity) this, T("notif_new_t"),
-                    ev.booking.name + " \u00B7 " + ev.booking.seats + " \u00D7 " + tripTitle, nid(ev), Notif.CH_BOOKING , evExtra(ev));
-        } else if (ev.kind == BookingEvents.CANCELLED && adminUi()
-                && (u == null || !u.uid.equals(ev.booking.cancelledBy))) {
-            Notif.post((MainActivity) this, T("notif_cancel_t"),
-                    ev.booking.name + " \u00B7 " + tripTitle, nid(ev), Notif.CH_CANCEL , evExtra(ev));
-        } else if (ev.kind == BookingEvents.CANCELLED && u != null && ev.booking.uid.equals(u.uid)
-                && !u.uid.equals(ev.booking.cancelledBy)) {
-            Notif.post((MainActivity) this, T("notif_cancel_you_t"),
-                    tripTitle + " \u00B7 " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_CANCEL , evExtra(ev));
-        } else if (ev.kind == BookingEvents.MOVED && u != null && ev.booking.uid.equals(u.uid)) {
-            Notif.post((MainActivity) this, T("notif_move_t"),
-                    tripTitle + "  \u00b7  " + Dates.fmt(ev.booking.date, LN[li]), nid(ev), Notif.CH_BOOKING, evExtra(ev));
-        } else if (ev.kind == BookingEvents.PAYMENT && u != null && ev.booking.uid.equals(u.uid)) {
-            // The same line the closed-app push builds: the code, who paid, the instalment in the
-            // code currency, then the trip. One instalment reads the same whichever way it arrived.
-            Store.Payment lp = ev.booking.payments.isEmpty()
-                    ? null : ev.booking.payments.get(ev.booking.payments.size() - 1);
-            long usd = lp == null ? 0 : (lp.amountUsd > 0 ? lp.amountUsd : Math.round(lp.amount * 1.10));
-            Notif.post((MainActivity) this, T("notif_pay_t"),
-                    (ev.booking.code == null || ev.booking.code.isEmpty() ? "" : ev.booking.code + " \u00B7 ")
-                            + ev.booking.name + " \u00B7 " + usd + " USD"
-                            + (tripTitle.isEmpty() ? "" : " \u00B7 " + tripTitle),
-                    nid(ev), Notif.CH_BOOKING , evExtra(ev));
         }
     }
     abstract View topCard( Store.Trip t);
@@ -1984,6 +1949,20 @@ abstract class UiWidgets extends UiBase {
             b.addView(wrap, lp(24));
             return;
         }
+        // A cancel nobody decided is not a message: it is work waiting. It sits above the log and
+        // it is the one row that cannot be marked read, because nothing was decided yet.
+        final int pendingRefunds = adminUi() && store.cloud != null ? store.cloud.pendingRefundDecisions() : 0;
+        if (pendingRefunds > 0) {
+            LinearLayout c = (LinearLayout) card(16);
+            c.setBackground(round(0xFFFBEAEA, 18));
+            TextView head = tv(String.format(java.util.Locale.US, T("refund_needed_row"), nd(String.valueOf(pendingRefunds))), 15, 0xFFC0392B, true);
+            c.addView(head);
+            c.addView(tv(T("refund_needed_sub"), 12, MUTED, false), lp(4));
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { tab = 2; bookingDateFilter = ""; bookingPayFilter = "cancelled"; screen = "home"; render(); }
+            });
+            b.addView(c, lp(8));
+        }
         if (list.isEmpty()) {
             LinearLayout c = new LinearLayout(this);
             c.setOrientation(LinearLayout.VERTICAL);
@@ -1999,20 +1978,6 @@ abstract class UiWidgets extends UiBase {
             wrap.addView(c);
             b.addView(wrap, lp(24));
             return;
-        }
-        // A cancel nobody decided is not a message: it is work waiting. It sits above the log and
-        // it is the one row that cannot be marked read, because nothing was decided yet.
-        final int pendingRefunds = adminUi() && store.cloud != null ? store.cloud.pendingRefundDecisions() : 0;
-        if (pendingRefunds > 0) {
-            LinearLayout c = (LinearLayout) card(16);
-            c.setBackground(round(0xFFFBEAEA, 18));
-            TextView head = tv(String.format(java.util.Locale.US, T("refund_needed_row"), nd(String.valueOf(pendingRefunds))), 15, 0xFFC0392B, true);
-            c.addView(head);
-            c.addView(tv(T("refund_needed_sub"), 12, MUTED, false), lp(4));
-            c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { tab = 2; bookingDateFilter = ""; bookingPayFilter = "cancelled"; screen = "home"; render(); }
-            });
-            b.addView(c, lp(8));
         }
         if (store.cloud != null && store.cloud.unreadNotifs() > 0) {
             TextView all = textLink(T("mark_all_read"));

@@ -1129,9 +1129,15 @@ final class CloudStore {
             if (list == null) continue;
             if (list.isEmpty()) {
                 healed.add(t.id);
+                final Store.Trip trip = t;
                 generateDepartures(t, new Done<Void>() {
                     public void ok(Void v) { }
-                    public void fail(Exception e) { }   // one attempt per trip per session
+                    // One attempt per trip per session, but never a silent one: a refused write here
+                    // means the trip has no departures at all, and that has to leave a trace.
+                    public void fail(Exception e) {
+                        android.util.Log.e("JSDepartures", "departure generation FAILED for trip "
+                                + trip.id + ": " + e);
+                    }
                 });
             }
         }
