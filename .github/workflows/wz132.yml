@@ -1425,7 +1425,7 @@ jobs:
           }
           say "##### 0. version proof #####"
           adb shell dumpsys package $PKG | grep -m2 -E "versionName|versionCode" | tee -a "$LOG"
-
+          
           say "##### admin sign in (EN) #####"
           fresh_start
           sleep 10
@@ -1439,88 +1439,108 @@ jobs:
           sleep 20; dump
           for i in 1 2 3 4 5; do if tap_text_like "Skip" "Next"; then sleep 3; dump; else break; fi; done
           ensure_app; sleep 3; kill_anr; dump
-
+          
+          say "##### logcat JSCancel - clear then open UQZCHH #####"
+          adb shell logcat -c
+          adb shell logcat -d -s JSCancel | tail -20 | tee -a "$LOG" || true
+          
           say "##### EN: UQZCHH cancelled detail - who cancelled it #####"
           open_booking 671 "UQZCHH" "163-admin-en-uqzchh-cancelled" "Cancelled"
+          
+          say "##### logcat after opening UQZCHH #####"
+          adb shell logcat -d -s JSCancel | tail -20 | tee -a "$LOG" || true
+          say "-- any cancel line in the whole buffer --"
+          adb shell logcat -d | grep -i "cancel" | tail -25 | tee -a "$LOG" || true
           adb shell input swipe 540 1700 540 800 350; sleep 2; dump
           snapd "163-admin-en-uqzchh-cancelled-2"; show; listfields; dumpbounds
           adb shell input swipe 540 1700 540 800 350; sleep 2; dump
           snapd "163-admin-en-uqzchh-cancelled-3"; show; listfields; dumpbounds
-
+          
           say "##### tourist sign in (EN, clean app) #####"
-          signin_block "qa16dec@gmail.com" "163-tourist-en"
+          fresh_start
+          sleep 10
+          kill_anr
+          ensure_app; sleep 3; kill_anr
+          if ! tapx "sign in"; then tap_text_like "Sign in" "تسجيل الدخول"; fi
+          sleep 7; dump
+          snapd "163-tourist-en-signin-form"
+          typefield "email" "qa16dec@gmail.com"
+          typefield "password" "$ZZ_PASS"
+          if ! tapx "sign in"; then bottom_cta; fi
+          sleep 22; dump
+          for i in 1 2 3 4 5; do if tap_text_like "Skip" "Next"; then sleep 3; dump; else break; fi; done
+          ensure_app; sleep 3; kill_anr; dump
           if grep -q "Bookings\|Explore\|Book a trip\|Search" /tmp/u.xml; then say " TOURIST OK"; else say " TOURIST SIGN-IN UNCLEAR"; fi
           snapd "163-tourist-en-home"
-
+          
           say "##### EN A12 trip page #####"
           if ! tapsoft "Tiran Island boat trip"; then tapsoft "Boat trip to Ras Mohammed"; fi
           sleep 6; dump
           if grep -q "Book now\|USD\|From" /tmp/u.xml; then snapd "163-tourist-en-A12-trip"; else say " WRONG SCREEN A12"; snapd "163-tourist-en-A12-trip-WRONG"; fi
           show; listfields; dumpbounds
           up1; snapd "163-tourist-en-A12-trip-2"; show
-
+          
           say "##### EN A16 my bookings #####"
           backok
           adb shell input touchscreen tap 540 2267; sleep 7; dump
           snapd "163-tourist-en-A16-bookings"; show; listfields
-
+          
           say "##### EN A17 booking detail #####"
           C=$(python3 - /tmp/u.xml <<'PY'
-import re,sys
-s=open(sys.argv[1],encoding='utf-8').read()
-for tok in re.findall(r'<node[^>]*>',s):
-    m=re.search(r'text="([A-Z0-9]{6})"',tok)
-    if m: print(m.group(1)); break
-PY
-)
+          import re,sys
+          s=open(sys.argv[1],encoding='utf-8').read()
+          for tok in re.findall(r'<node[^>]*>',s):
+              m=re.search(r'text="([A-Z0-9]{6})"',tok)
+              if m: print(m.group(1)); break
+          PY
+          )
           say " first booking code: $C"
           if [ -n "$C" ] && tapcode "$C"; then sleep 4; dump; snapd "163-tourist-en-A17-booking"; show; listfields; dumpbounds; else say " MISS tourist booking row"; fi
           adb shell input swipe 540 1700 540 800 350; sleep 2; dump; snapd "163-tourist-en-A17-booking-2"; show
-
+          
           say "##### EN QR ticket #####"
           if tapsoft "QR" || tapsoft "Ticket"; then sleep 4; dump; snapd "163-tourist-en-QR"; show; else say " no QR button on this booking"; fi
-
+          
           say "##### EN A18 profile #####"
           backok; backok
           adb shell input touchscreen tap 933 2267; sleep 7; dump
           snapd "163-tourist-en-A18-profile"; show; listfields
-
+          
           say "##### switch to AR #####"
           switcher ar AR 933
           if grep -q "حسابي\|حجوزاتي" /tmp/u.xml; then say " AR LANG OK"; else say " WRONG LANG"; fi
           adb shell input touchscreen tap 147 2267; sleep 6; dump
           snapd "163-tourist-ar-home"; show
-
+          
           say "##### AR A12 trip page #####"
           if ! tapsoft "رحلة مركب لجزيرة تيران"; then tapsoft "رحلة مركب"; fi
           sleep 6; dump
           if grep -q "احجز\|دولار" /tmp/u.xml; then snapd "163-tourist-ar-A12-trip"; else say " WRONG SCREEN AR A12"; snapd "163-tourist-ar-A12-trip-WRONG"; fi
           show; listfields; dumpbounds
           up1; snapd "163-tourist-ar-A12-trip-2"; show
-
+          
           say "##### AR A16 my bookings #####"
           backok
           adb shell input touchscreen tap 540 2267; sleep 7; dump
           snapd "163-tourist-ar-A16-bookings"; show; listfields
-
+          
           say "##### AR A17 booking detail #####"
           C2=$(python3 - /tmp/u.xml <<'PY'
-import re,sys
-s=open(sys.argv[1],encoding='utf-8').read()
-for tok in re.findall(r'<node[^>]*>',s):
-    m=re.search(r'text="([A-Z0-9]{6})"',tok)
-    if m: print(m.group(1)); break
-PY
-)
+          import re,sys
+          s=open(sys.argv[1],encoding='utf-8').read()
+          for tok in re.findall(r'<node[^>]*>',s):
+              m=re.search(r'text="([A-Z0-9]{6})"',tok)
+              if m: print(m.group(1)); break
+          PY
+          )
           say " first AR booking code: $C2"
           if [ -n "$C2" ] && tapcode "$C2"; then sleep 4; dump; snapd "163-tourist-ar-A17-booking"; show; listfields; dumpbounds; else say " MISS AR tourist booking row"; fi
           adb shell input swipe 540 1700 540 800 350; sleep 2; dump; snapd "163-tourist-ar-A17-booking-2"; show
-
+          
           say "##### AR A18 profile #####"
           backok
           adb shell input touchscreen tap 147 2267; sleep 7; dump
           snapd "163-tourist-ar-A18-profile"; show; listfields
-
           crash_note
           say "--- 1.63 tourist screens EN+AR done ---"
           ls -l "$OUT" | tee -a "$LOG"
