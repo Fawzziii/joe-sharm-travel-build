@@ -1,0 +1,172 @@
+Performing Streamed Install
+Success
+    versionCode=73 minSdk=24 targetSdk=36
+    versionName=1.71
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=73 minSdk=24 targetSdk=36
+    versionName=1.71
+    versionCode=73 minSdk=24 targetSdk=36
+    versionName=1.71
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.71
+ VERSIONCODE OK 73
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=73 minSdk=24 targetSdk=36
+    versionName=1.71
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 171-home-header
+saved xml 171-home-header
+ md5-ok 171-home-header
+ ON SCREEN: Welcome | Joe Sharm Admin | J | Search booking, name or code | 3 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Thu 17 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 0 of 3 checked in | 165 USD | Money | Still to collect | 770 USD | Bookings still to collect | 11 | Manage prices | Scan ticket | Collect cash  ·  11 | Admin tools | Home | Manage | Bookings | Profile
+ TXT: Welcome | Joe Sharm Admin | J | Search booking, name or code | 3 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Thu 17 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 0 of 3 checked in | 165 USD | Money | Still to collect | 770 USD | Bookings still to collect | 11 | Manage prices | Scan ticket | Collect cash  ·  11 | Admin tools | Home | Manage | Bookings | Profile
+ CLICKABLE: Search booking, name or code@[503,424] | Scan ticket@[283,1983] | Collect cash  ·  11@[797,1983]
+##### find the bell #####
+ bell candidate at [779 270]
+shot 171-notifications-open
+saved xml 171-notifications-open
+ md5-ok 171-notifications-open
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Notifications@[606,201] | No notifications yet@[540,630] | Anything that happens to your bookin@[540,746] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### what screen did we land on #####
+ WARNING: landed on Bookings
+shot 171-notifications-first-look
+saved xml 171-notifications-first-look
+ md5-ok 171-notifications-first-look
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ ROW y=146 'Notifications'
+ ROW y=586 'No notifications yet'
+ ROW y=686 'Anything that happens to your bookings shows up here.'
+ ROW COUNT: 3
+##### settings: the two test buttons #####
+ TAP 'Settings' at []
+ MISS Settings
+ TAP 'Business details' at []
+ MISS Business details
+shot 171-business-details-2
+saved xml 171-business-details-2
+ md5-ok 171-business-details-2
+ ON SCREEN: Cancelled | 13 | Expected revenue | 946 USD | Collected cash | 176 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | Home | Manage | Bookings | Profile
+ TXT: Cancelled | 13 | Expected revenue | 946 USD | Collected cash | 176 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Who changed what, newest first. Only an admin sees it. | Activity log | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | Home | Manage | Bookings | Profile
+ NODES: Cancelled@[161,137] | 13@[617,137] | Expected revenue@[225,198] | 946 USD@[681,198] | Collected cash@[198,286] | 176 USD@[654,286] | Trips@[123,374] | 8@[579,374] | Every account that signed in, with i@[540,555] | Users@[584,709] | ›@[988,709] | Who changed what, newest first. Only@[540,875] | Activity log@[584,1007] | ›@[988,1007] | Guides and drivers@[540,1196] | Who works with you: name, number, an@[540,1301] | Guides and drivers@[540,1457] | Broadcast message@[540,1673] | One message to every phone that has @[540,1756] | Joe Sharm Travel@[540,1883] | Message@[540,2054] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+shot 171-business-details-3
+saved xml 171-business-details-3
+ md5-ok 171-business-details-3
+ ON SCREEN: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ TXT: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ NODES: Activity log@[584,161] | ›@[988,168] | Guides and drivers@[540,342] | Who works with you: name, number, an@[540,447] | Guides and drivers@[540,603] | Broadcast message@[540,819] | One message to every phone that has @[540,902] | Joe Sharm Travel@[540,1029] | Message@[540,1229] | New trip@[177,1410] | Reminder@[386,1410] | Offer@[569,1410] | Send to everyone@[540,1560] | Last sent: Joe Sharm Travel@[540,1689] | Money movement@[540,1863] | Collected: 286 USD@[540,1962] | Still owed: 770 USD@[540,2045] | To hand back: 0 USD@[540,2114] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### the 10-kind test button #####
+ TAP 'Test notifications' at []
+ TAP '10 test notifications' at []
+ TAP 'Send test notifications' at []
+ MISS 10-kind button
+shot 171-test10-tapped
+saved xml 171-test10-tapped
+ md5-ok 171-test10-tapped
+ ON SCREEN: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ TXT: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ NODES: Activity log@[584,161] | ›@[988,168] | Guides and drivers@[540,342] | Who works with you: name, number, an@[540,447] | Guides and drivers@[540,603] | Broadcast message@[540,819] | One message to every phone that has @[540,902] | Joe Sharm Travel@[540,1029] | Message@[540,1229] | New trip@[177,1410] | Reminder@[386,1410] | Offer@[569,1410] | Send to everyone@[540,1560] | Last sent: Joe Sharm Travel@[540,1689] | Money movement@[540,1863] | Collected: 286 USD@[540,1962] | Still owed: 770 USD@[540,2045] | To hand back: 0 USD@[540,2114] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### the 4-kind test button #####
+ TAP '4 test notifications' at []
+ TAP 'Other four' at []
+ MISS 4-kind button
+shot 171-test4-tapped
+saved xml 171-test4-tapped
+ !! DUP 171-test4-tapped identical to 171-test10-tapped.png
+ ON SCREEN: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ TXT: Activity log | › | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Money movement | Collected: 286 USD | Still owed: 770 USD | To hand back: 0 USD | Home | Manage | Bookings | Profile
+ NODES: Activity log@[584,161] | ›@[988,168] | Guides and drivers@[540,342] | Who works with you: name, number, an@[540,447] | Guides and drivers@[540,603] | Broadcast message@[540,819] | One message to every phone that has @[540,902] | Joe Sharm Travel@[540,1029] | Message@[540,1229] | New trip@[177,1410] | Reminder@[386,1410] | Offer@[569,1410] | Send to everyone@[540,1560] | Last sent: Joe Sharm Travel@[540,1689] | Money movement@[540,1863] | Collected: 286 USD@[540,1962] | Still owed: 770 USD@[540,2045] | To hand back: 0 USD@[540,2114] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### open notifications and count #####
+ bell2 at [779 270]
+shot 171-notifications-list
+saved xml 171-notifications-list
+ md5-ok 171-notifications-list
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Notifications@[606,201] | No notifications yet@[540,630] | Anything that happens to your bookin@[540,746] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ ROW y=146 'Notifications'
+ ROW y=586 'No notifications yet'
+ ROW y=686 'Anything that happens to your bookings shows up here.'
+ ROW COUNT: 3
+##### relative time after two minutes #####
+shot 171-notifications-after-2min
+saved xml 171-notifications-after-2min
+ md5-ok 171-notifications-after-2min
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ ROW y=146 'Notifications'
+ ROW y=586 'No notifications yet'
+ ROW y=686 'Anything that happens to your bookings shows up here.'
+ ROW COUNT: 3
+##### mark all read #####
+ TAP 'Mark all as read' at []
+ TAP 'Mark all read' at []
+ MISS mark all
+shot 171-notifications-marked
+saved xml 171-notifications-marked
+ !! DUP 171-notifications-marked identical to 171-notifications-after-2min.png
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Notifications@[606,201] | No notifications yet@[540,630] | Anything that happens to your bookin@[540,746] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### reload #####
+shot 171-notifications-after-reload
+saved xml 171-notifications-after-reload
+ !! DUP 171-notifications-after-reload identical to 171-notifications-marked.png
+ ON SCREEN: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | No notifications yet | Anything that happens to your bookings shows up here. | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Notifications@[606,201] | No notifications yet@[540,630] | Anything that happens to your bookin@[540,746] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ ROW y=146 'Notifications'
+ ROW y=586 'No notifications yet'
+ ROW y=686 'Anything that happens to your bookings shows up here.'
+ ROW COUNT: 3
+no crash
+--- 1.71 notifications core done ---
+total 4064
+-rw-r--r-- 1 runner runner  189328 Dec 17 11:54 171-business-details-2.png
+-rw-r--r-- 1 runner runner   19769 Dec 17 11:54 171-business-details-2.xml
+-rw-r--r-- 1 runner runner  186017 Dec 17 11:54 171-business-details-3.png
+-rw-r--r-- 1 runner runner   16049 Dec 17 11:54 171-business-details-3.xml
+-rw-r--r-- 1 runner runner  187048 Dec 17 11:53 171-home-header.png
+-rw-r--r-- 1 runner runner   23729 Dec 17 11:53 171-home-header.xml
+-rw-r--r-- 1 runner runner   76976 Dec 17 11:58 171-notifications-after-2min.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:58 171-notifications-after-2min.xml
+-rw-r--r-- 1 runner runner   76976 Dec 17 11:58 171-notifications-after-reload.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:58 171-notifications-after-reload.xml
+-rw-r--r-- 1 runner runner   76459 Dec 17 11:54 171-notifications-first-look.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:54 171-notifications-first-look.xml
+-rw-r--r-- 1 runner runner   76224 Dec 17 11:55 171-notifications-list.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:55 171-notifications-list.xml
+-rw-r--r-- 1 runner runner   76976 Dec 17 11:58 171-notifications-marked.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:58 171-notifications-marked.xml
+-rw-r--r-- 1 runner runner   76704 Dec 17 11:53 171-notifications-open.png
+-rw-r--r-- 1 runner runner    9896 Dec 17 11:53 171-notifications-open.xml
+-rw-r--r-- 1 runner runner  185643 Dec 17 11:55 171-test10-tapped.png
+-rw-r--r-- 1 runner runner   16049 Dec 17 11:55 171-test10-tapped.xml
+-rw-r--r-- 1 runner runner  185643 Dec 17 11:55 171-test4-tapped.png
+-rw-r--r-- 1 runner runner   16049 Dec 17 11:55 171-test4-tapped.xml
+-rw-r--r-- 1 runner runner 2577080 Dec 17 11:58 lc.txt

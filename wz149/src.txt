@@ -1,0 +1,3 @@
+release v1.71
+/tmp/apk/v149.apk 6819324
+dfabde892ea30f6f6e87e5e603011756b1f17e6684a921c14ed44800a8fa0d08  /tmp/apk/v149.apk
