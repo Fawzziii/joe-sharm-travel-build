@@ -1,0 +1,3 @@
+release v1.67
+/tmp/apk/v141.apk 6802944
+e1aaaf9a7927d96a0486e36f89fe454d6e7ad771933bf1138676dea5f3176c0a  /tmp/apk/v141.apk

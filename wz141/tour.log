@@ -1,0 +1,118 @@
+Performing Streamed Install
+Success
+    versionCode=69 minSdk=24 targetSdk=36
+    versionName=1.67
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=69 minSdk=24 targetSdk=36
+    versionName=1.67
+    versionCode=69 minSdk=24 targetSdk=36
+    versionName=1.67
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.67
+ VERSIONCODE OK 69
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=69 minSdk=24 targetSdk=36
+    versionName=1.67
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### EN add-booking form, first open #####
+ TAP 'Add booking' at [533 1516]
+ TAP 'Tiran Island boat trip' at [413 522]
+shot 167-admin-en-addbooking
+saved xml 167-admin-en-addbooking
+ md5-ok 167-admin-en-addbooking
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Pickup point | Hotel name or address | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Pickup point | Hotel name or address | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Tiran Island boat trip@[424,376] | Change trip@[922,377] | Sat, 26 Dec · ⁦8:30⁩ AM@[540,515] | Change departure@[540,628] | Name@[540,759] | Ahmed Hassan@[540,884] | Phone number@[540,1031] | +20 100 000 0000@[540,1156] | Pickup point@[540,1303] | Hotel name or address@[540,1428] | Number of seats@[540,1575] | 1@[540,1700] | To collect@[473,1899] | 55 USD@[929,1896] | Book for 55 USD@[540,2036] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Add booking@[164,146][1048,257] w=884 h=111 | Tiran Island boat trip@[42,335][807,418] w=765 h=83 | Change trip@[807,319][1038,435] w=231 h=116 | Sat, 26 Dec · ⁦8:30⁩ AM@[42,461][1038,570] w=996 h=109 | Change departure@[42,570][1038,686] w=996 h=116 | Name@[42,723][1038,795] w=996 h=72 | Ahmed Hassan@[42,811][1038,958] w=996 h=147 | Phone number@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | Pickup point@[42,1267][1038,1339] w=996 h=72 | Hotel name or address@[42,1355][1038,1502] w=996 h=147 | Number of seats@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | To collect@[84,1864][863,1934] w=779 h=70 | 55 USD@[863,1859][996,1934] w=133 h=75 | Book for 55 USD@[42,1963][1038,2110] w=996 h=147 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+##### UZ4DLG state #####
+ edit #1 at [540 424]
+ CODE 'UZ4DLG' at [540 1095]
+ WRONG SCREEN 167-admin-uz4dlg (wanted Booked|Cancelled)
+shot 167-admin-uz4dlg-WRONG
+saved xml 167-admin-uz4dlg-WRONG
+ md5-ok 167-admin-uz4dlg-WRONG
+ ON SCREEN: Tiran Island boat trip | UZ4DLG | Cancelled | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD
+ UZ4DLG IS ALREADY CANCELLED
+shot 167-admin-uz4dlg-cancelled
+saved xml 167-admin-uz4dlg-cancelled
+ md5-ok 167-admin-uz4dlg-cancelled
+ ON SCREEN: Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history
+ TXT: Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.66 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 3:54 AM | Cancelled on | 17 Dec · 6:28 AM | Cancelled by | Joe Sharm Admin | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | No refund | Payment history
+##### AR add-booking form, first open #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 19 | Active bookings | 6 | Boarded | 1 | Cancelled | 12 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TAP 'AR' at [894 909]
+ AR LANG OK
+ TAP 'إضافة حجز' at [546 1446]
+ TAP 'رحلة مركب لجزيرة تيران' at [666 522]
+shot 167-admin-ar-addbooking
+saved xml 167-admin-ar-addbooking
+ md5-ok 167-admin-ar-addbooking
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | رحلة مركب لجزيرة تيران@[638,376] | تغيير الرحلة@[140,377] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[540,515] | تغيير الموعد@[540,628] | الاسم@[540,759] | أحمد حسن@[540,884] | رقم التليفون@[540,1031] | +20 100 000 0000@[540,1156] | مكان الاستلام@[540,1303] | اسم الفندق أو العنوان@[540,1428] | عدد المقاعد@[540,1575] | 1@[540,1700] | المطلوب تحصيله@[607,1899] | ⁦55 دولار⁩@[151,1896] | احجز بـ⁦55 دولار⁩@[540,2036] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ BOUNDS: إضافة حجز@[64,146][948,257] w=884 h=111 | →@[948,144][1064,260] w=116 h=116 | رحلة مركب لجزيرة تيران@[238,335][1038,418] w=800 h=83 | تغيير الرحلة@[42,319][238,435] w=196 h=116 | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[42,461][1038,570] w=996 h=109 | تغيير الموعد@[42,570][1038,686] w=996 h=116 | الاسم@[42,723][1038,795] w=996 h=72 | أحمد حسن@[42,811][1038,958] w=996 h=147 | رقم التليفون@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | مكان الاستلام@[42,1267][1038,1339] w=996 h=72 | اسم الفندق أو العنوان@[42,1355][1038,1502] w=996 h=147 | عدد المقاعد@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | المطلوب تحصيله@[218,1864][996,1934] w=778 h=70 | ⁦55 دولار⁩@[84,1859][218,1934] w=134 h=75 | احجز بـ⁦55 دولار⁩@[42,1963][1038,2110] w=996 h=147 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | الإدارة@[540,2234][802,2300] w=262 h=66 | الحجوزات@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+##### tourist: clean AR my bookings #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TOURIST OK
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ AR LANG OK
+shot 167-tourist-ar-bookings
+saved xml 167-tourist-ar-bookings
+ md5-ok 167-tourist-ar-bookings
+ ON SCREEN: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | ⁦8:30⁩ ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | الرئيسية | استكشف | حسابي
+ TXT: حجوزاتي | رحلة مركب لجزيرة تيران | محجوز | YAS2CR | ⁨Test DesignReview⁩  ·  شخص واحد | الجمعة، 25 ديسمبر | ⁦8:30⁩ ص | مكان الاستلام: Sunrise Hotel, Naama Bay | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص | الإجمالي | ⁦55 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | UGHTCT | الخميس، 17 ديسمبر | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص | الرئيسية | استكشف | حسابي
+ NODES: حجوزاتي@[540,263] | رحلة مركب لجزيرة تيران@[615,435] | محجوز@[159,435] | YAS2CR@[540,523] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,606] | الجمعة، 25 ديسمبر@[540,680] | ⁦8:30⁩ ص@[540,751] | مكان الاستلام: Sunrise Hotel, Naama @[540,825] | وقت الحجز: 16 ديسمبر 2026 · 11:47 ص@[540,899] | الإجمالي@[607,994] | ⁦55 دولار⁩@[141,994] | اعرض الـQR@[540,1107] | احجز تاني@[773,1261] | إلغاء الحجز@[307,1261] | رحلة مركب لجزيرة تيران@[615,1466] | محجوز@[159,1466] | UGHTCT@[540,1554] | ⁨Test DesignReview⁩  ·  شخص واحد@[540,1637] | الخميس، 17 ديسمبر@[540,1711] | ⁦8:30⁩ ص@[540,1782] | مكان الاستلام: Sunrise Hotel, Naama @[540,1856] | وقت الحجز: 16 ديسمبر 2026 · 11:37 ص@[540,1930] | الإجمالي@[607,2025] | ⁦55 دولار⁩@[141,2025] | اعرض الـQR@[540,2101] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+no crash
+--- 1.67 field alignment done ---
+total 2616
+-rw-r--r-- 1 runner runner  133153 Dec 17 04:59 167-admin-ar-addbooking.png
+-rw-r--r-- 1 runner runner   15144 Dec 17 04:59 167-admin-ar-addbooking.xml
+-rw-r--r-- 1 runner runner  122303 Dec 17 04:55 167-admin-en-addbooking.png
+-rw-r--r-- 1 runner runner   14944 Dec 17 04:55 167-admin-en-addbooking.xml
+-rw-r--r-- 1 runner runner  156568 Dec 17 04:56 167-admin-uz4dlg-WRONG.png
+-rw-r--r-- 1 runner runner   18630 Dec 17 04:56 167-admin-uz4dlg-WRONG.xml
+-rw-r--r-- 1 runner runner  152593 Dec 17 04:56 167-admin-uz4dlg-cancelled.png
+-rw-r--r-- 1 runner runner   20239 Dec 17 04:56 167-admin-uz4dlg-cancelled.xml
+-rw-r--r-- 1 runner runner  215182 Dec 17 05:03 167-tourist-ar-bookings.png
+-rw-r--r-- 1 runner runner   18728 Dec 17 05:03 167-tourist-ar-bookings.xml
+-rw-r--r-- 1 runner runner  172939 Dec 17 05:02 L0-profile-ar.png
+-rw-r--r-- 1 runner runner   18310 Dec 17 05:02 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner 1594940 Dec 17 05:03 lc.txt
