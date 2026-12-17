@@ -136,6 +136,7 @@ abstract class AuthScreens extends UiHelpers {
         if ("scanlog".equals(screen)) return T("scan_log");
         if ("roles".equals(screen)) return T("roles");
         if ("settings".equals(screen)) return T("settings");
+        if ("notifs".equals(screen)) return T("notifs");
         if ("walkin".equals(screen)) return T("add_booking");
         return "";
     }
@@ -980,7 +981,10 @@ abstract class AuthScreens extends UiHelpers {
         // already said by the result line, so it is not repeated here.
         long deadline = Store.cancelDeadlineMillis(k);
         if (paidBooking && !unknown && refundDue > 0 && deadline > System.currentTimeMillis()) {
-            f.addView(tv(String.format(java.util.Locale.US, T("cancel_window_until"), Dates.ts(deadline, LN[li])),
+            // The deadline is an instant; it is shown in the trip's own zone, so 24 hours before an
+            // 8:30 departure reads 8:30 the day before on every phone.
+            f.addView(tv(String.format(java.util.Locale.US, T("cancel_window_until"),
+                    Dates.tsIn(deadline, LN[li], Store.TRIP_ZONE)),
                     13, 0xFF4A5560, false), lp(2));
         }
         final Dialog dlg = cardDialog(f, 312);

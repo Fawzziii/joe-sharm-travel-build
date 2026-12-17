@@ -1602,8 +1602,81 @@ class AdminExtra {
         c.addView(sdiv(m));
         srow(m, c, m.T("version_word"), m.appVersion());
         b.addView(c, m.lp(0));
+        // The sample notifications: the desk's own list only, nothing is sent to anybody else.
+        // To retire it, delete this one block and the testNotifs() method.
+        b.addView(m.sectionHead(m.T("test_notifs")), m.lp(12));
+        LinearLayout tc = m.cardPlain(0, 12);
+        tc.addView(m.tv(m.T("test_notifs_note"), 13, MainActivity.MUTED, false));
+        Button send = m.btn(m.T("test_notifs"), MainActivity.NAVY);
+        send.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { testNotifs(m, 0); }
+        });
+        tc.addView(send, m.lp(10));
+        Button send4 = m.btn(m.T("test_notifs_more"), MainActivity.NAVY);
+        send4.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { testNotifs(m, 10); }
+        });
+        tc.addView(send4, m.lp(8));
+        b.addView(tc, m.lp(0));
     }
 
+    /**
+     * Fourteen sample notifications, one every three seconds: the ten push shapes the worker sends
+     * plus the four cases the log adds. Written into the desk's own list only, with TEST everywhere
+     * and no real money. Delete this method and its block above to retire the button.
+     */
+    static void testNotifs(final MainActivity m, final int from) {
+        if (m.store.cloud == null) { m.toast(m.T("price_offline")); return; }
+        // type, title key, code, trip - the same shapes the worker writes, with TEST everywhere.
+        final String[][] shapes = {
+            {"booking",      "notif_new_t",        "TEST01", "TEST TRIP"},
+            {"cancel",       "notif_cancel_t",     "TEST02", "TEST TRIP"},
+            {"pay",          "notif_pay_t",        "TEST03", "TEST TRIP"},
+            {"review",       "notif_review_t",     "TEST04", "TEST TRIP"},
+            {"full",         "notif_full_t",       "TEST05", "TEST TRIP"},
+            {"cancel_you",   "notif_cancel_you_t", "TEST06", "TEST TRIP"},
+            {"trip_change",  "notif_trip_change_t","TEST07", "TEST TRIP"},
+            {"chat_reply",   "notif_chat_t",       "TEST08", "TEST TRIP"},
+            {"pickup",       "notif_pickup_t",     "TEST09", "TEST TRIP"},
+            {"trip_time",    "notif_trip_time_t",  "TEST10", "TEST TRIP"},
+            {"trip_new",     "notif_trip_new_t",   "TEST11", "TEST TRIP"},
+            {"trip_moved",   "notif_move_t",       "TEST12", "TEST TRIP"},
+            {"support_new",  "notif_support_new_t","TEST13", "TEST TRIP"},
+            {"refund",       "notif_refund_t",     "TEST14", "TEST TRIP"}
+        };
+        // Ten shapes in one press, the other four in the next: two seconds apart, so the phone
+        // shows them one after another without asking anyone to watch it for a minute.
+        final int upto = Math.min(shapes.length, from + 10);
+        for (int i = from; i < upto; i++) {
+            final String[] sh = shapes[i];
+            final int idx = i;
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                public void run() {
+                    java.util.Map<String,Object> args = new java.util.HashMap<String,Object>();
+                    args.put("name", "TEST");
+                    args.put("code", sh[2]);
+                    args.put("trip", sh[3]);
+                    args.put("amount", "0");
+                    args.put("cur", "USD");
+                    java.util.Map<String,Object> n = new java.util.HashMap<String,Object>();
+                    n.put("type", sh[0]);
+                    n.put("role", m.store.cloud != null && m.store.cloud.isAdmin() ? "admin" : "tourist");
+                    n.put("refId", sh[2]);
+                    n.put("titleKey", sh[1]);
+                    n.put("args", args);
+                    n.put("test", true);
+                    n.put("needsReply", false);
+                    // One bucket per sample, so pressing the button twice replaces the rows instead
+                    // of doubling them: the same dedupe rule the real writer follows.
+                    m.store.cloud.writeNotif(n, "test|" + sh[0] + "|" + idx);
+                    // Ungrouped: the samples must stand as separate lines, not fold into one summary.
+                    Notif.post(m, m.T("test_notifs"), sh[2] + " \u00B7 " + sh[3],
+                            7000 + idx, Notif.CH_NEWS, null, false);
+                }
+            }, (i - from) * 2000L);
+        }
+        m.toast(m.T("test_notifs_done"));
+    }
 
     /** One read-only row: a 13sp muted label and its 15sp bold value, on a 56dp line. */
     static void srow(MainActivity m, LinearLayout c, String label, String value) {

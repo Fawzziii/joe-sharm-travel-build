@@ -82,6 +82,9 @@ abstract class UiWidgets extends UiBase {
 
     void bookingNotification(BookingEvents.Ev ev) {
         Store.User u = store.session();
+        // The in-app log, from the same event that becomes the banner. One call, so 1.72 retires
+        // the app as a writer by deleting this line and NotifLog.java.
+        NotifLog.fromEvent((MainActivity) this, ev);
         if (ev.kind == BookingEvents.BROADCAST) {
             Notif.post((MainActivity) this, ev.bcastTitle, ev.bcastBody, nid(ev), Notif.CH_NEWS);
             return;
@@ -1833,6 +1836,12 @@ abstract class UiWidgets extends UiBase {
             if (rtl()) hlp.leftMargin = dp(4); else hlp.rightMargin = dp(4);
             row.addView(heartWrap, hlp);
         }
+        // The bell is for both roles: a tourist reads their own log, the desk reads everything.
+        if (u != null) {
+            LinearLayout.LayoutParams blp2 = new LinearLayout.LayoutParams(dp(44), dp(44));
+            if (rtl()) blp2.leftMargin = dp(4); else blp2.rightMargin = dp(4);
+            row.addView(bellButton(), blp2);
+        }
         android.view.View av = avatar(u == null ? "" : u.photo, nm, 44);
         LinearLayout.LayoutParams avlp = new LinearLayout.LayoutParams(dp(44), dp(44));
         // A gap, so the name never touches the avatar in either direction.
@@ -1841,6 +1850,201 @@ abstract class UiWidgets extends UiBase {
         b.addView(row, lp(6));
     }
 
+
+
+    // ---------- the bell and the notification log ----------
+
+    /**
+     * The row's title comes from the stored key, never from stored text: a tourist who switches
+     * language must not find yesterday's notifications in the language they left behind.
+     */
+    String notifTitle(java.util.Map<String,Object> m) {
+        String key = m.get("titleKey") == null ? "" : String.valueOf(m.get("titleKey"));
+        if (!key.isEmpty()) return T(key);
+        String type = m.get("type") == null ? "" : String.valueOf(m.get("type"));
+        if ("booking".equals(type)) return T("notif_new_t");
+        if ("cancel".equals(type)) return T("notif_cancel_t");
+        if ("cancel_you".equals(type)) return T("notif_cancel_you_t");
+        if ("pay".equals(type)) return T("notif_pay_t");
+        if ("review".equals(type)) return T("notif_review_t");
+        if ("full".equals(type)) return T("notif_full_t");
+        if ("trip_change".equals(type)) return T("notif_trip_change_t");
+        if ("trip_moved".equals(type)) return T("notif_move_t");
+        if ("trip_new".equals(type)) return T("notif_trip_new_t");
+        if ("chat_reply".equals(type)) return T("notif_chat_t");
+        if ("support_new".equals(type)) return T("notif_support_new_t");
+        if ("pickup".equals(type)) return T("notif_pickup_t");
+        if ("trip_time".equals(type)) return T("notif_trip_time_t");
+        return T("notifs");
+    }
+
+    /** The second line: the stored arguments, joined the way the push joins them. */
+    String notifBody(java.util.Map<String,Object> m) {
+        Object raw = m.get("args");
+        java.util.Map<?,?> args = raw instanceof java.util.Map ? (java.util.Map<?,?>) raw : null;
+        String name = arg(args, "name"), code = arg(args, "code"), trip = arg(args, "trip");
+        String date = arg(args, "date"), amount = arg(args, "amount"), cur = arg(args, "cur");
+        StringBuilder sb = new StringBuilder();
+        if (!name.isEmpty()) sb.append(name);
+        if (!code.isEmpty()) sb.append(sb.length() > 0 ? " \u00B7 " : "").append(code);
+        if (!trip.isEmpty()) sb.append(sb.length() > 0 ? " \u00B7 " : "").append(trip);
+        if (!date.isEmpty()) sb.append(sb.length() > 0 ? " \u00B7 " : "").append(date);
+        if (!amount.isEmpty() && !"0".equals(amount)) {
+            sb.append(sb.length() > 0 ? " \u00B7 " : "").append(amount);
+            if (!cur.isEmpty()) sb.append(" ").append(cur);
+        }
+        return sb.toString();
+    }
+
+    static String arg(java.util.Map<?,?> args, String key) {
+        if (args == null) return "";
+        Object v = args.get(key);
+        return v == null ? "" : String.valueOf(v);
+    }
+
+    /**
+     * The relative time the log shows: now, minutes, one hour, then the clock, then yesterday,
+     * then a date. Never "5 days ago": a number that big stops meaning anything.
+     */
+    String relTime(long ts) {
+        if (ts <= 0) return "";
+        long now = System.currentTimeMillis();
+        long s = Math.max(0, (now - ts) / 1000);
+        if (s < 60) return T("t_now");
+        if (s < 3600) return String.format(java.util.Locale.US, T("t_min"), nd(String.valueOf(s / 60)));
+        if (s < 7200) return T("t_hour1");
+        String today = Dates.dayKey(now), that = Dates.dayKey(ts);
+        if (today.equals(that)) {
+            java.util.Date d = new java.util.Date(ts);
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("h:mm a", java.util.Locale.ENGLISH);
+            return f.format(d);
+        }
+        if (Dates.dayKey(now - 86400000L).equals(that)) return T("t_yesterday");
+        return Dates.dayMonth(ts, li);
+    }
+
+    /** The bell: unread count as a badge, tap opens the log. */
+    android.view.View bellButton() {
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.addView(vicon(R.drawable.ic_bell, NAVY, 24),
+                new android.widget.FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+        int n = store.cloud == null ? 0 : store.cloud.unreadNotifs();
+        if (n > 0) {
+            TextView badge = tv(n > 9 ? "9+" : String.valueOf(n), 11, Color.WHITE, true);
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackground(round(0xFFC0392B, 20));
+            badge.setIncludeFontPadding(false);
+            android.widget.FrameLayout.LayoutParams blp = new android.widget.FrameLayout.LayoutParams(
+                    dp(18), dp(18), Gravity.TOP | Gravity.END);
+            blp.topMargin = dp(2);
+            blp.rightMargin = dp(2);
+            box.addView(badge, blp);
+        }
+        box.setContentDescription(T("notifs"));
+        box.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openNotifs(); }
+        });
+        return box;
+    }
+
+    /** One place decides where the bell goes, so the two headers cannot drift apart. */
+    void openNotifs() {
+        if (isGuest()) { promptSignIn(); return; }
+        screen = "notifs";
+        render();
+    }
+
+    /** The log itself: newest first, unread marked, one tap reads a row. */
+    void notifsScreen(LinearLayout b) {
+        final java.util.List<java.util.Map<String,Object>> list =
+                store.cloud == null ? new java.util.ArrayList<java.util.Map<String,Object>>() : store.cloud.notifs();
+        if (list.isEmpty()) {
+            LinearLayout c = new LinearLayout(this);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setGravity(Gravity.CENTER);
+            c.addView(vicon(R.drawable.ic_bell, 0xFFEDE6D6, 48), new LinearLayout.LayoutParams(dp(48), dp(48)));
+            TextView t1 = tv(T("no_notifs"), 16, NAVY, true);
+            t1.setGravity(Gravity.CENTER);
+            c.addView(t1, lp(10));
+            TextView t2 = tv(T("no_notifs_sub"), 13, MUTED, false);
+            t2.setGravity(Gravity.CENTER);
+            c.addView(t2, lp(4));
+            LinearLayout wrap = (LinearLayout) card(24);
+            wrap.addView(c);
+            b.addView(wrap, lp(24));
+            return;
+        }
+        if (store.cloud != null && store.cloud.unreadNotifs() > 0) {
+            TextView all = textLink(T("mark_all_read"));
+            all.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+            all.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.cloud.markAllNotifsRead(); render(); }
+            });
+            b.addView(all, lp(6));
+        }
+        for (final java.util.Map<String,Object> m : list) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinimumHeight(dp(72));
+            row.setPadding(0, dp(12), 0, dp(12));
+            boolean read = CloudStore.isNotifRead(m);
+            if (!read) {
+                View dot = new View(this);
+                dot.setBackground(round(0xFFC8A24A, 8));
+                LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(8), dp(8));
+                if (rtl()) dlp.leftMargin = dp(8); else dlp.rightMargin = dp(8);
+                row.addView(dot, dlp);
+            }
+            String type = m.get("type") == null ? "" : String.valueOf(m.get("type"));
+            boolean money = "booking".equals(type) || "pay".equals(type);
+            boolean bad = "cancel".equals(type) || "cancel_you".equals(type) || "refund".equals(type);
+            boolean chat = "chat_reply".equals(type) || "support_new".equals(type);
+            int bg = money ? 0xFFE6F0E9 : bad ? 0xFFFBEAEA : chat ? 0xFFEDF2F7 : 0xFFF7F2E8;
+            LinearLayout ic = new LinearLayout(this);
+            ic.setGravity(Gravity.CENTER);
+            ic.setBackground(round(bg, 36));
+            ic.addView(vicon(chat ? R.drawable.ic_bell : R.drawable.ic_ticket,
+                    money ? 0xFF157347 : bad ? 0xFFC0392B : chat ? NAVY : 0xFF8A6A1F, 18),
+                    new LinearLayout.LayoutParams(dp(18), dp(18)));
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(36), dp(36));
+            if (rtl()) ilp.leftMargin = dp(10); else ilp.rightMargin = dp(10);
+            row.addView(ic, ilp);
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout trow = new LinearLayout(this);
+            trow.setGravity(Gravity.CENTER_VERTICAL);
+            trow.addView(tv(notifTitle(m), 14, NAVY, true),
+                    new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            Object created = m.get("createdAt");
+            long ts = created instanceof Number ? ((Number) created).longValue() : 0;
+            trow.addView(tv(relTime(ts), 11, 0xFF4A5560, false));
+            if (rtl()) mirrorRow(trow);
+            col.addView(trow);
+            String body = notifBody(m);
+            Object cnt = m.get("count");
+            int n = cnt instanceof Number ? ((Number) cnt).intValue() : 1;
+            if (n > 1) body = body + "  \u00D7" + n;
+            if (!body.isEmpty()) {
+                TextView bv = tv(body, 13, 0xFF4A5560, false);
+                bv.setMaxLines(2);
+                bv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                col.addView(bv, lp(2));
+            }
+            row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    Object id = m.get("id");
+                    if (id != null && store.cloud != null) store.cloud.markNotifRead(String.valueOf(id));
+                }
+            });
+            b.addView(row);
+            View hair = new View(this);
+            hair.setBackgroundColor(0xFFEDE6D6);
+            LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
+            hlp.leftMargin = dp(16);
+            b.addView(hair, hlp);
+        }
+    }
 
 
     /** Section title with a gold "see all" link on the far side. */

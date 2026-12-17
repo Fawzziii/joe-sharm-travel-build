@@ -198,6 +198,8 @@ public class Store {
                 o.put("am", am); o.put("slots", slots); o.put("gallery", gallery); o.put("endsAt", endsAt);
                 o.put("guideName", guideName); o.put("guidePhone", guidePhone); o.put("pickups", pickups); o.put("plan", plan);
                 o.put("childPrice", childPrice); o.put("seasonPercent", seasonPercent);
+                // Only when the desk typed them: a trip without coordinates keeps the key absent.
+                if (hasGeo()) { o.put("lat", lat); o.put("lon", lon); }
                 o.put("seasonFrom", seasonFrom); o.put("seasonTo", seasonTo);
             } catch (Exception e) { android.util.Log.w("JSStore", "trip could not be written", e); }
             return o;
@@ -853,7 +855,8 @@ public class Store {
         // A booking that carries only a day is treated as leaving at the end of that day.
         String when = b.date == null ? "" : b.date.trim();
         if (when.length() == 10) when = when + " 23:59";
-        java.util.Date t = Dates.parse(when);
+        // Sharm time: the stored wall clock is the trip's own clock, never the phone's.
+        java.util.Date t = Dates.parseIn(when, TRIP_ZONE);
         if (t == null) return Double.NaN;
         return (t.getTime() - System.currentTimeMillis()) / 3600000.0;
     }
@@ -861,6 +864,9 @@ public class Store {
     /** The cancellation window, in hours before departure. One number, one place. */
     /** The free-cancellation window, in hours before departure. One number, one place. */
     public static final int CANCEL_WINDOW_HOURS = 24;
+
+    /** Every departure time in the data is Sharm wall clock. One name for it, used by every sum. */
+    public static final String TRIP_ZONE = "Africa/Cairo";
 
     /**
      * Cancelling closes CANCEL_WINDOW_HOURS before departure. A departure whose time cannot be read
@@ -877,7 +883,7 @@ public class Store {
         if (b == null) return 0;
         String when = b.date == null ? "" : b.date.trim();
         if (when.length() == 10) when = when + " 23:59";
-        java.util.Date t = Dates.parse(when);
+        java.util.Date t = Dates.parseIn(when, TRIP_ZONE);
         return t == null ? 0 : t.getTime() - CANCEL_WINDOW_HOURS * 3600000L;
     }
 

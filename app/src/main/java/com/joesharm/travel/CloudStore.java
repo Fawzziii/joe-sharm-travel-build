@@ -456,12 +456,14 @@ final class CloudStore {
     }
 
     void stop() {
+        if (notifsWatch != null) { notifsWatch.remove(); notifsWatch = null; }
         for(ListenerRegistration l:listeners)l.remove(); listeners.clear();
         for(ListenerRegistration l:depListeners.values())l.remove(); depListeners.clear(); deps.clear();
     }
     private boolean roleSwitching = false;
     private void startListeners() {
         stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
+        startNotifsWatch();
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
         tripsLoaded = false; tripsFailed = false;
@@ -1347,6 +1349,84 @@ final class CloudStore {
             }
             done.ok(out);
         });
+    }
+
+    // ---------- the notification log: notifs/{uid}/items ----------
+
+    /** The signed-in account's own log, newest first. Read live, never written by another client. */
+    private List<Map<String,Object>> notifs = new ArrayList<>();
+    private ListenerRegistration notifsWatch;
+
+    List<Map<String,Object>> notifs() { return notifs; }
+
+    int unreadNotifs() {
+        int n = 0;
+        for (Map<String,Object> m : notifs) if (!isNotifRead(m)) n++;
+        return n;
+    }
+
+    /**
+     * Starts the log for the signed-in account. The worker writes the rows for events that reach
+     * somebody else; the app only ever writes into its own list (the test button).
+     */
+    void startNotifsWatch() {
+        if (notifsWatch != null) return;
+        final String uid = writeUid();
+        if (uid.isEmpty()) return;
+        notifsWatch = db.collection("notifs").document(uid).collection("items")
+            .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100)
+            .addSnapshotListener((qs, e) -> {
+                if (e != null || qs == null) return;
+                List<Map<String,Object>> out = new ArrayList<>();
+                for (DocumentSnapshot d : qs.getDocuments()) {
+                    Map<String,Object> m = d.getData() == null ? new HashMap<String,Object>() : new HashMap<>(d.getData());
+                    m.put("id", d.getId());
+                    out.add(m);
+                }
+                notifs = out;
+                changed();
+            });
+    }
+
+    /** One row, read. Only the read flag moves; the words stay as they were written. */
+    void markNotifRead(String id) {
+        if (id == null || id.isEmpty()) return;
+        Map<String,Object> m = new HashMap<String,Object>();
+        m.put("readAt", System.currentTimeMillis());
+        db.collection("notifs").document(writeUid()).collection("items").document(id)
+          .update(m)
+          .addOnFailureListener(e -> android.util.Log.w("JSNotif", "mark read failed", e));
+    }
+
+    void markAllNotifsRead() {
+        for (Map<String,Object> m : new ArrayList<>(notifs))
+            if (!isNotifRead(m)) markNotifRead(String.valueOf(m.get("id")));
+    }
+
+    /** A row is read when it carries a readAt stamp; an absent or zero stamp means unread. */
+    static boolean isNotifRead(Map<String,Object> m) {
+        Object v = m.get("readAt");
+        return v instanceof Number && ((Number) v).longValue() > 0;
+    }
+
+    /**
+     * The one writer a client is allowed to be: its own list, keyed by the dedupe key so the same
+     * event can never become two rows. set(), never add().
+     */
+    void writeNotif(Map<String,Object> m, String dedupeKey) {
+        final String uid = writeUid();
+        if (uid.isEmpty() || m == null) return;
+        String id = dedupeKey == null || dedupeKey.trim().isEmpty()
+                ? "n" + System.currentTimeMillis() : dedupeKey.trim();
+        // A document id may not carry a slash; the key is type|ref|bucket, so this is the only risk.
+        id = id.replace('/', '_');
+        m.put("dedupeKey", id);
+        if (!m.containsKey("createdAt")) m.put("createdAt", System.currentTimeMillis());
+        if (!m.containsKey("readAt")) m.put("readAt", 0);
+        if (!m.containsKey("count")) m.put("count", 1);
+        db.collection("notifs").document(uid).collection("items").document(id)
+          .set(m, SetOptions.merge())
+          .addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif write failed", e));
     }
 
     /** The newest activity lines, live. Caller removes the listener when its sheet closes. */

@@ -1429,6 +1429,13 @@ abstract class BookingScreens extends ExtraScreens {
         pickups.setSingleLine(false);
         pickups.setMinLines(2);
         pickups.setText(editing == null ? "" : editing.pickups);
+        // Where the trip actually is. Empty means unknown, and unknown shows no distance at all.
+        final EditText latF = field(T("f_lat"), false);
+        latF.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        latF.setText(editing == null || !editing.hasGeo() ? "" : String.valueOf(editing.lat));
+        final EditText lonF = field(T("f_lon"), false);
+        lonF.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        lonF.setText(editing == null || !editing.hasGeo() ? "" : String.valueOf(editing.lon));
 
         final String[] cat = {editing == null ? "all-excursions" : Store.catOf(editing)};
         final String[] mode = {editing == null ? "dates" : Sched.mode(editing)};
@@ -1629,6 +1636,16 @@ abstract class BookingScreens extends ExtraScreens {
                 try { seatsVal = Integer.parseInt(seatsIn); }
                 catch (Exception e) { toast(T("seats_bad")); seats.requestFocus(); return; }
                 if (seatsVal < 1) { toast(T("seats_bad")); seats.requestFocus(); return; }
+                final String latIn = latF.getText().toString().trim();
+                final String lonIn = lonF.getText().toString().trim();
+                double latVal = Double.NaN, lonVal = Double.NaN;
+                if (!latIn.isEmpty() || !lonIn.isEmpty()) {
+                    try { latVal = Double.parseDouble(latIn); lonVal = Double.parseDouble(lonIn); }
+                    catch (Exception e) { toast(T("coord_bad")); latF.requestFocus(); return; }
+                    if (latVal < -90 || latVal > 90 || lonVal < -180 || lonVal > 180) {
+                        toast(T("coord_bad")); latF.requestFocus(); return;
+                    }
+                }
                 final String hoursIn = hours.getText().toString().trim();
                 final int hoursVal;
                 try { hoursVal = Integer.parseInt(hoursIn); }
@@ -1656,6 +1673,8 @@ abstract class BookingScreens extends ExtraScreens {
                 t.guidePhone = guidePhone.getText().toString().trim();
                 t.pickups = pickups.getText().toString().trim();
                 t.plan = planField.getText().toString().trim();
+                t.lat = latVal;
+                t.lon = lonVal;
                 t.cat = cat[0];
                 t.mode = mode[0];
                 t.weekdays = weekdays[0];

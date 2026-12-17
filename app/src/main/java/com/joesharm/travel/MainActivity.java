@@ -270,6 +270,7 @@ public class MainActivity extends BookingScreens {
         else if ("scanlog".equals(screen)) AdminExtra.scanLogScreen(this, body);
         else if ("roles".equals(screen)) AdminExtra.rolesScreen(this, body);
         else if ("settings".equals(screen)) AdminExtra.settingsScreen(this, body);
+        else if ("notifs".equals(screen)) notifsScreen(body);
         else if ("walkin".equals(screen)) AdminExtra.walkInScreen(this, body);
         if (store.cloud != null && store.cloud.fromCache) body.addView(offlineBanner(), 0);
         sv.addView(body);

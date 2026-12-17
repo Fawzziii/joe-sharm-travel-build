@@ -126,15 +126,53 @@ public class Dates {
     }
 
     static Date parse(String s) {
+        return parseIn(s, null);
+    }
+
+    /**
+     * Reads a stored wall clock in a named zone. A departure time is Sharm time, not the reader's:
+     * parsing it in the device zone and showing the result in Sharm time is what put the free
+     * cancellation deadline two hours late on a phone set to UTC.
+     */
+    static Date parseIn(String s, String zoneId) {
         String[] pats = {"yyyy-MM-dd HH:mm", "yyyy-MM-dd"};
         for (String p : pats) {
             try {
                 SimpleDateFormat f = new SimpleDateFormat(p, Locale.US);
                 f.setLenient(false);
+                if (zoneId != null) f.setTimeZone(java.util.TimeZone.getTimeZone(zoneId));
                 return f.parse(s);
             } catch (Exception ignored) { }
         }
         return null;
+    }
+
+    /** Formats an epoch-millis instant in a named zone, whatever zone the screen is pinned to. */
+    public static String tsIn(long millis, String lang, String zoneId) {
+        java.util.TimeZone keep = DISPLAY.get();
+        DISPLAY.set(java.util.TimeZone.getTimeZone(zoneId));
+        try { return ts(millis, lang); }
+        finally { DISPLAY.set(keep); }
+    }
+
+    /** "2026-12-17" in the zone the screen reads, for grouping and for "is this today". */
+    static String dayKey(long millis) {
+        java.util.TimeZone z = DISPLAY.get();
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        if (z != null) f.setTimeZone(z);
+        return f.format(new Date(millis));
+    }
+
+    /** "12 Dec" in the reader's language, for a row older than yesterday. */
+    static String dayMonth(long millis, int lang) {
+        String code = (lang >= 0 && lang < UiBase.LN.length) ? UiBase.LN[lang] : "en";
+        Locale loc = "ru".equals(code) ? new Locale("ru")
+                : "it".equals(code) ? Locale.ITALIAN
+                : "ar".equals(code) ? Locale.forLanguageTag("ar-u-nu-latn") : Locale.ENGLISH;
+        SimpleDateFormat f = new SimpleDateFormat("d MMM", loc);
+        java.util.TimeZone z = DISPLAY.get();
+        if (z != null) f.setTimeZone(z);
+        return f.format(new Date(millis));
     }
 
     /** Formats a stored "HH:mm" time of day for the given language. */

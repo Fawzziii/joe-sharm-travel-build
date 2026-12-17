@@ -12,6 +12,13 @@ import java.util.Map;
  */
 public class PushService extends FirebaseMessagingService {
 
+    /**
+     * The one code the app shows money in. It is USD by decision, not by accident: the day a
+     * currency choice comes back, this is the line that changes.
+     */
+    static final String CUR_CODE = "USD";
+
+
     private static void lg(String s) { android.util.Log.e("JSPush", s); }
 
     @Override public void onMessageReceived(RemoteMessage m) {
@@ -54,7 +61,7 @@ public class PushService extends FirebaseMessagingService {
                 StringBuilder pb = new StringBuilder();
                 if (d.get("code") != null && !d.get("code").isEmpty()) pb.append(d.get("code")).append(" \u00B7 ");
                 if (!name.isEmpty()) pb.append(name).append(" \u00B7 ");
-                pb.append(usd).append(" USD");
+                pb.append(usd).append(" ").append(CUR_CODE);
                 if (!trip.isEmpty()) pb.append(" \u00B7 ").append(trip);
                 body = pb.toString();
                 channel = Notif.CH_BOOKING; kind = BookingEvents.PAYMENT;

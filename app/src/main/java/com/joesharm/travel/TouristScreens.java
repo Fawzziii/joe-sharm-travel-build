@@ -950,7 +950,9 @@ abstract class TouristScreens extends AuthScreens {
         bell.setBackground(bg);
         bell.setElevation(dp(2));
         bell.setContentDescription(T("a11y_notifications"));
-        bell.setOnClickListener(v -> { if (isGuest()) promptSignIn(); else { tab = 2; render(); } });
+        // The bell used to open the bookings tab: it promised notifications and delivered a list of
+        // trips. It opens the log now.
+        bell.setOnClickListener(v -> openNotifs());
         txt.setPadding(0, 0, dp(12), 0);
         ImageView srch = new ImageView(this);
         srch.setImageResource(R.drawable.ic_search);

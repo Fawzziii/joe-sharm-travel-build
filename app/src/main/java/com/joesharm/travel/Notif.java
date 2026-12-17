@@ -111,11 +111,20 @@ final class Notif {
     }
 
     static void post(Context c, String title, String body, int id, String channelId) {
-        post(c, title, body, id, channelId, null);
+        post(c, title, body, id, channelId, null, true);
     }
 
-    /** extras carries jst_bk / jst_date so a tap lands on that booking, not just the home tab. */
     static void post(Context c, String title, String body, int id, String channelId, android.os.Bundle extras) {
+        post(c, title, body, id, channelId, extras, true);
+    }
+
+    /**
+     * grouped=false posts a notification that stands on its own: no group, no summary card over it.
+     * A group summary collapses every member into ONE line in the shade, which is right for a day
+     * of bookings and wrong for a row of samples somebody is counting.
+     */
+    static void post(Context c, String title, String body, int id, String channelId,
+                     android.os.Bundle extras, boolean grouped) {
         boolean cp = canPost(c), en = enabled(c, channelId);
         android.util.Log.e("JSPush", "Notif.post channel=" + channelId + " canPost=" + cp + " enabled=" + en);
         if (!cp) return;
@@ -131,12 +140,12 @@ final class Notif {
                 .setContentText(body)
                 .setStyle(new android.app.Notification.BigTextStyle().bigText(body))
                 .setContentIntent(openApp(c, extras, id))
-                .setGroup(GROUP)
                 .setCategory(android.app.Notification.CATEGORY_EVENT)
                 .setColor(0xFF0A1F33)
                 .setVisibility(android.app.Notification.VISIBILITY_PUBLIC)
                 .setShowWhen(true)
                 .setAutoCancel(true);
+        if (grouped) b.setGroup(GROUP);
         if (Build.VERSION.SDK_INT < 26) {
             b.setPriority(android.app.Notification.PRIORITY_HIGH)
                     .setDefaults(android.app.Notification.DEFAULT_SOUND
@@ -145,7 +154,8 @@ final class Notif {
                     .setSound(soundUri(c, soundFor(channelId)));
         }
         nm.notify(id, b.build());
-        android.util.Log.e("JSPush", "Notif.post notify() done id=" + id);
+        android.util.Log.e("JSPush", "Notif.post notify() done id=" + id + " grouped=" + grouped);
+        if (!grouped) return;
         // The group summary keeps many notifications collapsed under one heading. It sits on
         // the silent channel so the collapse never plays a second sound.
         android.app.Notification.Builder sum = Build.VERSION.SDK_INT >= 26
