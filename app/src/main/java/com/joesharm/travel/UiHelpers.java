@@ -1370,6 +1370,38 @@ abstract class UiHelpers extends UiWidgets {
     }
 
 
+    /** From the moment the trip starts until a week after it: the window for writing somebody off. */
+    boolean noShowWindow(Store.Booking k) {
+        String now = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
+                .format(new java.util.Date());
+        String start = k.date == null ? "" : k.date;
+        if (start.length() < 16) return false;
+        if (start.compareTo(now) > 0) return false;
+        java.util.Date d = Dates.parse(start);
+        if (d == null) return false;
+        return System.currentTimeMillis() <= d.getTime() + 7L * 24L * 60L * 60L * 1000L;
+    }
+
+    /** Writes the mark, or takes it back. No money moves either way: the seat stays burned. */
+    void writeNoShow(final Store.Booking k, final boolean mark, final Dialog dlg) {
+        if (store.cloud == null) { toast(T("err_generic")); return; }
+        Store.User me = store.session();
+        final String by = me == null || me.name == null ? "" : me.name;
+        CloudStore.Done<Void> done = new CloudStore.Done<Void>() {
+            public void ok(Void v) {
+                k.status = mark ? "noShow" : "confirmed";
+                k.noShowBy = mark ? by : "";
+                k.noShowAt = mark ? System.currentTimeMillis() : 0L;
+                dlg.dismiss();
+                toast(mark ? T("no_show_done") : T("st_booked"));
+                render();
+            }
+            public void fail(Exception e) { showError(e); }
+        };
+        if (mark) store.cloud.markNoShow(k.id, by, done);
+        else store.cloud.clearNoShow(k.id, done);
+    }
+
     /** The gate: a valid ticket offers a check-in, a used or cancelled one offers nothing. */
     void ticketSheet(final Store.Booking k) {
         LinearLayout f = new LinearLayout(this);
@@ -1424,6 +1456,36 @@ abstract class UiHelpers extends UiWidgets {
             f.addView(in, ip);
             // No money on the scan screen: the gate is counting people in the sun, and a cash
             // button there is a wrong tap waiting to happen. Cash lives in the booking details.
+        }
+        // "Did not show up" is plain text under the boarding button, never beside it: boarding is the
+        // action, this is the exception. It appears only after the trip has started, and only for a
+        // week: before that the desk cancels, and long after it nobody remembers who was on the bus.
+        if (!cancelled && noShowWindow(k)) {
+            final boolean marked = "noShow".equals(k.status);
+            TextView ns = tv(marked ? T("no_show_undo") : T("no_show"), 12, 0xFF4A5560, true);
+            ns.setGravity(Gravity.CENTER);
+            ns.setSingleLine(true);
+            ns.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (marked) { writeNoShow(k, false, dlg); return; }
+                    final AlertDialog ask = new AlertDialog.Builder(UiHelpers.this)
+                            .setTitle(T("no_show_q"))
+                            .setPositiveButton(T("no_show_yes"), new android.content.DialogInterface.OnClickListener() {
+                                public void onClick(android.content.DialogInterface d2, int w2) { writeNoShow(k, true, dlg); }
+                            })
+                            .setNegativeButton(T("back"), null).create();
+                    ask.setOnShowListener(new android.content.DialogInterface.OnShowListener() {
+                        public void onShow(android.content.DialogInterface d2) {
+                            ask.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(RED);
+                        }
+                    });
+                    ask.show();
+                }
+            });
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
+            np.topMargin = dp(12);
+            f.addView(ns, np);
         }
         TextView close = textLink(T("close"));
         close.setGravity(Gravity.CENTER);

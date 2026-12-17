@@ -1136,11 +1136,16 @@ abstract class BookingScreens extends ExtraScreens {
                 links.addView(cx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (rtl()) mirrorRow(links);
                 c.addView(links, lp(6));
-                Store.Trip rt = store.trip(k.tripId);
-                if (rt != null && tripEnded(k) && !reviewed(k.tripId)) {
-                    Button rv = btn(T("review_prompt"), 0xFFC8A24A);
+                // The review belongs to this booking, not to the trip: one review per booking, and the
+                // same door the bookings list opens, so there is no second way in.
+                if (tripEnded(k) && !k.cancelled()) {
+                    final Store.Review mine = store.cloud == null ? null : store.cloud.reviewFor(k.id);
+                    Button rv = mine == null ? btn(T("rate_trip"), 0xFFC8A24A) : btnOutline(T("see_review"), TEAL);
                     rv.setOnClickListener(new View.OnClickListener() {
-                        public void onClick(View v) { reviewDialog(rt); }
+                        public void onClick(View v) {
+                            if (mine != null) { showMyReview(mine); return; }
+                            reviewDialog(k.tripId, k.id);
+                        }
                     });
                     c.addView(rv, lp(8));
                 }

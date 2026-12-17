@@ -214,6 +214,18 @@ public class Strings {
         P("ticket_code", "Ticket code", "Код билета", "Codice biglietto", "كود التذكرة");
         P("payment_method", "Payment method", "\u0421\u043f\u043e\u0441\u043e\u0431 \u043e\u043f\u043b\u0430\u0442\u044b", "Metodo di pagamento", "طريقة الدفع");
         P("st_booked", "Booked", "Забронировано", "Prenotato", "محجوز");
+        P("no_show", "No-show", "Не пришёл", "Non presentato", "مجاش");
+        P("no_show_q", "The customer did not show up?", "Клиент не пришёл?", "Il cliente non si è presentato?", "العميل مجاش؟");
+        P("no_show_yes", "Yes, no-show", "Да, не пришёл", "Sì, non presentato", "أيوه، مجاش");
+        P("no_show_undo", "Undo no-show", "Отменить отметку", "Annulla non presentato", "تراجع عن مجاش");
+        P("no_show_done", "Recorded: did not show up", "Отмечено: не пришёл", "Registrato: non presentato", "اتسجل: مجاش");
+        P("no_show_tag", "Did not show up", "Не пришёл", "Non presentato", "مجاش");
+        P("rate_trip", "Rate your trip", "Оцените поездку", "Valuta il viaggio", "قيّم رحلتك");
+        P("see_review", "See your review", "Ваш отзыв", "La tua recensione", "شوف تقييمك");
+        P("verified_visit", "Verified visit", "Посещение подтверждено", "Visita verificata", "زيارة مؤكدة");
+        P("attended_n", "Attended", "Пришли", "Presenti", "حضروا");
+        P("no_show_n", "No-show", "Не пришли", "Non presentati", "مجاش");
+        P("pending_n", "Still to come", "Ожидаются", "Ancora attesi", "لسه");
         P("close", "Close", "Закрыть", "Chiudi", "إغلاق");
         P("paid_tag", "Paid", "Оплачено", "Pagato", "مدفوع");
         P("deposit_tag", "Deposit paid", "Внесён аванс", "Acconto versato", "عربون مدفوع");

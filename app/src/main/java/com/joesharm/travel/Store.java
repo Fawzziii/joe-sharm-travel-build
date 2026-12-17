@@ -272,6 +272,9 @@ public class Store {
         public String scannedBy = "";
         /** Who cancelled the booking: the tourist themselves or the admin. Empty while confirmed. */
         public String cancelledBy = "";
+        /** When the desk wrote the customer off as a no-show, and by whom. 0 means not marked. */
+        public long noShowAt = 0;
+        public String noShowBy = "";
         public long cancelledAt = 0;
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
         public String endsAt = "";
@@ -357,6 +360,7 @@ public class Store {
             b.tripDocId = o.optString("tripDocId"); b.departureKey = o.optString("departureKey");
             b.title = o.optString("title"); b.date = o.optString("date"); b.uid = o.optString("uid");
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
+            b.noShowAt = o.optLong("noShowAt", 0); b.noShowBy = o.optString("noShowBy", "");
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
             b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
@@ -407,6 +411,8 @@ public class Store {
 
     public static class Review {
         public String id = "", tripId = "", uid = "", name = "", comment = "";
+        /** The booking this review belongs to. Empty on reviews written before the link existed. */
+        public String bookingId = "";
         public int rating = 5;
         public boolean hidden = false;
         public long ts = 0;
@@ -421,13 +427,15 @@ public class Store {
                 o.put("id", id); o.put("tripId", tripId); o.put("uid", uid); o.put("name", name);
                 o.put("comment", comment); o.put("rating", rating); o.put("hidden", hidden); o.put("ts", ts);
                 o.put("reply", reply); o.put("replyTs", replyTs);
+                // Only when it is known: the create rule ties the document id to this field.
+                if (bookingId != null && !bookingId.isEmpty()) o.put("bookingId", bookingId);
                 JSONArray a = new JSONArray(); for (String p : photos) a.put(p); o.put("photos", a);
             } catch (Exception e) { android.util.Log.w("JSStore", "review could not be written", e); }
             return o;
         }
         static Review from(JSONObject o) {
             Review r = new Review();
-            r.id = o.optString("id"); r.tripId = o.optString("tripId"); r.uid = o.optString("uid");
+            r.id = o.optString("id"); r.tripId = o.optString("tripId"); r.bookingId = o.optString("bookingId"); r.uid = o.optString("uid");
             r.name = o.optString("name"); r.comment = o.optString("comment");
             r.rating = o.optInt("rating", 5); r.hidden = o.optBoolean("hidden", false); r.ts = o.optLong("ts");
             r.reply = o.optString("reply"); r.replyTs = o.optLong("replyTs");

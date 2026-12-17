@@ -968,8 +968,14 @@ class AdminExtra {
                 b.addView(dh);
             }
             // People, not bookings: a party of three boards three.
-            int people = 0, in = 0;
-            for (Store.Booking k : rows) { people += k.seats; if (k.usedAt > 0) in += k.seats; }
+            // Three numbers, not two: a party that never turned up is neither boarded nor waiting.
+            int people = 0, in = 0, gone = 0;
+            for (Store.Booking k : rows) {
+                people += k.seats;
+                if (k.usedAt > 0) in += k.seats;
+                else if ("noShow".equals(k.status)) gone += k.seats;
+            }
+            int pending = Math.max(0, people - in - gone);
             LinearLayout c = new LinearLayout(m);
             c.setOrientation(LinearLayout.VERTICAL);
             c.setPadding(m.dp(16), m.dp(14), m.dp(16), m.dp(10));
@@ -980,8 +986,10 @@ class AdminExtra {
             TextView title = m.atStart(m.tv(m.tripName(rows.get(0)), 15, MainActivity.INK, true));
             title.setMaxLines(2);
             head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            TextView count = m.atEnd(m.tv(String.format(java.util.Locale.US, m.T("manifest_count"), m.nd(String.valueOf(in)), m.nd(String.valueOf(people))),
-                    13, in >= people && people > 0 ? 0xFF157347 : 0xFF4A5560, true));
+            TextView count = m.atEnd(m.tv(m.T("attended_n") + " " + m.nd(String.valueOf(in))
+                            + "  \u00b7  " + m.T("no_show_n") + " " + m.nd(String.valueOf(gone))
+                            + "  \u00b7  " + m.T("pending_n") + " " + m.nd(String.valueOf(pending)),
+                    13, pending == 0 && people > 0 ? 0xFF157347 : 0xFF4A5560, true));
             head.addView(count);
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);

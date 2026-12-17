@@ -1118,7 +1118,9 @@ abstract class ExtraScreens extends TouristScreens {
     }
 
 
-    void reviewDialog(final Store.Trip t) {
+    void reviewDialog(final Store.Trip t) { reviewDialog(t == null ? "" : t.id, ""); }
+
+    void reviewDialog(final String tripId, final String bookingId) {
         draftOpen=true;
         pendingPhotos = new ArrayList<String>();
         final int[] rating = {5};
@@ -1160,13 +1162,25 @@ abstract class ExtraScreens extends TouristScreens {
             if(busy)return;busy=true;review.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
             String comment=cm.getText().toString().trim();
             if(comment.length()>1000){busy=false;review.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);toast(T("bad_data"));return;}
-            store.addReview(t.id,rating[0],comment,new ArrayList<>(pendingPhotos),new CloudStore.Done<Void>(){
+            store.addReview(bookingId,tripId,rating[0],comment,new ArrayList<>(pendingPhotos),new CloudStore.Done<Void>(){
                 public void ok(Void n){busy=false;draftOpen=false;review.dismiss();toast(T("review_ok"));render();}
                 public void fail(Exception e){busy=false;review.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(true);showError(e);}
             });
         }));review.show();
     }
 
+
+    /** The review the tourist already wrote, read back: words, stars and photos, nothing editable. */
+    void showMyReview(final Store.Review r) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(10), dp(20), 0);
+        f.addView(tv(stars(r.rating), 24, GOLDTX, false));
+        if (r.comment != null && !r.comment.isEmpty()) f.addView(tv(r.comment, 14, INK, false), lp(8));
+        if (r.reply != null && !r.reply.isEmpty()) f.addView(replyBox(r), lp(10));
+        new AlertDialog.Builder(this).setTitle(T("see_review")).setView(f)
+                .setPositiveButton(T("close"), null).show();
+    }
 
     void ticketsList(LinearLayout b) {
         Store.User u = store.session();
@@ -1182,6 +1196,8 @@ abstract class ExtraScreens extends TouristScreens {
             c.addView(tv(k.code, 20, TEAL, true), lp(6));
             c.addView(tv(k.cancelled() ? T("cancelled_tag") : T("st_booked"), 12,
                     !k.cancelled() ? GREEN_TXT : RED, true), lp(4));
+            // A boarded booking says so, so the review it earns reads as earned.
+            if (k.usedAt > 0 && !k.cancelled()) c.addView(tv(T("verified_visit"), 11, TEAL, true), lp(2));
             c.addView(moneyBlock(k), lp(8));
             if (!k.payments.isEmpty()) {
                 StringBuilder ph = new StringBuilder();
@@ -1192,11 +1208,25 @@ abstract class ExtraScreens extends TouristScreens {
                 c.addView(tv(T("pay_history") + ":  " + ph, 12, MUTED, false), lp(3));
             }
             LinearLayout row = new LinearLayout(this);
-            Button q = btn(T("show_qr"), NAVY);
-            q.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
-            });
-            row.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // One primary button, and it changes with the trip: the ticket before, the review after,
+            // and the review once written. There is no fourth button and no review entry anywhere else.
+            final Store.Review mine = store.cloud == null ? null : store.cloud.reviewFor(k.id);
+            if (!k.cancelled() && tripEnded(k)) {
+                Button rv = mine == null ? btn(T("rate_trip"), NAVY) : btnOutline(T("see_review"), TEAL);
+                rv.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        if (mine != null) { showMyReview(mine); return; }
+                        reviewDialog(k.tripId, k.id);
+                    }
+                });
+                row.addView(rv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            } else {
+                Button q = btn(T("show_qr"), NAVY);
+                q.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
+                });
+                row.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
             if (!k.cancelled()) {
                 Button cx = btnOutline(T("cancel_book"), RED);
                 cx.setOnClickListener(new View.OnClickListener() {

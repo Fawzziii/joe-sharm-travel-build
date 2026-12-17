@@ -1353,7 +1353,52 @@ final class CloudStore {
             done.ok(v);
         }).addOnFailureListener(done::fail);
     }
+    /** The desk records that a customer never turned up. A record, not a cancel: no money moves. */
+    void markNoShow(String bookingId, String by, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> m = new HashMap<String,Object>();
+        m.put("status", "noShow");
+        m.put("noShowBy", by == null ? "" : (by.length() > 60 ? by.substring(0, 60) : by));
+        m.put("noShowAt", System.currentTimeMillis());
+        db.collection("bookings").document(bookingId).update(m)
+                .addOnSuccessListener(v -> { logActivity("booking_no_show", bookingId, 0); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
+    /** The mark was a mistake: back to a plain confirmed booking, nothing else touched. */
+    void clearNoShow(String bookingId, Done<Void> done) {
+        if (!isAdmin()) { done.fail(new IllegalStateException("Admin access required.")); return; }
+        Map<String,Object> m = new HashMap<String,Object>();
+        m.put("status", "confirmed");
+        m.put("noShowBy", "");
+        m.put("noShowAt", 0L);
+        db.collection("bookings").document(bookingId).update(m)
+                .addOnSuccessListener(v -> { logActivity("booking_no_show_undo", bookingId, 0); done.ok(null); })
+                .addOnFailureListener(done::fail);
+    }
+
+    /** The review of one booking, or null. Reviews are keyed by the booking they belong to. */
+    Store.Review reviewFor(String bookingId) {
+        for (Store.Review r : reviews) if (r.id != null && r.id.equals(bookingId)) return r;
+        return null;
+    }
+
+    /**
+     * A review is written once, for the booking it belongs to: the document id is that booking, so a
+     * second review cannot exist and the rules can prove the reviewer bought the trip.
+     */
+    void addReview(String bookingId, String tripId, int rating, String text, List<String> photos, Done<Void> done){
+        if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
+        Store.Review r=new Store.Review();
+        r.id = (bookingId == null || bookingId.isEmpty()) ? db.collection("reviews").document().getId() : bookingId;
+        r.bookingId = (bookingId == null || bookingId.isEmpty()) ? "" : bookingId;
+        r.tripId=tripId;r.uid=writeUid();r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
+        db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+    }
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){
+        addReview("", tripId, rating, text, photos, done);
+    }
+    private void addReviewOld(String tripId,int rating,String text,List<String> photos,Done<Void> done){
         if(me==null){done.fail(new IllegalStateException("Sign in first."));return;}
         Store.Review r=new Store.Review();r.id=db.collection("reviews").document().getId();r.tripId=tripId;r.uid=writeUid();r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
         db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
@@ -1406,6 +1451,9 @@ final class CloudStore {
         Map<String,Object> m = new HashMap<>();
         m.put("usedAt", System.currentTimeMillis());
         m.put("scannedBy", byName == null ? "" : byName);
+        // The status says the ticket was used, so a list can tell a boarded booking from a waiting one
+        // without reading the stamp.
+        m.put("status", "used");
         db.collection("bookings").document(bookingId).update(m)
                 .addOnSuccessListener(v -> { logActivity("ticket_checked_in", bookingId, 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
@@ -1418,6 +1466,7 @@ final class CloudStore {
         Map<String,Object> m = new HashMap<>();
         m.put("usedAt", 0L);
         m.put("scannedBy", "");
+        m.put("status", "confirmed");
         String why = reason == null ? "" : reason.trim();
         String act = why.isEmpty() ? "check_in_reset" : "check_in_reset: " + why;
         final String line = act.length() > 60 ? act.substring(0, 60) : act;
@@ -1628,6 +1677,13 @@ final class CloudStore {
         id = id.replace('/', '_');
         m.put("dedupeKey", id);
         if (!m.containsKey("createdAt")) m.put("createdAt", System.currentTimeMillis());
+        // A row that nobody reads goes away on its own after thirty days: a notification log is not
+        // an archive, and an account that stops using the app should not keep paying for one.
+        if (!m.containsKey("expiresAt")) {
+            Object c0 = m.get("createdAt");
+            long c1 = c0 instanceof Number ? ((Number) c0).longValue() : System.currentTimeMillis();
+            m.put("expiresAt", c1 + 30L * 24L * 60L * 60L * 1000L);
+        }
         if (!m.containsKey("readAt")) m.put("readAt", 0);
         if (!m.containsKey("count")) m.put("count", 1);
         db.collection("notifs").document(uid).collection("items").document(id)
