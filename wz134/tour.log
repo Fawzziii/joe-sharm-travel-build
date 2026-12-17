@@ -1,0 +1,454 @@
+Performing Streamed Install
+Success
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.64
+ VERSIONCODE OK 66
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=66 minSdk=24 targetSdk=36
+    versionName=1.64
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### who am I #####
+shot 164-admin-en-whoami
+saved xml 164-admin-en-whoami
+ md5-ok 164-admin-en-whoami
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 16 | Active bookings | 6 | Boarded | 1 | Cancelled | 9 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TXT: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 16 | Active bookings | 6 | Boarded | 1 | Cancelled | 9 | Expected revenue | 396 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ NODES: Profile@[540,263] | J@[157,520] | Joe Sharm Admin@[632,445] | zezofawzi1+zzadmin@​gmail.com@[632,525] | Admin@[339,605] | Language@[540,788] | EN@[186,909] | RU@[422,909] | IT@[658,909] | AR@[894,909] | Statistics@[540,1124] | Total bookings@[201,1234] | 16@[657,1234] | Active bookings@[210,1322] | 6@[666,1322] | Boarded@[152,1410] | 1@[608,1410] | Cancelled@[161,1498] | 9@[617,1498] | Expected revenue@[225,1586] | 396 USD@[681,1586] | Collected cash@[198,1674] | 121 USD@[654,1674] | Trips@[123,1762] | 8@[579,1762] | Every account that signed in, with i@[540,1943] | Users@[584,2096] | ›@[988,2089] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+##### logcat cleared - create the QA booking #####
+ TAP 'Add booking' at [533 1566]
+shot 164-admin-en-addbooking-1
+saved xml 164-admin-en-addbooking-1
+ md5-ok 164-admin-en-addbooking-1
+ ON SCREEN: ← | Add booking | Which trip? | Tiran Island boat trip | 55 USD | Submarine | 33 USD | Boat trip to Ras Mohammed and White Island | 61 USD | Speed boat adventure | 44 USD | Super Safari | 66 USD | Bedouin dinner with camel ride | 39 USD | Evening cruise | 50 USD | Sharm El Sheikh city tour | 28 USD | Home | Manage | Bookings | Profile
+ TAP 'Tiran Island boat trip' at [413 522]
+shot 164-admin-en-addbooking-2
+saved xml 164-admin-en-addbooking-2
+ md5-ok 164-admin-en-addbooking-2
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Which departure? | Thu, 17 Dec · ⁦8:30⁩ AM | 17 left | Fri, 18 Dec · ⁦8:30⁩ AM | 20 left | Sat, 19 Dec · ⁦8:30⁩ AM | Sun, 20 Dec · ⁦8:30⁩ AM | Mon, 21 Dec · ⁦8:30⁩ AM | Tue, 22 Dec · ⁦8:30⁩ AM | Wed, 23 Dec · ⁦8:30⁩ AM | Thu, 24 Dec · ⁦8:30⁩ AM | Fri, 25 Dec · ⁦8:30⁩ AM | 19 left | Sat, 26 Dec · ⁦8:30⁩ AM | Sun, 27 Dec · ⁦8:30⁩ AM | Home | Manage | Bookings | Profile
+shot 164-admin-en-addbooking-3
+saved xml 164-admin-en-addbooking-3
+ md5-ok 164-admin-en-addbooking-3
+ ON SCREEN: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Pickup point | Hotel name or address | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ TXT: ← | Add booking | Tiran Island boat trip | Change trip | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | Ahmed Hassan | Phone number | +20 100 000 0000 | Pickup point | Hotel name or address | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Tiran Island boat trip@[424,376] | Change trip@[922,377] | Sat, 26 Dec · ⁦8:30⁩ AM@[540,515] | Change departure@[540,628] | Name@[540,759] | Ahmed Hassan@[540,884] | Phone number@[540,1031] | +20 100 000 0000@[540,1156] | Pickup point@[540,1303] | Hotel name or address@[540,1428] | Number of seats@[540,1575] | 1@[540,1700] | To collect@[473,1900] | 55 USD@[929,1900] | Book for 55 USD@[540,2081] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Add booking@[164,146][1048,257] w=884 h=111 | Tiran Island boat trip@[42,335][807,418] w=765 h=83 | Change trip@[807,319][1038,435] w=231 h=116 | Sat, 26 Dec · ⁦8:30⁩ AM@[42,461][1038,570] w=996 h=109 | Change departure@[42,570][1038,686] w=996 h=116 | Name@[42,723][1038,795] w=996 h=72 | Ahmed Hassan@[42,811][1038,958] w=996 h=147 | Phone number@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | Pickup point@[42,1267][1038,1339] w=996 h=72 | Hotel name or address@[42,1355][1038,1502] w=996 h=147 | Number of seats@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | To collect@[84,1864][863,1936] w=779 h=72 | 55 USD@[863,1859][996,1942] w=133 h=83 | Book for 55 USD@[42,2027][1038,2136] w=996 h=109 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+##### JSPad lines on the add-booking form #####
+12-17 01:42:32.139  7056  7056 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-17 01:42:35.163  7056  7056 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-17 01:42:47.588  7056  7056 D JSPad   : screen=walkin padBottom=160 bodyBottomPx=420
+12-17 01:43:06.200  7056  7056 D JSPad   : screen=walkin padBottom=160 bodyBottomPx=420
+12-17 01:43:26.394  7056  7056 D JSPad   : screen=walkin padBottom=160 bodyBottomPx=420
+ edit #1 at [540 884]
+ edit #2 at [540 1156]
+ edit #3 at [540 1428]
+shot 164-admin-en-addbooking-4-filled
+saved xml 164-admin-en-addbooking-4-filled
+ md5-ok 164-admin-en-addbooking-4-filled
+ ON SCREEN: ← | Add booking | Sat, 26 Dec · ⁦8:30⁩ AM | Change departure | Name | TEST - 1.64 Cancel | Phone number | 01000009999 | Pickup point | Marina | Number of seats | 1 | To collect | 55 USD | Book for 55 USD | Home | Manage | Bookings | Profile
+ NODES: ←@[74,202] | Add booking@[606,201] | Sat, 26 Dec · ⁦8:30⁩ AM@[540,339] | Change departure@[540,452] | Name@[540,583] | TEST - 1.64 Cancel@[540,708] | Phone number@[540,855] | 01000009999@[540,980] | Pickup point@[540,1127] | Marina@[540,1252] | Number of seats@[540,1399] | 1@[540,1524] | To collect@[473,1724] | 55 USD@[929,1724] | Book for 55 USD@[540,1924] | Home@[147,2267] | Manage@[409,2267] | Bookings@[671,2267] | Profile@[933,2267]
+ BOUNDS: ←@[16,144][132,260] w=116 h=116 | Add booking@[164,146][1048,257] w=884 h=111 | Sat, 26 Dec · ⁦8:30⁩ AM@[42,285][1038,394] w=996 h=109 | Change departure@[42,394][1038,510] w=996 h=116 | Name@[42,547][1038,619] w=996 h=72 | TEST - 1.64 Cancel@[42,635][1038,782] w=996 h=147 | Phone number@[42,819][1038,891] w=996 h=72 | 01000009999@[42,907][1038,1054] w=996 h=147 | Pickup point@[42,1091][1038,1163] w=996 h=72 | Marina@[42,1179][1038,1326] w=996 h=147 | Number of seats@[42,1363][1038,1435] w=996 h=72 | 1@[42,1451][1038,1598] w=996 h=147 | To collect@[84,1688][863,1760] w=779 h=72 | 55 USD@[863,1683][996,1766] w=133 h=83 | Book for 55 USD@[42,1851][1038,1998] w=996 h=147 | Home@[16,2234][278,2300] w=262 h=66 | Manage@[278,2234][540,2300] w=262 h=66 | Bookings@[540,2234][802,2300] w=262 h=66 | Profile@[802,2234][1064,2300] w=262 h=66
+ bottom CTA at [540 1924]
+shot 164-admin-en-addbooking-5-done
+saved xml 164-admin-en-addbooking-5-done
+ md5-ok 164-admin-en-addbooking-5-done
+ ON SCREEN: Booking added | WR5BA3 | TEST - 1.64 Cancel  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ TXT: Booking added | WR5BA3 | TEST - 1.64 Cancel  ·  1 person | Tiran Island boat trip  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Done | View booking
+ NODES: Booking added@[540,1680] | WR5BA3@[540,1839] | TEST - 1.64 Cancel  ·  1 person@[540,1969] | Tiran Island boat trip  ·  Sat, 26 D@[540,2046] | Done@[283,2199] | View booking@[722,2199]
+ NEW BOOKING CODE: WR5BA3
+##### logcat after create #####
+##### EN: open the new booking before cancelling #####
+ edit #1 at [540 424]
+ CODE 'WR5BA3' at [540 1095]
+shot 164-admin-en-new-booking
+saved xml 164-admin-en-new-booking
+ md5-ok 164-admin-en-new-booking
+ ON SCREEN: Tiran Island boat trip | WR5BA3 | Booked | Trip | Date and time | Sat, 26 Dec · ⁦8:30⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | TEST - 1.64 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 1:44 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining
+shot 164-admin-en-new-booking-2
+saved xml 164-admin-en-new-booking-2
+ md5-ok 164-admin-en-new-booking-2
+ ON SCREEN: Pickup point | Marina | Tourist | Name | TEST - 1.64 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 1:44 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ TXT: Pickup point | Marina | Tourist | Name | TEST - 1.64 Cancel | Phone number | +201000009999 | Booked on | 17 Dec 2026 · 1:44 AM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 55 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point
+ NODES: Pickup point@[194,134] | Marina@[639,137] | Tourist@[540,286] | Name@[143,425] | TEST - 1.64 Cancel@[588,425] | Phone number@[215,572] | +201000009999@[612,572] | Booked on@[181,722] | 17 Dec 2026 · 1:44 AM@[626,722] | Payment@[463,890] | Unpaid@[950,890] | Payment method@[233,1016] | Cash on the day@[678,1016] | Booking total@[202,1166] | 55 USD@[647,1166] | Paid so far@[180,1316] | 0 USD@[625,1316] | Remaining@[181,1466] | 55 USD@[626,1466] | Payment history@[540,1701] | No payments recorded@[540,1819] | Collect cash@[540,1986] | Move to another date@[540,2149] | Edit pickup point@[540,2285]
+ BOUNDS: Pickup point@[95,128][294,141] w=199 h=13 | Marina@[320,128][959,147] w=639 h=19 | Tourist@[53,232][1027,341] w=974 h=109 | Name@[95,389][191,461] w=96 h=72 | TEST - 1.64 Cancel@[217,384][959,467] w=742 h=83 | Phone number@[95,536][335,608] w=240 h=72 | +201000009999@[335,531][890,614] w=555 h=83 | Booked on@[95,686][268,758] w=173 h=72 | 17 Dec 2026 · 1:44 AM@[294,681][959,764] w=665 h=83 | Payment@[53,849][874,932] w=821 h=83 | Unpaid@[874,849][1027,931] w=153 h=82 | Payment method@[95,980][371,1052] w=276 h=72 | Cash on the day@[397,975][959,1058] w=562 h=83 | Booking total@[95,1130][310,1202] w=215 h=72 | 55 USD@[336,1125][959,1208] w=623 h=83 | Paid so far@[95,1280][265,1352] w=170 h=72 | 0 USD@[291,1275][959,1358] w=668 h=83 | Remaining@[95,1430][267,1502] w=172 h=72 | 55 USD@[293,1425][959,1508] w=666 h=83 | Payment history@[53,1647][1027,1756] w=974 h=109 | No payments recorded@[53,1783][1027,1855] w=974 h=72 | Collect cash@[53,1913][1027,2060] w=974 h=147 | Move to another date@[53,2086][1027,2212] w=974 h=126 | Edit pickup point@[53,2233][1027,2337] w=974 h=104
+##### switch to AR and cancel from the admin account #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | EN | RU | IT | AR | Statistics | Total bookings | 17 | Active bookings | 7 | Boarded | 1 | Cancelled | 9 | Expected revenue | 451 USD | Collected cash | 121 USD | Trips | 8 | Every account that signed in, with its bookings and a block switch. | Users | › | Home | Manage | Bookings
+ TAP 'AR' at [894 909]
+ AR LANG OK
+ edit #1 at [540 424]
+ CODE 'WR5BA3' at [540 1095]
+ WRONG SCREEN 164-admin-ar-new-booking (wanted محجوز|ملغي)
+shot 164-admin-ar-new-booking-WRONG
+saved xml 164-admin-ar-new-booking-WRONG
+ md5-ok 164-admin-ar-new-booking-WRONG
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪WR5BA3‬ | محجوز | الرحلة | التاريخ والوقت | السبت، 26 ديسمبر · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي
+shot 164-admin-ar-new-booking-2
+saved xml 164-admin-ar-new-booking-2
+ md5-ok 164-admin-ar-new-booking-2
+ ON SCREEN: السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | سجل الدفع | مفيش دفعات متسجلة | تحصيل الكاش | تحويل لتاريخ تاني | عدّل مكان الاستلام | إلغاء الحجز
+ TXT: السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | سجل الدفع | مفيش دفعات متسجلة | تحصيل الكاش | تحويل لتاريخ تاني | عدّل مكان الاستلام | إلغاء الحجز
+ NODES: السائح@[540,255] | الاسم@[948,394] | TEST - 1.64 Cancel@[503,394] | رقم التليفون@[903,541] | ‪+201000009999‬@[506,541] | وقت الحجز@[910,691] | 17 ديسمبر 2026 · 1:44 ص@[465,691] | الدفع@[630,859] | غير مدفوع@[143,859] | طريقة الدفع@[907,985] | الدفع يوم الرحلة@[462,985] | إجمالي الحجز@[897,1135] | ⁦55 دولار⁩@[452,1135] | المدفوع@[933,1285] | ⁦0 دولار⁩@[488,1285] | الباقي@[945,1435] | ⁦55 دولار⁩@[500,1435] | سجل الدفع@[540,1670] | مفيش دفعات متسجلة@[540,1788] | تحصيل الكاش@[540,1955] | تحويل لتاريخ تاني@[540,2118] | عدّل مكان الاستلام@[540,2265] | إلغاء الحجز@[540,2332]
+ BOUNDS: السائح@[53,201][1027,310] w=974 h=109 | الاسم@[912,358][985,430] w=73 h=72 | TEST - 1.64 Cancel@[121,353][886,436] w=765 h=83 | رقم التليفون@[822,505][985,577] w=163 h=72 | ‪+201000009999‬@[190,500][822,583] w=632 h=83 | وقت الحجز@[835,655][985,727] w=150 h=72 | 17 ديسمبر 2026 · 1:44 ص@[121,650][809,733] w=688 h=83 | الدفع@[233,818][1027,901] w=794 h=83 | غير مدفوع@[53,818][233,900] w=180 h=82 | طريقة الدفع@[829,949][985,1021] w=156 h=72 | الدفع يوم الرحلة@[121,944][803,1027] w=682 h=83 | إجمالي الحجز@[810,1099][985,1171] w=175 h=72 | ⁦55 دولار⁩@[121,1094][784,1177] w=663 h=83 | المدفوع@[882,1249][985,1321] w=103 h=72 | ⁦0 دولار⁩@[121,1244][856,1327] w=735 h=83 | الباقي@[906,1399][985,1471] w=79 h=72 | ⁦55 دولار⁩@[121,1394][880,1477] w=759 h=83 | سجل الدفع@[53,1616][1027,1725] w=974 h=109 | مفيش دفعات متسجلة@[53,1752][1027,1824] w=974 h=72 | تحصيل الكاش@[53,1882][1027,2029] w=974 h=147 | تحويل لتاريخ تاني@[53,2055][1027,2181] w=974 h=126 | عدّل مكان الاستلام@[53,2202][1027,2328] w=974 h=126 | إلغاء الحجز@[53,2328][1027,2337] w=974 h=9
+ TAP 'إلغاء الحجز' at [540 2332]
+shot 164-admin-ar-cancel-confirm
+saved xml 164-admin-ar-cancel-confirm
+ md5-ok 164-admin-ar-cancel-confirm
+ ON SCREEN: تلغي الحجز ده؟ | TEST - 1.64 Cancel  ·  WR5BA3 | Tiran Island boat trip | السبت، 26 ديسمبر · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ TXT: تلغي الحجز ده؟ | TEST - 1.64 Cancel  ·  WR5BA3 | Tiran Island boat trip | السبت، 26 ديسمبر · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ NODES: تلغي الحجز ده؟@[539,876] | TEST - 1.64 Cancel  ·  WR5BA3@[539,1020] | Tiran Island boat trip@[539,1097] | السبت، 26 ديسمبر · ⁦8:30⁩ ص  ·  شخص @[539,1174] | مفيش دفع مسجّل@[539,1304] | خلّي الحجز@[539,1458] | أيوه، الغي@[539,1591]
+ BOUNDS: تلغي الحجز ده؟@[193,821][886,932] w=693 h=111 | TEST - 1.64 Cancel  ·  WR5BA3@[225,984][854,1056] w=629 h=72 | Tiran Island boat trip@[225,1061][854,1133] w=629 h=72 | السبت، 26 ديسمبر · ⁦8:30⁩ ص  ·@[225,1138][854,1210] w=629 h=72 | مفيش دفع مسجّل@[193,1268][886,1340] w=693 h=72 | خلّي الحجز@[193,1387][886,1529] w=693 h=142 | أيوه، الغي@[193,1529][886,1654] w=693 h=125
+ bottom CTA at [539 1591]
+shot 164-admin-ar-cancelled-list
+saved xml 164-admin-ar-cancelled-list
+ md5-ok 164-admin-ar-cancelled-list
+ ON SCREEN: كل الحجوزات | WR5BA3 | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - 1.64 Cancel⁩  ·  شخص واحد | السبت، 26 ديسمبر | ⁦8:30⁩ ص | مكان الاستلام: Marina | وقت الحجز: 17 ديسمبر 2026 · 1:44 ص | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | WR5BA3 | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | حاجزين النهاردة | حاجزين بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨TEST - 1.64 Cancel⁩  ·  شخص واحد | السبت، 26 ديسمبر | ⁦8:30⁩ ص | مكان الاستلام: Marina | وقت الحجز: 17 ديسمبر 2026 · 1:44 ص | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+##### JSCancel lines from the admin cancel #####
+--------- beginning of main
+12-17 01:49:20.318  9779 10351 D JSCancel: adminCancel by=aSSt32XU5Jb6kO77artKKz2P51F2 bookingUid=aSSt32XU5Jb6kO77artKKz2P51F2 same=true
+##### any cancel-related line in the whole buffer #####
+12-17 01:49:20.318  9779 10351 D JSCancel: adminCancel by=aSSt32XU5Jb6kO77artKKz2P51F2 bookingUid=aSSt32XU5Jb6kO77artKKz2P51F2 same=true
+##### reopen cancelled in AR #####
+ edit #1 at [540 424]
+ CODE 'WR5BA3' at [540 1095]
+shot 164-admin-ar-cancelled-who
+saved xml 164-admin-ar-cancelled-who
+ md5-ok 164-admin-ar-cancelled-who
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪WR5BA3‬ | ملغي | الرحلة | التاريخ والوقت | السبت، 26 ديسمبر · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | اتلغى في | 17 ديسمبر · 3:49 ص | اتلغى بواسطة | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩
+ TXT: رحلة مركب لجزيرة تيران | ‪WR5BA3‬ | ملغي | الرحلة | التاريخ والوقت | السبت، 26 ديسمبر · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | اتلغى في | 17 ديسمبر · 3:49 ص | اتلغى بواسطة | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩
+ NODES: رحلة مركب لجزيرة تيران@[540,230] | ‪WR5BA3‬@[293,356] | ملغي@[130,356] | الرحلة@[540,491] | التاريخ والوقت@[889,630] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[444,630] | عدد المقاعد@[905,780] | 1@[460,780] | مكان الاستلام@[895,930] | Marina@[450,930] | السائح@[540,1111] | الاسم@[948,1250] | TEST - 1.64 Cancel@[503,1250] | رقم التليفون@[903,1397] | ‪+201000009999‬@[506,1397] | وقت الحجز@[910,1547] | 17 ديسمبر 2026 · 1:44 ص@[465,1547] | اتلغى في@[925,1697] | 17 ديسمبر · 3:49 ص@[480,1697] | اتلغى بواسطة@[894,1847] | TEST - 1.64 Cancel@[449,1847] | الدفع@[630,2015] | غير مدفوع@[143,2015] | طريقة الدفع@[907,2141] | الدفع يوم الرحلة@[462,2141] | إجمالي الحجز@[897,2291] | ⁦55 دولار⁩@[452,2291]
+ BOUNDS: رحلة مركب لجزيرة تيران@[53,175][1027,286] w=974 h=111 | ‪WR5BA3‬@[208,312][378,400] w=170 h=88 | ملغي@[74,312][187,400] w=113 h=88 | الرحلة@[53,437][1027,546] w=974 h=109 | التاريخ والوقت@[793,594][985,666] w=192 h=72 | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[121,589][767,672] w=646 h=83 | عدد المقاعد@[826,744][985,816] w=159 h=72 | 1@[121,739][800,822] w=679 h=83 | مكان الاستلام@[805,894][985,966] w=180 h=72 | Marina@[121,889][779,972] w=658 h=83 | السائح@[53,1057][1027,1166] w=974 h=109 | الاسم@[912,1214][985,1286] w=73 h=72 | TEST - 1.64 Cancel@[121,1209][886,1292] w=765 h=83 | رقم التليفون@[822,1361][985,1433] w=163 h=72 | ‪+201000009999‬@[190,1356][822,1439] w=632 h=83 | وقت الحجز@[835,1511][985,1583] w=150 h=72 | 17 ديسمبر 2026 · 1:44 ص@[121,1506][809,1589] w=688 h=83 | اتلغى في@[865,1661][985,1733] w=120 h=72 | 17 ديسمبر · 3:49 ص@[121,1656][839,1739] w=718 h=83 | اتلغى بواسطة@[804,1811][985,1883] w=181 h=72 | TEST - 1.64 Cancel@[121,1806][778,1889] w=657 h=83 | الدفع@[233,1974][1027,2057] w=794 h=83 | غير مدفوع@[53,1974][233,2056] w=180 h=82 | طريقة الدفع@[829,2105][985,2177] w=156 h=72 | الدفع يوم الرحلة@[121,2100][803,2183] w=682 h=83 | إجمالي الحجز@[810,2255][985,2327] w=175 h=72 | ⁦55 دولار⁩@[121,2250][784,2333] w=663 h=83
+shot 164-admin-ar-cancelled-who-2
+saved xml 164-admin-ar-cancelled-who-2
+ md5-ok 164-admin-ar-cancelled-who-2
+ ON SCREEN: 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | اتلغى في | 17 ديسمبر · 3:49 ص | اتلغى بواسطة | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | مفيش استرداد | سجل الدفع
+ TXT: 1 | مكان الاستلام | Marina | السائح | الاسم | TEST - 1.64 Cancel | رقم التليفون | ‪+201000009999‬ | وقت الحجز | 17 ديسمبر 2026 · 1:44 ص | اتلغى في | 17 ديسمبر · 3:49 ص | اتلغى بواسطة | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁦55 دولار⁩ | المدفوع | ⁦0 دولار⁩ | الباقي | مفيش استرداد | سجل الدفع
+ NODES: 1@[460,130] | مكان الاستلام@[895,241] | Marina@[450,241] | السائح@[540,422] | الاسم@[948,561] | TEST - 1.64 Cancel@[503,561] | رقم التليفون@[903,708] | ‪+201000009999‬@[506,708] | وقت الحجز@[910,858] | 17 ديسمبر 2026 · 1:44 ص@[465,858] | اتلغى في@[925,1008] | 17 ديسمبر · 3:49 ص@[480,1008] | اتلغى بواسطة@[894,1158] | TEST - 1.64 Cancel@[449,1158] | الدفع@[630,1326] | غير مدفوع@[143,1326] | طريقة الدفع@[907,1452] | الدفع يوم الرحلة@[462,1452] | إجمالي الحجز@[897,1602] | ⁦55 دولار⁩@[452,1602] | المدفوع@[933,1752] | ⁦0 دولار⁩@[488,1752] | الباقي@[945,1902] | ⁦55 دولار⁩@[500,1902] | مفيش استرداد@[885,2052] | ⁦0 دولار⁩@[440,2052] | سجل الدفع@[540,2285]
+ BOUNDS: 1@[121,128][800,133] w=679 h=5 | مكان الاستلام@[805,205][985,277] w=180 h=72 | Marina@[121,200][779,283] w=658 h=83 | السائح@[53,368][1027,477] w=974 h=109 | الاسم@[912,525][985,597] w=73 h=72 | TEST - 1.64 Cancel@[121,520][886,603] w=765 h=83 | رقم التليفون@[822,672][985,744] w=163 h=72 | ‪+201000009999‬@[190,667][822,750] w=632 h=83 | وقت الحجز@[835,822][985,894] w=150 h=72 | 17 ديسمبر 2026 · 1:44 ص@[121,817][809,900] w=688 h=83 | اتلغى في@[865,972][985,1044] w=120 h=72 | 17 ديسمبر · 3:49 ص@[121,967][839,1050] w=718 h=83 | اتلغى بواسطة@[804,1122][985,1194] w=181 h=72 | TEST - 1.64 Cancel@[121,1117][778,1200] w=657 h=83 | الدفع@[233,1285][1027,1368] w=794 h=83 | غير مدفوع@[53,1285][233,1367] w=180 h=82 | طريقة الدفع@[829,1416][985,1488] w=156 h=72 | الدفع يوم الرحلة@[121,1411][803,1494] w=682 h=83 | إجمالي الحجز@[810,1566][985,1638] w=175 h=72 | ⁦55 دولار⁩@[121,1561][784,1644] w=663 h=83 | المدفوع@[882,1716][985,1788] w=103 h=72 | ⁦0 دولار⁩@[121,1711][856,1794] w=735 h=83 | الباقي@[906,1866][985,1938] w=79 h=72 | ⁦55 دولار⁩@[121,1861][880,1944] w=759 h=83 | مفيش استرداد@[785,2016][985,2088] w=200 h=72 | ⁦0 دولار⁩@[121,2011][759,2094] w=638 h=83 | سجل الدفع@[53,2233][1027,2337] w=974 h=104
+##### EN: same booking, Cancelled by #####
+shot L0-profile-en
+saved xml L0-profile-en
+ md5-ok L0-profile-en
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 3 حجز النهارده لسه متحصّلش | ‹ | رحلة مركب لجزيرة تيران بكرة · 20 مقاعد فاضلة  ·  +1 كمان | النهاردة  ·  الخميس 17 ديسمبر | ⁦8:30⁩ ص | رحلة مركب لجزيرة تيران | 0 من 3 حضروا | ⁦165 دولار⁩ | الفلوس | لسه متحصّلش | ⁦275 دولار⁩ | حجوزات لسه ما اتحصّلتش | 5 | إدارة الأسعار | امسح التذكرة | تحصيل الكاش  ·  5 | أدوات الأدمن | الرئيسية | الإدارة | الحجوزات | حسابي
+ TAP 'EN' at []
+MISS text among: EN
+ WRONG LANG
+ MISS edit #1
+ CODE 'WR5BA3' at []
+ could not open WR5BA3
+ WRONG SCREEN 164-admin-en-cancelled-who (wanted Cancelled)
+shot 164-admin-en-cancelled-who-WRONG
+saved xml 164-admin-en-cancelled-who-WRONG
+ md5-ok 164-admin-en-cancelled-who-WRONG
+ ON SCREEN: إدارة الرحلات | + | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩  ·  للفرد | الخميس، 17 ديسمبر · ⁦8:30⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | الغواصة | ⁦33 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦9:00⁩ ص | مغامرة قارب السرعة | ⁦44 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦11:00⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+shot 164-admin-en-cancelled-who-2
+saved xml 164-admin-en-cancelled-who-2
+ md5-ok 164-admin-en-cancelled-who-2
+ ON SCREEN: الغواصة | ⁦33 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦9:00⁩ ص | مغامرة قارب السرعة | ⁦44 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦11:00⁩ ص | 7 من 20 متاح | سوبر سفاري | ⁦66 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦2:30⁩ م | 19 من 20 متاح | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: الغواصة | ⁦33 دولار⁩  ·  للفرد | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦9:00⁩ ص | مغامرة قارب السرعة | ⁦44 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦11:00⁩ ص | 7 من 20 متاح | سوبر سفاري | ⁦66 دولار⁩  ·  للفرد | السبت، 19 ديسمبر · ⁦2:30⁩ م | 19 من 20 متاح | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: الغواصة@[516,200] | ⁦33 دولار⁩  ·  للفرد@[516,283] | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص@[516,360] | 20 من 20 متاح@[516,428] | ظاهرة@[724,514] | ⋯@[137,358] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[516,717] | ⁦61 دولار⁩  ·  للفرد@[516,827] | السبت، 19 ديسمبر · ⁦9:00⁩ ص@[516,904] | 20 من 20 متاح@[516,972] | ظاهرة@[724,1058] | ⋯@[137,875] | مغامرة قارب السرعة@[516,1233] | ⁦44 دولار⁩  ·  للفرد@[516,1316] | السبت، 19 ديسمبر · ⁦11:00⁩ ص@[516,1393] | 7 من 20 متاح@[516,1461] | ظاهرة@[724,1547] | ⋯@[137,1391] | سوبر سفاري@[516,1722] | ⁦66 دولار⁩  ·  للفرد@[516,1805] | السبت، 19 ديسمبر · ⁦2:30⁩ م@[516,1882] | 19 من 20 متاح@[516,1950] | ظاهرة@[724,2036] | ⋯@[137,1880] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ BOUNDS: الغواصة@[247,159][786,242] w=539 h=83 | ⁦33 دولار⁩  ·  للفرد@[247,247][786,319] w=539 h=72 | الجمعة، 18 ديسمبر · ⁦10:00⁩ ص@[247,327][786,393] w=539 h=66 | 20 من 20 متاح@[247,398][786,459] w=539 h=61 | ظاهرة@[663,470][786,558] w=123 h=88 | ⋯@[74,295][200,421] w=126 h=126 | رحلة مركب لراس محمد وجزيرة واي@[247,648][786,786] w=539 h=138 | ⁦61 دولار⁩  ·  للفرد@[247,791][786,863] w=539 h=72 | السبت، 19 ديسمبر · ⁦9:00⁩ ص@[247,871][786,937] w=539 h=66 | 20 من 20 متاح@[247,942][786,1003] w=539 h=61 | ظاهرة@[663,1014][786,1102] w=123 h=88 | ⋯@[74,812][200,938] w=126 h=126 | مغامرة قارب السرعة@[247,1192][786,1275] w=539 h=83 | ⁦44 دولار⁩  ·  للفرد@[247,1280][786,1352] w=539 h=72 | السبت، 19 ديسمبر · ⁦11:00⁩ ص@[247,1360][786,1426] w=539 h=66 | 7 من 20 متاح@[247,1431][786,1492] w=539 h=61 | ظاهرة@[663,1503][786,1591] w=123 h=88 | ⋯@[74,1328][200,1454] w=126 h=126 | سوبر سفاري@[247,1681][786,1764] w=539 h=83 | ⁦66 دولار⁩  ·  للفرد@[247,1769][786,1841] w=539 h=72 | السبت، 19 ديسمبر · ⁦2:30⁩ م@[247,1849][786,1915] w=539 h=66 | 19 من 20 متاح@[247,1920][786,1981] w=539 h=61 | ظاهرة@[663,1992][786,2080] w=123 h=88 | ⋯@[74,1817][200,1943] w=126 h=126 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | الإدارة@[540,2234][802,2300] w=262 h=66 | الحجوزات@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+##### AR add booking form - phone field direction, not submitted #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | J | دور على حجز أو اسم أو كود | 3 حجز النهارده لسه متحصّلش | ‹ | رحلة مركب لجزيرة تيران بكرة · 20 مقاعد فاضلة  ·  +1 كمان | النهاردة  ·  الخميس 17 ديسمبر | ⁦8:30⁩ ص | رحلة مركب لجزيرة تيران | 0 من 3 حضروا | ⁦165 دولار⁩ | الفلوس | لسه متحصّلش | ⁦275 دولار⁩ | حجوزات لسه ما اتحصّلتش | 5 | إدارة الأسعار | امسح التذكرة | تحصيل الكاش  ·  5 | أدوات الأدمن | الرئيسية | الإدارة | الحجوزات | حسابي
+ TAP 'AR' at [608 308]
+ TAP 'إضافة حجز' at [546 1517]
+shot 164-admin-ar-addbooking-1
+saved xml 164-admin-ar-addbooking-1
+ md5-ok 164-admin-ar-addbooking-1
+ ON SCREEN: إضافة حجز | → | أنهي رحلة؟ | رحلة مركب لجزيرة تيران | ⁦55 دولار⁩ | الغواصة | ⁦33 دولار⁩ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦61 دولار⁩ | مغامرة قارب السرعة | ⁦44 دولار⁩ | سوبر سفاري | ⁦66 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦39 دولار⁩ | رحلة مسائية بالمركب | ⁦50 دولار⁩ | جولة في مدينة شرم الشيخ | ⁦28 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ TAP 'رحلة مركب لجزيرة تيران' at [666 522]
+shot 164-admin-ar-addbooking-2
+saved xml 164-admin-ar-addbooking-2
+ md5-ok 164-admin-ar-addbooking-2
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | أنهي موعد؟ | الخميس، 17 ديسمبر · ⁦8:30⁩ ص | فاضل 17 مقعدًا | الجمعة، 18 ديسمبر · ⁦8:30⁩ ص | فاضل 20 مقعدًا | السبت، 19 ديسمبر · ⁦8:30⁩ ص | الأحد، 20 ديسمبر · ⁦8:30⁩ ص | الاثنين، 21 ديسمبر · ⁦8:30⁩ ص | الثلاثاء، 22 ديسمبر · ⁦8:30⁩ ص | الأربعاء، 23 ديسمبر · ⁦8:30⁩ ص | الخميس، 24 ديسمبر · ⁦8:30⁩ ص | الجمعة، 25 ديسمبر · ⁦8:30⁩ ص | فاضل 19 مقعدًا | السبت، 26 ديسمبر · ⁦8:30⁩ ص | الأحد، 27 ديسمبر · ⁦8:30⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+shot 164-admin-ar-addbooking-3
+saved xml 164-admin-ar-addbooking-3
+ md5-ok 164-admin-ar-addbooking-3
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | أحمد حسن | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | رحلة مركب لجزيرة تيران@[638,376] | تغيير الرحلة@[140,377] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[540,515] | تغيير الموعد@[540,628] | الاسم@[540,759] | أحمد حسن@[540,884] | رقم التليفون@[540,1031] | +20 100 000 0000@[540,1156] | مكان الاستلام@[540,1303] | اسم الفندق أو العنوان@[540,1428] | عدد المقاعد@[540,1575] | 1@[540,1700] | المطلوب تحصيله@[607,1900] | ⁦55 دولار⁩@[151,1900] | احجز بـ⁦55 دولار⁩@[540,2081] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ BOUNDS: إضافة حجز@[64,146][948,257] w=884 h=111 | →@[948,144][1064,260] w=116 h=116 | رحلة مركب لجزيرة تيران@[238,335][1038,418] w=800 h=83 | تغيير الرحلة@[42,319][238,435] w=196 h=116 | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[42,461][1038,570] w=996 h=109 | تغيير الموعد@[42,570][1038,686] w=996 h=116 | الاسم@[42,723][1038,795] w=996 h=72 | أحمد حسن@[42,811][1038,958] w=996 h=147 | رقم التليفون@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | مكان الاستلام@[42,1267][1038,1339] w=996 h=72 | اسم الفندق أو العنوان@[42,1355][1038,1502] w=996 h=147 | عدد المقاعد@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | المطلوب تحصيله@[218,1864][996,1936] w=778 h=72 | ⁦55 دولار⁩@[84,1859][218,1942] w=134 h=83 | احجز بـ⁦55 دولار⁩@[42,2027][1038,2136] w=996 h=109 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | الإدارة@[540,2234][802,2300] w=262 h=66 | الحجوزات@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+ edit #1 at [540 884]
+shot 164-admin-ar-addbooking-4
+saved xml 164-admin-ar-addbooking-4
+ md5-ok 164-admin-ar-addbooking-4
+ ON SCREEN: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | TEST - form only | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: إضافة حجز | → | رحلة مركب لجزيرة تيران | تغيير الرحلة | السبت، 26 ديسمبر · ⁦8:30⁩ ص | تغيير الموعد | الاسم | TEST - form only | رقم التليفون | +20 100 000 0000 | مكان الاستلام | اسم الفندق أو العنوان | عدد المقاعد | 1 | المطلوب تحصيله | ⁦55 دولار⁩ | احجز بـ⁦55 دولار⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
+ NODES: إضافة حجز@[506,201] | →@[1006,202] | رحلة مركب لجزيرة تيران@[638,376] | تغيير الرحلة@[140,377] | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[540,515] | تغيير الموعد@[540,628] | الاسم@[540,759] | TEST - form only@[540,884] | رقم التليفون@[540,1031] | +20 100 000 0000@[540,1156] | مكان الاستلام@[540,1303] | اسم الفندق أو العنوان@[540,1428] | عدد المقاعد@[540,1575] | 1@[540,1700] | المطلوب تحصيله@[607,1900] | ⁦55 دولار⁩@[151,1900] | احجز بـ⁦55 دولار⁩@[540,2081] | الرئيسية@[933,2267] | الإدارة@[671,2267] | الحجوزات@[409,2267] | حسابي@[147,2267]
+ BOUNDS: إضافة حجز@[64,146][948,257] w=884 h=111 | →@[948,144][1064,260] w=116 h=116 | رحلة مركب لجزيرة تيران@[238,335][1038,418] w=800 h=83 | تغيير الرحلة@[42,319][238,435] w=196 h=116 | السبت، 26 ديسمبر · ⁦8:30⁩ ص@[42,461][1038,570] w=996 h=109 | تغيير الموعد@[42,570][1038,686] w=996 h=116 | الاسم@[42,723][1038,795] w=996 h=72 | TEST - form only@[42,811][1038,958] w=996 h=147 | رقم التليفون@[42,995][1038,1067] w=996 h=72 | +20 100 000 0000@[42,1083][1038,1230] w=996 h=147 | مكان الاستلام@[42,1267][1038,1339] w=996 h=72 | اسم الفندق أو العنوان@[42,1355][1038,1502] w=996 h=147 | عدد المقاعد@[42,1539][1038,1611] w=996 h=72 | 1@[42,1627][1038,1774] w=996 h=147 | المطلوب تحصيله@[218,1864][996,1936] w=778 h=72 | ⁦55 دولار⁩@[84,1859][218,1942] w=134 h=83 | احجز بـ⁦55 دولار⁩@[42,2027][1038,2136] w=996 h=109 | الرئيسية@[802,2234][1064,2300] w=262 h=66 | الإدارة@[540,2234][802,2300] w=262 h=66 | الحجوزات@[278,2234][540,2300] w=262 h=66 | حسابي@[16,2234][278,2300] w=262 h=66
+##### tourist: clean app, sign in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TOURIST OK
+shot 164-tourist-en-home
+saved xml 164-tourist-en-home
+ md5-ok 164-tourist-en-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Half day  ·  7 left | Home | Explore | Bookings | Account
+##### tourist EN: account + avatar #####
+shot 164-tourist-en-account
+saved xml 164-tourist-en-account
+ md5-ok 164-tourist-en-account
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TXT: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ NODES: Account@[540,289] | T@[153,533] | Test DesignReview@[523,496] | qa16dec@gmail.com@[523,593] | Tourist@[894,533] | Language@[540,799] | EN@[194,920] | RU@[424,920] | IT@[654,920] | AR@[885,920] | Trip reminders@[477,1151] | Remind me 1 day before the trip@[477,1234] | Your invite code@[540,1419] | JS7SE72@[500,1552] | ⎘@[924,1552] | Share the code with a friend. They w@[540,1673] | Share on WhatsApp@[540,1801] | Replay app tour@[540,2010] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### tourist EN: booking form - phone field #####
+ TAP 'Tiran Island boat trip' at [506 948]
+ TAP 'Book now' at [841 2218]
+shot 164-tourist-en-booking-form
+saved xml 164-tourist-en-booking-form
+ md5-ok 164-tourist-en-booking-form
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ TXT: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Thu
+17 December | Fri
+18 December | Sat
+19 December | Sun
+20 December | Mon
+21 December | Tue
+22 December | Wed
+23 December | Thu
+24 December | Fri
+25 December | Sat
+26 December | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Show all 89 dates | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 55 USD | Confirm booking
+ NODES: ←@[100,233] | Book your trip@[598,233] | Tiran Island boat trip@[540,359] | Booking for  ·  Test DesignReview  ·@[576,495] | Date and departure@[346,678] | December 2026@[540,793] | Thu
+17 December@[162,961] | Fri
+18 December@[350,961] | Sat
+19 December@[538,961] | Sun
+20 December@[726,961] | Mon
+21 December@[914,961] | Tue
+22 December@[162,1182] | Wed
+23 December@[350,1182] | Thu
+24 December@[538,1182] | Fri
+25 December@[726,1182] | Sat
+26 December@[914,1182] | Sun
+27 December@[162,1403] | Mon
+28 December@[350,1403] | Tue
+29 December@[538,1403] | Wed
+30 December@[726,1403] | Thu
+31 December@[914,1403] | Show all 89 dates@[577,1632] | Departure time@[540,1764] | Departure  ·  ⁦8:30⁩ AM@[281,1862] | Number of people@[366,2066] | −@[717,2053] | 1@[827,2053] | +@[938,2053] | Booking total@[178,2220] | 55 USD@[456,2220] | Confirm booking@[801,2221]
+ BOUNDS: ←@[42,175][158,291] w=116 h=116 | Book your trip@[190,178][1006,289] w=816 h=111 | Tiran Island boat trip@[42,318][1038,401] w=996 h=83 | Booking for  ·  Test DesignRev@[152,459][1001,531] w=849 h=72 | Date and departure@[153,637][540,720] w=387 h=83 | December 2026@[79,752][1001,835] w=922 h=83 | Thu
+17 December@[79,861][246,1061] w=167 h=200 | Fri
+18 December@[267,861][434,1061] w=167 h=200 | Sat
+19 December@[455,861][622,1061] w=167 h=200 | Sun
+20 December@[643,861][810,1061] w=167 h=200 | Mon
+21 December@[831,861][998,1061] w=167 h=200 | Tue
+22 December@[79,1082][246,1282] w=167 h=200 | Wed
+23 December@[267,1082][434,1282] w=167 h=200 | Thu
+24 December@[455,1082][622,1282] w=167 h=200 | Fri
+25 December@[643,1082][810,1282] w=167 h=200 | Sat
+26 December@[831,1082][998,1282] w=167 h=200 | Sun
+27 December@[79,1303][246,1503] w=167 h=200 | Mon
+28 December@[267,1303][434,1503] w=167 h=200 | Tue
+29 December@[455,1303][622,1503] w=167 h=200 | Wed
+30 December@[643,1303][810,1503] w=167 h=200 | Thu
+31 December@[831,1303][998,1503] w=167 h=200 | Show all 89 dates@[410,1591][744,1674] w=334 h=83 | Departure time@[79,1728][1001,1800] w=922 h=72 | Departure  ·  ⁦8:30⁩ AM@[79,1821][484,1904] w=405 h=83 | Number of people@[79,2031][654,2102] w=575 h=71 | −@[654,2004][780,2102] w=126 h=98 | 1@[780,2004][875,2102] w=95 h=98 | +@[875,2004][1001,2102] w=126 h=98 | Booking total@[42,2184][315,2256] w=273 h=72 | 55 USD@[347,2154][565,2287] w=218 h=133 | Confirm booking@[565,2150][1038,2292] w=473 h=142
+##### tourist AR screens #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ AR LANG OK
+shot 164-tourist-ar-account
+saved xml 164-tourist-ar-account
+ md5-ok 164-tourist-ar-account
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: أهلا بيك@[672,212] | Test DesignReview@[672,308] | ♡@[301,270] | T@[174,270] | دور على رحلة أو جزيرة@[629,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[618,1160] | شوف الكل@[120,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[830,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[830,1699] | ⁦61 دولار⁩@[930,1787] | جديد@[799,1787] | الغواصة@[383,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[383,1699] | ⁦33 دولار⁩@[483,1787] | جديد@[352,1787] | مغامرة قارب السرعة@[466,2024] | نصف يوم  ·  فاضل 7 مقاعد@[531,2106] | جديد@[201,2110] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+shot 164-tourist-ar-home
+saved xml 164-tourist-ar-home
+ !! DUP 164-tourist-ar-home identical to 164-tourist-ar-account.png
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 7 مقاعد | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: أهلا بيك@[672,212] | Test DesignReview@[672,308] | ♡@[301,270] | T@[174,270] | دور على رحلة أو جزيرة@[629,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[618,1160] | شوف الكل@[120,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[830,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[830,1699] | ⁦61 دولار⁩@[930,1787] | جديد@[799,1787] | الغواصة@[383,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[383,1699] | ⁦33 دولار⁩@[483,1787] | جديد@[352,1787] | مغامرة قارب السرعة@[466,2024] | نصف يوم  ·  فاضل 7 مقاعد@[531,2106] | جديد@[201,2110] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+shot 164-tourist-ar-explore
+saved xml 164-tourist-ar-explore
+ md5-ok 164-tourist-ar-explore
+ ON SCREEN: استكشف | دور على رحلة أو جزيرة | الأقسام | 8 رحلات | جولات تاريخية وفي المدينة | رحلة واحدة | مغامرات | رحلات السفاري | رحلتان | رحلات بحرية | 4 رحلات | دليل مصر | تروح فين وتشوف إيه | ‹ | كل الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦55 دولار⁩ | الرئيسية | حجوزاتي | حسابي
+ TXT: استكشف | دور على رحلة أو جزيرة | الأقسام | 8 رحلات | جولات تاريخية وفي المدينة | رحلة واحدة | مغامرات | رحلات السفاري | رحلتان | رحلات بحرية | 4 رحلات | دليل مصر | تروح فين وتشوف إيه | ‹ | كل الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا | جديد | ⁦55 دولار⁩ | الرئيسية | حجوزاتي | حسابي
+ NODES: استكشف@[540,268] | دور على رحلة أو جزيرة@[629,395] | الأقسام@[596,590] | 8 رحلات@[98,590] | جولات تاريخية وفي المدينة@[797,886] | رحلة واحدة@[797,957] | مغامرات@[283,886] | رحلة واحدة@[283,957] | رحلات السفاري@[797,1265] | رحلتان@[797,1336] | رحلات بحرية@[283,1265] | 4 رحلات@[283,1336] | دليل مصر@[448,1520] | تروح فين وتشوف إيه@[448,1609] | ‹@[71,1561] | كل الرحلات@[540,1806] | رحلة مركب لجزيرة تيران@[466,1977] | يوم كامل  ·  فاضل 20 مقعدًا@[531,2066] | جديد@[201,2066] | ⁦55 دولار⁩@[466,2127] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+ TAP 'رحلة مركب لجزيرة تيران' at [574 948]
+shot 164-tourist-ar-trip
+saved xml 164-tourist-ar-trip
+ md5-ok 164-tourist-ar-trip
+ ON SCREEN: → | رحلة مركب لجزيرة تيران | ↗ | ♡ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | الخميس، 17 ديسمبر · ⁦8:30⁩ ص | يوم كامل | سنوركلينج | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | ✓ | إلغاء مجاني | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+ TXT: → | رحلة مركب لجزيرة تيران | ↗ | ♡ | فاضل 20 مقعدًا | إلغاء مجاني حتى 12 ساعة قبل الرحلة | الخميس، 17 ديسمبر · ⁦8:30⁩ ص | يوم كامل | سنوركلينج | عن الرحلة | تشمس وسنوركلينج أو غوص في مياه جزيرة تيران الصافية. الغوص التجريبي اختياري. | المزيد | المميزات | ✓ | إلغاء مجاني | استلام من الفندق | ⁦55 دولار⁩ | للفرد | احجز الآن
+ NODES: →@[980,233] | رحلة مركب لجزيرة تيران@[482,233] | ↗@[268,429] | ♡@[132,429] | فاضل 20 مقعدًا@[875,1040] | إلغاء مجاني حتى 12 ساعة قبل الرحلة@[540,1131] | الخميس، 17 ديسمبر · ⁦8:30⁩ ص@[777,1272] | يوم كامل@[402,1272] | سنوركلينج@[179,1272] | عن الرحلة@[540,1421] | تشمس وسنوركلينج أو غوص في مياه جزيرة@[540,1562] | المزيد@[540,1683] | المميزات@[540,1860] | ✓@[946,1964] | إلغاء مجاني@[498,1964] | ✓@[946,2062] | استلام من الفندق@[498,2062] | ⁦55 دولار⁩@[758,2177] | للفرد@[758,2274] | احجز الآن@[281,2218]
+shot 164-tourist-ar-bookings
+saved xml 164-tourist-ar-bookings
+ md5-ok 164-tourist-ar-bookings
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الخميس
+17 ديسمبر | الجمعة
+18 ديسمبر | السبت
+19 ديسمبر | الأحد
+20 ديسمبر | الاثنين
+21 ديسمبر | الثلاثاء
+22 ديسمبر | الأربعاء
+23 ديسمبر | الخميس
+24 ديسمبر | الجمعة
+25 ديسمبر | السبت
+26 ديسمبر | الأحد
+27 ديسمبر | الاثنين
+28 ديسمبر | الثلاثاء
+29 ديسمبر | الأربعاء
+30 ديسمبر | الخميس
+31 ديسمبر | اعرض كل التواريخ (89) | موعد المغادرة | المغادرة  ·  ⁦8:30⁩ ص | عدد الأشخاص | − | 1 | + | إجمالي الحجز | ⁦55 دولار⁩ | أكد الحجز
+ TXT: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test DesignReview  ·  +1000000000 | التاريخ والموعد | ديسمبر 2026 | الخميس
+17 ديسمبر | الجمعة
+18 ديسمبر | السبت
+19 ديسمبر | الأحد
+20 ديسمبر | الاثنين
+21 ديسمبر | الثلاثاء
+22 ديسمبر | الأربعاء
+23 ديسمبر | الخميس
+24 ديسمبر | الجمعة
+25 ديسمبر | السبت
+26 ديسمبر | الأحد
+27 ديسمبر | الاثنين
+28 ديسمبر | الثلاثاء
+29 ديسمبر | الأربعاء
+30 ديسمبر | الخميس
+31 ديسمبر | اعرض كل التواريخ (89) | موعد المغادرة | المغادرة  ·  ⁦8:30⁩ ص | عدد الأشخاص | − | 1 | + | إجمالي الحجز | ⁦55 دولار⁩ | أكد الحجز
+ NODES: →@[980,233] | احجز رحلتك@[482,233] | رحلة مركب لجزيرة تيران@[540,359] | الحجز باسم  ·  Test DesignReview  · @[529,495] | التاريخ والموعد@[823,678] | ديسمبر 2026@[540,793] | الخميس
+17 ديسمبر@[917,961] | الجمعة
+18 ديسمبر@[729,961] | السبت
+19 ديسمبر@[541,961] | الأحد
+20 ديسمبر@[353,961] | الاثنين
+21 ديسمبر@[165,961] | الثلاثاء
+22 ديسمبر@[917,1182] | الأربعاء
+23 ديسمبر@[729,1182] | الخميس
+24 ديسمبر@[541,1182] | الجمعة
+25 ديسمبر@[353,1182] | السبت
+26 ديسمبر@[165,1182] | الأحد
+27 ديسمبر@[917,1403] | الاثنين
+28 ديسمبر@[729,1403] | الثلاثاء
+29 ديسمبر@[541,1403] | الأربعاء
+30 ديسمبر@[353,1403] | الخميس
+31 ديسمبر@[165,1403] | اعرض كل التواريخ (89)@[577,1632] | موعد المغادرة@[540,1764] | المغادرة  ·  ⁦8:30⁩ ص@[837,1862] | عدد الأشخاص@[713,2066] | −@[363,2053] | 1@[252,2053] | +@[142,2053] | إجمالي الحجز@[901,2220] | ⁦55 دولار⁩@[656,2220] | أكد الحجز@[278,2221]
+ tourist AR booking code: 
+ MISS AR tourist booking
+no crash
+--- 1.64 QA cancel + tourist done ---
+total 10400
+-rw-r--r-- 1 runner runner  164539 Dec 17 01:55 164-admin-ar-addbooking-1.png
+-rw-r--r-- 1 runner runner   19531 Dec 17 01:55 164-admin-ar-addbooking-1.xml
+-rw-r--r-- 1 runner runner  255850 Dec 17 01:55 164-admin-ar-addbooking-2.png
+-rw-r--r-- 1 runner runner   24880 Dec 17 01:55 164-admin-ar-addbooking-2.xml
+-rw-r--r-- 1 runner runner  144384 Dec 17 01:55 164-admin-ar-addbooking-3.png
+-rw-r--r-- 1 runner runner   14486 Dec 17 01:55 164-admin-ar-addbooking-3.xml
+-rw-r--r-- 1 runner runner  135988 Dec 17 01:56 164-admin-ar-addbooking-4.png
+-rw-r--r-- 1 runner runner   14486 Dec 17 01:56 164-admin-ar-addbooking-4.xml
+-rw-r--r-- 1 runner runner  189891 Dec 17 01:49 164-admin-ar-cancel-confirm.png
+-rw-r--r-- 1 runner runner    4632 Dec 17 01:49 164-admin-ar-cancel-confirm.xml
+-rw-r--r-- 1 runner runner  188617 Dec 17 01:49 164-admin-ar-cancelled-list.png
+-rw-r--r-- 1 runner runner   19959 Dec 17 01:49 164-admin-ar-cancelled-list.xml
+-rw-r--r-- 1 runner runner  153400 Dec 17 01:50 164-admin-ar-cancelled-who-2.png
+-rw-r--r-- 1 runner runner   20124 Dec 17 01:51 164-admin-ar-cancelled-who-2.xml
+-rw-r--r-- 1 runner runner  167796 Dec 17 01:50 164-admin-ar-cancelled-who.png
+-rw-r--r-- 1 runner runner   18865 Dec 17 01:50 164-admin-ar-cancelled-who.xml
+-rw-r--r-- 1 runner runner  155721 Dec 17 01:48 164-admin-ar-new-booking-2.png
+-rw-r--r-- 1 runner runner   16479 Dec 17 01:48 164-admin-ar-new-booking-2.xml
+-rw-r--r-- 1 runner runner  158406 Dec 17 01:48 164-admin-ar-new-booking-WRONG.png
+-rw-r--r-- 1 runner runner   18850 Dec 17 01:48 164-admin-ar-new-booking-WRONG.xml
+-rw-r--r-- 1 runner runner  148610 Dec 17 01:43 164-admin-en-addbooking-1.png
+-rw-r--r-- 1 runner runner   19247 Dec 17 01:43 164-admin-en-addbooking-1.xml
+-rw-r--r-- 1 runner runner  191114 Dec 17 01:43 164-admin-en-addbooking-2.png
+-rw-r--r-- 1 runner runner   24396 Dec 17 01:43 164-admin-en-addbooking-2.xml
+-rw-r--r-- 1 runner runner  136921 Dec 17 01:43 164-admin-en-addbooking-3.png
+-rw-r--r-- 1 runner runner   14286 Dec 17 01:43 164-admin-en-addbooking-3.xml
+-rw-r--r-- 1 runner runner  114909 Dec 17 01:44 164-admin-en-addbooking-4-filled.png
+-rw-r--r-- 1 runner runner   13570 Dec 17 01:44 164-admin-en-addbooking-4-filled.xml
+-rw-r--r-- 1 runner runner  159280 Dec 17 01:44 164-admin-en-addbooking-5-done.png
+-rw-r--r-- 1 runner runner    4220 Dec 17 01:44 164-admin-en-addbooking-5-done.xml
+-rw-r--r-- 1 runner runner  440691 Dec 17 01:53 164-admin-en-cancelled-who-2.png
+-rw-r--r-- 1 runner runner   22422 Dec 17 01:53 164-admin-en-cancelled-who-2.xml
+-rw-r--r-- 1 runner runner  401145 Dec 17 01:53 164-admin-en-cancelled-who-WRONG.png
+-rw-r--r-- 1 runner runner   22801 Dec 17 01:53 164-admin-en-cancelled-who-WRONG.xml
+-rw-r--r-- 1 runner runner  146083 Dec 17 01:46 164-admin-en-new-booking-2.png
+-rw-r--r-- 1 runner runner   16598 Dec 17 01:46 164-admin-en-new-booking-2.xml
+-rw-r--r-- 1 runner runner  146798 Dec 17 01:45 164-admin-en-new-booking.png
+-rw-r--r-- 1 runner runner   18604 Dec 17 01:46 164-admin-en-new-booking.xml
+-rw-r--r-- 1 runner runner  171365 Dec 17 01:42 164-admin-en-whoami.png
+-rw-r--r-- 1 runner runner   22984 Dec 17 01:42 164-admin-en-whoami.xml
+-rw-r--r-- 1 runner runner  742084 Dec 17 02:01 164-tourist-ar-account.png
+-rw-r--r-- 1 runner runner   30292 Dec 17 02:01 164-tourist-ar-account.xml
+-rw-r--r-- 1 runner runner  216317 Dec 17 02:02 164-tourist-ar-bookings.png
+-rw-r--r-- 1 runner runner   19487 Dec 17 02:02 164-tourist-ar-bookings.xml
+-rw-r--r-- 1 runner runner  300787 Dec 17 02:01 164-tourist-ar-explore.png
+-rw-r--r-- 1 runner runner   24524 Dec 17 02:01 164-tourist-ar-explore.xml
+-rw-r--r-- 1 runner runner  742084 Dec 17 02:01 164-tourist-ar-home.png
+-rw-r--r-- 1 runner runner   30292 Dec 17 02:01 164-tourist-ar-home.xml
+-rw-r--r-- 1 runner runner  621488 Dec 17 02:02 164-tourist-ar-trip.png
+-rw-r--r-- 1 runner runner   15230 Dec 17 02:02 164-tourist-ar-trip.xml
+-rw-r--r-- 1 runner runner  172705 Dec 17 01:58 164-tourist-en-account.png
+-rw-r--r-- 1 runner runner   18310 Dec 17 01:58 164-tourist-en-account.xml
+-rw-r--r-- 1 runner runner  204776 Dec 17 01:59 164-tourist-en-booking-form.png
+-rw-r--r-- 1 runner runner   19153 Dec 17 01:59 164-tourist-en-booking-form.xml
+-rw-r--r-- 1 runner runner  722015 Dec 17 01:58 164-tourist-en-home.png
+-rw-r--r-- 1 runner runner   29992 Dec 17 01:58 164-tourist-en-home.xml
+-rw-r--r-- 1 runner runner  172236 Dec 17 02:00 L0-profile-ar.png
+-rw-r--r-- 1 runner runner   18310 Dec 17 02:00 L0-profile-ar.xml
+-rw-r--r-- 1 runner runner  204184 Dec 17 01:51 L0-profile-en.png
+-rw-r--r-- 1 runner runner   23313 Dec 17 01:51 L0-profile-en.xml
+-rw-r--r-- 1 runner runner 2076230 Dec 17 02:02 lc.txt
