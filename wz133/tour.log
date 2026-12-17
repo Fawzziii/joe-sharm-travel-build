@@ -1,0 +1,80 @@
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.63
+ VERSIONCODE OK 65
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=65 minSdk=24 targetSdk=36
+    versionName=1.63
+##### tourist sign in (EN, clean app) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ TOURIST OK
+shot 163-tourist-en-home
+saved xml 163-tourist-en-home
+ md5-ok 163-tourist-en-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Full day  ·  55 USD | Tiran Island boat trip | › | More trips | See all | Submarine | Half day  ·  20 left | 33 USD | New | Boat trip to Ras Mohammed and White Island | Full day  ·  20 left | 61 USD | Speed boat adventure | Home | Explore | Bookings | Account
+##### EN A18 account #####
+shot 163-tourist-en-A18-profile
+saved xml 163-tourist-en-A18-profile
+ md5-ok 163-tourist-en-A18-profile
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TXT: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ NODES: Account@[540,289] | T@[153,533] | Test DesignReview@[523,496] | qa16dec@gmail.com@[523,593] | Tourist@[894,533] | Language@[540,799] | EN@[194,920] | RU@[424,920] | IT@[654,920] | AR@[885,920] | Trip reminders@[477,1151] | Remind me 1 day before the trip@[477,1234] | Your invite code@[540,1419] | JS7SE72@[500,1552] | ⎘@[924,1552] | Share the code with a friend. They w@[540,1673] | Share on WhatsApp@[540,1801] | Replay app tour@[540,2010] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### EN A13 explore #####
+shot 163-tourist-en-A13-explore
+saved xml 163-tourist-en-A13-explore
+ md5-ok 163-tourist-en-A13-explore
+ ON SCREEN: Explore | Search trips or islands | Categories | 8 trips | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | All trips | Tiran Island boat trip | Full day  ·  20 left | New | 55 USD | Home | Bookings | Account
+ TXT: Explore | Search trips or islands | Categories | 8 trips | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | All trips | Tiran Island boat trip | Full day  ·  20 left | New | 55 USD | Home | Bookings | Account
+ NODES: Explore@[540,268] | Search trips or islands@[503,395] | Categories@[490,590] | 8 trips@[988,590] | Historical & city tours@[283,886] | 1 trip@[283,957] | Adventure trips@[797,886] | 1 trip@[797,957] | Safari excursions@[283,1265] | 2 trips@[283,1336] | Sea excursions@[797,1265] | 4 trips@[797,1336] | Egypt guide@[642,1520] | Where to go and what to see@[642,1609] | ›@[988,1561] | All trips@[540,1806] | Tiran Island boat trip@[655,1977] | Full day  ·  20 left@[589,2066] | New@[940,2066] | 55 USD@[655,2127] | Home@[147,2267] | Explore@[409,2267] | Bookings@[671,2267] | Account@[933,2267]
+##### switch to AR #####
+shot L0-profile-ar
+saved xml L0-profile-ar
+ md5-ok L0-profile-ar
+ ON SCREEN: Account | T | Test DesignReview | qa16dec@gmail.com | Tourist | Language | EN | RU | IT | AR | Trip reminders | Remind me 1 day before the trip | Your invite code | JS7SE72 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ TAP 'AR' at [885 920]
+ AR LANG OK
+shot 163-tourist-ar-A18-profile
+saved xml 163-tourist-ar-A18-profile
+ md5-ok 163-tourist-ar-A18-profile
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: أهلا بيك@[672,212] | Test DesignReview@[672,308] | ♡@[301,270] | T@[174,270] | دور على رحلة أو جزيرة@[629,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[618,1160] | شوف الكل@[120,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[830,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[830,1699] | ⁦61 دولار⁩@[930,1787] | جديد@[799,1787] | الغواصة@[383,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[383,1699] | ⁦33 دولار⁩@[483,1787] | جديد@[352,1787] | مغامرة قارب السرعة@[466,2024] | نصف يوم  ·  فاضل 20 مقعدًا@[531,2106] | جديد@[201,2110] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### AR home #####
+shot 163-tourist-ar-home
+saved xml 163-tourist-ar-home
+ md5-ok 163-tourist-ar-home
+ ON SCREEN: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test DesignReview | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦55 دولار⁩  ·  يوم كامل⁩ | ‹ | رحلة مركب لجزيرة تيران | رحلات أخرى | شوف الكل | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | ⁦61 دولار⁩ | جديد | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦33 دولار⁩ | مغامرة قارب السرعة | الرئيسية | استكشف | حجوزاتي | حسابي
+ NODES: أهلا بيك@[672,212] | Test DesignReview@[672,308] | ♡@[301,270] | T@[174,270] | دور على رحلة أو جزيرة@[629,424] | ⁧⁦55 دولار⁩  ·  يوم كامل⁩@[830,765] | ‹@[118,948] | رحلة مركب لجزيرة تيران@[574,948] | رحلات أخرى@[618,1160] | شوف الكل@[120,1160] | رحلة مركب لراس محمد وجزيرة وايت آيلا@[830,1587] | يوم كامل  ·  فاضل 20 مقعدًا@[830,1699] | ⁦61 دولار⁩@[930,1787] | جديد@[799,1787] | الغواصة@[383,1587] | نصف يوم  ·  فاضل 20 مقعدًا@[383,1699] | ⁦33 دولار⁩@[483,1787] | جديد@[352,1787] | مغامرة قارب السرعة@[466,2024] | نصف يوم  ·  فاضل 20 مقعدًا@[531,2106] | جديد@[201,2110] | الرئيسية@[933,2267] | استكشف@[671,2267] | حجوزاتي@[409,2267] | حسابي@[147,2267]
+##### AR A13 explore #####
