@@ -1089,8 +1089,7 @@ final class CloudStore {
             Map<String,Object> upd=new HashMap<>();
             upd.put("status","cancelled");
             upd.put("cancelledBy",writeUid());
-            android.util.Log.d("JSCancel", "adminCancel by=" + writeUid() + " bookingUid=" + booking.uid
-                    + " same=" + writeUid().equals(booking.uid));
+            android.util.Log.d("JSCancel", "adminCancel actingBy=" + writeUid() + " ownerUid=" + booking.uid);
             upd.put("cancelledAt",System.currentTimeMillis());
             if(tripKnown){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
             tx.update(b,upd);

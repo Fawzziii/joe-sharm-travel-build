@@ -1496,7 +1496,7 @@ class AdminExtra {
         phone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         // The field opens on the reading edge like every other field; the digits stay Latin.
         phone.setTextDirection(View.TEXT_DIRECTION_RTL);
-        phone.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        phone.setGravity((m.rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         b.addView(phone, m.lp(6));
         b.addView(m.tv(m.T("pickup"), 13, MainActivity.NAVY, true), m.lp(14));
         final EditText pickup = m.field(m.T("pickup_hint"), false);
