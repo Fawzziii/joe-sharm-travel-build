@@ -432,7 +432,11 @@ public class Store {
             r.rating = o.optInt("rating", 5); r.hidden = o.optBoolean("hidden", false); r.ts = o.optLong("ts");
             r.reply = o.optString("reply"); r.replyTs = o.optLong("replyTs");
             JSONArray a = o.optJSONArray("photos");
-            if (a != null) for (int i = 0; i < a.length() && i < 3; i++) r.photos.add(a.optString(i));
+            if (a != null) for (int i = 0; i < a.length() && r.photos.size() < 3; i++) {
+                // An empty entry is not a photo: keeping it drew a broken box in the review list.
+                String ph = a.optString(i, "").trim();
+                if (!ph.isEmpty()) r.photos.add(ph);
+            }
             return r;
         }
     }
@@ -877,6 +881,20 @@ public class Store {
         return !Double.isNaN(h) && h >= CANCEL_WINDOW_HOURS;
     }
 
+
+    /**
+     * True while a trip's next departure is still inside the free-cancellation window. A line that
+     * promises free cancellation has to be computed at the moment it is drawn: after the deadline
+     * the same sentence is a promise the app cannot keep.
+     */
+    public static boolean cancelWindowOpen(Trip t) {
+        if (t == null) return false;
+        String start = t.nextStart();
+        if (start == null || start.trim().isEmpty()) return false;
+        java.util.Date d = Dates.parseIn(start, TRIP_ZONE);
+        if (d == null) return false;
+        return System.currentTimeMillis() < d.getTime() - CANCEL_WINDOW_HOURS * 3600000L;
+    }
 
     /** The instant the free-cancellation window closes, or 0 when the departure time is unreadable. */
     public static long cancelDeadlineMillis(Booking b) {

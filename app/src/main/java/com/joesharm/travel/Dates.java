@@ -163,6 +163,13 @@ public class Dates {
         return f.format(new Date(millis));
     }
 
+    /** The day key in a named zone. Used for dedupe buckets, which must not move with the reader. */
+    static String dayKeyIn(long millis, String zoneId) {
+        SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        f.setTimeZone(java.util.TimeZone.getTimeZone(zoneId));
+        return f.format(new Date(millis));
+    }
+
     /** "12 Dec" in the reader's language, for a row older than yesterday. */
     static String dayMonth(long millis, int lang) {
         String code = (lang >= 0 && lang < UiBase.LN.length) ? UiBase.LN[lang] : "en";

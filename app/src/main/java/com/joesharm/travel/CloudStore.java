@@ -470,7 +470,17 @@ final class CloudStore {
         listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ tripsFailed = true; changed(); error(e); return; } if(s==null)return;
             tripsFailed = false; tripsLoaded = true;
-            trips.clear();for(DocumentSnapshot d:s.getDocuments())trips.add(Store.Trip.from(new JSONObject(d.getData())));
+            trips.clear();
+            for(DocumentSnapshot d:s.getDocuments()){
+                Store.Trip tt=Store.Trip.from(new JSONObject(d.getData()));
+                // The document id is the identity, the same rule the bookings already follow: a
+                // document whose id field drifted made every review lookup miss and every card say New.
+                String field=tt.id==null?"":tt.id;
+                tt.id=d.getId();
+                if(!field.equals(tt.id))android.util.Log.w("JSTrips","trip id field '" + field
+                        + "' does not match the document id '" + tt.id + "'; using the document id");
+                trips.add(tt);
+            }
             trips.sort((x,y)->x.nextStart().compareTo(y.nextStart()));
             syncDepartureListeners();
             snapshot(0,s); }));
@@ -508,7 +518,12 @@ final class CloudStore {
             changed(); }));
         listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){error(e);return;} if(s==null)return;
-            reviews.clear();for(DocumentSnapshot d:s.getDocuments())reviews.add(Store.Review.from(new JSONObject(d.getData())));
+            reviews.clear();
+            for(DocumentSnapshot d:s.getDocuments()){
+                Store.Review rr=Store.Review.from(new JSONObject(d.getData()));
+                rr.id=d.getId();
+                reviews.add(rr);
+            }
             // Same rule as bookings: events only on server-confirmed changes after the first load.
             if (eventSink != null && reviewsPrimed && !s.getMetadata().hasPendingWrites()) {
                 for (BookingEvents.Ev ev : BookingEvents.diffReviews(prevReviews, reviews)) eventSink.onEvent(ev);

@@ -163,7 +163,10 @@ abstract class ExtraScreens extends TouristScreens {
             sum.addView(srem, srlp);
         }
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
-            TextView sfree = tv(T("free_cancel_12"), 13, 0xFF4A5560, false);
+            // Two states, computed now: while the window is open it says how long, and after it
+            // closes it says so plainly instead of repeating a promise that has expired.
+            TextView sfree = tv(T(Store.cancelWindowOpen(t) ? "free_cancel_12" : "free_cancel_over"),
+                    13, 0xFF4A5560, false);
             sfree.setGravity(ga);
             sum.addView(sfree, lp(4));
         }

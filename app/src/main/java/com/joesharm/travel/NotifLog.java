@@ -23,7 +23,7 @@ final class NotifLog {
         Store.User me = m.store.session();
         if (me == null) return;
         boolean admin = m.adminUi();
-        String bucket = Dates.dayKey(System.currentTimeMillis());
+        String bucket = bucket();
 
         if (ev.kind == BookingEvents.BROADCAST) {
             Map<String,Object> args = new HashMap<String,Object>();
@@ -82,6 +82,14 @@ final class NotifLog {
             args.put("trip", tripTitle);
             row(m, "pay", b.id, "notif_pay_t", args, "pay|" + b.id + "|" + bucket);
         }
+    }
+
+    /**
+     * The day the dedupe bucket uses, in the trip's zone. It must be the same value here and in
+     * PushService whatever thread each runs on, or one event becomes two rows.
+     */
+    static String bucket() {
+        return Dates.dayKeyIn(System.currentTimeMillis(), Store.TRIP_ZONE);
     }
 
     private static void row(MainActivity m, String type, String refId, String titleKey,

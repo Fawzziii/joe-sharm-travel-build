@@ -3,6 +3,7 @@ package com.joesharm.travel;
 import android.content.Context;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -17,6 +18,21 @@ public class PushService extends FirebaseMessagingService {
      * currency choice comes back, this is the line that changes.
      */
     static final String CUR_CODE = "USD";
+
+    /** The push type to the string key the log row carries. The worker and this map must agree. */
+    private static final Map<String,String> TITLE_KEYS = new HashMap<String,String>();
+    static {
+        TITLE_KEYS.put("booking", "notif_new_t");
+        TITLE_KEYS.put("cancel", "notif_cancel_t");
+        TITLE_KEYS.put("cancel_you", "notif_cancel_you_t");
+        TITLE_KEYS.put("pay", "notif_pay_t");
+        TITLE_KEYS.put("review", "notif_review_t");
+        TITLE_KEYS.put("full", "notif_full_t");
+        TITLE_KEYS.put("trip_change", "notif_trip_change_t");
+        TITLE_KEYS.put("chat_reply", "notif_chat_t");
+        TITLE_KEYS.put("pickup", "notif_pickup_t");
+        TITLE_KEYS.put("trip_time", "notif_trip_time_t");
+    }
 
 
     private static void lg(String s) { android.util.Log.e("JSPush", s); }
@@ -117,7 +133,51 @@ public class PushService extends FirebaseMessagingService {
             ex.putString("jst_bk", id);
             if (d.get("date") != null) ex.putString("jst_date", d.get("date"));
             Notif.post(c, title, body, nid, channel, ex);
+            // Every push also becomes a row in the bell's log, so a closed app is covered too. The
+            // row uses the same type|id|bucket key the open-app writer uses: one event, one row.
+            logNotif(c, type, id, d);
         } catch (Throwable t) { lg("onMessageReceived EXCEPTION " + t); }
+    }
+
+    /**
+     * Writes the row for a push that arrived. The signed-in account owns it: that is the person the
+     * push was for. A failure here is logged and nothing else - the banner is already on screen and
+     * a log that cannot be written must never cost the notification.
+     */
+    private static void logNotif(Context c, String type, String id, Map<String,String> d) {
+        try {
+            com.google.firebase.auth.FirebaseUser fu =
+                    com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+            if (fu == null || fu.getUid() == null || fu.getUid().isEmpty()) return;
+            String titleKey = TITLE_KEYS.get(type);
+            if (titleKey == null) return;
+            Map<String,Object> args = new HashMap<String,Object>();
+            args.put("name", d.get("name") == null ? "" : d.get("name"));
+            args.put("code", d.get("code") == null ? "" : d.get("code"));
+            args.put("trip", d.get("trip") == null ? "" : d.get("trip"));
+            args.put("date", d.get("date") == null ? "" : d.get("date"));
+            String amount = d.get("lastUsd") != null && !d.get("lastUsd").isEmpty()
+                    ? d.get("lastUsd") : (d.get("amount") == null ? "" : d.get("amount"));
+            args.put("amount", amount);
+            args.put("cur", CUR_CODE);
+            Map<String,Object> n = new HashMap<String,Object>();
+            n.put("type", type);
+            n.put("role", "admin".equals(c.getSharedPreferences("jst", Context.MODE_PRIVATE)
+                    .getString("role", "")) ? "admin" : "tourist");
+            n.put("refId", id);
+            n.put("titleKey", titleKey);
+            n.put("args", args);
+            n.put("needsReply", false);
+            n.put("createdAt", System.currentTimeMillis());
+            n.put("readAt", 0);
+            n.put("count", 1);
+            String key = type + "|" + id + "|" + NotifLog.bucket();
+            n.put("dedupeKey", key);
+            com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                    .collection("notifs").document(fu.getUid()).collection("items").document(key)
+                    .set(n, com.google.firebase.firestore.SetOptions.merge())
+                    .addOnFailureListener(e -> lg("notif log write failed: " + e));
+        } catch (Throwable t) { lg("notif log threw: " + t); }
     }
 
     /** "date,price" from the trip save, as the labels the app already speaks. */
