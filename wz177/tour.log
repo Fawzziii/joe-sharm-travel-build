@@ -1,0 +1,269 @@
+Performing Streamed Install
+Success
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.81
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+##### 0. version proof #####
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+##### A. tourist signs in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ FOREGROUND: com.joesharmtravel.app
+shot 181b-home
+saved xml 181b-home
+ md5-ok 181b-home
+ ON SCREEN: Welcome | Test DesignReview | ♡ | T | Search trips or islands | Half day  ·  40 USD | Top rated | Speed boat adventure | › | See all | Super Safari | Half day  ·  19 left | 60 USD | ★ | 3.5 | (2) | Evening cruise | Half day  ·  20 left | 45 USD | Tiran Island boat trip | Full day  ·  20 left  ·  ★ 3.3 | 3.3 | (3) | Home | Explore | Bookings | Account
+ ROWS: 176:Welcome || 212:T || 212:♡ || 253:Test DesignReview || 364:Search trips or islands || 719:Half day  ·  40 USD || 885:Top rated || 959:Speed boat adventure || 959:› || 1105:See all || 1112:Top rated || 1547:Evening cruise || 1547:Super Safari || 1678:Half day  ·  19 left || 1678:Half day  ·  20 left || 1771:(2) || 1771:(2) || 1771:3.5 || 1771:3.5 || 1771:45 USD || 1771:60 USD || 1771:★ || 1771:★ || 1998:Tiran Island boat trip || 2092:Full day  ·  20 left  ·  ★ 3.3 || 2095:(3) || 2095:3.3 || 2095:★ || 2234:Account || 2234:Bookings || 2234:Explore || 2234:Home
+##### B. open a trip and the booking form #####
+tap 'Speed boat adventure' at [506 982]
+ TAP 'Book now' at [841 2218]
+shot 181b-form
+saved xml 181b-form
+ md5-ok 181b-form
+ ON SCREEN: ← | Book your trip | Speed boat adventure | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Sat
+19 December | Wed
+23 December | Sat
+26 December | Wed
+30 December | Sat
+2 January 2027 | Wed
+6 January 2027 | Sat
+9 January 2027 | Wed
+13 January 2027 | Sat
+16 January 2027 | Wed
+20 January 2027 | Sat
+23 January 2027 | Wed
+27 January 2027 | Sat
+30 January 2027 | Wed
+3 February 2027 | Sat
+6 February 2027 | Show all 25 dates | Departure time | Departure  ·  ⁦11:00⁩ AM | Booking total | 40 USD | Confirm booking
+ ROWS: 175:← || 178:Book your trip || 318:Speed boat adventure || 459:Booking for  ·  Test DesignReview  ·  +1000000000 || 637:Date and departure || 752:December 2026 || 861:Sat
+19 December || 861:Sat
+2 January 2027 || 861:Sat
+26 December || 861:Wed
+23 December || 861:Wed
+30 December || 1130:Sat
+16 January 2027 || 1130:Sat
+9 January 2027 || 1130:Wed
+13 January 2027 || 1130:Wed
+20 January 2027 || 1130:Wed
+6 January 2027 || 1399:Sat
+23 January 2027 || 1399:Sat
+30 January 2027 || 1399:Sat
+6 February 2027 || 1399:Wed
+27 January 2027 || 1399:Wed
+3 February 2027 || 1735:Show all 25 dates || 1872:Departure time || 1965:Departure  ·  ⁦11:00⁩ AM || 2150:Confirm booking || 2154:40 USD || 2184:Booking total
+##### C. press Confirm booking by its text #####
+ tapx 'Confirm booking' at [801 2221]
+ CONFIRM TAPPED BY TEXT: 1
+shot 181b-after-confirm-2s
+saved xml 181b-after-confirm-2s
+ md5-ok 181b-after-confirm-2s
+ ON SCREEN: ← | Book your trip | Speed boat adventure | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Sat
+19 December | Wed
+23 December | Sat
+26 December | Wed
+30 December | Sat
+2 January 2027 | Wed
+6 January 2027 | Sat
+9 January 2027 | Wed
+13 January 2027 | Sat
+16 January 2027 | Wed
+20 January 2027 | Sat
+23 January 2027 | Wed
+27 January 2027 | Sat
+30 January 2027 | Wed
+3 February 2027 | Sat
+6 February 2027 | Show all 25 dates | Departure time | Departure  ·  ⁦11:00⁩ AM | Booking total | 40 USD | Confirm booking
+ TXT: ← | Book your trip | Speed boat adventure | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Sat
+19 December | Wed
+23 December | Sat
+26 December | Wed
+30 December | Sat
+2 January 2027 | Wed
+6 January 2027 | Sat
+9 January 2027 | Wed
+13 January 2027 | Sat
+16 January 2027 | Wed
+20 January 2027 | Sat
+23 January 2027 | Wed
+27 January 2027 | Sat
+30 January 2027 | Wed
+3 February 2027 | Sat
+6 February 2027 | Show all 25 dates | Departure time | Departure  ·  ⁦11:00⁩ AM | Booking total | 40 USD | Confirm booking
+ ROWS: 175:← || 178:Book your trip || 318:Speed boat adventure || 459:Booking for  ·  Test DesignReview  ·  +1000000000 || 637:Date and departure || 752:December 2026 || 861:Sat
+19 December || 861:Sat
+2 January 2027 || 861:Sat
+26 December || 861:Wed
+23 December || 861:Wed
+30 December || 1130:Sat
+16 January 2027 || 1130:Sat
+9 January 2027 || 1130:Wed
+13 January 2027 || 1130:Wed
+20 January 2027 || 1130:Wed
+6 January 2027 || 1399:Sat
+23 January 2027 || 1399:Sat
+30 January 2027 || 1399:Sat
+6 February 2027 || 1399:Wed
+27 January 2027 || 1399:Wed
+3 February 2027 || 1735:Show all 25 dates || 1872:Departure time || 1965:Departure  ·  ⁦11:00⁩ AM || 2150:Confirm booking || 2154:40 USD || 2184:Booking total
+12-18 11:51:48.576  6921  6951 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":173340,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-18 11:53:14.277  7288  7288 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14068; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:53:24.287  7340  7340 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1407e; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:53:25.528  6921  6921 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 11:53:28.679  6921  6921 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 11:53:35.530  6921  6921 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@afd49; boundsInParent: Rect(0, 0 - 681, 111); boundsInScreen: Rect(315, 2180 - 996, 2136); boundsInWindow: Rect(315, 2180 - 996, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b04cb; boundsInParent: Rect(0, 0 - 996, 126); boundsInScreen: Rect(42, 2375 - 1038, 2136); boundsInWindow: Rect(42, 2375 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b100e; boundsInParent: Rect(0, 0 - 996, 629); boundsInScreen: Rect(42, 2533 - 1038, 2136); boundsInWindow: Rect(42, 2533 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bc43e; boundsInParent: Rect(0, 0 - 996, 16); boundsInScreen: Rect(42, 3194 - 1038, 2136); boundsInWindow: Rect(42, 3194 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bd703; boundsInParent: Rect(0, 0 - 996, 126); boundsInScreen: Rect(42, 3252 - 1038, 2136); boundsInWindow: Rect(42, 3252 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@be246; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 3410 - 1038, 2136); boundsInWindow: Rect(42, 3410 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c16d4; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 3819 - 1038, 2136); boundsInWindow: Rect(42, 3819 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c43e0; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 4228 - 1038, 2136); boundsInWindow: Rect(42, 4228 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c786e; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 4637 - 1038, 2136); boundsInWindow: Rect(42, 4637 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cacfc; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 5046 - 1038, 2136); boundsInWindow: Rect(42, 5046 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@cda08; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 5455 - 1038, 2136); boundsInWindow: Rect(42, 5455 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d0e96; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 5864 - 1038, 2136); boundsInWindow: Rect(42, 5864 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.663  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d3ba2; boundsInParent: Rect(0, 0 - 996, 377); boundsInScreen: Rect(42, 6273 - 1038, 2136); boundsInWindow: Rect(42, 6273 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:54:01.664  7467  7467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d77b2; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+shot 181b-after-confirm-8s
+saved xml 181b-after-confirm-8s
+ !! DUP 181b-after-confirm-8s identical to 181b-after-confirm-2s.png
+ ON SCREEN: ← | Book your trip | Speed boat adventure | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Sat
+19 December | Wed
+23 December | Sat
+26 December | Wed
+30 December | Sat
+2 January 2027 | Wed
+6 January 2027 | Sat
+9 January 2027 | Wed
+13 January 2027 | Sat
+16 January 2027 | Wed
+20 January 2027 | Sat
+23 January 2027 | Wed
+27 January 2027 | Sat
+30 January 2027 | Wed
+3 February 2027 | Sat
+6 February 2027 | Show all 25 dates | Departure time | Departure  ·  ⁦11:00⁩ AM | Booking total | 40 USD | Confirm booking
+ TXT: ← | Book your trip | Speed boat adventure | Booking for  ·  Test DesignReview  ·  +1000000000 | Date and departure | December 2026 | Sat
+19 December | Wed
+23 December | Sat
+26 December | Wed
+30 December | Sat
+2 January 2027 | Wed
+6 January 2027 | Sat
+9 January 2027 | Wed
+13 January 2027 | Sat
+16 January 2027 | Wed
+20 January 2027 | Sat
+23 January 2027 | Wed
+27 January 2027 | Sat
+30 January 2027 | Wed
+3 February 2027 | Sat
+6 February 2027 | Show all 25 dates | Departure time | Departure  ·  ⁦11:00⁩ AM | Booking total | 40 USD | Confirm booking
+ ROWS: 175:← || 178:Book your trip || 318:Speed boat adventure || 459:Booking for  ·  Test DesignReview  ·  +1000000000 || 637:Date and departure || 752:December 2026 || 861:Sat
+19 December || 861:Sat
+2 January 2027 || 861:Sat
+26 December || 861:Wed
+23 December || 861:Wed
+30 December || 1130:Sat
+16 January 2027 || 1130:Sat
+9 January 2027 || 1130:Wed
+13 January 2027 || 1130:Wed
+20 January 2027 || 1130:Wed
+6 January 2027 || 1399:Sat
+23 January 2027 || 1399:Sat
+30 January 2027 || 1399:Sat
+6 February 2027 || 1399:Wed
+27 January 2027 || 1399:Wed
+3 February 2027 || 1735:Show all 25 dates || 1872:Departure time || 1965:Departure  ·  ⁦11:00⁩ AM || 2150:Confirm booking || 2154:40 USD || 2184:Booking total
+##### D. did a booking appear, and what message if not #####
+ NO BOOKING ADDED
+ GREP pickup/hotel/التقاء/فندق: NONE
+ GREP choose/required/مطلوب/اختر: NONE
+ BOOKING CODE: 
+##### E. if a pickup message appeared, fill it and press again #####
+ no pickup message
+##### F. close the app fully then check the admin bell #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ bell at [779 270]
+shot 181b-notifications
+saved xml 181b-notifications
+ md5-ok 181b-notifications
+ ON SCREEN: ← | Notifications | Needs a refund decision: 1 | Cancelled bookings with money and no decision. They stay here until you decide. | Mark all as read | New review | yesterday | Karim Fathy · Tiran Island boat trip | Anna Ivanova · Speed boat adventure | Youssef Adel · Evening cruise | Elena Smirnova · Super Safari | Nour Ibrahim · Tiran Island boat trip | Dmitri Volkov · Speed boat adventure | Home | Manage | Bookings | Profile
+ TXT: ← | Notifications | Needs a refund decision: 1 | Cancelled bookings with money and no decision. They stay here until you decide. | Mark all as read | New review | yesterday | Karim Fathy · Tiran Island boat trip | Anna Ivanova · Speed boat adventure | Youssef Adel · Evening cruise | Elena Smirnova · Super Safari | Nour Ibrahim · Tiran Island boat trip | Dmitri Volkov · Speed boat adventure | Home | Manage | Bookings | Profile
+ ROWS: 144:← || 146:Notifications || 371:Needs a refund decision: 1 || 465:Cancelled bookings with money and no decision. They stay here until yo || 633:Mark all as read || 800:New review || 808:yesterday || 882:Karim Fathy · Tiran Island boat trip || 1021:New review || 1029:yesterday || 1103:Anna Ivanova · Speed boat adventure || 1242:New review || 1250:yesterday || 1324:Youssef Adel · Evening cruise || 1463:New review || 1471:yesterday || 1545:Elena Smirnova · Super Safari || 1684:New review || 1692:yesterday || 1766:Nour Ibrahim · Tiran Island boat trip || 1905:New review || 1913:yesterday || 1987:Dmitri Volkov · Speed boat adventure || 2126:New review || 2134:yesterday || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+12-18 11:55:42.711  8000  8025 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":191359,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-18 11:57:09.233  8306  8306 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14213; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:13.164  8000  8000 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 11:57:20.052  8355  8355 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14227; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:20.518  8000  8000 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 11:57:23.677  8000  8000 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 11:57:31.309  8000  8000 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 11:57:57.250  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@456af; boundsInParent: Rect(0, 0 - 996, 626); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:57.250  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@49680; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 2805 - 43, 2136); boundsInWindow: Rect(42, 2805 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:57.253  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4a945; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:57.254  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4b849; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:57.255  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4c74d; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:57.255  8487  8487 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4d651; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(912, 2308 - 954, 2316); boundsInWindow: Rect(912, 2308 - 954, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.270  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@456b8; boundsInParent: Rect(0, 0 - 996, 626); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.271  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@49689; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 2805 - 43, 2136); boundsInWindow: Rect(42, 2805 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.273  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4a94e; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.274  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4b852; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.276  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4c756; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:57:59.277  8505  8505 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4d65a; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(912, 2308 - 954, 2316); boundsInWindow: Rect(912, 2308 - 954, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-18 11:58:01.353  8522  8522 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@456c4; boundsInParent: Rect(0, 0 - 996, 626); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.81 booking by text done ---
+no crash
+--- 1.81 booking snack done ---
+total 4112
+-rw-r--r-- 1 runner runner  171725 Dec 18 11:55 181b-after-confirm-2s.png
+-rw-r--r-- 1 runner runner   17184 Dec 18 11:55 181b-after-confirm-2s.xml
+-rw-r--r-- 1 runner runner  171725 Dec 18 11:55 181b-after-confirm-8s.png
+-rw-r--r-- 1 runner runner   17184 Dec 18 11:55 181b-after-confirm-8s.xml
+-rw-r--r-- 1 runner runner  213138 Dec 18 11:54 181b-form.png
+-rw-r--r-- 1 runner runner   17184 Dec 18 11:54 181b-form.xml
+-rw-r--r-- 1 runner runner  841889 Dec 18 11:54 181b-home.png
+-rw-r--r-- 1 runner runner   32981 Dec 18 11:54 181b-home.xml
+-rw-r--r-- 1 runner runner  198862 Dec 18 11:58 181b-notifications.png
+-rw-r--r-- 1 runner runner   31482 Dec 18 11:58 181b-notifications.xml
+-rw-r--r-- 1 runner runner  695073 Dec 18 11:58 lc.txt
+-rw-r--r-- 1 runner runner  694821 Dec 18 11:58 lc1-booking.txt
+-rw-r--r-- 1 runner runner 1079258 Dec 18 11:55 lc1-snack.txt
