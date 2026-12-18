@@ -1,0 +1,78 @@
+--------- beginning of main
+12-18 21:09:08.660  8362  8362 I sharmtravel.app: Using CollectorTypeCC GC.
+12-18 21:09:08.660  8362  8362 W sharmtravel.app: Unexpected CPU variant for x86: x86_64.
+12-18 21:09:08.660  8362  8362 W sharmtravel.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-18 21:09:08.662  8362  8362 E sharmtravel.app: Not starting debugger since process cannot load the jdwp agent.
+12-18 21:09:08.693  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10193; state: ENABLED
+12-18 21:09:08.694  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10193; state: ENABLED
+12-18 21:09:08.705  8362  8362 D nativeloader: Configuring clns-6 for other apk /data/app/~~Ab_31wGUTBKC9hr2Bd8N2A==/com.joesharmtravel.app-cQ4rZPsMI5eGfilAGwj2Dg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Ab_31wGUTBKC9hr2Bd8N2A==/com.joesharmtravel.app-cQ4rZPsMI5eGfilAGwj2Dg==/lib/x86_64:/data/app/~~Ab_31wGUTBKC9hr2Bd8N2A==/com.joesharmtravel.app-cQ4rZPsMI5eGfilAGwj2Dg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.joesharmtravel.app
+12-18 21:09:08.740  8362  8362 V GraphicsEnvironment: Currently set values for:
+12-18 21:09:08.740  8362  8362 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-18 21:09:08.740  8362  8362 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-18 21:09:08.742  8362  8362 V GraphicsEnvironment: ANGLE GameManagerService for com.joesharmtravel.app: false
+12-18 21:09:08.742  8362  8362 V GraphicsEnvironment: com.joesharmtravel.app is not listed in per-application setting
+12-18 21:09:08.742  8362  8362 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 21:09:08.763  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10193; state: ENABLED
+12-18 21:09:08.765  8362  8362 D FirebaseSessions: Dependency to CRASHLYTICS added.
+12-18 21:09:08.765  8362  8362 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-18 21:09:08.817  8362  8362 D FirebaseSessions: Initializing Firebase Sessions 4.0.2.
+12-18 21:09:08.827  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10193; state: ENABLED
+12-18 21:09:08.827  8362  8362 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.joesharmtravel.app
+12-18 21:09:08.838  8362  8362 D FirebaseSessions: Subscriber CRASHLYTICS registered.
+12-18 21:09:08.844  8362  8388 D FirebaseSessions: Notified CRASHLYTICS of new session fe9affe8c9dd472eb7ce66bb8df0b901
+12-18 21:09:08.876  8362  8394 W GooglePlayServicesUtil: Google Play services out of date for com.joesharmtravel.app.  Requires 261200000 but found 231818047
+12-18 21:09:08.886  8362  8362 I FirebaseInitProvider: FirebaseApp initialization successful
+12-18 21:09:08.886  8362  8394 W GoogleApiManager: The service for E0.b is not available: b{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-18 21:09:08.889  8362  8391 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10193; state: ENABLED
+12-18 21:09:08.892  8362  8393 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-18 21:09:08.892  8362  8393 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-18 21:09:08.894  8362  8393 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:216 and remote module com.google.android.gms.measurement.dynamite:90
+12-18 21:09:08.894  8362  8393 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-18 21:09:08.904  8362  8416 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-18 21:09:08.907  8362  8416 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-18 21:09:08.912  8362  8416 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-18 21:09:08.935  8362  8362 E JSLife  : onCreate pid=8362 saved=false task=12
+12-18 21:09:08.947  8362  8387 I FirebaseCrashlytics: Saved version control info
+12-18 21:09:08.952  8362  8419 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-18 21:09:08.952  8362  8419 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#com.joesharmtravel.app, using defaults.
+12-18 21:09:08.965  8362  8418 I FA      : App measurement initialized, version: 192000
+12-18 21:09:08.965  8362  8418 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-18 21:09:08.965  8362  8418 I FA      : To enable faster debug mode event logging run:
+12-18 21:09:08.965  8362  8418 I FA      :   adb shell setprop debug.firebase.analytics.app com.joesharmtravel.app
+12-18 21:09:08.966  8362  8362 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app joe-sharm
+12-18 21:09:08.969  8362  8394 W GooglePlayServicesUtil: Google Play services out of date for com.joesharmtravel.app.  Requires 261200000 but found 231818047
+12-18 21:09:08.969  8362  8394 W GoogleApiManager: The service for E0.b is not available: b{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-18 21:09:08.977  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10193; state: ENABLED
+12-18 21:09:08.977  8362  8362 D JSPad   : screen=login padBottom=88 bodyBottomPx=231
+12-18 21:09:08.978  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10193; state: ENABLED
+12-18 21:09:08.987  8362  8402 D TrafficStats: tagSocket(75) with statsTag=0x8001, statsUid=-1
+12-18 21:09:08.990  8362  8418 I FA      : Tag Manager is not found and thus will not be used
+12-18 21:09:08.992  8362  8362 D FirebaseSessions: App foregrounded on com.joesharmtravel.app
+12-18 21:09:08.992  8362  8362 D FirebaseSessions: Session fe9affe8c9dd472eb7ce66bb8df0b901 has not backgrounded yet
+12-18 21:09:08.992  8362  8362 D FirebaseSessions: No process data for com.joesharmtravel.app
+12-18 21:09:08.993  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10193; state: DISABLED
+12-18 21:09:08.994  8362  8362 W OpenGLRenderer: Unknown dataspace 0
+12-18 21:09:08.996  8362  8391 D TrafficStats: tagSocket(79) with statsTag=0xffffffff, statsUid=-1
+12-18 21:09:09.000  8362  8396 D FirebaseSessions: Session aeaf436fa84a4ce59d6fb715f941bfef has not backgrounded yet
+12-18 21:09:09.000  8362  8396 D FirebaseSessions: No process data map
+12-18 21:09:09.000  8362  8396 D FirebaseSessions: No process data for com.joesharmtravel.app
+12-18 21:09:09.003  8362  8389 D FirebaseSessions: Notified CRASHLYTICS of new session ecfd299aa28347a89a7a2f9b9223f7aa
+12-18 21:09:09.010  8362  8413 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-18 21:09:09.036  8362  8413 I Gralloc4: mapper 4.x is not supported
+12-18 21:09:09.232  8362  8396 D FirebaseSessions: Fetching settings from server.
+12-18 21:09:09.341  8362  8391 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":194244,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-18 21:09:09.344  8362  8387 D FirebaseSessions: Remote settings cache not expired. Using cached values.
+12-18 21:09:09.345  8362  8387 D FirebaseSessions: Session Event Type: SESSION_START
+12-18 21:09:09.349  8362  8409 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10193; state: ENABLED
+12-18 21:09:09.349  8362  8409 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10193; state: ENABLED
+12-18 21:09:09.351  8362  8387 D FirebaseSessions: Successfully logged Session Start event.
+12-18 21:09:10.202  8362  8362 D FirebaseSessions: App backgrounded on com.joesharmtravel.app
+12-18 21:09:10.715  8362  8413 D EGL_emulation: app_time_stats: avg=215.75ms min=52.21ms max=607.45ms count=6
+12-18 21:09:12.277  8362  8418 I FA      : Application backgrounded at: timestamp_millis: 1797628150275
+12-18 21:09:15.799  8362  8413 D EGL_emulation: app_time_stats: avg=846.48ms min=45.02ms max=4680.65ms count=6
+12-18 21:09:15.811  8362  8362 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10193; state: ENABLED
+12-18 21:09:15.811  8362  8362 D FirebaseSessions: App foregrounded on com.joesharmtravel.app
+12-18 21:09:18.932  8362  8394 W GoogleApiManager: com.google.android.gms.internal.measurement.c6 could not execute call because it requires feature (get_storage_info_api, 1).
+12-18 21:10:01.895  8362  8409 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-18 21:10:01.926  8362  8409 D TrafficStats: tagSocket(108) with statsTag=0xffffffff, statsUid=-1
+12-18 21:10:04.662  8362  8409 I TRuntime.CctTransportBackend: Status Code: 200
