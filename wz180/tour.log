@@ -1,0 +1,112 @@
+Performing Streamed Install
+Success
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.81
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=83 minSdk=24 targetSdk=36
+    versionName=1.81
+ app not in front, relaunching
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ FOREGROUND: com.joesharmtravel.app
+shot 180-admin-home
+saved xml 180-admin-home
+ md5-ok 180-admin-home
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Tiran Island boat trip tomorrow · 20 seats left  ·  +4 more | › | Today  ·  Fri 18 Dec | No trips today | Guests going tomorrow: 1 person | Manage prices | Scan ticket | Collect cash  ·  13 | Money movement | Collected: 176 USD | Refunded: 0 USD | Net: 176 USD | Owed to guests: 55 USD | Still to collect: 1870 USD | of which 1 undecided · up to 55 USD | Home | Manage | Bookings | Profile
+ ROWS: 176:Welcome || 212:J || 217:9+ || 253:Joe Sharm Admin || 364:Search booking, name or code || 559:Tiran Island boat trip tomorrow · 20 seats left  ·  +4 more || 569:› || 727:Today  ·  Fri 18 Dec || 857:No trips today || 956:Guests going tomorrow: 1 person || 1112:› || 1126:Manage prices || 1281:Collect cash  ·  13 || 1281:Scan ticket || 1470:Money movement || 1574:Collected: 176 USD || 1657:Refunded: 0 USD || 1750:Net: 176 USD || 1894:Owed to guests: 55 USD || 1977:Still to collect: 1870 USD || 2057:of which 1 undecided · up to 55 USD || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+##### B. open Bookings and search for D66FSM #####
+shot 180-bookings
+saved xml 180-bookings
+ md5-ok 180-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure  ·  2026-12-19 11:00 | Test DesignReview  ·  1 person | Marina | Remaining: 44 USD | Speed boat adventure | Booked | D66FSM | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Home | Manage | Bookings | Profile
+ TXT: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure  ·  2026-12-19 11:00 | Test DesignReview  ·  1 person | Marina | Remaining: 44 USD | Speed boat adventure | Booked | D66FSM | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:Search name or code || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Guests going today || 628:Guests going tomorrow || 752:Scan ticket || 981:Guests going tomorrow || 1074:Speed boat adventure  ·  2026-12-19 11:00 || 1177:Test DesignReview  ·  1 person || 1254:Marina || 1325:Remaining: 44 USD || 1513:Speed boat adventure || 1523:Booked || 1601:D66FSM || 1692:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1766:Pickup point: Marina || 1840:Booked on: 18 Dec 2026 · 1:00 PM || 1964:44 USD || 1969:Booking total || 2063:0 USD || 2068:Paid so far || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ tap field 'search' at [540 424]
+ typed 'search' OK
+shot 180-search
+saved xml 180-search
+ md5-ok 180-search
+ ON SCREEN: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ TXT: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Guests going today || 628:Guests going tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Booked || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1417:44 USD || 1422:Booking total || 1516:0 USD || 1521:Paid so far || 1615:44 USD || 1620:Remaining || 1740:Cash on the day || 1827:Collect cash || 1977:Cancel booking || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ GREP D66FSM/Speed boat/40 USD/19 Dec: D66FSM || Speed boat adventure || Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM
+##### C. open the booking row #####
+tap 'D66FSM' at [540 424]
+shot 180-booking-open
+saved xml 180-booking-open
+ md5-ok 180-booking-open
+ ON SCREEN: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+ TXT: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Guests going today || 628:Guests going tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Booked || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1414:Bookings || 1414:Home || 1414:Manage || 1414:Profile
+##### D. cancel it #####
+ MISS exact 'Cancel booking'
+MISS text among: Cancel booking إلغاء الحجز
+shot 180-cancel1
+saved xml 180-cancel1
+ md5-ok 180-cancel1
+ ON SCREEN: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+ TXT: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Guests going today | Guests going tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+MISS text among: Yes, cancel
+ MISS Yes cancel
+MISS text among: Customer asked
+ MISS the reason option
+MISS text among: Confirm cancellation
+ MISS confirm cancellation
+ GREP Cancelled/cancelled/ملغي/اتلغى/Refund/استرداد: Cancelled
+##### E. relaunch and confirm it is gone or marked cancelled #####
+ MISS field hint 'search'
+shot 180-verify
+saved xml 180-verify
+ md5-ok 180-verify
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ TXT: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | EN | RU | IT | AR | Sign Up | Continue with Google | Already have an account? | Sign in | Continue as guest
+ ROWS: 1032:Joe Sharm Travel || 1214:All kinds of trips, booked in a tap || 1329:Language || 1422:AR || 1422:EN || 1422:IT || 1422:RU || 1570:Sign Up || 1749:Continue with Google || 1923:Already have an account? || 1923:Sign in || 2027:Continue as guest
+ GREP D66FSM/Cancelled/ملغي/No bookings: NONE
+12-18 20:02:55.724  8292  8328 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":185695,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+no crash
+--- 1.81 cancel D66FSM done ---
+no crash
+--- 1.81 cancel D66FSM done ---
+total 1696
+-rw-r--r-- 1 runner runner 201030 Dec 18 20:01 180-admin-home.png
+-rw-r--r-- 1 runner runner  21091 Dec 18 20:01 180-admin-home.xml
+-rw-r--r-- 1 runner runner 192367 Dec 18 20:02 180-booking-open.png
+-rw-r--r-- 1 runner runner  15327 Dec 18 20:02 180-booking-open.xml
+-rw-r--r-- 1 runner runner 204430 Dec 18 20:01 180-bookings.png
+-rw-r--r-- 1 runner runner  20147 Dec 18 20:01 180-bookings.xml
+-rw-r--r-- 1 runner runner 192321 Dec 18 20:02 180-cancel1.png
+-rw-r--r-- 1 runner runner  15327 Dec 18 20:02 180-cancel1.xml
+-rw-r--r-- 1 runner runner 171637 Dec 18 20:02 180-search.png
+-rw-r--r-- 1 runner runner  19728 Dec 18 20:02 180-search.xml
+-rw-r--r-- 1 runner runner 110363 Dec 18 20:04 180-verify.png
+-rw-r--r-- 1 runner runner   9228 Dec 18 20:04 180-verify.xml
+-rw-r--r-- 1 runner runner 272031 Dec 18 20:04 lc.txt
+-rw-r--r-- 1 runner runner 271779 Dec 18 20:04 lc1-cancel.txt
