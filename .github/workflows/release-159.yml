@@ -1,5 +1,5 @@
-# DIAGNOSTIC build: booking-path logging only. Not a client release.
-name: diag 1.83 - booking log
+# 1.84: the transaction retry and the session read counter.
+name: release 1.84 (one-time)
 
 on:
   push:
@@ -27,104 +27,49 @@ jobs:
           [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
           yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
-      - name: Commit the diagnostic logging
+      - name: Commit 1.84
         run: |
           set -eu
           cat > /tmp/wave.b64 <<'B64'
-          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
-          B64
-          base64 --decode /tmp/wave.b64 | gunzip > /tmp/wave.patch
+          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
+          A7IIcDnVEXvX2PkPvvmGkPETAAA=          base64 --decode /tmp/wave.b64 | gunzip > /tmp/wave.patch
           git apply --index /tmp/wave.patch
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
-          git commit -m 'DIAGNOSTIC: the booking path now says what it attempted and why it failed. Not a client release.'
+          git commit -m '1.84: a transaction that lost a race retries instead of failing, and the account screen counts what the session read.'
           git push origin HEAD:qa-1.20
       - name: Build and verify the signed APK
         env:
@@ -141,35 +86,37 @@ jobs:
           unset KS_B64
           bash ./gradlew :app:assembleRelease --no-daemon
           mkdir -p out
-          apk=out/JoeSharm-Travel-1.83-diag.apk
+          apk=out/JoeSharm-Travel-1.84.apk
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           bt="$ANDROID_HOME/build-tools/34.0.0"
           "$bt/apksigner" verify --print-certs "$apk" | head -4
           "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
-          grep "^package: name='com.joesharmtravel.app' versionCode='86' versionName='1.83-diag'" /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='87' versionName='1.84'" /tmp/badging.txt
           sha256sum "$apk" | tee out/sha.txt
           stat -c '%n %s bytes' "$apk"
-      - name: Publish the v1.83-diag release
+      - name: Publish the v1.84 release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          apk=out/JoeSharm-Travel-1.83-diag.apk
+          apk=out/JoeSharm-Travel-1.84.apk
           SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
           SIZE="$(stat -c%s "$apk")"
           COMMIT="$(git rev-parse HEAD)"
           cat > notes.md <<NOTES
-          DIAGNOSTIC - NOT FOR CLIENT-diag (86)
+          Joe Sharm Travel 1.84 (87)
 
-          What changed in this diagnostic build:
-          - Nothing a user sees. The booking path now writes a log line when it starts, when a trip
-            or a departure is missing, when the transaction throws, and when Firestore refuses the
-            write, with the error code and the first lines of the stack.
-          - Built only to find out why a booking failed on 1.83. Do not send this to the client.
+          What changed in 1.84:
+          - A Firestore transaction that comes back ABORTED (another write touched the same document
+            while it ran) or UNAVAILABLE (the call never reached the server) now tries again, three
+            times with a short wait. Before, the first refusal reached the screen as a final error.
+          - The account screen shows an admin how many documents this session read, so the next
+            performance claim is measured on a phone instead of on paper.
+          - No other change: no screen moved, no text changed.
           Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
           Source commit: $COMMIT
           APK SHA-256: $SHA
           Size: $SIZE bytes
           NOTES
-          gh release create v1.83-diag "$apk" --target "$COMMIT" --title "DIAGNOSTIC - NOT FOR CLIENT" --notes-file notes.md --prerelease
-          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.83-diag/JoeSharm-Travel-1.83-diag.apk"
+          gh release create v1.84 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.84" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.84/JoeSharm-Travel-1.84.apk"
