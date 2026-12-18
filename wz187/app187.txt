@@ -1,0 +1,311 @@
+--------- beginning of main
+12-18 22:09:41.355  6964  6964 I sharmtravel.app: Using CollectorTypeCC GC.
+12-18 22:09:41.356  6964  6964 W sharmtravel.app: Unexpected CPU variant for x86: x86_64.
+12-18 22:09:41.356  6964  6964 W sharmtravel.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-18 22:09:41.358  6964  6964 E sharmtravel.app: Not starting debugger since process cannot load the jdwp agent.
+12-18 22:09:41.392  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10193; state: ENABLED
+12-18 22:09:41.392  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10193; state: ENABLED
+12-18 22:09:41.497  6964  6964 D nativeloader: Configuring clns-6 for other apk /data/app/~~yQ8UTCKCTC6169JdEaw9Og==/com.joesharmtravel.app-Szd4nIgPndA2jmtKjCTNyQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yQ8UTCKCTC6169JdEaw9Og==/com.joesharmtravel.app-Szd4nIgPndA2jmtKjCTNyQ==/lib/x86_64:/data/app/~~yQ8UTCKCTC6169JdEaw9Og==/com.joesharmtravel.app-Szd4nIgPndA2jmtKjCTNyQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.joesharmtravel.app
+12-18 22:09:41.511  6964  6964 V GraphicsEnvironment: Currently set values for:
+12-18 22:09:41.511  6964  6964 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-18 22:09:41.511  6964  6964 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-18 22:09:41.512  6964  6964 V GraphicsEnvironment: ANGLE GameManagerService for com.joesharmtravel.app: false
+12-18 22:09:41.512  6964  6964 V GraphicsEnvironment: com.joesharmtravel.app is not listed in per-application setting
+12-18 22:09:41.512  6964  6964 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 22:09:41.522  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10193; state: ENABLED
+12-18 22:09:41.527  6964  6964 D FirebaseSessions: Dependency to CRASHLYTICS added.
+12-18 22:09:41.529  6964  6964 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-18 22:09:41.564  6964  6964 D FirebaseSessions: Initializing Firebase Sessions 4.0.2.
+12-18 22:09:41.565  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10193; state: ENABLED
+12-18 22:09:41.565  6964  6964 I FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.joesharmtravel.app
+12-18 22:09:41.582  6964  6964 D FirebaseSessions: Subscriber CRASHLYTICS registered.
+12-18 22:09:41.585  6964  7012 D FirebaseSessions: Notified CRASHLYTICS of new session 81bf39bac0f84c669a12ce32be425c09
+12-18 22:09:41.602  6964  7001 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-18 22:09:41.602  6964  7001 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+12-18 22:09:41.604  6964  7002 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10193; state: ENABLED
+12-18 22:09:41.607  6964  7001 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:216 and remote module com.google.android.gms.measurement.dynamite:90
+12-18 22:09:41.607  6964  7001 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-18 22:09:41.619  6964  6964 I FirebaseInitProvider: FirebaseApp initialization successful
+12-18 22:09:41.622  6964  7025 W GooglePlayServicesUtil: Google Play services out of date for com.joesharmtravel.app.  Requires 261200000 but found 231818047
+12-18 22:09:41.622  6964  7025 W GoogleApiManager: The service for E0.b is not available: b{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-18 22:09:41.632  6964  7033 D Phlogger: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-18 22:09:41.646  6964  7037 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-18 22:09:41.657  6964  7033 I Phlogger: Unable to retrieve flag snapshot for com.google.android.gms.measurement#com.joesharmtravel.app, using defaults.
+12-18 22:09:41.659  6964  7029 I FA      : App measurement initialized, version: 192000
+12-18 22:09:41.661  6964  7029 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-18 22:09:41.661  6964  7029 I FA      : To enable faster debug mode event logging run:
+12-18 22:09:41.661  6964  7029 I FA      :   adb shell setprop debug.firebase.analytics.app com.joesharmtravel.app
+12-18 22:09:41.664  6964  7002 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-18 22:09:41.669  6964  7037 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-18 22:09:41.669  6964  6964 E JSLife  : onCreate pid=6964 saved=false task=9
+12-18 22:09:41.669  6964  7004 D TrafficStats: tagSocket(71) with statsTag=0x8001, statsUid=-1
+12-18 22:09:41.671  6964  7037 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-18 22:09:41.676  6964  7009 I FirebaseCrashlytics: Saved version control info
+12-18 22:09:41.684  6964  6964 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app joe-sharm
+12-18 22:09:41.688  6964  7025 W GooglePlayServicesUtil: Google Play services out of date for com.joesharmtravel.app.  Requires 261200000 but found 231818047
+12-18 22:09:41.688  6964  7025 W GoogleApiManager: The service for E0.b is not available: b{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=null, clientMethodKey=null}
+12-18 22:09:41.705  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10193; state: ENABLED
+12-18 22:09:41.705  6964  6964 D JSPad   : screen=login padBottom=88 bodyBottomPx=231
+12-18 22:09:41.708  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10193; state: ENABLED
+12-18 22:09:41.724  6964  6964 D FirebaseSessions: App foregrounded on com.joesharmtravel.app
+12-18 22:09:41.724  6964  6964 D FirebaseSessions: Session 81bf39bac0f84c669a12ce32be425c09 has not backgrounded yet
+12-18 22:09:41.724  6964  6964 D FirebaseSessions: No process data for com.joesharmtravel.app
+12-18 22:09:41.726  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10193; state: DISABLED
+12-18 22:09:41.726  6964  6964 W OpenGLRenderer: Unknown dataspace 0
+12-18 22:09:41.754  6964  7009 D FirebaseSessions: Session 7e80a20d47f04bc18da9d29f37508c10 has not backgrounded yet
+12-18 22:09:41.754  6964  7009 D FirebaseSessions: No process data map
+12-18 22:09:41.754  6964  7009 D FirebaseSessions: No process data for com.joesharmtravel.app
+12-18 22:09:41.759  6964  7007 D FirebaseSessions: Notified CRASHLYTICS of new session a3e130aadc5c4d5bb55033264f33585e
+12-18 22:09:41.786  6964  7028 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-18 22:09:41.807  6964  7012 D FirebaseSessions: Fetching settings from server.
+12-18 22:09:41.816  6964  7028 I Gralloc4: mapper 4.x is not supported
+12-18 22:09:41.878  6964  7029 I FA      : Tag Manager is not found and thus will not be used
+12-18 22:09:41.894  6964  7006 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":177777,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-18 22:09:41.900  6964  7012 D FirebaseSessions: Remote settings cache not expired. Using cached values.
+12-18 22:09:41.902  6964  7012 D FirebaseSessions: Session Event Type: SESSION_START
+12-18 22:09:41.904  6964  7012 D FirebaseSessions: Successfully logged Session Start event.
+12-18 22:09:41.908  6964  7024 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10193; state: ENABLED
+12-18 22:09:41.909  6964  7024 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10193; state: ENABLED
+12-18 22:09:42.344  6964  6964 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-18 22:09:42.953  6964  6964 D FirebaseSessions: App backgrounded on com.joesharmtravel.app
+12-18 22:09:43.433  6964  7028 D EGL_emulation: app_time_stats: avg=272.66ms min=77.56ms max=511.28ms count=4
+12-18 22:09:45.011  6964  7029 I FA      : Application backgrounded at: timestamp_millis: 1797631783009
+12-18 22:09:51.653  6964  7025 W GoogleApiManager: com.google.android.gms.internal.measurement.c6 could not execute call because it requires feature (get_storage_info_api, 1).
+12-18 22:10:18.804  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10193; state: ENABLED
+12-18 22:10:18.804  6964  6964 D FirebaseSessions: App foregrounded on com.joesharmtravel.app
+12-18 22:10:18.978  6964  7024 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-18 22:10:18.994  6964  7024 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 22:10:21.499  6964  7024 I TRuntime.CctTransportBackend: Status Code: 200
+12-18 22:10:48.026  6964  6964 D JSPad   : screen=login padBottom=88 bodyBottomPx=231
+12-18 22:10:48.047  6964  6964 D AutofillManager: notifyViewEnteredForFillDialog:1073741824
+12-18 22:10:48.047  6964  6964 D AutofillManager: notifyViewEnteredForFillDialog:1073741825
+12-18 22:10:48.047  6964  6964 D AutofillManager: Triggering pre-emptive request for fill dialog.
+12-18 22:10:48.052  6964  6964 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10193; state: ENABLED
+12-18 22:10:48.052  6964  6964 I AssistStructure: Flattened final assist data: 1908 bytes, containing 1 windows, 14 views
+12-18 22:10:48.515  6964  7028 D EGL_emulation: app_time_stats: avg=10843.90ms min=84.56ms max=64599.55ms count=6
+12-18 22:10:49.692  6964  7028 D EGL_emulation: app_time_stats: avg=582.46ms min=56.71ms max=1108.22ms count=2
+12-18 22:11:02.181  6964  6964 I ImeTracker: com.joesharmtravel.app:e7e2b6fd: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-18 22:11:02.181  6964  6964 D InputMethodManager: showSoftInput() view=android.widget.EditText{5312091 VFED..CL. .F.P..ID 105,0-900,147 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-18 22:11:02.325  6964  7028 D EGL_emulation: app_time_stats: avg=1799.69ms min=55.02ms max=12203.05ms count=7
+12-18 22:11:02.394  6964  6964 D InsetsController: show(ime(), fromIme=true)
+12-18 22:11:02.595  6964  6964 I ImeTracker: com.joesharmtravel.app:e7e2b6fd: onShown
+12-18 22:11:03.704  6964  7028 D EGL_emulation: app_time_stats: avg=274.80ms min=79.53ms max=501.03ms count=5
+12-18 22:11:04.735  6964  7028 D EGL_emulation: app_time_stats: avg=111.46ms min=34.36ms max=497.67ms count=9
+12-18 22:11:06.002  6964  7028 D EGL_emulation: app_time_stats: avg=101.27ms min=18.14ms max=420.20ms count=11
+12-18 22:11:07.501  6964  7028 D EGL_emulation: app_time_stats: avg=499.60ms min=498.27ms max=500.45ms count=3
+12-18 22:11:09.028  6964  7028 D EGL_emulation: app_time_stats: avg=508.94ms min=499.60ms max=527.43ms count=3
+12-18 22:11:09.683  6964  6964 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@66235102 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@d5523a
+12-18 22:11:09.738  6964  6964 I ImeTracker: com.joesharmtravel.app:69ed8751: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-18 22:11:09.739  6964  6964 I ImeTracker: com.joesharmtravel.app:1fca97ac: onHidden
+12-18 22:11:10.501  6964  7028 D EGL_emulation: app_time_stats: avg=294.51ms min=122.59ms max=500.07ms count=5
+12-18 22:11:12.044  6964  7028 D EGL_emulation: app_time_stats: avg=514.26ms min=497.06ms max=543.52ms count=3
+12-18 22:11:12.700  6964  6964 I ImeTracker: com.joesharmtravel.app:81172cb0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-18 22:11:12.700  6964  6964 D InputMethodManager: showSoftInput() view=android.widget.EditText{f3634cd VFED..CL. .F.P..ID 105,0-775,147 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+12-18 22:11:12.783  6964  6964 D InsetsController: show(ime(), fromIme=true)
+12-18 22:11:12.886  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 22:11:12.887  6964  6964 I ImeTracker: com.joesharmtravel.app:81172cb0: onShown
+12-18 22:11:13.217  6964  7028 D EGL_emulation: app_time_stats: avg=234.48ms min=81.77ms max=456.73ms count=5
+12-18 22:11:14.220  6964  7028 D EGL_emulation: app_time_stats: avg=501.14ms min=499.58ms max=502.70ms count=2
+12-18 22:11:15.247  6964  7028 D EGL_emulation: app_time_stats: avg=106.57ms min=45.03ms max=498.10ms count=9
+12-18 22:11:16.268  6964  7028 D EGL_emulation: app_time_stats: avg=62.14ms min=26.12ms max=109.98ms count=14
+12-18 22:11:17.301  6964  7028 D EGL_emulation: app_time_stats: avg=250.55ms min=22.42ms max=500.46ms count=4
+12-18 22:11:18.318  6964  7028 D EGL_emulation: app_time_stats: avg=508.35ms min=499.97ms max=516.74ms count=2
+12-18 22:11:19.846  6964  7028 D EGL_emulation: app_time_stats: avg=509.50ms min=499.42ms max=528.79ms count=3
+12-18 22:11:19.979  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 22:11:20.531  6964  6964 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@66235102 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e6a45
+12-18 22:11:20.618  6964  6964 I ImeTracker: com.joesharmtravel.app:f3cfd8ea: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-18 22:11:20.619  6964  6964 I ImeTracker: com.joesharmtravel.app:76d20cac: onHidden
+12-18 22:11:21.317  6964  7028 D EGL_emulation: app_time_stats: avg=294.10ms min=63.83ms max=499.96ms count=5
+12-18 22:11:22.318  6964  7028 D EGL_emulation: app_time_stats: avg=500.36ms min=500.12ms max=500.61ms count=2
+12-18 22:11:23.127  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 22:11:23.577  6964  6964 I FirebaseAuth: Logging in as qa16dec@gmail.com with empty reCAPTCHA token
+12-18 22:11:23.579  6964  7506 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-18 22:11:23.592  6964  7506 D TrafficStats: tagSocket(120) with statsTag=0xffffffff, statsUid=-1
+12-18 22:11:23.804  6964  7028 D EGL_emulation: app_time_stats: avg=495.36ms min=459.27ms max=540.05ms count=3
+12-18 22:11:23.923  6964  7506 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-18 22:11:23.999  6964  7506 D FirebaseAuth: Notifying id token listeners about user ( mnwIJFisGdP8wLG4l22FWW37Se72 ).
+12-18 22:11:23.999  6964  7506 D FirebaseAuth: Notifying auth state listeners about user ( mnwIJFisGdP8wLG4l22FWW37Se72 ).
+12-18 22:11:24.002  6964  7515 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-18 22:11:24.007  6964  7515 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-18 22:11:24.007  6964  7515 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-18 22:11:24.009  6964  7515 D nativeloader: Configuring clns-7 for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 22:11:24.010  6964  7515 D nativeloader: Configuring clns-8 for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 22:11:24.012  6964  7515 D nativeloader: Configuring clns-9 for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 22:11:24.013  6964  7515 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-18 22:11:24.013  6964  7515 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-18 22:11:24.016  6964  7515 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-18 22:11:24.017  6964  7515 D nativeloader: Configuring product-clns-10 for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-18 22:11:24.017  6964  7515 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-18 22:11:24.018  6964  7515 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-18 22:11:24.022  6964  7515 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-18 22:11:24.029  6964  7515 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-18 22:11:24.039  6964  7524 D TrafficStats: tagSocket(164) with statsTag=0xffffffff, statsUid=-1
+12-18 22:11:24.756  6964  6964 E JSBook  : bookings listener: uid=mnwIJFisGdP8wLG4l22FWW37Se72 role=tourist adminQuery=false fromCacheProfile=false
+12-18 22:11:24.758  6964  6964 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-18 22:11:24.972  6964  7028 D EGL_emulation: app_time_stats: avg=388.75ms min=22.59ms max=653.99ms count=3
+12-18 22:11:25.120  6964  6964 I ImeTracker: com.joesharmtravel.app:dcb2c8dc: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-18 22:11:25.127  6964  6964 E JSBook  : bookings snapshot docs=2 fromCache=false pending=false
+12-18 22:11:25.128  6964  6964 E JSTrip  : trips snapshot n=8 fromCache=false
+12-18 22:11:25.128  6964  6964 E JSTrip  : trip id=t_demo_251
+12-18 22:11:25.128  6964  6964 E JSTrip  : trip id=t_demo_265
+12-18 22:11:25.128  6964  6964 E JSTrip  : trip id=t_demo_310
+12-18 22:11:25.128  6964  6964 E JSTrip  : trip id=t_demo_316
+12-18 22:11:25.129  6964  6964 E JSTrip  : trip id=t_demo_324
+12-18 22:11:25.132  6964  6964 E JSTrip  : trip id=t_demo_328
+12-18 22:11:25.133  6964  6964 E JSTrip  : trip id=t_demo_339
+12-18 22:11:25.133  6964  6964 E JSTrip  : trip id=t_demo_341
+12-18 22:11:25.173  6964  6964 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-18 22:11:25.209  6964  6964 E JSRev   : reviews snapshot n=10 admin=false fromCache=false
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0001 tripId=t_demo_251 hidden=false rating=5
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0002 tripId=t_demo_310 hidden=false rating=4
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0003 tripId=t_demo_324 hidden=false rating=5
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0004 tripId=t_demo_341 hidden=false rating=3
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0005 tripId=t_demo_251 hidden=false rating=4
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0006 tripId=t_demo_310 hidden=false rating=5
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0007 tripId=t_demo_324 hidden=false rating=2
+12-18 22:11:25.209  6964  6964 E JSRev   : review id=BK0008 tripId=t_demo_341 hidden=false rating=4
+12-18 22:11:25.210  6964  6964 E JSRev   : review id=BK0009 tripId=t_demo_251 hidden=false rating=5
+12-18 22:11:25.210  6964  6964 E JSRev   : review id=BK0010 tripId=t_demo_310 hidden=false rating=1
+12-18 22:11:25.256  6964  6978 I sharmtravel.app: Background concurrent copying GC freed 158007(5707KB) AllocSpace objects, 4(144KB) LOS objects, 49% free, 7165KB/13MB, paused 1.410ms,340us total 107.380ms
+12-18 22:11:25.523  6964  6964 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-18 22:11:25.702  6964  6964 D AutofillManager: notifyViewEnteredForFillDialog:1073741838
+12-18 22:11:26.204  6964  7028 D EGL_emulation: app_time_stats: avg=153.96ms min=56.81ms max=583.14ms count=8
+12-18 22:11:26.205  6964  6964 D JSPad   : screen=home padBottom=88 bodyBottomPx=231
+12-18 22:11:26.314  6964  6964 D AutofillManager: notifyViewEnteredForFillDialog:1073741839
+12-18 22:11:27.953  6964  7028 D EGL_emulation: app_time_stats: avg=437.17ms min=29.70ms max=1554.84ms count=4
+12-18 22:11:30.903  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 22:11:31.128  6964  7533 E JSPush  : opts appId=1:135256327080:android:d5364d44fd8174ae97939d sender=135256327080 project=joe-sharm-travel-demo name=[DEFAULT]
+12-18 22:11:31.128  6964  6964 E JSPush  : fis id ok len=22
+12-18 22:11:31.129  6964  6964 E JSPush  : token ok len=142
+12-18 22:11:31.129  6964  6964 E JSPush  : TOKEN=cJU_OiPBSRmuRh_cUmw50V:APA91bEla98YyJSOug5AvAdf7jbhrWhfMZdtNXFrK4l05z6HhoHQ5RcTi02VY8PR0Fq1H-dP-u0q-pjDk1mWDnuXAsrAKKOAMQNM4wf7-CrHM70qoN55QGc
+12-18 22:11:50.708  6964  6964 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8790ee4
+12-18 22:12:15.996  6964  6964 D JSPad   : screen=trip padBottom=160 bodyBottomPx=420
+12-18 22:12:16.044  6964  7028 D EGL_emulation: app_time_stats: avg=6867.74ms min=54.64ms max=47595.70ms count=7
+12-18 22:12:17.669  6964  7028 D EGL_emulation: app_time_stats: avg=541.11ms min=10.99ms max=1546.44ms count=3
+12-18 22:12:32.707  6964  6964 D JSPad   : screen=book padBottom=176 bodyBottomPx=462
+12-18 22:12:32.776  6964  7028 D EGL_emulation: app_time_stats: avg=1884.18ms min=41.01ms max=14697.43ms count=8
+12-18 22:12:34.362  6964  7028 D EGL_emulation: app_time_stats: avg=787.68ms min=17.26ms max=1558.11ms count=2
+12-18 22:12:55.299  6964  7028 D EGL_emulation: app_time_stats: avg=2615.48ms min=41.92ms max=20487.66ms count=8
+12-18 22:12:56.347  6964  7028 D EGL_emulation: app_time_stats: avg=82.13ms min=42.59ms max=307.42ms count=12
+12-18 22:13:00.812  6964  7028 D EGL_emulation: app_time_stats: avg=1483.86ms min=54.85ms max=4335.94ms count=3
+12-18 22:13:01.815  6964  7028 D EGL_emulation: app_time_stats: avg=87.68ms min=42.91ms max=330.13ms count=11
+12-18 22:13:12.607  6964  6964 I ImeTracker: com.joesharmtravel.app:459f0a98: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-18 22:13:12.607  6964  6964 D InputMethodManager: showSoftInput() view=android.widget.EditText{66fcec2 VFED..CL. .F.P..ID 37,130-959,277 aid=1073741840} flags=0 reason=SHOW_SOFT_INPUT
+12-18 22:13:12.617  6964  6964 I AssistStructure: Flattened final assist data: 5016 bytes, containing 1 windows, 43 views
+12-18 22:13:12.652  6964  7028 D EGL_emulation: app_time_stats: avg=3599.77ms min=45.39ms max=10705.59ms count=3
+12-18 22:13:12.757  6964  6964 D InsetsController: show(ime(), fromIme=true)
+12-18 22:13:12.888  6964  6964 I ImeTracker: com.joesharmtravel.app:459f0a98: onShown
+12-18 22:13:13.674  6964  7028 D EGL_emulation: app_time_stats: avg=81.99ms min=32.37ms max=205.28ms count=12
+12-18 22:13:14.834  6964  7028 D EGL_emulation: app_time_stats: avg=190.37ms min=64.24ms max=499.16ms count=6
+12-18 22:13:15.835  6964  7028 D EGL_emulation: app_time_stats: avg=499.98ms min=497.48ms max=502.49ms count=2
+12-18 22:13:16.851  6964  7028 D EGL_emulation: app_time_stats: avg=507.90ms min=498.65ms max=517.15ms count=2
+12-18 22:13:17.902  6964  7028 D EGL_emulation: app_time_stats: avg=262.76ms min=67.15ms max=499.82ms count=4
+12-18 22:13:19.351  6964  7028 D EGL_emulation: app_time_stats: avg=240.80ms min=55.14ms max=500.08ms count=6
+12-18 22:13:20.851  6964  7028 D EGL_emulation: app_time_stats: avg=499.91ms min=499.70ms max=500.10ms count=3
+12-18 22:13:22.389  6964  7028 D EGL_emulation: app_time_stats: avg=512.74ms min=499.76ms max=538.51ms count=3
+12-18 22:13:23.122  6964  6964 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@66235102 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@c7db7e6
+12-18 22:13:23.282  6964  6964 I ImeTracker: com.joesharmtravel.app:586ad938: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-18 22:13:23.283  6964  6964 I ImeTracker: com.joesharmtravel.app:5e877d43: onHidden
+12-18 22:13:23.323  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-18 22:13:23.618  6964  7028 D EGL_emulation: app_time_stats: avg=243.25ms min=60.94ms max=460.84ms count=5
+12-18 22:13:24.684  6964  7028 D EGL_emulation: app_time_stats: avg=116.94ms min=42.15ms max=319.88ms count=9
+12-18 22:13:26.185  6964  7028 D EGL_emulation: app_time_stats: avg=500.12ms min=497.67ms max=501.91ms count=3
+12-18 22:13:27.186  6964  7028 D EGL_emulation: app_time_stats: avg=500.60ms min=500.28ms max=500.93ms count=2
+12-18 22:13:28.684  6964  7028 D EGL_emulation: app_time_stats: avg=499.40ms min=466.22ms max=531.90ms count=3
+12-18 22:13:29.732  6964  7028 D EGL_emulation: app_time_stats: avg=523.64ms min=499.73ms max=547.55ms count=2
+12-18 22:13:31.184  6964  7028 D EGL_emulation: app_time_stats: avg=484.02ms min=452.30ms max=506.09ms count=3
+12-18 22:13:32.229  6964  7028 D EGL_emulation: app_time_stats: avg=522.45ms min=520.94ms max=523.96ms count=2
+12-18 22:13:32.691  6964  6964 E JSBook  : book() trip=t_demo_251 date=2026-12-19 11:00 seats=1 pickup=Marina uid=mnwIJFisGdP8wLG4l22FWW37Se72
+12-18 22:13:33.320  6964  8143 E JSBook  : book transaction threw O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:33.320  6964  8143 E JSBook  : O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at Z1.u.f(SourceFile:29)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at Y1.o.A(SourceFile:94)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at U2.x.f(SourceFile:4)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at U2.t.c(SourceFile:42)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at U2.t.b(SourceFile:27)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at U2.I.run(SourceFile:44)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at U2.l2.run(SourceFile:13)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at Z1.c.run(SourceFile:16)
+12-18 22:13:33.320  6964  8143 E JSBook  : 	at java.lang.Thread.run
+12-18 22:13:33.524  6964  6964 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-18 22:13:33.703  6964  7028 D EGL_emulation: app_time_stats: avg=491.34ms min=472.50ms max=502.74ms count=3
+12-18 22:13:34.287  6964  8146 E JSBook  : book transaction threw O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:34.287  6964  8146 E JSBook  : O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at Z1.u.f(SourceFile:29)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at Y1.o.A(SourceFile:94)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at U2.x.f(SourceFile:4)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at U2.t.c(SourceFile:42)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at U2.t.b(SourceFile:27)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at U2.I.run(SourceFile:44)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at U2.l2.run(SourceFile:13)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at Z1.c.run(SourceFile:16)
+12-18 22:13:34.287  6964  8146 E JSBook  : 	at java.lang.Thread.run
+12-18 22:13:35.217  6964  7028 D EGL_emulation: app_time_stats: avg=504.62ms min=496.55ms max=516.72ms count=3
+12-18 22:13:35.887  6964  8147 E JSBook  : book transaction threw O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:35.887  6964  8147 E JSBook  : O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at Z1.u.f(SourceFile:29)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at Y1.o.A(SourceFile:94)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at U2.x.f(SourceFile:4)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at U2.t.c(SourceFile:42)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at U2.t.b(SourceFile:27)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at U2.I.run(SourceFile:44)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at U2.l2.run(SourceFile:13)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at Z1.c.run(SourceFile:16)
+12-18 22:13:35.887  6964  8147 E JSBook  : 	at java.lang.Thread.run
+12-18 22:13:36.717  6964  7028 D EGL_emulation: app_time_stats: avg=499.84ms min=499.73ms max=499.92ms count=3
+12-18 22:13:37.717  6964  7028 D EGL_emulation: app_time_stats: avg=499.95ms min=499.94ms max=499.96ms count=2
+12-18 22:13:38.677  6964  8148 E JSBook  : book transaction threw O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:38.677  6964  8148 E JSBook  : O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at Z1.u.f(SourceFile:29)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at Y1.o.A(SourceFile:94)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at U2.x.f(SourceFile:4)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at U2.t.c(SourceFile:42)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at U2.t.b(SourceFile:27)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at U2.I.run(SourceFile:44)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at U2.l2.run(SourceFile:13)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at Z1.c.run(SourceFile:16)
+12-18 22:13:38.677  6964  8148 E JSBook  : 	at java.lang.Thread.run
+12-18 22:13:38.718  6964  7028 D EGL_emulation: app_time_stats: avg=499.99ms min=499.64ms max=500.34ms count=2
+12-18 22:13:40.246  6964  7028 D EGL_emulation: app_time_stats: avg=509.57ms min=499.44ms max=529.07ms count=3
+12-18 22:13:40.725  6964  8166 E JSBook  : book transaction threw O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.725  6964  8166 E JSBook  : O1.x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at Z1.u.f(SourceFile:29)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at Y1.o.A(SourceFile:94)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at U2.x.f(SourceFile:4)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at U2.t.c(SourceFile:42)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at U2.t.b(SourceFile:27)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at U2.I.run(SourceFile:44)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at U2.l2.run(SourceFile:13)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:307)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at Z1.c.run(SourceFile:16)
+12-18 22:13:40.725  6964  8166 E JSBook  : 	at java.lang.Thread.run
+12-18 22:13:40.726  6964  6964 E JSStore : transaction gave up after 0 retries: RESOURCE_EXHAUSTED RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.726  6964  6964 E JSBook  : book FAILED: O1.x RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.726  6964  6964 E JSErr   : x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.726  6964  6964 E JSErr   : x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.726  6964  6964 E JSErr   : x: RESOURCE_EXHAUSTED: Quota exceeded.
+12-18 22:13:40.727  6964  6964 E JSErr   : x: RESOURCE_EXHAUSTED: Quota exceeded.
