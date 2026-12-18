@@ -998,19 +998,18 @@ abstract class UiWidgets extends UiBase {
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(nm, new LinearLayout.LayoutParams(-1, -2));
         // A3-02/A8-03: the rating belongs on the meta line, not floating at the far edge.
+        // QA: the same star was drawn twice on this card - once here and once in the badge beside
+        // it. The line keeps the star and takes the count the badge used to carry.
         String wideMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t)
                 + (store.reviewCount(t.id) > 0
-                   ? "  \u00b7  \u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)) : "");
+                   ? "  \u00b7  \u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))
+                     + " (" + store.reviewCount(t.id) + ")" : "");
         TextView ty = tv(wideMeta, 13, MUTED, false);
         ty.setGravity(ga); ty.setMaxLines(1);
         ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout metaRow2 = new LinearLayout(this);
         metaRow2.setGravity(Gravity.CENTER_VERTICAL);
         metaRow2.addView(ty, new LinearLayout.LayoutParams(0, -2, 1f));
-        LinearLayout badge2 = ratingBadge(t);
-        LinearLayout.LayoutParams b2lp = new LinearLayout.LayoutParams(-2, -2);
-        b2lp.leftMargin = dp(8);
-        metaRow2.addView(badge2, b2lp);
         if (rtl()) mirrorRow(metaRow2);
         ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
         col.addView(metaRow2, lp(4));
@@ -2048,6 +2047,15 @@ abstract class UiWidgets extends UiBase {
             LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
             hlp.leftMargin = dp(16);
             b.addView(hair, hlp);
+        }
+        // Thirty rows are read on open; the older ones cost a press, not thirty reads on every open.
+        if (store.cloud != null && store.cloud.notifsHasMore) {
+            TextView older = textLink(T("show_older"));
+            older.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+            older.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { store.cloud.moreNotifs(); render(); }
+            });
+            b.addView(older, lp(10));
         }
     }
 

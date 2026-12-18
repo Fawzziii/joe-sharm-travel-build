@@ -770,6 +770,7 @@ final class CloudStore {
     private boolean roleSwitching = false;
     private void startListeners() {
         stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
+        cleanedNotifs = false;
         startNotifsWatch();
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
@@ -933,7 +934,11 @@ final class CloudStore {
         }
         for (final String id : ids) {
             if (depListeners.containsKey(id)) continue;
+            // A trip's schedule holds every date it ever ran: nine in ten were in the past and were
+            // read on every app open. Only the dates from today on are ever shown or booked.
+            final String fromDay = Dates.dayKeyIn(System.currentTimeMillis(), Store.TRIP_ZONE);
             depListeners.put(id, db.collection("trips").document(id).collection("dates")
+                .whereGreaterThanOrEqualTo("start", fromDay)
                 .addSnapshotListener((s, e) -> {
                     if (e != null) { android.util.Log.e("JSSeats", "departures listener ERROR trip=" + id + " " + e); error(e); return; }
                     if (s == null) return;
@@ -1152,17 +1157,26 @@ final class CloudStore {
             // generating on a null would rewrite seats from a guess, which is how sold seats vanished.
             if (list == null) continue;
             if (list.isEmpty()) {
+                // The listeners only carry the dates from today on, so an empty list no longer means
+                // "this trip has no departures": it may only mean its dates are all in the past.
+                // One document settles it, and only then may anything be generated - adding a
+                // departure is a change to the trip, never a side effect of opening the app.
                 healed.add(t.id);
                 final Store.Trip trip = t;
-                generateDepartures(t, new Done<Void>() {
-                    public void ok(Void v) { }
-                    // One attempt per trip per session, but never a silent one: a refused write here
-                    // means the trip has no departures at all, and that has to leave a trace.
-                    public void fail(Exception e) {
-                        android.util.Log.e("JSDepartures", "departure generation FAILED for trip "
-                                + trip.id + ": " + e);
-                    }
-                });
+                db.collection("trips").document(t.id).collection("dates").limit(1).get()
+                  .addOnSuccessListener(qs -> {
+                      if (qs != null && !qs.isEmpty()) return;
+                      generateDepartures(trip, new Done<Void>() {
+                          public void ok(Void v) { }
+                          public void fail(Exception e) {
+                              android.util.Log.e("JSDepartures", "departure generation FAILED for trip "
+                                      + trip.id + ": " + e);
+                          }
+                      });
+                  })
+                  .addOnFailureListener(e -> android.util.Log.e("JSDepartures",
+                      "departure check FAILED for trip " + trip.id + ": " + e));
+                continue;
             }
         }
     }
@@ -1696,7 +1710,9 @@ final class CloudStore {
         String who=(uid==null||uid.trim().isEmpty())?uid():uid.trim();
         if(who.isEmpty()){done.fail(new IllegalStateException("Sign in first."));return null;}
         return db.collection("support").document(who).collection("messages")
-          .orderBy("ts",Query.Direction.ASCENDING).limit(200)
+          // The newest fifty, then shown oldest-first: an ascending limit of two hundred read the
+          // whole thread on every open, and a thread longer than that lost its newest messages.
+          .orderBy("ts",Query.Direction.DESCENDING).limit(50)
           .addSnapshotListener((qs,e)->{
               if(e!=null){done.fail(e);return;}
               List<Map<String,Object>> out=new ArrayList<>();
@@ -1705,6 +1721,8 @@ final class CloudStore {
                   row.put("_id",d.getId());
                   out.add(row);
               }
+              // Newest first from the query, oldest first on screen: the thread reads downwards.
+              java.util.Collections.reverse(out);
               done.ok(out);
           });
     }
@@ -1795,6 +1813,9 @@ final class CloudStore {
 
     /** The signed-in account's own log, newest first. Read live, never written by another client. */
     private List<Map<String,Object>> notifs = new ArrayList<>();
+    /** Thirty rows a screenful; the rest is one press away, not thirty reads on every open. */
+    int notifsLimit = 30;
+    boolean notifsHasMore = false;
     private ListenerRegistration notifsWatch;
     /** True when the last load failed: an empty list then means "we do not know", not "none". */
     boolean notifsFailed = false;
@@ -1815,7 +1836,13 @@ final class CloudStore {
      * app does it. Twenty at a time, in the background, and a failure costs nothing: the next
      * launch tries again. The owner may delete their own rows, so no rule change is needed.
      */
+    private boolean cleanedNotifs = false;
+
     void cleanupExpiredNotifs() {
+        // Called once at open and again when the bell opens: the second call had nothing new to
+        // find and still cost twenty reads. Once per session is enough.
+        if (cleanedNotifs) return;
+        cleanedNotifs = true;
         if (!signedIn() || notifCleanupRunning) return;
         final String uid = writeUid();
         if (uid.isEmpty()) return;
@@ -1915,6 +1942,14 @@ final class CloudStore {
      * Starts the log for the signed-in account. The worker writes the rows for events that reach
      * somebody else; the app only ever writes into its own list (the test button).
      */
+    /** One more screenful of the log, on the press that asks for it. */
+    void moreNotifs() {
+        if (notifsWatch != null) { notifsWatch.remove(); notifsWatch = null; }
+        notifsLimit += 30;
+        startNotifsWatch();
+        changed();
+    }
+
     void startNotifsWatch() {
         // Anything a push could not write while the app slept goes up before the list is read.
         flushNotifOutbox();
@@ -1922,7 +1957,7 @@ final class CloudStore {
         final String uid = writeUid();
         if (uid.isEmpty()) return;
         notifsWatch = db.collection("notifs").document(uid).collection("items")
-            .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100)
+            .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(notifsLimit)
             .addSnapshotListener((qs, e) -> {
                 if (e != null) {
                     notifsFailed = true;
@@ -1932,6 +1967,7 @@ final class CloudStore {
                 }
                 if (qs == null) return;
                 notifsFailed = false;
+                notifsHasMore = qs.size() >= notifsLimit;
                 List<Map<String,Object>> out = new ArrayList<>();
                 for (DocumentSnapshot d : qs.getDocuments()) {
                     Map<String,Object> m = d.getData() == null ? new HashMap<String,Object>() : new HashMap<>(d.getData());

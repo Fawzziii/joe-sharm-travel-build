@@ -935,19 +935,23 @@ abstract class BookingScreens extends ExtraScreens {
 
     /** Date filter chips for the admin bookings list: all, today, tomorrow. */
     View dateFilterChips() {
-        android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
-        scroll.setHorizontalScrollBarEnabled(false);
+        // QA: the third chip was a whole sentence ("Guests going tomorrow") inside a horizontal
+        // scroll, so on a narrow screen it was clipped at the edge. A filter chip is a word, and
+        // three of them share the width, so nothing can ever be cut off.
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         final String[] keys = {"", "today", "tomorrow"};
         // The pay row already has an "All": this one says what it clears, the date.
-        String[] labels = {T("any_date"), T("today_bookings"), T("tomorrow_bookings")};
+        String[] labels = {T("any_date"), T("date_today"), T("date_tomorrow")};
         dateChipViews.clear();
         for (int i = 0; i < keys.length; i++) {
             final String key = keys[i];
             boolean sel = bookingDateFilter.equals(key);
             TextView c = tv(labels[i], 12, sel ? Color.WHITE : TEAL, true);
             c.setBackground(round(sel ? TEAL : 0x1FC8A24A, 12));
+            c.setGravity(Gravity.CENTER);
+            c.setSingleLine(true);
+            c.setEllipsize(android.text.TextUtils.TruncateAt.END);
             c.setPadding(dp(8), dp(6), dp(8), dp(6));
             dateChipViews.put(key, c);
             c.setOnClickListener(new View.OnClickListener() {
@@ -960,13 +964,11 @@ abstract class BookingScreens extends ExtraScreens {
                     softSwap(bookingListBox, new Runnable() { public void run() { fillBookingCards(bookingListBox, true); } });
                 }
             });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            p.rightMargin = dp(6); p.leftMargin = 0;
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            p.rightMargin = i < keys.length - 1 ? dp(6) : 0; p.leftMargin = 0;
             row.addView(c, p);
         }
-        scroll.addView(row);
-        return scroll;
+        return row;
     }
 
 

@@ -180,7 +180,8 @@ abstract class UiBase extends Activity {
     static final String[] LN = {"en", "ru", "it", "ar"};
 
 
-    static final String[] LNAME = {"EN", "RU", "IT", "AR"};
+    /** Each language in its own script: "AR" on a chip told an Arabic reader nothing. */
+    static final String[] LNAME = {"English", "Русский", "Italiano", "العربية"};
 
 
 
