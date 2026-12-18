@@ -2,7 +2,7 @@ name: "v1.83 app log pid"
 on:
   push:
     branches: [vis-run1]
-    paths: ['.github/workflows/*wz184.yml']
+    paths: ['.github/workflows/*wz186.yml']
   workflow_dispatch:
 permissions:
   contents: write
