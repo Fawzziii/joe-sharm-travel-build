@@ -239,6 +239,13 @@ abstract class TouristScreens extends AuthScreens {
         TextView ver = tv("Version " + BuildConfig.VERSION_NAME, 13, 0xFF4A5560, false);
         ver.setGravity(Gravity.CENTER);
         ac.addView(ver, lp(24));
+        // The desk only: how many documents this session has actually read, so a performance claim
+        // is measured on a phone instead of estimated on paper.
+        if (adminUi() && store.cloud != null) {
+            TextView rd = tv(String.format(java.util.Locale.US, T("session_reads"), nd(String.valueOf(store.cloud.sessionReads()))), 13, 0xFF4A5560, false);
+            rd.setGravity(Gravity.CENTER);
+            ac.addView(rd, lp(6));
+        }
         legalLinks(ac);
         b.addView(ac, lp(10));
 

@@ -778,6 +778,7 @@ final class CloudStore {
         listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ tripsFailed = true; changed(); error(e); return; } if(s==null)return;
             tripsFailed = false; tripsLoaded = true;
+            counted(s);
             trips.clear();
             android.util.Log.e("JSTrip", "trips snapshot n=" + s.getDocuments().size()
                     + " fromCache=" + s.getMetadata().isFromCache());
@@ -808,7 +809,8 @@ final class CloudStore {
                 + " fromCacheProfile=" + fromCache);
         listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",writeUid())).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ android.util.Log.e("JSBook", "bookings ERROR: " + e); error(e);return;} if(s==null)return;
-            android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
+            counted(s);
+        android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
                     + " fromCache=" + s.getMetadata().isFromCache()
                     + " pending=" + s.getMetadata().hasPendingWrites());
             bookings.clear();
@@ -847,6 +849,7 @@ final class CloudStore {
         listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){reviewsFailed=true;changed();error(e);return;} if(s==null)return;
             reviewsFailed=false;
+            counted(s);
             reviews.clear();
             // The two numbers that settle "why does every card say New": how many reviews arrived,
             // and which trip each one names.
@@ -942,6 +945,7 @@ final class CloudStore {
                 .addSnapshotListener((s, e) -> {
                     if (e != null) { android.util.Log.e("JSSeats", "departures listener ERROR trip=" + id + " " + e); error(e); return; }
                     if (s == null) return;
+                    counted(s);
                     List<Store.Departure> list = new ArrayList<>();
                     for (DocumentSnapshot d : s.getDocuments()) {
                         Store.Departure dep = new Store.Departure();
@@ -1197,25 +1201,49 @@ final class CloudStore {
     }
     private <R> void attemptTx(final Transaction.Function<R> fn,final TaskCompletionSource<R> src,final int n){
         db.runTransaction(fn).addOnSuccessListener(src::setResult).addOnFailureListener(e->{
-            boolean denied=e instanceof FirebaseFirestoreException
-                &&((FirebaseFirestoreException)e).getCode()==FirebaseFirestoreException.Code.PERMISSION_DENIED;
+            FirebaseFirestoreException.Code code = e instanceof FirebaseFirestoreException
+                ? ((FirebaseFirestoreException) e).getCode() : null;
+            boolean denied = code == FirebaseFirestoreException.Code.PERMISSION_DENIED;
+            // Independent fix, not part of 1.83: ABORTED (a document changed under the transaction)
+            // and UNAVAILABLE (the call never reached the server) both reached the user as a final
+            // error on the first try. The server is saying "again", so the app tries again, with a
+            // short doubling wait and a hard stop so a broken call can never become a loop.
+            boolean again = code == FirebaseFirestoreException.Code.ABORTED
+                || code == FirebaseFirestoreException.Code.UNAVAILABLE;
             if(denied&&n<4){
                 long wait=(long)(120+Math.random()*300*(n+1));
                 new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->attemptTx(fn,src,n+1),wait);
-            } else src.setException(e);
+            } else if(again&&n<3){
+                long wait=100L<<n;   // 100, 200, 400 ms
+                android.util.Log.w("JSStore","transaction "+code+" - retry "+(n+1)+" in "+wait+"ms");
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->attemptTx(fn,src,n+1),wait);
+            } else {
+                android.util.Log.e("JSStore", "transaction gave up after " + n + " retries: "
+                        + (code == null ? "no code" : code.name()) + " " + e.getMessage());
+                src.setException(e);
+            }
         });
     }
     void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
-        if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
+        // DIAGNOSTIC (1.84): this path used to be silent, so a refusal reached the user as
+        // "something went wrong" with nothing in the log to name it.
+        android.util.Log.e("JSBook", "book() trip=" + tripId + " date=" + date + " seats=" + seats
+                + " pickup=" + pickup + " uid=" + writeUid());
+        if(me==null||writeUid().isEmpty()){android.util.Log.e("JSBook","book() refused: no session");
+            done.fail(new IllegalStateException("Sign in first."));return;}
         final Store.User user=me;
         final DocumentReference tRef=db.collection("trips").document(tripId);
         final DocumentReference dRef=tRef.collection("dates").document(date);
         final DocumentReference bRef=db.collection("bookings").document();
         final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=writeUid();b.name=user.name;b.phone=user.phone;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
         java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));b.code=code.toString();
-        tx(tx->{
-            DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
-            DocumentSnapshot dSnap=tx.get(dRef);if(!dSnap.exists())throw new IllegalStateException("That departure is no longer available.");
+        tx(tx->{ try {
+            DocumentSnapshot tSnap=tx.get(tRef);
+            if(!tSnap.exists()){android.util.Log.e("JSBook","trip not found: "+tripId);
+                throw new IllegalStateException("Trip no longer available.");}
+            DocumentSnapshot dSnap=tx.get(dRef);
+            if(!dSnap.exists()){android.util.Log.e("JSBook","departure not found: date="+date+" tripId="+tripId);
+                throw new IllegalStateException("That departure is no longer available.");}
             Store.Trip t=Store.Trip.from(new JSONObject(tSnap.getData()));
             String start=dSnap.getString("start"), endsAt=dSnap.getString("endsAt");
             Long leftL=dSnap.getLong("seatsLeft");
@@ -1245,7 +1273,16 @@ final class CloudStore {
             tx.set(bRef,bdata);
             tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
             return b;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        } catch (Throwable th) {
+            String st = android.util.Log.getStackTraceString(th);
+            android.util.Log.e("JSBook", "book transaction threw " + th.getClass().getName() + ": " + th.getMessage()
+                    + "\n" + st.substring(0, Math.min(700, st.length())));
+            throw th;
+        }
+        }).addOnSuccessListener(done::ok).addOnFailureListener(e -> {
+            android.util.Log.e("JSBook", "book FAILED: " + e.getClass().getName() + " " + e.getMessage());
+            done.fail(e);
+        });
     }
     /** ADM-04: the desk books a guest who walked up to the marina. The booking belongs to the
      *  admin account that made it, and the guest's name and phone are what the manifest shows. */
@@ -1763,9 +1800,17 @@ final class CloudStore {
                   // The answer clears the "waiting for a reply" flag on the bell row in the same
                   // moment, not when a screen is opened. A row that was never written has nothing
                   // to clear, so a missing document is not an error worth shouting about.
-                  db.collection("notifs").document(uid()).collection("items")
-                    .document("support_new|" + who).update("needsReply", false)
-                    .addOnFailureListener(e -> android.util.Log.e("JSNotif","needsReply clear skipped: "+e));
+                  // The reply is already saved by now: this flag is bookkeeping on top of it and can
+                  // never take the reply down with it. The published rules do not allow an update to
+                  // needsReply yet, so a refusal here is expected and only logged.
+                  try {
+                      db.collection("notifs").document(uid()).collection("items")
+                        .document("support_new|" + who).update("needsReply", false)
+                        .addOnFailureListener(e -> android.util.Log.e("JSNotif",
+                            "needsReply not cleared (rules or no row): " + e));
+                  } catch (Throwable t) {
+                      android.util.Log.e("JSNotif", "needsReply clear threw, reply kept: " + t);
+                  }
               } else {
                   // The desk has to hear about a message it has not opened: the worker watches this
                   // stamp, and the bell row for it is written on the admin's phone.
@@ -1836,6 +1881,15 @@ final class CloudStore {
      * app does it. Twenty at a time, in the background, and a failure costs nothing: the next
      * launch tries again. The owner may delete their own rows, so no rule change is needed.
      */
+    /**
+     * Every document this session has read, so the next performance claim is measured on a phone
+     * instead of on paper. Counted, never acted on: nothing in the app reads this except the line
+     * on the account screen an admin can see.
+     */
+    private long readsSession = 0;
+    long sessionReads() { return readsSession; }
+    private void counted(com.google.firebase.firestore.QuerySnapshot qs) { if (qs != null) readsSession += qs.size(); }
+
     private boolean cleanedNotifs = false;
 
     void cleanupExpiredNotifs() {
@@ -1967,6 +2021,7 @@ final class CloudStore {
                 }
                 if (qs == null) return;
                 notifsFailed = false;
+                counted(qs);
                 notifsHasMore = qs.size() >= notifsLimit;
                 List<Map<String,Object>> out = new ArrayList<>();
                 for (DocumentSnapshot d : qs.getDocuments()) {
