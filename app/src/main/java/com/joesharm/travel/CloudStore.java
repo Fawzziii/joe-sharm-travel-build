@@ -1742,6 +1742,21 @@ final class CloudStore {
                   head.put("adminTs",at);
                   head.put("adminText",said.length()>120?said.substring(0,120):said);
                   db.collection("support").document(who).set(head,SetOptions.merge());
+                  // The answer clears the "waiting for a reply" flag on the bell row in the same
+                  // moment, not when a screen is opened. A row that was never written has nothing
+                  // to clear, so a missing document is not an error worth shouting about.
+                  db.collection("notifs").document(uid()).collection("items")
+                    .document("support_new|" + who).update("needsReply", false)
+                    .addOnFailureListener(e -> android.util.Log.e("JSNotif","needsReply clear skipped: "+e));
+              } else {
+                  // The desk has to hear about a message it has not opened: the worker watches this
+                  // stamp, and the bell row for it is written on the admin's phone.
+                  Map<String,Object> head=new HashMap<>();
+                  head.put("userTs",at);
+                  head.put("userText",said.length()>120?said.substring(0,120):said);
+                  head.put("userName",me.name==null?"":me.name);
+                  db.collection("support").document(who).set(head,SetOptions.merge())
+                    .addOnFailureListener(e -> android.util.Log.e("JSNotif","support head stamp failed: "+e));
               }
           }).addOnFailureListener(done::fail);
     }

@@ -49,14 +49,14 @@ async function accessToken(sa) {
 async function query(tok, collection, field, after) {
   const body = { structuredQuery: { from: [{ collectionId: collection }],
     where: { fieldFilter: { field: { fieldPath: field }, op: 'GREATER_THAN', value: { integerValue: String(after) } } },
-    orderBy: [{ field: { fieldPath: field }, direction: 'ASCENDING' }], limit: 8 } };
+    orderBy: [{ field: { fieldPath: field }, direction: 'ASCENDING' }], limit: 50 } };
   const r = await f2(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('query ' + collection + ' ' + r.status);
   return (await r.json()).filter((x) => x.document).map((x) => x.document);
 }
-async function queryEq(tok, collection, field, value) {
+async function queryEq(tok, collection, field, value, limit) {
   const body = { structuredQuery: { from: [{ collectionId: collection }],
-    where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } }, limit: 20 } };
+    where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: value } } }, limit: limit || 20 } };
   const r = await f2(FS + ':runQuery', { method: 'POST', headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('query ' + collection + ' ' + r.status);
   return (await r.json()).filter((x) => x.document).map((x) => x.document);
@@ -66,9 +66,39 @@ const docPath = (name) => String(name).split('/documents/')[1] || '';
 const docId = (name) => docPath(name).split('/').pop();
 const tokenOf = (d) => (d.fields && d.fields.token && d.fields.token.stringValue) || '';
 
+// Three installs per account is what a person actually uses. Every reinstal during testing left
+// another live token behind, so one account held 147 of them: each got its own push, the run's
+// budget was spent on the same phones, and a new device was never reached at all.
+const PER_UID_CAP = 3;
+function tsOf(d) {
+  const v = d && d.fields && d.fields.ts;
+  if (!v) return 0;
+  return Number(v.integerValue != null ? v.integerValue : v.doubleValue || 0) || 0;
+}
+// Newest first, three kept, the rest left in the database untouched.
+function capPerUid(list) {
+  const byUid = new Map();
+  for (const t of list) {
+    const uid = String(t.id || '').split('_')[0];
+    if (!byUid.has(uid)) byUid.set(uid, []);
+    byUid.get(uid).push(t);
+  }
+  const out = [];
+  for (const arr of byUid.values()) {
+    arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    out.push(...arr.slice(0, PER_UID_CAP));
+  }
+  return out;
+}
 async function tokensFor(tok, uid) {
-  const docs = await queryEq(tok, 'userTokens', 'uid', uid);
-  return docs.filter((d) => tokenOf(d)).map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d) }));
+  // Every registration for this account, not the first twenty of them: picking the newest three
+  // out of an unordered page is not the same as the newest three. 300 is far above any account
+  // (the worst one today holds 147), and the sort below is what decides.
+  const docs = await queryEq(tok, 'userTokens', 'uid', uid, 300);
+  const list = docs.filter((d) => tokenOf(d) && tsOf(d) > 0)
+    .map((d) => ({ id: docId(d.name), name: d.name, token: tokenOf(d), ts: tsOf(d) }));
+  list.sort((a, b) => b.ts - a.ts);
+  return list.slice(0, PER_UID_CAP);
 }
 // Every admin device, not just the first page: pageSize alone left 94 of 144 tokens unread, so
 // those phones never received a push at all.
@@ -81,12 +111,13 @@ async function allTokens(tok) {
     if (!r.ok) throw new Error('tokens ' + r.status);
     const j = await r.json();
     for (const d of j.documents || []) {
-      if (tokenOf(d)) out.push({ id: docId(d.name), name: d.name, token: tokenOf(d) });
+      // A document with no ts was never a registration from this build: it is not a device.
+      if (tokenOf(d) && tsOf(d) > 0) out.push({ id: docId(d.name), name: d.name, token: tokenOf(d), ts: tsOf(d) });
     }
     pageToken = j.nextPageToken || '';
     if (!pageToken) break;
   }
-  return out;
+  return capPerUid(out);
 }
 
 // Token ids are "<uid>_<deviceKey>", so the device part is the device itself: one event reaches
@@ -161,16 +192,16 @@ export async function run(env, dry, scheduledTime) {
   let st = null;
   if (env.STATE) {
     st = JSON.parse((await env.STATE.get('last')) || 'null');
-    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now, m: now, q: now, v: now })); return { init: true }; }
+    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now, m: now, q: now, v: now, w: now })); return { init: true }; }
   } else {
     // No KV bound yet: cover the last minute before this run, so a normal cron run never misses a write.
     const base = Number(scheduledTime) || now;
-    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000, m: base - 60000, q: base - 60000, v: base - 60000 };
+    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000, m: base - 60000, q: base - 60000, v: base - 60000, w: base - 60000 };
   }
-  let { b, r, c, p, t, m, q, v } = st;
+  let { b, r, c, p, t, m, q, v, w } = st;
   if (b == null) b = now; if (r == null) r = now; if (c == null) c = now;
   if (p == null) p = now; if (t == null) t = now;
-  if (m == null) m = now; if (q == null) q = now; if (v == null) v = now;
+  if (m == null) m = now; if (q == null) q = now; if (v == null) v = now; if (w == null) w = now;
 
   const admin = [];     // events for every admin device
   const personal = [];  // {uid, data} for one tourist
@@ -216,6 +247,15 @@ export async function run(env, dry, scheduledTime) {
     if (!uid || !text) continue;
     personal.push({ uid, k: 'ch:' + uid + ':' + sv(f, 'adminTs'),
       data: { type: 'chat_reply', id: uid, text: text.slice(0, 120), when: String(sv(f, 'adminTs')) } });
+  }
+  // A new message from a tourist: the app stamps support/{uid}.userTs on the thread head when
+  // the tourist writes, so the desk hears about a thread it has not opened.
+  for (const d of await query(tok, 'support', 'userTs', w)) {
+    const f = d.fields; w = Math.max(w, Number(sv(f, 'userTs')));
+    const uid = idOf(d);
+    if (!uid) continue;
+    admin.push({ k: 'sn:' + uid + ':' + sv(f, 'userTs'),
+      data: { type: 'support_new', id: uid, name: String(sv(f, 'userName') || '') } });
   }
   // The pickup point on a booking changed after the tourist booked it.
   for (const d of await query(tok, 'bookings', 'pickupTs', q)) {
@@ -329,13 +369,13 @@ export async function run(env, dry, scheduledTime) {
   }
   // If the budget ran out, leave the watermarks untouched: the next run re-reads the same
   // window, the `sent` map skips what already went out, and the rest goes in the next batch.
-  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; m = st.m; q = st.q; v = st.v; }
+  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; m = st.m; q = st.q; v = st.v; w = st.w == null ? now : st.w; }
   if (env.STATE && seenDirty) {
     try { await env.STATE.put('sent', JSON.stringify(seen)); } catch (_) {}
   }
   if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t
-      || m !== st.m || q !== st.q || v !== st.v)) {
-    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t, m, q, v }));
+      || m !== st.m || q !== st.q || v !== st.v || w !== st.w)) {
+    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t, m, q, v, w }));
   }
   if (!dry && env.STATE) {
     const notes = [];

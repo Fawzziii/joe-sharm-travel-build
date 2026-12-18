@@ -34,6 +34,7 @@ public class PushService extends FirebaseMessagingService {
         TITLE_KEYS.put("trip_time", "notif_trip_time_t");
         TITLE_KEYS.put("digest", "notif_digest_t");
         TITLE_KEYS.put("review_nudge", "notif_nudge_t");
+        TITLE_KEYS.put("support_new", "notif_support_new_t");
     }
 
 
@@ -201,11 +202,14 @@ public class PushService extends FirebaseMessagingService {
             n.put("refId", id);
             n.put("titleKey", titleKey);
             n.put("args", args);
-            n.put("needsReply", false);
+            // A message from a tourist is the one row that asks the desk for an answer: it is not
+            // folded into a day's bucket, and it stays flagged until the reply clears it.
+            boolean needsReply = "support_new".equals(type);
+            n.put("needsReply", needsReply);
             n.put("createdAt", System.currentTimeMillis());
             n.put("readAt", 0);
             n.put("count", 1);
-            String key = type + "|" + id + "|" + NotifLog.bucket();
+            String key = needsReply ? type + "|" + id : type + "|" + id + "|" + NotifLog.bucket();
             n.put("dedupeKey", key);
             writeOrQueue(c, key, n, 0);
         } catch (Throwable t) {
