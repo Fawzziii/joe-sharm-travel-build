@@ -23,11 +23,11 @@ jobs:
         run: |
           set -eu
           mkdir -p /tmp/apk
-          curl -sfL -o /tmp/apk/v183.apk "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.81/JoeSharm-Travel-1.81.apk"
-          { echo "release v1.81"; stat -c '%n %s' /tmp/apk/v183.apk; sha256sum /tmp/apk/v183.apk; } | tee /tmp/src.txt
+          curl -sfL -o /tmp/apk/v183.apk "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.83/JoeSharm-Travel-1.83.apk"
+          { echo "release v1.83"; stat -c '%n %s' /tmp/apk/v183.apk; sha256sum /tmp/apk/v183.apk; } | tee /tmp/src.txt
           test "$(stat -c%s /tmp/apk/v183.apk)" = "6835712"
-          test "$(sha256sum /tmp/apk/v183.apk | cut -d' ' -f1)" = "2ad5b2965f91e8c82b1d0b6a0b176465feb55bbaf7c24af777f83efb35543b36"
-          echo "sha256 and size match the 1.48 release"
+          test "$(sha256sum /tmp/apk/v183.apk | cut -d' ' -f1)" = "5f0ebe6f7c7d4f051eedb713586c1abb9f8353ac63c02bffea102b5520dc6daa"
+          echo "sha256 and size match the v1.83 release"
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
