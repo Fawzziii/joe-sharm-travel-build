@@ -64,8 +64,15 @@ jobs:
           MKNl9y0N7VPwOuuXSQJb5m9B6ona7fyuWv6IYkCJzJclq79fd/crfPXxrHd5cV49AF900GJ57p6X
           20O5vPS8jBz/5dHcMslee7803r1jZ+dX9b1m27byQuo7+57ReCoMS/pvZTrK2ZSnd3groKFGn098
           Y46o8YjdYhzPGiFJMKMrlirf38GH9OpnPLHvXCwBn8Zc0FNh8S+OVbWr3RuCiO7fII4SndIGpzNT
-          A7IIcDnVEXvX2PkPvvmGkPETAAA=          base64 --decode /tmp/wave.b64 | gunzip > /tmp/wave.patch
+          A7IIcDnVEXvX2PkPvvmGkPETAAA=
+          B64
+          base64 --decode /tmp/wave.b64 | gunzip > /tmp/wave.patch
+          test -s /tmp/wave.patch
+          grep -q '^diff --git' /tmp/wave.patch
           git apply --index /tmp/wave.patch
+          # The patch must have moved the version, or this build is not 1.84 at all.
+          grep -q 'versionCode 87' app/build.gradle
+          grep -q "versionName '1.84'" app/build.gradle
           bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
           git config user.name build-bot
           git config user.email build-bot@users.noreply.github.com
