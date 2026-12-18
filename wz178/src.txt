@@ -1,0 +1,3 @@
+release v1.81
+/tmp/apk/v178.apk 6835708
+2ad5b2965f91e8c82b1d0b6a0b176465feb55bbaf7c24af777f83efb35543b36  /tmp/apk/v178.apk
