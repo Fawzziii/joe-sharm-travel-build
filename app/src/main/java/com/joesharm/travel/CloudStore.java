@@ -810,7 +810,7 @@ final class CloudStore {
         listeners.add((adminQuery?db.collection("bookings"):db.collection("bookings").whereEqualTo("uid",writeUid())).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ android.util.Log.e("JSBook", "bookings ERROR: " + e); error(e);return;} if(s==null)return;
             counted(s);
-        android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
+            android.util.Log.e("JSBook", "bookings snapshot docs=" + s.getDocuments().size()
                     + " fromCache=" + s.getMetadata().isFromCache()
                     + " pending=" + s.getMetadata().hasPendingWrites());
             bookings.clear();
@@ -1225,25 +1225,16 @@ final class CloudStore {
         });
     }
     void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
-        // DIAGNOSTIC (1.84): this path used to be silent, so a refusal reached the user as
-        // "something went wrong" with nothing in the log to name it.
-        android.util.Log.e("JSBook", "book() trip=" + tripId + " date=" + date + " seats=" + seats
-                + " pickup=" + pickup + " uid=" + writeUid());
-        if(me==null||writeUid().isEmpty()){android.util.Log.e("JSBook","book() refused: no session");
-            done.fail(new IllegalStateException("Sign in first."));return;}
+        if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         final Store.User user=me;
         final DocumentReference tRef=db.collection("trips").document(tripId);
         final DocumentReference dRef=tRef.collection("dates").document(date);
         final DocumentReference bRef=db.collection("bookings").document();
         final Store.Booking b=new Store.Booking();b.id=bRef.getId();b.tripId=tripId;b.uid=writeUid();b.name=user.name;b.phone=user.phone;b.seats=seats;b.pickup=pickup;b.date=date;b.ts=System.currentTimeMillis();
         java.security.SecureRandom rnd=new java.security.SecureRandom();StringBuilder code=new StringBuilder();for(int i=0;i<6;i++)code.append(Store.CODE_CHARS.charAt(rnd.nextInt(Store.CODE_CHARS.length())));b.code=code.toString();
-        tx(tx->{ try {
-            DocumentSnapshot tSnap=tx.get(tRef);
-            if(!tSnap.exists()){android.util.Log.e("JSBook","trip not found: "+tripId);
-                throw new IllegalStateException("Trip no longer available.");}
-            DocumentSnapshot dSnap=tx.get(dRef);
-            if(!dSnap.exists()){android.util.Log.e("JSBook","departure not found: date="+date+" tripId="+tripId);
-                throw new IllegalStateException("That departure is no longer available.");}
+        tx(tx->{
+            DocumentSnapshot tSnap=tx.get(tRef);if(!tSnap.exists())throw new IllegalStateException("Trip no longer available.");
+            DocumentSnapshot dSnap=tx.get(dRef);if(!dSnap.exists())throw new IllegalStateException("That departure is no longer available.");
             Store.Trip t=Store.Trip.from(new JSONObject(tSnap.getData()));
             String start=dSnap.getString("start"), endsAt=dSnap.getString("endsAt");
             Long leftL=dSnap.getLong("seatsLeft");
@@ -1273,16 +1264,7 @@ final class CloudStore {
             tx.set(bRef,bdata);
             tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
             return b;
-        } catch (Throwable th) {
-            String st = android.util.Log.getStackTraceString(th);
-            android.util.Log.e("JSBook", "book transaction threw " + th.getClass().getName() + ": " + th.getMessage()
-                    + "\n" + st.substring(0, Math.min(700, st.length())));
-            throw th;
-        }
-        }).addOnSuccessListener(done::ok).addOnFailureListener(e -> {
-            android.util.Log.e("JSBook", "book FAILED: " + e.getClass().getName() + " " + e.getMessage());
-            done.fail(e);
-        });
+        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
     }
     /** ADM-04: the desk books a guest who walked up to the marina. The booking belongs to the
      *  admin account that made it, and the guest's name and phone are what the manifest shows. */
