@@ -434,6 +434,7 @@ abstract class ExtraScreens extends TouristScreens {
         if (t == null) { go("home"); return; }
         // The form's own reference price: a later change is compared against this, not the last trip's.
         bkPriceSeen = usdOf(t);
+        bkPickupErr = null; bkPhoneErr = null;
         final int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
 
         LinearLayout top = new LinearLayout(this);
@@ -661,12 +662,20 @@ abstract class ExtraScreens extends TouristScreens {
         bkPickup.addTextChangedListener(new android.text.TextWatcher() {
             public void afterTextChanged(android.text.Editable e2) {
                 bkPickupText = e2.toString();
+                // The refusal disappears the moment the field stops being empty.
+                if (bkPickupErr != null && !e2.toString().trim().isEmpty()) bkPickupErr.setVisibility(View.GONE);
+                paintBookBar();
                 saveBookDraft();
             }
             public void beforeTextChanged(CharSequence s2, int a, int b, int c) { }
             public void onTextChanged(CharSequence s2, int a, int b, int c) { }
         });
         kc.addView(bkPickup, lp(8));
+        // A refusal belongs under the box it is about, not in a toast that leaves the screen.
+        bkPickupErr = tv(T("pickup_need"), 13, RED, false);
+        bkPickupErr.setGravity(ga);
+        bkPickupErr.setVisibility(View.GONE);
+        kc.addView(bkPickupErr, lp(4));
         TextView pickHelp = tv(L4("We'll confirm the pickup time the day before.",
                 "\u0412\u0440\u0435\u043c\u044f \u043f\u043e\u0434\u0431\u043e\u0440\u0430 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u043c \u043d\u0430\u043a\u0430\u043d\u0443\u043d\u0435.",
                 "Confermiamo l'orario di pick-up il giorno prima.",
@@ -685,6 +694,18 @@ abstract class ExtraScreens extends TouristScreens {
             phl.setGravity(ga);
             b.addView(phl, lp(14));
             b.addView(bkPhone, lp(6));
+            bkPhoneErr = tv(T("phone_need"), 13, RED, false);
+            bkPhoneErr.setGravity(ga);
+            bkPhoneErr.setVisibility(View.GONE);
+            b.addView(bkPhoneErr, lp(4));
+            bkPhone.addTextChangedListener(new android.text.TextWatcher() {
+                public void afterTextChanged(android.text.Editable x) {
+                    if (bkPhoneErr != null && !x.toString().trim().isEmpty()) bkPhoneErr.setVisibility(View.GONE);
+                    paintBookBar();
+                }
+                public void beforeTextChanged(CharSequence x, int a2, int b2, int c2) { }
+                public void onTextChanged(CharSequence x, int a2, int b2, int c2) { }
+            });
         }
         b.addView(kc, lp(14));
 
@@ -695,8 +716,16 @@ abstract class ExtraScreens extends TouristScreens {
                 String typed = bkPhone.getText().toString().trim();
                 boolean known = store.session() != null && store.session().phone != null
                         && !store.session().phone.isEmpty();
-                if (typed.isEmpty() && !known) { toast(T("phone_need")); return; }
-                if (!typed.isEmpty() && CloudStore.e164(typed).isEmpty()) { toast(T("phone_bad")); return; }
+                if (typed.isEmpty() && !known) {
+                    if (bkPhoneErr != null) bkPhoneErr.setText(T("phone_need"));
+                    showFieldError(bkPhoneErr, bkPhone);
+                    return;
+                }
+                if (!typed.isEmpty() && CloudStore.e164(typed).isEmpty()) {
+                    if (bkPhoneErr != null) bkPhoneErr.setText(T("phone_bad"));
+                    showFieldError(bkPhoneErr, bkPhone);
+                    return;
+                }
                 if (!typed.isEmpty() && !typed.equals(store.session() == null ? "" : store.session().phone)
                         && store.cloud != null) {
                     store.cloud.savePhone(typed, new CloudStore.Done<Void>() {
@@ -710,6 +739,7 @@ abstract class ExtraScreens extends TouristScreens {
         } });
         okb.setVisibility(View.GONE);
         bkConfirmAction = new Runnable() { public void run() { okb.performClick(); } };
+        paintBookBar();
 
         paintBooking();
     }

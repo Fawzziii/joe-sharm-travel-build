@@ -390,11 +390,14 @@ public class MainActivity extends BookingScreens {
             bbar.addView(bcol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // Sign-in is required before a booking exists: a guest is told so on the press itself.
             Button bconfirm = btn(isGuest() ? T("signin_to_confirm") : T("confirm_booking"), CORAL);
+            bkBarBtn = bconfirm;
             final Runnable bAct = bkConfirmAction;
             bconfirm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bAct.run(); }
             });
             bbar.addView(bconfirm, new LinearLayout.LayoutParams(dp(180), dp(54)));
+            // The press says what is still missing before it is pressed, not after.
+            paintBookBar();
             if (rtl()) mirrorRow(bbar);
             root.addView(bbar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

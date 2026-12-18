@@ -617,7 +617,7 @@ abstract class UiHelpers extends UiWidgets {
         if (d == null || d.soldOut()) { toast(T("no_seats")); return; }
         final int count = Math.max(1, Math.min(bkSeats, d.seatsLeft));
         final String place = bkPickup == null ? "" : bkPickup.getText().toString().trim();
-        if (place.isEmpty()) { toast(T("pickup_need")); return; }
+        if (place.isEmpty()) { showFieldError(bkPickupErr, bkPickup); paintBookBar(); return; }
         final String selected = bkSlot();
         // ADM-15: the price the tourist was shown is the price they pay, or they are told first.
         final long nowPrice = usdOf(t);

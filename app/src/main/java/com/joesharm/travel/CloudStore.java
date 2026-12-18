@@ -551,6 +551,9 @@ final class CloudStore {
 
     // ---------- settings/config ----------
     private int cfgCancelHours = 24, cfgAdminDeviceCap = 10, cfgMinVersion = 0, cfgLatestVersion = 0;
+    /** Where the settings on screen came from: a live read, the phone's last read, or nothing. */
+    private boolean cfgFromCache = false, cfgAbsent = false, cfgReadFailed = false;
+    private long cfgAt = 0;
     private String cfgLatestName = "", cfgUpdateNote = "";
     private boolean cfgNotificationsOn = true, cfgLoaded = false;
     /** meta.<field> = {by, at}: who touched each setting last and when. */
@@ -562,6 +565,18 @@ final class CloudStore {
 
     /** True once the document has been read at least once, from the server or from the last cache. */
     boolean configLoaded() { return cfgLoaded; }
+    boolean configFromCache() { return cfgFromCache; }
+    boolean configAbsent() { return cfgAbsent; }
+    boolean configReadFailed() { return cfgReadFailed; }
+    long configReadAt() { return cfgAt; }
+
+    /** One more read of settings/config, for the retry under a failed or cached line. */
+    void reloadConfig() {
+        db.collection("settings").document("config").get()
+          .addOnSuccessListener(d -> { applyConfig(d != null && d.exists() ? d.getData() : null); changed(); })
+          .addOnFailureListener(e -> { android.util.Log.e("JSCfg", "config retry failed: " + e);
+              cfgReadFailed = true; changed(); });
+    }
     int cancelHours() { return cfgCancelHours; }
     int adminDeviceCap() { return cfgAdminDeviceCap; }
     int minVersionCode() { return cfgMinVersion; }
@@ -600,13 +615,17 @@ final class CloudStore {
             }
         }
         cfgMeta = mm;
+        // A live read replaces the cache: the screen can stop calling these values old.
+        cfgFromCache = false; cfgReadFailed = false; cfgAbsent = (d == null);
+        cfgAt = System.currentTimeMillis();
         cfgCancelHours = ch; cfgAdminDeviceCap = cap; cfgNotificationsOn = on;
         cfgLatestName = name; cfgLatestVersion = latestV; cfgMinVersion = minV; cfgUpdateNote = note;
         cfgLoaded = true;
         prefs.edit().putInt("cfg_cancel_h", ch).putInt("cfg_cap", cap)
                 .putBoolean("cfg_on", on).putString("cfg_name", name)
                 .putInt("cfg_latest", latestV).putInt("cfg_min", minV)
-                .putString("cfg_note", note).putBoolean("cfg_loaded", true).apply();
+                .putString("cfg_note", note).putBoolean("cfg_loaded", true)
+                .putLong("cfg_at", cfgAt).apply();
     }
 
     /** The last good read, so the first frame after a cold start already knows the settings. */
@@ -621,6 +640,9 @@ final class CloudStore {
         d.put("minVersionCode", prefs.getInt("cfg_min", 0));
         d.put("updateNote", prefs.getString("cfg_note", ""));
         applyConfig(d);
+        // Drawn from the phone, not from the database: the page has to say so and offer a re-read.
+        cfgFromCache = true;
+        cfgAt = prefs.getLong("cfg_at", 0);
     }
 
     /**
@@ -816,7 +838,9 @@ final class CloudStore {
         // The one document the admin edits: the cancellation window, the device cap, whether
         // notifications are on, and which build is current. A failed read keeps the last values.
         listeners.add(db.collection("settings").document("config").addSnapshotListener((d,e)->{
-            if(e!=null){ android.util.Log.e("JSCfg", "config read failed: " + e); return; }
+            if(e!=null){ android.util.Log.e("JSCfg", "config read failed: " + e);
+                // Keeping the last values is right; keeping them silently is not.
+                cfgReadFailed = true; changed(); return; }
             applyConfig(d!=null&&d.exists()?d.getData():null);
             changed(); }));
         listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{

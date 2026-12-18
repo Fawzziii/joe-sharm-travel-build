@@ -1796,6 +1796,27 @@ class AdminExtra {
         b.addView(m.sectionHead(m.T("cfg_update")), m.lp(24));
         final LinearLayout up = m.cardPlain(20, 20);
         up.setBackgroundColor(0xFFFBEAEA);
+        // What this phone is running, read from the build itself. Never from a stored value.
+        TextView installed = m.tv(String.format(Locale.US, m.T("cfg_installed"),
+                BuildConfig.VERSION_NAME, String.valueOf(BuildConfig.VERSION_CODE)), 15, UiBase.NAVY, true);
+        up.addView(installed, m.lp(0));
+        // Where the numbers below came from, said out loud instead of drawn as if current.
+        String state;
+        if (cs.configReadFailed()) state = m.T("cfg_read_failed");
+        else if (cs.configAbsent()) state = m.T("cfg_absent");
+        else if (cs.configFromCache() && cs.configReadAt() > 0) state = String.format(Locale.US,
+                m.T("cfg_cached_at"), new SimpleDateFormat("d MMM yyyy, h:mm a", Locale.US).format(new java.util.Date(cs.configReadAt())));
+        else state = "";
+        if (!state.isEmpty()) {
+            TextView st = m.tv(state, 12, 0xFFB26A00, false);
+            up.addView(st, m.lp(6));
+            TextView retry = m.tv(m.T("retry"), 13, UiBase.TEAL, true);
+            retry.setPadding(0, m.dp(6), 0, m.dp(6));
+            retry.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { cs.reloadConfig(); }
+            });
+            up.addView(retry, m.lp(2));
+        }
         LinearLayout verRow = new LinearLayout(m);
         verRow.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout left = new LinearLayout(m);
@@ -1821,6 +1842,10 @@ class AdminExtra {
         String shownName = cs.latestVersionName() == null || cs.latestVersionName().trim().isEmpty() ? "\u2014" : cs.latestVersionName().trim();
         String shownCode = cs.latestVersionCode() > 0 ? String.valueOf(cs.latestVersionCode()) : "\u2014";
         up.addView(m.tv(String.format(Locale.US, m.T("cfg_version_hint"), shownName, shownCode), 11, UiBase.MUTED, false), m.lp(6));
+        // The two boxes above are a release somebody typed in. This says who and when.
+        String vmeta = metaText(m, cs, "latestVersionCode");
+        if (cs.configMeta().get("latestVersionCode") == null) vmeta = metaText(m, cs, "latestVersionName");
+        up.addView(m.tv(vmeta, 11, UiBase.MUTED, false), m.lp(4));
         final TextView amber = m.tv(m.T("cfg_old_build"), 11, 0xFFB26A00, false);
         amber.setVisibility(cs.latestVersionCode() > 0 && cs.latestVersionCode() <= BuildConfig.VERSION_CODE ? View.VISIBLE : View.GONE);
         up.addView(amber, m.lp(4));

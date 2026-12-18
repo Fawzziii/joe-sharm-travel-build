@@ -548,6 +548,8 @@ public class Strings {
         P("next_departure", "Next departure", "Ближайший выезд", "Prossima partenza", "أقرب موعد");
                 P("pickup", "Pickup point", "Место посадки", "Punto di ritiro", "مكان الاستلام");
         P("pickup_hint", "Hotel name or address", "Название отеля или адрес", "Nome dell'hotel o indirizzo", "اسم الفندق أو العنوان");
+        P("bar_need_pickup", "Add pickup point", "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043c\u0435\u0441\u0442\u043e \u043f\u043e\u0441\u0430\u0434\u043a\u0438", "Aggiungi il punto di ritiro", "\u0627\u0643\u062a\u0628 \u0645\u0643\u0627\u0646 \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645");
+        P("bar_need_phone", "Add your phone", "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d", "Aggiungi il telefono", "\u0627\u0643\u062a\u0628 \u0631\u0642\u0645\u0643");
         P("pickup_need", "Enter your hotel or pickup point", "Укажите отель или место посадки", "Inserisci hotel o punto di ritiro", "اكتب الفندق أو مكان الاستلام");
         P("pick_date", "Choose date and time", "Выберите дату и время", "Scegli data e ora", "اختار اليوم والميعاد");
         P("pick_day", "Day", "День", "Giorno", "اليوم");
@@ -758,8 +760,12 @@ public class Strings {
         P("cfg_cancel_hours", "Free cancellation window (hours)", "Окно отмены (часы)", "Finestra di annullamento (ore)", "مدة الإلغاء المجاني (بالساعات)");
         P("cfg_device_cap", "Most admin devices", "Максимум устройств", "Dispositivi admin massimi", "أقصى عدد أجهزة أدمن");
         P("cfg_notifs_on", "Notifications are on", "Уведомления включены", "Notifiche attive", "الإشعارات شغالة");
-        P("cfg_version", "Version", "Версия", "Versione", "النسخة");
-        P("cfg_build", "Build number", "Номер сборки", "Numero build", "رقم البناء");
+        P("cfg_version", "Latest release", "Последний выпуск", "Ultima versione", "آخر إصدار منشور");
+        P("cfg_installed", "Installed: v%1$s · build %2$s", "Установлено: v%1$s · build %2$s", "Installata: v%1$s · build %2$s", "المثبّت: v%1$s · build %2$s");
+        P("cfg_absent", "No settings document yet. Nothing on this page has been saved.", "Документа настроек пока нет.", "Nessun documento impostazioni.", "مفيش مستند إعدادات لسه — مفيش حاجة محفوظة.");
+        P("cfg_read_failed", "Could not read the settings. These are the last values.", "Не удалось прочитать настройки.", "Impossibile leggere le impostazioni.", "مش قادر يقرا الإعدادات — دي آخر قيم.");
+        P("cfg_cached_at", "Showing the last read: %1$s", "Последнее чтение: %1$s", "Ultima lettura: %1$s", "آخر قراءة: %1$s");
+        P("cfg_build", "Its build number", "Его номер сборки", "Il suo numero build", "رقم بنائه");
         P("cfg_version_hint", "From the release page on GitHub: v%1$s \u00b7 build %2$s", "\u0421 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u044b \u0440\u0435\u043b\u0438\u0437\u0430: v%1$s \u00b7 build %2$s", "Dalla pagina release: v%1$s \u00b7 build %2$s", "من صفحة الإصدار على جيتهاب: v%1$s \u00b7 build %2$s");
         P("cfg_note", "Update note", "Заметка об обновлении", "Nota di aggiornamento", "ملاحظة التحديث");
         P("cfg_min_version", "Required from", "Required from", "Obbligatoria da", "إجباري من");

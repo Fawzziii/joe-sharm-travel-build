@@ -437,6 +437,10 @@ abstract class UiBase extends Activity {
     Runnable bkConfirmAction;
     TextView bkMonthLbl;
     TextView bkBarTotal;
+    /** The pinned bar's press, so its label and its enabled state follow the form. */
+    Button bkBarBtn;
+    /** The error under a required field: a refusal the tourist can see, next to the box. */
+    TextView bkPickupErr, bkPhoneErr;
     /** The date chips show fourteen days; this flips when the month picker is used. */
     boolean datesExpanded = false;
 
@@ -1376,6 +1380,48 @@ abstract class UiBase extends Activity {
     /** In-app toast: navy pill above the tab bar, fades in and out; the system toast only as a fallback. */
     void toast(String m) { toastColor(m, NAVY); }
 
+    /** 0 ready, 1 guest, 2 pickup missing, 3 phone missing. The bar says which. */
+    int bkBarState() {
+        if (isGuest()) return 1;
+        if (bkPickup != null && bkPickup.getText().toString().trim().isEmpty()) return 2;
+        String prof = store == null || store.session() == null || store.session().phone == null
+                ? "" : store.session().phone.trim();
+        if (prof.isEmpty() && (bkPhone == null || bkPhone.getText().toString().trim().isEmpty())) return 3;
+        return 0;
+    }
+
+    /** The bar follows the form instead of waiting to refuse the press. */
+    void paintBookBar() {
+        if (bkBarBtn == null || !"book".equals(screen) || staffUi()) return;
+        int st = bkBarState();
+        bkBarBtn.setText(st == 1 ? T("signin_to_confirm")
+                : st == 2 ? T("bar_need_pickup")
+                : st == 3 ? T("bar_need_phone") : T("confirm_booking"));
+        bkBarBtn.setEnabled(st == 0 || st == 1);
+        bkBarBtn.setBackgroundColor((st == 0 || st == 1) ? CORAL : MUTED);
+    }
+
+    /** Shows the refusal under the field and brings that field into view. */
+    void showFieldError(TextView err, View field) {
+        if (err != null) {
+            err.setVisibility(View.VISIBLE);
+            err.setAlpha(0f);
+            err.animate().alpha(1f).setDuration(150).start();
+        }
+        scrollFieldIntoView(field);
+    }
+
+    void scrollFieldIntoView(View v) {
+        if (v == null || svRef == null) return;
+        try {
+            final int[] a = new int[2], b = new int[2];
+            v.getLocationInWindow(a);
+            svRef.getLocationInWindow(b);
+            int y = svRef.getScrollY() + (a[1] - b[1]) - dp(28);
+            svRef.smoothScrollTo(0, Math.max(0, y));
+        } catch (Throwable ignore) { }
+    }
+
 
     /** The same toast in another colour, for a state that is neither success nor failure. */
     void toastColor(String m, int bg) {
@@ -1389,7 +1435,10 @@ abstract class UiBase extends Activity {
             android.widget.FrameLayout.LayoutParams p =
                     new android.widget.FrameLayout.LayoutParams(-2, -2);
             p.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-            p.bottomMargin = dp(104);
+            // The booking form's confirm bar is 88dp tall and pinned over the bottom of the
+            // window: a toast at 104dp lands on top of it. Lift it clear of the bar.
+            int lift = ("book".equals(screen) && !staffUi() && bkBarBtn != null) ? dp(88) + navInset + dp(16) : dp(104);
+            p.bottomMargin = lift;
             root.addView(v, p);
             v.setAlpha(0f);
             v.setTranslationY(dp(14));
