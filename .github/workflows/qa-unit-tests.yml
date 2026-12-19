@@ -43,6 +43,14 @@ jobs:
                   for ch in tc:
                       if ch.tag in ('failure', 'error'):
                           bad.append(tc.get('name') + ' :: ' + ((ch.get('message') or '').split('\n')[0])[:200])
+          out = []
+          out.append('## UNIT TESTS: %d total, %d failed, %d skipped' % (tot, fail, skip))
+          for b in bad:
+              out.append('- FAILED: ' + b)
+          if tot == 0:
+              out.append('- no test results were produced')
+          import os
+          open(os.environ.get('GITHUB_STEP_SUMMARY', '/tmp/summary.md'), 'a').write('\n'.join(out) + '\n')
           print('')
           print('==== UNIT TESTS: %d total, %d failed, %d skipped ====' % (tot, fail, skip))
           for b in bad:
