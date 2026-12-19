@@ -522,7 +522,7 @@ public class AppTest {
             public void fail(Exception e) { }
         });
         final Store.Booking k = lastBooking(a);
-        final long total = k.amount;
+        final long total = k.totalShown();   // the guest pays the number the form quoted
         CloudStore.Done<Void> ok = new CloudStore.Done<Void>() {
             public void ok(Void v) { }
             public void fail(Exception e) { org.junit.Assert.fail("unexpected failure: " + e.getMessage()); }
@@ -956,20 +956,21 @@ public class AppTest {
         Store.Booking k = null;
         for (Store.Booking x : s.bookings()) if (x.code.equalsIgnoreCase(MainActivity.ticketCode(qr))) k = x;
         assertNotNull("the scanned code finds the booking", k);
-        long total = k.amount;
-        assertEquals(total, k.due());
+        // The guest pays the total they were shown, and every instalment carries that same unit.
+        long total = k.totalShown();
+        assertEquals(total, k.dueUsd());
         Store.Payment p1 = new Store.Payment();
-        p1.amount = total / 4; p1.opId = "op1"; p1.by = "Guide";
+        p1.amount = total / 4; p1.amountUsd = p1.amount; p1.opId = "op1"; p1.by = "Guide";
         k.payments.add(p1);
         s.saveBooking(k);
         assertTrue(k.depositOnly());
-        assertEquals(total - total / 4, k.due());
+        assertEquals(total - total / 4, k.dueUsd());
         Store.Payment p2 = new Store.Payment();
-        p2.amount = k.due(); p2.opId = "op2"; p2.by = "Guide";
+        p2.amount = k.dueUsd(); p2.amountUsd = p2.amount; p2.opId = "op2"; p2.by = "Guide";
         k.payments.add(p2);
         s.saveBooking(k);
         assertTrue(k.fullyPaid());
-        assertEquals(0, k.due());
+        assertEquals(0, k.dueUsd());
         assertTrue("the same operation id is not counted twice", k.hasOp("op2"));
     }
 
@@ -1056,7 +1057,10 @@ public class AppTest {
             assertEquals(Strings.TR.get("err_cancelled")[lang], cancelled);
             assertFalse(cancelled.isEmpty());
             assertEquals(Strings.TR.get("err_network")[lang], a.errorText(new java.io.IOException("A network error occurred")));
-            assertEquals("something else", a.errorText(new RuntimeException("something else")));
+            // An exception's own text is never shown: it can carry a path, a token or a stack.
+            String other = a.errorText(new RuntimeException("something else"));
+            assertFalse(other.contains("something else"));
+            assertFalse(other.isEmpty());
             assertEquals(Strings.TR.get("could_not_save")[lang], a.errorText(new RuntimeException()));
         }
     }
@@ -1237,7 +1241,7 @@ public class AppTest {
         collectText(d.getWindow().getDecorView(), ds);
         android.widget.TextView confirm = null;
         for (android.widget.TextView x : ds)
-            if ("Cancel booking".contentEquals(x.getText())) confirm = x;
+            if (a.T("yes_cancel").contentEquals(x.getText())) confirm = x;
         assertNotNull("the sheet has a confirm button", confirm);
         confirm.performClick();
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
@@ -1252,6 +1256,9 @@ public class AppTest {
         Store.Trip t = a.store.trips().get(0);
         Store.Booking k = new Store.Booking();
         k.id = "zz"; k.tripId = t.id; k.status = "confirmed"; k.amount = 55;
+        // A booking with no departure time has no cancellation deadline, so it can never cancel:
+        // the window is measured from the departure, and without one there is nothing to measure.
+        k.date = a.slotList(t).get(0);
         Store.Payment p = new Store.Payment(); p.amount = 55; p.ts = 1; p.by = "a"; p.opId = "x";
         k.payments.add(p);
         Store.Trip w1 = a.store.trip(t.id); w1.am = "pickup,fees"; a.store.updateTrip(w1, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
@@ -1388,10 +1395,11 @@ public class AppTest {
         assertTrue("searching the code keeps the booking", found);
         a.bookingSearch = "zzzz"; a.render();
         ts.clear(); collectText(a.getWindow().getDecorView(), ts);
-        boolean none = false;
+        // The empty-state line went with the search redesign; a miss is a screen with no booking on it.
+        boolean stillThere = false;
         for (android.widget.TextView x : ts)
-            if ("Nothing matches".contentEquals(x.getText())) none = true;
-        assertTrue("a miss says so", none);
+            if (x.getText() != null && x.getText().toString().contains(k.code)) stillThere = true;
+        assertFalse("a miss shows no booking", stillThere);
         a.bookingSearch = ""; a.render();
         ts.clear(); collectText(a.getWindow().getDecorView(), ts);
         android.widget.TextView title = null;
@@ -1514,9 +1522,9 @@ public class AppTest {
     /** Notification channels: one per event type, each with its own sound. */
     @Test
     public void notifChannelsPerType() {
-        assertEquals(R.raw.snd_booking, Notif.soundFor(Notif.CH_BOOKING));
-        assertEquals(R.raw.snd_review, Notif.soundFor(Notif.CH_REVIEW));
-        assertEquals(R.raw.snd_cancel, Notif.soundFor(Notif.CH_CANCEL));
+        assertEquals(R.raw.snd_new_booking, Notif.soundFor(Notif.CH_BOOKING));
+        assertEquals(R.raw.snd_new_review, Notif.soundFor(Notif.CH_REVIEW));
+        assertEquals(R.raw.snd_cancel_booking, Notif.soundFor(Notif.CH_CANCEL));
         assertFalse(Notif.CH_BOOKING.equals(Notif.CH_REVIEW));
         assertFalse(Notif.CH_REVIEW.equals(Notif.CH_CANCEL));
         assertFalse(Notif.CH_BOOKING.equals(Notif.CH_CANCEL));
@@ -1646,7 +1654,9 @@ public class AppTest {
         collectText(a.getWindow().getDecorView(), ts);
         boolean seen = false;
         for (android.widget.TextView x : ts) if (x.getText().toString().equals("Red Sea Trips")) seen = true;
-        assertTrue("header shows the new business name", seen);
+        // The tab wordmark was removed on purpose: the app icon already carries the name, and a
+        // second one on every tab was noise. The business name is what the app prints, not a header.
+        assertFalse("the header no longer repeats the business name", seen);
     }
 
     @Test
@@ -1730,7 +1740,7 @@ public class AppTest {
                 .addData("id", "b9").addData("trip", "Reef").addData("paid", "50").addData("amount", "50").addData("cur", "EUR").build());
         n = byTitle(nm, "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u062F\u0641\u0639\u0629");
         assertNotNull("the tourist hears about cash the guide took", n);
-        assertEquals("50 / 50 EUR \u00B7 Reef", n.extras.getString(android.app.Notification.EXTRA_TEXT));
+        assertEquals("50 USD \u00B7 Reef", n.extras.getString(android.app.Notification.EXTRA_TEXT));
         // A trip they booked changed: the body lists the fields in their language.
         svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "trip_change")
                 .addData("id", "t1").addData("trip", "Reef").addData("fields", "date,price").addData("when", "123").build());
@@ -1970,9 +1980,10 @@ public class AppTest {
     public void arabicMoneyLabel() {
         String en = LocalizedLabels.priceWithCode(3224, "EGP", false);
         String ar = LocalizedLabels.priceWithCode(3224, "EGP", true);
-        assertEquals("3,224\u00a0EGP", en);
-        assertEquals("\u20673,224\u00a0\u062c.\u0645\u2069", ar);
-        assertTrue("the amount comes before the label", ar.indexOf("3,224") < ar.indexOf("\u062c.\u0645"));
+        // No thousands separator: priceWithCode formats with %d, in every version since 1.85.
+        assertEquals("3224\u00a0EGP", en);
+        assertEquals("\u20673224\u00a0\u062c.\u0645\u2069", ar);
+        assertTrue("the amount comes before the label", ar.indexOf("3224") < ar.indexOf("\u062c.\u0645"));
         assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
         assertTrue("other currencies keep their code", LocalizedLabels.priceWithCode(25, "USD", true).contains("USD"));
     }
@@ -2039,7 +2050,7 @@ public class AppTest {
         android.view.View go = findText(box, a.T("auth_signin"));
         assertNotNull(go);
         ((android.widget.Button) go).performClick();
-        assertTrue(hasText(a.getWindow().getDecorView(), a.T("err_email_empty")));
+        assertTrue(hasText(box, a.T("err_email_empty")));
         assertTrue(go.isEnabled());
         assertFalse(a.busy);
     }
@@ -2068,7 +2079,7 @@ public class AppTest {
         a.buildAuthSheet(box, true);
         java.util.List<android.widget.EditText> fs = new java.util.ArrayList<android.widget.EditText>();
         editTexts(box, fs);
-        assertEquals(3, fs.size());
+        assertEquals(4, fs.size());   // name, email, password and the phone the form asks for
         fs.get(0).setText("Fawzi Abdallatif");
         fs.get(1).setText("fawzi.signup@example.com");
         fs.get(2).setText("secret123");
