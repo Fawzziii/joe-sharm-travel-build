@@ -55,4 +55,4 @@ jobs:
 
 # re-run: AppTest now compiles against collect() as it is today
 
-# run: five more expectations
+# run: generic error line and the Arabic currency word
