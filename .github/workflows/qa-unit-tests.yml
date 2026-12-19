@@ -1,0 +1,54 @@
+# Runs the unit tests that the release path never ran, and prints the real numbers.
+name: qa unit tests (read-only)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/qa-unit-tests.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Run the unit tests
+        run: |
+          set -eu
+          bash ./gradlew :app:testDebugUnitTest --no-daemon --continue > /tmp/tests.log 2>&1 || true
+          tail -40 /tmp/tests.log || true
+          python3 - <<'PY'
+          import glob, sys, xml.etree.ElementTree as ET
+          tot = fail = skip = 0
+          bad = []
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+              r = ET.parse(f).getroot()
+              tot += int(r.get('tests', 0)); skip += int(r.get('skipped', 0))
+              fail += int(r.get('failures', 0)) + int(r.get('errors', 0))
+              for tc in r.iter('testcase'):
+                  for ch in tc:
+                      if ch.tag in ('failure', 'error'):
+                          bad.append(tc.get('name') + ' :: ' + ((ch.get('message') or '').split('\n')[0])[:200])
+          print('')
+          print('==== UNIT TESTS: %d total, %d failed, %d skipped ====' % (tot, fail, skip))
+          for b in bad:
+              print('FAILED:', b)
+          if tot == 0:
+              print('no test results were produced')
+              sys.exit(2)
+          sys.exit(1 if fail else 0)
+          PY
