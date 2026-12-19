@@ -1,0 +1,169 @@
+Performing Streamed Install
+Success
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.83
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+##### A. admin signs in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 193-home
+saved xml 193-home
+ md5-ok 193-home
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | 2 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Sat 19 Dec | ⁦11:00⁩ AM | Speed boat adventure | 0 of 2 checked in | 88 USD | Manage prices | Scan ticket | Collect cash  ·  14 | Money movement | Collected: 176 USD | Refunded: 0 USD | Net: 176 USD | Owed to guests: 55 USD | Home | Manage | Bookings | Profile
+ ROWS: 176:Welcome || 212:J || 217:9+ || 253:Joe Sharm Admin || 364:Search booking, name or code || 561:› || 575:2 bookings today are still unpaid || 664:Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more || 674:› || 832:Today  ·  Sat 19 Dec || 962:⁦11:00⁩ AM || 1058:88 USD || 1078:Speed boat adventure || 1160:0 of 2 checked in || 1310:› || 1324:Manage prices || 1479:Collect cash  ·  14 || 1479:Scan ticket || 1668:Money movement || 1772:Collected: 176 USD || 1855:Refunded: 0 USD || 1948:Net: 176 USD || 2092:Owed to guests: 55 USD || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+##### B. cancel D66FSM #####
+##### cancelling D66FSM #####
+ ROWS: 197:All bookings || 351:Search name or code || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 981:Guests going today || 1074:Speed boat adventure  ·  2026-12-19 11:00 || 1177:Test DesignReview  ·  1 person || 1254:Marina || 1325:Remaining: 44 USD || 1449:Test DesignReview  ·  1 person || 1526:Marina || 1597:Remaining: 44 USD || 1710:Guests going tomorrow || 1803:Evening cruise  ·  2026-12-20 17:30 || 1906:Sara Ali  ·  3 people || 1983:Stella Di Mare || 2054:Remaining: 149 USD || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ tap field 'search' at [540 424]
+ typed 'search' OK
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Booked || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1417:44 USD || 1422:Booking total || 1516:0 USD || 1521:Paid so far || 1615:44 USD || 1620:Remaining || 1740:Cash on the day || 1827:Collect cash || 1977:Cancel booking || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ GREP D66FSM/Booked: D66FSM || Booked || Booked on: 18 Dec 2026 · 1:00 PM
+tap 'D66FSM' at [540 424]
+shot 193-sheet-D66FSM
+saved xml 193-sheet-D66FSM
+ md5-ok 193-sheet-D66FSM
+ ON SCREEN: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+ TXT: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Speed boat adventure | Booked | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Booked || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1414:Bookings || 1414:Home || 1414:Manage || 1414:Profile
+shot 193-sheetbottom-D66FSM
+saved xml 193-sheetbottom-D66FSM
+ md5-ok 193-sheetbottom-D66FSM
+ ON SCREEN: All bookings | D66FSM by see see see see see | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM by see see see see see || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 955:No bookings match these filters. || 1414:Bookings || 1414:Home || 1414:Manage || 1414:Profile
+ MISS exact 'Cancel booking'
+ MISS Cancel booking
+ GREP Why is this booking cancelled/Customer asked/Bad weather/Other/refund: NONE
+MISS text among: Customer asked
+ MISS the reason
+ GREP Cancelled/cancelled/refund_all/refund_none/Refund: Cancelled
+##### C. cancel A4G397 #####
+##### cancelling A4G397 #####
+ ROWS: 197:All bookings || 351:D66FSM by see see see see see || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 955:No bookings match these filters. || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ MISS field hint 'search'
+ ROWS: 197:All bookings || 351:D66FSM by see see see see see || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 955:No bookings match these filters. || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ GREP A4G397/Booked: NONE
+MISS text among: A4G397
+ MISS the row for A4G397
+shot 193-sheetbottom-A4G397
+saved xml 193-sheetbottom-A4G397
+ md5-ok 193-sheetbottom-A4G397
+ ON SCREEN: All bookings | D66FSM by see see see see see | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | No bookings match these filters. | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM by see see see see see || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 955:No bookings match these filters. || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ MISS exact 'Cancel booking'
+ MISS Cancel booking
+ GREP Why is this booking cancelled/Customer asked/Bad weather/Other/refund: NONE
+MISS text among: Customer asked
+ MISS the reason
+ GREP Cancelled/cancelled/refund_all/refund_none/Refund: Cancelled
+##### D. Profile: scroll to the very bottom, counting nodes each step #####
+ step 1 node-count=88
+  TEXTS: 170:Lens | 838:Search with any image | 1243:Shop screenshots | 1243:Translate images | 1283:Homework help | 1283:Identify plants | 1370:Screenshots | 1559:To search with your photos, allow access to your photo library | 1659:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 2 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 3 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 4 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 5 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 6 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 7 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 8 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 9 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+ step 10 node-count=88
+  TEXTS: 170:Lens | 537:Search with any image | 942:Shop screenshots | 942:Translate images | 982:Homework help | 982:Identify plants | 1069:Screenshots | 1258:To search with your photos, allow access to your photo library | 1358:Allow photo access
+shot 193-profile-1
+saved xml 193-profile-1
+ md5-ok 193-profile-1
+ ON SCREEN: Search with any image | Shop screenshots | Identify plants | Homework help | Translate images | Screenshots | To search with your photos, allow access to your photo library | Allow photo access | Lens
+##### E. the version line and the counter under it #####
+ NO VERSION LINE ON SCREEN
+ ALL TEXT: Lens | Search with any image | Shop screenshots | Translate images | Homework help | Identify plants | Screenshots | To search with your photos, allow access to your photo library | Allow photo access
+##### F. relaunch and verify both bookings #####
+ MISS field hint 'search'
+shot 193-verify-D66FSM
+saved xml 193-verify-D66FSM
+ md5-ok 193-verify-D66FSM
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | English | Русский | Italiano | العربية | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ ROWS: 1032:Joe Sharm Travel || 1214:All kinds of trips, booked in a tap || 1329:Language || 1422:English || 1422:Italiano || 1422:Русский || 1422:العربية || 1570:Sign Up || 1749:Continue with Google || 1923:Already have an account? || 1923:Sign in || 2027:Continue as guest
+ GREP D66FSM/Cancelled/Booked: All kinds of trips, booked in a tap
+ MISS field hint 'search'
+shot 193-verify-A4G397
+saved xml 193-verify-A4G397
+ !! DUP 193-verify-A4G397 identical to 193-verify-D66FSM.png
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | English | Русский | Italiano | العربية | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ ROWS: 1032:Joe Sharm Travel || 1214:All kinds of trips, booked in a tap || 1329:Language || 1422:English || 1422:Italiano || 1422:Русский || 1422:العربية || 1570:Sign Up || 1749:Continue with Google || 1923:Already have an account? || 1923:Sign in || 2027:Continue as guest
+ GREP A4G397/Cancelled/Booked: All kinds of trips, booked in a tap
+12-19 14:37:41.201  9139  9166 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":170152,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+no crash
+--- 1.85.1 cancel and counter done ---
