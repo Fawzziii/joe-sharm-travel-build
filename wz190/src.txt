@@ -1,0 +1,3 @@
+release v1.85
+/tmp/apk/v190.apk 6852096
+f563dc1005064bd9d0f0ed0bbbf708bf5c4d298ea79377d9999160dfb6a15389  /tmp/apk/v190.apk
