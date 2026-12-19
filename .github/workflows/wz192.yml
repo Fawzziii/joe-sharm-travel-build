@@ -336,7 +336,7 @@ jobs:
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
           sleep 3
-          adb install -r /tmp/apk/v186.apk >> "$LOG" 2>&1
+          adb install -r /tmp/apk/v192.apk >> "$LOG" 2>&1
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
           mail_ok() { dump; grep -q "@" /tmp/u.xml; }
@@ -807,12 +807,12 @@ jobs:
           adb shell settings put secure anr_show_background 0 2>/dev/null
           say "##### STAGE 0: version check #####"
           adb uninstall $PKG 2>&1 | tee -a "$LOG"
-          adb install -r /tmp/apk/v186.apk 2>&1 | tail -3 | tee -a "$LOG"
+          adb install -r /tmp/apk/v192.apk 2>&1 | tail -3 | tee -a "$LOG"
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           adb shell wm size 2>&1 | tee -a "$LOG"; adb shell wm density 2>&1 | tee -a "$LOG"
           say " DEVICE: $(adb shell getprop ro.product.model | tr -d '\r') / Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
-          if adb shell dumpsys package "$PKG" | grep -q 'versionName=1.83'; then say " VERSION OK 1.83"; else say " VERSION MISMATCH not 1.83"; fi
+          if adb shell dumpsys package "$PKG" | grep -q 'versionName=1.85.1'; then say " VERSION OK 1.85.1"; else say " VERSION MISMATCH not 1.85.1"; fi
           H=$(adb shell wm size | tr -d '\r' | awk -F'[: x]+' '/Override|Physical/{print $NF}' | tail -1)
           say " SCREEN H=$H"
           NAVCUT=$(( ${H:-1920} - 260 ))
@@ -1498,7 +1498,15 @@ jobs:
           grepword "Loading" "loading" "جاري" "trips" "USD" "Home"
           sleep 15; dump; snapd "192-home-27s"; show; rows
           grepword "Loading" "loading" "جاري" "USD" "Search trips"
-          if grep -qi "loading" /tmp/u.xml; then say " VERDICT: HOME STILL SHOWS LOADING AFTER 27s"; else say " VERDICT: HOME LOADED"; fi
+          FG=$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)
+          say " FOCUS: $FG"
+          if ! echo "$FG" | grep -q "joesharmtravel"; then
+            say " VERDICT: INVALID - THE APP WAS NOT IN FRONT, THIS IS NOT THE APP"
+          elif grep -qi "loading" /tmp/u.xml; then
+            say " VERDICT: HOME STILL SHOWS LOADING AFTER 27s"
+          else
+            say " VERDICT: HOME LOADED"
+          fi
           
           say "##### C. Profile, scroll until the page stops moving #####"
           adb shell input touchscreen tap 933 2267; sleep 7; dump
