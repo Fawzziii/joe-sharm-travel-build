@@ -1061,7 +1061,8 @@ public class AppTest {
             String other = a.errorText(new RuntimeException("something else"));
             assertFalse(other.contains("something else"));
             assertEquals(Strings.TR.get("err_generic")[lang], other);
-            assertEquals(Strings.TR.get("could_not_save")[lang], a.errorText(new RuntimeException()));
+            // No message, no special case: the generic line, never a blank or a raw exception.
+            assertEquals(Strings.TR.get("err_generic")[lang], a.errorText(new RuntimeException()));
         }
     }
 
@@ -1985,7 +1986,9 @@ public class AppTest {
         assertEquals("\u20663224\u00a0\u062c.\u0645\u2069", ar);
         assertTrue("the amount comes before the label", ar.indexOf("3224") < ar.indexOf("\u062c.\u0645"));
         assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
-        assertTrue("other currencies keep their code", LocalizedLabels.priceWithCode(25, "USD", true).contains("USD"));
+        // Arabic reads the currency as a word: 25 دولار, never 25 USD.
+        assertTrue("Arabic names the currency in words",
+                LocalizedLabels.priceWithCode(25, "USD", true).contains("\u062f\u0648\u0644\u0627\u0631"));
     }
 
 
