@@ -718,6 +718,9 @@ final class CloudStore {
 
     /** True once a trips snapshot arrived; tripsFailed is true when the listener reported a failure. */
     boolean tripsLoaded = false, tripsFailed = false;
+    // Named, not counted: ready used to be "three snapshots arrived", and the reviews listener was
+    // the third. Removing that listener left the home screen on Loading... for ever.
+    boolean bookingsLoaded = false;
 
     /**
      * Deletes the signed-in account for real: the support thread, the profile, the device token and the
@@ -808,7 +811,7 @@ final class CloudStore {
         startNotifsWatch();
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
-        tripsLoaded = false; tripsFailed = false;
+        tripsLoaded = false; tripsFailed = false; bookingsLoaded = false;
         listeners.add(db.collection("trips").addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
             if(e!=null){ tripsFailed = true; changed(); error(e); return; } if(s==null)return;
             tripsFailed = false; tripsLoaded = true;
@@ -837,7 +840,7 @@ final class CloudStore {
             snapshot(0,s); }));
         listenProfile();
         loadMyReviews();
-        if (isGuest()) { snapshots.add(1); caches.put(1,false); } else {
+        if (isGuest()) { snapshots.add(1); caches.put(1,false); bookingsLoaded = true; } else {
         final boolean adminQuery = isAdmin();
         android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
                 + " role=" + (me == null ? "null" : me.role) + " adminQuery=" + adminQuery
@@ -867,6 +870,7 @@ final class CloudStore {
             }
             prevBookings.clear(); for (Store.Booking b : bookings) prevBookings.put(b.id, b);
             bookingsPrimed = true;
+            bookingsLoaded = true;
             snapshot(1,s); }));
         }
         listeners.add(db.collection("settings").document("contacts").addSnapshotListener((d,e)->{
@@ -978,7 +982,7 @@ final class CloudStore {
                 }));
         }
     }
-    private void snapshot(int source,QuerySnapshot s){snapshots.add(source);caches.put(source,s.getMetadata().isFromCache());ready=snapshots.size()==3;offline=caches.containsValue(true);changed();}
+    private void snapshot(int source,QuerySnapshot s){snapshots.add(source);caches.put(source,s.getMetadata().isFromCache());ready=tripsLoaded&&bookingsLoaded;offline=caches.containsValue(true);changed();}
     /** Server-confirmed admin only. A cached role never satisfies this. */
     boolean isAdmin(){return me!=null && "admin".equals(me.role);}
     private Map<String,String> contactMap=Store.contactsFrom(null);
