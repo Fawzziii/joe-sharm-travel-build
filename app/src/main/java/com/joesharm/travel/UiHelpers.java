@@ -833,14 +833,47 @@ abstract class UiHelpers extends UiWidgets {
         if ((req == 43 || req == 44) && res == RESULT_OK) { saveAvatarResult(req, data); return; }
         if ((req != 41 && req != 42) || res != RESULT_OK || data == null || data.getData() == null) return;
         try {
-            String b64 = compress(data.getData());
-            List<String> dest=req==42?pendingTripPhotos:pendingPhotos;
-            if (b64 != null && dest.size() < 3) dest.add(b64);
-            if (photoCount != null) photoCount.setText(dest.size() + "/3");
-        } catch (Exception e) { toast(T("bad_data")); }
+            // A review carries one photo and never more: three photos of 130 KB put half a megabyte
+            // in one document, and every tourist who opened the page paid for it in mobile data.
+            boolean review = req != 42;
+            String b64 = review ? compressReview(data.getData()) : compress(data.getData());
+            List<String> dest = review ? pendingPhotos : pendingTripPhotos;
+            int cap = review ? 1 : 3;
+            if (b64 != null && dest.size() < cap) dest.add(b64);
+            if (photoCount != null) photoCount.setText(dest.size() + "/" + cap);
+        } catch (IllegalArgumentException big) { toast(big.getMessage()); }
+          catch (Exception e) { toast(T("bad_data")); }
     }
 
 
+
+    /**
+     * A review photo: at most 640 px, JPEG 55, and never more than 60,000 bytes before base64.
+     * One photo of 60 KB is about 80 KB in the document, so ten reviews on a page cost 800 KB
+     * instead of five megabytes.
+     */
+    String compressReview(Uri u) throws Exception {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        java.io.InputStream in = getContentResolver().openInputStream(u);
+        BitmapFactory.decodeStream(in, null, o);
+        in.close();
+        int ss = 1;
+        while (o.outWidth / ss > 1280 || o.outHeight / ss > 1280) ss *= 2;
+        o = new BitmapFactory.Options();
+        o.inSampleSize = ss;
+        in = getContentResolver().openInputStream(u);
+        Bitmap bm = BitmapFactory.decodeStream(in, null, o);
+        in.close();
+        if (bm == null) return null;
+        float k = Math.min(1f, 640f / Math.max(bm.getWidth(), bm.getHeight()));
+        if (k < 1f) bm = Bitmap.createScaledBitmap(bm, Math.round(bm.getWidth() * k), Math.round(bm.getHeight() * k), true);
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        bm.compress(Bitmap.CompressFormat.JPEG, 55, bo);
+        if (bo.size() > 60000) { bo.reset(); bm.compress(Bitmap.CompressFormat.JPEG, 40, bo); }
+        if (bo.size() > 60000) throw new IllegalArgumentException(T("photo_too_big"));
+        return "b64:" + android.util.Base64.encodeToString(bo.toByteArray(), android.util.Base64.NO_WRAP);
+    }
 
     /** Shrinks a picked photo to at most 640 px and JPEG 70, so about 40-90 KB as base64. */
     String compress(Uri u) throws Exception {

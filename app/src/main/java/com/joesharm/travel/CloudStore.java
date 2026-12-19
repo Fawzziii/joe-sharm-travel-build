@@ -484,8 +484,39 @@ final class CloudStore {
             Object added = exists ? t.getResult().get("addedAt") : null;
             m.put("addedAt", added instanceof Number ? ((Number) added).longValue() : now);
             ref.set(m, SetOptions.merge())
+               .addOnSuccessListener(v -> enforceDeviceCap())
                .addOnFailureListener(e -> android.util.Log.e("JSPush", "device row write FAILED: " + e));
         });
+    }
+
+    /**
+     * The device list is capped, and until now nothing enforced it: the screen printed "25 of 10"
+     * and every launch added a row. A phone that signs in is the newest row, so the oldest goes -
+     * never the one being held, and never when the cap is not a real number.
+     */
+    private void enforceDeviceCap() {
+        final int cap = adminDeviceCap();
+        if (cap < 1 || !signedIn()) return;
+        final String self = deviceKey();
+        final String u = uid();
+        db.collection("devices").document(u).collection("list").get(Source.SERVER)
+          .addOnSuccessListener(qs -> {
+              if (qs == null || qs.size() <= cap) return;
+              java.util.List<DocumentSnapshot> rows = new ArrayList<>(qs.getDocuments());
+              rows.sort((a, b) -> Long.compare(stamp(a.get("addedAt")), stamp(b.get("addedAt"))));
+              int excess = qs.size() - cap;
+              for (DocumentSnapshot d : rows) {
+                  if (excess <= 0) break;
+                  if (d.getId().equals(self)) continue;
+                  final String key = d.getId();
+                  d.getReference().delete();
+                  db.collection("userTokens").document(u + "_" + key).delete();
+                  if (isAdmin()) db.collection("adminTokens").document(u + "_" + key).delete();
+                  android.util.Log.i("JSPush", "device cap " + cap + ": removed the oldest row " + key);
+                  excess--;
+              }
+          })
+          .addOnFailureListener(e -> android.util.Log.e("JSPush", "device cap check FAILED: " + e));
     }
 
     /** The desk's own name for one phone. Only the name moves; nothing else is rewritten. */
@@ -771,6 +802,9 @@ final class CloudStore {
     private void startListeners() {
         stop(); ready=false;snapshots.clear();caches.clear();healed.clear();recounted=false;
         cleanedNotifs = false;
+        stopTripReviews();
+        ratingAsked.clear(); ratingAvg.clear(); ratingCnt.clear();
+        globalAsked = false; globalAvg = 0; globalCnt = 0;
         startNotifsWatch();
         prevBookings.clear(); bookingsPrimed=false;
         prevReviews.clear(); reviewsPrimed=false;
@@ -802,6 +836,7 @@ final class CloudStore {
             syncDepartureListeners();
             snapshot(0,s); }));
         listenProfile();
+        loadMyReviews();
         if (isGuest()) { snapshots.add(1); caches.put(1,false); } else {
         final boolean adminQuery = isAdmin();
         android.util.Log.e("JSBook", "bookings listener: uid=" + (me == null ? "null" : me.uid)
@@ -846,33 +881,9 @@ final class CloudStore {
                 cfgReadFailed = true; changed(); return; }
             applyConfig(d!=null&&d.exists()?d.getData():null);
             changed(); }));
-        listeners.add((isAdmin()?db.collection("reviews"):db.collection("reviews").whereEqualTo("hidden",false)).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
-            if(e!=null){reviewsFailed=true;changed();error(e);return;} if(s==null)return;
-            reviewsFailed=false;
-            counted(s);
-            reviews.clear();
-            // The two numbers that settle "why does every card say New": how many reviews arrived,
-            // and which trip each one names.
-            android.util.Log.e("JSRev", "reviews snapshot n=" + s.getDocuments().size()
-                    + " admin=" + isAdmin() + " fromCache=" + s.getMetadata().isFromCache());
-            for(DocumentSnapshot d:s.getDocuments()){
-                try {
-                    Store.Review rr=Store.Review.from(new JSONObject(d.getData()));
-                    rr.id=d.getId();
-                    if(reviews.size()<30)android.util.Log.e("JSRev","review id=" + rr.id
-                            + " tripId=" + rr.tripId + " hidden=" + rr.hidden + " rating=" + rr.rating);
-                    reviews.add(rr);
-                } catch (Exception one) {
-                    android.util.Log.e("JSRev", "review document " + d.getId() + " could not be read: " + one, one);
-                }
-            }
-            // Same rule as bookings: events only on server-confirmed changes after the first load.
-            if (eventSink != null && reviewsPrimed && !s.getMetadata().hasPendingWrites()) {
-                for (BookingEvents.Ev ev : BookingEvents.diffReviews(prevReviews, reviews)) eventSink.onEvent(ev);
-            }
-            prevReviews.clear(); for (Store.Review r : reviews) prevReviews.put(r.id, r);
-            reviewsPrimed = true;
-            snapshot(2,s); }));
+        // The whole reviews collection is no longer downloaded on every open: a card's star line
+        // comes from one aggregate query per trip, a trip page loads ten reviews, and a tourist's
+        // own reviews are read once for the screens that show them.
         // One message channel for everyone: the admin writes a document, every phone posts it.
         listeners.add(db.collection("broadcast").orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING)
                 .limit(1).addSnapshotListener(MetadataChanges.INCLUDE,(s,e)->{
@@ -990,6 +1001,200 @@ final class CloudStore {
     List<Store.Booking> bookings(){return new ArrayList<>(bookings);}
     List<Store.Review> reviews(String id,boolean includeHidden){List<Store.Review> out=new ArrayList<>();for(Store.Review r:reviews)if(r.tripId.equals(id)&&(!r.hidden||includeHidden))out.add(r);return out;}
     double average(String id){int n=0,sum=0;for(Store.Review r:reviews(id,false)){n++;sum+=r.rating;}return n==0?0:sum/(double)n;}
+
+    // ---- reviews without downloading the collection ----
+    /**
+     * A card needs two numbers, not every review: the average and the count of one trip, asked of
+     * the server as a single aggregate query and kept for the session. Firestore bills an aggregate
+     * per thousand index entries rather than per document, which is why this shape is the cheap one.
+     */
+    private final java.util.Map<String,Double> ratingAvg = new java.util.HashMap<>();
+    private final java.util.Map<String,Integer> ratingCnt = new java.util.HashMap<>();
+    private final java.util.Set<String> ratingAsked = new java.util.HashSet<>();
+    private final java.util.Map<String,Integer> ratingTries = new java.util.HashMap<>();
+    private final java.util.ArrayDeque<String> ratingQueue = new java.util.ArrayDeque<>();
+    private int ratingInFlight = 0;
+    /** A weak phone must not open a dozen requests at once: three at a time, the rest wait here. */
+    private static final int RATING_PARALLEL = 3;
+    private double globalAvg = 0; private int globalCnt = 0; private boolean globalAsked = false;
+    // Asked at the moment a card is drawn, never all at once when the app opens.
+    double ratingAvg(String id){ ensureRating(id); Double v = ratingAvg.get(id); return v == null ? 0 : v; }
+    int ratingCount(String id){ ensureRating(id); Integer v = ratingCnt.get(id); return v == null ? 0 : v; }
+    private void ensureRating(String id){
+        if (id == null || id.isEmpty() || !signedIn()) return;
+        if (ratingAsked.contains(id)) return;
+        ratingAsked.add(id);
+        ratingQueue.add(id);
+        pumpRatings();
+    }
+    private void pumpRatings(){
+        while (ratingInFlight < RATING_PARALLEL && !ratingQueue.isEmpty()) {
+            final String id = ratingQueue.poll();
+            ratingInFlight++;
+            askRating(id);
+        }
+    }
+    double globalRating(){ return globalAvg; }
+    int globalCount(){ return globalCnt; }
+
+    /** The admin statistics card needs the average of every review: one query, no documents. */
+    void ensureGlobalRating(){
+        if (globalAsked || !isAdmin()) return;
+        globalAsked = true;
+        db.collection("reviews").aggregate(
+                com.google.firebase.firestore.AggregateField.average("rating"),
+                com.google.firebase.firestore.AggregateField.count())
+          .get(com.google.firebase.firestore.AggregateSource.SERVER).addOnSuccessListener(a -> {
+              readsSession += 1;
+              Object av = a.get(com.google.firebase.firestore.AggregateField.average("rating"));
+              Object cv = a.get(com.google.firebase.firestore.AggregateField.count());
+              globalAvg = av instanceof Number ? ((Number) av).doubleValue() : 0;
+              globalCnt = cv instanceof Number ? ((Number) cv).intValue() : 0;
+              changed();
+          }).addOnFailureListener(e -> {
+              globalAsked = false;
+              android.util.Log.e("JSRev", "global rating aggregate failed: " + e);
+          });
+    }
+    private void askRating(final String tripId){
+        db.collection("reviews").whereEqualTo("hidden", false).whereEqualTo("tripId", tripId)
+          .aggregate(com.google.firebase.firestore.AggregateField.average("rating"),
+                     com.google.firebase.firestore.AggregateField.count())
+          .get(com.google.firebase.firestore.AggregateSource.SERVER).addOnSuccessListener(a -> {
+              ratingInFlight--;
+              readsSession += 1;
+              Object av = a.get(com.google.firebase.firestore.AggregateField.average("rating"));
+              Object cv = a.get(com.google.firebase.firestore.AggregateField.count());
+              ratingAvg.put(tripId, av instanceof Number ? ((Number) av).doubleValue() : 0);
+              ratingCnt.put(tripId, cv instanceof Number ? ((Number) cv).intValue() : 0);
+              pumpRatings();
+              changed();
+          }).addOnFailureListener(e -> {
+              // One more try on a later draw, then leave it alone: a broken query must not become a loop.
+              ratingInFlight--;
+              int tries = ratingTries.containsKey(tripId) ? ratingTries.get(tripId) : 0;
+              ratingTries.put(tripId, tries + 1);
+              if (tries < 1) ratingAsked.remove(tripId);
+              android.util.Log.e("JSRev", "rating aggregate failed trip=" + tripId + " try=" + (tries + 1) + ": " + e);
+              pumpRatings();
+          });
+    }
+    /** A new or edited review moves one trip's numbers: ask again for that trip alone. */
+    void refreshRating(String tripId){
+        if (tripId == null || tripId.isEmpty()) return;
+        ratingAsked.remove(tripId); ratingAvg.remove(tripId); ratingCnt.remove(tripId);
+        askRating(tripId);
+        if (isAdmin()) { globalAsked = false; ensureGlobalRating(); }
+    }
+
+    /** One page of a trip's reviews, ten at a time, newest first or lowest rated first. */
+    static class RevPage {
+        java.util.List<Store.Review> rows = new java.util.ArrayList<>();
+        com.google.firebase.firestore.DocumentSnapshot last;
+        boolean hasMore;
+    }
+    void loadReviewsPage(String tripId, boolean topFirst,
+                         com.google.firebase.firestore.DocumentSnapshot after, final Done<RevPage> done){
+        com.google.firebase.firestore.Query q = db.collection("reviews").whereEqualTo("tripId", tripId);
+        if (!isAdmin()) q = q.whereEqualTo("hidden", false);
+        // Lowest first, not highest: the best reviews are already on the page above this one.
+        if (topFirst) q = q.orderBy("rating", com.google.firebase.firestore.Query.Direction.ASCENDING)
+                          .orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING);
+        else q = q.orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING);
+        if (after != null) q = q.startAfter(after);
+        q.limit(10).get().addOnSuccessListener(qs -> {
+            RevPage page = new RevPage();
+            if (qs != null && !qs.isEmpty()) {
+                counted(qs);
+                for (DocumentSnapshot d : qs.getDocuments()) {
+                    try {
+                        Store.Review r = Store.Review.from(new JSONObject(d.getData()));
+                        r.id = d.getId();
+                        page.rows.add(r);
+                    } catch (Exception one) {
+                        android.util.Log.e("JSRev", "review " + d.getId() + " unreadable: " + one, one);
+                    }
+                }
+                page.last = qs.getDocuments().get(qs.size() - 1);
+                page.hasMore = qs.size() == 10;
+            }
+            done.ok(page);
+        }).addOnFailureListener(e -> {
+            // A missing composite index must name itself, not look like an empty list.
+            android.util.Log.e("JSRev", "reviews page failed (trip=" + tripId + " top=" + topFirst + "): " + e);
+            done.fail(e);
+        });
+    }
+
+    /** Ten reviews of one trip, read only while that trip's page is open. */
+    private final java.util.Map<String,ListenerRegistration> revWatchers = new java.util.HashMap<>();
+    void watchTripReviews(final String tripId){
+        if (tripId == null || tripId.isEmpty() || revWatchers.containsKey(tripId)) return;
+        listenTripReviews(tripId, true);
+    }
+    /**
+     * Newest first needs a composite index on (tripId, ts). Until the console has it, the query comes
+     * back FAILED_PRECONDITION - so the page falls back to the same ten without the order rather
+     * than showing a failure screen, and the message with the index link goes to the log.
+     */
+    private void listenTripReviews(final String tripId, final boolean newestFirst){
+        com.google.firebase.firestore.Query q = db.collection("reviews").whereEqualTo("tripId", tripId);
+        if (!isAdmin()) q = q.whereEqualTo("hidden", false);
+        if (newestFirst) q = q.orderBy("ts", com.google.firebase.firestore.Query.Direction.DESCENDING);
+        revWatchers.put(tripId, q.limit(10).addSnapshotListener((s, e) -> {
+            if (e != null && newestFirst && e instanceof com.google.firebase.firestore.FirebaseFirestoreException
+                    && ((com.google.firebase.firestore.FirebaseFirestoreException) e).getCode()
+                       == com.google.firebase.firestore.FirebaseFirestoreException.Code.FAILED_PRECONDITION) {
+                android.util.Log.w("JSRev", "reviews index missing, falling back to an unordered read: "
+                        + e.getMessage());
+                ListenerRegistration old = revWatchers.remove(tripId);
+                if (old != null) old.remove();
+                listenTripReviews(tripId, false);
+                return;
+            }
+            if (e != null) { reviewsFailed = true; changed(); error(e); return; }
+            if (s == null) return;
+            reviewsFailed = false;
+            counted(s);
+            reviews.removeIf(r -> tripId.equals(r.tripId));
+            for (DocumentSnapshot d : s.getDocuments()) {
+                try {
+                    Store.Review r = Store.Review.from(new JSONObject(d.getData()));
+                    r.id = d.getId();
+                    reviews.add(r);
+                } catch (Exception one) {
+                    android.util.Log.e("JSRev", "review " + d.getId() + " could not be read: " + one, one);
+                }
+            }
+            changed();
+        }));
+    }
+    void stopTripReviews(){ for (ListenerRegistration l : revWatchers.values()) l.remove(); revWatchers.clear(); }
+
+    /**
+     * The signed-in user's own reviews, read once: the booking list asks "did I review this trip"
+     * for every booking, and that answer must not cost the whole collection.
+     */
+    private void loadMyReviews(){
+        final String uid = writeUid();
+        if (uid.isEmpty()) return;
+        db.collection("reviews").whereEqualTo("uid", uid).limit(50).get()
+          .addOnSuccessListener(qs -> {
+              if (qs == null) return;
+              counted(qs);
+              for (DocumentSnapshot d : qs.getDocuments()) {
+                  try {
+                      Store.Review r = Store.Review.from(new JSONObject(d.getData()));
+                      r.id = d.getId();
+                      reviews.removeIf(x -> x.id != null && x.id.equals(r.id));
+                      reviews.add(r);
+                  } catch (Exception one) {
+                      android.util.Log.e("JSRev", "own review " + d.getId() + " unreadable: " + one, one);
+                  }
+              }
+              changed();
+          }).addOnFailureListener(e -> android.util.Log.e("JSRev", "own reviews failed: " + e));
+    }
 
     /** Departures this trip offers, each with its own seats. Falls back to the rule while the
      *  departure documents are still loading, so a card is never blank. */
@@ -1598,7 +1803,17 @@ final class CloudStore {
         r.id = (bookingId == null || bookingId.isEmpty()) ? db.collection("reviews").document().getId() : bookingId;
         r.bookingId = (bookingId == null || bookingId.isEmpty()) ? "" : bookingId;
         r.tripId=tripId;r.uid=writeUid();r.name=me.name;r.rating=rating;r.comment=text;r.ts=System.currentTimeMillis();r.photos.addAll(photos);
-        db.collection("reviews").document(r.id).set(map(r.j())).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        db.collection("reviews").document(r.id).set(map(r.j()))
+            .addOnSuccessListener(v -> {
+                // The tourist sees their own review the moment it lands, without waiting for a
+                // listener that no longer exists.
+                reviews.removeIf(x -> x.id != null && x.id.equals(r.id));
+                reviews.add(r);
+                refreshRating(tripId);
+                changed();
+                done.ok(null);
+            })
+            .addOnFailureListener(done::fail);
     }
     /**
      * A tourist may change the words and the stars for seven days after the first write. ts is the
@@ -1612,7 +1827,16 @@ final class CloudStore {
         w.put("comment", text == null ? "" : (text.length() > 1000 ? text.substring(0, 1000) : text));
         w.put("editedAt", System.currentTimeMillis());
         db.collection("reviews").document(bookingId).set(w, SetOptions.merge())
-                .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+                .addOnSuccessListener(x->{
+                    for (Store.Review r : reviews) if (r.id != null && r.id.equals(bookingId)) {
+                        r.rating = Math.max(1, Math.min(5, rating));
+                        r.comment = text == null ? "" : text;
+                        r.editedAt = System.currentTimeMillis();
+                        refreshRating(r.tripId);
+                    }
+                    changed();
+                    done.ok(null);
+                }).addOnFailureListener(done::fail);
     }
 
     void addReview(String tripId,int rating,String text,List<String> photos,Done<Void> done){

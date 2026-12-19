@@ -15,7 +15,7 @@ public class Strings {
         P("notif_devices_of", "of", "из", "di", "من");
         P("notif_devices_this", "including this one", "включая это", "incluso questo", "منهم هذا الجهاز");
         P("notif_device_remove", "Remove", "Удалить", "Rimuovi", "إزالة");
-        P("notif_devices_full", "That is the limit: remove a device before a new one can receive notifications", "Это предел: удалите устройство, чтобы новое получало уведомления", "È il limite: rimuovi un dispositivo prima che un altro riceva notifiche", "وصلت للحد · امسح جهاز عشان جهاز جديد يستقبل إشعارات");
+        P("notif_devices_full", "At the limit: the oldest device is removed when a new one signs in", "Предел: старое устройство удаляется, когда входит новое", "Al limite: il dispositivo piu vecchio viene rimosso quando ne entra uno nuovo", "وصلت للحد · أقدم جهاز بيتشال لما جهاز جديد يدخل");
         P("notif_digest_t", "Several updates", "\u041d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439", "Diversi aggiornamenti", "\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0645\u062a\u0639\u062f\u062f\u0629");
         P("notif_bcast_t", "Message from Joe Sharm", "\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u043e\u0442 Joe Sharm", "Messaggio da Joe Sharm", "\u0631\u0633\u0627\u0644\u0629 \u0645\u0646 \u062c\u0648 \u0634\u0627\u0631\u0645");
         P("notif_refund_t", "Refund needed", "\u041d\u0443\u0436\u0435\u043d \u0432\u043e\u0437\u0432\u0440\u0430\u0442", "Rimborso necessario", "\u0645\u0637\u0644\u0648\u0628 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
@@ -593,6 +593,8 @@ public class Strings {
         P("price_gt50", "Over 50 EUR", "Больше 50 EUR", "Oltre 50 EUR", "أكتر من ٥٠ يورو");
         P("rev_newest", "Newest", "Сначала новые", "Piu recenti", "الأحدث");
         P("rev_top", "Highest rated", "Сначала высокие", "Piu votate", "الأعلى تقييمًا");
+        P("all_reviews_word", "See all reviews", "Все отзывы", "Tutte le recensioni", "شوف كل التقييمات");
+        P("rev_low", "Lowest rated", "Сначала низкие", "Meno votate", "الأقل تقييمًا");
         P("directions", "Directions", "Маршрут", "Indicazioni", "الاتجاهات على الخريطة");
         P("add_calendar", "Add to calendar", "В календарь", "Aggiungi al calendario", "أضف للتقويم");
         P("no_maps", "No maps app on this phone", "Нет приложения карт", "Nessuna app di mappe", "مفيش تطبيق خرائط على الموبايل");

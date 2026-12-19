@@ -400,8 +400,9 @@ abstract class TouristScreens extends AuthScreens {
             public void ok(java.util.List<java.util.Map<String,Object>> devs) {
                 list.removeAllViews();
                 int n = devs.size();
-                list.addView(tv(n + " " + T("notif_devices_of") + " 10", 12, MUTED, false), lp(4));
-                if (n >= 10) list.addView(tv(T("notif_devices_full"), 12, RED, true), lp(6));
+                int cap = store.cloud.adminDeviceCap();
+                list.addView(tv(n + " " + T("notif_devices_of") + " " + cap, 12, MUTED, false), lp(4));
+                if (n >= cap) list.addView(tv(T("notif_devices_full"), 12, 0xFF4A5560, true), lp(6));
                 // This phone first, then the most recently used: the oldest row is the one the desk
                 // is looking for, and it belongs at the bottom.
                 java.util.Collections.sort(devs, new java.util.Comparator<java.util.Map<String,Object>>() {

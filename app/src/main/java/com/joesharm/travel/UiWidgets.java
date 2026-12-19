@@ -665,10 +665,10 @@ abstract class UiWidgets extends UiBase {
             if (k.cancelled()) { cancelled++; continue; }
             if (k.usedAt > 0) boarded++;
         }
-        List<Store.Review> rv = store.reviewsAll();
-        int rsum = 0;
-        for (Store.Review r : rv) rsum += Math.max(1, Math.min(5, r.rating));
-        double avg = rv.isEmpty() ? 0 : rsum / (double) rv.size();
+        // The average of every review, asked as one aggregate instead of summing the collection.
+        store.ensureGlobalRating();
+        double avg = store.globalRating();
+        int reviewsSeen = store.globalCount();
         LinearLayout c = (LinearLayout) card(16);
         c.addView(tv(T("stat_title"), 15, INK, true));
         LinearLayout g = new LinearLayout(this);

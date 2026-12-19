@@ -57,8 +57,15 @@ final class TrialStore {
         for(Store.Trip t:cloud.trips())out.addAll(cloud.reviews(t.id,true));
         return out;
     }
-    double avgRating(String id){return cloud==null?local.avgRating(id):cloud.average(id);}
-    int reviewCount(String id){return reviews(id,false).size();}
+    double avgRating(String id){return cloud==null?local.avgRating(id):cloud.ratingAvg(id);}
+    int reviewCount(String id){return cloud==null?reviews(id,false).size():cloud.ratingCount(id);}
+    // The admin card wants the average of every review: one aggregate, no documents.
+    double globalRating(){return cloud==null?local.avgRating(""):cloud.globalRating();}
+    int globalCount(){return cloud==null?0:cloud.globalCount();}
+    void ensureGlobalRating(){if(cloud!=null)cloud.ensureGlobalRating();}
+    void watchTripReviews(String id){if(cloud!=null)cloud.watchTripReviews(id);}
+    void loadReviewsPage(String id, boolean top, com.google.firebase.firestore.DocumentSnapshot after, CloudStore.Done<CloudStore.RevPage> d){
+        if(cloud!=null)cloud.loadReviewsPage(id, top, after, d);}
     boolean isEmpty(){return trips().isEmpty();}
     Store.User register(String n,String e,String p){if(local==null)throw new IllegalStateException("Use async registration");return local.register(n,e,p);}
     Store.User login(String e,String p){if(local==null)throw new IllegalStateException("Use async sign in");return local.login(e,p);}

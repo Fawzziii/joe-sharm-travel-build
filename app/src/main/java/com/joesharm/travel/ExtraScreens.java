@@ -1071,8 +1071,141 @@ abstract class ExtraScreens extends TouristScreens {
     }
 
 
+    // ---- every review of one trip: twenty at a time, newest or best first ----
+    String allRevTripId = "";
+    final java.util.List<Store.Review> allRevRows = new java.util.ArrayList<>();
+    com.google.firebase.firestore.DocumentSnapshot allRevLast;
+    boolean allRevTop = false, allRevHasMore = true, allRevBusy = false, allRevFailed = false;
+    String allRevLoadedFor = "";
+
+    void openAllReviews(String tripId) {
+        allRevTripId = tripId == null ? "" : tripId;
+        allRevRows.clear(); allRevLast = null;
+        allRevTop = false; allRevHasMore = true; allRevBusy = false; allRevFailed = false;
+        allRevLoadedFor = "";
+        screen = "allrev";
+        render();
+    }
+
+    private void reloadAllReviews() {
+        allRevRows.clear(); allRevLast = null;
+        allRevHasMore = true; allRevFailed = false; allRevLoadedFor = "";
+        render();
+    }
+
+    private void loadAllReviews() {
+        if (allRevBusy || !allRevHasMore || allRevTripId.isEmpty()) return;
+        allRevBusy = true;
+        allRevLoadedFor = allRevTripId + (allRevTop ? "|top" : "|new");
+        final String want = allRevLoadedFor;
+        store.loadReviewsPage(allRevTripId, allRevTop, allRevLast, new CloudStore.Done<CloudStore.RevPage>() {
+            public void ok(CloudStore.RevPage page) {
+                allRevBusy = false;
+                if (!want.equals(allRevLoadedFor)) return;   // the sort changed while this was in flight
+                allRevRows.addAll(page.rows);
+                allRevLast = page.last;
+                allRevHasMore = page.hasMore;
+                render();
+            }
+            public void fail(Exception e) {
+                allRevBusy = false;
+                allRevFailed = true;
+                render();
+            }
+        });
+    }
+
+    void allReviewsScreen(LinearLayout b) {
+        final Store.Trip t = store.trip(allRevTripId);
+        if (t == null) {
+            b.addView(emptyState(R.drawable.ic_star, T("no_reviews"), "", null, null), lp(6));
+            return;
+        }
+        b.addView(tv(t.title(li), 16, NAVY, true), lp(10));
+        double avg = store.avgRating(t.id);
+        if (avg > 0) b.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f  \u00b7  %d",
+                avg, store.reviewCount(t.id)), 14, GOLDTX, true), lp(8));
+
+        // Two chips, the same shape as the notification filters: 32dp, radius 16, the chosen one navy.
+        LinearLayout srt = new LinearLayout(this);
+        final TextView cNew = chip(T("rev_newest"), allRevTop ? 0xFFEFE8D8 : NAVY, allRevTop ? 0xFF4A5560 : 0xFFFFFFFF, 12);
+        final TextView cLow = chip(T("rev_low"), allRevTop ? NAVY : 0xFFEFE8D8, allRevTop ? 0xFFFFFFFF : 0xFF4A5560, 12);
+        cNew.setMinHeight(dp(32));
+        cLow.setMinHeight(dp(32));
+        cNew.setGravity(android.view.Gravity.CENTER);
+        cLow.setGravity(android.view.Gravity.CENTER);
+        cNew.setTypeface(cNew.getTypeface(), android.graphics.Typeface.BOLD);
+        cLow.setTypeface(cLow.getTypeface(), android.graphics.Typeface.BOLD);
+        cNew.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { if (allRevTop) { allRevTop = false; reloadAllReviews(); } }
+        });
+        cLow.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { if (!allRevTop) { allRevTop = true; reloadAllReviews(); } }
+        });
+        LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, -2, 1);
+        LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, -2, 1);
+        l2.leftMargin = dp(6);
+        srt.addView(cNew, l1);
+        srt.addView(cLow, l2);
+        b.addView(srt, lp(10));
+
+        if (allRevFailed) {
+            b.addView(tv(T("load_failed"), 14, NAVY, true), lp(4));
+            b.addView(tv(T("load_failed_sub"), 13, MUTED, false), lp(2));
+            Button again = btn(T("retry"), CORAL);
+            again.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { allRevFailed = false; allRevLoadedFor = ""; render(); }
+            });
+            b.addView(again, lp(10));
+            return;
+        }
+        if (allRevRows.isEmpty()) {
+            b.addView(tv(L4("Loading reviews...", "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430 \u043e\u0442\u0437\u044b\u0432\u043e\u0432...", "Caricamento recensioni...", "\u0628\u0646\u062d\u0645\u0651\u0644 \u0627\u0644\u062a\u0642\u064a\u064a\u0645\u0627\u062a..."),
+                    13, MUTED, false), lp(6));
+        }
+        for (final Store.Review r : allRevRows) b.addView(reviewCard(r), lp(6));
+        if (!allRevRows.isEmpty() && allRevHasMore) {
+            Button more = btn(L4("Show more reviews", "\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0435\u0449\u0451", "Mostra altre", "\u0634\u0648\u0641 \u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0623\u0643\u062a\u0631"), NAVY);
+            more.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { loadAllReviews(); }
+            });
+            b.addView(more, lp(10));
+        }
+        // The first page is asked for once the screen exists, not on every redraw.
+        if (!allRevBusy && !allRevFailed && allRevLoadedFor.isEmpty()) loadAllReviews();
+    }
+
+    /** One review as a card, shared by the trip page and the all-reviews screen. */
+    View reviewCard(final Store.Review r) {
+        LinearLayout c = (LinearLayout) card(12);
+        c.addView(tv(r.name + "  " + stars(r.rating) + (r.hidden ? "  [" + T("hidden_tag") + "]" : ""),
+                13, INK, true));
+        if (r.ts > 0) c.addView(tv(Dates.ts(r.ts, LN[li]), 12, MUTED, false), lp(2));
+        if (r.editedAt > 0) c.addView(tv(T("edited_tag"), 11, MUTED, false), lp(2));
+        if (!r.comment.isEmpty()) c.addView(tv(r.comment, 13, INK, false), lp(4));
+        if (!r.photos.isEmpty()) {
+            LinearLayout ph = new LinearLayout(this);
+            for (String p : r.photos) {
+                ImageView iv = new ImageView(this);
+                try {
+                    byte[] raw = android.util.Base64.decode(p.startsWith("b64:") ? p.substring(4) : p, android.util.Base64.DEFAULT);
+                    iv.setImageBitmap(BitmapFactory.decodeByteArray(raw, 0, raw.length));
+                } catch (Exception e) { android.util.Log.w("JSPhoto", "photo thumbnail could not be decoded", e); }
+                iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(dp(80), dp(80));
+                pp.rightMargin = dp(6);
+                ph.addView(iv, pp);
+            }
+            c.addView(ph, lp(4));
+        }
+        return c;
+    }
+
     void reviewsBlock(LinearLayout b, final Store.Trip t, Store.User u) {
         boolean admin = adminUi();
+        // Ten reviews of this trip, read while the page is open. The list is no longer downloaded
+        // for the whole app, so this is the only place that reads review documents.
+        store.watchTripReviews(t.id);
         b.addView(tv(T("reviews"), 15, NAVY, true), lp(22));
         double avg = store.avgRating(t.id);
         if (avg > 0) {
@@ -1113,6 +1246,27 @@ abstract class ExtraScreens extends TouristScreens {
         });
         if (rs.isEmpty()) b.addView(emptyState(R.drawable.ic_star, T("no_reviews"),
                 L4("Reviews will appear here once tourists write them.", "\u041e\u0442\u0437\u044b\u0432\u044b \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0437\u0434\u0435\u0441\u044c, \u043a\u043e\u0433\u0434\u0430 \u0442\u0443\u0440\u0438\u0441\u0442\u044b \u0438\u0445 \u043d\u0430\u043f\u0438\u0448\u0443\u0442.", "Le recensioni appariranno qui quando i turisti le scrivono.", "\u0627\u0644\u062a\u0642\u064a\u064a\u0645\u0627\u062a \u0647\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0644\u0645\u0627 \u0627\u0644\u0632\u0648\u0627\u0631 \u064a\u0643\u062a\u0628\u0648\u0647\u0627."), null, null), lp(6));
+        if (store.reviewCount(t.id) > rs.size()) {
+            // Ten fit on the page; the rest live on their own screen, ten at a time.
+            LinearLayout all = new LinearLayout(this);
+            all.setOrientation(LinearLayout.HORIZONTAL);
+            all.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            all.setMinimumHeight(dp(44));
+            all.setClickable(true);
+            all.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { openAllReviews(t.id); }
+            });
+            TextView label = tv(T("all_reviews_word"), 13, 0xFF8A6A1F, true);
+            label.setTypeface(label.getTypeface(), android.graphics.Typeface.BOLD);
+            all.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView num = tv("(" + store.reviewCount(t.id) + ")", 13, 0xFF8A6A1F, true);
+            num.setTypeface(num.getTypeface(), android.graphics.Typeface.BOLD);
+            num.setPadding(0, 0, dp(8), 0);
+            all.addView(num);
+            TextView arrow = tv(rtl() ? "‹" : "›", 16, 0xFF8A6A1F, true);
+            all.addView(arrow);
+            b.addView(all, lp(8));
+        }
         for (final Store.Review r : rs) {
             LinearLayout c = (LinearLayout) card(12);
             c.addView(tv(r.name + "  " + stars(r.rating) + (r.hidden ? "  [" + T("hidden_tag") + "]" : ""),

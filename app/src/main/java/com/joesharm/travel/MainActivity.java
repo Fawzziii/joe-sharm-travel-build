@@ -285,6 +285,7 @@ public class MainActivity extends BookingScreens {
         else if ("privacy".equals(screen)) Info.screen(this, body, 1);
         else if ("terms".equals(screen)) Info.screen(this, body, 2);
         else if ("compare".equals(screen)) compareScreen(body);
+        else if ("allrev".equals(screen)) allReviewsScreen(body);
         else if ("support".equals(screen)) supportScreen(body);
         else if ("manifest".equals(screen)) AdminExtra.manifestScreen(this, body);
         else if ("scanlog".equals(screen)) AdminExtra.scanLogScreen(this, body);
