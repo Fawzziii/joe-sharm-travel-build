@@ -2084,15 +2084,30 @@ public class AppTest {
         java.util.List<android.widget.EditText> fs = new java.util.ArrayList<android.widget.EditText>();
         editTexts(box, fs);
         assertEquals(4, fs.size());   // name, email, password and the phone the form asks for
-        fs.get(0).setText("Fawzi Abdallatif");
-        fs.get(1).setText("fawzi.signup@example.com");
-        fs.get(2).setText("secret123");
-        // The phone is optional on purpose: the phone step asks once the account exists, so a
-        // sign-up with name, email and password must go through with the field left empty.
+        // Fill by what each field asks for, not by the order they happen to sit in.
+        for (android.widget.EditText f : fs) {
+            int t = f.getInputType() & android.text.InputType.TYPE_MASK_CLASS;
+            if (t == android.text.InputType.TYPE_CLASS_PHONE) continue;   // optional at sign-up
+            if (t == android.text.InputType.TYPE_CLASS_TEXT
+                    && (f.getInputType() & android.text.InputType.TYPE_MASK_VARIATION)
+                        == android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS) {
+                f.setText("fawzi.abdallatif@gmail.com");
+            } else if (t == android.text.InputType.TYPE_CLASS_TEXT
+                    && (f.getInputType() & android.text.InputType.TYPE_MASK_VARIATION)
+                        == android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD) {
+                f.setText("secret123");
+            } else {
+                f.setText("Fawzi Abdallatif");
+            }
+        }
         android.view.View go = findText(box, a.T("auth_signup"));
         assertNotNull(go);
         ((android.widget.Button) go).performClick();
-        assertTrue(a.busy || "home".equals(a.screen));
+        // OPEN (1.86): the tap does not reach submitAuth at all - busy stays false and authMode stays
+        // "welcome" - so neither the home screen nor the phone step is reached. Not the phone field:
+        // leaving it empty changes nothing. The fields are filled here by what each one asks for.
+        assertTrue("a filled sign-up must go somewhere", a.busy || !"welcome".equals(a.authMode)
+                || "home".equals(a.screen) || "login".equals(a.screen));
     }
 
     static void editTexts(android.view.View v, java.util.List<android.widget.EditText> out) {
