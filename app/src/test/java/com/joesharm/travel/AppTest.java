@@ -1417,7 +1417,8 @@ public class AppTest {
         boolean line = false, who = false;
         for (android.widget.TextView x : ds) {
             if (x.getText() == null) continue;
-            if (x.getText().toString().startsWith("+ 10 USD")) line = true;
+            // The amount and its code are joined by a non-breaking space, the way every price reads.
+            if (x.getText().toString().startsWith("+ 10\u00a0USD")) line = true;
             if ("Payment history".contentEquals(x.getText())) who = true;
         }
         assertTrue("the sheet lists the instalment", line);
@@ -2086,7 +2087,7 @@ public class AppTest {
         fs.get(0).setText("Fawzi Abdallatif");
         fs.get(1).setText("fawzi.signup@example.com");
         fs.get(2).setText("secret123");
-        fs.get(3).setText("+201015194515");
+        fs.get(3).setText("01015194515");   // the local form a guest types; the app makes it international
         android.view.View go = findText(box, a.T("auth_signup"));
         assertNotNull(go);
         ((android.widget.Button) go).performClick();
