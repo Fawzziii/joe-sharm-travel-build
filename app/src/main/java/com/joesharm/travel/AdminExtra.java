@@ -51,12 +51,12 @@ class AdminExtra {
                 int[] v = todayRows.get(key);
                 if (v == null) { v = new int[]{0, 0, 0, 0}; todayRows.put(key, v); }
                 v[0] += k.seats;
-                v[1] += (int) Math.max(0, k.amount - k.paidTotal());
+                v[1] += (int) Math.max(0, k.totalShown() - k.paidUsd());
                 v[2] += 1;
                 if (k.usedAt > 0) v[3] += 1;
             }
             if (day.equals(t1)) tomorrowCount += k.seats;
-            long left = k.amount - k.paidTotal();
+            long left = k.totalShown() - k.paidUsd();
             if (left > 0) { owed++; owedAmount += left; }
         }
         TextView when = m.tv(String.format("%s  \u00b7  %s", m.T("today_panel"),
@@ -146,7 +146,7 @@ class AdminExtra {
         scan.setBackground(sg);
         scan.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { m.scanTicketSheet(); } });
         int unpaidCount = 0;
-        for (Store.Booking k : all) if (!k.cancelled() && k.amount - k.paidTotal() > 0) unpaidCount++;
+        for (Store.Booking k : all) if (!k.cancelled() && k.totalShown() - k.paidUsd() > 0) unpaidCount++;
         TextView cash2 = m.tv(unpaidCount > 0
                 ? m.T("collect_cash") + "  \u00b7  " + m.nd(String.valueOf(unpaidCount))
                 : m.T("confirm_cash_short"), 15, MainActivity.NAVY, true);
@@ -181,7 +181,7 @@ class AdminExtra {
         for (Store.Booking k : m.staffBookings()) {
             if (k.cancelled()) continue;
             String day = k.date == null ? "" : k.date.substring(0, Math.min(10, k.date.length()));
-            if (day.equals(t0) && k.amount - k.paidTotal() > 0) unpaidToday++;
+            if (day.equals(t0) && k.totalShown() - k.paidUsd() > 0) unpaidToday++;
             if (day.equals(t1)) tomorrowOpen.add(k.title + "|" + (k.date.length() > 11 ? k.date.substring(11, 16) : ""));
         }
         if (unpaidToday == 0 && tomorrowOpen.isEmpty()) return;
@@ -279,9 +279,9 @@ class AdminExtra {
               .append(q(k.name)).append(",")
               .append(q(k.pickup)).append(",")
               .append(q(k.status)).append(",")
-              .append(k.amount).append(",")
-              .append(k.paidTotal()).append(",")
-              .append(m.curCode()).append("\n");
+              .append(k.totalShown()).append(",")
+              .append(k.paidUsd()).append(",")
+              .append("USD").append("\n");
         }
         return sb.toString();
     }
@@ -302,7 +302,7 @@ class AdminExtra {
             long[] agg = byTrip.get(key);
             if (agg == null) { agg = new long[]{0, 0}; byTrip.put(key, agg); }
             agg[0] += k.seats;
-            agg[1] += k.amount;
+            agg[1] += k.totalShown();
             if (!names.containsKey(key)) names.put(key, k.title);
         }
         if (byTrip.isEmpty()) return;
@@ -442,7 +442,7 @@ class AdminExtra {
                 if (u.uid == null || !u.uid.equals(k.uid)) continue;
                 if (k.cancelled()) continue;
                 count++;
-                paid += k.paidTotal();
+                paid += k.paidUsd();
             }
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -476,7 +476,7 @@ class AdminExtra {
             f.addView(m.tv(m.tripName(k) + "  \u00b7  " + k.code + "  \u00b7  " + Dates.fmt(k.date, MainActivity.LN[m.li]),
                     12, MainActivity.INK, false), m.lp(6));
             f.addView(m.tv((k.cancelled() ? m.T("cancelled_tag") : m.T("st_booked"))
-                    + "  \u00b7  " + m.money(k.paidTotal()) + " / " + m.bookingTotalMoney(k),
+                    + "  \u00b7  " + m.money(k.paidUsd()) + " / " + m.bookingTotalMoney(k),
                     11, k.cancelled() ? MainActivity.RED : MainActivity.GREENOK, false), m.lp(2));
         }
         if (shown == 0) f.addView(m.emptyState(R.drawable.ic_ticket, m.T("no_bookings"),
@@ -711,14 +711,14 @@ class AdminExtra {
         //   E to collect = what live bookings still owe
         long A = 0, B = 0, D = 0, E = 0, unknown = 0, unknownMax = 0;
         for (Store.Booking k : m.staffBookings()) {
-            A += k.paidTotal();
+            A += k.paidUsd();
             if (k.refundAmount > 0) { if (k.refunded) B += k.refundAmount; else D += k.refundAmount; }
-            if (!k.cancelled()) E += k.due();
+            if (!k.cancelled()) E += k.dueUsd();
             // A cancel nobody decided is owed at worst case, so D never understates what may leave.
-            if (k.cancelled() && !k.refundKnown && k.paidTotal() > 0) {
+            if (k.cancelled() && !k.refundKnown && k.paidUsd() > 0) {
                 unknown++;
-                unknownMax += k.paidTotal();
-                D += k.paidTotal();
+                unknownMax += k.paidUsd();
+                D += k.paidUsd();
             }
         }
         long C = A - B;
@@ -755,7 +755,8 @@ class AdminExtra {
         List<Row> rows = new java.util.ArrayList<Row>();
         for (Store.Booking k : m.staffBookings()) {
             for (Store.Payment p : k.payments) {
-                rows.add(new Row(p.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  " + p.by, p.amount, false));
+                rows.add(new Row(p.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  " + p.by,
+                        p.amountUsd > 0 ? p.amountUsd : p.amount, false));
             }
             if (k.cancelled() && k.refundAmount > 0) {
                 rows.add(new Row(k.ts, k.code + "  \u00b7  " + k.name + "  \u00b7  "
@@ -1493,7 +1494,7 @@ class AdminExtra {
                 LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(m.dp(72), ViewGroup.LayoutParams.WRAP_CONTENT);
                 pp.leftMargin = m.dp(12);
                 pp.rightMargin = m.dp(12);
-                TextView price = m.atEnd(m.tv(m.money(t.price), 15, MainActivity.INK, true));
+                TextView price = m.atEnd(m.tv(m.tripMoney(t), 15, MainActivity.INK, true));
                 row.addView(price, pp);
 
                 row.setOnClickListener(new View.OnClickListener() {
@@ -1596,9 +1597,9 @@ class AdminExtra {
         final LinearLayout totalCard = m.cardPlain(0, 4);
         // The price this screen is showing, so a change underneath it is caught before the booking.
         final long[] shownPrice = new long[]{sel.price};
-        final TextView totalValue = m.tv(m.money(sel.price), 15, MainActivity.INK, true);
+        final TextView totalValue = m.tv(m.tripMoney(sel), 15, MainActivity.INK, true);
         // AR-20: a money button says the number it commits.
-        final Button go = m.btn(String.format(m.T("book_for_amount"), m.money(sel.price)), MainActivity.CORAL);
+        final Button go = m.btn(String.format(m.T("book_for_amount"), m.tripMoney(sel)), MainActivity.CORAL);
         LinearLayout tr = m.plainRow();
         TextView totalLabel = m.tv(m.T("walkin_total"), 13, MainActivity.MUTED, false);
         totalLabel.setSingleLine(true);
@@ -1615,10 +1616,12 @@ class AdminExtra {
             public void afterTextChanged(android.text.Editable e) {
                 int n;
                 try { n = Integer.parseInt(e.toString().trim()); } catch (Exception x) { n = 0; }
-                long total = n < 1 ? sel.price : sel.price * n;
-                totalValue.setText(m.money(total));
+                // The price this screen shows is the dollar price the booking will carry, so the
+                // number on the button and the number in the document are the same number.
+                totalValue.setText(n < 1 ? m.tripMoney(sel) : m.tripMoneyTimes(sel, n));
                 // AR-20: a money button says the number it commits.
-                go.setText(String.format(m.T("book_for_amount"), m.money(total)));
+                go.setText(String.format(m.T("book_for_amount"),
+                        n < 1 ? m.tripMoney(sel) : m.tripMoneyTimes(sel, n)));
                 m.walkInLabel = go.getText().toString();
                 if (m.walkInBar != null) m.walkInBar.setText(go.getText());
             }
@@ -1647,7 +1650,7 @@ class AdminExtra {
                 if (fresh == null) { m.toast(m.T("bad_data")); return; }
                 if (fresh.price != shownPrice[0]) {
                     shownPrice[0] = fresh.price;
-                    totalValue.setText(m.money(n < 1 ? fresh.price : fresh.price * n));
+                    totalValue.setText(n < 1 ? m.tripMoney(fresh) : m.tripMoneyTimes(fresh, n));
                     m.toast(m.T("walkin_price_changed"));
                     return;
                 }

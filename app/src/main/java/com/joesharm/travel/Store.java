@@ -88,7 +88,7 @@ public class Store {
         public long childUsd = 0;
 
         /** The adult price in the one currency the app shows: the data's own USD price, else the fixed rate. */
-        public long usdPrice() { return priceUsd > 0 ? priceUsd : Math.round(price * 1.10); }
+        public long usdPrice() { return priceUsd > 0 ? priceUsd : Math.round(price * EUR_TO_USD); }
         /** What a child seat costs. 0 means children pay the adult price. */
         public long childPrice = 0;
         /** Seasonal cut on the adult price, in percent, between seasonFrom and seasonTo. */
@@ -313,18 +313,24 @@ public class Store {
          */
         public long paidUsd() {
             long sum = 0;
-            for (Payment p : payments) sum += p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10);
+            for (Payment p : payments) sum += p.amountUsd > 0 ? p.amountUsd : p.amount;
             return sum;
         }
-        public long dueUsd() { return Math.max(0, amountUsd - paidUsd()); }
+        /**
+         * The total in the one unit the app shows and the desk collects: the USD the guest was
+         * quoted, or - on a booking made before the app stored it - the amount exactly as written.
+         */
+        public long totalShown() { return amountUsd > 0 ? amountUsd : amount; }
+        public long dueUsd() { return Math.max(0, totalShown() - paidUsd()); }
         /**
          * True when the whole booking reads in the USD the guest paid: it was made after 1.44, so it
          * carries the USD total. Older bookings stay entirely in euro and a row never mixes units.
          */
         public boolean usdLedger() { return amountUsd > 0; }
         public long due() { return Math.max(0, amount - paidTotal()); }
-        public boolean fullyPaid() { return amount > 0 && paidTotal() >= amount; }
-        public boolean depositOnly() { return paidTotal() > 0 && !fullyPaid(); }
+        // Paid and total are read in the same unit, so a badge and the money block cannot disagree.
+        public boolean fullyPaid() { return totalShown() > 0 && paidUsd() >= totalShown(); }
+        public boolean depositOnly() { return paidUsd() > 0 && !fullyPaid(); }
         /** True when this exact operation already landed, so a retry must not add it again. */
         /** One answer to "is this cancelled", so no screen can disagree with another. */
         public boolean cancelled() {
@@ -887,6 +893,13 @@ public class Store {
     public static final String TRIP_ZONE = "Africa/Cairo";
 
     /**
+     * The fixed rate a trip price falls back to when the trip carries no dollar price of its own.
+     * It is never applied to money that was already recorded: a booking keeps the number it was
+     * given, and no screen multiplies a stored amount on its way to the desk.
+     */
+    public static final double EUR_TO_USD = 1.10;
+
+    /**
      * Cancelling closes CANCEL_WINDOW_HOURS before departure. A departure whose time cannot be read
      * is not a licence to cancel: without a real deadline there is no way to say a refund is due.
      */
@@ -941,7 +954,7 @@ public class Store {
         if (b == null || b.cancelled() || !tripKnown) return 0;
         if (amenities == null || !("," + amenities + ",").contains(",cancel,")) return 0;
         if (!cancelAllowed(b)) return 0;
-        return b.paidTotal();
+        return b.paidUsd();
     }
 
     /** True when this trip promises the money back. The admin ticks the "cancel" amenity on the trip. */

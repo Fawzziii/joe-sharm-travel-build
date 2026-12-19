@@ -73,7 +73,7 @@ final class NotifLog {
         } else if (ev.kind == BookingEvents.PAYMENT && b.uid != null && b.uid.equals(me.uid)) {
             // The same line the closed-app push builds: code, who paid, the instalment, the trip.
             Store.Payment lp = b.payments.isEmpty() ? null : b.payments.get(b.payments.size() - 1);
-            long usd = lp == null ? 0 : (lp.amountUsd > 0 ? lp.amountUsd : Math.round(lp.amount * 1.10));
+            long usd = lp == null ? 0 : (lp.amountUsd > 0 ? lp.amountUsd : lp.amount);
             Map<String,Object> args = new HashMap<String,Object>();
             args.put("code", b.code == null ? "" : b.code);
             args.put("name", b.name);

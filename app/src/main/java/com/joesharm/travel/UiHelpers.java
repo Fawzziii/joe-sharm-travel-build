@@ -1594,7 +1594,16 @@ abstract class UiHelpers extends UiWidgets {
         m.setPadding(dp(16), dp(14), dp(16), dp(14));
         m.addView(moneyRow(T("total_lbl"), bookingTotalMoney(k), NAVY));
         m.addView(moneyRow(T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()), TEAL), lp(6));
-        m.addView(moneyRow(T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.due() > 0 ? GOLDTX : GREENOK), lp(6));
+        // The third line always answers with a number: what is left, or - on a cancelled booking -
+        // what goes back. Zero is a value; a blank line would read as "nobody knows".
+        if (k.cancelled()) {
+            if (!k.refundKnown) m.addView(moneyRow(T("refund_lbl"), T("refund_unknown"), GOLDTX), lp(6));
+            else if (k.refundAmount > 0) m.addView(moneyRow(k.refunded ? T("refund_back_lbl") : T("refund_owed"),
+                    bookingPayMoney(k, k.refundAmount, k.refundAmount), k.refunded ? GREENOK : RED), lp(6));
+            else m.addView(moneyRow(T("no_refund_lbl"), amountWithCode(0, "USD"), MUTED), lp(6));
+        } else {
+            m.addView(moneyRow(T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.dueUsd() > 0 ? GOLDTX : GREENOK), lp(6));
+        }
         return m;
     }
 

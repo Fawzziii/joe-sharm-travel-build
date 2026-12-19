@@ -93,11 +93,12 @@ final class TrialStore {
         for(Store.Booking x:local.bookings())if(x.id.equals(id))b=x;
         if(b==null){d.fail(new IllegalStateException("Booking not found."));return;}
         if(b.hasOp(opId)){d.ok(null);return;}
-        long due=b.due();
+        long due=b.usdLedger()?b.dueUsd():b.due();
+        long wantUsd=amountUsd>0?amountUsd:amount;
         if(due<=0){d.fail(new IllegalStateException("This booking is already paid in full."));return;}
-        if(amount<=0){d.fail(new IllegalStateException("Enter the amount you received."));return;}
-        if(amount>due){d.fail(new IllegalStateException("That is more than the remaining amount."));return;}
-        Store.Payment p=new Store.Payment();p.amount=amount;p.ts=System.currentTimeMillis();p.by=by;p.opId=opId==null?"":opId;
+        if(wantUsd<=0){d.fail(new IllegalStateException("Enter the amount you received."));return;}
+        if(wantUsd>due){d.fail(new IllegalStateException("That is more than the remaining amount."));return;}
+        Store.Payment p=new Store.Payment();p.amount=amount;p.amountUsd=amountUsd>0?amountUsd:amount;p.ts=System.currentTimeMillis();p.by=by;p.opId=opId==null?"":opId;
         b.payments.add(p);local.saveBooking(b);d.ok(null);
     }
     com.google.firebase.firestore.ListenerRegistration watchAdmins(CloudStore.Done<java.util.Set<String>>d){

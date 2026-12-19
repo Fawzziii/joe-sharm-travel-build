@@ -48,7 +48,7 @@ final class BookingEvents {
             }
             if (!"cancelled".equals(old.status) && "cancelled".equals(b.status))
                 out.add(new Ev(CANCELLED, b));
-            if (b.paidTotal() > old.paidTotal())
+            if (b.paidUsd() > old.paidUsd())
                 out.add(new Ev(PAYMENT, b));
             if ("confirmed".equals(old.status) && "confirmed".equals(b.status)
                     && old.date != null && !old.date.equals(b.date))

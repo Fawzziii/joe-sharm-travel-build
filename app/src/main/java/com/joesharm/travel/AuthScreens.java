@@ -1026,7 +1026,7 @@ abstract class AuthScreens extends UiHelpers {
 
     /** Three choices, each with its amount on it, and the amount can never exceed what was paid. */
     void refundDecisionSheet(final Store.Booking k, final String reason, final CloudStore.Done<Void> after) {
-        final long paid = k.paidTotal();
+        final long paid = k.paidUsd();
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), dp(12));

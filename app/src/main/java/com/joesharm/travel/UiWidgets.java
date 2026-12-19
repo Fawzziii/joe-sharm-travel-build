@@ -1241,8 +1241,7 @@ abstract class UiWidgets extends UiBase {
     }
 
     String priceBandLabel() {
-        String code = curCode();
-        if (rateOf(code) <= 0) code = "EUR";
+        String code = "USD";
         String lo = amountWithCode(bandLimit(40) + 1, code), hi = amountWithCode(bandLimit(55), code);
         if (priceBand == 1) return "\u2264 " + amountWithCode(bandLimit(40), code);
         if (priceBand == 2) return lo + " \u2013 " + hi;
@@ -1332,8 +1331,7 @@ abstract class UiWidgets extends UiBase {
         root.addView(chipScroll(sortRow), lp(4));
 
         root.addView(tv(T("price_range"), 15, NAVY, true), lp(12));
-        String code = curCode();
-        if (rateOf(code) <= 0) code = "EUR";
+        String code = "USD";
         String lo = amountWithCode(bandLimit(40) + 1, code), hi = amountWithCode(bandLimit(55), code);
         String loTop = amountWithCode(bandLimit(40), code), hiTop = amountWithCode(bandLimit(55), code);
         // A4-02: the bands do not overlap. 54 used to sit in "27-54" and in ">= 54" at once.
@@ -1531,10 +1529,6 @@ abstract class UiWidgets extends UiBase {
 
 
 
-    /** The fixed rate the app converts the stored euro price with. One currency, no live feed. */
-    static final double FX = 1.10;
-
-
     /**
      * One currency for the whole app. The tourist always reads USD; the desk keeps the euro number
      * that the data itself holds, because that is what it settles in.
@@ -1553,7 +1547,7 @@ abstract class UiWidgets extends UiBase {
 
     long usdChildOf(Store.Trip t) {
         if (t == null) return 0;
-        return t.childUsd > 0 ? t.childUsd : Math.round(t.childPrice * FX);
+        return t.childUsd > 0 ? t.childUsd : Math.round(t.childPrice * Store.EUR_TO_USD);
     }
 
 
@@ -1573,13 +1567,13 @@ abstract class UiWidgets extends UiBase {
      */
     String bookingTotalMoney(Store.Booking k) {
         if (k == null) return "";
-        return k.usdLedger() ? amountWithCode(k.amountUsd, "USD") : money(k.amount);
+        return amountWithCode(k.totalShown(), "USD");
     }
 
 
     /** Paid, due and refund amounts in the same unit as that booking's total. Never a mixed row. */
     String bookingPayMoney(Store.Booking k, long eur, long usd) {
-        return k != null && k.usdLedger() ? amountWithCode(usd, "USD") : money(eur);
+        return amountWithCode(k != null && k.usdLedger() ? usd : eur, "USD");
     }
 
 
@@ -1600,7 +1594,6 @@ abstract class UiWidgets extends UiBase {
 
 
     /** Euro is the stored currency; every other amount is the fixed-rate USD the app shows. */
-    double rateOf(String c) { return "EUR".equals(c) ? 1.0 : FX; }
 
 
     /**
@@ -1637,15 +1630,11 @@ abstract class UiWidgets extends UiBase {
 
 
     /** A trip price as the tourist sees it, in the currency on screen. */
-    long shownPrice(long eur) {
-        double rate = rateOf(curCode());
-        return rate <= 0 ? eur : Math.round(eur * rate);
-    }
     /** A price-band edge in the currency on screen. The bands are stated in dollars: 40 / 55. */
     long bandLimit(int usd) { return usd; }
 
     /** One amount format across trip cards, details and booking screens. */
-    String money(long eur) { return moneyTimes(eur, 1); }
+    String money(long amount) { return moneyTimes(amount, 1); }
 
 
     String cardMoney(long eur) { return money(eur); }
@@ -1654,11 +1643,13 @@ abstract class UiWidgets extends UiBase {
     String cardMoneyTimes(long eur, int seats) { return moneyTimes(eur, seats); }
 
 
-    String moneyTimes(long eur, int seats) {
-        String code = curCode();
-        double rate = rateOf(code);
-        if (rate <= 0) { code = "EUR"; rate = 1.0; }
-        return amountWithCode(Math.round(eur * rate) * Math.max(1, seats), code);
+    /**
+     * One unit, no rate: every number the app stores is already the number it shows. A booking total
+     * is the USD the guest was quoted, and a trip price is its own dollar price. Multiplying here is
+     * what made the guest read 40 and the desk read 44 for the same booking.
+     */
+    String moneyTimes(long amount, int seats) {
+        return amountWithCode(amount * Math.max(1, seats), "USD");
     }
 
 
@@ -1674,7 +1665,7 @@ abstract class UiWidgets extends UiBase {
 
     /**
      * There is no exchange feed any more. Every price is the data's own euro number at the fixed rate
-     * in FX, so the same trip shows the same price in every build, on every screen, offline or not.
+     * the trip carries, so the same trip shows the same price in every build, on every screen, offline or not.
      */
     void refreshRates() { }
 
@@ -2394,8 +2385,7 @@ abstract class UiWidgets extends UiBase {
         tr.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onlyTopRated = !onlyTopRated; render(); } });
         // A band nobody can read is worse than no band: the euro limit is converted to the currency
         // the tourist is actually shown, and that currency is named in the chip.
-        String code = curCode();
-        if (rateOf(code) <= 0) code = "EUR";
+        String code = "USD";
         String lo = amountWithCode(bandLimit(40), code), hi = amountWithCode(bandLimit(55), code);
         final String[] bands = {T("any_price"), "\u2264 " + lo,
                 amountWithCode(bandLimit(40) + 1, code) + " \u2013 " + hi,

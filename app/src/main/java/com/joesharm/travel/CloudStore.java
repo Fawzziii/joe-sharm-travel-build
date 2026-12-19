@@ -1434,6 +1434,16 @@ final class CloudStore {
         });
     }
     void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
+        book(tripId, seats, children, language, pickup, date, true, done);
+    }
+
+    /**
+     * withUsd=false is the fallback for a server whose rules do not know amountUSD yet: the booking
+     * goes in without the dollar total instead of being lost, and reads as a legacy booking.
+     */
+    private void book(final String tripId, final int seats, final int children, final int language,
+                      final String pickup, final String date, final boolean withUsd,
+                      final Done<Store.Booking> done){
         if(me==null||writeUid().isEmpty()){done.fail(new IllegalStateException("Sign in first."));return;}
         final Store.User user=me;
         final DocumentReference tRef=db.collection("trips").document(tripId);
@@ -1457,6 +1467,12 @@ final class CloudStore {
             long seasonOff=seasonCut(t,date,base);
             long off=Math.min(base,childOff+seasonOff);
             b.discount=off;b.amount=base-off;
+            // The total the guest was shown, kept exactly as the form quoted it. The euro total above
+            // stays for older builds and for the refund cap; this is the number every screen reads.
+            // The discount is scaled by the same share it takes of the euro total, so the two totals
+            // can never disagree about how much came off.
+            long usdBase=t.usdPrice()*seats;
+            b.amountUsd=Math.max(0, usdBase - (base>0?Math.round(off*(usdBase/(double)base)):0));
             java.util.Map<String,Object> bdata=map(b.j());
             // The booking rules allow only the create-time fields: the refund markers are added
             // later, when a booking is cancelled. Sending them at create is rejected.
@@ -1468,12 +1484,25 @@ final class CloudStore {
             // The create rules name every allowed key, so the two departure keys stay local until
             // the rules learn them: sending them today would fail the whole booking.
             bdata.remove("tripDocId"); bdata.remove("departureKey");
+            if (!withUsd) bdata.remove("amountUSD");
             java.util.Date startDate=Dates.parse(date.length()==10?date+" 23:59":date);
             if(startDate!=null)bdata.put("startAt",new com.google.firebase.Timestamp(startDate));
             tx.set(bRef,bdata);
             tx.update(dRef,"seatsLeft",left-seats,"lastBooking",b.id);
             return b;
-        }).addOnSuccessListener(done::ok).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(done::ok).addOnFailureListener(new com.google.android.gms.tasks.OnFailureListener() {
+            public void onFailure(Exception e) {
+                // A refusal on the dollar total alone: write the booking without it rather than lose
+                // the guest. It then reads exactly like a booking made before the app stored USD.
+                String msg = e == null || e.getMessage() == null ? "" : e.getMessage().toLowerCase(java.util.Locale.US);
+                if (withUsd && (msg.contains("permission") || msg.contains("not allowed"))) {
+                    android.util.Log.w("JSBook", "create refused with amountUSD, retrying without it: " + msg);
+                    book(tripId, seats, children, language, pickup, date, false, done);
+                    return;
+                }
+                done.fail(e);
+            }
+        });
     }
     /** ADM-04: the desk books a guest who walked up to the marina. The booking belongs to the
      *  admin account that made it, and the guest's name and phone are what the manifest shows. */
@@ -1511,7 +1540,7 @@ final class CloudStore {
             if(!start.equals(date))throw new IllegalStateException("That departure is no longer available.");
             if(!t.active||seats<1||seats>20||seats>left)throw new IllegalStateException("Not enough seats on that departure.");
             b.title=t.title(language);b.endsAt=endsAt==null?"":endsAt;
-            b.amount=t.price*seats;b.discount=0;
+            b.amount=t.price*seats;b.discount=0;b.amountUsd=t.usdPrice()*seats;
             java.util.Map<String,Object> bdata=map(b.j());
             // Same create-time field set as a tourist booking: anything else and the whole write fails.
             bdata.remove("refundAmount"); bdata.remove("refunded");
@@ -1608,9 +1637,12 @@ final class CloudStore {
             // L-02: a ticket scanned at the gate still owes money at the desk. Collecting it is
             // the normal case, not an error; the screen marks the booking as boarded.
             if(bk.payments.size()>=Store.MAX_PAYMENTS)throw new IllegalStateException("A booking can carry at most "+Store.MAX_PAYMENTS+" instalments.");
-            long due=bk.due();
-            if(due<=0)throw new IllegalStateException("This booking is already paid in full.");
-            if(amount>due)throw new IllegalStateException("That is more than the remaining amount.");
+            // The cap is read in the unit the sheet shows: the USD the guest still owes, or - on a
+            // booking that carries no USD - the stored amount as it is. Never a converted number.
+            long dueNow=bk.usdLedger()?bk.dueUsd():bk.due();
+            long wantUsd=amountUsd>0?amountUsd:amount;
+            if(dueNow<=0)throw new IllegalStateException("This booking is already paid in full.");
+            if(wantUsd>dueNow)throw new IllegalStateException("That is more than the remaining amount.");
             List<Map<String,Object>> list=new ArrayList<>();
             for(Store.Payment p:bk.payments){Map<String,Object> m=new HashMap<>();m.put("amount",p.amount);m.put("ts",p.ts);m.put("by",p.by);m.put("opId",p.opId);if(p.amountUsd>0)m.put("amountUsd",p.amountUsd);list.add(m);}
             long now=System.currentTimeMillis();
@@ -1633,7 +1665,7 @@ final class CloudStore {
             return (Void)null;
         }).addOnSuccessListener(v -> {
             // ADM-19: every collection leaves a line in the activity log, with who and how much.
-            logActivity("cash_collected", id, amount);
+            logActivity("cash_collected", id, amountUsd > 0 ? amountUsd : amount);
             done.ok(v);
         }).addOnFailureListener(done::fail);
     }
@@ -1723,7 +1755,7 @@ final class CloudStore {
             if(booking.cancelled())return (Void)null;   // already cancelled: the state the caller wanted
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
-            long paid=booking.paidTotal();
+            long paid=booking.paidUsd();
             // What the desk owes back, from the one function the cancel sheet also reads: the promise
             // on screen and the record behind it are the same number, or neither is worth anything.
             // The trip policy lives on the trip document, so the transaction reads it: the same inputs
@@ -2198,7 +2230,7 @@ final class CloudStore {
     /** Cancelled bookings that still carry money and no decision. Never drops until someone decides. */
     int pendingRefundDecisions() {
         int n = 0;
-        for (Store.Booking k : bookings) if (k.cancelled() && !k.refundKnown && k.paidTotal() > 0) n++;
+        for (Store.Booking k : bookings) if (k.cancelled() && !k.refundKnown && k.paidUsd() > 0) n++;
         return n;
     }
 

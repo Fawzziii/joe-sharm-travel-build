@@ -1439,7 +1439,7 @@ abstract class ExtraScreens extends TouristScreens {
                 StringBuilder ph = new StringBuilder();
                 for (Store.Payment p : k.payments) {
                     if (ph.length() > 0) ph.append("    ");
-                    ph.append("+").append(money(p.amount));
+                    ph.append("+").append(bookingPayMoney(k, p.amount, p.amountUsd));
                 }
                 c.addView(tv(T("pay_history") + ":  " + ph, 12, MUTED, false), lp(3));
             }

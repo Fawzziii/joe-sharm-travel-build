@@ -144,10 +144,14 @@ abstract class BookingScreens extends ExtraScreens {
         drow(pay, T("total_lbl"), bookingTotalMoney(k), INK);
         // Green is for money that arrived. Zero collected is a fact, not a success.
         drow(pay, T("paid_lbl"), bookingPayMoney(k, k.paidTotal(), k.paidUsd()),
-                k.paidTotal() > 0 ? GREEN_TXT : 0xFF4A5560);
-        drow(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREEN_TXT : RED);
-        // BD06: a cancelled booking must say what happened to the money, in the block that owns money.
-        if (!live) {
+                k.paidUsd() > 0 ? GREEN_TXT : 0xFF4A5560);
+        // The third line is this booking's money position and it is never blank: a live booking owes
+        // a number (zero included - zero means settled, blank means nobody knows), and a cancelled
+        // one answers for the refund instead. A cancelled booking never shows "Remaining".
+        if (live) {
+            drow(pay, T("due_lbl"), bookingPayMoney(k, k.due(), k.dueUsd()), k.fullyPaid() ? GREEN_TXT : RED);
+        } else {
+            // BD06: a cancelled booking must say what happened to the money, in the block that owns money.
             if (!k.refundKnown) {
                 drow(pay, T("refund_lbl"), T("refund_unknown"), GOLDTX);
             } else if (k.refundAmount > 0 && k.refunded) {
@@ -162,7 +166,7 @@ abstract class BookingScreens extends ExtraScreens {
         // The same 4dp progress bar as the manifest, so one bar shape means one thing app-wide.
         FrameLayout bar = new FrameLayout(this);
         bar.setBackground(round(0xFFEDE6D6, 2));
-        final int pct = k.amount <= 0 ? 0 : (int) Math.min(100, k.paidTotal() * 100 / k.amount);
+        final int pct = k.totalShown() <= 0 ? 0 : (int) Math.min(100, k.paidUsd() * 100 / k.totalShown());
         View fill = new View(this);
         fill.setBackground(round(k.fullyPaid() ? GREEN_TXT : TEAL, 2));
         bar.addView(fill, new FrameLayout.LayoutParams(0, -1));
@@ -188,7 +192,7 @@ abstract class BookingScreens extends ExtraScreens {
                 Store.Payment p = k.payments.get(i);
                 if (p.amountUsd <= 0) estimated = true;
                 LinearLayout prow = plainRow();
-                long shownUsd = p.amountUsd > 0 ? p.amountUsd : Math.round(p.amount * 1.10);
+                long shownUsd = p.amountUsd > 0 ? p.amountUsd : p.amount;
                 prow.addView(atStart(tv("+ " + bookingPayMoney(k, p.amount, shownUsd), 15, GREEN_TXT, true)),
                         new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 prow.addView(atEnd(tv(p.by + "  \u00B7  " + Dates.ts(p.ts, LN[li]), 13, 0xFF4A5560, false)));
@@ -827,7 +831,7 @@ abstract class BookingScreens extends ExtraScreens {
         String pt = pickupTime(k);
         String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
         if (!where.isEmpty()) r.addView(tv(where, 12, MUTED, false), lp(2));
-        r.addView(tv(T("due_lbl") + ": " + bookingPayMoney(k, k.due(), k.dueUsd()), 12, k.due() > 0 ? RED : GREENOK, false), lp(2));
+        r.addView(tv(T("due_lbl") + ": " + bookingPayMoney(k, k.due(), k.dueUsd()), 12, k.dueUsd() > 0 ? RED : GREENOK, false), lp(2));
         if (k.phone != null && !k.phone.isEmpty()) {
             Button wa = btn(T("call_customer"), GREENOK);
             wa.setOnClickListener(new View.OnClickListener() {
@@ -1104,7 +1108,7 @@ abstract class BookingScreens extends ExtraScreens {
                 StringBuilder ph = new StringBuilder();
                 for (Store.Payment p : k.payments) {
                     if (ph.length() > 0) ph.append("    ");
-                    ph.append("+").append(money(p.amount));
+                    ph.append("+").append(bookingPayMoney(k, p.amount, p.amountUsd));
                 }
                 c.addView(tv(T("pay_history") + ":  " + ph, 12, MUTED, false), lp(2));
             }
@@ -1313,7 +1317,9 @@ abstract class BookingScreens extends ExtraScreens {
                 // The dollars the guest handed over, kept exactly; the euro the ledger has always
                 // carried is derived from them for the totals and for older app builds.
                 final long typedUsd = typed;
-                final long amt = Math.round(typed / 1.10);
+                // The euro mirror the older builds still read, derived from the dollars the guest
+                // handed over. A booking that never carried dollars keeps its own number as it is.
+                final long amt = k.usdLedger() ? Math.round(typed / Store.EUR_TO_USD) : typed;
                 Store.User me = store.session();
                 final String by = me == null ? "" : me.name;
                 busy = true;
@@ -1349,9 +1355,7 @@ abstract class BookingScreens extends ExtraScreens {
 
     /** What is still owed, in the USD every screen shows for this booking. */
     long usdRemaining(Store.Booking k) {
-        if (k == null) return 0;
-        if (k.usdLedger()) return Math.max(0, k.dueUsd());
-        return Math.max(0, Math.round(k.due() * 1.10));
+        return k == null ? 0 : k.dueUsd();
     }
 
 
