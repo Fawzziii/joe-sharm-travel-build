@@ -55,4 +55,4 @@ jobs:
 
 # re-run: AppTest now compiles against collect() as it is today
 
-# run: expectations updated to today's behaviour
+# run: five more expectations
