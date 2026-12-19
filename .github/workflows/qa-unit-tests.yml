@@ -55,4 +55,4 @@ jobs:
 
 # re-run: AppTest now compiles against collect() as it is today
 
-# run: the non-breaking space and a local phone number
+# run: sign-up without the optional phone
