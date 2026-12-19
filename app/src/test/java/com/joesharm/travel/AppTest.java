@@ -2087,7 +2087,8 @@ public class AppTest {
         fs.get(0).setText("Fawzi Abdallatif");
         fs.get(1).setText("fawzi.signup@example.com");
         fs.get(2).setText("secret123");
-        fs.get(3).setText("01015194515");   // the local form a guest types; the app makes it international
+        // The phone is optional on purpose: the phone step asks once the account exists, so a
+        // sign-up with name, email and password must go through with the field left empty.
         android.view.View go = findText(box, a.T("auth_signup"));
         assertNotNull(go);
         ((android.widget.Button) go).performClick();
