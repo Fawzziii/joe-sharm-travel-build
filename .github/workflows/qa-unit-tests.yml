@@ -52,3 +52,5 @@ jobs:
               sys.exit(2)
           sys.exit(1 if fail else 0)
           PY
+
+# re-run: AppTest now compiles against collect() as it is today
