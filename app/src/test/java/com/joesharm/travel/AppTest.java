@@ -527,25 +527,25 @@ public class AppTest {
             public void ok(Void v) { }
             public void fail(Exception e) { org.junit.Assert.fail("unexpected failure: " + e.getMessage()); }
         };
-        a.store.collect(k.id, 40, "Guide", "op-1", ok);
-        a.store.collect(k.id, 40, "Guide", "op-1", ok);   // replay of the same confirm
+        a.store.collect(k.id, 40, 40, "Guide", "op-1", 0, ok);
+        a.store.collect(k.id, 40, 40, "Guide", "op-1", 0, ok);   // replay of the same confirm
         assertEquals(40, lastBooking(a).paidTotal());      // recorded once
-        a.store.collect(k.id, 20, "Guide", "op-2", ok);
+        a.store.collect(k.id, 20, 20, "Guide", "op-2", 0, ok);
         assertEquals(60, lastBooking(a).paidTotal());
 
         final boolean[] refused = {false};
-        a.store.collect(k.id, total, "Guide", "op-3", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, total, total, "Guide", "op-3", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { }
             public void fail(Exception e) { refused[0] = true; }
         });
         assertTrue("paying more than the remaining balance must be refused", refused[0]);
         assertEquals(60, lastBooking(a).paidTotal());
 
-        a.store.collect(k.id, total - 60, "Guide", "op-4", ok);
+        a.store.collect(k.id, total - 60, total - 60, "Guide", "op-4", 0, ok);
         assertTrue("booking must be paid in full at the end", lastBooking(a).fullyPaid());
 
         final boolean[] fullRefused = {false};
-        a.store.collect(k.id, 10, "Guide", "op-5", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, 10, 10, "Guide", "op-5", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { }
             public void fail(Exception e) { fullRefused[0] = true; }
         });
@@ -565,15 +565,15 @@ public class AppTest {
         });
         final Store.Booking k = lastBooking(a);
         final long half = k.amount / 2;
-        a.store.collect(k.id, half, "Guide A", "op-a", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, half, half, "Guide A", "op-a", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { } public void fail(Exception e) { }
         });
         // two collectors racing for the rest: only one may land
         final boolean[] second = {false};
-        a.store.collect(k.id, k.due(), "Guide B", "op-b", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, k.due(), k.due(), "Guide B", "op-b", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { } public void fail(Exception e) { }
         });
-        a.store.collect(k.id, k.due(), "Guide C", "op-c", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, k.due(), k.due(), "Guide C", "op-c", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { } public void fail(Exception e) { second[0] = true; }
         });
         assertTrue("the second collector must be refused", second[0]);
@@ -591,7 +591,7 @@ public class AppTest {
         });
         final Store.Booking k = lastBooking(a);
         a.store.setRole("owner@joesharm.com", "admin");
-        a.store.collect(k.id, k.amount / 2, "Fawzy", "op-d", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, k.amount / 2, k.amount / 2, "Fawzy", "op-d", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { } public void fail(Exception e) { }
         });
         Store.User me = a.store.session();
@@ -602,7 +602,7 @@ public class AppTest {
         android.app.Dialog q = org.robolectric.shadows.ShadowDialog.getLatestDialog();
         shotWrap(q.getWindow().getDecorView().findViewById(android.R.id.content), "p2_qr_en");
         a.store.setRole("owner@joesharm.com", "admin");
-        a.store.collect(k.id, lastBooking(a).due(), "Fawzy", "op-e", new CloudStore.Done<Void>() {
+        a.store.collect(k.id, lastBooking(a).due(), lastBooking(a).due(), "Fawzy", "op-e", 0, new CloudStore.Done<Void>() {
             public void ok(Void v) { } public void fail(Exception e) { }
         });
         Store.User me2 = a.store.session();
