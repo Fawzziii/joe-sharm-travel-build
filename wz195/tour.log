@@ -1,0 +1,193 @@
+Performing Streamed Install
+Success
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.85.1
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=90 minSdk=24 targetSdk=36
+    versionName=1.85.1
+##### A. admin signs in #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+shot 195-home
+saved xml 195-home
+ md5-ok 195-home
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | 2 bookings today are still unpaid | › | Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more | Today  ·  Sat 19 Dec | ⁦11:00⁩ AM | Speed boat adventure | 0 of 2 checked in | 88 USD | Manage prices | Scan ticket | Collect cash  ·  14 | Money movement | Collected: 176 USD | Refunded: 0 USD | Net: 176 USD | Owed to guests: 55 USD | Home | Manage | Bookings | Profile
+ ROWS: 176:Welcome || 212:J || 217:9+ || 253:Joe Sharm Admin || 364:Search booking, name or code || 561:› || 575:2 bookings today are still unpaid || 664:Tiran Island boat trip tomorrow · 20 seats left  ·  +1 more || 674:› || 832:Today  ·  Sat 19 Dec || 962:⁦11:00⁩ AM || 1058:88 USD || 1078:Speed boat adventure || 1160:0 of 2 checked in || 1310:› || 1324:Manage prices || 1479:Collect cash  ·  14 || 1479:Scan ticket || 1668:Money movement || 1772:Collected: 176 USD || 1855:Refunded: 0 USD || 1948:Net: 176 USD || 2092:Owed to guests: 55 USD || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+##### B. cancel D66FSM #####
+##### cancelling D66FSM #####
+ ROWS: 197:All bookings || 351:Search name or code || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 981:Guests going today || 1074:Speed boat adventure  ·  2026-12-19 11:00 || 1177:Test DesignReview  ·  1 person || 1254:Marina || 1325:Remaining: 44 USD || 1449:Test DesignReview  ·  1 person || 1526:Marina || 1597:Remaining: 44 USD || 1710:Guests going tomorrow || 1803:Evening cruise  ·  2026-12-20 17:30 || 1906:Sara Ali  ·  3 people || 1983:Stella Di Mare || 2054:Remaining: 149 USD || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ tap field 'search' at [540 424]
+ typed 'search' OK
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Booked || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1417:44 USD || 1422:Booking total || 1516:0 USD || 1521:Paid so far || 1615:44 USD || 1620:Remaining || 1740:Cash on the day || 1827:Collect cash || 1977:Cancel booking || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ GREP D66FSM/Booked: D66FSM || Booked || Booked on: 18 Dec 2026 · 1:00 PM
+shot 195-sheet-D66FSM
+saved xml 195-sheet-D66FSM
+ md5-ok 195-sheet-D66FSM
+ ON SCREEN: Speed boat adventure | D66FSM | Booked | Trip | Date and time | Sat, 19 Dec · ⁦11:00⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | Test DesignReview | Phone number | Booked on | 18 Dec 2026 · 1:00 PM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 44 USD | Paid so far | 0 USD | Remaining
+ TXT: Speed boat adventure | D66FSM | Booked | Trip | Date and time | Sat, 19 Dec · ⁦11:00⁩ AM | Number of seats | 1 | Pickup point | Marina | Tourist | Name | Test DesignReview | Phone number | Booked on | 18 Dec 2026 · 1:00 PM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 44 USD | Paid so far | 0 USD | Remaining
+ ROWS: 175:Speed boat adventure || 312:Booked || 312:D66FSM || 437:Trip || 589:Sat, 19 Dec · ⁦11:00⁩ AM || 594:Date and time || 739:1 || 744:Number of seats || 889:Marina || 894:Pickup point || 1057:Tourist || 1209:Test DesignReview || 1214:Name || 1364:Phone number || 1509:18 Dec 2026 · 1:00 PM || 1514:Booked on || 1677:Payment || 1677:Unpaid || 1803:Cash on the day || 1808:Payment method || 1953:44 USD || 1958:Booking total || 2103:0 USD || 2108:Paid so far || 2253:44 USD || 2258:Remaining
+ Cancel booking visible at scroll 3
+shot 195-sheetbottom-D66FSM
+saved xml 195-sheetbottom-D66FSM
+ md5-ok 195-sheetbottom-D66FSM
+ ON SCREEN: Name | Test DesignReview | Phone number | Booked on | 18 Dec 2026 · 1:00 PM | Payment | Unpaid | Payment method | Cash on the day | Booking total | 44 USD | Paid so far | 0 USD | Remaining | Payment history | No payments recorded | Collect cash | Move to another date | Edit pickup point | Cancel booking | Close
+ ROWS: 128:Name || 128:Test DesignReview || 268:Phone number || 413:18 Dec 2026 · 1:00 PM || 418:Booked on || 581:Payment || 581:Unpaid || 707:Cash on the day || 712:Payment method || 857:44 USD || 862:Booking total || 1007:0 USD || 1012:Paid so far || 1157:44 USD || 1162:Remaining || 1379:Payment history || 1515:No payments recorded || 1645:Collect cash || 1818:Move to another date || 1965:Edit pickup point || 2091:Cancel booking || 2211:Close
+ tapx 'Cancel booking' at [540 2151]
+shot 195-reason-D66FSM
+saved xml 195-reason-D66FSM
+ md5-ok 195-reason-D66FSM
+ ON SCREEN: Cancel this booking? | Test DesignReview  ·  D66FSM | Speed boat adventure | Sat, 19 Dec · ⁦11:00⁩ AM  ·  1 person | No payment recorded | Keep booking | Yes, cancel
+ TXT: Cancel this booking? | Test DesignReview  ·  D66FSM | Speed boat adventure | Sat, 19 Dec · ⁦11:00⁩ AM  ·  1 person | No payment recorded | Keep booking | Yes, cancel
+ ROWS: 821:Cancel this booking? || 984:Test DesignReview  ·  D66FSM || 1061:Speed boat adventure || 1138:Sat, 19 Dec · ⁦11:00⁩ AM  ·  1 person || 1268:No payment recorded || 1387:Keep booking || 1529:Yes, cancel
+ GREP Yes, cancel/Keep booking/No payment recorded/Cancel this booking: Cancel this booking? || No payment recorded || Keep booking || Yes, cancel
+tap 'Yes, cancel' at [539 1591]
+shot 195-after-yes-D66FSM
+saved xml 195-after-yes-D66FSM
+ md5-ok 195-after-yes-D66FSM
+ ON SCREEN: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Speed boat adventure | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ TXT: All bookings | D66FSM | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Speed boat adventure | Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM | Pickup point: Marina | Booked on: 18 Dec 2026 · 1:00 PM | Booking total | 44 USD | Paid so far | 0 USD | Remaining | Cash on the day | Home | Manage | Bookings | Profile
+ ROWS: 197:All bookings || 351:D66FSM || 514:All || 514:Cancelled || 514:Deposit || 514:Paid || 514:Unpaid || 628:Any date || 628:Today || 628:Tomorrow || 752:Scan ticket || 966:Speed boat adventure || 976:Cancelled || 1054:D66FSM || 1145:Test DesignReview  ·  1 person  ·  Sat, 19 Dec · ⁦11:00⁩ AM || 1219:Pickup point: Marina || 1293:Booked on: 18 Dec 2026 · 1:00 PM || 1417:44 USD || 1422:Booking total || 1516:0 USD || 1521:Paid so far || 1615:44 USD || 1620:Remaining || 1740:Cash on the day || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ GREP Cancelled/cancelled/refund_all/refund_none/Refund: Cancelled
+##### C. cancel A4G397 #####
+##### cancelling A4G397 #####
+ ROWS: 156:Search apps, web and more || 328:Gmail || 328:Photos || 328:Settings || 328:YouTube || 663:0 || 698:0 || 810:1 || 845:1 || 957:2 || 992:2 || 1104:3 || 1139:3 || 1251:4 || 1286:4 || 1398:5 || 1433:5 || 1545:6 || 1580:6 || 1692:7 || 1727:7 || 1839:8 || 1874:8 || 1986:9 || 2021:9
+ tap field 'search' at [618 228]
+ typed 'search' OK
+ ROWS: 156:A4G397 || 338:A4G3970 || 373:A4G3970 || 485:A4G3971 || 520:A4G3971 || 632:A4G3972 || 667:A4G3972 || 779:A4G3973 || 814:A4G3973 || 926:A4G3974 || 961:A4G3974 || 1073:A4G3975 || 1108:A4G3975 || 1220:A4G3976 || 1255:A4G3976 || 1367:A4G3977 || 1402:A4G3977 || 1514:A4G3978 || 1549:A4G3978 || 1661:A4G3979 || 1696:A4G3979
+ GREP A4G397/Booked: A4G3970 || A4G3971 || A4G3972 || A4G3973 || A4G3974 || A4G3975 || A4G3976 || A4G3977 || A4G3978 || A4G3979 || A4G397
+shot 195-sheet-A4G397
+saved xml 195-sheet-A4G397
+ md5-ok 195-sheet-A4G397
+ ON SCREEN: A4G3970 | A4G3971 | A4G3972 | A4G3973 | A4G3974 | A4G3975 | A4G3976 | A4G3977 | A4G3978 | A4G3979 | A4G397
+ TXT: A4G3970 | A4G3971 | A4G3972 | A4G3973 | A4G3974 | A4G3975 | A4G3976 | A4G3977 | A4G3978 | A4G3979 | A4G397
+ ROWS: 156:A4G397 || 338:A4G3970 || 373:A4G3970 || 485:A4G3971 || 520:A4G3971 || 632:A4G3972 || 667:A4G3972 || 779:A4G3973 || 814:A4G3973 || 926:A4G3974 || 961:A4G3974 || 1073:A4G3975 || 1108:A4G3975 || 1220:A4G3976 || 1255:A4G3976 || 1367:A4G3977 || 1402:A4G3977 || 1514:A4G3978 || 1549:A4G3978 || 1661:A4G3979 || 1696:A4G3979
+shot 195-sheetbottom-A4G397
+saved xml 195-sheetbottom-A4G397
+ md5-ok 195-sheetbottom-A4G397
+ ON SCREEN: A4G3970 | A4G3971 | A4G3972 | A4G3973 | A4G3974 | A4G3975 | A4G3976 | A4G3977 | A4G3978 | A4G3979 | A4G397
+ ROWS: 156:A4G397 || 338:A4G3970 || 373:A4G3970 || 485:A4G3971 || 520:A4G3971 || 632:A4G3972 || 667:A4G3972 || 779:A4G3973 || 814:A4G3973 || 926:A4G3974 || 961:A4G3974 || 1073:A4G3975 || 1108:A4G3975 || 1220:A4G3976 || 1255:A4G3976 || 1367:A4G3977 || 1402:A4G3977 || 1514:A4G3978 || 1549:A4G3978 || 1661:A4G3979 || 1696:A4G3979
+ MISS exact 'Cancel booking'
+ MISS Cancel booking
+ GREP Yes, cancel/Keep booking/No payment recorded/Cancel this booking: NONE
+MISS text among: Yes, cancel
+ MISS Yes cancel
+ GREP Cancelled/cancelled/refund_all/refund_none/Refund: NONE
+##### D. Profile: scroll to the very bottom, counting nodes each step #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+ FOCUS BEFORE PROFILE:   mCurrentFocus=Window{3289ba8 u0 com.joesharmtravel.app/com.joesharm.travel.MainActivity}
+ step 1 node-count=67
+  TEXTS: 197:Profile | 404:Joe Sharm Admin | 447:J | 492:zezofawzi1+zzadmin@​gmail.com | 574:Admin | 747:Language | 851:English | 851:Italiano | 851:Русский | 851:العربية | 1083:Statistics | 1198:20 | 1198:Total bookings | 1286:14 | 1286:Active bookings | 1374:1 | 1374:Boarded | 1462:5 | 1462:Cancelled | 1550:8 | 1550:Trips | 1638:1 | 1638:Users | 1823:Notifications | 1823:› | 1982:› | 1990:App settings | 2093:No forced update | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Cancelled | 5 | Trips | 8 | Users | 1 | Notifications | › | App settings | No forced update | Every account that signed in, with its bookings and a block switch. | Guides and drivers | Who works with you: name, number, and whether they are active. | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | Home | Manage | Bookings | Profile
+ step 2 node-count=57
+  TEXTS: 128:5 | 128:Cancelled | 175:8 | 175:Trips | 263:1 | 263:Users | 448:Notifications | 448:› | 607:› | 615:App settings | 718:No forced update | 848:Every account that signed in, with its bookings and a block switch. | 1018:› | 1032:Users | 1221:Guides and drivers | 1312:Who works with you: name, number, and whether they are active. | 1448:Guides and drivers | 1698:Broadcast message | 1789:One message to every phone that has the app. | 1876:Joe Sharm Travel | 2039:Message | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Guides and drivers | Broadcast message | One message to every phone that has the app. | Joe Sharm Travel | Message | New trip | Reminder | Offer | Send to everyone | Last sent: Joe Sharm Travel | Best selling trips | Speed boat adventure | 11 seats  ·  484 USD | Tiran Island boat trip | 10 seats  ·  550 USD | Evening cruise | 10 seats  ·  495 USD | Super Safari | 7 seats  ·  462 USD | Quick links | Manage trips | › | Home | Manage | Bookings | Profile
+ step 3 node-count=53
+  TEXTS: 128:Guides and drivers | 360:Broadcast message | 451:One message to every phone that has the app. | 538:Joe Sharm Travel | 701:Message | 943:New trip | 943:Offer | 943:Reminder | 1067:Send to everyone | 1238:Last sent: Joe Sharm Travel | 1404:Best selling trips | 1500:11 seats  ·  484 USD | 1500:Speed boat adventure | 1598:10 seats  ·  550 USD | 1598:Tiran Island boat trip | 1696:10 seats  ·  495 USD | 1696:Evening cruise | 1794:7 seats  ·  462 USD | 1794:Super Safari | 1990:Quick links | 2094:› | 2108:Manage trips | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Best selling trips | Speed boat adventure | 11 seats  ·  484 USD | Tiran Island boat trip | 10 seats  ·  550 USD | Evening cruise | 10 seats  ·  495 USD | Super Safari | 7 seats  ·  462 USD | Quick links | Manage trips | › | Bookings | Notification check | Notifications: on | Token: registered | Account type: admin | Last restart: pid 8464 fresh | Open notification settings | Notification devices | 10 of 10 | At the limit: the oldest device is removed when a new one signs in | Home | Manage | Profile
+ step 4 node-count=56
+  TEXTS: 195:Best selling trips | 291:11 seats  ·  484 USD | 291:Speed boat adventure | 389:10 seats  ·  550 USD | 389:Tiran Island boat trip | 487:10 seats  ·  495 USD | 487:Evening cruise | 585:7 seats  ·  462 USD | 585:Super Safari | 781:Quick links | 885:› | 899:Manage trips | 1017:› | 1031:Bookings | 1244:Notification check | 1343:Notifications: on | 1420:Token: registered | 1497:Account type: admin | 1574:Last restart: pid 8464 fresh | 1661:Open notification settings | 1921:Notification devices | 2026:10 of 10 | 2108:At the limit: the oldest device is removed when a new one signs in | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Notifications: on | Token: registered | Account type: admin | Last restart: pid 8464 fresh | Open notification settings | Notification devices | 10 of 10 | At the limit: the oldest device is removed when a new one signs in | sdk_gphone64_x86_64 | Added 19 Dec · 5:34 PM |   ·   | including this one | ⋯ | Added 19 Dec · 5:00 PM | Last used 39 minutes ago | Remove | Added 19 Dec · 4:30 PM | Last used 1 hour ago | Added 19 Dec · 12:54 PM | Last used 4 hours ago | Added 19 Dec · 11:54 AM | Last used 5 hours ago | Added 19 Dec · 11:29 AM | Last used 6 hours ago | Home | Manage | Bookings | Profile
+ step 5 node-count=85
+  TEXTS: 128:Notifications: on | 203:Token: registered | 280:Account type: admin | 357:Last restart: pid 8464 fresh | 444:Open notification settings | 704:Notification devices | 809:10 of 10 | 891:At the limit: the oldest device is removed when a new one signs in | 1022:sdk_gphone64_x86_64 | 1032:⋯ | 1104:Added 19 Dec · 5:34 PM | 1104:including this one | 1104:· | 1186:sdk_gphone64_x86_64 | 1216:⋯ | 1225:Remove | 1268:Added 19 Dec · 5:00 PM | 1268:Last used 39 minutes ago | 1268:· | 1390:sdk_gphone64_x86_64 | 1400:⋯ | 1409:Remove | 1472:Added 19 Dec · 4:30 PM | 1472:Last used 1 hour ago | 1472:· | 1554:sdk_gphone64_x86_64 | 1584:⋯ | 1593:Remove | 1636:Added 19 Dec · 12:54 PM | 1636:Last used 4 hours ago | 1636:· | 1758:sdk_gphone64_x86_64 | 1788:⋯ | 1797:Remove | 1840:Added 19 Dec · 11:54 AM | 1840:Last used 5 hours ago | 1840:· | 1962:sdk_gphone64_x86_64 | 1992:⋯ | 2001:Remove | 2044:Added 19 Dec · 11:29 AM | 2044:Last used 6 hours ago | 2044:· | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Added 19 Dec · 4:30 PM |   ·   | Last used 1 hour ago | ⋯ | Remove | sdk_gphone64_x86_64 | Added 19 Dec · 12:54 PM | Last used 4 hours ago | Added 19 Dec · 11:54 AM | Last used 5 hours ago | Added 19 Dec · 11:29 AM | Last used 6 hours ago | Added 19 Dec · 10:57 AM | Added 19 Dec · 12:09 AM | Last used 17 hours ago | Added 18 Dec · 11:04 PM | Last used 18 hours ago | Added 18 Dec · 10:36 PM | Last used 19 hours ago | Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | Notifications | New booking | Test | New review | Cancellation | Home | Manage | Bookings | Profile
+ step 6 node-count=109
+  TEXTS: 128:Added 19 Dec · 4:30 PM | 128:Last used 1 hour ago | 128:Remove | 128:· | 128:⋯ | 183:sdk_gphone64_x86_64 | 213:⋯ | 222:Remove | 265:Added 19 Dec · 12:54 PM | 265:Last used 4 hours ago | 265:· | 387:sdk_gphone64_x86_64 | 417:⋯ | 426:Remove | 469:Added 19 Dec · 11:54 AM | 469:Last used 5 hours ago | 469:· | 591:sdk_gphone64_x86_64 | 621:⋯ | 630:Remove | 673:Added 19 Dec · 11:29 AM | 673:Last used 6 hours ago | 673:· | 795:sdk_gphone64_x86_64 | 825:⋯ | 834:Remove | 877:Added 19 Dec · 10:57 AM | 877:Last used 6 hours ago | 877:· | 999:sdk_gphone64_x86_64 | 1029:⋯ | 1038:Remove | 1081:Added 19 Dec · 12:09 AM | 1081:Last used 17 hours ago | 1081:· | 1203:sdk_gphone64_x86_64 | 1233:⋯ | 1242:Remove | 1285:Added 18 Dec · 11:04 PM | 1285:Last used 18 hours ago | 1285:· | 1407:sdk_gphone64_x86_64 | 1437:⋯ | 1446:Remove | 1489:Added 18 Dec · 10:36 PM | 1489:Last used 19 hours ago | 1489:· | 1616:Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | 1833:Notifications | 1927:Test | 1935:New booking | 2026:Test | 2034:New review | 2125:Test | 2133:Cancellation | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Last used 19 hours ago | Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | Notifications | New booking | Test | New review | Cancellation | Support messages | › | Business details | Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Home | Manage | Bookings | Profile
+ step 7 node-count=57
+  TEXTS: 128:Last used 19 hours ago | 163:Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | 380:Notifications | 474:Test | 482:New booking | 573:Test | 581:New review | 672:Test | 680:Cancellation | 862:› | 876:Support messages | 1087:Business details | 1181:Tourists see these after booking, in Profile and when cancelling. Changes apply right away. | 1338:Business name | 1426:Joe Sharm Travel | 1610:Your guide | 1698:+201015194515 | 1882:Support | 1970:+201015194515 | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: +201015194515 | Save numbers | Account and security | Change password | About the app | Joe Sharm Travel · v1.85.1 | Privacy | › | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+ step 8 node-count=52
+  TEXTS: 128:+201015194515 | 269:Save numbers | 543:Account and security | 647:Change password | 913:About the app | 1007:Joe Sharm Travel · v1.85.1 | 1101:› | 1115:Privacy | 1272:› | 1286:Terms | 1443:› | 1457:Replay app tour | 1693:Replay app tour | 1886:Sign out | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Save numbers | Account and security | Change password | About the app | Joe Sharm Travel · v1.85.1 | Privacy | › | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+ step 9 node-count=51
+  TEXTS: 131:Save numbers | 405:Account and security | 509:Change password | 775:About the app | 869:Joe Sharm Travel · v1.85.1 | 963:› | 977:Privacy | 1134:› | 1148:Terms | 1305:› | 1319:Replay app tour | 1555:Replay app tour | 1748:Sign out | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Save numbers | Account and security | Change password | About the app | Joe Sharm Travel · v1.85.1 | Privacy | › | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+ step 10 node-count=51
+  TEXTS: 131:Save numbers | 405:Account and security | 509:Change password | 775:About the app | 869:Joe Sharm Travel · v1.85.1 | 963:› | 977:Privacy | 1134:› | 1148:Terms | 1305:› | 1319:Replay app tour | 1555:Replay app tour | 1748:Sign out | 2234:Bookings | 2234:Home | 2234:Manage | 2234:Profile
+shot 195-profile-1
+saved xml 195-profile-1
+ md5-ok 195-profile-1
+ ON SCREEN: Save numbers | Account and security | Change password | About the app | Joe Sharm Travel · v1.85.1 | Privacy | › | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+##### E. the version line and the counter under it #####
+ NO VERSION LINE ON SCREEN
+ ALL TEXT: Save numbers | Account and security | Change password | About the app | Joe Sharm Travel · v1.85.1 | › | Privacy | › | Terms | › | Replay app tour | Replay app tour | Sign out | Bookings | Home | Manage | Profile
+##### F. relaunch and verify both bookings #####
+ MISS field hint 'search'
+shot 195-verify-D66FSM
+saved xml 195-verify-D66FSM
+ md5-ok 195-verify-D66FSM
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | English | Русский | Italiano | العربية | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ ROWS: 1032:Joe Sharm Travel || 1214:All kinds of trips, booked in a tap || 1329:Language || 1422:English || 1422:Italiano || 1422:Русский || 1422:العربية || 1570:Sign Up || 1749:Continue with Google || 1923:Already have an account? || 1923:Sign in || 2027:Continue as guest
+ GREP D66FSM/Cancelled/Booked: All kinds of trips, booked in a tap
+ MISS field hint 'search'
+shot 195-verify-A4G397
+saved xml 195-verify-A4G397
+ !! DUP 195-verify-A4G397 identical to 195-verify-D66FSM.png
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | English | Русский | Italiano | العربية | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+ ROWS: 1032:Joe Sharm Travel || 1214:All kinds of trips, booked in a tap || 1329:Language || 1422:English || 1422:Italiano || 1422:Русский || 1422:العربية || 1570:Sign Up || 1749:Continue with Google || 1923:Already have an account? || 1923:Sign in || 2027:Continue as guest
+ GREP A4G397/Cancelled/Booked: All kinds of trips, booked in a tap
+12-19 15:45:10.890  9828  9868 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":173422,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+no crash
+--- 1.85.1 cancel yes done ---
