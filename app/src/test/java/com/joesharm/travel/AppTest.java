@@ -1060,7 +1060,7 @@ public class AppTest {
             // An exception's own text is never shown: it can carry a path, a token or a stack.
             String other = a.errorText(new RuntimeException("something else"));
             assertFalse(other.contains("something else"));
-            assertFalse(other.isEmpty());
+            assertEquals(Strings.TR.get("err_generic")[lang], other);
             assertEquals(Strings.TR.get("could_not_save")[lang], a.errorText(new RuntimeException()));
         }
     }
@@ -1373,7 +1373,7 @@ public class AppTest {
         a.store.login("owner@joesharm.com", "1234");
         Store.Booking k = a.store.bookings().get(a.store.bookings().size() - 1);
         Store.Payment p = new Store.Payment();
-        p.amount = 10; p.ts = System.currentTimeMillis(); p.by = "Fawzy"; p.opId = "t1";
+        p.amount = 10; p.amountUsd = 10; p.ts = System.currentTimeMillis(); p.by = "Fawzy"; p.opId = "t1";
         k.payments.add(p);
         a.store.saveBooking(k);
         a.screen = "home"; a.tab = 2; a.render();
@@ -1416,7 +1416,7 @@ public class AppTest {
         boolean line = false, who = false;
         for (android.widget.TextView x : ds) {
             if (x.getText() == null) continue;
-            if (x.getText().toString().startsWith("+ 10 EUR")) line = true;
+            if (x.getText().toString().startsWith("+ 10 USD")) line = true;
             if ("Payment history".contentEquals(x.getText())) who = true;
         }
         assertTrue("the sheet lists the instalment", line);
@@ -1760,7 +1760,7 @@ public class AppTest {
         // The departure that just filled up reaches the admin device.
         svc.onMessageReceived(new com.google.firebase.messaging.RemoteMessage.Builder("x").addData("type", "full")
                 .addData("id", "t1").addData("trip", "Reef").addData("date", "2026-05-01 09:00").addData("when", "2026-05-01 09:00:full").build());
-        n = byTitle(nm, "\u0627\u0644\u0631\u062D\u0644\u0629 \u0627\u0643\u062A\u0645\u0644\u062A");
+        n = byTitle(nm, Strings.TR.get("notif_full_t")[3]);
         assertNotNull("the admin hears that a departure filled up", n);
     }
 
@@ -1982,7 +1982,7 @@ public class AppTest {
         String ar = LocalizedLabels.priceWithCode(3224, "EGP", true);
         // No thousands separator: priceWithCode formats with %d, in every version since 1.85.
         assertEquals("3224\u00a0EGP", en);
-        assertEquals("\u20673224\u00a0\u062c.\u0645\u2069", ar);
+        assertEquals("\u20663224\u00a0\u062c.\u0645\u2069", ar);
         assertTrue("the amount comes before the label", ar.indexOf("3224") < ar.indexOf("\u062c.\u0645"));
         assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
         assertTrue("other currencies keep their code", LocalizedLabels.priceWithCode(25, "USD", true).contains("USD"));
@@ -2083,6 +2083,7 @@ public class AppTest {
         fs.get(0).setText("Fawzi Abdallatif");
         fs.get(1).setText("fawzi.signup@example.com");
         fs.get(2).setText("secret123");
+        fs.get(3).setText("+201015194515");
         android.view.View go = findText(box, a.T("auth_signup"));
         assertNotNull(go);
         ((android.widget.Button) go).performClick();
