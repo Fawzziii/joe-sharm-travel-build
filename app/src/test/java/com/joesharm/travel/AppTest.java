@@ -507,6 +507,17 @@ public class AppTest {
         shotWrap(d.getWindow().getDecorView().findViewById(android.R.id.content), "p1_collect_en");
     }
 
+    /** The first real departure still comfortably outside the 24 hour cancellation window.
+     *  A test that cancels has to start from a booking the app is allowed to cancel. */
+    private String slotBeyondWindow(MainActivity a, String tripId) {
+        for (Store.Departure d : a.store.departures(tripId)) {
+            Store.Booking probe = new Store.Booking();
+            probe.date = d.start;
+            if (Store.hoursToStart(probe) >= 48) return d.start;
+        }
+        return "";
+    }
+
     private Store.Booking lastBooking(MainActivity a) {
         java.util.List<Store.Booking> bs = a.store.bookings();
         return bs.get(bs.size() - 1);
@@ -1217,7 +1228,7 @@ public class AppTest {
     public void adminBookingCancelAsksFirst() throws Exception {
         MainActivity a = polish(0);
         Store.Trip t = a.store.trips().get(0);
-        a.store.book(t.id, 1, 0, 0, "Hotel lobby 08:00", a.slotList(t).get(0), new CloudStore.Done<Store.Booking>() {
+        a.store.book(t.id, 1, 0, 0, "Hotel lobby 08:00", slotBeyondWindow(a, t.id), new CloudStore.Done<Store.Booking>() {
             public void ok(Store.Booking v) { }
             public void fail(Exception e) { }
         });
@@ -1261,7 +1272,7 @@ public class AppTest {
         k.id = "zz"; k.tripId = t.id; k.status = "confirmed"; k.amount = 55;
         // A booking with no departure time has no cancellation deadline, so it can never cancel:
         // the window is measured from the departure, and without one there is nothing to measure.
-        k.date = a.slotList(t).get(0);
+        k.date = slotBeyondWindow(a, t.id);
         Store.Payment p = new Store.Payment(); p.amount = 55; p.ts = 1; p.by = "a"; p.opId = "x";
         k.payments.add(p);
         Store.Trip w1 = a.store.trip(t.id); w1.am = "pickup,fees"; a.store.updateTrip(w1, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
