@@ -506,6 +506,8 @@ abstract class UiBase extends Activity {
 
 
     String bookingTripFilter = "";
+    /** The reviews screen's optional trip filter: empty means every trip. */
+    String reviewsTripId = "";
 
 
     String bookingPayFilter = "";   // "", "unpaid", "deposit", "paid", "cancelled"
