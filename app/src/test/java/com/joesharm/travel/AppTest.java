@@ -1226,11 +1226,6 @@ public class AppTest {
         a.screen = "home"; a.tab = 2; a.render();
         shot(a.getWindow().getDecorView(), "p4_admin_booking_cancel_en");
         Store.Booking dbg = a.store.bookings().get(a.store.bookings().size() - 1);
-        System.out.println("DIAG adminCancel bDate=" + dbg.date + " bStatus=" + dbg.status
-                + " bId=" + dbg.id + " tripId=" + dbg.tripId
-                + " tripDate=" + a.store.trip(dbg.tripId).date
-                + " hours=" + Store.hoursToStart(dbg) + " allowed=" + Store.cancelAllowed(dbg)
-                + " tz=" + java.util.TimeZone.getDefault().getID() + " now=" + System.currentTimeMillis());
         java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
         collectText(a.getWindow().getDecorView(), ts);
         android.widget.TextView cancelBtn = null;
@@ -1252,8 +1247,9 @@ public class AppTest {
         assertNotNull("the sheet has a confirm button", confirm);
         confirm.performClick();
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
-        assertEquals("the confirm tap cancels", "cancelled",
-                a.store.bookings().get(a.store.bookings().size() - 1).status);
+        assertEquals("the confirm tap cancels [date=" + dbg.date + " hours=" + Store.hoursToStart(dbg)
+                        + " allowed=" + Store.cancelAllowed(dbg) + " tz=" + java.util.TimeZone.getDefault().getID() + "]",
+                "cancelled", a.store.bookings().get(a.store.bookings().size() - 1).status);
     }
 
     /** A tourist cancels a paid booking only when the trip has the free-cancellation option. */
@@ -1266,11 +1262,6 @@ public class AppTest {
         // A booking with no departure time has no cancellation deadline, so it can never cancel:
         // the window is measured from the departure, and without one there is nothing to measure.
         k.date = a.slotList(t).get(0);
-        System.out.println("DIAG paidCancel tripDate=" + t.date + " tripTime=" + t.time + " mode=" + t.mode
-                + " weekdays=" + t.weekdays + " slots=" + t.slots
-                + " slot0=" + a.slotList(t).get(0) + " kDate=" + k.date
-                + " hours=" + Store.hoursToStart(k) + " allowed=" + Store.cancelAllowed(k)
-                + " tz=" + java.util.TimeZone.getDefault().getID() + " now=" + System.currentTimeMillis());
         Store.Payment p = new Store.Payment(); p.amount = 55; p.ts = 1; p.by = "a"; p.opId = "x";
         k.payments.add(p);
         Store.Trip w1 = a.store.trip(t.id); w1.am = "pickup,fees"; a.store.updateTrip(w1, new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
@@ -1293,7 +1284,9 @@ public class AppTest {
         collectText(org.robolectric.shadows.ShadowDialog.getLatestDialog().getWindow().getDecorView(), ds);
         contact = false;
         for (android.widget.TextView x : ds) if (x.getText().toString().contains("no free cancellation")) contact = true;
-        assertFalse("free cancellation: normal confirm sheet", contact);
+        assertFalse("free cancellation: normal confirm sheet [kDate=" + k.date + " hours=" + Store.hoursToStart(k)
+                + " allowed=" + Store.cancelAllowed(k) + " tripAm=" + a.store.trip(t.id).am
+                + " tz=" + java.util.TimeZone.getDefault().getID() + "]", contact);
     }
 
     /** The top bar shows a status dot instead of the word: green synced, yellow loading, red offline. */
