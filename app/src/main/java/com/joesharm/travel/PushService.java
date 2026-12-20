@@ -156,6 +156,8 @@ public class PushService extends FirebaseMessagingService {
             android.os.Bundle ex = new android.os.Bundle();
             // A nudge carries rvn:<bookingId> as its id; the card it opens is the booking itself.
             ex.putString("jst_bk", id.startsWith("rvn:") ? id.substring(4) : id);
+            // A review opens the reviews screen on its own trip, so the tap carries the review id.
+            if ("review".equals(type)) ex.putString("jst_rev", id);
             if (d.get("date") != null) ex.putString("jst_date", d.get("date"));
             Notif.post(c, title, body, nid, channel, ex);
             // Every push also becomes a row in the bell's log, so a closed app is covered too. The
