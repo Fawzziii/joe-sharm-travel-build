@@ -563,6 +563,9 @@ public class Store {
             // 1012345678 -> +201012345678. Anything that starts with + is left exactly as it is.
             String local = out;
             while (local.startsWith("0")) local = local.substring(1);
+            // A number typed with its country code but without the plus: 201015194515 is already
+            // Egyptian, and prefixing it again turns it into a number nobody owns.
+            if (local.length() == 12 && local.startsWith("20")) local = local.substring(2);
             out = "+20" + local;
         }
         String digits = out.substring(1);
