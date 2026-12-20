@@ -404,9 +404,42 @@ final class CloudStore {
             db.collection(coll).document(uid() + "_" + Integer.toHexString(old.hashCode())).delete();
         } catch (Throwable ignore) { }
     }
+    /**
+     * Every token document this device ever wrote under the old scheme is named uid_<hex of the
+     * token hash>. The current build keys them by device, so those older rows go stale, and no
+     * client can list the collection to find them. The app remembers the hashes it wrote itself and
+     * deletes the ones that are no longer current: still only documents it can name, no listing,
+     * and no change to the rules. The rows belonging to other devices cannot be reached this way;
+     * that sweep needs the worker, which is the only reader allowed to list the collection.
+     */
+    private void sweepLegacyTokens(String coll, String prefKey, String token) {
+        try {
+            if (!signedIn() || token == null || token.isEmpty()) return;
+            final String seenKey = prefKey + "_seen";
+            final String current = Integer.toHexString(token.hashCode());
+            final String u = uid();
+            String seen = prefs.getString(seenKey, "");
+            java.util.List<String> keep = new java.util.ArrayList<String>();
+            if (seen != null && !seen.isEmpty()) {
+                for (String raw : seen.split(",")) {
+                    final String h = raw.trim();
+                    if (h.isEmpty() || h.equals(current) || keep.contains(h)) continue;
+                    db.collection(coll).document(u + "_" + h).delete()
+                            .addOnFailureListener(e -> android.util.Log.e("JSPush",
+                                    "old token row " + coll + " " + h + " could not be removed: " + e));
+                }
+            }
+            keep.add(current);
+            while (keep.size() > 20) keep.remove(0);
+            StringBuilder sb = new StringBuilder();
+            for (String h : keep) { if (sb.length() > 0) sb.append(','); sb.append(h); }
+            prefs.edit().putString(seenKey, sb.toString()).apply();
+        } catch (Throwable t) { android.util.Log.e("JSPush", "old token sweep threw " + t); }
+    }
     void saveAdminToken(String token, Runnable ok) {
         if (!signedIn() || !isAdmin()) return;
         dropOld("adminTokens", "fcm_admin_sent", token);
+        sweepLegacyTokens("adminTokens", "fcm_admin_sent", token);
         String dev = deviceKey();
         if (dev.isEmpty()) return;
         String id = uid() + "_" + dev;
@@ -426,6 +459,7 @@ final class CloudStore {
     void saveUserToken(String token, String lang, Runnable ok) {
         if (!signedIn()) return;
         dropOld("userTokens", "fcm_sent", token);
+        sweepLegacyTokens("userTokens", "fcm_sent", token);
         String dev = deviceKey();
         if (dev.isEmpty()) return;
         String id = uid() + "_" + dev;
