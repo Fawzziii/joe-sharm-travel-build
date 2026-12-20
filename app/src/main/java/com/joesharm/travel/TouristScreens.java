@@ -334,7 +334,8 @@ abstract class TouristScreens extends AuthScreens {
         b.addView(c2, lp(10));
 
         if (adminUi()) statsCard(b);
-        if (adminUi()) AdminExtra.notifSettingsRow((MainActivity) this, b);
+        // Notifications and the contact numbers now live in the app settings, where the rest of the
+        // configuration already is. The tab keeps users, guides, broadcast and about.
         if (adminUi()) AdminExtra.appSettingsRow((MainActivity) this, b);
         if (adminUi()) AdminExtra.usersCard((MainActivity) this, b);
         if (adminUi()) AdminExtra.guidesCard((MainActivity) this, b);
@@ -354,7 +355,6 @@ abstract class TouristScreens extends AuthScreens {
             b.addView(cs, lp(10));
         }
         if (adminUi()) AdminExtra.supportInbox((MainActivity) this, b);
-        if (adminUi()) contactsEditor(b);
         securityCard(b);
         aboutCard(b);
 
@@ -590,8 +590,50 @@ abstract class TouristScreens extends AuthScreens {
 
     void reviewsAdmin(LinearLayout b) {
         List<Store.Review> all = store.reviewsAll();
+        // One screen with an optional trip filter: no chip means every review, a chip means one trip.
+        if (!reviewsTripId.isEmpty()) {
+            Store.Trip only = store.trip(reviewsTripId);
+            LinearLayout chipRow = new LinearLayout(this);
+            chipRow.setGravity(Gravity.CENTER_VERTICAL);
+            TextView chip = tv((only == null ? "" : only.title(li)) + "  \u00d7", 12, TEAL, true);
+            chip.setBackground(round(0x1FC8A24A, 12));
+            chip.setPadding(dp(10), dp(7), dp(10), dp(7));
+            chip.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { reviewsTripId = ""; render(); }
+            });
+            chipRow.addView(chip);
+            b.addView(chipRow, lp(10));
+        } else {
+            java.util.LinkedHashMap<String, String> withReviews = new java.util.LinkedHashMap<String, String>();
+            for (Store.Review r : all) {
+                if (withReviews.containsKey(r.tripId)) continue;
+                Store.Trip t = store.trip(r.tripId);
+                if (t != null) withReviews.put(r.tripId, t.title(li));
+            }
+            if (!withReviews.isEmpty()) {
+                android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+                hs.setHorizontalScrollBarEnabled(false);
+                LinearLayout chipRow = new LinearLayout(this);
+                chipRow.setGravity(Gravity.CENTER_VERTICAL);
+                for (java.util.Map.Entry<String, String> e : withReviews.entrySet()) {
+                    final String tripId = e.getKey();
+                    TextView chip = tv(e.getValue(), 12, TEAL, true);
+                    chip.setBackground(round(0x1FC8A24A, 12));
+                    chip.setPadding(dp(10), dp(7), dp(10), dp(7));
+                    LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
+                    cp.rightMargin = dp(6);
+                    chip.setOnClickListener(new View.OnClickListener() {
+                        public void onClick(View v) { reviewsTripId = tripId; render(); }
+                    });
+                    chipRow.addView(chip, cp);
+                }
+                hs.addView(chipRow);
+                b.addView(hs, lp(10));
+            }
+        }
         int shown = 0;
         for (final Store.Review r : all) {
+            if (!reviewsTripId.isEmpty() && !reviewsTripId.equals(r.tripId)) continue;
             Store.Trip t = store.trip(r.tripId);
             LinearLayout c = (LinearLayout) card(14);
             // Part 1: who and how many stars.
