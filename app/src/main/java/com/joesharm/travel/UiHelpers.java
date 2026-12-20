@@ -771,7 +771,7 @@ abstract class UiHelpers extends UiWidgets {
             ph.setGravity(Gravity.CENTER);
             f.addView(ph, lp(2));
         }
-        final String waMsg = String.format(T("wa_msg"), t.title(li), when, "" + n, pk, code);
+        final String waMsg = String.format(T("wa_msg"), t.title(li), when, n + " " + peopleWord(n), pk, code);
         Button wa = btn(T("contact_wa"), GREENOK);
         wa.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openWhatsApp(store.contacts().get("guide"), waMsg); }
@@ -782,7 +782,7 @@ abstract class UiHelpers extends UiWidgets {
             public void onClick(View v) { showQr(code, t.title(li), when, n); }
         });
         f.addView(q, lp(8));
-        contactBlock(f, "guide", String.format(T("wa_msg"), t.title(li), when, "" + n, pk, code));
+        contactBlock(f, "guide", String.format(T("wa_msg"), t.title(li), when, n + " " + peopleWord(n), pk, code));
         new AlertDialog.Builder(this).setView(f).setPositiveButton(T("close"), null).show();
     }
 
