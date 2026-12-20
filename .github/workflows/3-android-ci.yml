@@ -4,7 +4,8 @@ on:
   pull_request:
     paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/3-android-ci.yml']
   push:
-    branches: [main]
+    # The work happens on qa-*, and a CI that only watches main is a CI that never runs.
+    branches: [main, 'qa-*']
     paths: ['app/**', 'gradle/**', '*.gradle', 'gradlew', 'gradle.properties', '.github/workflows/3-android-ci.yml']
   workflow_dispatch:
 
