@@ -219,7 +219,7 @@ class AdminExtra {
             LinearLayout row = new LinearLayout(m);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(m.dp(40));
-            String msg = String.format(m.T("ops_tomorrow_seats"), firstTrip, m.nd(String.valueOf(firstLeft)));
+            String msg = String.format(m.T("ops_tomorrow_seats"), firstTrip, m.nd(String.valueOf(firstLeft)) + " " + m.seatsWord(firstLeft));
             if (moreCount > 1) msg = msg + "  \u00b7  " + String.format(m.T("ops_more"), m.nd(String.valueOf(moreCount - 1)));
             TextView line = m.tv(msg, 13, 0xFF8A6A1F, true);
             row.addView(line, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
