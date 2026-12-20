@@ -1577,12 +1577,13 @@ public class AppTest {
         java.util.Set<String> seen = new java.util.HashSet<String>();
         for (android.widget.TextView x : ts) seen.add(x.getText().toString());
         // The old statistics card is gone: none of its labels is in the string table any more. The
-        // desk page is the people, the guides, the broadcast, the notifications, the business
-        // details and the build - and that is what has to be there.
+        // desk page is the people, the guides, the broadcast and the build. The notifications and
+        // the contact numbers moved into the app settings, so they are not here any more.
         assertTrue("the desk page lists the guides", seen.contains(a.T("guides_title")));
         assertTrue("the desk page offers the broadcast", seen.contains(a.T("bcast_title")));
-        assertTrue("the desk page carries the business details", seen.contains(a.T("contacts_title")));
         assertTrue("the desk page says what the build is", seen.contains(a.T("about_title")));
+        assertTrue("and the settings row, where the moved rows now live", seen.contains(a.T("settings")));
+        assertFalse("the contact numbers moved to the app settings", seen.contains(a.T("contacts_title")));
     }
 
 
@@ -1614,8 +1615,10 @@ public class AppTest {
         shotTall(body, "b3_admin_profile_full_en");
         java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
         collectText(a.getWindow().getDecorView(), ts);
+        // Notifications and the business details left this tab for the app settings: the desk page
+        // is the people, the guides, the broadcast and the build.
         java.util.Set<String> want = new java.util.HashSet<String>(java.util.Arrays.asList(
-                "Statistics", "Quick links", "Notifications", "Account and security", "About the app", "Business name"));
+                "Statistics", "Quick links", "Account and security", "About the app"));
         java.util.Set<String> found = new java.util.HashSet<String>();
         for (android.widget.TextView x : ts) {
             String t = x.getText().toString();
