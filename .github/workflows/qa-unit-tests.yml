@@ -4,7 +4,11 @@ name: qa unit tests (read-only)
 on:
   push:
     branches: [qa-1.20]
-    paths: ['.github/workflows/qa-unit-tests.yml']
+    # A filter that only watches this file means the tests run when nothing changed and never
+    # when the app does. They run on the code.
+    paths:
+      - 'app/**'
+      - '.github/workflows/qa-unit-tests.yml'
 
 permissions:
   contents: read
