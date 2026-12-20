@@ -31,6 +31,12 @@ jobs:
           [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
           yes | "$sdkmanager" --licenses || true
           "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      # A green build on top of untested money code is how the booking total shipped wrong: the
+      # tests were never wired in. They run first now, and a red suite stops the APK.
+      - name: Run the unit tests
+        run: |
+          set -eu
+          bash ./gradlew :app:testDebugUnitTest --no-daemon
       - name: Build and verify the signed APK
         env:
           KS_B64: ${{ secrets.JS_KS_B64 }}
