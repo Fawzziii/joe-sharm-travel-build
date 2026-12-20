@@ -14,7 +14,9 @@ final class DemoData {
      *  advertised date is a departure the store will actually accept. */
     static String atIsoWeekday(String weekdays, String time) {
         java.util.Calendar c = java.util.Calendar.getInstance();
-        for (int i = 1; i <= 14; i++) {
+        // Three days out at the earliest: the free-cancellation window closes 24 hours before the
+        // departure, and a fixture departure inside that window cannot be cancelled at all.
+        for (int i = 3; i <= 21; i++) {
             c.add(java.util.Calendar.DAY_OF_MONTH, 1);
             int iso = (c.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7 + 1;  // same mapping as Sched.isoWeekday
             if (("," + weekdays + ",").indexOf("," + iso + ",") >= 0)
