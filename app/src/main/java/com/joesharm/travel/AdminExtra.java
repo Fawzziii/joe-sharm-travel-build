@@ -953,7 +953,7 @@ class AdminExtra {
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.addView(m.tv(m.T("app_settings"), 15, MainActivity.INK, true), new LinearLayout.LayoutParams(0, -2, 1f));
         // A red dot only when something on that page needs a decision, never as decoration.
-        boolean risky = cs.configLoaded() && ((cs.minVersionCode() > 0 && BuildConfig.VERSION_CODE < cs.minVersionCode())
+        boolean risky = cs != null && cs.configLoaded() && ((cs.minVersionCode() > 0 && BuildConfig.VERSION_CODE < cs.minVersionCode())
                 || !cs.notificationsOn());
         if (risky) {
             View dot = new View(m);
@@ -965,7 +965,7 @@ class AdminExtra {
         r.addView(m.tv("\u203a", 18, MainActivity.MUTED, false));
         c.addView(r);
         String sum;
-        if (!cs.configLoaded()) sum = "";
+        if (cs == null || !cs.configLoaded()) sum = "";
         // Two values straight off the document: no arithmetic, so a wrong build number shows up as
         // the wrong build number instead of being dressed up as a version nobody typed.
         else if (cs.minVersionCode() > 0) sum = String.format(Locale.US, m.T("cfg_summary"), cs.latestVersionName(), String.valueOf(cs.minVersionCode()));
@@ -1712,7 +1712,7 @@ class AdminExtra {
     static void appConfigScreen(final MainActivity m, LinearLayout b) {
         final CloudStore cs = m.store.cloud;
         final Runnable[] dirtyRun = new Runnable[1];
-        if (!cs.configLoaded()) {
+        if (cs == null || !cs.configLoaded()) {
             b.addView(m.tv(m.T("loading"), 14, UiBase.MUTED, false), m.lp(24));
             return;
         }
