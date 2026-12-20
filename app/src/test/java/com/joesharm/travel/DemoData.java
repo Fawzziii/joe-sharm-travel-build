@@ -10,6 +10,20 @@ final class DemoData {
                 c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH)) + time;
     }
 
+    /** The next date that falls on one of a weekly trip's own sailing days, so the fixture's
+     *  advertised date is a departure the store will actually accept. */
+    static String atIsoWeekday(String weekdays, String time) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        for (int i = 1; i <= 14; i++) {
+            c.add(java.util.Calendar.DAY_OF_MONTH, 1);
+            int iso = (c.get(java.util.Calendar.DAY_OF_WEEK) + 6) % 7 + 1;
+            if (("," + weekdays + ",").indexOf("," + iso + ",") >= 0)
+                return String.format(java.util.Locale.US, "%04d-%02d-%02d ", c.get(java.util.Calendar.YEAR),
+                        c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH)) + time;
+        }
+        return at(2, time);
+    }
+
     static List<Trip> trips(String companyId) { List<Trip> out = new ArrayList<>();
         String cid = companyId == null ? "" : companyId;
         Trip t;
@@ -24,7 +38,7 @@ final class DemoData {
         t.durKey = "day_trip"; t.lvlKey = "lvl_snorkel";
         t.img = "t316_0"; t.gallery = "t316_0,t316_1,t316_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,meal,drinks,guide,equip,toilet,insur,photo,kids"; t.mode = "weekly"; t.weekdays = "1,3,6"; t.time = "09:00"; t.durMin = 480; t.slots = ""; t.date = at(2, "09:00");
+        t.am = "cancel,pickup,meal,drinks,guide,equip,toilet,insur,photo,kids"; t.mode = "weekly"; t.weekdays = "1,3,6"; t.time = "09:00"; t.durMin = 480; t.slots = ""; t.date = atIsoWeekday("1,3,6", "09:00");
         t.price = 55; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -52,7 +66,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t251_0"; t.gallery = "t251_0,t251_1,t251_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,drinks,guide,equip,insur,photo"; t.slots = "2026-12-05 11:00|2026-12-09 11:00"; t.date = at(2, "11:00");
+        t.am = "cancel,pickup,drinks,guide,equip,insur,photo"; t.slots = at(2, "11:00") + "|" + at(6, "11:00"); t.date = at(2, "11:00");
         t.price = 40; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -66,7 +80,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t265_0"; t.gallery = "t265_0,t265_1,t265_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,fees,ac,guide,toilet,kids,photo"; t.slots = "2026-12-07 10:00|2026-12-11 10:00"; t.date = at(4, "10:00");
+        t.am = "cancel,pickup,fees,ac,guide,toilet,kids,photo"; t.slots = at(4, "10:00") + "|" + at(8, "10:00"); t.date = at(4, "10:00");
         t.price = 30; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -80,7 +94,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t341_0"; t.gallery = "t341_0,t341_1,t341_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,meal,drinks,guide,toilet,kids"; t.slots = "2026-12-06 17:30|2026-12-13 17:30"; t.date = at(3, "17:30");
+        t.am = "cancel,pickup,meal,drinks,guide,toilet,kids"; t.slots = at(3, "17:30") + "|" + at(10, "17:30"); t.date = at(3, "17:30");
         t.price = 45; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -94,7 +108,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t324_0"; t.gallery = "t324_0,t324_1,t324_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,meal,drinks,guide,equip,insur,photo,toilet"; t.slots = "2026-12-05 14:30|2026-12-09 14:30"; t.date = at(2, "14:30");
+        t.am = "cancel,pickup,meal,drinks,guide,equip,insur,photo,toilet"; t.slots = at(2, "14:30") + "|" + at(6, "14:30"); t.date = at(2, "14:30");
         t.price = 60; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -108,7 +122,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t339_0"; t.gallery = "t339_0,t339_1,t339_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,meal,drinks,guide,kids,photo,private"; t.slots = "2026-12-07 15:30|2026-12-12 15:30"; t.date = at(4, "15:30");
+        t.am = "cancel,pickup,meal,drinks,guide,kids,photo,private"; t.slots = at(4, "15:30") + "|" + at(9, "15:30"); t.date = at(4, "15:30");
         t.price = 35; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
         t = new Trip();
@@ -122,7 +136,7 @@ final class DemoData {
         t.durKey = "half_day"; t.lvlKey = "lvl_all";
         t.img = "t328_0"; t.gallery = "t328_0,t328_1,t328_2";
         t.imgCredit = "";
-        t.am = "cancel,pickup,fees,ac,guide,wifi,toilet,kids"; t.slots = "2026-12-08 09:30|2026-12-14 09:30"; t.date = at(5, "09:30");
+        t.am = "cancel,pickup,fees,ac,guide,wifi,toilet,kids"; t.slots = at(5, "09:30") + "|" + at(11, "09:30"); t.date = at(5, "09:30");
         t.price = 25; t.seatsTotal = 20; t.seatsLeft = 20; t.companyId = cid;
         out.add(t);
 return out;
