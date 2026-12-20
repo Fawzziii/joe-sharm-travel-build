@@ -1582,7 +1582,7 @@ public class AppTest {
         assertTrue("the desk page lists the guides", seen.contains(a.T("guides_title")));
         assertTrue("the desk page offers the broadcast", seen.contains(a.T("bcast_title")));
         assertTrue("the desk page says what the build is", seen.contains(a.T("about_title")));
-        assertTrue("and the settings row, where the moved rows now live", seen.contains(a.T("settings")));
+        assertTrue("and the settings row, where the moved rows now live", seen.contains(a.T("app_settings")));
         assertFalse("the contact numbers moved to the app settings", seen.contains(a.T("contacts_title")));
     }
 
