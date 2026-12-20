@@ -995,6 +995,8 @@ class AdminExtra {
         c.setElevation(m.dp(2));
         c.addView(m.tv(m.T("admin_tools"), 15, MainActivity.INK, true));
         line(m, c, m.T("add_booking"), "\u203a", new Runnable() { public void run() { m.screen = "walkin"; m.render(); } });
+        // One reviews screen, opened unfiltered here: the trip filter lives inside it.
+        line(m, c, m.T("reviews"), "\u203a", new Runnable() { public void run() { m.reviewsTripId = ""; m.screen = "reviews"; m.render(); } });
         line(m, c, m.T("manifest"), "\u203a", new Runnable() { public void run() { m.screen = "manifest"; m.render(); } });
         line(m, c, m.T("scan_log"), "\u203a", new Runnable() { public void run() { m.screen = "scanlog"; m.render(); } });
         line(m, c, m.T("roles"), "\u203a", new Runnable() { public void run() { m.screen = "roles"; m.render(); } });
