@@ -133,6 +133,7 @@ abstract class AuthScreens extends UiHelpers {
         if ("compare".equals(screen)) return L4("Compare", "\u0421\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435", "Confronta", "\u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629");
         if ("allrev".equals(screen)) return L4("All reviews", "\u0412\u0441\u0435 \u043e\u0442\u0437\u044b\u0432\u044b", "Tutte le recensioni", "\u0643\u0644 \u0627\u0644\u062a\u0642\u064a\u064a\u0645\u0627\u062a");
         if ("support".equals(screen)) return L4("Support", "\u041f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430", "Supporto", "\u0627\u0644\u062f\u0639\u0645");
+        if ("reviews".equals(screen)) return T("reviews");
         if ("manifest".equals(screen)) return T("manifest");
         if ("scanlog".equals(screen)) return T("scan_log");
         if ("roles".equals(screen)) return T("roles");
@@ -149,6 +150,7 @@ abstract class AuthScreens extends UiHelpers {
         if ("privacy".equals(screen) || "terms".equals(screen)) { go(store.session() == null ? "login" : "account"); return; }
         if ("booking".equals(screen)) { tab = 1; go("home"); return; }
         if ("allrev".equals(screen)) { go("trip"); return; }
+        if ("reviews".equals(screen)) { go("home"); return; }
         if ("prices".equals(screen)) { go("home"); return; }
         go("home");
     }
@@ -811,9 +813,11 @@ abstract class AuthScreens extends UiHelpers {
             homeGreeting(b);
             if (adminUi()) AdminExtra.notifsOffBanner((MainActivity) this, b);
             homeSearch(b);
-            if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
+            // The money card is the second card on the home screen: under the nearest-trip panel
+            // and above the fold. The tools go below it, never the other way round.
             if (adminUi()) AdminExtra.todayPanel((MainActivity) this, b);
             if (adminUi()) AdminExtra.moneyCard((MainActivity) this, b);
+            if (adminUi()) AdminExtra.opsAlerts((MainActivity) this, b);
             if (adminUi()) AdminExtra.toolsCard((MainActivity) this, b);
             if (!adminUi()) homeListSection(b);
             else b.addView(new View(this), new LinearLayout.LayoutParams(1, dp(24)));
