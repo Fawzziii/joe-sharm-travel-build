@@ -16,7 +16,7 @@ final class DemoData {
         java.util.Calendar c = java.util.Calendar.getInstance();
         for (int i = 1; i <= 14; i++) {
             c.add(java.util.Calendar.DAY_OF_MONTH, 1);
-            int iso = (c.get(java.util.Calendar.DAY_OF_WEEK) + 6) % 7 + 1;
+            int iso = (c.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7 + 1;  // same mapping as Sched.isoWeekday
             if (("," + weekdays + ",").indexOf("," + iso + ",") >= 0)
                 return String.format(java.util.Locale.US, "%04d-%02d-%02d ", c.get(java.util.Calendar.YEAR),
                         c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH)) + time;
