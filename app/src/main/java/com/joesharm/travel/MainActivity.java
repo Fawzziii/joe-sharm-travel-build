@@ -155,6 +155,18 @@ public class MainActivity extends BookingScreens {
 
     void openFromNotification(android.content.Intent i) {
         if (i == null) return;
+        // A new review opens the reviews screen on that review's trip, not the bookings list.
+        String rv = i.getStringExtra("jst_rev");
+        if (rv != null && !rv.trim().isEmpty()) {
+            String tripOf = "";
+            for (Store.Review r : store.reviewsAll()) if (rv.trim().equals(r.id)) tripOf = r.tripId;
+            reviewsTripId = tripOf == null ? "" : tripOf;
+            tab = 0;
+            screen = "reviews";
+            draftOpen = false;
+            android.util.Log.e("JSLife", "notification target review=" + rv + " trip=" + reviewsTripId);
+            return;
+        }
         openTripLink(i);
         String bk = i.getStringExtra("jst_bk");
         if (bk == null || bk.trim().isEmpty()) return;
@@ -290,6 +302,7 @@ public class MainActivity extends BookingScreens {
         else if ("manifest".equals(screen)) AdminExtra.manifestScreen(this, body);
         else if ("scanlog".equals(screen)) AdminExtra.scanLogScreen(this, body);
         else if ("roles".equals(screen)) AdminExtra.rolesScreen(this, body);
+        else if ("reviews".equals(screen)) reviewsAdmin(body);
         else if ("settings".equals(screen)) AdminExtra.settingsScreen(this, body);
         else if ("appcfg".equals(screen)) AdminExtra.appConfigScreen(this, body);
         else if ("notifs".equals(screen)) notifsScreen(body);
