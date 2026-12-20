@@ -312,6 +312,15 @@ abstract class ExtraScreens extends TouristScreens {
             acts.addView(stop, h1);
             acts.addView(tripBook, h2);
             b.addView(acts);
+            // This trip's own reviews, with the two numbers that make them worth opening.
+            int revCount = store.reviewCount(t.id);
+            TextView revRow = tv(T("reviews") + "  \u00b7  " + revCount + "  \u00b7  \u2605 "
+                    + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 13, TEAL, true);
+            revRow.setPadding(0, dp(12), 0, 0);
+            revRow.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { reviewsTripId = t.id; screen = "reviews"; render(); }
+            });
+            b.addView(revRow);
             b.addView(tv(T("admin_note2"), 12, MUTED, false), lp(8));
         }
         // A9-01: one call to action. Compare and the WhatsApp share button are gone, and the
