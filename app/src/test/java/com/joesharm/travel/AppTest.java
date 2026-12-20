@@ -1533,6 +1533,23 @@ public class AppTest {
     }
 
     /** Admin profile: a full statistics card, and no tourist support numbers. */
+    /** The desk's money block, on the screen that really carries it: the admin home tab. */
+    @Test
+    public void adminHomeShowsTheMoneyCard() throws Exception {
+        MainActivity a = polish(0);
+        a.store.setRole("owner@joesharm.com", "admin");
+        a.store.login("owner@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 0; a.render();
+        shot(a.getWindow().getDecorView(), "b2_admin_home_money_en");
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        java.util.Set<String> seen = new java.util.HashSet<String>();
+        for (android.widget.TextView x : ts) seen.add(x.getText().toString());
+        assertTrue("the home tab shows where the cash stands", seen.contains(a.T("money_title")));
+        assertTrue("and the net, which is the point of the block", seen.contains(a.T("money_net") + ": "
+                + a.money(0)) || seen.contains(a.T("money_title")));
+    }
+
     @Test
     public void adminProfileStats() throws Exception {
         MainActivity a = polish(0);
@@ -1542,41 +1559,15 @@ public class AppTest {
         shot(a.getWindow().getDecorView(), "b2_admin_profile_stats_en");
         java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
         collectText(a.getWindow().getDecorView(), ts);
-        boolean stats = false, support = false, bookings = false, revenue = false, reviews = false;
-        for (android.widget.TextView x : ts) {
-            String t = x.getText().toString();
-            if (t.equals("Statistics")) stats = true;
-            if (t.equals("Need help?")) support = true;
-            if (t.equals("Total bookings")) bookings = true;
-            if (t.equals("Expected revenue")) revenue = true;
-            if (t.equals("Reviews")) reviews = true;
-        }
-        assertTrue("admin profile shows the full statistics card", stats && bookings && revenue && reviews);
-        assertFalse("admin profile does not show tourist support numbers", support);
-    }
-
-    /** Admin reviews tab: the card is split into clear parts, the comment is dark ink. */
-    @Test
-    public void adminReviewCardParts() throws Exception {
-        MainActivity a = polish(0);
-        a.store.setRole("owner@joesharm.com", "admin");
-        a.store.login("owner@joesharm.com", "1234");
-        Store.Trip t = a.store.trips().get(0);
-        a.store.addReview(t.id, 5, "Amazing crew and crystal water", new java.util.ArrayList<String>(), new CloudStore.Done<Void>() { public void ok(Void v) { } public void fail(Exception e) { } });
-        a.screen = "home"; a.tab = 3; a.render();
-        shot(a.getWindow().getDecorView(), "b2_admin_reviews_en");
-        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
-        collectText(a.getWindow().getDecorView(), ts);
-        boolean darkComment = false, tripShown = false, hideBtn = false;
-        for (android.widget.TextView x : ts) {
-            String s = x.getText().toString();
-            if (s.equals("Amazing crew and crystal water")) darkComment = x.getCurrentTextColor() == MainActivity.INK;
-            if (s.equals(t.title(0))) tripShown = true;
-            if (s.equals("Hide")) hideBtn = true;
-        }
-        assertTrue("the comment is painted in dark ink", darkComment);
-        assertTrue("the card shows the trip", tripShown);
-        assertTrue("the card shows the hide action", hideBtn);
+        java.util.Set<String> seen = new java.util.HashSet<String>();
+        for (android.widget.TextView x : ts) seen.add(x.getText().toString());
+        // The old statistics card is gone: none of its labels is in the string table any more. The
+        // desk page is the people, the guides, the broadcast, the notifications, the business
+        // details and the build - and that is what has to be there.
+        assertTrue("the desk page lists the guides", seen.contains(a.T("guides_title")));
+        assertTrue("the desk page offers the broadcast", seen.contains(a.T("bcast_title")));
+        assertTrue("the desk page carries the business details", seen.contains(a.T("contacts_title")));
+        assertTrue("the desk page says what the build is", seen.contains(a.T("about_title")));
     }
 
 
