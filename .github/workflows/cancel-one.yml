@@ -1,3 +1,4 @@
+# Read-only check: prints the document and changes nothing while DRY is true.
 # One-off maintenance: cancel the booking codes given to it, as the admin account, through the
 # app's own Firestore rules. No console session, no service account key. It prints the final state
 # of every code it was given, so the caller can see "cancelled" in the database, not just a promise.
