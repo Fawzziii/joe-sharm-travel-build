@@ -378,15 +378,25 @@ PYTXT
         sleep 14
         adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
         say "cancel requested for $CODE"
-        # Reopen the list and read the state back: only the database can say "cancelled".
+        # "Cancelled" is also a filter chip on the list, so the list proves nothing. The detail is
+        # reopened and its own status line is read: "Booked" there means the cancel never landed.
+        say "-- cancel logcat: $(adb logcat -d | grep -iE 'JSCancel|PERMISSION_DENIED|IllegalState|could not finish|Action could' | tail -6 | tr '\n' ' ')"
+        ensure_app "after the cancel" || true
         adb shell input keyevent 4; sleep 3
         tap_text "=Bookings" || true; sleep 5
         tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 5
         adb shell input keyevent 4; sleep 3
-        if scroll_to "$CODE"; then
-          if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled"
-          else fail "the test booking $CODE still does not read cancelled"; fi
-        else fail "the test booking $CODE left the list before it could be read"; fi
+        if tap_card_text "$CODE"; then
+          sleep 8
+          say "-- after the cancel: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
+PYTXT
+)"
+          if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled in its own detail"
+          else fail "the test booking $CODE still reads Booked in its own detail"; fi
+        else fail "the test booking $CODE could not be reopened to read the cancel back"; fi
       else fail "the cancel dialog has no confirm"; fi
     else fail "the booking detail has no cancel action for $CODE"; fi
   else fail "the test booking $CODE was not found in the admin list"; fi
@@ -414,9 +424,16 @@ if tap_card_text "$DEMO"; then
       tap_text "=Bookings" || true; sleep 5
       tap_edit 0; sleep 1; adb shell input text "$DEMO"; sleep 5
       adb shell input keyevent 4; sleep 3
-      if scroll_to "$DEMO"; then
-        if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled"; else fail "the demo booking $DEMO still does not read cancelled"; fi
-      else fail "the demo booking $DEMO left the list before it could be read"; fi
+      if tap_card_text "$DEMO"; then
+        sleep 8
+        say "-- demo after the cancel: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
+PYTXT
+)"
+        if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled in its own detail"; else fail "the demo booking $DEMO still reads Booked in its own detail"; fi
+      else fail "the demo booking $DEMO could not be reopened to read the cancel back"; fi
     else fail "the cancel dialog for $DEMO has no confirm"; fi
   else fail "the booking detail has no cancel action for $DEMO"; fi
 else fail "the demo booking $DEMO was not found in the admin list"; fi
