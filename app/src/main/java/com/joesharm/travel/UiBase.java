@@ -494,6 +494,8 @@ abstract class UiBase extends Activity {
 
 
     LinearLayout homeListBox;
+    /** The Explore screen's own list, so the search box there rebuilds the list it sits above. */
+    LinearLayout exploreListBox;
 
 
     java.util.Map<String, TextView> homeChipViews = new java.util.LinkedHashMap<String, TextView>();
@@ -2156,15 +2158,34 @@ abstract class UiBase extends Activity {
         TextView chC = tv(LocalizedLabels.tripCount(visible, li), 13, 0xFF4A5560, false);
         catHead.addView(chC);
         if (rtl()) mirrorRow(catHead);
-        b.addView(catHead, lp(16));
-        catGrid(b, false);
-        guideCard(b);
-        // A7-01: the screen used to end in ~600dp of empty cream after the guide card.
-        b.addView(tv(L4("All trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u0643\u0644 \u0627\u0644\u0631\u062d\u0644\u0627\u062a"), 20, NAVY, true), lp(24));
-        for (Store.Trip t : store.trips()) {
-            if (!tripVisible(t, eu)) continue;
-            b.addView(tripCardH(t), lp(12));
+        final boolean searching = !homeQuery.trim().isEmpty();
+        if (!searching) {
+            b.addView(catHead, lp(16));
+            catGrid(b, false);
+            guideCard(b);
         }
+        // A7-01: the screen used to end in ~600dp of empty cream after the guide card.
+        b.addView(tv(L4("All trips", "\u0412\u0441\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438", "Tutte le gite", "\u0643\u0644 \u0627\u0644\u0631\u062d\u0644\u0627\u062a"), 20, NAVY, true),
+                lp(searching ? 16 : 24));
+        exploreListBox = new LinearLayout(this);
+        exploreListBox.setOrientation(LinearLayout.VERTICAL);
+        b.addView(exploreListBox);
+        fillExploreList(exploreListBox);
+    }
+
+    /** The Explore list: every visible trip, narrowed by the search box that sits above it. */
+    void fillExploreList(LinearLayout box) {
+        box.removeAllViews();
+        Store.User u = store.session();
+        int shown = 0;
+        for (Store.Trip t : store.trips()) {
+            if (!tripVisible(t, u) || !matchesQuery(t)) continue;
+            box.addView(tripCardH(t), lp(12));
+            shown++;
+        }
+        if (shown == 0) box.addView(emptyState(R.drawable.ic_search_off, T("no_match"),
+                L4("No trip matches that search.", "\u041d\u0438 \u043e\u0434\u043d\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0430 \u043d\u0435 \u043f\u043e\u0434\u0445\u043e\u0434\u0438\u0442.",
+                        "Nessuna gita corrisponde.", "\u0645\u0641\u064a\u0634 \u0631\u062d\u0644\u0629 \u0628\u0627\u0644\u0628\u062d\u062b \u062f\u0647."), null, null), lp(6));
     }
 
 
