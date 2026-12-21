@@ -228,7 +228,12 @@ PYTXT
 )"
 # The form is a full screen: its departure chips are on top and the pickup, seats and the
 # confirm button sit below the fold, so scroll to the action before touching anything.
-if wait_text "Confirm booking" 30; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
+# The bottom bar reads "Add pickup point" until the pickup is filled, and the field sits below the
+# fold: the form is scrolled and the pickup typed before the bar can say "Confirm booking".
+for _s in 1 2 3 4; do
+  [ "$(has_edit)" = "yes" ] && break
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*3/10)) 400; sleep 2
+done
 # The pickup point is required before the booking can be sent.
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
 # sweep, and only submits when DO_BOOK=1.
@@ -238,6 +243,7 @@ for _p in 1 2 3 4 5 6; do [ "$(has_edit)" = "yes" ] && break; sleep 3; done
 tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
+if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 if [ "$DO_BOOK" = "1" ]; then
   if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
 else
