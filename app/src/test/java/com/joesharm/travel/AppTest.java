@@ -1587,6 +1587,47 @@ public class AppTest {
     }
 
 
+    /** The Explore search box filters the list under it. The bug was that it filtered nothing:
+     *  the box wrote the query and rebuilt the home list, which is not the list on that screen. */
+    @Test
+    public void exploreSearchFiltersTheList() throws Exception {
+        MainActivity a = polish(0);
+        a.store.login("tourist@joesharm.com", "1234");
+        a.screen = "home"; a.tab = 1; a.render();
+        assertTrue("Explore lists a trip that will not match", shownTexts(a).contains("Submarine"));
+        android.widget.EditText q = firstEdit(a.getWindow().getDecorView());
+        assertNotNull("Explore has a search box", q);
+        q.setText("Tiran");
+        java.util.Set<String> after = shownTexts(a);
+        assertTrue("the searched trip is still there", after.contains("Tiran Island boat trip"));
+        assertFalse("a trip that does not match is gone", after.contains("Submarine"));
+        shot(a.getWindow().getDecorView(), "p9_explore_search_en");
+    }
+
+    /** Every visible label, without the text inside the input fields. */
+    private java.util.Set<String> shownTexts(MainActivity a) {
+        java.util.List<android.widget.TextView> ts = new java.util.ArrayList<android.widget.TextView>();
+        collectText(a.getWindow().getDecorView(), ts);
+        java.util.Set<String> out = new java.util.HashSet<String>();
+        for (android.widget.TextView x : ts) {
+            if (x instanceof android.widget.EditText) continue;
+            out.add(x.getText().toString());
+        }
+        return out;
+    }
+
+    private android.widget.EditText firstEdit(View v) {
+        if (v instanceof android.widget.EditText) return (android.widget.EditText) v;
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.widget.EditText e = firstEdit(g.getChildAt(i));
+                if (e != null) return e;
+            }
+        }
+        return null;
+    }
+
     /** Full-length capture for tall scrolling screens (the 1920 cap would cut them). */
     private void shotTall(View root, String name) throws Exception {
         root.measure(View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
