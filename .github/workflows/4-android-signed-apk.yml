@@ -8,6 +8,20 @@ on:
         description: "Optional: space separated booking codes to cancel (maintenance, runs alone)"
         required: false
         default: ""
+      publish:
+        description: "Publish a release. A build never publishes by itself."
+        type: choice
+        options: ["false", "true"]
+        required: false
+        default: "false"
+      tag:
+        description: "Release tag to create when publish=true, e.g. v1.87. Empty means no publish."
+        required: false
+        default: ""
+      notes:
+        description: "Release notes for publish=true. Empty means a short generic note."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -131,7 +145,9 @@ jobs:
     needs: [apk, signout]
     # The emulator check reports its own result; it never holds the build back when the emulator
     # itself is the thing that failed.
-    if: always() && needs.apk.result == 'success'
+    # Publishing is an explicit act of its own: a build and its tests never publish, so a
+    # trial run can never replace what people already downloaded.
+    if: always() && needs.apk.result == 'success' && inputs.publish == 'true' && inputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -146,25 +162,36 @@ jobs:
       - name: Publish the signed APK as the latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REL_TAG: ${{ inputs.tag }}
+          REL_NOTES: ${{ inputs.notes }}
         run: |
           set -eu
-          tag="v1.86"
-          asset="JoeSharm-Travel-1.86.apk"
+          tag="$REL_TAG"
+          case "$tag" in
+            v*) ;;
+            *) echo "tag must look like v1.87, got '$tag'"; exit 1 ;;
+          esac
+          version="${tag#v}"
+          asset="JoeSharm-Travel-$version.apk"
           file="out-release/JoeSharm-Travel-release.apk"
           cp "$file" "out-release/$asset"
           sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
           size="$(stat -c %s "out-release/$asset")"
           echo "emulator check: ${{ needs.signout.result }}"
+          echo "tag = $tag"
           echo "sha256 = $sha"
           echo "bytes = $size"
-          notes="Joe Sharm Travel 1.86 (versionCode 92). What changed: the Arabic copy now reads like Arabic - error messages in Egyptian, plurals through the app's own word functions, the WhatsApp line asks for the people count instead of writing it; one reviews screen with an optional trip filter, opened from the admin tools, from the trip page for the desk, and from a new-review notification; the money card sits second on the home screen, under the nearest trip and above the fold; the notifications and the contact numbers moved out of the profile tab into the app settings; and the phone now removes the old push-token rows it wrote itself. No prices, no cancellation terms and no refund policy were touched. sha256: $sha bytes: $size commit: $GITHUB_SHA"
+          notes="$REL_NOTES"
+          if [ -z "$notes" ]; then
+            notes="Joe Sharm Travel $version. sha256: $sha bytes: $size commit: $GITHUB_SHA"
+          fi
           if gh release view "$tag" >/dev/null 2>&1; then
             # A release that already exists keeps the bytes it was published with: re-uploading
             # would change the sha256 people were given for it.
             echo "release $tag already exists - nothing uploaded"
             gh release view "$tag" --json assets --jq '.assets[].name'
           else
-            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.86" --notes "$notes" --latest
+            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel $version" --notes "$notes" --latest
           fi
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
