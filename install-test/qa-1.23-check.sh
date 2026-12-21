@@ -198,7 +198,8 @@ print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
 if scroll_to "Tiran"; then pass "the search finds the Tiran trip"; else fail "the Tiran trip is not found by search"; fi
-tap_text "Tiran"; sleep 9
+# The search box itself contains "Tiran": tap the clickable card, not the field.
+tap_card_text "Tiran"; sleep 9
 adb exec-out screencap -p > "$OUTD/q8b-trip.png"
 say "-- trip page text: $(dump; python3 - <<'PYTXT'
 import re
@@ -259,7 +260,8 @@ fi
 adb shell am force-stop $PKG; sleep 2
 adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
 tap_text "=Account"; sleep 4
-tap_text "Sign out"; sleep 6
+# Sign out is the last row on a long account screen: scroll to it or the tap never happens.
+scroll_to "Sign out"; tap_text "Sign out"; sleep 6
 if wait_text "All kinds of trips" 30; then pass "signed out to the welcome step"; else fail "sign-out did not land on welcome"; fi
 tap_text "=Sign in"; sleep 3
 tap_edit 0; sleep 1; adb shell input text "zezofawzi1+zzadmin@gmail.com"; sleep 2
