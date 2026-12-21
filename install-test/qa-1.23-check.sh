@@ -144,8 +144,12 @@ on_tabs(){ local t; for t in Home Bookings Manage Explore Profile Account; do
 # Opens the signed-in account screen from the tab bar, whichever label this role's tab carries
 # (the desk's fourth tab is Profile, the tourist's is Account) and proves a Sign out row is there.
 open_account(){ local lab; for lab in Profile Account; do
-  if tap_text "=$lab"; then sleep 4; if scroll_to "Sign out"; then return 0; fi; fi
+  if tap_text "=$lab"; then sleep 4; if scroll_to_exact "Sign out"; then return 0; fi; fi
 done; return 1; }
+# Scrolls until an EXACT text is on screen. "Sign out" needs this: the devices card carries the
+# sentence "sign out of the account on it", and a substring match finds that paragraph first and
+# stops at the wrong row, which is exactly how the last two rounds tapped the wrong thing.
+scroll_to_exact(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_exact "$t")" = "yes" ] && return 0; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
 scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
 
@@ -317,7 +321,7 @@ adb shell am force-stop $PKG; sleep 2
 adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
 tap_text "=Account"; sleep 4
 # Sign out is the last row on a long account screen: scroll to it or the tap never happens.
-scroll_to "Sign out"; tap_text "Sign out"; sleep 6
+scroll_to_exact "Sign out"; tap_text "=Sign out"; sleep 6
 if wait_text "All kinds of trips" 30; then pass "signed out to the welcome step"; else fail "sign-out did not land on welcome"; fi
 tap_text "=Sign in"; sleep 3
 clear_edit; adb shell input text "zezofawzi1+zzadmin@gmail.com"; sleep 2
@@ -483,7 +487,7 @@ ensure_app "before the sign-out"
 if [ "$(has_exact 'OK')" = "yes" ]; then tap_text "=OK" || true; sleep 2; fi
 on_tabs || fail "the tab bar is not on screen after the restart"
 open_account || fail "the account screen with a Sign out row never opened"
-tap_text "Sign out"; sleep 8
+tap_text "=Sign out"; sleep 8
 # What is on screen right after the tap is the only way to tell a tap that missed from a screen
 # that did not move: the last round failed here with no record of the screen at all.
 say "-- after the sign-out tap: $(dump; python3 - <<'PYTXT'
