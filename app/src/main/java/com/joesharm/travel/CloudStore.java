@@ -1510,11 +1510,12 @@ final class CloudStore {
             java.util.Map<String,Object> bdata=map(b.j());
             // The booking rules allow only the create-time fields: the refund markers are added
             // later, when a booking is cancelled. Sending them at create is rejected.
-            // The booking rules allow only the create-time fields (hasOnly): the refund markers,
-            // the ticket-scan markers and the phone are not among them, and any extra key makes the
-            // whole create fail with "You are not allowed to do this."
+            // The booking rules allow only the create-time fields (hasOnly): the refund markers and
+            // the ticket-scan markers are not among them, and any extra key makes the whole create
+            // fail with "You are not allowed to do this". The phone IS allowed, so it stays: without
+            // it the desk has no number to call and a second phone in the office never sees it.
             bdata.remove("refundAmount"); bdata.remove("refunded");
-            bdata.remove("usedAt"); bdata.remove("scannedBy"); bdata.remove("phone");
+            bdata.remove("usedAt"); bdata.remove("scannedBy");
             // The create rules name every allowed key, so the two departure keys stay local until
             // the rules learn them: sending them today would fail the whole booking.
             bdata.remove("tripDocId"); bdata.remove("departureKey");
