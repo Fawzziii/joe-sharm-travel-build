@@ -2,6 +2,11 @@
 # One-off maintenance: cancel the booking codes given to it, as the admin account, through the
 # app's own Firestore rules. No console session, no service account key. It prints the final state
 # of every code it was given, so the caller can see "cancelled" in the database, not just a promise.
+#
+# The write is one atomic commit of two documents, exactly what the app's own admin cancel does in
+# its transaction: the booking goes to cancelled, and the trip's date document takes the seats back
+# and names the booking as lastBooking. A single-document patch is refused by the published rules
+# ("Missing or insufficient permissions"), which is why the seats write travels with it.
 name: cancel one test booking
 
 on:
@@ -41,13 +46,8 @@ jobs:
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
           # A push run has no inputs: the one-off code and mode live here for that run.
-          # The booking belongs to the tourist account, and the rules let its owner cancel it
-          # until twelve hours before departure. The admin path was refused: the account is not
-          # in the admins collection as far as the published rules are concerned.
           if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzadmin@gmail.com"; fi
           if [ -z "${CODES:-}" ]; then CODES="34GF4F FNPW24 92YSV2"; fi
-          # The rules refuse a collection query to the owner, so the document is read by its path.
-          if [ -z "${DOC:-}" ]; then DOC=""; fi
           if [ -z "${DRY:-}" ]; then DRY="false"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
@@ -63,28 +63,62 @@ jobs:
           uid=$(echo "$auth" | jq -r '.localId // empty')
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
           echo "signed in as $uid"
-          # The account's own admins document is readable by its owner; it is what admin() tests.
-          adm=$(curl -sS "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/admins/$uid?key=$KEY" -H "Authorization: Bearer $token")
-          echo "admins/$uid -> $(echo "$adm" | jq -r '.fields // .error.message // "empty"' | tr -d '\n' | head -c 300)"
+          adm=$(curl -sS "$base/admins/$uid?key=$KEY" -H "Authorization: Bearer $token")
+          echo "admins/$uid -> $(echo "$adm" | jq -r '.fields // .error.message // "empty"' | tr -d '\n' | head -c 200)"
           for code in $CODES; do
             body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
             rows=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
-            name=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.name][0] // empty')
-            if [ -z "$name" ] && [ -n "${DOC:-}" ]; then
-              name="projects/joe-sharm-travel-demo/databases/(default)/documents/bookings/$DOC"
-              rows="[{\"document\":$(curl -sS "https://firestore.googleapis.com/v1/$name?key=$KEY" -H "Authorization: Bearer $token")}]"
-              name=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.name][0] // empty')
-            fi
-            status=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.fields.status.stringValue][0] // empty')
-            if [ -z "$name" ]; then echo "$code: no booking document found"; continue; fi
-            echo "$code: found, status=$status"
-            echo "$code: fields=$(echo "$rows" | jq -c '[.[] | select(.document) | .document.fields][0]')"
+            doc=$(echo "$rows" | jq -c '[.[] | select(.document) | .document][0] // empty')
+            if [ -z "$doc" ]; then echo "$code: no booking document found"; continue; fi
+            name=$(echo "$doc" | jq -r '.name')
+            status=$(echo "$doc" | jq -r '.fields.status.stringValue // ""')
+            bid=$(echo "$doc" | jq -r '.fields.id.stringValue // ""')
+            trip=$(echo "$doc" | jq -r '.fields.tripId.stringValue // ""')
+            date=$(echo "$doc" | jq -r '.fields.date.stringValue // ""')
+            seats=$(echo "$doc" | jq -r '.fields.seats.integerValue // "1"')
+            utime=$(echo "$doc" | jq -r '.updateTime')
+            echo "$code: $name status=$status seats=$seats date=$date trip=$trip"
             if [ "${DRY:-false}" = "true" ]; then echo "$code: dry run, nothing written"; continue; fi
             if [ "$status" = "cancelled" ]; then echo "$code: already cancelled"; continue; fi
+            # The trip date document takes the seats back, capped at the total: the app's own rule.
+            dname=""; newLeft=""
+            if [ -n "$trip" ] && [ -n "$date" ]; then
+              enc=$(printf '%s' "$date" | jq -sRr @uri)
+              d=$(curl -sS "$base/trips/$trip/dates/$enc?key=$KEY" -H "Authorization: Bearer $token")
+              dname=$(echo "$d" | jq -r '.name // empty')
+              if [ -n "$dname" ]; then
+                left=$(echo "$d" | jq -r '.fields.seatsLeft.integerValue // "0"')
+                total=$(echo "$d" | jq -r '.fields.seatsTotal.integerValue // ""')
+                newLeft=$(( left + seats ))
+                if [ -n "$total" ] && [ "$newLeft" -gt "$total" ]; then newLeft=$total; fi
+                dutime=$(echo "$d" | jq -r '.updateTime')
+                echo "$code: date doc $dname seatsLeft=$left total=$total -> $newLeft"
+              else
+                echo "$code: no trip date document, the booking write travels alone"
+              fi
+            fi
             now=$(date +%s%3N)
-            patch=$(jq -nc --arg u "$uid" --arg t "$now" '{fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$u},cancelledAt:{integerValue:$t}}}')
-            out=$(curl -sS -X PATCH "https://firestore.googleapis.com/v1/$name?updateMask.fieldPaths=status&updateMask.fieldPaths=cancelledBy&updateMask.fieldPaths=cancelledAt&key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$patch")
-            echo "$code: $(echo "$out" | jq -r '.fields.status.stringValue // .error.message // "no response"')"
+            if [ -n "$dname" ]; then
+              payload=$(jq -nc --arg bn "$name" --arg dn "$dname" --arg uid "$uid" --argjson ts "$now" \
+                --arg bid "$bid" --argjson left "$newLeft" --arg bt "$utime" --arg dt "$dutime" \
+                '{writes:[
+                  {update:{name:$bn,fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$uid},cancelledAt:{integerValue:($ts|tostring)}}},
+                   updateMask:{fieldPaths:["status","cancelledBy","cancelledAt"]},
+                   currentDocument:{updateTime:$bt}},
+                  {update:{name:$dn,fields:{seatsLeft:{integerValue:($left|tostring)},lastBooking:{stringValue:$bid}}},
+                   updateMask:{fieldPaths:["seatsLeft","lastBooking"]},
+                   currentDocument:{updateTime:$dt}}
+                ]}')
+            else
+              payload=$(jq -nc --arg bn "$name" --arg uid "$uid" --argjson ts "$now" --arg bt "$utime" \
+                '{writes:[
+                  {update:{name:$bn,fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$uid},cancelledAt:{integerValue:($ts|tostring)}}},
+                   updateMask:{fieldPaths:["status","cancelledBy","cancelledAt"]},
+                   currentDocument:{updateTime:$bt}}
+                ]}')
+            fi
+            out=$(curl -sS -X POST "$base:commit?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$payload")
+            echo "$code: commit -> $(echo "$out" | jq -r 'if .error then "REFUSED: " + .error.message else "ok, " + ((.writeResults|length)|tostring) + " writes" end')"
           done
           echo "-- final state"
           for code in $CODES; do
