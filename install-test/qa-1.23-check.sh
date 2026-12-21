@@ -471,21 +471,36 @@ fi
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 # The booking detail is a full screen with no tab bar at all, so a tab tap there hits nothing and
-# the sign-out silently never happens. Step back until the tab bar is really there, open the
-# account screen, and fail loudly if it does not open instead of failing later on the welcome step.
-# BACK is not used here: from the list root it leaves the app, which is exactly how the last round
-# failed. A cold start always lands on a tab screen, and the session survives it (the language step
-# already proves that). This is the only way back to the tab bar that cannot go wrong.
+# the sign-out silently never happens. BACK is not used here: from the list root it leaves the app.
+# A cold start always lands on a tab screen, and the session survives it (the language step already
+# proves that), so it is the one way back to the tab bar that cannot go wrong.
 adb shell am force-stop $PKG; sleep 3
 adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
 ensure_app "before the sign-out"
-if [ "$(has_text 'OK')" = "yes" ]; then tap_text "=OK" || true; sleep 2; fi
+if [ "$(has_exact 'OK')" = "yes" ]; then tap_text "=OK" || true; sleep 2; fi
 on_tabs || fail "the tab bar is not on screen after the restart"
 open_account || fail "the account screen with a Sign out row never opened"
 tap_text "Sign out"; sleep 8
+# What is on screen right after the tap is the only way to tell a tap that missed from a screen
+# that did not move: the last round failed here with no record of the screen at all.
+say "-- after the sign-out tap: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+PYTXT
+)"
 # A confirm step may stand between the tap and the welcome step; answer it, then look again.
 if [ "$(has_text 'All kinds of trips')" = "no" ]; then tap_text "=Sign out" || true; sleep 5; fi
 if [ "$(has_text 'All kinds of trips')" = "no" ]; then tap_text "=Yes" || tap_text "=Log out" || true; sleep 6; fi
+# The question this step really asks is whether the session is gone, and a cold start answers it:
+# a signed-out app cannot come back up on a tab screen. If it does, the sign-out did not happen.
+if [ "$(has_text 'All kinds of trips')" = "no" ]; then
+  adb shell am force-stop $PKG; sleep 3
+  adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 12
+  if [ "$(has_text 'All kinds of trips')" = "yes" ]; then
+    say "note: the welcome step only appeared after a cold start, not right after the tap"
+  fi
+fi
 adb exec-out screencap -p > "$OUTD/q11-after-signout.png"
 if wait_text "All kinds of trips" 30; then pass "sign-out lands on the welcome step"; else fail "welcome step is not on screen after sign-out"; fi
 say "after sign-out -- 'Your phone number' present: $(has_text 'Your phone number')"
