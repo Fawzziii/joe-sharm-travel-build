@@ -2361,9 +2361,24 @@ final class CloudStore {
         }
         if (!m.containsKey("readAt")) m.put("readAt", 0);
         if (!m.containsKey("count")) m.put("count", 1);
-        db.collection("notifs").document(uid).collection("items").document(id)
-          .set(m, SetOptions.merge())
-          .addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif write failed", e));
+        // A row that already exists may only lose five keys to a client: readAt, count, createdAt,
+        // args and needsReply. A merge set re-sends the immutable ones (type, role, refId, titleKey,
+        // expiresAt, dedupeKey) and the whole write is refused, so an existing row is updated with
+        // exactly the keys the rules allow and a new row is created whole.
+        final DocumentReference row = db.collection("notifs").document(uid).collection("items").document(id);
+        final Map<String,Object> full = new HashMap<String,Object>(m);
+        row.get(Source.SERVER).addOnCompleteListener(t -> {
+            boolean exists = t.isSuccessful() && t.getResult() != null && t.getResult().exists();
+            if (!exists) {
+                row.set(full).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif write failed", e));
+                return;
+            }
+            Map<String,Object> upd = new HashMap<String,Object>();
+            for (String k : new String[]{"readAt", "count", "createdAt", "args", "needsReply"})
+                if (full.containsKey(k)) upd.put(k, full.get(k));
+            if (upd.isEmpty()) return;
+            row.update(upd).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif update failed", e));
+        });
     }
 
     /** The newest activity lines, live. Caller removes the listener when its sheet closes. */
