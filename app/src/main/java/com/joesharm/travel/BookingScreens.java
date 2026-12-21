@@ -1001,7 +1001,8 @@ abstract class BookingScreens extends ExtraScreens {
         for (Store.Booking b2 : scoped) {
             if (staff && isTestBooking(b2)) continue;
             if (staff && !dateMatches(b2, bookingDateFilter)) continue;
-            if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "")) all.add(b2);
+            if (bookingMatches(b2, staff ? bookingPayFilter : "", staff ? bookingSearch : "",
+                    store.localPhone(b2.id))) all.add(b2);
         }
         if (all.isEmpty()) {
             b.addView(tv(T("no_booking_match"), 15, MUTED, false), lp(20));
@@ -1033,7 +1034,9 @@ abstract class BookingScreens extends ExtraScreens {
             {
                 // The pill states the booking's own state, in colour and in words.
                 boolean live = !k.cancelled();
-                TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
+                // The list says what the detail says: a guest who boarded is not just "booked".
+                boolean boarded = live && k.usedAt > 0;
+                TextView pill = tv(!live ? T("cancelled_tag") : boarded ? T("st_boarded") : T("st_booked"), 12,
                         live ? 0xFF157347 : 0xFFC0392B, true);
                 pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
                 pill.setGravity(Gravity.CENTER);
