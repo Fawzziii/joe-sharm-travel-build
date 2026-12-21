@@ -903,6 +903,11 @@ abstract class UiHelpers extends UiWidgets {
 
     /** Admin bookings filter: a payment-state chip plus a name/code/title search. Pure, so tests cover it. */
     static boolean bookingMatches(Store.Booking k, String payFilter, String q) {
+        return bookingMatches(k, payFilter, q, "");
+    }
+
+    /** The same filter, plus the number on this phone for a booking the database never carried. */
+    static boolean bookingMatches(Store.Booking k, String payFilter, String q, String localPhone) {
         if ("cancelled".equals(payFilter)) {
             if (!k.cancelled()) return false;
         } else if ("paid".equals(payFilter)) {
@@ -915,8 +920,23 @@ abstract class UiHelpers extends UiWidgets {
         if (q == null) return true;
         q = q.trim().toLowerCase();
         if (q.isEmpty()) return true;
-        return k.name.toLowerCase().contains(q) || k.code.toLowerCase().contains(q)
-                || k.title.toLowerCase().contains(q);
+        if (k.name.toLowerCase().contains(q) || k.code.toLowerCase().contains(q)
+                || k.title.toLowerCase().contains(q)) return true;
+        // A number typed with its country code, spaces or dashes still finds the booking.
+        String want = digitsOnly(q);
+        if (want.isEmpty()) return false;
+        return digitsOnly(k.phone).contains(want) || digitsOnly(localPhone).contains(want);
+    }
+
+    /** Digits only, so "+20 100-000-0001" and "01000000001" can meet. */
+    static String digitsOnly(String v) {
+        if (v == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < v.length(); i++) {
+            char c = v.charAt(i);
+            if (c >= '0' && c <= '9') sb.append(c);
+        }
+        return sb.toString();
     }
 
 
