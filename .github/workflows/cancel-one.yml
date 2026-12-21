@@ -35,7 +35,7 @@ jobs:
           ZZ_PASS: ${{ secrets.ZZ_PASS }}
           CODES: ${{ inputs.codes }}
           DRY: ${{ inputs.dry }}
-          KEY: AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
+          KEY: AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E
         run: |
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
