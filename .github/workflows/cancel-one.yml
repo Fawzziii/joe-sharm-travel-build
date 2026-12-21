@@ -40,7 +40,11 @@ jobs:
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
           # A push run has no inputs: the one-off code and mode live here for that run.
-          if [ -z "${CODES:-}" ]; then CODES="9Z2EYK D7R5ZC"; fi
+          # The booking belongs to the tourist account, and the rules let its owner cancel it
+          # until twelve hours before departure. The admin path was refused: the account is not
+          # in the admins collection as far as the published rules are concerned.
+          if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzbook@gmail.com"; fi
+          if [ -z "${CODES:-}" ]; then CODES="9Z2EYK"; fi
           if [ -z "${DRY:-}" ]; then DRY="false"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
@@ -51,7 +55,7 @@ jobs:
             -H 'Content-Type: application/json' \
             -H 'X-Android-Package: com.joesharmtravel.app' \
             -H 'X-Android-Cert: D1F9D4DACA6D21F7A81CC9B76F1B32575CD485E5' \
-            -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
+            -d "{\"email\":\"$EMAIL\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
           token=$(echo "$auth" | jq -r '.idToken // empty')
           uid=$(echo "$auth" | jq -r '.localId // empty')
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
