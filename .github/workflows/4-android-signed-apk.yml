@@ -145,8 +145,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          tag="v1.23"
-          asset="JoeSharm-Travel-1.23.apk"
+          tag="v1.86"
+          asset="JoeSharm-Travel-1.86.apk"
           file="out-release/JoeSharm-Travel-release.apk"
           cp "$file" "out-release/$asset"
           sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
@@ -154,14 +154,14 @@ jobs:
           echo "emulator check: ${{ needs.signout.result }}"
           echo "sha256 = $sha"
           echo "bytes = $size"
-          notes="Joe Sharm Travel 1.23 (versionCode 24). The full review list: booking is refused when a trip has no departure, the trip page keeps one price bar, prices and the price filter use one currency, no rating or popularity claim appears before a real review, empty categories are hidden, the guest is asked to sign in for favourites, the profile email is never cut, dates carry their year, free cancellation states its 12 hour window, the admin list shows seats not departures, the admin summary rows open the bookings they count, support sits under the trips in Manage, the privacy page and the delete flow now say and do exactly what happens. sha256: $sha bytes: $size commit: $GITHUB_SHA"
+          notes="Joe Sharm Travel 1.86 (versionCode 92). What changed: the Arabic copy now reads like Arabic - error messages in Egyptian, plurals through the app's own word functions, the WhatsApp line asks for the people count instead of writing it; one reviews screen with an optional trip filter, opened from the admin tools, from the trip page for the desk, and from a new-review notification; the money card sits second on the home screen, under the nearest trip and above the fold; the notifications and the contact numbers moved out of the profile tab into the app settings; and the phone now removes the old push-token rows it wrote itself. No prices, no cancellation terms and no refund policy were touched. sha256: $sha bytes: $size commit: $GITHUB_SHA"
           if gh release view "$tag" >/dev/null 2>&1; then
             # A release that already exists keeps the bytes it was published with: re-uploading
             # would change the sha256 people were given for it.
             echo "release $tag already exists - nothing uploaded"
             gh release view "$tag" --json assets --jq '.assets[].name'
           else
-            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.23" --notes "$notes" --latest
+            gh release create "$tag" "out-release/$asset" --target "$GITHUB_SHA" --title "Joe Sharm Travel 1.86" --notes "$notes" --latest
           fi
           echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
           echo "LATEST ALIAS: https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/$asset"
