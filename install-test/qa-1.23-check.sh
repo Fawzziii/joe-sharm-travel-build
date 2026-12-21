@@ -301,6 +301,9 @@ for c in re.findall(r'text="([^"]+)"',x):
 PYCODE
 )
 say "booking code: [$CODE]"
+# The code is written down the moment it exists, not when the cancel is reached: if this script
+# dies anywhere after this line, the round's cleanup job still knows which booking it created.
+if [ -n "$CODE" ]; then printf '%s\n' "$CODE" > "$OUTD/qa-booking-code.txt"; fi
 if [ -n "$CODE" ]; then pass "confirmation screen shows the booking code $CODE"; else fail "no booking code on the confirmation screen"; fi
 adb shell input keyevent 4; sleep 3
 tap_text "=Bookings"; sleep 8
