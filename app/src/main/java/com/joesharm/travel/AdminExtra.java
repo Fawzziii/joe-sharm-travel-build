@@ -271,12 +271,22 @@ class AdminExtra {
         StringBuilder sb = new StringBuilder();
         sb.append("code,trip,date,seats,name,phone,pickup,status,amount,paid,currency\n");
         List<Store.Booking> all = m.staffBookings();
+        // The file is the screen: the date chips on the bookings list narrow what is exported too,
+        // otherwise the desk mails the accountant a month when it meant to send one day.
+        if (!m.bookingDateFilter.isEmpty()) {
+            String day = "today".equals(m.bookingDateFilter) ? today() : tomorrow();
+            List<Store.Booking> keep = new java.util.ArrayList<Store.Booking>();
+            for (Store.Booking k : all)
+                if (k.date != null && k.date.length() >= 10 && k.date.substring(0, 10).equals(day)) keep.add(k);
+            all = keep;
+        }
         for (Store.Booking k : all) {
             sb.append(q(k.code)).append(",")
               .append(q(k.title)).append(",")
               .append(q(k.date)).append(",")
               .append(k.seats).append(",")
               .append(q(k.name)).append(",")
+              .append(q(phoneOf(m, k))).append(",")
               .append(q(k.pickup)).append(",")
               .append(q(k.status)).append(",")
               .append(k.totalShown()).append(",")
@@ -284,6 +294,12 @@ class AdminExtra {
               .append("USD").append("\n");
         }
         return sb.toString();
+    }
+
+    /** The number the desk can actually call: the booking's own, or the one saved on this phone. */
+    static String phoneOf(MainActivity m, Store.Booking k) {
+        if (k.phone != null && !k.phone.isEmpty()) return k.phone;
+        return m.store.localPhone(k.id);
     }
 
     static String q(String v) {
@@ -1011,6 +1027,56 @@ class AdminExtra {
     }
 
 
+
+    /** One tap at the end of a departure records everyone still unaccounted for as a no-show.
+     *  One confirmation for the whole boat, and every write reports its own failure. */
+    static void confirmNoShows(final MainActivity m, final List<Store.Booking> left) {
+        if (left.isEmpty()) return;
+        if (m.store.cloud == null) { m.toast(m.T("err_generic")); return; }
+        LinearLayout f = new LinearLayout(m);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(m.dp(24), m.dp(24), m.dp(24), m.dp(20));
+        f.addView(m.tv(m.T("mark_no_shows"), 20, MainActivity.NAVY, true));
+        f.addView(m.tv(m.T("mark_no_shows_q"), 13, 0xFF4A5560, false), m.lp(8));
+        final android.app.Dialog dlg = m.sheet(f);
+        Button keep = m.btn(m.T("keep_booking"), MainActivity.CORAL);
+        keep.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { dlg.dismiss(); }
+        });
+        f.addView(keep, m.lp(16));
+        TextView yes = m.textLink(m.T("mark_no_shows_yes"));
+        yes.setTextColor(0xFFC0392B);
+        yes.setGravity(Gravity.CENTER);
+        yes.setPadding(0, m.dp(14), 0, 0);
+        yes.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                dlg.dismiss();
+                Store.User me = m.store.session();
+                final String by = me == null || me.name == null ? "" : me.name;
+                final int[] leftToWrite = {left.size()};
+                final int[] okCount = {0};
+                for (final Store.Booking k : left) {
+                    m.store.cloud.markNoShow(k.id, by, new CloudStore.Done<Void>() {
+                        public void ok(Void x) {
+                            k.status = "noShow";
+                            k.noShowBy = by;
+                            k.noShowAt = System.currentTimeMillis();
+                            okCount[0]++;
+                            if (--leftToWrite[0] == 0) m.render();
+                        }
+                        public void fail(Exception e) {
+                            android.util.Log.e("JSNoShow", "mark failed for " + k.id + ": " + e);
+                            if (--leftToWrite[0] == 0) m.render();
+                        }
+                    });
+                }
+                m.toast(m.T("no_show_done"));
+            }
+        });
+        f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        dlg.show();
+    }
+
     /** ADM-01: who is on the boat, one card per departure under its day, with the boarding count. */
     static void manifestScreen(final MainActivity m, LinearLayout b) {
         List<Store.Booking> all = m.staffBookings();
@@ -1073,6 +1139,19 @@ class AdminExtra {
             head.addView(count);
             if (m.rtl()) m.mirrorRow(head);
             c.addView(head);
+            // The dock's last job of the day: everyone still unaccounted for did not come.
+            if (pending > 0) {
+                final List<Store.Booking> left = new java.util.ArrayList<Store.Booking>();
+                for (Store.Booking k : rows)
+                    if (k.usedAt <= 0 && !"noShow".equals(k.status) && !k.cancelled()) left.add(k);
+                TextView ns = m.tv(m.T("mark_no_shows"), 13, 0xFFC0392B, true);
+                ns.setPadding(0, m.dp(8), 0, m.dp(2));
+                ns.setMinHeight(m.dp(44));
+                ns.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { confirmNoShows(m, left); }
+                });
+                c.addView(ns);
+            }
             // A 4dp bar says the same thing at a glance: how much of the boat has boarded.
             FrameLayout track = new FrameLayout(m);
             track.setBackground(m.round(0xFFEDE6D6, 2));
