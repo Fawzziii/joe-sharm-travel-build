@@ -656,10 +656,22 @@ public class AppTest {
         weekly.weekdays = "6";
         weekly.time = "10:00";
         s.addTrip(weekly);
-        java.util.List<Store.Departure> wd = s.departures(weekly.id);
-        assertTrue("thirteen Saturdays in ninety days, got " + wd.size(), wd.size() >= 12 && wd.size() <= 14);
-        for (Store.Departure d : wd) {
-            java.util.Calendar c = Sched.parse(d.start);
+        // A fixed start date. A test that reads the clock passes on most days and fails on the ones
+        // where the window shifts, which says nothing about the schedule and stops every release.
+        java.util.Calendar base = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
+        base.clear();
+        base.set(2026, java.util.Calendar.MARCH, 2, 8, 0, 0);   // a Monday
+        java.util.List<String> wd = Sched.starts(weekly, base, Sched.HORIZON_DAYS);
+        // The expected number comes from the same window, not from a number typed by hand.
+        int saturdays = 0;
+        java.util.Calendar walk = (java.util.Calendar) base.clone();
+        for (int i = 0; i < Sched.HORIZON_DAYS; i++) {
+            if (Sched.isoWeekday(walk) == 6) saturdays++;
+            walk.add(java.util.Calendar.DAY_OF_MONTH, 1);
+        }
+        assertEquals("one departure per Saturday in the window", saturdays, wd.size());
+        for (String start : wd) {
+            java.util.Calendar c = Sched.parse(start);
             assertEquals("only Saturdays", 6, Sched.isoWeekday(c));
             assertEquals(10, c.get(java.util.Calendar.HOUR_OF_DAY));
         }
