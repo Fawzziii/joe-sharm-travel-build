@@ -43,11 +43,11 @@ jobs:
           # The booking belongs to the tourist account, and the rules let its owner cancel it
           # until twelve hours before departure. The admin path was refused: the account is not
           # in the admins collection as far as the published rules are concerned.
-          if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzbook@gmail.com"; fi
+          if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzadmin@gmail.com"; fi
           if [ -z "${CODES:-}" ]; then CODES="9Z2EYK"; fi
           # The rules refuse a collection query to the owner, so the document is read by its path.
           if [ -z "${DOC:-}" ]; then DOC="9KPmgXXvtpd4GmVEGIcG"; fi
-          if [ -z "${DRY:-}" ]; then DRY="false"; fi
+          if [ -z "${DRY:-}" ]; then DRY="true"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
           base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
@@ -62,6 +62,9 @@ jobs:
           uid=$(echo "$auth" | jq -r '.localId // empty')
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
           echo "signed in as $uid"
+          # The account's own admins document is readable by its owner; it is what admin() tests.
+          adm=$(curl -sS "https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents/admins/$uid?key=$KEY" -H "Authorization: Bearer $token")
+          echo "admins/$uid -> $(echo "$adm" | jq -r '.fields // .error.message // "empty"' | tr -d '\n' | head -c 300)"
           for code in $CODES; do
             body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
             rows=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
