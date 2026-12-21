@@ -124,6 +124,15 @@ PYCARD
 }
 fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
+# BACK until the tab bar is really on screen again (a detail screen has none). 1 if it never comes.
+to_tabs(){ local i=0; while [ $i -lt 4 ]; do
+  if [ "$(has_text 'Explore')" = "yes" ] && [ "$(has_text 'Bookings')" = "yes" ]; then return 0; fi
+  adb shell input keyevent 4; sleep 3; i=$((i+1)); done; return 1; }
+# Opens the signed-in account screen from the tab bar, whichever label this role's tab carries
+# (the desk's fourth tab is Profile, the tourist's is Account) and proves a Sign out row is there.
+open_account(){ local lab; for lab in Profile Account; do
+  if tap_text "=$lab"; then sleep 4; if scroll_to "Sign out"; then return 0; fi; fi
+done; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
 scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
 
@@ -448,12 +457,13 @@ fi
 # follows the run is what says whether they are cancelled.
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
-# The booking detail is a full screen with no tab bar at all: step back to the list first.
-# The desk's fourth tab is Profile; the tourist's is Account, so both are tried, desk first.
-adb shell input keyevent 4; sleep 3
+# The booking detail is a full screen with no tab bar at all, so a tab tap there hits nothing and
+# the sign-out silently never happens. Step back until the tab bar is really there, open the
+# account screen, and fail loudly if it does not open instead of failing later on the welcome step.
 close_keyboard
-tap_text "=Profile" || tap_text "=Account"; sleep 4
-scroll_to "Sign out"; tap_text "Sign out"; sleep 8
+to_tabs || fail "the tab bar did not come back after the booking detail"
+open_account || fail "the account screen with a Sign out row never opened"
+tap_text "Sign out"; sleep 8
 # A confirm step may stand between the tap and the welcome step; answer it, then look again.
 if [ "$(has_text 'All kinds of trips')" = "no" ]; then tap_text "=Sign out" || true; sleep 5; fi
 if [ "$(has_text 'All kinds of trips')" = "no" ]; then tap_text "=Yes" || tap_text "=Log out" || true; sleep 6; fi
