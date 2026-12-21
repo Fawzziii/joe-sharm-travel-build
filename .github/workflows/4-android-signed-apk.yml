@@ -141,6 +141,92 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+  qa-clean:
+    # A round leaves nothing behind. The booking it made is read back from the database here, and if
+    # it is still confirmed it is cancelled with the same two-document commit the app's own admin
+    # cancel uses. A round that cannot prove its booking is cancelled fails, even when the emulator
+    # script died before it reached its own cancel step.
+    needs: signout
+    if: always() && needs.signout.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: joe-sharm-qa-check-${{ github.sha }}
+          path: qa-out
+      - name: Read the round's booking back and cancel it if it is still confirmed
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          KEY: AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
+        run: |
+          set -eu
+          file=$(find qa-out -name 'qa-booking-code.txt' 2>/dev/null | head -n 1)
+          if [ -z "${file:-}" ]; then echo "no booking was created in this round: nothing to cancel"; exit 0; fi
+          CODE=$(tr -d ' \r\n' < "$file")
+          if [ -z "$CODE" ]; then echo "the booking code file is empty: nothing to cancel"; exit 0; fi
+          echo "the round's booking: $CODE"
+          if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
+          base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
+          auth=$(curl -sS -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" \
+            -H 'Content-Type: application/json' \
+            -H 'X-Android-Package: com.joesharmtravel.app' \
+            -H 'X-Android-Cert: D1F9D4DACA6D21F7A81CC9B76F1B32575CD485E5' \
+            -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
+          token=$(echo "$auth" | jq -r '.idToken // empty')
+          uid=$(echo "$auth" | jq -r '.localId // empty')
+          if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
+          read_doc() {
+            body=$(jq -nc --arg c "$CODE" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
+            curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c '[.[] | select(.document) | .document][0] // empty'
+          }
+          doc=$(read_doc)
+          if [ -z "$doc" ]; then echo "::error::$CODE has no booking document"; exit 1; fi
+          status=$(echo "$doc" | jq -r '.fields.status.stringValue // ""')
+          echo "$CODE: status=$status"
+          if [ "$status" = "cancelled" ]; then echo "$CODE: already cancelled in the database, the round left nothing behind"; exit 0; fi
+          name=$(echo "$doc" | jq -r '.name')
+          bid=$(echo "$doc" | jq -r '.fields.id.stringValue // ""')
+          trip=$(echo "$doc" | jq -r '.fields.tripId.stringValue // ""')
+          date=$(echo "$doc" | jq -r '.fields.date.stringValue // ""')
+          seats=$(echo "$doc" | jq -r '.fields.seats.integerValue // "1"')
+          utime=$(echo "$doc" | jq -r '.updateTime')
+          dname=""; newLeft=""; dutime=""
+          if [ -n "$trip" ] && [ -n "$date" ]; then
+            enc=$(printf '%s' "$date" | jq -sRr @uri)
+            d=$(curl -sS "$base/trips/$trip/dates/$enc?key=$KEY" -H "Authorization: Bearer $token")
+            dname=$(echo "$d" | jq -r '.name // empty')
+            if [ -n "$dname" ]; then
+              left=$(echo "$d" | jq -r '.fields.seatsLeft.integerValue // "0"')
+              total=$(echo "$d" | jq -r '.fields.seatsTotal.integerValue // ""')
+              newLeft=$(( left + seats ))
+              if [ -n "$total" ] && [ "$newLeft" -gt "$total" ]; then newLeft=$total; fi
+              dutime=$(echo "$d" | jq -r '.updateTime')
+            fi
+          fi
+          now=$(date +%s%3N)
+          if [ -n "$dname" ]; then
+            payload=$(jq -nc --arg bn "$name" --arg dn "$dname" --arg uid "$uid" --argjson ts "$now" \
+              --arg bid "$bid" --argjson left "$newLeft" --arg bt "$utime" --arg dt "$dutime" \
+              '{writes:[
+                {update:{name:$bn,fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$uid},cancelledAt:{integerValue:($ts|tostring)}}},updateMask:{fieldPaths:["status","cancelledBy","cancelledAt"]},currentDocument:{updateTime:$bt}},
+                {update:{name:$dn,fields:{seatsLeft:{integerValue:($left|tostring)},lastBooking:{stringValue:$bid}}},updateMask:{fieldPaths:["seatsLeft","lastBooking"]},currentDocument:{updateTime:$dt}}
+              ]}')
+          else
+            payload=$(jq -nc --arg bn "$name" --arg uid "$uid" --argjson ts "$now" --arg bt "$utime" \
+              '{writes:[
+                {update:{name:$bn,fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$uid},cancelledAt:{integerValue:($ts|tostring)}}},updateMask:{fieldPaths:["status","cancelledBy","cancelledAt"]},currentDocument:{updateTime:$bt}}
+              ]}')
+          fi
+          out=$(curl -sS -X POST "$base:commit?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$payload")
+          echo "$CODE: commit -> $(echo "$out" | jq -r 'if .error then "REFUSED: " + .error.message else "ok" end')"
+          doc=$(read_doc)
+          status=$(echo "$doc" | jq -r '.fields.status.stringValue // ""')
+          if [ "$status" = "cancelled" ]; then echo "$CODE: cancelled by the cleanup, verified in the database"; exit 0; fi
+          echo "::error::$CODE is still $status after the cleanup"
+          exit 1
+
   publish:
     needs: [apk, signout]
     # The emulator check reports its own result; it never holds the build back when the emulator
