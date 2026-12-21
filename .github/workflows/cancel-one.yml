@@ -43,8 +43,10 @@ jobs:
           # The booking belongs to the tourist account, and the rules let its owner cancel it
           # until twelve hours before departure. The admin path was refused: the account is not
           # in the admins collection as far as the published rules are concerned.
-          if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzadmin@gmail.com"; fi
-          if [ -z "${CODES:-}" ]; then CODES="9Z2EYK D7R5ZC"; fi
+          if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzbook@gmail.com"; fi
+          if [ -z "${CODES:-}" ]; then CODES="9Z2EYK"; fi
+          # The rules refuse a collection query to the owner, so the document is read by its path.
+          if [ -z "${DOC:-}" ]; then DOC="9KPmgXXvtpd4GmVEGIcG"; fi
           if [ -z "${DRY:-}" ]; then DRY="false"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
@@ -64,6 +66,11 @@ jobs:
             body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
             rows=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
             name=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.name][0] // empty')
+            if [ -z "$name" ] && [ -n "${DOC:-}" ]; then
+              name="projects/joe-sharm-travel-demo/databases/(default)/documents/bookings/$DOC"
+              rows="[{\"document\":$(curl -sS "https://firestore.googleapis.com/v1/$name?key=$KEY" -H "Authorization: Bearer $token")}]"
+              name=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.name][0] // empty')
+            fi
             status=$(echo "$rows" | jq -r '[.[] | select(.document) | .document.fields.status.stringValue][0] // empty')
             if [ -z "$name" ]; then echo "$code: no booking document found"; continue; fi
             echo "$code: found, status=$status"
