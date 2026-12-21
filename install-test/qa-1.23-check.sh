@@ -333,6 +333,29 @@ else
   fail "the booking card was not tappable"
 fi
 
+# 5c. the booking this run made is cancelled again: no test booking stays live in the database.
+if [ -n "$CODE" ]; then
+  tap_text "=Bookings" || true; sleep 5
+  if tap_card_text "$CODE"; then
+    sleep 8
+    if tap_text "=Cancel booking"; then
+      sleep 4
+      if tap_text "=Yes, cancel"; then
+        sleep 14
+        say "cancel requested for $CODE"
+        # Reopen the list and read the state back: only the database can say "cancelled".
+        tap_text "=Bookings" || true; sleep 5
+        if scroll_to "$CODE"; then
+          if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled"
+          else fail "the test booking $CODE still does not read cancelled"; fi
+        else fail "the test booking $CODE left the list before it could be read"; fi
+      else fail "the cancel sheet has no confirm"; fi
+    else fail "the booking detail has no cancel action for $CODE"; fi
+  else fail "the test booking $CODE was not found in the admin list"; fi
+else
+  say "note: no booking was made in this run, nothing to cancel"
+fi
+
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account" || tap_text "=Profile"; sleep 4
 scroll_to "Sign out"; tap_text "Sign out"; sleep 8
