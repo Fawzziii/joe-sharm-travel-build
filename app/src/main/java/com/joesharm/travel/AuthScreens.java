@@ -1048,6 +1048,10 @@ abstract class AuthScreens extends UiHelpers {
         part.setVisibility(View.GONE);
         final TextView err = tv(T("refund_over"), 13, RED, false);
         err.setVisibility(View.GONE);
+        // The confirm is grey until a decision is picked. Without a word here that press looks
+        // broken and says nothing; the reason sheet already answers the same silence the same way.
+        final TextView hint = tv(T("pick_refund"), 13, MUTED, false);
+        hint.setVisibility(chosen[0] < 0 ? View.VISIBLE : View.GONE);
         final TextView confirm = tv(T("confirm_cancellation"), 15, 0xFF9AA0A6, true);
         confirm.setGravity(Gravity.CENTER);
         confirm.setPadding(dp(8), dp(14), dp(8), dp(8));
@@ -1073,6 +1077,7 @@ abstract class AuthScreens extends UiHelpers {
                     ready = ready && !over && v >= 0;
                 }
                 confirm.setTextColor(ready ? 0xFFC0392B : 0xFF9AA0A6);
+                hint.setVisibility(ready ? View.GONE : View.VISIBLE);
             }
         };
         for (int i = 0; i < labels.length; i++) {
@@ -1107,6 +1112,7 @@ abstract class AuthScreens extends UiHelpers {
                 store.adminCancel(k.id, reason, amount, after);
             }
         });
+        f.addView(hint, lp(8));
         f.addView(confirm, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView back = tv(T("back"), 15, NAVY, true);
@@ -1184,7 +1190,9 @@ abstract class AuthScreens extends UiHelpers {
                 if (chosen[0] < 0) return;
                 if (busy) return;
                 dlg.dismiss();
-                busy = true;
+                // The desk's request is not in flight yet: the refund sheet is the next step, and it
+                // owns the busy flag from the moment it sends. Setting it here made the second
+                // sheet's confirm a dead button - it returned on a flag that was already true.
                 final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
                     public void fail(Exception e) { busy = false; showError(e); }
