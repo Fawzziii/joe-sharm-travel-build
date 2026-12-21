@@ -448,6 +448,8 @@ fi
 # follows the run is what says whether they are cancelled.
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
+# The booking detail is a full screen with no tab bar: step back to the list before the tabs.
+if [ "$(has_text 'Profile')" = "no" ] && [ "$(has_text 'Account')" = "no" ]; then adb shell input keyevent 4; sleep 3; fi
 close_keyboard
 tap_text "=Account" || tap_text "=Profile"; sleep 4
 scroll_to "Sign out"; tap_text "Sign out"; sleep 8
