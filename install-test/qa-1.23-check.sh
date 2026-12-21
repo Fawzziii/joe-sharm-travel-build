@@ -314,7 +314,7 @@ PYTXT
     # Close everything and open the booking again: only a fresh read from the database counts.
     adb shell input keyevent 4; sleep 3
     tap_text "=Bookings" || true; sleep 4
-    tap_card "Tiran"; sleep 7
+    tap_card_text "Tiran"; sleep 7
     say "-- after reopening the booking: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
