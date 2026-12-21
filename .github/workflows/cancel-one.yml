@@ -35,7 +35,7 @@ jobs:
           ZZ_PASS: ${{ secrets.ZZ_PASS }}
           CODES: ${{ inputs.codes }}
           DRY: ${{ inputs.dry }}
-          KEY: AIzaSyDta8rzDq4wqzJODMekNdiICgPX9J6IP6E
+          KEY: AIzaSyBfWvIH04tv3jyd_QM7-V9ybXH3dbMqJH8
         run: |
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
@@ -45,8 +45,12 @@ jobs:
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
           base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
+          # The project's keys are restricted to the Android app, so a bare REST call is refused:
+          # the app package and the release certificate are sent the way the app sends them.
           auth=$(curl -sS -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" \
             -H 'Content-Type: application/json' \
+            -H 'X-Android-Package: com.joesharmtravel.app' \
+            -H 'X-Android-Cert: D1F9D4DACA6D21F7A81CC9B76F1B32575CD485E5' \
             -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
           token=$(echo "$auth" | jq -r '.idToken // empty')
           uid=$(echo "$auth" | jq -r '.localId // empty')
