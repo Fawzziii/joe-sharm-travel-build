@@ -448,10 +448,11 @@ fi
 # follows the run is what says whether they are cancelled.
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
-# The booking detail is a full screen with no tab bar: step back to the list before the tabs.
-if [ "$(has_text 'Profile')" = "no" ] && [ "$(has_text 'Account')" = "no" ]; then adb shell input keyevent 4; sleep 3; fi
+# The booking detail is a full screen with no tab bar at all: step back to the list first.
+# The desk's fourth tab is Profile; the tourist's is Account, so both are tried, desk first.
+adb shell input keyevent 4; sleep 3
 close_keyboard
-tap_text "=Account" || tap_text "=Profile"; sleep 4
+tap_text "=Profile" || tap_text "=Account"; sleep 4
 scroll_to "Sign out"; tap_text "Sign out"; sleep 8
 # A confirm step may stand between the tap and the welcome step; answer it, then look again.
 if [ "$(has_text 'All kinds of trips')" = "no" ]; then tap_text "=Sign out" || true; sleep 5; fi
