@@ -228,7 +228,7 @@ PYTXT
 )"
 # The form is a full screen: its departure chips are on top and the pickup, seats and the
 # confirm button sit below the fold, so scroll to the action before touching anything.
-if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
+if wait_text "Confirm booking" 30; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 # The pickup point is required before the booking can be sent.
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
 # sweep, and only submits when DO_BOOK=1.
@@ -288,83 +288,95 @@ tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # Cancel every test booking this check knows about: the one it just made, and the one left behind
 # by an earlier run whose cancel step failed.
-# 5b. the payment write: a booking that still owes money gets a partial payment, and the numbers
-# must land in the database (this is the write that failed with "Action could not finish").
-tap_text "=Bookings"; sleep 9
+# 5b. the money path: a booking that still owes money takes a payment, and the number has to
+# survive a reopen. The sheet's button states the amount (DS-23.1), so the script taps that label.
+tap_text "=Bookings" || true; sleep 6
+# The list has its own search box: filter it to the code so the check always lands on that booking.
+tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 5
+adb shell input keyevent 4; sleep 3
 adb exec-out screencap -p > "$OUTD/q15-admin-bookings.png"
-if tap_card_text "Tiran"; then
+if tap_card_text "$CODE"; then
   sleep 9
   adb exec-out screencap -p > "$OUTD/q16-booking-detail.png"
   say "-- booking detail text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
+PYTXT
+)"
+  # The money card sits under the ticket facts: scroll it into view before tapping.
+  scroll_to "Collect cash" || true
+  if tap_text "=Collect cash"; then
+    sleep 7
+    adb exec-out screencap -p > "$OUTD/q17-collect-sheet.png"
+    say "-- collect sheet text: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
-  # The payment card sits under the ticket facts: scroll it into view before tapping.
-  scroll_to "Collect cash" || true
-  if tap_text "Collect cash"; then
-    sleep 7
-    tap_edit 0; sleep 1
-    # The field arrives prefilled with the full amount due: clear it, or "5" lands as "505".
-    for _d in 1 2 3 4 5 6; do adb shell input keyevent 67; done
-    sleep 1; adb shell input text "5"; sleep 1
-    adb shell input keyevent 4; sleep 2
-    adb exec-out screencap -p > "$OUTD/q17-collect-sheet.png"
-    if tap_text "=Confirm cash received"; then
-      sleep 7
-      adb exec-out screencap -p > "$OUTD/q18-collect-confirm.png"
-      tap_text "=Confirm cash received"; sleep 18
-      say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|FirebaseFirestore|IllegalState|Could not finish' | tail -6 | tr '\n' ' ')"
-    else
-      fail "the collect sheet has no confirm button"
-    fi
-    adb exec-out screencap -p > "$OUTD/q19-after-payment.png"
-    # The dialog prints the numbers it is about to write, so reading it proves nothing.
-    # Close everything and open the booking again: only a fresh read from the database counts.
-    adb shell input keyevent 4; sleep 3
-    tap_text "=Bookings" || true; sleep 4
-    tap_card_text "Tiran"; sleep 7
-    say "-- after reopening the booking: $(dump; python3 - <<'PYTXT'
+    if [ "$(has_text "$CODE")" = "yes" ]; then pass "the collect sheet names the booking $CODE"; else fail "the collect sheet does not name the booking it is about to charge"; fi
+    # "Collect 50 USD": the amount on the button is the amount about to be recorded.
+    if tap_text "Collect 50"; then
+      sleep 16
+      adb exec-out screencap -p > "$OUTD/q18-after-payment.png"
+      say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|Action could not finish|Missing or insufficient' | tail -4 | tr '\n' ' ')"
+      # A dialog proves nothing: close everything and read the booking back from the database.
+      adb shell input keyevent 4; sleep 4
+      tap_text "=Bookings" || true; sleep 5
+      tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 5
+      adb shell input keyevent 4; sleep 3
+      if tap_card_text "$CODE"; then
+        sleep 8
+        say "-- after reopening: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:600])
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
 PYTXT
 )"
-    if [ "$(has_text '45 EUR')" = "yes" ] && [ "$(has_text '5 EUR')" = "yes" ]; then
-      pass "the payment landed and survived a reopen: 5 collected, 45 still due"
-    else
-      fail "the payment did not land: the reopened booking still reads 50 due"
-    fi
-  else
-    fail "the booking detail has no Collect cash action"
-  fi
-else
-  fail "the booking card was not tappable"
-fi
+        if [ "$(has_text 'Remaining')" = "no" ]; then pass "the payment landed: the reopened booking shows nothing left to pay"
+        else fail "the payment did not land: the reopened booking still shows a remaining amount"; fi
+      else fail "the booking could not be reopened to read the payment back"; fi
+    else fail "the collect sheet has no amount button"; fi
+  else fail "the booking detail has no Collect cash action"; fi
+else fail "the booking card was not tappable from the search"; fi
 
 # 5c. the booking this run made is cancelled again: no test booking stays live in the database.
 if [ -n "$CODE" ]; then
   tap_text "=Bookings" || true; sleep 5
   if tap_card_text "$CODE"; then
     sleep 8
-    if tap_text "=Cancel booking"; then
+    adb exec-out screencap -p > "$OUTD/q19-before-cancel.png"
+    # The cancel action is the red link at the end of the detail, not a filled button.
+    scroll_to "Cancel booking" || true
+    if tap_text "Cancel booking"; then
       sleep 4
-      if tap_text "=Yes, cancel"; then
+      say "-- cancel dialog: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
+PYTXT
+)"
+      if tap_text "Yes, cancel"; then
         sleep 14
+        adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
         say "cancel requested for $CODE"
         # Reopen the list and read the state back: only the database can say "cancelled".
+        adb shell input keyevent 4; sleep 3
         tap_text "=Bookings" || true; sleep 5
+        tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 5
+        adb shell input keyevent 4; sleep 3
         if scroll_to "$CODE"; then
           if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled"
           else fail "the test booking $CODE still does not read cancelled"; fi
         else fail "the test booking $CODE left the list before it could be read"; fi
-      else fail "the cancel sheet has no confirm"; fi
+      else fail "the cancel dialog has no confirm"; fi
     else fail "the booking detail has no cancel action for $CODE"; fi
   else fail "the test booking $CODE was not found in the admin list"; fi
 else
   say "note: no booking was made in this run, nothing to cancel"
 fi
+
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account" || tap_text "=Profile"; sleep 4
