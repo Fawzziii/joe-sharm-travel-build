@@ -233,6 +233,8 @@ if wait_text "Confirm booking" 30; then pass "booking form opened with its confi
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
 # sweep, and only submits when DO_BOOK=1.
 DO_BOOK=${DO_BOOK:-0}
+# The pickup field can lag behind the form: wait for it rather than typing into nothing.
+for _p in 1 2 3 4 5 6; do [ "$(has_edit)" = "yes" ] && break; sleep 3; done
 tap_edit 0; sleep 1; adb shell input text "Test%sInstinct"; sleep 1
 adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
@@ -288,6 +290,9 @@ tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # Cancel every test booking this check knows about: the one it just made, and the one left behind
 # by an earlier run whose cancel step failed.
+if [ -z "$CODE" ]; then
+  fail "no booking code from the tourist flow, so the money path and the cancel were not exercised"
+else
 # 5b. the money path: a booking that still owes money takes a payment, and the number has to
 # survive a reopen. The sheet's button states the amount (DS-23.1), so the script taps that label.
 tap_text "=Bookings" || true; sleep 6
@@ -321,11 +326,16 @@ PYTXT
       sleep 16
       adb exec-out screencap -p > "$OUTD/q18-after-payment.png"
       say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|Action could not finish|Missing or insufficient' | tail -4 | tr '\n' ' ')"
-      # A dialog proves nothing: close everything and read the booking back from the database.
+      # A dialog proves nothing: go back to the list and read the booking from the database again.
+      # BACK is only pressed while the app is in front; otherwise it leaves the app and every later
+      # read would be of the launcher, which is how a false PASS got through before.
+      ensure_app "after the collect" || true
       adb shell input keyevent 4; sleep 4
+      ensure_app "before reopening the booking" || true
       tap_text "=Bookings" || true; sleep 5
       tap_edit 0; sleep 1; adb shell input text "$CODE"; sleep 5
       adb shell input keyevent 4; sleep 3
+      if [ "$(fg; echo $?)" != "0" ]; then fail "the app left the screen before the payment could be read back"; fi
       if tap_card_text "$CODE"; then
         sleep 8
         say "-- after reopening: $(dump; python3 - <<'PYTXT'
@@ -340,6 +350,7 @@ PYTXT
     else fail "the collect sheet has no amount button"; fi
   else fail "the booking detail has no Collect cash action"; fi
 else fail "the booking card was not tappable from the search"; fi
+fi
 
 # 5c. the booking this run made is cancelled again: no test booking stays live in the database.
 if [ -n "$CODE" ]; then
@@ -377,6 +388,32 @@ else
   say "note: no booking was made in this run, nothing to cancel"
 fi
 
+
+# 5d. the demo booking an earlier run left behind is cancelled from the same app, as the admin.
+DEMO=9Z2EYK
+tap_text "=Bookings" || true; sleep 5
+tap_edit 0; sleep 1; adb shell input text "$DEMO"; sleep 5
+adb shell input keyevent 4; sleep 3
+if tap_card_text "$DEMO"; then
+  sleep 8
+  adb exec-out screencap -p > "$OUTD/q21-demo-detail.png"
+  scroll_to "Cancel booking" || true
+  if tap_text "Cancel booking"; then
+    sleep 4
+    if tap_text "Yes, cancel"; then
+      sleep 14
+      adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
+      ensure_app "after the demo cancel" || true
+      adb shell input keyevent 4; sleep 3
+      tap_text "=Bookings" || true; sleep 5
+      tap_edit 0; sleep 1; adb shell input text "$DEMO"; sleep 5
+      adb shell input keyevent 4; sleep 3
+      if scroll_to "$DEMO"; then
+        if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled"; else fail "the demo booking $DEMO still does not read cancelled"; fi
+      else fail "the demo booking $DEMO left the list before it could be read"; fi
+    else fail "the cancel dialog for $DEMO has no confirm"; fi
+  else fail "the booking detail has no cancel action for $DEMO"; fi
+else fail "the demo booking $DEMO was not found in the admin list"; fi
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
 tap_text "=Account" || tap_text "=Profile"; sleep 4
