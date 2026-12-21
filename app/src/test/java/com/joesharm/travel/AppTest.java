@@ -657,7 +657,7 @@ public class AppTest {
         weekly.time = "10:00";
         s.addTrip(weekly);
         java.util.List<Store.Departure> wd = s.departures(weekly.id);
-        assertTrue("thirteen Saturdays in ninety days", wd.size() >= 12 && wd.size() <= 14);
+        assertTrue("thirteen Saturdays in ninety days, got " + wd.size(), wd.size() >= 12 && wd.size() <= 14);
         for (Store.Departure d : wd) {
             java.util.Calendar c = Sched.parse(d.start);
             assertEquals("only Saturdays", 6, Sched.isoWeekday(c));
