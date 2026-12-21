@@ -2178,8 +2178,12 @@ abstract class UiBase extends Activity {
         box.removeAllViews();
         Store.User u = store.session();
         int shown = 0;
+        final String q = homeQuery.trim().toLowerCase(java.util.Locale.US);
         for (Store.Trip t : store.trips()) {
-            if (!tripVisible(t, u) || !matchesQuery(t)) continue;
+            if (!tripVisible(t, u)) continue;
+            // The same match the home list uses: the title in this language, or in English.
+            if (!q.isEmpty() && !t.title(li).toLowerCase(java.util.Locale.US).contains(q)
+                    && !t.title(0).toLowerCase(java.util.Locale.US).contains(q)) continue;
             box.addView(tripCardH(t), lp(12));
             shown++;
         }
