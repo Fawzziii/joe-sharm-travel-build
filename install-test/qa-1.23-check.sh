@@ -124,10 +124,23 @@ PYCARD
 }
 fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
-# BACK until the tab bar is really on screen again (a detail screen has none). 1 if it never comes.
-to_tabs(){ local i=0; while [ $i -lt 4 ]; do
-  if [ "$(has_text 'Explore')" = "yes" ] && [ "$(has_text 'Bookings')" = "yes" ]; then return 0; fi
-  adb shell input keyevent 4; sleep 3; i=$((i+1)); done; return 1; }
+# Exact text match (a tab label must not be matched by a longer line that merely contains it).
+has_exact(){ dump || { echo "no"; return; }
+  python3 - "$1" <<'PYEX'
+import re,sys
+q=" ".join(sys.argv[1].split()).lower()
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print("no"); raise SystemExit
+for m in re.finditer(r'text="([^"]*)"',x):
+    if " ".join(m.group(1).split()).lower()==q: print("yes"); raise SystemExit
+print("no")
+PYEX
+}
+# The tab bar is on screen when one of its labels is. The desk's tabs are Home/Manage/Bookings/
+# Profile and the tourist's are Home/Explore/Bookings/Account, so only "Home" and "Bookings" are
+# common to both; checking for a tourist-only label made the desk look like it had no tab bar.
+on_tabs(){ local t; for t in Home Bookings Manage Explore Profile Account; do
+  [ "$(has_exact "$t")" = "yes" ] && return 0; done; return 1; }
 # Opens the signed-in account screen from the tab bar, whichever label this role's tab carries
 # (the desk's fourth tab is Profile, the tourist's is Account) and proves a Sign out row is there.
 open_account(){ local lab; for lab in Profile Account; do
@@ -460,8 +473,14 @@ fi
 # The booking detail is a full screen with no tab bar at all, so a tab tap there hits nothing and
 # the sign-out silently never happens. Step back until the tab bar is really there, open the
 # account screen, and fail loudly if it does not open instead of failing later on the welcome step.
-close_keyboard
-to_tabs || fail "the tab bar did not come back after the booking detail"
+# BACK is not used here: from the list root it leaves the app, which is exactly how the last round
+# failed. A cold start always lands on a tab screen, and the session survives it (the language step
+# already proves that). This is the only way back to the tab bar that cannot go wrong.
+adb shell am force-stop $PKG; sleep 3
+adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
+ensure_app "before the sign-out"
+if [ "$(has_text 'OK')" = "yes" ]; then tap_text "=OK" || true; sleep 2; fi
+on_tabs || fail "the tab bar is not on screen after the restart"
 open_account || fail "the account screen with a Sign out row never opened"
 tap_text "Sign out"; sleep 8
 # A confirm step may stand between the tap and the welcome step; answer it, then look again.
