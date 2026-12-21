@@ -187,6 +187,11 @@ check_lang_start en "Account" q7b-english.png
 # 4. the trip page, the booking form, and ONE test booking that is cancelled again in step 6
 tap_text "=Explore"; sleep 7
 adb exec-out screencap -p > "$OUTD/q7c-explore.png"
+# The filter can only be proven against a trip that must disappear, so first prove it is there.
+if scroll_to "Submarine"; then pass "Explore lists the Submarine trip before the search"; else fail "the Submarine trip is not in the Explore list, so the filter has nothing to prove"; fi
+# Back to the top: the search box lives above the category grid.
+up(){ local i=0; while [ $i -lt 12 ]; do adb shell input swipe $((SW/2)) $((SH*25/100)) $((SW/2)) $((SH*7/10)) 300; sleep 1; i=$((i+1)); done; }
+up; sleep 2
 # The trip is found through the search box, so the script never depends on how the list is grouped.
 tap_edit 0; sleep 1; adb shell input text "Tiran"; sleep 5
 adb shell input keyevent 4; sleep 4
@@ -194,12 +199,17 @@ adb exec-out screencap -p > "$OUTD/q8-search.png"
 say "-- search result text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:1200])
 PYTXT
 )"
-if scroll_to "Tiran"; then pass "the search finds the Tiran trip"; else fail "the Tiran trip is not found by search"; fi
-# The search box itself contains "Tiran": tap the clickable card, not the field.
-tap_card_text "Tiran"; sleep 9
+# The search box carries "Tiran" as well, so the word being on screen proves nothing. The proof is
+# the trip that must be gone: the whole list is scrolled looking for it, and it must not be found.
+if scroll_to "Submarine"; then fail "the search did not filter: the Submarine trip is still in the list"; else pass "the search filtered the list: the Submarine trip is gone"; fi
+up; sleep 2
+if scroll_to "Tiran Island"; then pass "the searched trip is still in the list"; else fail "the searched trip is not in the list after the search"; fi
+# The search box itself contains "Tiran": tap the clickable card, not the field. The results sit
+# under the category grid, so the card is reached by its own name, never by the word typed.
+tap_card_text "Tiran Island"; sleep 9
 adb exec-out screencap -p > "$OUTD/q8b-trip.png"
 say "-- trip page text: $(dump; python3 - <<'PYTXT'
 import re
