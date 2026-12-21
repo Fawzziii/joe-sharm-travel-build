@@ -219,6 +219,10 @@ PYTXT
 )"
 if wait_text "Book now" 25; then pass "trip page opened with Book now"; else fail "trip page did not open"; fi
 tap_text "=Book now"; sleep 8
+# A departure four days out: a booking inside the 24 hour window cannot be cancelled, so a nearer
+# date would test the cancellation window instead of the cancellation itself.
+if tap_text "26 December"; then pass "the booking is for a departure four days out"; else fail "the departure chip for 26 December was not found"; fi
+sleep 3
 adb exec-out screencap -p > "$OUTD/q8c-booking-form.png"
 say "-- booking form text: $(dump; python3 - <<'PYTXT'
 import re
@@ -375,7 +379,25 @@ print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
       if tap_text "Yes, cancel"; then
-        sleep 14
+        # A paid booking is cancelled in two more steps: the reason, then the refund decision.
+        # Each sheet ends with the same red "Confirm cancellation".
+        sleep 5
+        say "-- cancel reason sheet: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
+PYTXT
+)"
+        tap_text "Customer asked" || true; sleep 2
+        if tap_text "Confirm cancellation"; then sleep 5; else fail "the reason sheet has no confirm"; fi
+        say "-- refund sheet: $(dump; python3 - <<'PYTXT'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
+PYTXT
+)"
+        tap_text "No refund" || true; sleep 2
+        if tap_text "Confirm cancellation"; then sleep 16; else fail "the refund sheet has no confirm"; fi
         adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
         say "cancel requested for $CODE"
         # "Cancelled" is also a filter chip on the list, so the list proves nothing. The detail is
@@ -417,7 +439,11 @@ if tap_card_text "$DEMO"; then
   if tap_text "Cancel booking"; then
     sleep 4
     if tap_text "Yes, cancel"; then
-      sleep 14
+      sleep 5
+      tap_text "Customer asked" || true; sleep 2
+      tap_text "Confirm cancellation" || true; sleep 5
+      tap_text "No refund" || true; sleep 2
+      tap_text "Confirm cancellation" || true; sleep 16
       adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
       ensure_app "after the demo cancel" || true
       adb shell input keyevent 4; sleep 3
