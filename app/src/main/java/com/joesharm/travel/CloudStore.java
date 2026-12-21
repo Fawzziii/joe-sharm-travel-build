@@ -2180,7 +2180,7 @@ final class CloudStore {
         notifCleanupRunning = true;
         final long now = System.currentTimeMillis();
         db.collection("notifs").document(uid).collection("items")
-          .whereLessThan("expiresAt", now).limit(20).get()
+          .whereLessThan("createdAt", now - 30L * 24L * 60L * 60L * 1000L).limit(20).get()
           .addOnCompleteListener(new com.google.android.gms.tasks.OnCompleteListener<com.google.firebase.firestore.QuerySnapshot>() {
               public void onComplete(com.google.android.gms.tasks.Task<com.google.firebase.firestore.QuerySnapshot> t) {
                   notifCleanupRunning = false;
@@ -2301,9 +2301,15 @@ final class CloudStore {
                 counted(qs);
                 notifsHasMore = qs.size() >= notifsLimit;
                 List<Map<String,Object>> out = new ArrayList<>();
+                final long ttlMs = 30L * 24L * 60L * 60L * 1000L;
+                final long nowMs = System.currentTimeMillis();
                 for (DocumentSnapshot d : qs.getDocuments()) {
                     Map<String,Object> m = d.getData() == null ? new HashMap<String,Object>() : new HashMap<>(d.getData());
                     m.put("id", d.getId());
+                    // A row older than thirty days is not shown: the log is a log, not an archive.
+                    Object born = m.get("createdAt");
+                    long bornMs = born instanceof Number ? ((Number) born).longValue() : 0L;
+                    if (bornMs > 0 && bornMs < nowMs - ttlMs) continue;
                     out.add(m);
                 }
                 notifs = out;
@@ -2352,18 +2358,14 @@ final class CloudStore {
         id = id.replace('/', '_');
         m.put("dedupeKey", id);
         if (!m.containsKey("createdAt")) m.put("createdAt", System.currentTimeMillis());
-        // A row that nobody reads goes away on its own after thirty days: a notification log is not
-        // an archive, and an account that stops using the app should not keep paying for one.
-        if (!m.containsKey("expiresAt")) {
-            Object c0 = m.get("createdAt");
-            long c1 = c0 instanceof Number ? ((Number) c0).longValue() : System.currentTimeMillis();
-            m.put("expiresAt", c1 + 30L * 24L * 60L * 60L * 1000L);
-        }
+        // No expiry stamp on the row: notifOk names every key a row may carry, and one key more is
+        // the whole write refused. The thirty-day life is the client's own rule, applied when the
+        // list is read and by cleanupExpiredNotifs, never by a field the database has to allow.
         if (!m.containsKey("readAt")) m.put("readAt", 0);
         if (!m.containsKey("count")) m.put("count", 1);
         // A row that already exists may only lose five keys to a client: readAt, count, createdAt,
         // args and needsReply. A merge set re-sends the immutable ones (type, role, refId, titleKey,
-        // expiresAt, dedupeKey) and the whole write is refused, so an existing row is updated with
+        // dedupeKey) and the whole write is refused, so an existing row is updated with
         // exactly the keys the rules allow and a new row is created whole.
         final DocumentReference row = db.collection("notifs").document(uid).collection("items").document(id);
         final Map<String,Object> full = new HashMap<String,Object>(m);
