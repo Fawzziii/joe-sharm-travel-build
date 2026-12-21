@@ -45,10 +45,10 @@ jobs:
           # until twelve hours before departure. The admin path was refused: the account is not
           # in the admins collection as far as the published rules are concerned.
           if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzadmin@gmail.com"; fi
-          if [ -z "${CODES:-}" ]; then CODES="7NAB4T LMPE2L 34GF4F FNPW24 9Z2EYK 92YSV2"; fi
+          if [ -z "${CODES:-}" ]; then CODES="34GF4F FNPW24 92YSV2"; fi
           # The rules refuse a collection query to the owner, so the document is read by its path.
           if [ -z "${DOC:-}" ]; then DOC=""; fi
-          if [ -z "${DRY:-}" ]; then DRY="true"; fi
+          if [ -z "${DRY:-}" ]; then DRY="false"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
           base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
