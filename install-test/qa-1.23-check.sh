@@ -14,25 +14,25 @@ pass(){ echo "PASS: $*" | tee -a "$SUM"; }
 if [ -z "$ZZ_PASS" ]; then say "ZZ_PASS is not set - the test account password must come from a repository secret"; exit 1; fi
 APK="$OUTD/JoeSharm-Travel-release.apk"
 for k in animator_duration_scale transition_animation_scale window_animation_scale; do
- adb shell settings put global $k 0 > /dev/null 2>&1
+  adb shell settings put global $k 0 > /dev/null 2>&1
 done
 
 # A dump can fail while the app is animating ("could not get idle state"), so every read retries.
 dump(){ for i in 1 2 3 4 5 6; do
- adb shell uiautomator dump --compressed /sdcard/u.xml > /dev/null 2>&1
- if adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi
- sleep 2
- done
- return 1; }
+          adb shell uiautomator dump --compressed /sdcard/u.xml > /dev/null 2>&1
+          if adb pull /sdcard/u.xml /tmp/u.xml > /dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi
+          sleep 2
+        done
+        return 1; }
 # Substring match on any visible text, case-insensitive: yes/no.
 has_text(){ dump || { echo "no"; return; }
- python3 - "$1" <<'PY'
+  python3 - "$1" <<'PY'
 import re,sys
 q=" ".join(sys.argv[1].split()).lower()
 try: x=open('/tmp/u.xml',encoding='utf-8').read()
 except Exception: print("no"); raise SystemExit
 for m in re.finditer(r'text="([^"]*)"',x):
- if q in " ".join(m.group(1).split()).lower(): print("yes"); raise SystemExit
+    if q in " ".join(m.group(1).split()).lower(): print("yes"); raise SystemExit
 print("no")
 PY
 }
@@ -40,89 +40,90 @@ PY
 wait_text(){ local t="$1" n="${2:-40}" i=0; while [ "$i" -lt "$n" ]; do [ "$(has_text "$t")" = "yes" ] && return 0; sleep 2; i=$((i+2)); done; return 1; }
 # Waits for the text, then taps it: exact match with a leading '=', substring otherwise.
 tap_text(){ local t="$1"
- if ! wait_text "${t#=}" 40; then echo "tap '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
- xy=$(python3 - "$t" <<'PY'
+  if ! wait_text "${t#=}" 40; then echo "tap '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
+  xy=$(python3 - "$t" <<'PY'
 import re,sys
 q=" ".join(sys.argv[1].split()).lower(); exact=q.startswith('='); q=q[1:] if exact else q
 try: x=open('/tmp/u.xml',encoding='utf-8').read()
 except Exception: raise SystemExit
 hit=None
 for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
- t=" ".join(m.group(1).split()).lower()
- if (t==q) if exact else (q in t):
- a,b,c,d=map(int,m.groups()[1:]); hit=((a+c)//2,(b+d)//2)
- if exact: break
+    t=" ".join(m.group(1).split()).lower()
+    if (t==q) if exact else (q in t):
+        a,b,c,d=map(int,m.groups()[1:]); hit=((a+c)//2,(b+d)//2)
+        if exact: break
 if hit: print(hit[0],hit[1])
 PY
 )
- echo "tap '$t' at: [$xy]" | tee -a "$SUM"
- [ -n "$xy" ] || return 1
- adb shell input tap $xy
+  echo "tap '$t' at: [$xy]" | tee -a "$SUM"
+  [ -n "$xy" ] || return 1
+  adb shell input tap $xy
 }
 has_edit(){ dump || { echo "no"; return; }; grep -q 'class="android.widget.EditText"' /tmp/u.xml && echo yes || echo no; }
 tap_edit(){ local n="${1:-0}"
- dump
- xy=$(python3 - "$n" <<'PY'
+  dump
+  xy=$(python3 - "$n" <<'PY'
 import re,sys
 n=int(sys.argv[1]); hits=[]
 x=open('/tmp/u.xml',encoding='utf-8').read()
 for m in re.finditer(r'<node[^>]*class="android.widget.EditText"[^>]*>',x):
- b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m.group(0))
- if b:
- v=[int(t) for t in b.groups()]; hits.append(((v[0]+v[2])//2,(v[1]+v[3])//2))
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m.group(0))
+    if b:
+        v=[int(t) for t in b.groups()]; hits.append(((v[0]+v[2])//2,(v[1]+v[3])//2))
 if len(hits)>n: print(hits[n][0],hits[n][1])
 PY
 )
- echo "tap_edit[$n] at: [$xy]" | tee -a "$SUM"
- [ -n "$xy" ] && adb shell input tap $xy
+  echo "tap_edit[$n] at: [$xy]" | tee -a "$SUM"
+  [ -n "$xy" ] && adb shell input tap $xy
 }
 # Empties the search box before typing into it: a query left from the last step is appended to,
 # and "FNPW24FNPW24" finds nothing - which reads like a missing booking.
 clear_edit(){ tap_edit 0; sleep 1
- adb shell input keyevent KEYCODE_MOVE_END > /dev/null 2>&1
- for i in $(seq 1 20); do adb shell input keyevent 67; done
- sleep 1; }
+  adb shell input keyevent KEYCODE_MOVE_END > /dev/null 2>&1
+  for i in $(seq 1 20); do adb shell input keyevent 67; done
+  sleep 1; }
 # Taps the clickable card that carries a text: the label itself is not clickable, its row is.
 tap_card_text(){ local t="$1"
- scroll_to "$t"
- if ! wait_text "$t" 20; then echo "tap_card '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
- xy=$(python3 - "$t" "$SH" <<'PYCARD'
+  scroll_to "$t"
+  if ! wait_text "$t" 20; then echo "tap_card '$t' at: [] (text never appeared)" | tee -a "$SUM"; return 1; fi
+  xy=$(python3 - "$t" "$SH" <<'PYCARD'
 import re,sys
 q=sys.argv[1].strip().lower(); h=int(sys.argv[2] or 800)
 x=open('/tmp/u.xml',encoding='utf-8').read()
 nodes=[]
 for m in re.finditer(r'<node[^>]*>',x):
- tag=m.group(0)
- tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
- if not bm: continue
- a,b,c,d=map(int,bm.groups())
- nodes.append((tag,tm.group(1) if tm else '',a,b,c,d))
+    tag=m.group(0)
+    tm=re.search(r'text="([^"]*)"',tag); bm=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',tag)
+    if not bm: continue
+    a,b,c,d=map(int,bm.groups())
+    nodes.append((tag,tm.group(1) if tm else '',a,b,c,d))
 # where the wanted text sits
 cx=cy=None
 for tag,txt,a,b,c,d in nodes:
- if 'EditText' in tag: continue
- if q in ' '.join(txt.split()).lower():
- cx,cy=(a+c)//2,(b+d)//2; break
+    if 'EditText' in tag: continue
+    if q in ' '.join(txt.split()).lower():
+        cx,cy=(a+c)//2,(b+d)//2; break
 if cx is None: print(''); raise SystemExit
 # the smallest clickable row that contains that point
 best=None
 for tag,txt,a,b,c,d in nodes:
- if 'clickable="true"' not in tag: continue
- if not (a<=cx<=c and b<=cy<=d): continue
- area=(c-a)*(d-b)
- if best is None or area<best[0]: best=(area,(a+c)//2,(b+d)//2)
+    if 'clickable="true"' not in tag: continue
+    if not (a<=cx<=c and b<=cy<=d): continue
+    area=(c-a)*(d-b)
+    if best is None or area<best[0]: best=(area,(a+c)//2,(b+d)//2)
 if best: print(best[1],best[2])
 else: print(cx,cy)
 PYCARD
 )
- echo "tap_card '$t' at: [$xy]" | tee -a "$SUM"
- [ -n "$xy" ] || return 1
- adb shell input tap $xy
+  echo "tap_card '$t' at: [$xy]" | tee -a "$SUM"
+  [ -n "$xy" ] || return 1
+  adb shell input tap $xy
 }
 fg(){ adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | grep -q "$PKG"; }
 ensure_app(){ if fg; then return 0; fi; fail "app not foreground at: $1"; adb shell am start -n "$ACT" >> "$SUM" 2>&1; sleep 8; fg && return 0; fail "restart did not bring the app back at: $1"; return 1; }
 # Scrolls the page until the text is on screen (and taps nothing).
 scroll_to(){ local t="$1" i=0; while [ $i -lt 12 ]; do [ "$(has_text "$t")" = "yes" ] && return 0; adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
+
 
 say "device: $(adb shell getprop ro.build.version.release | tr -d '\r') api $(adb shell getprop ro.build.version.sdk | tr -d '\r')"
 # The AVD is small: never hard-code a swipe in pixels, derive it from the real screen size.
@@ -138,11 +139,11 @@ say "$(adb shell dumpsys package "$PKG" | grep -E 'versionCode|versionName' | he
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
 
 launch() {
- adb shell am force-stop $PKG; sleep 2
- adb shell am start -W -n "$ACT" --es jst_lang "$1" > "$OUTD/qa-start.log" 2>&1
- sleep 8
- adb shell am force-stop com.google.android.googlesdksetup > /dev/null 2>&1
- tap_text "Allow"; tap_text "While using the app"; tap_text "OK"
+  adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -n "$ACT" --es jst_lang "$1" > "$OUTD/qa-start.log" 2>&1
+  sleep 8
+  adb shell am force-stop com.google.android.googlesdksetup > /dev/null 2>&1
+  tap_text "Allow"; tap_text "While using the app"; tap_text "OK"
 }
 
 # 1. the app opens on the welcome step
@@ -152,19 +153,19 @@ adb exec-out screencap -p > "$OUTD/q1-welcome.png"
 
 # 2. sign in
 if tap_text "=Sign in"; then
- if wait_text "Email" 30; then pass "sign-in form opened"; else fail "sign-in form did not open"; fi
- clear_edit; adb shell input text "zezofawzi1+zzbook@gmail.com"; sleep 2
- tap_edit 1; sleep 1; adb shell input text "${ZZ_PASS}"; sleep 2
- adb shell input keyevent 4; sleep 2
- tap_text "=Sign in"; sleep 14
+  if wait_text "Email" 30; then pass "sign-in form opened"; else fail "sign-in form did not open"; fi
+  clear_edit; adb shell input text "zezofawzi1+zzbook@gmail.com"; sleep 2
+  tap_edit 1; sleep 1; adb shell input text "${ZZ_PASS}"; sleep 2
+  adb shell input keyevent 4; sleep 2
+  tap_text "=Sign in"; sleep 14
 fi
 if [ "$(has_text 'Your phone number')" = "yes" ]; then
- # A number is required to book, so the test account gets the owner's test number here.
- say "note: the test account has no phone on file; saving the test number 201000000001"
- clear_edit; adb shell input text "201000000001"; sleep 1
- adb shell input keyevent 4; sleep 2
- tap_text "=Save"; sleep 12
- adb exec-out screencap -p > "$OUTD/q2a-phone-saved.png"
+  # A number is required to book, so the test account gets the owner's test number here.
+  say "note: the test account has no phone on file; saving the test number 201000000001"
+  clear_edit; adb shell input text "201000000001"; sleep 1
+  adb shell input keyevent 4; sleep 2
+  tap_text "=Save"; sleep 12
+  adb exec-out screencap -p > "$OUTD/q2a-phone-saved.png"
 fi
 for i in 1 2 3; do [ "$(has_text Skip)" = "yes" ] && { tap_text "Skip"; sleep 4; }; done
 if wait_text "Account" 45; then pass "signed in"; else fail "never reached the signed-in tabs"; fi
@@ -173,12 +174,12 @@ adb exec-out screencap -p > "$OUTD/q2-signed-in.png"
 # 3. every language, set at launch, and the last one survives a restart
 # The launch extra sets the language before the first screen, which is how a tourist switches it
 # without hunting a chip: the app stores it and the next cold start reads it back.
-check_lang_start() { # $1 = code, $2 = a word only that language shows, $3 = screenshot
- adb shell am force-stop $PKG; sleep 2
- adb shell am start -W -n "$ACT" --es jst_lang "$1" > /dev/null 2>&1; sleep 9
- tap_text "OK"
- if wait_text "$2" 30; then pass "language '$1' shows '$2'"; else fail "language '$1' did not show '$2'"; fi
- adb exec-out screencap -p > "$OUTD/$3"
+check_lang_start() {  # $1 = code, $2 = a word only that language shows, $3 = screenshot
+  adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -n "$ACT" --es jst_lang "$1" > /dev/null 2>&1; sleep 9
+  tap_text "OK"
+  if wait_text "$2" 30; then pass "language '$1' shows '$2'"; else fail "language '$1' did not show '$2'"; fi
+  adb exec-out screencap -p > "$OUTD/$3"
 }
 check_lang_start ru "Аккаунт" q3-ru.png
 check_lang_start it "Account" q4-it.png
@@ -240,8 +241,8 @@ PYTXT
 # The bottom bar reads "Add pickup point" until the pickup is filled, and the field sits below the
 # fold: the form is scrolled and the pickup typed before the bar can say "Confirm booking".
 for _s in 1 2 3 4; do
- [ "$(has_edit)" = "yes" ] && break
- adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*3/10)) 400; sleep 2
+  [ "$(has_edit)" = "yes" ] && break
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*3/10)) 400; sleep 2
 done
 # The pickup point is required before the booking can be sent.
 # Booking creation is proven (two codes so far); this check keeps the form walk and the cancel
@@ -254,9 +255,9 @@ adb shell input keyevent 4; sleep 2
 adb exec-out screencap -p > "$OUTD/q8d-form-filled.png"
 if scroll_to "Confirm booking"; then pass "booking form opened with its confirm button"; else fail "booking form did not open"; fi
 if [ "$DO_BOOK" = "1" ]; then
- if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
+  if tap_text "=Confirm booking"; then sleep 22; else fail "the confirm button was not reachable"; fi
 else
- say "note: the booking is not submitted in this run (DO_BOOK=0)"
+  say "note: the booking is not submitted in this run (DO_BOOK=0)"
 fi
 adb exec-out screencap -p > "$OUTD/q9-confirm.png"
 say "-- confirmation text: $(dump; python3 - <<'PYTXT'
@@ -270,8 +271,8 @@ import re
 try: x=open('/tmp/u.xml',encoding='utf-8').read()
 except Exception: print(''); raise SystemExit
 for c in re.findall(r'text="([^"]+)"',x):
- c=c.strip()
- if re.fullmatch(r'[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}', c): print(c); break
+    c=c.strip()
+    if re.fullmatch(r'[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}', c): print(c); break
 PYCODE
 )
 say "booking code: [$CODE]"
@@ -280,7 +281,7 @@ adb shell input keyevent 4; sleep 3
 tap_text "=Bookings"; sleep 8
 adb exec-out screencap -p > "$OUTD/q10-tourist-bookings.png"
 if [ -n "$CODE" ]; then
- if [ "$(has_text "$CODE")" = "yes" ]; then pass "the tourist's bookings list shows $CODE"; else fail "the new booking is not in the tourist's list"; fi
+  if [ "$(has_text "$CODE")" = "yes" ]; then pass "the tourist's bookings list shows $CODE"; else fail "the new booking is not in the tourist's list"; fi
 fi
 
 # 5. the admin account sees the admin tabs
@@ -306,7 +307,7 @@ adb exec-out screencap -p > "$OUTD/q10b-admin-bookings.png"
 # Cancel every test booking this check knows about: the one it just made, and the one left behind
 # by an earlier run whose cancel step failed.
 if [ -z "$CODE" ]; then
- fail "no booking code from the tourist flow, so the money path and the cancel were not exercised"
+  fail "no booking code from the tourist flow, so the money path and the cancel were not exercised"
 else
 # 5b. the money path: a booking that still owes money takes a payment, and the number has to
 # survive a reopen. The sheet's button states the amount (DS-23.1), so the script taps that label.
@@ -316,122 +317,123 @@ clear_edit; adb shell input text "$CODE"; sleep 5
 adb shell input keyevent 4; sleep 3
 adb exec-out screencap -p > "$OUTD/q15-admin-bookings.png"
 if tap_card_text "$CODE"; then
- sleep 9
- adb exec-out screencap -p > "$OUTD/q16-booking-detail.png"
- say "-- booking detail text: $(dump; python3 - <<'PYTXT'
+  sleep 9
+  adb exec-out screencap -p > "$OUTD/q16-booking-detail.png"
+  say "-- booking detail text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
 PYTXT
 )"
- # The money card sits under the ticket facts: scroll it into view before tapping.
- scroll_to "Collect cash" || true
- if tap_text "=Collect cash"; then
- sleep 7
- adb exec-out screencap -p > "$OUTD/q17-collect-sheet.png"
- say "-- collect sheet text: $(dump; python3 - <<'PYTXT'
+  # The money card sits under the ticket facts: scroll it into view before tapping.
+  scroll_to "Collect cash" || true
+  if tap_text "=Collect cash"; then
+    sleep 7
+    adb exec-out screencap -p > "$OUTD/q17-collect-sheet.png"
+    say "-- collect sheet text: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
- if [ "$(has_text "$CODE")" = "yes" ]; then pass "the collect sheet names the booking $CODE"; else fail "the collect sheet does not name the booking it is about to charge"; fi
- # "Collect 50 USD": the amount on the button is the amount about to be recorded.
- if tap_text "Collect 50"; then
- sleep 16
- adb exec-out screencap -p > "$OUTD/q18-after-payment.png"
- say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|Action could not finish|Missing or insufficient' | tail -4 | tr '\n' ' ')"
- # A dialog proves nothing: go back to the list and read the booking from the database again.
- # BACK is only pressed while the app is in front; otherwise it leaves the app and every later
- # read would be of the launcher, which is how a false PASS got through before.
+    if [ "$(has_text "$CODE")" = "yes" ]; then pass "the collect sheet names the booking $CODE"; else fail "the collect sheet does not name the booking it is about to charge"; fi
+    # "Collect 50 USD": the amount on the button is the amount about to be recorded.
+    if tap_text "Collect 50"; then
+      sleep 16
+      adb exec-out screencap -p > "$OUTD/q18-after-payment.png"
+      say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|Action could not finish|Missing or insufficient' | tail -4 | tr '\n' ' ')"
+      # A dialog proves nothing: go back to the list and read the booking from the database again.
+      # BACK is only pressed while the app is in front; otherwise it leaves the app and every later
+      # read would be of the launcher, which is how a false PASS got through before.
  # The collect sheet closes by itself once the write lands. BACK on an empty screen leaves the
  # app, and every later read would be of the launcher.
  tap_text "=Bookings" || { adb shell input keyevent 4; sleep 3; tap_text "=Bookings" || true; }
  sleep 5
- clear_edit; adb shell input text "$CODE"; sleep 5
- adb shell input keyevent 4; sleep 3
- if [ "$(fg; echo $?)" != "0" ]; then fail "the app left the screen before the payment could be read back"; fi
- if tap_card_text "$CODE"; then
- sleep 8
- say "-- after reopening: $(dump; python3 - <<'PYTXT'
+      clear_edit; adb shell input text "$CODE"; sleep 5
+      adb shell input keyevent 4; sleep 3
+      if [ "$(fg; echo $?)" != "0" ]; then fail "the app left the screen before the payment could be read back"; fi
+      if tap_card_text "$CODE"; then
+        sleep 8
+        say "-- after reopening: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:700])
 PYTXT
 )"
- if [ "$(has_text 'Remaining')" = "no" ]; then pass "the payment landed: the reopened booking shows nothing left to pay"
- else fail "the payment did not land: the reopened booking still shows a remaining amount"; fi
- else fail "the booking could not be reopened to read the payment back"; fi
- else fail "the collect sheet has no amount button"; fi
- else fail "the booking detail has no Collect cash action"; fi
+        if [ "$(has_text 'Remaining')" = "no" ]; then pass "the payment landed: the reopened booking shows nothing left to pay"
+        else fail "the payment did not land: the reopened booking still shows a remaining amount"; fi
+      else fail "the booking could not be reopened to read the payment back"; fi
+    else fail "the collect sheet has no amount button"; fi
+  else fail "the booking detail has no Collect cash action"; fi
 else fail "the booking card was not tappable from the search"; fi
 fi
 
 # 5c. the booking this run made is cancelled again: no test booking stays live in the database.
 if [ -n "$CODE" ]; then
- tap_text "=Bookings" || true; sleep 5
- if tap_card_text "$CODE"; then
- sleep 8
- adb exec-out screencap -p > "$OUTD/q19-before-cancel.png"
- # The cancel action is the red link at the end of the detail, not a filled button.
- scroll_to "Cancel booking" || true
+  tap_text "=Bookings" || true; sleep 5
+  if tap_card_text "$CODE"; then
+    sleep 8
+    adb exec-out screencap -p > "$OUTD/q19-before-cancel.png"
+    # The cancel action is the red link at the end of the detail, not a filled button.
+    scroll_to "Cancel booking" || true
  # Only the cancel's own lines: the log is cleared here so the window below is about this press.
  adb logcat -c > /dev/null 2>&1
- if tap_text "Cancel booking"; then
- sleep 4
- say "-- cancel dialog: $(dump; python3 - <<'PYTXT'
+    if tap_text "Cancel booking"; then
+      sleep 4
+      say "-- cancel dialog: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
- if tap_text "Yes, cancel"; then
- # A paid booking is cancelled in two more steps: the reason, then the refund decision.
- # Each sheet ends with the same red "Confirm cancellation".
- sleep 5
- say "-- cancel reason sheet: $(dump; python3 - <<'PYTXT'
+      if tap_text "Yes, cancel"; then
+        # A paid booking is cancelled in two more steps: the reason, then the refund decision.
+        # Each sheet ends with the same red "Confirm cancellation".
+        sleep 5
+        say "-- cancel reason sheet: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
- tap_text "Customer asked" || true; sleep 2
- if tap_text "Confirm cancellation"; then sleep 5; else fail "the reason sheet has no confirm"; fi
- say "-- refund sheet: $(dump; python3 - <<'PYTXT'
+        tap_text "Customer asked" || true; sleep 2
+        if tap_text "Confirm cancellation"; then sleep 5; else fail "the reason sheet has no confirm"; fi
+        say "-- refund sheet: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
- tap_text "No refund" || true; sleep 2
- if tap_text "Confirm cancellation"; then sleep 16; else fail "the refund sheet has no confirm"; fi
- adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
- say "cancel requested for $CODE"
- # "Cancelled" is also a filter chip on the list, so the list proves nothing. The detail is
- # reopened and its own status line is read: "Booked" there means the cancel never landed.
+        tap_text "No refund" || true; sleep 2
+        if tap_text "Confirm cancellation"; then sleep 16; else fail "the refund sheet has no confirm"; fi
+        adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
+        say "cancel requested for $CODE"
+        # "Cancelled" is also a filter chip on the list, so the list proves nothing. The detail is
+        # reopened and its own status line is read: "Booked" there means the cancel never landed.
  adb logcat -d > "$OUTD/cancel-logcat.txt" 2>&1
  say "-- cancel logcat, 25 lines: $(grep -iE 'JSCancel|Firestore|PERMISSION_DENIED|IllegalState|could not finish|Action could|notif' "$OUTD/cancel-logcat.txt" | tail -25 | tr '\n' ' ')"
  tap_text "=Bookings" || { adb shell input keyevent 4; sleep 3; tap_text "=Bookings" || true; }
  sleep 5
- clear_edit; adb shell input text "$CODE"; sleep 5
- adb shell input keyevent 4; sleep 3
- if tap_card_text "$CODE"; then
- sleep 8
- say "-- after the cancel: $(dump; python3 - <<'PYTXT'
+        clear_edit; adb shell input text "$CODE"; sleep 5
+        adb shell input keyevent 4; sleep 3
+        if tap_card_text "$CODE"; then
+          sleep 8
+          say "-- after the cancel: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
- if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled in its own detail"
- else fail "the test booking $CODE still reads Booked in its own detail"; fi
- else fail "the test booking $CODE could not be reopened to read the cancel back"; fi
- else fail "the cancel dialog has no confirm"; fi
- else fail "the booking detail has no cancel action for $CODE"; fi
- else fail "the test booking $CODE was not found in the admin list"; fi
+          if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the test booking $CODE reads cancelled in its own detail"
+          else fail "the test booking $CODE still reads Booked in its own detail"; fi
+        else fail "the test booking $CODE could not be reopened to read the cancel back"; fi
+      else fail "the cancel dialog has no confirm"; fi
+    else fail "the booking detail has no cancel action for $CODE"; fi
+  else fail "the test booking $CODE was not found in the admin list"; fi
 else
- say "note: no booking was made in this run, nothing to cancel"
+  say "note: no booking was made in this run, nothing to cancel"
 fi
+
 
 # 5d. the demo booking an earlier run left behind is cancelled from the same app, as the admin.
 DEMO=9Z2EYK
@@ -439,37 +441,37 @@ tap_text "=Bookings" || true; sleep 5
 clear_edit; adb shell input text "$DEMO"; sleep 5
 adb shell input keyevent 4; sleep 3
 if tap_card_text "$DEMO"; then
- sleep 8
- adb exec-out screencap -p > "$OUTD/q21-demo-detail.png"
- scroll_to "Cancel booking" || true
+  sleep 8
+  adb exec-out screencap -p > "$OUTD/q21-demo-detail.png"
+  scroll_to "Cancel booking" || true
  # Only the cancel's own lines: the log is cleared here so the window below is about this press.
  adb logcat -c > /dev/null 2>&1
- if tap_text "Cancel booking"; then
- sleep 4
- if tap_text "Yes, cancel"; then
- sleep 5
- tap_text "Customer asked" || true; sleep 2
- tap_text "Confirm cancellation" || true; sleep 5
- tap_text "No refund" || true; sleep 2
- tap_text "Confirm cancellation" || true; sleep 16
- adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
- ensure_app "after the demo cancel" || true
- adb shell input keyevent 4; sleep 3
- tap_text "=Bookings" || true; sleep 5
- clear_edit; adb shell input text "$DEMO"; sleep 5
- adb shell input keyevent 4; sleep 3
- if tap_card_text "$DEMO"; then
- sleep 8
- say "-- demo after the cancel: $(dump; python3 - <<'PYTXT'
+  if tap_text "Cancel booking"; then
+    sleep 4
+    if tap_text "Yes, cancel"; then
+      sleep 5
+      tap_text "Customer asked" || true; sleep 2
+      tap_text "Confirm cancellation" || true; sleep 5
+      tap_text "No refund" || true; sleep 2
+      tap_text "Confirm cancellation" || true; sleep 16
+      adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
+      ensure_app "after the demo cancel" || true
+      adb shell input keyevent 4; sleep 3
+      tap_text "=Bookings" || true; sleep 5
+      clear_edit; adb shell input text "$DEMO"; sleep 5
+      adb shell input keyevent 4; sleep 3
+      if tap_card_text "$DEMO"; then
+        sleep 8
+        say "-- demo after the cancel: $(dump; python3 - <<'PYTXT'
 import re
 x=open('/tmp/u.xml',encoding='utf-8').read()
 print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
 PYTXT
 )"
- if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled in its own detail"; else fail "the demo booking $DEMO still reads Booked in its own detail"; fi
- else fail "the demo booking $DEMO could not be reopened to read the cancel back"; fi
- else fail "the cancel dialog for $DEMO has no confirm"; fi
- else fail "the booking detail has no cancel action for $DEMO"; fi
+        if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled in its own detail"; else fail "the demo booking $DEMO still reads Booked in its own detail"; fi
+      else fail "the demo booking $DEMO could not be reopened to read the cancel back"; fi
+    else fail "the cancel dialog for $DEMO has no confirm"; fi
+  else fail "the booking detail has no cancel action for $DEMO"; fi
 else fail "the demo booking $DEMO was not found in the admin list"; fi
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
