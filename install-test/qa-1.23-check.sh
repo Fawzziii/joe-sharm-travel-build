@@ -405,7 +405,12 @@ print(' | '.join(re.findall(r'text="([^"]+)"',x))[:400])
 PYTXT
 )"
         tap_text "No refund" || true; sleep 2
+        # The row only counts when its ring shows the tick: a press that missed leaves the confirm dead.
+        if [ "$(has_text '✓')" = "no" ]; then tap_text "No refund" || true; sleep 2; fi
+        if [ "$(has_text '✓')" = "no" ]; then fail "the refund sheet did not record the No refund choice"; fi
         if tap_text "Confirm cancellation"; then sleep 16; else fail "the refund sheet has no confirm"; fi
+        # The sheet closes only when the press reached the transaction.
+        if [ "$(has_text 'Refund decision')" = "yes" ]; then fail "the refund sheet is still open after Confirm cancellation"; fi
         adb exec-out screencap -p > "$OUTD/q20-after-cancel.png"
         say "cancel requested for $CODE"
         # "Cancelled" is also a filter chip on the list, so the list proves nothing. The detail is
@@ -453,7 +458,9 @@ if tap_card_text "$DEMO"; then
       tap_text "Customer asked" || true; sleep 2
       tap_text "Confirm cancellation" || true; sleep 5
       tap_text "No refund" || true; sleep 2
+      if [ "$(has_text '✓')" = "no" ]; then tap_text "No refund" || true; sleep 2; fi
       tap_text "Confirm cancellation" || true; sleep 16
+      if [ "$(has_text 'Refund decision')" = "yes" ]; then fail "the refund sheet is still open after Confirm cancellation"; fi
       adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
       ensure_app "after the demo cancel" || true
       adb shell input keyevent 4; sleep 3
