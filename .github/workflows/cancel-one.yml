@@ -14,6 +14,11 @@ on:
         required: false
         default: 'false'
 
+  push:
+    # A one-off run: this file is the switch. Editing it here runs it on qa-1.20.
+    branches: [qa-1.20]
+    paths: ['.github/workflows/cancel-one.yml']
+
 permissions:
   contents: read
 
@@ -34,6 +39,10 @@ jobs:
         run: |
           set -eu
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
+          # A push run has no inputs: the one-off code and mode live here for that run.
+          if [ -z "${CODES:-}" ]; then CODES="D7R5ZC"; fi
+          if [ -z "${DRY:-}" ]; then DRY="true"; fi
+          echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
           base="https://firestore.googleapis.com/v1/projects/joe-sharm-travel-demo/databases/(default)/documents"
           auth=$(curl -sS -X POST "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$KEY" \
