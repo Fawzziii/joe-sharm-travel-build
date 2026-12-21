@@ -1221,6 +1221,9 @@ abstract class TouristScreens extends AuthScreens {
                 }
                 if (n.equals(homeQuery)) return;
                 homeQuery = n;
+                // Explore has its own list under the same box: typing there has to rebuild that one,
+                // not the home list the box was born with.
+                if (tab == 1 && exploreListBox != null) { fillExploreList(exploreListBox); return; }
                 if (homeListBox != null) fillHome(homeListBox);
             }
         });
