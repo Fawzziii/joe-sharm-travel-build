@@ -104,6 +104,9 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         env:
           ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          # The form walk is only half the check unless it submits: with this on, the run makes a
+          # real booking and the code it gets is the proof the whole path works.
+          DO_BOOK: '1'
         with:
           api-level: 34
           target: google_apis
