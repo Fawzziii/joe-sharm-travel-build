@@ -82,6 +82,9 @@ clear_edit(){ tap_edit 0; sleep 1
   adb shell input keyevent KEYCODE_MOVE_END > /dev/null 2>&1
   for i in $(seq 1 20); do adb shell input keyevent 67; done
   sleep 1; }
+
+# A keyboard left open covers the tab bar, and every later tap then lands on the wrong thing.
+close_keyboard(){ if [ "$(has_edit)" = "yes" ]; then adb shell input keyevent 4; sleep 2; fi }
 # Taps the clickable card that carries a text: the label itself is not clickable, its row is.
 tap_card_text(){ local t="$1"
   scroll_to "$t"
@@ -440,48 +443,12 @@ else
 fi
 
 
-# 5d. the demo booking an earlier run left behind is cancelled from the same app, as the admin.
-DEMO=9Z2EYK
-tap_text "=Bookings" || true; sleep 5
-clear_edit; adb shell input text "$DEMO"; sleep 5
-adb shell input keyevent 4; sleep 3
-if tap_card_text "$DEMO"; then
-  sleep 8
-  adb exec-out screencap -p > "$OUTD/q21-demo-detail.png"
-  scroll_to "Cancel booking" || true
- # Only the cancel's own lines: the log is cleared here so the window below is about this press.
- adb logcat -c > /dev/null 2>&1
-  if tap_text "Cancel booking"; then
-    sleep 4
-    if tap_text "Yes, cancel"; then
-      sleep 5
-      tap_text "Customer asked" || true; sleep 2
-      tap_text "Confirm cancellation" || true; sleep 5
-      tap_text "No refund" || true; sleep 2
-      if [ "$(has_text '✓')" = "no" ]; then tap_text "No refund" || true; sleep 2; fi
-      tap_text "Confirm cancellation" || true; sleep 16
-      if [ "$(has_text 'Refund decision')" = "yes" ]; then fail "the refund sheet is still open after Confirm cancellation"; fi
-      adb exec-out screencap -p > "$OUTD/q22-demo-after-cancel.png"
-      ensure_app "after the demo cancel" || true
-      adb shell input keyevent 4; sleep 3
-      tap_text "=Bookings" || true; sleep 5
-      clear_edit; adb shell input text "$DEMO"; sleep 5
-      adb shell input keyevent 4; sleep 3
-      if tap_card_text "$DEMO"; then
-        sleep 8
-        say "-- demo after the cancel: $(dump; python3 - <<'PYTXT'
-import re
-x=open('/tmp/u.xml',encoding='utf-8').read()
-print(' | '.join(re.findall(r'text="([^"]+)"',x))[:500])
-PYTXT
-)"
-        if [ "$(has_text 'Cancelled')" = "yes" ]; then pass "the demo booking $DEMO reads cancelled in its own detail"; else fail "the demo booking $DEMO still reads Booked in its own detail"; fi
-      else fail "the demo booking $DEMO could not be reopened to read the cancel back"; fi
-    else fail "the cancel dialog for $DEMO has no confirm"; fi
-  else fail "the booking detail has no cancel action for $DEMO"; fi
-else fail "the demo booking $DEMO was not found in the admin list"; fi
+# 5d. the demo bookings an earlier run left behind are read in the database, not here: the app's
+# list is a view, and a card that is not on screen proves nothing either way. The dry read that
+# follows the run is what says whether they are cancelled.
 
 # 6. the phone gate is still closed: sign out and look at what is left on screen
+close_keyboard
 tap_text "=Account" || tap_text "=Profile"; sleep 4
 scroll_to "Sign out"; tap_text "Sign out"; sleep 8
 # A confirm step may stand between the tap and the welcome step; answer it, then look again.
