@@ -78,8 +78,8 @@ jobs:
             if [ "${DRY:-false}" = "true" ]; then echo "$code: dry run, nothing written"; continue; fi
             if [ "$status" = "cancelled" ]; then echo "$code: already cancelled"; continue; fi
             now=$(date +%s%3N)
-            patch=$(jq -nc --arg u "$uid" --arg t "$now" '{fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$u},cancelledAt:{integerValue:$t},refundAmount:{integerValue:"0"},refunded:{booleanValue:false}}}')
-            out=$(curl -sS -X PATCH "https://firestore.googleapis.com/v1/$name?updateMask.fieldPaths=status&updateMask.fieldPaths=cancelledBy&updateMask.fieldPaths=cancelledAt&updateMask.fieldPaths=refundAmount&updateMask.fieldPaths=refunded&key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$patch")
+            patch=$(jq -nc --arg u "$uid" --arg t "$now" '{fields:{status:{stringValue:"cancelled"},cancelledBy:{stringValue:$u},cancelledAt:{integerValue:$t}}}')
+            out=$(curl -sS -X PATCH "https://firestore.googleapis.com/v1/$name?updateMask.fieldPaths=status&updateMask.fieldPaths=cancelledBy&updateMask.fieldPaths=cancelledAt&key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$patch")
             echo "$code: $(echo "$out" | jq -r '.fields.status.stringValue // .error.message // "no response"')"
           done
           echo "-- final state"
