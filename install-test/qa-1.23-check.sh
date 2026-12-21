@@ -144,8 +144,25 @@ on_tabs(){ local t; for t in Home Bookings Manage Explore Profile Account; do
 # Opens the signed-in account screen from the tab bar, whichever label this role's tab carries
 # (the desk's fourth tab is Profile, the tourist's is Account) and proves a Sign out row is there.
 open_account(){ local lab; for lab in Profile Account; do
-  if tap_text "=$lab"; then sleep 4; if scroll_to_exact "Sign out"; then return 0; fi; fi
+  if tap_text "=$lab"; then sleep 4
+    to_bottom
+    if [ "$(has_exact 'Sign out')" = "yes" ]; then return 0; fi
+  fi
 done; return 1; }
+# Scrolls to the very bottom: swipes until the visible text stops changing, so a row that is only
+# just below the fold cannot be missed by counting swipes.
+to_bottom(){ local i=0 prev="" now=""; while [ $i -lt 20 ]; do
+  now=$(dump; python3 - <<'PYBOT'
+import re
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print(""); raise SystemExit
+print("|".join(re.findall(r'text="([^"]+)"',x))[:400])
+PYBOT
+)
+  [ "$now" = "$prev" ] && return 0
+  prev="$now"
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 300
+  sleep 2; i=$((i+1)); done; return 0; }
 # Scrolls until an EXACT text is on screen. "Sign out" needs this: the devices card carries the
 # sentence "sign out of the account on it", and a substring match finds that paragraph first and
 # stops at the wrong row, which is exactly how the last two rounds tapped the wrong thing.
@@ -486,7 +503,17 @@ adb shell am start -W -n "$ACT" --es jst_lang en > /dev/null 2>&1; sleep 10
 ensure_app "before the sign-out"
 if [ "$(has_exact 'OK')" = "yes" ]; then tap_text "=OK" || true; sleep 2; fi
 on_tabs || fail "the tab bar is not on screen after the restart"
-open_account || fail "the account screen with a Sign out row never opened"
+# The whole screen is printed when this fails: a row that is off the bottom and a row that is not
+# there at all look the same in a log otherwise, and the last two rounds could not tell them apart.
+if ! open_account; then
+  say "-- the account screen, every visible text: $(dump; python3 - <<'PYSCR'
+import re
+x=open('/tmp/u.xml',encoding='utf-8').read()
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:2000])
+PYSCR
+)"
+  fail "the account screen with a Sign out row never opened"
+fi
 tap_text "=Sign out"; sleep 8
 # What is on screen right after the tap is the only way to tell a tap that missed from a screen
 # that did not move: the last round failed here with no record of the screen at all.
