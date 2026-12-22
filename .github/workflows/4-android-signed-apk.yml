@@ -179,7 +179,14 @@ jobs:
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
           read_doc() {
             body=$(jq -nc --arg c "$CODE" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
-            curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c '[.[] | select(.document) | .document][0] // empty'
+            d=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c '[.[] | select(.document) | .document][0] // empty')
+            if [ -z "$d" ]; then
+              # A freshly made booking is not returned by the equality query on its code even though
+              # the document is there: the newest documents are read in order and matched here.
+              body=$(jq -nc '{structuredQuery:{from:[{collectionId:"bookings"}],orderBy:[{field:{fieldPath:"ts"},direction:"DESCENDING"}],limit:40}}')
+              d=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c --arg c "$CODE" '[.[] | select(.document) | select(.document.fields.code.stringValue == $c) | .document][0] // empty')
+            fi
+            printf '%s' "$d"
           }
           doc=$(read_doc)
           if [ -z "$doc" ]; then echo "::error::$CODE has no booking document"; exit 1; fi
