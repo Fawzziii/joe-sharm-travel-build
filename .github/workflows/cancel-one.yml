@@ -47,7 +47,7 @@ jobs:
           if [ -z "${ZZ_PASS:-}" ]; then echo "ZZ_PASS secret is missing"; exit 1; fi
           # A push run has no inputs: the one-off code and mode live here for that run.
           if [ -z "${EMAIL:-}" ]; then EMAIL="zezofawzi1+zzadmin@gmail.com"; fi
-          if [ -z "${CODES:-}" ]; then CODES="34GF4F FNPW24 92YSV2"; fi
+          if [ -z "${CODES:-}" ]; then CODES="Z6M8RG"; fi
           if [ -z "${DRY:-}" ]; then DRY="true"; fi
           echo "codes=$CODES dry=$DRY"
           if [ -z "$(echo "$CODES" | tr -d ' ')" ]; then echo "no codes given"; exit 1; fi
