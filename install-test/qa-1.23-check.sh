@@ -334,17 +334,19 @@ if [ -n "$CODE" ]; then
 fi
 
 # 4b. the reminder: twenty hours before the trip, it survives a restart, and off means off
-# One alarm is one tag line in dumpsys ("tag=*walarm*:<pkg>/.Reminder"), so the count is alarms,
-# not the three lines one alarm prints.
+# One alarm is one tag line in dumpsys, so the count is alarms, not the three lines one prints.
+# The alarm prints as: RTC_WAKEUP #n: Alarm{.. com.joesharmtravel.app}
+#   tag=*walarm*:com.joesharmtravel.app/com.joesharm.travel.Reminder
+# so the tag line is the one alarm, counted by its full class name, not by the package.
 alarms(){ adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
-  grep -c "walarm\*:$PKG/.Reminder\|$PKG/.Reminder" /tmp/alarm.txt 2>/dev/null || true; }
-show(){ grep "$PKG/.Reminder" /tmp/alarm.txt 2>/dev/null | head -3 | tee -a "$SUM"; }
+  grep -c "tag=\*walarm\*:$PKG/com.joesharm.travel.Reminder" /tmp/alarm.txt 2>/dev/null || true; }
+show(){ grep "tag=\*walarm\*:$PKG" /tmp/alarm.txt 2>/dev/null | head -3 | tee -a "$SUM"; }
 A1=$(alarms)
 say "-- reminder alarms set after the booking: ${A1:-0}"
 show
 if [ "${A1:-0}" -gt 0 ]; then pass "a reminder alarm is set for the booking"; else fail "no reminder alarm was set for the booking"; fi
-WHEN=$(grep "$PKG/.Reminder" /tmp/alarm.txt | grep -o 'when=[0-9]*' | head -1 | cut -d= -f2)
-if [ -n "$WHEN" ]; then say "-- the reminder fires at $(date -u -d @$((WHEN/1000)) '+%Y-%m-%d %H:%M UTC')"; fi
+WHEN=$(grep "$PKG}" /tmp/alarm.txt | grep -o 'origWhen [0-9]*' | head -1 | awk '{print $2}')
+if [ -n "$WHEN" ]; then say "-- the reminder fires at $(date -u -d @$((WHEN/1000)) '+%Y-%m-%d %H:%M UTC') (the trip is 2026-12-26 08:30 on the device clock)"; fi
 
 # The switch: off has to cancel the alarms already set, and on has to bring them back.
 tap_text "=Account"; sleep 5
