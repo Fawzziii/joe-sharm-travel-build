@@ -536,7 +536,7 @@ public class Strings {
         P("near_me", "Near me", "Рядом со мной", "Vicino a me", "قريب مني");
         P("near_km", "km from you", "км от вас", "km da te", "كم من مكانك");
         P("support_chat", "Chat with us", "Написать нам", "Scrivici", "كلّمنا في الشات");
-        P("reminder_title", "Your trip is tomorrow", "Ваша поездка завтра", "La tua gita è domani", "رحلتك بكرة");
+        P("reminder_title", "Your trip is coming up", "Ваша поездка скоро", "La tua gita si avvicina", "رحلتك قربت");
         P("change_people_note", "Changing the head count cancels this booking and books the same trip again for the new number of people. Any cash you already paid is handled by the guide on the day.", "Смена числа гостей отменяет эту бронь и бронирует ту же поездку на новое число.", "Cambiando il numero di persone questa prenotazione viene annullata e rifatta per il nuovo numero.", "تغيير العدد بيلغي الحجز الحالي ويحجز نفس الرحلة بالعدد الجديد. أي كاش اتدفع بيتظبط مع المرشد يوم الرحلة.");
         P("cancel_and_rebook", "Cancel and book again", "Отменить и забронировать снова", "Annulla e prenota di nuovo", "إلغاء وإعادة حجز");
         P("details", "Details", "Подробнее", "Dettagli", "التفاصيل");

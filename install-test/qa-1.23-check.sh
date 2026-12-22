@@ -388,6 +388,119 @@ A4=$(alarms); show
 say "-- reminder alarms after a restart: ${A4:-0}"
 say "-- what the boot receiver said: $(adb logcat -d 2>/dev/null | grep -i 'JSReminder' | tail -3 | tr '\n' ' ')"
 if [ "${A4:-0}" -gt 0 ]; then pass "the reminder alarm survived a restart"; else fail "the reminder alarm was gone after the restart"; fi
+# 4c. the notification tap: the alarm fires on its own absolute time, the shade carries the trip and
+# the pickup line, and a tap opens that booking. Twice: with the app in the background, and with its
+# process killed from the recents.
+# Nothing here opens the app inside the window and nothing here moves the booking: the alarm is
+# already armed on an absolute epoch, so the device clock is the only thing that moves, and it moves
+# with the radio off, so no token refresh and no TLS handshake runs on a wrong clock. The clock is
+# put back before the tap, so the screen that opens is loaded on a healthy session.
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS > /dev/null 2>&1
+adb root > /dev/null 2>&1; adb wait-for-device; sleep 3
+adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
+FIRE=$(grep "$PKG}" /tmp/alarm.txt | grep -o 'origWhen [0-9]*' | head -1 | awk '{print $2}')
+say "-- alarm used for the tap test: fire epoch ms [$FIRE]"
+REAL=$(adb shell date +%s 2>/dev/null | tr -d '\r')
+say "-- device clock before the test: $(date -u -d "@${REAL:-0}" '+%Y-%m-%d %H:%M:%S' 2>/dev/null) UTC"
+clock_set(){  # $1 = epoch seconds; prints the clock read back
+  local st; st=$(date -u -d "@$1" '+%Y-%m-%d %H:%M:%S')
+  adb shell "date -u -s '$st'" > /dev/null 2>&1; sleep 2
+  adb shell date +%s 2>/dev/null | tr -d '\r'
+}
+clock_back(){  # the radio comes back and the clock returns to real time before anything opens
+  adb shell cmd connectivity airplane-mode disable > /dev/null 2>&1
+  adb shell settings put global auto_time 1 > /dev/null 2>&1
+  local i=0
+  while [ $i -lt 10 ]; do
+    local now; now=$(adb shell date +%s 2>/dev/null | tr -d '\r')
+    [ -n "$now" ] && [ "$now" -gt "$(( REAL + 60 ))" ] && break
+    sleep 2; i=$((i+1))
+  done
+  say "-- device clock back: $(date -u -d "@$(adb shell date +%s 2>/dev/null | tr -d '\r')" '+%Y-%m-%d %H:%M:%S' 2>/dev/null) UTC"
+}
+tap_reminder(){  # $1 = tag, $2 = background|killed
+  local tag="$1" mode="$2" back i=0 xy routed
+  adb logcat -c > /dev/null 2>&1
+  adb shell cmd statusbar collapse > /dev/null 2>&1
+  if [ "$mode" = "killed" ]; then
+    # Killed from the recents, not force-stopped: a force-stop also cancels the app's alarms, so it
+    # would prove nothing about the reminder. The app goes to the background first (am kill only
+    # touches background processes), then the process goes, with the alarm left armed.
+    adb shell input keyevent 3 > /dev/null 2>&1; sleep 3
+    adb shell am kill "$PKG" > /dev/null 2>&1; sleep 3
+    say "-- [$tag] app process before the alarm: [$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')] (empty means killed)"
+  else
+    adb shell input keyevent 3 > /dev/null 2>&1; sleep 3
+    say "-- [$tag] app is in the background: [$(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus)]"
+  fi
+  adb shell cmd connectivity airplane-mode enable > /dev/null 2>&1
+  adb shell settings put global auto_time 0 > /dev/null 2>&1
+  sleep 3
+  back=$(clock_set $(( FIRE/1000 - 120 )))
+  say "-- [$tag] clock moved to two minutes before the alarm: $(date -u -d "@${back:-0}" '+%Y-%m-%d %H:%M:%S' 2>/dev/null) UTC"
+  while [ $i -lt 40 ]; do
+    adb logcat -d 2>/dev/null | grep -q "Notif.post channel=jst_booking_v2" && break
+    sleep 5; i=$((i+1))
+  done
+  if adb logcat -d 2>/dev/null | grep -q "Notif.post channel=jst_booking_v2"; then
+    pass "[$tag] the reminder fired on its own at $(date -u -d "@$(adb shell date +%s 2>/dev/null | tr -d '\r')" '+%H:%M:%S' 2>/dev/null) UTC on the moved clock"
+  else
+    fail "[$tag] the reminder never fired after the clock reached its time"
+  fi
+  adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 4
+  adb exec-out screencap -p > "$OUTD/notif-$tag-shade.png"
+  NOTIF=$(adb shell dumpsys notification --noredact 2>/dev/null)
+  if printf '%s' "$NOTIF" | grep -q "$CODE"; then pass "[$tag] the reminder in the shade carries the booking code $CODE"; else fail "[$tag] the reminder text does not carry $CODE"; fi
+  if printf '%s' "$NOTIF" | grep -qi "Test Instinct"; then pass "[$tag] the reminder carries the pickup line"; else say "note: [$tag] the pickup line was not in the notification dump"; fi
+  clock_back
+  dump > /dev/null
+  xy=$(python3 - "$CODE" <<'PYNT'
+import re,sys
+q=sys.argv[1]
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: raise SystemExit
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    if q in m.group(1):
+        a,b,c,d=map(int,m.groups()[1:]); print((a+c)//2,(b+d)//2); break
+PYNT
+)
+  say "-- [$tag] notification tap target: [$xy]"
+  if [ -n "$xy" ]; then adb shell input tap $xy; else fail "[$tag] the reminder could not be found in the shade to tap"; fi
+  sleep 8
+  adb exec-out screencap -p > "$OUTD/notif-$tag-after-tap.png"
+  routed=$(adb logcat -d 2>/dev/null | grep "notification target booking=" | tail -1)
+  if [ -n "$routed" ]; then pass "[$tag] the tap routed to a booking: $(printf '%s' "$routed" | sed 's/.*JSLife: //')"; else fail "[$tag] the tap did not route to a booking"; fi
+  if [ "$(has_text "$CODE")" = "yes" ]; then pass "[$tag] booking $CODE is on screen after the tap"; else fail "[$tag] the booking screen did not open after the tap"; fi
+  sleep 2
+}
+if [ -n "$FIRE" ] && [ "$FIRE" -gt 0 ] 2>/dev/null && [ -n "$CODE" ]; then
+  # Cycle one: the app sits in the background while the alarm goes.
+  tap_reminder background background
+  # The alarm's record is gone once it fired, so the list is opened to arm it again, on the real
+  # clock, at the time it was originally set for: a second cycle needs it, and a duplicate alarm
+  # would be a bug of its own.
+  adb shell am start -n "$ACT" > /dev/null 2>&1; sleep 10
+  tap_text "=Bookings" > /dev/null 2>&1; sleep 8
+  adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
+  A5=$(alarms); show
+  WHEN2=$(grep "$PKG}" /tmp/alarm.txt | grep -o 'origWhen [0-9]*' | head -1 | awk '{print $2}')
+  say "-- reminder alarms after the first tap, re-armed: ${A5:-0}, fire epoch ms [$WHEN2] (was [$FIRE])"
+  if [ "${A5:-0}" = "1" ]; then pass "the reminder came back once, not twice, after it fired"; else fail "the reminder did not come back cleanly after it fired: ${A5:-0} alarms"; fi
+  if [ "$WHEN2" = "$FIRE" ]; then pass "the re-armed reminder kept its original time"; else fail "the re-armed reminder moved: [$WHEN2] instead of [$FIRE]"; fi
+  # Cycle two: the process is killed from the recents before the alarm goes.
+  tap_reminder killed killed
+  # Put the clock back to real time and leave the reminder armed as a release build would.
+  adb shell am start -n "$ACT" > /dev/null 2>&1; sleep 10
+  adb shell settings put global auto_time 1 > /dev/null 2>&1
+  adb unroot > /dev/null 2>&1; adb wait-for-device; sleep 2
+  adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
+  A6=$(alarms); show
+  say "-- reminder alarms at the end of the tap test: ${A6:-0}"
+  if [ "${A6:-0}" -gt 0 ]; then pass "the reminder is armed again after the tap test"; else fail "no reminder alarm is armed after the tap test"; fi
+else
+  fail "the tap test could not run: no armed alarm or no booking code"
+fi
+
 
 # 5. the admin account sees the admin tabs
 adb shell am force-stop $PKG; sleep 2
