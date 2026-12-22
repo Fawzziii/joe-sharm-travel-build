@@ -2369,9 +2369,18 @@ final class CloudStore {
         // exactly the keys the rules allow and a new row is created whole.
         final DocumentReference row = db.collection("notifs").document(uid).collection("items").document(id);
         final Map<String,Object> full = new HashMap<String,Object>(m);
+        // TEMPORARY PROBE: which row, with which keys and values, and which branch the write takes.
+        // The rules refused one admin row and the rule text allows it, so the refusal is in the
+        // payload; this line is the evidence, and it comes out with the fix.
+        android.util.Log.e("JSNotif", "probe send path=notifs/" + uid + "/items/" + id
+                + " keys=" + full.keySet() + " data=" + full);
         row.get(Source.SERVER).addOnCompleteListener(t -> {
             boolean exists = t.isSuccessful() && t.getResult() != null && t.getResult().exists();
+            android.util.Log.e("JSNotif", "probe get ok=" + t.isSuccessful() + " exists=" + exists
+                    + " err=" + t.getException()
+                    + " rowKeys=" + (exists && t.getResult().getData() != null ? t.getResult().getData().keySet() : "none"));
             if (!exists) {
+                android.util.Log.e("JSNotif", "probe branch=create");
                 row.set(full).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif write failed", e));
                 return;
             }
@@ -2379,6 +2388,7 @@ final class CloudStore {
             for (String k : new String[]{"readAt", "count", "createdAt", "args", "needsReply"})
                 if (full.containsKey(k)) upd.put(k, full.get(k));
             if (upd.isEmpty()) return;
+            android.util.Log.e("JSNotif", "probe branch=update keys=" + upd.keySet() + " data=" + upd);
             row.update(upd).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif update failed", e));
         });
     }
