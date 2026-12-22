@@ -2381,7 +2381,10 @@ final class CloudStore {
                     + " rowKeys=" + (exists && t.getResult().getData() != null ? t.getResult().getData().keySet() : "none"));
             if (!exists) {
                 android.util.Log.e("JSNotif", "probe branch=create");
-                row.set(full).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif write failed", e));
+                row.set(full).addOnFailureListener(e -> {
+                    android.util.Log.w("JSNotif", "notif write failed", e);
+                    android.util.Log.e("JSNotif", "probe refused id=" + id + " keys=" + full.keySet() + " data=" + full + " err=" + e);
+                });
                 return;
             }
             Map<String,Object> upd = new HashMap<String,Object>();

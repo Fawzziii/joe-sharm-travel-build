@@ -560,7 +560,7 @@ PYTXT
       sleep 16
       adb exec-out screencap -p > "$OUTD/q18-after-payment.png"
       say "-- firestore says: $(adb logcat -d | grep -iE 'PERMISSION_DENIED|Action could not finish|Missing or insufficient' | tail -4 | tr '\n' ' ')"
-      say "-- notif write probe: $(adb logcat -d | grep -F 'JSNotif' | grep -F 'probe' | tail -10 | tr '\n' ' ')"
+      say "-- notif write probe: $(adb logcat -d | grep -F 'JSNotif' | grep -F 'probe' | tail -40 | tr '\n' ' ')"
       # A dialog proves nothing: go back to the list and read the booking from the database again.
       # BACK is only pressed while the app is in front; otherwise it leaves the app and every later
       # read would be of the launcher, which is how a false PASS got through before.
