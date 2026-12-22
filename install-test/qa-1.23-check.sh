@@ -333,14 +333,17 @@ if [ -n "$CODE" ]; then
   if [ "$(has_text "$CODE")" = "yes" ]; then pass "the tourist's bookings list shows $CODE"; else fail "the new booking is not in the tourist's list"; fi
 fi
 
-# 4b. the reminder: an alarm two hours before the trip, it survives a restart, and off means off
-alarms(){ adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null; grep -c "$PKG" /tmp/alarm.txt 2>/dev/null || true; }
+# 4b. the reminder: twenty hours before the trip, it survives a restart, and off means off
+# One alarm is one tag line in dumpsys ("tag=*walarm*:<pkg>/.Reminder"), so the count is alarms,
+# not the three lines one alarm prints.
+alarms(){ adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
+  grep -c "walarm\*:$PKG/.Reminder\|$PKG/.Reminder" /tmp/alarm.txt 2>/dev/null || true; }
+show(){ grep "$PKG/.Reminder" /tmp/alarm.txt 2>/dev/null | head -3 | tee -a "$SUM"; }
 A1=$(alarms)
-say "-- alarm entries for the app after the booking: ${A1:-0}"
+say "-- reminder alarms set after the booking: ${A1:-0}"
+show
 if [ "${A1:-0}" -gt 0 ]; then pass "a reminder alarm is set for the booking"; else fail "no reminder alarm was set for the booking"; fi
-grep "$PKG" /tmp/alarm.txt | head -3 | tee -a "$SUM"
-# The time it will fire, in plain words, so the round says WHEN and not only that an alarm exists.
-WHEN=$(grep "$PKG" /tmp/alarm.txt | grep -o 'when=[0-9]*' | head -1 | cut -d= -f2)
+WHEN=$(grep "$PKG/.Reminder" /tmp/alarm.txt | grep -o 'when=[0-9]*' | head -1 | cut -d= -f2)
 if [ -n "$WHEN" ]; then say "-- the reminder fires at $(date -u -d @$((WHEN/1000)) '+%Y-%m-%d %H:%M UTC')"; fi
 
 # The switch: off has to cancel the alarms already set, and on has to bring them back.
@@ -354,19 +357,20 @@ except Exception: raise SystemExit
 for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
     if 'trip reminders' in " ".join(m.group(1).split()).lower():
         a,b,c,d=map(int,m.groups()[1:])
-        print(sw-24, (b+d)//2)
+        # The switch is the 48dp control at the right of this row, inside the card's 20dp padding.
+        print(sw-44, (b+d)//2)
         raise SystemExit
 PYSW
 )
 say "reminder switch at: [$xy]"
 if [ -n "$xy" ]; then
-  adb shell input tap $xy; sleep 3
-  A2=$(alarms)
-  say "-- alarm entries after switching reminders off: ${A2:-0}"
+  adb shell input tap $xy; sleep 4
+  A2=$(alarms); show
+  say "-- reminder alarms after switching reminders off: ${A2:-0}"
   if [ "${A2:-0}" = "0" ]; then pass "turning reminders off cancelled the alarm"; else fail "the alarm survived the switch being turned off"; fi
-  adb shell input tap $xy; sleep 3
-  A3=$(alarms)
-  say "-- alarm entries after switching reminders back on: ${A3:-0}"
+  adb shell input tap $xy; sleep 4
+  A3=$(alarms); show
+  say "-- reminder alarms after switching reminders back on: ${A3:-0}"
   if [ "${A3:-0}" -gt 0 ]; then pass "turning reminders back on set the alarm again"; else fail "the alarm was not set again after switching reminders on"; fi
 else fail "the reminders switch was not found on the account screen"; fi
 
@@ -374,9 +378,10 @@ else fail "the reminders switch was not found on the account screen"; fi
 adb reboot > /dev/null 2>&1 || true
 adb wait-for-device
 i=0; while [ $i -lt 60 ]; do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 2; i=$((i+2)); done
-sleep 12
-A4=$(alarms)
-say "-- alarm entries after a restart: ${A4:-0}"
+sleep 15
+A4=$(alarms); show
+say "-- reminder alarms after a restart: ${A4:-0}"
+say "-- what the boot receiver said: $(adb logcat -d 2>/dev/null | grep -i 'JSReminder' | tail -3 | tr '\n' ' ')"
 if [ "${A4:-0}" -gt 0 ]; then pass "the reminder alarm survived a restart"; else fail "the reminder alarm was gone after the restart"; fi
 
 # 5. the admin account sees the admin tabs
