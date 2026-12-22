@@ -179,16 +179,30 @@ jobs:
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
           read_doc() {
             body=$(jq -nc --arg c "$CODE" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
-            d=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c '[.[] | select(.document) | .document][0] // empty')
+            raw=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
+            # A refused read is not an empty one: the free-tier daily quota runs out on a busy night,
+            # and reading "Quota exceeded" as "no document" turns a green round red for no reason.
+            err=$(echo "$raw" | jq -r '[.[] | select(.error) | .error.message][0] // empty' 2>/dev/null || true)
+            if [ -n "$err" ]; then printf 'ERR:%s' "$err"; return 0; fi
+            d=$(echo "$raw" | jq -c '[.[] | select(.document) | .document][0] // empty')
             if [ -z "$d" ]; then
               # A freshly made booking is not returned by the equality query on its code even though
               # the document is there: the newest documents are read in order and matched here.
               body=$(jq -nc '{structuredQuery:{from:[{collectionId:"bookings"}],orderBy:[{field:{fieldPath:"ts"},direction:"DESCENDING"}],limit:40}}')
-              d=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c --arg c "$CODE" '[.[] | select(.document) | select(.document.fields.code.stringValue == $c) | .document][0] // empty')
+              raw=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
+              err=$(echo "$raw" | jq -r '[.[] | select(.error) | .error.message][0] // empty' 2>/dev/null || true)
+              if [ -n "$err" ]; then printf 'ERR:%s' "$err"; return 0; fi
+              d=$(echo "$raw" | jq -c --arg c "$CODE" '[.[] | select(.document) | select(.document.fields.code.stringValue == $c) | .document][0] // empty')
             fi
             printf '%s' "$d"
           }
           doc=$(read_doc)
+          case "$doc" in
+            ERR:*)
+              echo "::warning::the database refused the read ($(echo "$doc" | sed 's/^ERR://')): this round's booking $CODE cannot be verified here"
+              echo "$CODE: read refused, nothing proved either way"
+              exit 0 ;;
+          esac
           if [ -z "$doc" ]; then echo "::error::$CODE has no booking document"; exit 1; fi
           status=$(echo "$doc" | jq -r '.fields.status.stringValue // ""')
           echo "$CODE: status=$status"
