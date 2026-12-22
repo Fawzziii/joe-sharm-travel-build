@@ -536,7 +536,7 @@ public class Strings {
         P("near_me", "Near me", "Рядом со мной", "Vicino a me", "قريب مني");
         P("near_km", "km from you", "км от вас", "km da te", "كم من مكانك");
         P("support_chat", "Chat with us", "Написать нам", "Scrivici", "كلّمنا في الشات");
-        P("reminder_title", "Your trip starts soon", "Поездка скоро начнётся", "La tua gita sta per iniziare", "رحلتك قربت");
+        P("reminder_title", "Your trip is tomorrow", "Ваша поездка завтра", "La tua gita è domani", "رحلتك بكرة");
         P("change_people_note", "Changing the head count cancels this booking and books the same trip again for the new number of people. Any cash you already paid is handled by the guide on the day.", "Смена числа гостей отменяет эту бронь и бронирует ту же поездку на новое число.", "Cambiando il numero di persone questa prenotazione viene annullata e rifatta per il nuovo numero.", "تغيير العدد بيلغي الحجز الحالي ويحجز نفس الرحلة بالعدد الجديد. أي كاش اتدفع بيتظبط مع المرشد يوم الرحلة.");
         P("cancel_and_rebook", "Cancel and book again", "Отменить и забронировать снова", "Annulla e prenota di nuovo", "إلغاء وإعادة حجز");
         P("details", "Details", "Подробнее", "Dettagli", "التفاصيل");
@@ -796,7 +796,7 @@ public class Strings {
         P("open_it", "Open it", "\u041e\u0442\u043a\u0440\u044b\u0442\u044c", "Apri", "افتحها");
         P("set_lang", "Language", "Язык", "Lingua", "اللغة");
         P("set_reminders", "Trip reminders", "Напоминания", "Promemoria viaggio", "تنبيهات الرحلات");
-        P("set_reminder_sub", "Remind me 2 hours before the trip", "Напомнить за 2 часа до поездки", "Ricordamelo 2 ore prima", "فكّرني قبل الرحلة بساعتين");
+        P("set_reminder_sub", "Remind me 20 hours before the trip", "Напомнить за 20 часов до поездки", "Ricordamelo 20 ore prima", "فكّرني قبل الرحلة بـ٢٠ ساعة");
         P("set_account", "Account", "Аккаунт", "Account", "الحساب");
         P("set_app", "App", "Приложение", "App", "التطبيق");
         P("sign_out", "Sign out", "Выйти", "Esci", "تسجيل الخروج");

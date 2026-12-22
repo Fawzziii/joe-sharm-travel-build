@@ -25,8 +25,8 @@ import java.util.Locale;
 public class Reminder extends BroadcastReceiver {
     static final String PREF = "reminders";
     static final String CHANNEL = "jst_booking_v2";
-    /** Two hours before departure: late enough to be a reminder, early enough to still pack. */
-    static final long LEAD = 2L * 3600L * 1000L;
+    /** Twenty hours before departure: the day before, early enough to still change plans. */
+    static final long LEAD = 20L * 3600L * 1000L;
     /** A booking made inside that window still gets one, this far ahead, instead of none at all. */
     static final long SOON = 2L * 60L * 1000L;
     /** Fields of one stored record, in order: fire, start, title, body, booking id. */
@@ -98,7 +98,7 @@ public class Reminder extends BroadcastReceiver {
     }
 
     /**
-     * Sets one alarm per live booking, two hours before its start. A booking whose reminder time
+     * Sets one alarm per live booking, twenty hours before its start. A booking whose reminder time
      * already passed while it was still ahead of us gets one two minutes from now instead of none.
      * The time it was set for is stored, not a yes/no flag, so a booking that moves to another date
      * gets its reminder moved with it.

@@ -339,6 +339,9 @@ A1=$(alarms)
 say "-- alarm entries for the app after the booking: ${A1:-0}"
 if [ "${A1:-0}" -gt 0 ]; then pass "a reminder alarm is set for the booking"; else fail "no reminder alarm was set for the booking"; fi
 grep "$PKG" /tmp/alarm.txt | head -3 | tee -a "$SUM"
+# The time it will fire, in plain words, so the round says WHEN and not only that an alarm exists.
+WHEN=$(grep "$PKG" /tmp/alarm.txt | grep -o 'when=[0-9]*' | head -1 | cut -d= -f2)
+if [ -n "$WHEN" ]; then say "-- the reminder fires at $(date -u -d @$((WHEN/1000)) '+%Y-%m-%d %H:%M UTC')"; fi
 
 # The switch: off has to cancel the alarms already set, and on has to bring them back.
 tap_text "=Account"; sleep 5
