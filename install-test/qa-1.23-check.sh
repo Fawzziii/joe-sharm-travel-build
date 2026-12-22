@@ -338,9 +338,12 @@ fi
 # The alarm prints as: RTC_WAKEUP #n: Alarm{.. com.joesharmtravel.app}
 #   tag=*walarm*:com.joesharmtravel.app/com.joesharm.travel.Reminder
 # so the tag line is the one alarm, counted by its full class name, not by the package.
+# The same tag also appears in the "Pending alarm batches" section as
+# "type=RTC_WAKEUP tag=...", which is a queue entry, not the alarm itself. Only a line that starts
+# with the tag is the armed alarm, so the count is the armed alarms and nothing else.
 alarms(){ adb shell dumpsys alarm > /tmp/alarm.txt 2>/dev/null
-  grep -c "tag=\*walarm\*:$PKG/com.joesharm.travel.Reminder" /tmp/alarm.txt 2>/dev/null || true; }
-show(){ grep "tag=\*walarm\*:$PKG" /tmp/alarm.txt 2>/dev/null | head -3 | tee -a "$SUM"; }
+  grep -c "^ *tag=\*walarm\*:$PKG/com.joesharm.travel.Reminder" /tmp/alarm.txt 2>/dev/null || true; }
+show(){ grep "^ *tag=\*walarm\*:$PKG" /tmp/alarm.txt 2>/dev/null | head -3 | tee -a "$SUM"; }
 A1=$(alarms)
 say "-- reminder alarms set after the booking: ${A1:-0}"
 show
