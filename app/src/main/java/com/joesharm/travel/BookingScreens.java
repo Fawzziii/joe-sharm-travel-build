@@ -991,7 +991,10 @@ abstract class BookingScreens extends ExtraScreens {
             for (Store.Booking b2 : scoped) if (!b2.cancelled()) live.add(b2);
             scoped = live;
         }
-        if (!staff && sp.getBoolean("reminders", true)) Reminder.sync((MainActivity) this, scoped);
+        // The title and the pickup label are translated here, where the language is known: the
+        // receiver that fires hours later must not have to guess which language to speak.
+        if (!staff && sp.getBoolean("reminders", true))
+            Reminder.sync(this, scoped, T("reminder_title"), T("pickup"));
         if (scoped.isEmpty()) {
             b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"), T("no_bookings_sub"),
                     T("explore_trips"), new Runnable() { public void run() { tab = 1; render(); } }), lp(6));

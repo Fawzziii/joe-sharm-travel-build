@@ -205,9 +205,13 @@ abstract class TouristScreens extends AuthScreens {
         } };
         sw.addView(thumb, new android.widget.FrameLayout.LayoutParams(dp(24), dp(24)));
         paintSw.run();
+        final android.content.Context remCtx = this;
         sw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             onState[0] = !onState[0];
             sp.edit().putBoolean("reminders", onState[0]).apply();
+            // Off means off: the alarms already set are cancelled, not only the ones not set yet.
+            if (onState[0]) Reminder.sync(remCtx, store.bookings(), T("reminder_title"), T("pickup"));
+            else Reminder.cancelAll(remCtx);
             paintSw.run();
         } });
         row.addView(sw, new LinearLayout.LayoutParams(dp(48), dp(28)));
