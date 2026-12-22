@@ -66,9 +66,14 @@ jobs:
           adm=$(curl -sS "$base/admins/$uid?key=$KEY" -H "Authorization: Bearer $token")
           echo "admins/$uid -> $(echo "$adm" | jq -r '.fields // .error.message // "empty"' | tr -d '\n' | head -c 200)"
           for code in $CODES; do
+            # A freshly made booking is not returned by the equality query on its code even though the
+            # document is there, so the newest documents are read in order and matched here instead.
             body=$(jq -nc --arg c "$code" '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"code"},op:"EQUAL",value:{stringValue:$c}}}}}')
-            rows=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body")
-            doc=$(echo "$rows" | jq -c '[.[] | select(.document) | .document][0] // empty')
+            doc=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c '[.[] | select(.document) | .document][0] // empty')
+            if [ -z "$doc" ]; then
+              body=$(jq -nc '{structuredQuery:{from:[{collectionId:"bookings"}],orderBy:[{field:{fieldPath:"ts"},direction:"DESCENDING"}],limit:40}}')
+              doc=$(curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" | jq -c --arg c "$code" '[.[] | select(.document) | select(.document.fields.code.stringValue == $c) | .document][0] // empty')
+            fi
             if [ -z "$doc" ]; then echo "$code: no booking document found"; continue; fi
             name=$(echo "$doc" | jq -r '.name')
             status=$(echo "$doc" | jq -r '.fields.status.stringValue // ""')
