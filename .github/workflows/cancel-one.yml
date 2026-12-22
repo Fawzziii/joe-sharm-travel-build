@@ -141,7 +141,7 @@ jobs:
             -d "{\"email\":\"zezofawzi1+zzadmin@gmail.com\",\"password\":\"$ZZ_PASS\",\"returnSecureToken\":true}")
           token=$(echo "$auth" | jq -r '.idToken // empty')
           if [ -z "$token" ]; then echo "sign-in failed: $(echo "$auth" | jq -r '.error.message // "unknown"')"; exit 1; fi
-          body=$(jq -nc '{structuredQuery:{from:[{collectionId:"bookings"}],where:{fieldFilter:{field:{fieldPath:"status"},op:"EQUAL",value:{stringValue:"confirmed"}}}}}')
-          echo "-- every booking still confirmed"
+          body=$(jq -nc '{structuredQuery:{from:[{collectionId:"bookings"}],orderBy:[{field:{fieldPath:"ts"},direction:"DESCENDING"}],limit:12}}')
+          echo "-- the 12 newest bookings in the database, whatever their status"
           curl -sS -X POST "$base:runQuery?key=$KEY" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d "$body" \
-            | jq -r '.[] | select(.document) | .document.fields | "\(.code.stringValue) | \(.date.stringValue) | \(.amountUSD.integerValue // .amount.integerValue) USD | \(.name.stringValue) | \(.phone.stringValue) | uid \(.uid.stringValue)"'
+            | jq -r '.[] | select(.document) | .document.fields | "\(.code.stringValue // "NO-CODE") | \(.status.stringValue) | \(.date.stringValue) | \(.name.stringValue) | ts \(.ts.integerValue)"'
