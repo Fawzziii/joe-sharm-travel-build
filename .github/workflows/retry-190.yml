@@ -1,0 +1,130 @@
+# 1.89 round retry v2: the script is a repo file (qa-1.89.sh at the root -> install-test/qa-1.89.sh),
+# so a script fix is one upload and a re-run. No rebuild: the APK under test is the artifact from
+# run 51639551297.
+name: 1.89 round retry v2 (round + publish)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/retry-190.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Take the round script from the repo root
+        run: |
+          set -eu
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.89.sh" -o install-test/qa-1.89.sh
+          chmod +x install-test/qa-1.89.sh
+          bash -n install-test/qa-1.89.sh
+          grep -c "timeout 15 adb shell uiautomator dump" install-test/qa-1.89.sh
+          mkdir -p out-round
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          run-id: 51639551297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out-round
+      - name: Fetch the published 1.88 build for the reads baseline
+        run: |
+          set -eu
+          curl -fsSL -o out-round/JoeSharm-Travel-1.88.apk \
+            https://github.com/${{ github.repository }}/releases/download/v1.88/JoeSharm-Travel-1.88.apk
+          ls -l out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Round on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          OLD_APK: out-round/JoeSharm-Travel-1.88.apk
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.89.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joe-sharm-1.89-round-retry2
+          path: out-round/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: The round has to pass
+        run: |
+          set -eu
+          f=out-round/qa-1.89.txt
+          test -f "$f" || { echo "FAIL: the round wrote no result file"; exit 1; }
+          cat "$f"
+          if grep -q '^FAIL:' "$f"; then echo "FAIL: the round reported failures"; exit 1; fi
+          echo "PASS: the round reported no failures"
+
+  publish:
+    needs: round
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          run-id: 51639551297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+      - name: Publish v1.89
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.89.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.89 (95)
+
+          What changed in 1.89:
+          - Notifications written by a desk phone work again. The database rule asked for the row id
+            inside a function that never received it, so every notification write was refused; that is
+            why "Collect cash" never reached the other admin's bell. The rule now takes the id, and
+            nothing was loosened: a person still cannot write into somebody else's list.
+          - A refund reaches the guest in the booking details and in the bell, in two separate states:
+            the amount was set (not sent yet), and the refund was sent (with the date). A decision that
+            nothing is refundable has its own wording. Closed-app push for a refund is NOT in this
+            version: it needs the notifier worker, which ships separately.
+          - A booking the desk marked as no-show carries its own badge, sits with the trips that are
+            over, and offers "Need help with this booking?" which opens the support chat. A no-show is
+            never asked to rate the trip.
+          - My trips is two sections: Upcoming trips, soonest first, then Past trips, newest first.
+            The line between them is the trip's own start time, not today's date.
+          - A cancelled booking now STAYS in the guest's list while its trip is still ahead, with its
+            Cancelled badge. Before this version it disappeared the moment it was cancelled; this is a
+            deliberate change of behaviour.
+          - Fewer reads per app open: review photos are a third of their former size and a trip's
+            departures are capped at the next twelve.
+          - Reminder and push dates are printed in the guest's own language and format.
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.89 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.89" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.89/JoeSharm-Travel-1.89.apk"
