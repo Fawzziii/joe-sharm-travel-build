@@ -1,0 +1,196 @@
+# 1.89: the notification rules, the refund in two states, the no-show badge, the two sections of
+# the guest's trips, and fewer reads. One build: it applies the patch, compiles, runs the emulator
+# round against the live project, and only publishes when that round passes.
+name: 1.89 (apply, build, round, publish)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-apply-189.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      sha: ${{ steps.apk.outputs.sha }}
+      size: ${{ steps.apk.outputs.size }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0' > /dev/null 2>&1
+      - name: Apply 1.89
+        run: |
+          set -eu
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/release-160.yml" -o /tmp/payload.yml
+          sed -n "/<<'B64'/,/^          B64$/p" /tmp/payload.yml | sed '1d;$d' | tr -d ' \n' > /tmp/wave.b64
+          test -s /tmp/wave.b64
+          base64 -d /tmp/wave.b64 > /tmp/wave.patch.gz
+          gunzip -c /tmp/wave.patch.gz > /tmp/wave.patch
+          test -s /tmp/wave.patch
+          grep -q '^diff --git' /tmp/wave.patch
+          git apply --index /tmp/wave.patch
+          grep -q 'versionCode 95' app/build.gradle
+          grep -q "versionName '1.89'" app/build.gradle
+          if grep -rn 'probe' app/src/main/java/com/joesharm/travel/CloudStore.java; then
+            echo "FAIL: the temporary probe is still in CloudStore"; exit 1
+          fi
+          bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+          git rm -q release-160.yml
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git commit -m '1.89: notifOk takes the row id, the refund reaches the guest in two states, the no-show badge, two sections in My trips, fewer reads'
+          git push origin HEAD:qa-1.20
+      - name: Build and verify the signed APK
+        id: apk
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$KS_B64" && test -n "$JS_KS_ALIAS" && test -n "$JS_KS_PASS"
+          export JS_KS="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$JS_KS"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$JS_KS"
+          unset KS_B64
+          bash ./gradlew :app:assembleRelease --no-daemon
+          mkdir -p out
+          apk=out/JoeSharm-Travel-1.89.apk
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | head -4
+          "$bt/aapt" dump badging "$apk" > /tmp/badging.txt
+          grep "^package: name='com.joesharmtravel.app' versionCode='95' versionName='1.89'" /tmp/badging.txt
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "$SHA" > out/sha.txt
+          stat -c '%n %s bytes' "$apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  round:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          path: out-round
+      - name: Fetch the published 1.88 build for the reads baseline
+        run: |
+          set -eu
+          curl -fsSL -o out-round/JoeSharm-Travel-1.88.apk \
+            https://github.com/${{ github.repository }}/releases/download/v1.88/JoeSharm-Travel-1.88.apk
+          ls -l out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Round on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          OLD_APK: out-round/JoeSharm-Travel-1.88.apk
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.89.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joe-sharm-1.89-round
+          path: out-round/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: The round has to pass
+        run: |
+          set -eu
+          f=out-round/qa-1.89.txt
+          test -f "$f" || { echo "FAIL: the round wrote no result file"; exit 1; }
+          cat "$f"
+          if grep -q '^FAIL:' "$f"; then echo "FAIL: the round reported failures"; exit 1; fi
+          echo "PASS: the round reported no failures"
+
+  publish:
+    needs: [build, round]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          path: out
+      - name: Publish v1.89
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.89.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.89 (95)
+
+          What changed in 1.89:
+          - Notifications from the desk's own phone work again. The database rules asked for the row's
+            id inside a function that never received it, so every write of a notification was refused;
+            that is why "Collect cash" never reached the other admin's bell. The rules now pass the id,
+            and nothing was loosened: a person still cannot write into somebody else's list.
+          - A refund reaches the guest in two separate states: the amount was set (not sent yet), and
+            the refund was sent (with the date). A decision that nothing is refundable has its own
+            wording. The booking details carry the same three answers.
+          - A booking the desk marked as no-show carries its own badge on the guest's card, in the
+            trips that are over, and a "Need help with this booking?" row that opens the support chat.
+            A no-show is never asked to rate the trip.
+          - My trips is now two sections: Upcoming trips, soonest first, then Past trips, newest first.
+            The line between them is the trip's own start time, not today's date.
+          - A cancelled booking stays in the guest's list while its trip is still ahead, with its
+            Cancelled badge (it used to disappear the moment it was cancelled).
+          - Fewer reads per app open: review photos are a third of their former size, a trip's
+            departures are capped at the next twelve, and the session read counter is shown on the
+            account screen for the desk.
+          - Reminder and push dates are printed in the guest's own language and format.
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.89 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.89" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.89/JoeSharm-Travel-1.89.apk"
