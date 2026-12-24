@@ -22,8 +22,8 @@ for k in animator_duration_scale transition_animation_scale window_animation_sca
 done
 # uiautomator blocks while the app animates (the app has its own loading animation, which never
 # idles), so every dump is wrapped in a hard timeout: a stuck dump must cost seconds, not minutes.
-dump(){ for i in 1 2 3 4; do timeout 15 adb shell uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1
-  if timeout 10 adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi; sleep 1; done; return 1; }
+dump(){ for i in 1 2; do timeout 8 adb shell uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1
+  if timeout 5 adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi; sleep 1; done; return 1; }
 has_text(){ dump || { echo no; return; }
   python3 - "$1" <<'PY'
 import re,sys
@@ -35,7 +35,8 @@ for m in re.finditer(r'text="([^"]*)"',x):
 print("no")
 PY
 }
-wait_text(){ local t="$1" n="${2:-40}" i=0; while [ "$i" -lt "$n" ]; do [ "$(has_text "$t")" = yes ] && return 0; sleep 2; i=$((i+2)); done; return 1; }
+# A wait is bounded by wall-clock seconds: a slow dump must not multiply the loop count.
+wait_text(){ local t="$1" n="${2:-40}" start; start=$(date +%s); while [ $(( $(date +%s) - start )) -lt "$n" ]; do [ "$(has_text "$t")" = yes ] && return 0; sleep 1; done; return 1; }
 xy_of(){ python3 - "$1" <<'PY'
 import re,sys
 q=" ".join(sys.argv[1].split()).lower()
@@ -60,7 +61,7 @@ for m in re.finditer(r'text="([^"]*)"',x):
 print("no")
 PYEX
 }
-wait_exact(){ local t="$1" n="${2:-40}" i=0; while [ "$i" -lt "$n" ]; do [ "$(has_exact "$t")" = yes ] && return 0; sleep 2; i=$((i+2)); done; return 1; }
+wait_exact(){ local t="$1" n="${2:-40}" start; start=$(date +%s); while [ $(( $(date +%s) - start )) -lt "$n" ]; do [ "$(has_exact "$t")" = yes ] && return 0; sleep 1; done; return 1; }
 tap_exact(){ local t="$1"
   if ! wait_exact "$t" 40; then say "tap_exact '$t': never appeared"; return 1; fi
   local xy; xy=$(python3 - "$t" <<'PYEX2'
@@ -124,14 +125,17 @@ install_apk(){ adb uninstall "$PKG" >/dev/null 2>&1; adb install -r "$1" > "$OUT
   adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; }
 launch(){ adb shell am force-stop $PKG; sleep 2; adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 8
   adb shell am force-stop com.google.android.googlesdkSetup >/dev/null 2>&1
-  tap_exact "Allow"; tap_exact "While using the app"; tap_exact "OK"; }
+  # A permission dialog is optional: six seconds each, never forty, or two installs cost minutes.
+  wait_exact "Allow" 6 && { xy=$(xy_of "Allow"); [ -n "$xy" ] && adb shell input tap $xy; }
+  wait_exact "While using the app" 6 && { xy=$(xy_of "While using the app"); [ -n "$xy" ] && adb shell input tap $xy; }
+  wait_exact "OK" 6 && { xy=$(xy_of "OK"); [ -n "$xy" ] && adb shell input tap $xy; }; }
 signin(){ tap_exact "Sign in"; wait_text "Email" 30 || { fail "sign-in form did not open"; return 1; }
   clear_edit; adb shell input text "zezofawzi1+zzbook@gmail.com"; sleep 2
   tap_edit 1; sleep 1; adb shell input text "${ZZ_PASS}"; sleep 2; adb shell input keyevent 4; sleep 2
   tap_exact "Sign in"; sleep 15
   if [ "$(has_text 'Your phone number')" = yes ]; then clear_edit; adb shell input text "201000000001"; sleep 1
     adb shell input keyevent 4; sleep 2; tap_exact "Save"; sleep 12; fi
-  for i in 1 2 3; do [ "$(has_text Skip)" = yes ] && { tap_text "Skip"; sleep 4; }; done; return 0; }
+  for i in 1 2 3; do [ "$(has_exact Skip)" = yes ] && { tap_exact "Skip"; sleep 3; }; done; return 0; }
 measure(){ # $1 = label, $2 = apk
   install_apk "$2"; adb logcat -c; launch
   if [ "$(has_exact 'Sign in')" = yes ] || [ "$(has_text 'Continue as guest')" = yes ]; then signin; fi
