@@ -68,8 +68,12 @@ public class Reminder extends BroadcastReceiver {
     }
 
     /** "Tiran Island boat trip · 2026-12-26 08:30 · ABC123", and the pickup point on its own line. */
+    /** The language the reminder is written in: set by sync() from the saved app language. */
+    static String lang = "en";
+
     static String bodyOf(Store.Booking k, String pickupLabel) {
-        String body = k.title + "  \u00b7  " + k.date + "  \u00b7  " + k.code;
+        // The guest reads a local date, never the stored ISO string. Muse, 2026-12-24.
+        String body = k.title + "  \u00b7  " + Dates.fmt(k.date, lang) + "  \u00b7  " + k.code;
         if (k.pickup != null && !k.pickup.trim().isEmpty()) {
             String label = pickupLabel == null || pickupLabel.isEmpty() ? "Pickup" : pickupLabel;
             body = body + "\n" + label + ": " + k.pickup.trim();
@@ -120,6 +124,7 @@ public class Reminder extends BroadcastReceiver {
         try {
             if (bookings == null) return;
             SharedPreferences sp = c.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+            try { lang = c.getSharedPreferences("jst", Context.MODE_PRIVATE).getString("lang", "en"); } catch (Exception ignore) { }
             long now = System.currentTimeMillis();
             String head = title == null || title.isEmpty() ? "Your trip is tomorrow" : title;
             for (Store.Booking k : bookings) {

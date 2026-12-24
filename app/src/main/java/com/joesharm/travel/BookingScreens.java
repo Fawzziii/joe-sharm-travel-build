@@ -163,6 +163,20 @@ abstract class BookingScreens extends ExtraScreens {
             }
         }
         f.addView(pay, lp(0));
+        // Muse, 2026-12-24: a no-show, a decision that nothing is refundable, and a booking the desk
+        // made for a guest all reach the guest with no way to answer them. This is that way, and it
+        // opens the support thread the office already answers in.
+        boolean refundNone = !live && k.refundKnown && k.refundAmount <= 0;
+        // A guest account (anonymous sign-in) has no verified address to write to, so its own
+        // bookings always carry the way out: the support thread.
+        boolean guestBooking = k.uid == null || k.uid.isEmpty() || isGuest();
+        if ("noShow".equals(k.status) || refundNone || guestBooking) {
+            Button help = btnOutline(T("need_help_booking"), TEAL);
+            help.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { closeDetail(); screen = "support"; render(); }
+            });
+            f.addView(help, lp(10));
+        }
         // The same 4dp progress bar as the manifest, so one bar shape means one thing app-wide.
         FrameLayout bar = new FrameLayout(this);
         bar.setBackground(round(0xFFEDE6D6, 2));
@@ -976,6 +990,14 @@ abstract class BookingScreens extends ExtraScreens {
     }
 
 
+    /** True when this booking's trip has already started, or the desk recorded a no-show. */
+    static boolean pastTrip(Store.Booking k, long nowMs) {
+        if (k == null) return false;
+        if ("noShow".equals(k.status)) return true;
+        long start = Reminder.startOf(k);
+        return start > 0 && start < nowMs;
+    }
+
     void fillBookingCards(LinearLayout b, final boolean staff) {
         b.removeAllViews();
         List<Store.Booking> scoped = store.bookings();
@@ -984,13 +1006,9 @@ abstract class BookingScreens extends ExtraScreens {
             for (Store.Booking b2 : scoped) if (b2.tripId.equals(bookingTripFilter)) keep.add(b2);
             scoped = keep;
         }
-        if (!staff) {
-            // A tourist only sees live bookings: once a booking is cancelled it leaves the list
-            // at once, which is what "cancel from the phone" has to look like.
-            List<Store.Booking> live = new ArrayList<Store.Booking>();
-            for (Store.Booking b2 : scoped) if (!b2.cancelled()) live.add(b2);
-            scoped = live;
-        }
+        // A cancelled booking stays in the tourist's list while its trip is still ahead, carrying
+        // its own badge: it used to vanish, which hid the refund state it may still owe an answer
+        // for. A no-show always sits with the trips that are over.
         // The title and the pickup label are translated here, where the language is known: the
         // receiver that fires hours later must not have to guess which language to speak.
         if (!staff && sp.getBoolean("reminders", true))
@@ -1011,14 +1029,37 @@ abstract class BookingScreens extends ExtraScreens {
             b.addView(tv(T("no_booking_match"), 15, MUTED, false), lp(20));
             return;
         }
-        java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() { public int compare(Store.Booking x, Store.Booking y) { if (x.ts != y.ts) return x.ts > y.ts ? -1 : 1; return y.code.compareTo(x.code); } });
+        if (!staff) {
+            // Upcoming first, soonest at the top; then the trips that are over, newest first. The
+            // boundary is the trip's own start time, not today's date: a trip that began at 08:30
+            // is past at 09:00 on the same day.
+            final long nowMs = System.currentTimeMillis();
+            java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() {
+                public int compare(Store.Booking x, Store.Booking y) {
+                    boolean xp = pastTrip(x, nowMs), yp = pastTrip(y, nowMs);
+                    if (xp != yp) return xp ? 1 : -1;
+                    long xs = Reminder.startOf(x), ys = Reminder.startOf(y);
+                    if (xs != ys) return xp ? (xs > ys ? -1 : 1) : (xs < ys ? -1 : 1);
+                    return y.code.compareTo(x.code);
+                }
+            });
+        } else {
+            java.util.Collections.sort(all, new java.util.Comparator<Store.Booking>() { public int compare(Store.Booking x, Store.Booking y) { if (x.ts != y.ts) return x.ts > y.ts ? -1 : 1; return y.code.compareTo(x.code); } });
+        }
         final int total = all.size();
         int fIdx = -1;
         for (int fi = 0; fi < total; fi++) if (all.get(fi).id.equals(focusBooking)) { fIdx = fi; break; }
         if (fIdx >= bookingLimit) bookingLimit = fIdx + 1;
         final int shown = Math.min(total, bookingLimit);
         final LinearLayout host = b;
+        final long nowForSections = System.currentTimeMillis();
+        boolean upHeader = false, pastHeader = false;
         for (final Store.Booking k : all.subList(0, shown)) {
+            if (!staff) {
+                boolean isPast = pastTrip(k, nowForSections);
+                if (!isPast && !upHeader) { b.addView(sectionHead(T("sec_upcoming")), lp(10)); upHeader = true; }
+                if (isPast && !pastHeader) { b.addView(sectionHead(T("sec_past")), lp(10)); pastHeader = true; }
+            }
             LinearLayout c = (LinearLayout) card(12);
             String liveTitle = k.title;
             for (Store.Trip lt : store.trips()) {
@@ -1038,10 +1079,15 @@ abstract class BookingScreens extends ExtraScreens {
                 // The pill states the booking's own state, in colour and in words.
                 boolean live = !k.cancelled();
                 // The list says what the detail says: a guest who boarded is not just "booked".
+                // A scan is physical proof and a no-show is a desk entry, so Boarded wins when both
+                // are recorded on the same booking (Muse, 2026-12-24).
                 boolean boarded = live && k.usedAt > 0;
-                TextView pill = tv(!live ? T("cancelled_tag") : boarded ? T("st_boarded") : T("st_booked"), 12,
-                        live ? 0xFF157347 : 0xFFC0392B, true);
-                pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
+                boolean noShow = live && "noShow".equals(k.status);
+                String pillKey = !live ? "cancelled_tag" : boarded ? "st_boarded" : noShow ? "no_show" : "st_booked";
+                int pillFg = !live ? 0xFFC0392B : noShow ? 0xFF9A6400 : 0xFF157347;
+                int pillBg = !live ? 0xFFFBEAE8 : noShow ? 0xFFFBF0DA : 0xFFE6F0E9;
+                TextView pill = tv(T(pillKey), 12, pillFg, true);
+                pill.setBackground(round(pillBg, 8));
                 pill.setGravity(Gravity.CENTER);
                 pill.setPadding(dp(8), dp(4), dp(8), dp(4));
                 LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, dp(24));
@@ -1121,13 +1167,16 @@ abstract class BookingScreens extends ExtraScreens {
             if (staff) c.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { bookingDetailSheet(k); }
             });
-            if (!staff && !k.cancelled()) {
+            if (!staff) {
                 // A16: one filled action (Show QR), then two text links. The card itself opens the
                 // booking details - it used to open a new booking form, which is not what a tap on
-                // your own booking means.
+                // your own booking means. A cancelled booking opens its details too: that is where
+                // the refund state and the help row are.
                 c.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { curBookingId = k.id; screen = "booking"; render(); }
                 });
+            }
+            if (!staff && !k.cancelled()) {
                 Button qr = btn(T("show_qr"), CORAL);
                 qr.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
@@ -1150,7 +1199,7 @@ abstract class BookingScreens extends ExtraScreens {
                 c.addView(links, lp(6));
                 // The review belongs to this booking, not to the trip: one review per booking, and the
                 // same door the bookings list opens, so there is no second way in.
-                if (tripEnded(k) && !k.cancelled()) {
+                if (tripEnded(k) && !k.cancelled() && !"noShow".equals(k.status)) {
                     final Store.Review mine = store.cloud == null ? null : store.cloud.reviewFor(k.id);
                     Button rv = mine == null ? btn(T("rate_trip"), 0xFFC8A24A) : btnOutline(T("see_review"), TEAL);
                     rv.setOnClickListener(new View.OnClickListener() {

@@ -35,10 +35,20 @@ public class PushService extends FirebaseMessagingService {
         TITLE_KEYS.put("digest", "notif_digest_t");
         TITLE_KEYS.put("review_nudge", "notif_nudge_t");
         TITLE_KEYS.put("support_new", "notif_support_new_t");
+        TITLE_KEYS.put("refund_set", "notif_refund_set_k");
+        TITLE_KEYS.put("refund_none", "notif_refund_none_k");
+        TITLE_KEYS.put("refund_done", "notif_refund_done_k");
+        TITLE_KEYS.put("no_show", "notif_noshow_k");
     }
 
 
     private static void lg(String s) { android.util.Log.e("JSPush", s); }
+
+    /** Two decimals always, as the approved wording asks. */
+    private static String money2(String v) {
+        try { return String.format(java.util.Locale.US, "%.2f", Double.parseDouble(v)); }
+        catch (Exception e) { return "0.00"; }
+    }
 
     @Override public void onMessageReceived(RemoteMessage m) {
         try {
@@ -57,7 +67,8 @@ public class PushService extends FirebaseMessagingService {
                     || "full".equals(type) || "digest".equals(type);
             boolean touristType = "cancel_you".equals(type) || "pay".equals(type) || "trip_change".equals(type)
                     || "chat_reply".equals(type) || "pickup".equals(type) || "trip_time".equals(type)
-                    || "review_nudge".equals(type);
+                    || "review_nudge".equals(type) || "refund_set".equals(type) || "refund_none".equals(type)
+                    || "refund_done".equals(type) || "no_show".equals(type);
             if (adminType && "tourist".equals(role)) { lg("SKIP: admin type but role=" + role); return; }
             if (touristType && "admin".equals(role)) { lg("SKIP: tourist type but role=" + role); return; }
             if (!adminType && !touristType) { lg("SKIP: unknown type " + type); return; }
@@ -130,6 +141,31 @@ public class PushService extends FirebaseMessagingService {
                 title = tr("notif_nudge_t", li);
                 body = (trip.isEmpty() ? "" : trip + " \u00b7 ") + (d.get("date") == null ? "" : d.get("date"));
                 channel = Notif.CH_NUDGE; kind = 8;
+            } else if ("refund_set".equals(type) || "refund_none".equals(type)) {
+                // Two decimals on the amount, and the amount the desk recorded, never a converted one.
+                String amt = money2(d.get("amount"));
+                if ("refund_none".equals(type)) {
+                    title = String.format(java.util.Locale.US, tr("notif_refund_none_t", li), d.get("code") == null ? "" : d.get("code"));
+                    body = String.format(java.util.Locale.US, tr("notif_refund_none_b", li), trip);
+                } else {
+                    title = String.format(java.util.Locale.US, tr("notif_refund_set_t", li), amt + " " + CUR_CODE);
+                    body = String.format(java.util.Locale.US, tr("notif_refund_set_b", li),
+                            d.get("code") == null ? "" : d.get("code"), trip);
+                }
+                channel = Notif.CH_BOOKING; kind = BookingEvents.REFUND_SET;
+            } else if ("refund_done".equals(type)) {
+                String amt = money2(d.get("amount"));
+                title = String.format(java.util.Locale.US, tr("notif_refund_done_t", li), amt + " " + CUR_CODE);
+                body = String.format(java.util.Locale.US, tr("notif_refund_done_b", li),
+                        d.get("code") == null ? "" : d.get("code"), trip,
+                        Dates.fmt(d.get("date") == null ? "" : d.get("date"), MainActivity.LN[li]));
+                channel = Notif.CH_BOOKING; kind = BookingEvents.REFUND_DONE;
+            } else if ("no_show".equals(type)) {
+                title = tr("notif_noshow_t", li);
+                body = String.format(java.util.Locale.US, tr("notif_noshow_b", li),
+                        d.get("code") == null ? "" : d.get("code"), trip,
+                        Dates.fmt(d.get("date") == null ? "" : d.get("date"), MainActivity.LN[li]));
+                channel = Notif.CH_BOOKING; kind = BookingEvents.NO_SHOW;
             } else if ("trip_time".equals(type)) {
                 title = tr("notif_trip_time_t", li);
                 body = (trip.isEmpty() ? "" : trip + " \u00B7 ") + (d.get("date") == null ? "" : d.get("date"));
@@ -146,7 +182,9 @@ public class PushService extends FirebaseMessagingService {
                     ? "op:" + d.get("opId") : "ts:" + (d.get("ts") == null ? "" : d.get("ts"));
             String key = kind == 7 ? "digest|" + id
                     : kind == BookingEvents.NEW_REVIEW ? kind + "|" + id
-                    : kind == 5 || kind == 6 ? type + "|" + id + "|" + (d.get("when") == null ? "" : d.get("when"))
+                    : kind == 5 || kind == 6 || kind == BookingEvents.REFUND_SET || kind == BookingEvents.REFUND_DONE
+                      || kind == BookingEvents.NO_SHOW
+                      ? type + "|" + id + "|" + (d.get("when") == null ? "" : d.get("when"))
                     : kind == BookingEvents.PAYMENT ? kind + "|" + id + "|" + payKey
                     : kind + "|" + id + "|" + (d.get("paid") == null ? "0" : d.get("paid")) + "|"
                       + (kind == BookingEvents.CANCELLED ? "cancelled" : "confirmed");

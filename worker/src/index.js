@@ -192,16 +192,19 @@ export async function run(env, dry, scheduledTime) {
   let st = null;
   if (env.STATE) {
     st = JSON.parse((await env.STATE.get('last')) || 'null');
-    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now, m: now, q: now, v: now, w: now })); return { init: true }; }
+    if (!st) { await env.STATE.put('last', JSON.stringify({ b: now, r: now, c: now, p: now, t: now, m: now, q: now, v: now, w: now, s2: now, d2: now })); return { init: true }; }
   } else {
     // No KV bound yet: cover the last minute before this run, so a normal cron run never misses a write.
     const base = Number(scheduledTime) || now;
-    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000, m: base - 60000, q: base - 60000, v: base - 60000, w: base - 60000 };
+    st = { b: base - 60000, r: base - 60000, c: base - 60000, p: base - 60000, t: base - 60000, m: base - 60000, q: base - 60000, v: base - 60000, w: base - 60000, s2: base - 60000, d2: base - 60000 };
   }
-  let { b, r, c, p, t, m, q, v, w } = st;
+  let { b, r, c, p, t, m, q, v, w, s2, d2 } = st;
   if (b == null) b = now; if (r == null) r = now; if (c == null) c = now;
   if (p == null) p = now; if (t == null) t = now;
   if (m == null) m = now; if (q == null) q = now; if (v == null) v = now; if (w == null) w = now;
+  // The refund has two separate states and each carries its own watermark, so "an amount was
+  // decided" and "the money was sent" are two independent flags, never one.
+  if (s2 == null) s2 = now; if (d2 == null) d2 = now;
 
   const admin = [];     // events for every admin device
   const personal = [];  // {uid, data} for one tourist
@@ -264,6 +267,28 @@ export async function run(env, dry, scheduledTime) {
     if (sv(f, 'status') !== 'confirmed') continue;
     personal.push({ uid, k: 'pk:' + idOf(d) + ':' + sv(f, 'pickupTs'),
       data: { type: 'pickup', id: idOf(d), trip: sv(f, 'title'), pickup: sv(f, 'pickup'), when: String(sv(f, 'pickupTs')) } });
+  }
+  // A refund decision the desk recorded: an amount, or a decision that nothing is owed. The guest
+  // gets this whether or not they had the app open, and zero has its own wording.
+  for (const d of await query(tok, 'bookings', 'refundSetAt', s2)) {
+    const f = d.fields; s2 = Math.max(s2, Number(sv(f, 'refundSetAt')));
+    const uid = sv(f, 'uid'); if (!uid) continue;
+    const amount = Number(sv(f, 'refundAmount') || 0);
+    const when = String(sv(f, 'refundSetAt'));
+    personal.push({ uid, k: (amount > 0 ? 'rs:' : 'rn:') + idOf(d) + ':' + when,
+      data: { type: amount > 0 ? 'refund_set' : 'refund_none', id: idOf(d),
+              code: sv(f, 'code'), trip: sv(f, 'title'), amount: String(amount), cur: CUR, when } });
+  }
+  // The refund actually went out: its own state, its own flag, with the date it was sent.
+  for (const d of await query(tok, 'bookings', 'refundedAt', d2)) {
+    const f = d.fields; d2 = Math.max(d2, Number(sv(f, 'refundedAt')));
+    const uid = sv(f, 'uid'); if (!uid) continue;
+    const when = String(sv(f, 'refundedAt'));
+    let sent = '';
+    try { sent = new Date(Number(when)).toISOString().slice(0, 10); } catch (_) { sent = ''; }
+    personal.push({ uid, k: 'rd:' + idOf(d) + ':' + when,
+      data: { type: 'refund_done', id: idOf(d), code: sv(f, 'code'), trip: sv(f, 'title'),
+              amount: String(Number(sv(f, 'refundAmount') || 0)), cur: CUR, date: sent, when } });
   }
   // The booking was moved to another departure: its date and time are new.
   for (const d of await query(tok, 'bookings', 'movedAt', v)) {
@@ -369,13 +394,14 @@ export async function run(env, dry, scheduledTime) {
   }
   // If the budget ran out, leave the watermarks untouched: the next run re-reads the same
   // window, the `sent` map skips what already went out, and the rest goes in the next batch.
-  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; m = st.m; q = st.q; v = st.v; w = st.w == null ? now : st.w; }
+  if (capped) { b = st.b; r = st.r; c = st.c; p = st.p; t = st.t; m = st.m; q = st.q; v = st.v; w = st.w == null ? now : st.w;
+    s2 = st.s2 == null ? now : st.s2; d2 = st.d2 == null ? now : st.d2; }
   if (env.STATE && seenDirty) {
     try { await env.STATE.put('sent', JSON.stringify(seen)); } catch (_) {}
   }
   if (env.STATE && (b !== st.b || r !== st.r || c !== st.c || p !== st.p || t !== st.t
-      || m !== st.m || q !== st.q || v !== st.v || w !== st.w)) {
-    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t, m, q, v, w }));
+      || m !== st.m || q !== st.q || v !== st.v || w !== st.w || s2 !== st.s2 || d2 !== st.d2)) {
+    await env.STATE.put('last', JSON.stringify({ b, r, c, p, t, m, q, v, w, s2, d2 }));
   }
   if (!dry && env.STATE) {
     const notes = [];

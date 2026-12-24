@@ -2,6 +2,16 @@
 
 This tracks app changes, not approval or publication status.
 
+## 1.89 (95)
+
+- Notifications written by a phone work again: the database rule asked for the row's id inside a function that never received it, so every notification write was refused. The rule now takes the id; nothing was loosened.
+- A refund reaches the guest in two states (amount set, then sent with its date), and a decision that nothing is refundable has its own wording. The booking details carry the same answers.
+- A no-show booking carries its own badge, sits with the trips that are over, and offers "Need help with this booking?" which opens the support chat. A no-show is never asked to rate the trip.
+- My trips is two sections: Upcoming trips soonest first, then Past trips newest first, split by the trip's own start time.
+- A cancelled booking stays in the guest's list while its trip is still ahead, with its Cancelled badge.
+- Fewer reads per app open: review photos are smaller, a trip's departures are capped at the next twelve.
+- Reminder and push dates are printed in the guest's language and format.
+
 ## 1.18 (19)
 
 - Admin trip management gives the date and time their own space and groups secondary actions in a menu.

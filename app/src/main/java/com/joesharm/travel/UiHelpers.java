@@ -848,9 +848,9 @@ abstract class UiHelpers extends UiWidgets {
 
 
     /**
-     * A review photo: at most 640 px, JPEG 55, and never more than 60,000 bytes before base64.
-     * One photo of 60 KB is about 80 KB in the document, so ten reviews on a page cost 800 KB
-     * instead of five megabytes.
+     * A review photo: at most 480 px, JPEG 45, and never more than 28,000 bytes before base64.
+     * The old cap was 640 px and 60 KB, which made every review page three times heavier than it
+     * needs to be: a review photo is a thumbnail beside a comment, not a print (2026-12-24).
      */
     String compressReview(Uri u) throws Exception {
         BitmapFactory.Options o = new BitmapFactory.Options();
@@ -866,12 +866,12 @@ abstract class UiHelpers extends UiWidgets {
         Bitmap bm = BitmapFactory.decodeStream(in, null, o);
         in.close();
         if (bm == null) return null;
-        float k = Math.min(1f, 640f / Math.max(bm.getWidth(), bm.getHeight()));
+        float k = Math.min(1f, 480f / Math.max(bm.getWidth(), bm.getHeight()));
         if (k < 1f) bm = Bitmap.createScaledBitmap(bm, Math.round(bm.getWidth() * k), Math.round(bm.getHeight() * k), true);
         java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
-        bm.compress(Bitmap.CompressFormat.JPEG, 55, bo);
-        if (bo.size() > 60000) { bo.reset(); bm.compress(Bitmap.CompressFormat.JPEG, 40, bo); }
-        if (bo.size() > 60000) throw new IllegalArgumentException(T("photo_too_big"));
+        bm.compress(Bitmap.CompressFormat.JPEG, 45, bo);
+        if (bo.size() > 28000) { bo.reset(); bm.compress(Bitmap.CompressFormat.JPEG, 35, bo); }
+        if (bo.size() > 28000) throw new IllegalArgumentException(T("photo_too_big"));
         return "b64:" + android.util.Base64.encodeToString(bo.toByteArray(), android.util.Base64.NO_WRAP);
     }
 

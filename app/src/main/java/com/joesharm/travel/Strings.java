@@ -19,6 +19,25 @@ public class Strings {
         P("notif_digest_t", "Several updates", "\u041d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0439", "Diversi aggiornamenti", "\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0645\u062a\u0639\u062f\u062f\u0629");
         P("notif_bcast_t", "Message from Joe Sharm", "\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u043e\u0442 Joe Sharm", "Messaggio da Joe Sharm", "\u0631\u0633\u0627\u0644\u0629 \u0645\u0646 \u062c\u0648 \u0634\u0627\u0631\u0645");
         P("notif_refund_t", "Refund needed", "\u041d\u0443\u0436\u0435\u043d \u0432\u043e\u0437\u0432\u0440\u0430\u0442", "Rimborso necessario", "\u0645\u0637\u0644\u0648\u0628 \u0627\u0633\u062a\u0631\u062f\u0627\u062f");
+        // The guest is told about a refund in two separate states, and about a no-show, in the
+        // words Muse approved on 2026-12-24. {amount} always carries two decimals and the code.
+        P("notif_refund_set_t", "Refund amount set · %1$s", "Сумма возврата определена · %1$s", "Importo del rimborso definito · %1$s", "اتحدد مبلغ الاسترداد · %1$s");
+        P("notif_refund_set_b", "%1$s · %2$s. This refund has not been sent yet.", "%1$s · %2$s. Возврат ещё не отправлен.", "%1$s · %2$s. Il rimborso non è ancora stato inviato.", "%1$s · %2$s. الاسترداد لسه ما اتبعتش.");
+        P("notif_refund_done_t", "Refund sent · %1$s", "Возврат отправлен · %1$s", "Rimborso inviato · %1$s", "الاسترداد اتبعت · %1$s");
+        P("notif_refund_done_b", "%1$s · %2$s. Sent on %3$s.", "%1$s · %2$s. Отправлено %3$s.", "%1$s · %2$s. Inviato il %3$s.", "%1$s · %2$s. اتبعت في %3$s.");
+        P("notif_refund_none_t", "No refund for booking %1$s", "Возврат по брони %1$s не предусмотрен", "Nessun rimborso per la prenotazione %1$s", "مفيش استرداد للحجز %1$s");
+        P("notif_refund_none_b", "%1$s. After review, no refund is due for this booking. If you have questions, open the booking to contact us.", "%1$s. После проверки возврат по этой брони не предусмотрен. Если есть вопросы, откройте бронь и свяжитесь с нами.", "%1$s. Dopo la verifica, per questa prenotazione non è dovuto alcun rimborso. Per domande, apri la prenotazione e contattaci.", "%1$s. بعد المراجعة مفيش استرداد مستحق للحجز ده. لو عندك سؤال، افتح الحجز وكلمنا.");
+        P("notif_noshow_t", "Booking marked as no-show", "По брони отмечена неявка", "Prenotazione segnata come mancata presentazione", "الحجز اتسجل عدم حضور");
+        P("notif_noshow_b", "%1$s · %2$s on %3$s. If this is wrong, open the booking to contact us.", "%1$s · %2$s, %3$s. Если это ошибка, откройте бронь и свяжитесь с нами.", "%1$s · %2$s del %3$s. Se non è corretto, apri la prenotazione e contattaci.", "%1$s · %2$s يوم %3$s. لو ده مش صحيح، افتح الحجز وكلمنا.");
+        P("sec_upcoming", "Upcoming trips", "Предстоящие поездки", "Prossime gite", "رحلات جاية");
+        P("sec_past", "Past trips", "Прошедшие поездки", "Gite passate", "رحلات فاتت");
+        P("need_help_booking", "Need help with this booking?", "Нужна помощь по этой брони?", "Serve aiuto con questa prenotazione?", "مساعدة في الحجز ده؟");
+        // The bell shows a stored key, never a formatted sentence, so each event also has a plain
+        // title without a placeholder; the push banner uses the formatted one above.
+        P("notif_refund_set_k", "Refund amount set", "Сумма возврата определена", "Importo del rimborso definito", "اتحدد مبلغ الاسترداد");
+        P("notif_refund_done_k", "Refund sent", "Возврат отправлен", "Rimborso inviato", "الاسترداد اتبعت");
+        P("notif_refund_none_k", "No refund", "Возврат не предусмотрен", "Nessun rimborso", "مفيش استرداد");
+        P("notif_noshow_k", "Booking marked as no-show", "Бронь отмечена как неявка", "Prenotazione segnata come no-show", "الحجز اتسجل «ماجاش»");
         P("t_hour1", "1 h ago", "1 \u0447 \u043d\u0430\u0437\u0430\u0434", "1 h fa", "\u0645\u0646 \u0633\u0627\u0639\u0629");
         P("t_yesterday", "yesterday", "\u0432\u0447\u0435\u0440\u0430", "ieri", "\u0627\u0645\u0628\u0627\u0631\u062d");
         P("no_notifs", "No notifications yet", "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442", "Nessuna notifica", "\u0645\u0641\u064a\u0634 \u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0644\u0633\u0647");
@@ -215,7 +234,7 @@ public class Strings {
         P("ticket_code", "Ticket code", "Код билета", "Codice biglietto", "كود التذكرة");
         P("payment_method", "Payment method", "\u0421\u043f\u043e\u0441\u043e\u0431 \u043e\u043f\u043b\u0430\u0442\u044b", "Metodo di pagamento", "طريقة الدفع");
         P("st_booked", "Booked", "Забронировано", "Prenotato", "محجوز");
-        P("no_show", "No-show", "Не пришёл", "Non presentato", "مجاش");
+                P("no_show", "No-show", "Неявка", "Mancata presentazione", "عدم حضور");
         P("no_show_q", "The customer did not show up?", "Клиент не пришёл?", "Il cliente non si è presentato?", "العميل مجاش؟");
         P("no_show_yes", "Yes, no-show", "Да, не пришёл", "Sì, non presentato", "أيوه، مجاش");
         P("no_show_undo", "Undo no-show", "Отменить отметку", "Annulla non presentato", "تراجع عن مجاش");

@@ -989,8 +989,12 @@ final class CloudStore {
             // A trip's schedule holds every date it ever ran: nine in ten were in the past and were
             // read on every app open. Only the dates from today on are ever shown or booked.
             final String fromDay = Dates.dayKeyIn(System.currentTimeMillis(), Store.TRIP_ZONE);
+            // A trip rarely runs more than a dozen dates ahead; without a cap every open read every
+            // future date of every trip, which is the biggest per-open cost on the free plan.
             depListeners.put(id, db.collection("trips").document(id).collection("dates")
                 .whereGreaterThanOrEqualTo("start", fromDay)
+                .orderBy("start")
+                .limit(12)
                 .addSnapshotListener((s, e) -> {
                     if (e != null) { android.util.Log.e("JSSeats", "departures listener ERROR trip=" + id + " " + e); error(e); return; }
                     if (s == null) return;
@@ -1814,7 +1818,10 @@ final class CloudStore {
             upd.put("cancelledBy",writeUid());
             android.util.Log.d("JSCancel", "adminCancel actingBy=" + writeUid() + " ownerUid=" + booking.uid);
             upd.put("cancelledAt",System.currentTimeMillis());
-            if(decided){ upd.put("refundAmount",refund); upd.put("refunded",refund==0); }
+            // refundSetAt is the worker's watermark for "a refund was decided": it is written with
+            // the decision so a closed app learns the amount, and a later edit moves it forward.
+            if(decided){ upd.put("refundAmount",refund); upd.put("refunded",refund==0);
+                upd.put("refundSetAt",System.currentTimeMillis()); }
             tx.update(b,upd);
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");
@@ -2369,21 +2376,11 @@ final class CloudStore {
         // exactly the keys the rules allow and a new row is created whole.
         final DocumentReference row = db.collection("notifs").document(uid).collection("items").document(id);
         final Map<String,Object> full = new HashMap<String,Object>(m);
-        // TEMPORARY PROBE: which row, with which keys and values, and which branch the write takes.
-        // The rules refused one admin row and the rule text allows it, so the refusal is in the
-        // payload; this line is the evidence, and it comes out with the fix.
-        android.util.Log.e("JSNotif", "probe send path=notifs/" + uid + "/items/" + id
-                + " keys=" + full.keySet() + " data=" + full);
         row.get(Source.SERVER).addOnCompleteListener(t -> {
             boolean exists = t.isSuccessful() && t.getResult() != null && t.getResult().exists();
-            android.util.Log.e("JSNotif", "probe get ok=" + t.isSuccessful() + " exists=" + exists
-                    + " err=" + t.getException()
-                    + " rowKeys=" + (exists && t.getResult().getData() != null ? t.getResult().getData().keySet() : "none"));
             if (!exists) {
-                android.util.Log.e("JSNotif", "probe branch=create");
                 row.set(full).addOnFailureListener(e -> {
                     android.util.Log.w("JSNotif", "notif write failed", e);
-                    android.util.Log.e("JSNotif", "probe refused keys=" + full.keySet() + " data=" + full + " err=" + e);
                 });
                 return;
             }
@@ -2391,7 +2388,6 @@ final class CloudStore {
             for (String k : new String[]{"readAt", "count", "createdAt", "args", "needsReply"})
                 if (full.containsKey(k)) upd.put(k, full.get(k));
             if (upd.isEmpty()) return;
-            android.util.Log.e("JSNotif", "probe branch=update keys=" + upd.keySet() + " data=" + upd);
             row.update(upd).addOnFailureListener(e -> android.util.Log.w("JSNotif", "notif update failed", e));
         });
     }

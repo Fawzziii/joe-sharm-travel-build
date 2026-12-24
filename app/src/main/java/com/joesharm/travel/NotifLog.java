@@ -70,6 +70,34 @@ final class NotifLog {
             args.put("trip", tripTitle);
             args.put("date", date);
             row(m, "trip_moved", b.id, "notif_move_t", args, "trip_moved|" + b.id + "|" + bucket);
+        } else if (ev.kind == BookingEvents.REFUND_SET && b.uid != null && b.uid.equals(me.uid)) {
+            // A refund decision reaches the guest even when the app is closed; this is the row the
+            // bell keeps. Zero is its own wording: "nothing is owed" is not "a refund is coming".
+            boolean none = b.refundAmount <= 0;
+            Map<String,Object> args = new HashMap<String,Object>();
+            args.put("code", b.code == null ? "" : b.code);
+            args.put("trip", tripTitle);
+            args.put("amount", money2(b.refundAmount));
+            args.put("cur", PushService.CUR_CODE);
+            row(m, none ? "refund_none" : "refund_set", b.id,
+                    none ? "notif_refund_none_k" : "notif_refund_set_k", args,
+                    (none ? "refund_none|" : "refund_set|") + b.id + "|" + b.refundAmount + "|" + bucket);
+        } else if (ev.kind == BookingEvents.REFUND_DONE && b.uid != null && b.uid.equals(me.uid)) {
+            Map<String,Object> args = new HashMap<String,Object>();
+            args.put("code", b.code == null ? "" : b.code);
+            args.put("trip", tripTitle);
+            args.put("amount", money2(b.refundAmount));
+            args.put("cur", PushService.CUR_CODE);
+            args.put("date", date);
+            row(m, "refund_done", b.id, "notif_refund_done_k", args,
+                    "refund_done|" + b.id + "|" + bucket);
+        } else if (ev.kind == BookingEvents.NO_SHOW && b.uid != null && b.uid.equals(me.uid)) {
+            // Informational, never accusing: the row says what was recorded and where to answer it.
+            Map<String,Object> args = new HashMap<String,Object>();
+            args.put("code", b.code == null ? "" : b.code);
+            args.put("trip", tripTitle);
+            args.put("date", date);
+            row(m, "no_show", b.id, "notif_noshow_k", args, "no_show|" + b.id + "|" + bucket);
         } else if (ev.kind == BookingEvents.PAYMENT && b.uid != null && b.uid.equals(me.uid)) {
             // The same line the closed-app push builds: code, who paid, the instalment, the trip.
             Store.Payment lp = b.payments.isEmpty() ? null : b.payments.get(b.payments.size() - 1);
@@ -91,6 +119,9 @@ final class NotifLog {
     static String bucket() {
         return Dates.dayKeyIn(System.currentTimeMillis(), Store.TRIP_ZONE);
     }
+
+    /** Two decimals always, as the approved wording asks: 40 reads as 40.00. */
+    static String money2(long v) { return String.format(java.util.Locale.US, "%.2f", (double) v); }
 
     private static void row(MainActivity m, String type, String refId, String titleKey,
                             Map<String,Object> args, String dedupeKey) {

@@ -20,6 +20,12 @@ final class BookingEvents {
     static final int BROADCAST = 5;
     /** The admin moved a booking to another departure of the same trip. */
     static final int MOVED = 6;
+    /** The desk recorded a refund decision: an amount, or a decision that nothing is owed. */
+    static final int REFUND_SET = 7;
+    /** The desk marked that refund as actually paid out. */
+    static final int REFUND_DONE = 8;
+    /** The desk marked the guest as a no-show. */
+    static final int NO_SHOW = 9;
 
     static final class Ev {
         final int kind;
@@ -53,6 +59,16 @@ final class BookingEvents {
             if ("confirmed".equals(old.status) && "confirmed".equals(b.status)
                     && old.date != null && !old.date.equals(b.date))
                 out.add(new Ev(MOVED, b));
+            // The cancellation itself already tells the guest; the refund lines are for a decision
+            // recorded afterwards, which is the case they exist for.
+            boolean justCancelled = !"cancelled".equals(old.status) && "cancelled".equals(b.status);
+            if (!justCancelled && b.cancelled() && b.refundKnown
+                    && (!old.refundKnown || old.refundAmount != b.refundAmount))
+                out.add(new Ev(REFUND_SET, b));
+            if (!justCancelled && b.refundKnown && !old.refunded && b.refunded)
+                out.add(new Ev(REFUND_DONE, b));
+            if (!"noShow".equals(old.status) && "noShow".equals(b.status))
+                out.add(new Ev(NO_SHOW, b));
         }
         return out;
     }
