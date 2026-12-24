@@ -130,3 +130,5 @@ jobs:
           echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.89/JoeSharm-Travel-1.89.apk"
 
 # rerun 2026-12-24 21:00: the round script now waits by wall clock and dumps with a hard timeout.
+
+# rerun 2026-12-24 21:24: the notif check looks at notif writes only; the reads counter is documented.
