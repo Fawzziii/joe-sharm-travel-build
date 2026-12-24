@@ -27,7 +27,7 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.89.sh" -o install-test/qa-1.89.sh
           chmod +x install-test/qa-1.89.sh
           bash -n install-test/qa-1.89.sh
-          grep -c "timeout 15 adb shell uiautomator dump" install-test/qa-1.89.sh
+          grep -c "wait_exact" install-test/qa-1.89.sh
           mkdir -p out-round
       - uses: actions/download-artifact@v4
         with:
