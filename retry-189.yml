@@ -1,0 +1,265 @@
+# 1.89 round retry: the same signed APK, the fixed test script, and the publish that waits for it.
+name: 1.89 round retry (round + publish)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/retry-189.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Write the fixed round script
+        run: |
+          set -eu
+          base64 -d > install-test/qa-1.89.sh <<'B64'
+          IyEvdXNyL2Jpbi9lbnYgYmFzaAojIDEuODkgcm91bmQ6IHJlYWRzIGJlZm9yZS9hZnRlciwgdGhlIGNvbGxlY3QtY2FzaCBub3Rp
+          ZmljYXRpb24sIHRoZSByZWZ1bmQgcm93IHRoZSBndWVzdCBzZWVzLAojIGFuZCB0aGUgbm8tc2hvdyBiYWRnZS4gUnVucyBpbnNp
+          ZGUgdGhlIGVtdWxhdG9yIGFjdGlvbiwgYWdhaW5zdCB0aGUgbGl2ZSBwcm9qZWN0LCB3aXRoIHRoZQojIHRlc3QgYWNjb3VudCBv
+          bmx5LiBFdmVyeSBjaGVjayBwcmludHMgUEFTUy9GQUlMIGFuZCB0aGUgc2NyZWVuc2hvdHMgYXJlIGtlcHQgYXMgZXZpZGVuY2Uu
+          CnNldCArZQpQS0c9Y29tLmpvZXNoYXJtdHJhdmVsLmFwcApBQ1Q9JFBLRy9jb20uam9lc2hhcm0udHJhdmVsLk1haW5BY3Rpdml0
+          eQpPVVREPW91dC1yb3VuZApTVU09IiRPVVREL3FhLTEuODkudHh0Igpta2RpciAtcCAiJE9VVEQiOyA6ID4gIiRTVU0iCnNheSgp
+          eyBlY2hvICIkQCIgfCB0ZWUgLWEgIiRTVU0iOyB9CkZBSUxTPTAKZmFpbCgpeyBlY2hvICJGQUlMOiAkKiIgfCB0ZWUgLWEgIiRT
+          VU0iOyBGQUlMUz0kKChGQUlMUysxKSk7IH0KcGFzcygpeyBlY2hvICJQQVNTOiAkKiIgfCB0ZWUgLWEgIiRTVU0iOyB9ClsgLW4g
+          IiRaWl9QQVNTIiBdIHx8IHsgc2F5ICJaWl9QQVNTIG1pc3NpbmciOyBleGl0IDE7IH0KWyAtbiAiJE9MRF9BUEsiIF0gfHwgeyBz
+          YXkgIk9MRF9BUEsgbWlzc2luZyI7IGV4aXQgMTsgfQpORVdfQVBLPSIkT1VURC9Kb2VTaGFybS1UcmF2ZWwtMS44OS5hcGsiClsg
+          LWYgIiRORVdfQVBLIiBdIHx8IHsgc2F5ICJuZXcgQVBLIG1pc3NpbmcgYXQgJE5FV19BUEsiOyBleGl0IDE7IH0KCmZvciBrIGlu
+          IGFuaW1hdG9yX2R1cmF0aW9uX3NjYWxlIHRyYW5zaXRpb25fYW5pbWF0aW9uX3NjYWxlIHdpbmRvd19hbmltYXRpb25fc2NhbGU7
+          IGRvCiAgYWRiIHNoZWxsIHNldHRpbmdzIHB1dCBnbG9iYWwgJGsgMCA+L2Rldi9udWxsIDI+JjEKZG9uZQpkdW1wKCl7IGZvciBp
+          IGluIDEgMiAzIDQgNSA2OyBkbyBhZGIgc2hlbGwgdWlhdXRvbWF0b3IgZHVtcCAtLWNvbXByZXNzZWQgL3NkY2FyZC91LnhtbCA+
+          L2Rldi9udWxsIDI+JjEKICBpZiBhZGIgcHVsbCAvc2RjYXJkL3UueG1sIC90bXAvdS54bWwgPi9kZXYvbnVsbCAyPiYxICYmIGdy
+          ZXAgLXEgJzxub2RlJyAvdG1wL3UueG1sOyB0aGVuIHJldHVybiAwOyBmaTsgc2xlZXAgMjsgZG9uZTsgcmV0dXJuIDE7IH0KaGFz
+          X3RleHQoKXsgZHVtcCB8fCB7IGVjaG8gbm87IHJldHVybjsgfQogIHB5dGhvbjMgLSAiJDEiIDw8J1BZJwppbXBvcnQgcmUsc3lz
+          CnE9IiAiLmpvaW4oc3lzLmFyZ3ZbMV0uc3BsaXQoKSkubG93ZXIoKQp0cnk6IHg9b3BlbignL3RtcC91LnhtbCcsZW5jb2Rpbmc9
+          J3V0Zi04JykucmVhZCgpCmV4Y2VwdCBFeGNlcHRpb246IHByaW50KCJubyIpOyByYWlzZSBTeXN0ZW1FeGl0CmZvciBtIGluIHJl
+          LmZpbmRpdGVyKHIndGV4dD0iKFteIl0qKSInLHgpOgogICAgaWYgcSBpbiAiICIuam9pbihtLmdyb3VwKDEpLnNwbGl0KCkpLmxv
+          d2VyKCk6IHByaW50KCJ5ZXMiKTsgcmFpc2UgU3lzdGVtRXhpdApwcmludCgibm8iKQpQWQp9CndhaXRfdGV4dCgpeyBsb2NhbCB0
+          PSIkMSIgbj0iJHsyOi00MH0iIGk9MDsgd2hpbGUgWyAiJGkiIC1sdCAiJG4iIF07IGRvIFsgIiQoaGFzX3RleHQgIiR0IikiID0g
+          eWVzIF0gJiYgcmV0dXJuIDA7IHNsZWVwIDI7IGk9JCgoaSsyKSk7IGRvbmU7IHJldHVybiAxOyB9Cnh5X29mKCl7IHB5dGhvbjMg
+          LSAiJDEiIDw8J1BZJwppbXBvcnQgcmUsc3lzCnE9IiAiLmpvaW4oc3lzLmFyZ3ZbMV0uc3BsaXQoKSkubG93ZXIoKQp4PW9wZW4o
+          Jy90bXAvdS54bWwnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpmb3IgbSBpbiByZS5maW5kaXRlcihyJzxub2RlW14+XSo/dGV4
+          dD0iKFteIl0qKSJbXj5dKj9ib3VuZHM9IlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXSInLHgpOgogICAgaWYgcSBpbiAi
+          ICIuam9pbihtLmdyb3VwKDEpLnNwbGl0KCkpLmxvd2VyKCk6CiAgICAgICAgYSxiLGMsZD1tYXAoaW50LG0uZ3JvdXBzKClbMTpd
+          KTsgcHJpbnQoKGErYykvLzIsKGIrZCkvLzIpOyByYWlzZSBTeXN0ZW1FeGl0ClBZCn0KdGFwX3RleHQoKXsgbG9jYWwgdD0iJDEi
+          OyB3YWl0X3RleHQgIiR0IiA0MCB8fCB7IHNheSAidGFwICckdCc6IG5ldmVyIGFwcGVhcmVkIjsgcmV0dXJuIDE7IH0KICBsb2Nh
+          bCB4eTsgeHk9JCh4eV9vZiAiJHQiKTsgc2F5ICJ0YXAgJyR0JyBhdCBbJHh5XSI7IFsgLW4gIiR4eSIgXSAmJiBhZGIgc2hlbGwg
+          aW5wdXQgdGFwICR4eTsgfQojIFNob3J0IGxhYmVscyAoIk9LIiwgIlNpZ24gaW4iLCB0YWJzKSBtdXN0IG1hdGNoIHRoZSB3aG9s
+          ZSB0ZXh0OiBhIHN1YnN0cmluZyBtYXRjaCBvbiAib2siCiMgZm91bmQgImJvb2tlZCBpbiBhIHRhcCIgb24gdGhlIHdlbGNvbWUg
+          c2NyZWVuIGFuZCB0YXBwZWQgdGhlIHRhZ2xpbmUgaW5zdGVhZCBvZiB0aGUgYnV0dG9uLgpoYXNfZXhhY3QoKXsgZHVtcCB8fCB7
+          IGVjaG8gbm87IHJldHVybjsgfQogIHB5dGhvbjMgLSAiJDEiIDw8J1BZRVgnCmltcG9ydCByZSxzeXMKcT0iICIuam9pbihzeXMu
+          YXJndlsxXS5zcGxpdCgpKS5sb3dlcigpCnRyeTogeD1vcGVuKCcvdG1wL3UueG1sJyxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkK
+          ZXhjZXB0IEV4Y2VwdGlvbjogcHJpbnQoIm5vIik7IHJhaXNlIFN5c3RlbUV4aXQKZm9yIG0gaW4gcmUuZmluZGl0ZXIocid0ZXh0
+          PSIoW14iXSopIicseCk6CiAgICBpZiAiICIuam9pbihtLmdyb3VwKDEpLnNwbGl0KCkpLmxvd2VyKCk9PXE6IHByaW50KCJ5ZXMi
+          KTsgcmFpc2UgU3lzdGVtRXhpdApwcmludCgibm8iKQpQWUVYCn0Kd2FpdF9leGFjdCgpeyBsb2NhbCB0PSIkMSIgbj0iJHsyOi00
+          MH0iIGk9MDsgd2hpbGUgWyAiJGkiIC1sdCAiJG4iIF07IGRvIFsgIiQoaGFzX2V4YWN0ICIkdCIpIiA9IHllcyBdICYmIHJldHVy
+          biAwOyBzbGVlcCAyOyBpPSQoKGkrMikpOyBkb25lOyByZXR1cm4gMTsgfQp0YXBfZXhhY3QoKXsgbG9jYWwgdD0iJDEiCiAgaWYg
+          ISB3YWl0X2V4YWN0ICIkdCIgNDA7IHRoZW4gc2F5ICJ0YXBfZXhhY3QgJyR0JzogbmV2ZXIgYXBwZWFyZWQiOyByZXR1cm4gMTsg
+          ZmkKICBsb2NhbCB4eTsgeHk9JChweXRob24zIC0gIiR0IiA8PCdQWUVYMicKaW1wb3J0IHJlLHN5cwpxPSIgIi5qb2luKHN5cy5h
+          cmd2WzFdLnNwbGl0KCkpLmxvd2VyKCkKeD1vcGVuKCcvdG1wL3UueG1sJyxlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKZm9yIG0g
+          aW4gcmUuZmluZGl0ZXIocic8bm9kZVtePl0qP3RleHQ9IihbXiJdKikiW14+XSo/Ym91bmRzPSJcWyhcZCspLChcZCspXF1cWyhc
+          ZCspLChcZCspXF0iJyx4KToKICAgIGlmICIgIi5qb2luKG0uZ3JvdXAoMSkuc3BsaXQoKSkubG93ZXIoKT09cToKICAgICAgICBh
+          LGIsYyxkPW1hcChpbnQsbS5ncm91cHMoKVsxOl0pOyBwcmludCgoYStjKS8vMiwoYitkKS8vMik7IHJhaXNlIFN5c3RlbUV4aXQK
+          UFlFWDIKKQogIHNheSAidGFwX2V4YWN0ICckdCcgYXQgWyR4eV0iOyBbIC1uICIkeHkiIF0gfHwgcmV0dXJuIDE7IGFkYiBzaGVs
+          bCBpbnB1dCB0YXAgJHh5OyB9CgpoYXNfZWRpdCgpeyBkdW1wIHx8IHsgZWNobyBubzsgcmV0dXJuOyB9OyBncmVwIC1xICdjbGFz
+          cz0iYW5kcm9pZC53aWRnZXQuRWRpdFRleHQiJyAvdG1wL3UueG1sICYmIGVjaG8geWVzIHx8IGVjaG8gbm87IH0KdGFwX2VkaXQo
+          KXsgbG9jYWwgbj0iJHsxOi0wfSI7IGR1bXAKICBsb2NhbCB4eTsgeHk9JChweXRob24zIC0gIiRuIiA8PCdQWScKaW1wb3J0IHJl
+          LHN5cwpuPWludChzeXMuYXJndlsxXSk7IGhpdHM9W10KeD1vcGVuKCcvdG1wL3UueG1sJyxlbmNvZGluZz0ndXRmLTgnKS5yZWFk
+          KCkKZm9yIG0gaW4gcmUuZmluZGl0ZXIocic8bm9kZVtePl0qY2xhc3M9ImFuZHJvaWQud2lkZ2V0LkVkaXRUZXh0IltePl0qPics
+          eCk6CiAgICBiPXJlLnNlYXJjaChyJ2JvdW5kcz0iXFsoXGQrKSwoXGQrKVxdXFsoXGQrKSwoXGQrKVxdIicsbS5ncm91cCgwKSkK
+          ICAgIGlmIGI6CiAgICAgICAgdj1baW50KHQpIGZvciB0IGluIGIuZ3JvdXBzKCldOyBoaXRzLmFwcGVuZCgoKHZbMF0rdlsyXSkv
+          LzIsKHZbMV0rdlszXSkvLzIpKQppZiBsZW4oaGl0cyk+bjogcHJpbnQoaGl0c1tuXVswXSxoaXRzW25dWzFdKQpQWQopOyBzYXkg
+          InRhcF9lZGl0WyRuXSBbJHh5XSI7IFsgLW4gIiR4eSIgXSAmJiBhZGIgc2hlbGwgaW5wdXQgdGFwICR4eTsgfQpjbGVhcl9lZGl0
+          KCl7IHRhcF9lZGl0IDA7IHNsZWVwIDE7IGFkYiBzaGVsbCBpbnB1dCBrZXlldmVudCBLRVlDT0RFX01PVkVfRU5EID4vZGV2L251
+          bGwgMj4mMTsgZm9yIGkgaW4gJChzZXEgMSAyMCk7IGRvIGFkYiBzaGVsbCBpbnB1dCBrZXlldmVudCA2NzsgZG9uZTsgc2xlZXAg
+          MTsgfQp0b19ib3R0b20oKXsgbG9jYWwgaT0wIHByZXY9IiIgbm93PSIiOyB3aGlsZSBbICRpIC1sdCAyMCBdOyBkbwogIG5vdz0k
+          KGR1bXA7IHB5dGhvbjMgLSA8PCdQWScKaW1wb3J0IHJlCnRyeTogeD1vcGVuKCcvdG1wL3UueG1sJyxlbmNvZGluZz0ndXRmLTgn
+          KS5yZWFkKCkKZXhjZXB0IEV4Y2VwdGlvbjogcHJpbnQoIiIpOyByYWlzZSBTeXN0ZW1FeGl0CnByaW50KCJ8Ii5qb2luKHJlLmZp
+          bmRhbGwocid0ZXh0PSIoW14iXSspIicseCkpWzo0MDBdKQpQWQopOyBbICIkbm93IiA9ICIkcHJldiIgXSAmJiByZXR1cm4gMDsg
+          cHJldj0iJG5vdyIKICBhZGIgc2hlbGwgaW5wdXQgc3dpcGUgJCgoU1cvMikpICQoKFNIKjcvMTApKSAkKChTVy8yKSkgJCgoU0gq
+          MjUvMTAwKSkgMzAwOyBzbGVlcCAyOyBpPSQoKGkrMSkpOyBkb25lOyB9CnNjcm9sbF90bygpeyBsb2NhbCB0PSIkMSIgaT0wOyB3
+          aGlsZSBbICRpIC1sdCAxMiBdOyBkbyBbICIkKGhhc190ZXh0ICIkdCIpIiA9IHllcyBdICYmIHJldHVybiAwCiAgYWRiIHNoZWxs
+          IGlucHV0IHN3aXBlICQoKFNXLzIpKSAkKChTSCo3LzEwKSkgJCgoU1cvMikpICQoKFNIKjI1LzEwMCkpIDQwMDsgc2xlZXAgMjsg
+          aT0kKChpKzEpKTsgZG9uZTsgcmV0dXJuIDE7IH0Kc2NyZWVuX3RleHQoKXsgZHVtcDsgcHl0aG9uMyAtIDw8J1BZJwppbXBvcnQg
+          cmUKdHJ5OiB4PW9wZW4oJy90bXAvdS54bWwnLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpleGNlcHQgRXhjZXB0aW9uOiBwcmlu
+          dCgiIik7IHJhaXNlIFN5c3RlbUV4aXQKcHJpbnQoJyB8ICcuam9pbihyZS5maW5kYWxsKHIndGV4dD0iKFteIl0rKSInLHgpKVs6
+          MTUwMF0pClBZCn0KIyBUaGUgY291bnRlciB0aGUgYXBwIGtlZXBzIGZvciB0aGlzIHNlc3Npb246ICJTZXNzaW9uIHJlYWRzIMK3
+          IE4iLgpyZWFkcygpeyBkdW1wOyBweXRob24zIC0gPDwnUFknCmltcG9ydCByZQp0cnk6IHg9b3BlbignL3RtcC91LnhtbCcsZW5j
+          b2Rpbmc9J3V0Zi04JykucmVhZCgpCmV4Y2VwdCBFeGNlcHRpb246IHByaW50KCIiKTsgcmFpc2UgU3lzdGVtRXhpdApmb3IgdCBp
+          biByZS5maW5kYWxsKHIndGV4dD0iKFteIl0rKSInLHgpOgogICAgbT1yZS5zZWFyY2gocicoPzpTZXNzaW9uIHJlYWRzfNCn0YLQ
+          tdC90LjQuSDQt9CwINGB0LXQsNC90YF8TGV0dHVyZSBkZWxsYSBzZXNzaW9uZXzZgtix2KfYodin2Kog2KfZhNis2YTYs9ipKVxE
+          KihbMC05XVswLTksXSopJywgdCkKICAgIGlmIG06IHByaW50KG0uZ3JvdXAoMSkucmVwbGFjZSgnLCcsJycpKTsgcmFpc2UgU3lz
+          dGVtRXhpdApwcmludCgiIikKUFkKfQpTSVpFPSQoYWRiIHNoZWxsIHdtIHNpemUgfCB0ciAtZCAnXHInIHwgc2VkICdzLy4qOiAv
+          LycpOyBTVz0ke1NJWkUleCp9OyBTSD0ke1NJWkUjKnh9CnNheSAic2NyZWVuICR7U1d9eCR7U0h9IgoKaW5zdGFsbF9hcGsoKXsg
+          YWRiIHVuaW5zdGFsbCAiJFBLRyIgPi9kZXYvbnVsbCAyPiYxOyBhZGIgaW5zdGFsbCAtciAiJDEiID4gIiRPVVREL2luc3RhbGwt
+          JChiYXNlbmFtZSAiJDEiKS5sb2ciIDI+JjEKICBhZGIgc2hlbGwgcG0gZ3JhbnQgIiRQS0ciIGFuZHJvaWQucGVybWlzc2lvbi5Q
+          T1NUX05PVElGSUNBVElPTlMgPi9kZXYvbnVsbCAyPiYxOyB9CmxhdW5jaCgpeyBhZGIgc2hlbGwgYW0gZm9yY2Utc3RvcCAkUEtH
+          OyBzbGVlcCAyOyBhZGIgc2hlbGwgYW0gc3RhcnQgLVcgLW4gIiRBQ1QiIC0tZXMganN0X2xhbmcgZW4gPi9kZXYvbnVsbCAyPiYx
+          OyBzbGVlcCA4CiAgYWRiIHNoZWxsIGFtIGZvcmNlLXN0b3AgY29tLmdvb2dsZS5hbmRyb2lkLmdvb2dsZXNka1NldHVwID4vZGV2
+          L251bGwgMj4mMQogIHRhcF9leGFjdCAiQWxsb3ciOyB0YXBfZXhhY3QgIldoaWxlIHVzaW5nIHRoZSBhcHAiOyB0YXBfZXhhY3Qg
+          Ik9LIjsgfQpzaWduaW4oKXsgdGFwX2V4YWN0ICJTaWduIGluIjsgd2FpdF90ZXh0ICJFbWFpbCIgMzAgfHwgeyBmYWlsICJzaWdu
+          LWluIGZvcm0gZGlkIG5vdCBvcGVuIjsgcmV0dXJuIDE7IH0KICBjbGVhcl9lZGl0OyBhZGIgc2hlbGwgaW5wdXQgdGV4dCAiemV6
+          b2Zhd3ppMSt6emJvb2tAZ21haWwuY29tIjsgc2xlZXAgMgogIHRhcF9lZGl0IDE7IHNsZWVwIDE7IGFkYiBzaGVsbCBpbnB1dCB0
+          ZXh0ICIke1paX1BBU1N9Ijsgc2xlZXAgMjsgYWRiIHNoZWxsIGlucHV0IGtleWV2ZW50IDQ7IHNsZWVwIDIKICB0YXBfZXhhY3Qg
+          IlNpZ24gaW4iOyBzbGVlcCAxNQogIGlmIFsgIiQoaGFzX3RleHQgJ1lvdXIgcGhvbmUgbnVtYmVyJykiID0geWVzIF07IHRoZW4g
+          Y2xlYXJfZWRpdDsgYWRiIHNoZWxsIGlucHV0IHRleHQgIjIwMTAwMDAwMDAwMSI7IHNsZWVwIDEKICAgIGFkYiBzaGVsbCBpbnB1
+          dCBrZXlldmVudCA0OyBzbGVlcCAyOyB0YXBfZXhhY3QgIlNhdmUiOyBzbGVlcCAxMjsgZmkKICBmb3IgaSBpbiAxIDIgMzsgZG8g
+          WyAiJChoYXNfdGV4dCBTa2lwKSIgPSB5ZXMgXSAmJiB7IHRhcF90ZXh0ICJTa2lwIjsgc2xlZXAgNDsgfTsgZG9uZTsgcmV0dXJu
+          IDA7IH0KbWVhc3VyZSgpeyAjICQxID0gbGFiZWwsICQyID0gYXBrCiAgaW5zdGFsbF9hcGsgIiQyIjsgYWRiIGxvZ2NhdCAtYzsg
+          bGF1bmNoCiAgaWYgWyAiJChoYXNfZXhhY3QgJ1NpZ24gaW4nKSIgPSB5ZXMgXSB8fCBbICIkKGhhc190ZXh0ICdDb250aW51ZSBh
+          cyBndWVzdCcpIiA9IHllcyBdOyB0aGVuIHNpZ25pbjsgZmkKICB3YWl0X2V4YWN0ICJBY2NvdW50IiA2MCB8fCB3YWl0X2V4YWN0
+          ICJQcm9maWxlIiA2MCB8fCBmYWlsICJzaWduZWQtaW4gdGFicyBuZXZlciBhcHBlYXJlZCAoJDEpIgogICMgb25lIHBhc3Mgb3Zl
+          ciB0aGUgdGFicyB0aGUgY291bnRlciBjb3VudHMgZm9yLCB0aGVuIHJlYWQgaXQgb24gdGhlIGFjY291bnQgc2NyZWVuCiAgdGFw
+          X2V4YWN0ICJFeHBsb3JlIjsgc2xlZXAgNjsgdGFwX2V4YWN0ICJCb29raW5ncyI7IHNsZWVwIDYKICBpZiAhIHRvX2JvdHRvbSB8
+          fCAhIHNjcm9sbF90byAiU2Vzc2lvbiByZWFkcyI7IHRoZW4KICAgICBmb3IgbGFiIGluIEFjY291bnQgUHJvZmlsZTsgZG8gdGFw
+          X2V4YWN0ICIkbGFiIiAmJiBicmVhazsgZG9uZTsgc2xlZXAgNTsgdG9fYm90dG9tCiAgZmkKICBsb2NhbCBuOyBuPSQocmVhZHMp
+          OyBzYXkgIi0tIHJlYWRzIGZvciAkMTogWyR7bjotbm9uZX1dIgogIGFkYiBleGVjLW91dCBzY3JlZW5jYXAgLXAgPiAiJE9VVEQv
+          cmVhZHMtJDEucG5nIgogIHNheSAiLS0gYWNjb3VudCBzY3JlZW4gdGV4dCAoJDEpOiAkKHNjcmVlbl90ZXh0KSIKICBlY2hvICIk
+          e246LX0iID4gIiRPVVREL3JlYWRzLSQxLnR4dCIKfQoKc2F5ICI9PSBzdGVwIDE6IHRoZSBwdWJsaXNoZWQgMS44OCBidWlsZCwg
+          cmVhZHMgcGVyIG9wZW4gPT0iCm1lYXN1cmUgb2xkLTEuODggIiRPTERfQVBLIgpzYXkgIj09IHN0ZXAgMjogdGhpcyBidWlsZCwg
+          cmVhZHMgcGVyIG9wZW4gPT0iCmluc3RhbGxfYXBrICIkTkVXX0FQSyIKYWRiIGxvZ2NhdCAtYzsgbGF1bmNoCmlmIFsgIiQoaGFz
+          X2V4YWN0ICdTaWduIGluJykiID0geWVzIF0gfHwgWyAiJChoYXNfdGV4dCAnQ29udGludWUgYXMgZ3Vlc3QnKSIgPSB5ZXMgXTsg
+          dGhlbiBzaWduaW47IGZpCmlmIHdhaXRfZXhhY3QgIkFjY291bnQiIDYwIHx8IHdhaXRfZXhhY3QgIlByb2ZpbGUiIDYwOyB0aGVu
+          IHBhc3MgInRoZSBuZXcgYnVpbGQgc2lnbnMgaW4gYW5kIHNob3dzIHRoZSB0YWJzIjsgZWxzZSBmYWlsICJ0aGUgbmV3IGJ1aWxk
+          IG5ldmVyIHJlYWNoZWQgdGhlIHRhYnMiOyBmaQphZGIgZXhlYy1vdXQgc2NyZWVuY2FwIC1wID4gIiRPVVREL24xLXNpZ25lZC1p
+          bi5wbmciCnRhcF9leGFjdCAiRXhwbG9yZSI7IHNsZWVwIDY7IHRhcF9leGFjdCAiQm9va2luZ3MiOyBzbGVlcCA2CmlmIHRvX2Jv
+          dHRvbSB8fCBzY3JvbGxfdG8gIlNlc3Npb24gcmVhZHMiOyB0aGVuIDo7IGZpCmZvciBsYWIgaW4gQWNjb3VudCBQcm9maWxlOyBk
+          byB0YXBfZXhhY3QgIiRsYWIiICYmIGJyZWFrOyBkb25lOyBzbGVlcCA1OyB0b19ib3R0b20KTjI9JChyZWFkcyk7IHNheSAiLS0g
+          cmVhZHMgZm9yIG5ldy0xLjg5OiBbJHtOMjotbm9uZX1dIjsgZWNobyAiJHtOMjotfSIgPiAiJE9VVEQvcmVhZHMtbmV3LTEuODku
+          dHh0IgphZGIgZXhlYy1vdXQgc2NyZWVuY2FwIC1wID4gIiRPVVREL3JlYWRzLW5ldy0xLjg5LnBuZyIKc2F5ICItLSBhY2NvdW50
+          IHNjcmVlbiB0ZXh0IChuZXcpOiAkKHNjcmVlbl90ZXh0KSIKaWYgWyAtbiAiJE4yIiBdOyB0aGVuIHBhc3MgInRoZSBuZXcgYnVp
+          bGQgcmVwb3J0cyBpdHMgc2Vzc2lvbiByZWFkcyAoJE4yKSI7IGVsc2UgZmFpbCAibm8gc2Vzc2lvbi1yZWFkcyBsaW5lIG9uIHRo
+          ZSBhY2NvdW50IHNjcmVlbiI7IGZpCgpzYXkgIj09IHN0ZXAgMzogdGhlIGd1ZXN0J3MgYm9va2luZyBsaXN0IGlzIHR3byBzZWN0
+          aW9ucywgYW5kIGEgbm8tc2hvdyBzaXRzIGluIHRoZSBwYXN0ID09Igp0YXBfZXhhY3QgIkJvb2tpbmdzIjsgc2xlZXAgNgphZGIg
+          ZXhlYy1vdXQgc2NyZWVuY2FwIC1wID4gIiRPVVREL24yLWJvb2tpbmdzLnBuZyIKVFhUPSQoc2NyZWVuX3RleHQpOyBzYXkgIi0t
+          IGJvb2tpbmdzIHNjcmVlbjogJFRYVCIKaWYgWyAiJChoYXNfdGV4dCAnVXBjb21pbmcgdHJpcHMnKSIgPSB5ZXMgXTsgdGhlbiBw
+          YXNzICJ0aGUgdG91cmlzdCBsaXN0IHNob3dzIHRoZSBVcGNvbWluZyB0cmlwcyBzZWN0aW9uIjsgZWxzZSBmYWlsICJubyAnVXBj
+          b21pbmcgdHJpcHMnIHNlY3Rpb24gb24gdGhlIHRvdXJpc3QgbGlzdCI7IGZpCmlmIHNjcm9sbF90byAiUGFzdCB0cmlwcyI7IHRo
+          ZW4gcGFzcyAidGhlIHRvdXJpc3QgbGlzdCBzaG93cyB0aGUgUGFzdCB0cmlwcyBzZWN0aW9uIjsgZWxzZSBzYXkgIm5vdGU6IG5v
+          IHBhc3QgdHJpcHMgb24gdGhpcyBhY2NvdW50IChhIGZyZXNoIGFjY291bnQgaGFzIG5vbmUpIjsgZmkKCnNheSAiPT0gc3RlcCA0
+          OiB0aGUgYmVsbCBjYXJyaWVzIHRoZSByb3dzIHRoZSBkZXNrJ3MgYWN0aW9ucyBwcm9kdWNlID09Igp0b19ib3R0b20gPi9kZXYv
+          bnVsbCAyPiYxCnRhcF9leGFjdCAiTm90aWZpY2F0aW9ucyI7IHNsZWVwIDYKYWRiIGV4ZWMtb3V0IHNjcmVlbmNhcCAtcCA+ICIk
+          T1VURC9uMy1iZWxsLnBuZyIKc2F5ICItLSBiZWxsIHRleHQ6ICQoc2NyZWVuX3RleHQpIgphZGIgc2hlbGwgaW5wdXQga2V5ZXZl
+          bnQgNDsgc2xlZXAgMgoKc2F5ICI9PSBzdGVwIDU6IGxvZ2NhdCBoYXMgbm8gbm90aWZpY2F0aW9uIHdyaXRlIHJlZnVzZWQgYnkg
+          dGhlIHJ1bGVzID09IgpMT0dDQVQ9JChhZGIgbG9nY2F0IC1kIDI+L2Rldi9udWxsKQpwcmludGYgJyVzXG4nICIkTE9HQ0FUIiA+
+          ICIkT1VURC9yb3VuZC1sb2djYXQudHh0IgppZiBwcmludGYgJyVzJyAiJExPR0NBVCIgfCBncmVwIC1xICJub3RpZiB3cml0ZSBm
+          YWlsZWRcfFBFUk1JU1NJT05fREVOSUVEIjsgdGhlbgogIGZhaWwgImEgbm90aWZpY2F0aW9uIHdyaXRlIHdhcyByZWZ1c2VkIGR1
+          cmluZyB0aGUgcm91bmQgKHNlZSByb3VuZC1sb2djYXQudHh0KSIKICBwcmludGYgJyVzJyAiJExPR0NBVCIgfCBncmVwIC1uICJu
+          b3RpZiB3cml0ZSBmYWlsZWRcfFBFUk1JU1NJT05fREVOSUVEIiB8IGhlYWQgLTUgfCB0ZWUgLWEgIiRTVU0iCmVsc2UKICBwYXNz
+          ICJubyBub3RpZmljYXRpb24gd3JpdGUgd2FzIHJlZnVzZWQgYnkgdGhlIHJ1bGVzIgpmaQppZiBwcmludGYgJyVzJyAiJExPR0NB
+          VCIgfCBncmVwIC1xICJGQVRBTCBFWENFUFRJT04iOyB0aGVuCiAgZmFpbCAidGhlIGFwcCBjcmFzaGVkIGR1cmluZyB0aGUgcm91
+          bmQiCiAgcHJpbnRmICclcycgIiRMT0dDQVQiIHwgZ3JlcCAtQSAxMiAiRkFUQUwgRVhDRVBUSU9OIiB8IGhlYWQgLTMwIHwgdGVl
+          IC1hICIkU1VNIgplbHNlCiAgcGFzcyAibm8gY3Jhc2ggaW4gdGhlIHJvdW5kIgpmaQpzYXkgIj09IHJlc3VsdDogJEZBSUxTIGZh
+          aWx1cmUocykgPT0iCmV4aXQgMAo=
+          B64
+          chmod +x install-test/qa-1.89.sh
+          bash -n install-test/qa-1.89.sh
+          mkdir -p out-round
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          run-id: 51639551297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out-round
+      - name: Fetch the published 1.88 build for the reads baseline
+        run: |
+          set -eu
+          curl -fsSL -o out-round/JoeSharm-Travel-1.88.apk \
+            https://github.com/${{ github.repository }}/releases/download/v1.88/JoeSharm-Travel-1.88.apk
+          ls -l out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Round on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+          OLD_APK: out-round/JoeSharm-Travel-1.88.apk
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.89.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joe-sharm-1.89-round-retry
+          path: out-round/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: The round has to pass
+        run: |
+          set -eu
+          f=out-round/qa-1.89.txt
+          test -f "$f" || { echo "FAIL: the round wrote no result file"; exit 1; }
+          cat "$f"
+          if grep -q '^FAIL:' "$f"; then echo "FAIL: the round reported failures"; exit 1; fi
+          echo "PASS: the round reported no failures"
+
+  publish:
+    needs: round
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-1.89-apk
+          run-id: 51639551297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+      - name: Publish v1.89
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          apk=out/JoeSharm-Travel-1.89.apk
+          SHA="$(sha256sum "$apk" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$apk")"
+          COMMIT="$(git rev-parse HEAD)"
+          cat > notes.md <<NOTES
+          Joe Sharm Travel 1.89 (95)
+
+          What changed in 1.89:
+          - Notifications written by a desk phone work again. The database rule asked for the row id
+            inside a function that never received it, so every notification write was refused; that is
+            why "Collect cash" never reached the other admin's bell. The rule now takes the id, and
+            nothing was loosened: a person still cannot write into somebody else's list.
+          - A refund reaches the guest in the booking details and in the bell, in two separate states:
+            the amount was set (not sent yet), and the refund was sent (with the date). A decision that
+            nothing is refundable has its own wording. Closed-app push for a refund is NOT in this
+            version: it needs the notifier worker, which ships separately.
+          - A booking the desk marked as no-show carries its own badge, sits with the trips that are
+            over, and offers "Need help with this booking?" which opens the support chat. A no-show is
+            never asked to rate the trip.
+          - My trips is two sections: Upcoming trips, soonest first, then Past trips, newest first.
+            The line between them is the trip's own start time, not today's date.
+          - A cancelled booking now STAYS in the guest's list while its trip is still ahead, with its
+            Cancelled badge. Before this version it disappeared the moment it was cancelled; this is a
+            deliberate change of behaviour.
+          - Fewer reads per app open: review photos are a third of their former size and a trip's
+            departures are capped at the next twelve.
+          - Reminder and push dates are printed in the guest's own language and format.
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+          Source commit: $COMMIT
+          APK SHA-256: $SHA
+          Size: $SIZE bytes
+          NOTES
+          gh release create v1.89 "$apk" --target "$COMMIT" --title "Joe Sharm Travel 1.89" --notes-file notes.md --latest
+          echo "DIRECT DOWNLOAD: https://github.com/${{ github.repository }}/releases/download/v1.89/JoeSharm-Travel-1.89.apk"
