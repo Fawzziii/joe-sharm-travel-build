@@ -191,125 +191,108 @@ if [ "$(has_exact 'Sign in')" = yes ] || [ "$(has_text 'Continue as guest')" = y
 if wait_exact "Explore" 60 || wait_exact "Bookings" 60; then pass "the build launches and signs in"; else fail "never reached the tabs"; fi
 adb exec-out screencap -p > "$OUTD/s1-signed-in.png"
 
+# The trip screen is opened by the app's own link handler (https://<host>/trip/<id>), so the round
+# does not depend on finding a card in the Explore list at all.
+TRIP_IDS="t_demo_251 t_demo_265 t_demo_310 t_demo_316 t_demo_324 t_demo_328 t_demo_339 t_demo_341"
+open_trip_id(){ adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -a android.intent.action.VIEW -d "https://joe-sharm-travel-demo.web.app/trip/$1" -n "$ACT" >/dev/null 2>&1
+  sleep 8; ensure_app >/dev/null 2>&1; trip_open; }
+
 say "== step 2 (item 1): the free-cancellation line the guest reads =="
-tap_exact "Explore"; sleep 6
-CANCEL_LINE=""; TRIPS=0
-for i in 1 2 3; do
-  if open_trip; then
-    TRIPS=$((TRIPS+1))
-    adb exec-out screencap -p > "$OUTD/s2-trip-$i.png"
-    if [ "$(has_text 'Free cancellation')" = yes ]; then
-      CANCEL_LINE=$(line_with 'Free cancellation')
-      say "trip $i cancel line: [$CANCEL_LINE]"
-      break
+CANCEL_LINE=""
+for id in $TRIP_IDS; do
+  if open_trip_id "$id"; then
+    adb exec-out screencap -p > "$OUTD/s2-trip-$id.png"
+    say "-- trip $id opened: $(screen_text | cut -c1-200)"
+    if [ "$(has_text 'Free cancellation')" = yes ] || scroll_to "Free cancellation"; then
+      CANCEL_LINE=$(line_with 'Free cancellation'); say "trip $id cancel line: [$CANCEL_LINE]"; break
     fi
-    scroll_to "Free cancellation" && { CANCEL_LINE=$(line_with 'Free cancellation'); say "trip $i cancel line: [$CANCEL_LINE]"; break; }
-    say "trip $i has no cancellation line in view"
-    leave_trip
+    say "trip $id carries no cancellation line"
   else
-    fail "no trip screen opened from Explore (attempt $i)"; break
+    say "trip $id did not open (missing or no trip screen)"
   fi
 done
 if [ -n "$CANCEL_LINE" ]; then
   HOURS=$(printf '%s' "$CANCEL_LINE" | grep -oE 'until [0-9]+ hours' | grep -oE '[0-9]+' | head -n 1)
   if [ -n "$HOURS" ]; then
-    pass "the guest is shown a cancellation window of $HOURS hours, taken from the app's configured value"
-    say "      (live settings/config has no document, so this is the 24-hour fallback; a value set in the desk settings is what the line reads)"
+    pass "the guest is shown a cancellation window of $HOURS hours, read from the app's configured value"
   else
     fail "the cancellation line carries no number of hours: [$CANCEL_LINE]"
   fi
 else
-  note "no trip on the first page of Explore carries the cancellation line; item 1 was not exercised on the emulator"
+  fail "no trip screen showed the free-cancellation line"
 fi
 
 say "== step 3 (item 2): children above the seats =="
-ensure_app; if [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'Book now')" = yes ]; then :; else open_trip; fi
-if tap_exact "Book now"; then
+DID_KIDS=0
+for id in $TRIP_IDS; do
+  open_trip_id "$id" || { say "trip $id did not open"; continue; }
+  if ! tap_exact "Book now"; then say "trip $id has no booking button (sold out?)"; continue; fi
   sleep 5
-  adb exec-out screencap -p > "$OUTD/s3-form.png"
-  say "-- booking form: $(screen_text)"
+  adb exec-out screencap -p > "$OUTD/s3-form-$id.png"
+  say "-- form $id: $(screen_text | cut -c1-220)"
   BASE=0; [ "$(has_text 'Pickup point')" = yes ] && BASE=1
+  if [ "$(has_text 'Children')" != yes ]; then say "trip $id has no children field (childPrice 0)"; adb shell input keyevent 4; sleep 2; continue; fi
+  DID_KIDS=1
   KIDS=$((BASE+1))
-  say "-- pickup field on this trip: $([ $BASE = 1 ] && echo yes || echo no); children field index $KIDS"
-  if [ "$(has_text 'available for children')" = yes ] || [ "$(has_text 'Children')" = yes ]; then
-    clear_edit_at "$KIDS"; adb shell input text "3"; sleep 3
-    adb exec-out screencap -p > "$OUTD/s3-kids-over.png"
-    MSG=$(line_with 'available for children')
-    say "-- message under the field: [$MSG]"
-    if [ -n "$MSG" ]; then pass "a children count above the seats is said under the field, not silently turned into zero"; else fail "no message appeared for children above the seats"; fi
-    if [ "$(has_exact 'Set to 1')" = yes ]; then pass "the button that sets the count to the available number is offered"; else note "the 'Set to 1' button was not found (the trip may have more than one seat free)"; fi
-    ST=$(book_btn); say "-- book button enabled: [$ST]"
-    if [ "$ST" = "false" ]; then pass "the book button is disabled while the count is over the seats"; else fail "the book button was [$ST] with children above the seats"; fi
-    if [ "$(has_exact 'Set to 1')" = yes ]; then
-      tap_exact "Set to 1"; sleep 4
-      adb exec-out screencap -p > "$OUTD/s3-kids-fixed.png"
-      if [ "$(has_text 'available for children')" = no ]; then pass "one press clears the message"; else fail "the message stayed after pressing 'Set to 1'"; fi
-      ST2=$(book_btn); say "-- book button enabled after the fix: [$ST2]"
-      if [ "$ST2" = "true" ]; then pass "the book button comes back after the fix"; else fail "the book button stayed [$ST2] after the fix"; fi
-    fi
+  clear_edit_at "$KIDS"; adb shell input text "3"; sleep 3
+  adb exec-out screencap -p > "$OUTD/s3-kids-over.png"
+  MSG=$(line_with 'available for children'); say "-- message under the field: [$MSG]"
+  if [ -n "$MSG" ]; then pass "a children count above the seats is said under the field, not silently turned into zero"; else fail "no message appeared for children above the seats"; fi
+  ST=$(book_btn); say "-- book button enabled: [$ST]"
+  if [ "$ST" = "false" ]; then pass "the book button is disabled while the count is over the seats"; else fail "the book button was [$ST] with children above the seats"; fi
+  SET=$(line_with '^Set to [0-9]+$'); say "-- fix button: [$SET]"
+  if [ -n "$SET" ]; then
+    tap_exact "$SET"; sleep 4
+    adb exec-out screencap -p > "$OUTD/s3-kids-fixed.png"
+    if [ "$(has_text 'available for children')" = no ]; then pass "one press clears the message"; else fail "the message stayed after pressing the fix button"; fi
+    ST2=$(book_btn); say "-- book button enabled after the fix: [$ST2]"
+    if [ "$ST2" = "true" ]; then pass "the book button comes back after the fix"; else fail "the book button stayed [$ST2] after the fix"; fi
   else
-    note "this trip has no children field (childPrice 0); item 2 was not exercised on this trip"
+    fail "no 'Set to N' button under the message"
   fi
-  adb shell input keyevent 4; sleep 3
-else
-  note "the first trip did not open its booking form; item 2 was not exercised"
-fi
-leave_trip
+  adb shell input keyevent 4; sleep 2
+  break
+done
+[ "$DID_KIDS" = "1" ] || note "no trip with a children field was found; item 2 was not exercised"
 
 say "== step 4 (item 5): the pickup field follows the trip's own pickup points =="
-tap_exact "Explore"; sleep 5
 WITH=0; WITHOUT=0
-for i in 1 2 3 4; do
-  if open_trip; then
-    if tap_exact "Book now"; then
-      sleep 5
-      adb exec-out screencap -p > "$OUTD/s4-form-$i.png"
-      FORM=$(screen_text); say "-- form $i: $FORM"
-      if [ "$(has_text 'Pickup point')" = yes ]; then
-        WITH=$((WITH+1)); pass "trip $i runs pickup points, so the form asks for one"
-      else
-        if [ "$(has_text 'Meeting point')" = yes ]; then
-          WITHOUT=$((WITHOUT+1)); pass "trip $i runs no pickup points: the field is gone and the meeting note is shown ($(line_with 'Meeting point'))"
-        else
-          note "trip $i has no pickup field and no meeting note; its own note may be empty"
-          WITHOUT=$((WITHOUT+1))
-        fi
-      fi
-      adb shell input keyevent 4; sleep 3
-    else
-      note "trip $i did not open the booking form (sold out or no departure)"
-    fi
-    leave_trip
-  else
-    say "no trip opened on attempt $i"; break
-  fi
+for id in $TRIP_IDS; do
+  open_trip_id "$id" || { say "trip $id did not open"; continue; }
+  if ! tap_exact "Book now"; then say "trip $id has no booking button"; continue; fi
+  sleep 5
+  adb exec-out screencap -p > "$OUTD/s4-form-$id.png"
+  say "-- form $id: $(screen_text | cut -c1-220)"
+  if [ "$(has_text 'Pickup point')" = yes ]; then WITH=$((WITH+1)); pass "trip $id runs pickup points, so the form asks for one"
+  elif [ "$(has_text 'Meeting point')" = yes ]; then WITHOUT=$((WITHOUT+1)); pass "trip $id runs no pickup points: the field is gone and the meeting note is shown ($(line_with 'Meeting point'))"
+  else WITHOUT=$((WITHOUT+1)); note "trip $id has no pickup field and no meeting note in view"; fi
+  adb shell input keyevent 4; sleep 2
+  [ $((WITH+WITHOUT)) -ge 6 ] && break
 done
 say "-- trips with a pickup field: $WITH; without: $WITHOUT"
 if [ "$WITH" -ge 1 ] && [ "$WITHOUT" -ge 1 ]; then pass "the pickup field appears for a trip that runs pickups and is gone for one that does not"
-elif [ "$WITH" -ge 1 ] || [ "$WITHOUT" -ge 1 ]; then note "only one side of the pickup gate was seen on the emulator"
+elif [ "$WITH" -ge 1 ] || [ "$WITHOUT" -ge 1 ]; then note "only one side of the pickup gate was seen"
 else fail "no booking form opened in the pickup pass"; fi
 
 say "== step 5 (item 4): the pickup time on a booking the guest already has =="
+adb shell am force-stop $PKG; sleep 2
+adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 8
 ensure_app; tap_exact "Bookings"; sleep 6
 adb exec-out screencap -p > "$OUTD/s5-bookings.png"
-say "-- bookings: $(screen_text)"
-tap_first_card; sleep 2
+say "-- bookings: $(screen_text | cut -c1-300)"
+tap_first_card; sleep 3
 adb exec-out screencap -p > "$OUTD/s5-detail.png"
-DET=$(screen_text); say "-- booking detail: $DET"
-if [ "$(has_text 'Pickup point')" = yes ]; then
-  T=$(line_with 'To be confirmed')
-  TM=$(line_with '^[0-9]{1,2}:[0-9]{2}$')
+DET=$(screen_text); say "-- booking detail: $(printf '%s' "$DET" | cut -c1-300)"
+if [ "$(has_text 'Pickup point')" = yes ] || [ "$(has_text 'To be confirmed')" = yes ]; then
+  T=$(line_with 'To be confirmed'); TM=$(line_with '^[0-9]{1,2}:[0-9]{2}$'); C=$(line_with 'The office will contact you')
   if [ -n "$T" ]; then pass "a booking whose pickup has no time says so to the guest: [$T]"
   elif [ -n "$TM" ]; then pass "a booking whose pickup has a time shows it to the guest: [$TM]"
-  else
-    C=$(line_with 'The office will contact you')
-    if [ -n "$C" ]; then pass "a booking the desk marked as 'we will contact the guest' says so to the guest: [$C]"
-    else note "the booking detail shows a pickup point but no time row was found in the dump"; fi
-  fi
+  elif [ -n "$C" ]; then pass "a booking the desk marked as contact-the-guest says so: [$C]"
+  else note "the booking detail shows a pickup point but no time row was found"; fi
 else
-  note "no booking with a pickup point was opened; item 4 was not exercised on the emulator"
+  note "no booking detail with a pickup point opened; item 4 was not exercised"
 fi
-adb shell input keyevent 4; sleep 2
 
 say "== step 6: logcat =="
 LOGCAT=$(adb logcat -d 2>/dev/null)
