@@ -140,26 +140,38 @@ ensure_app(){ if [ "$(has_text 'Explore')" = yes ] || [ "$(has_text 'Bookings')"
   adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 7
   wait_exact "Explore" 30 || wait_exact "Bookings" 30 || return 1; return 0; }
 trip_open(){ [ "$(has_text 'Free cancellation')" = yes ] || [ "$(has_text 'About this trip')" = yes ] || [ "$(has_exact 'Book now')" = yes ]; }
-# The first card in the list is taken from the dump, not from a guessed coordinate: a blind tap at a
-# percentage of the screen landed on nothing on this device.
-tap_first_card(){ dump
+# The list cards are found by their text, not by clickable="true" (the app's cards are plain views
+# with a touch listener) and not by a guessed coordinate. The dump is kept on every failure so the
+# log carries the screen it saw.
+SKIP_WORDS="explore|bookings|account|profile|notifications|settings|home|search|filter|joe sharm"
+screen_nodes(){ python3 - <<'PYNODES'
+import re
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print(""); raise SystemExit
+out=[]
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    t=m.group(1).strip()
+    if t: out.append("%s @ %s,%s" % (t[:40], (int(m.group(2))+int(m.group(4)))//2, (int(m.group(3))+int(m.group(5)))//2))
+print(" | ".join(out[:40]))
+PYNODES
+}
+tap_first_card(){ dump || { say "the dump failed"; return 1; }
   local xy; xy=$(python3 - "$SH" <<'PYCARD'
 import re,sys
-sh=int(sys.argv[1])
+sh=int(sys.argv[1]); skip=re.compile(r'^(explore|bookings|account|profile|notifications|settings)$', re.I)
 try: x=open('/tmp/u.xml',encoding='utf-8').read()
 except Exception: raise SystemExit
-for m in re.finditer(r'<node[^>]*>',x):
-    s=m.group(0)
-    if 'clickable="true"' not in s: continue
-    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s)
-    if not b: continue
-    a,bb,c,d=map(int,b.groups())
-    if (d-bb)<40 or (c-a)<100: continue
-    if bb < int(sh*0.18) or bb > int(sh*0.90): continue
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    t=" ".join(m.group(1).split())
+    if len(t)<4 or skip.match(t): continue
+    a,bb,c,d=map(int,m.groups()[1:])
+    if bb < int(sh*0.15) or d > int(sh*0.93): continue
     print((a+c)//2,(bb+d)//2); raise SystemExit
 PYCARD
 )
-  say "first card at [$xy]"; [ -n "$xy" ] || return 1; adb shell input tap $xy; sleep 5; return 0; }
+  if [ -z "$xy" ]; then say "no tappable text in the list; the screen says: $(screen_nodes)"
+    cp /tmp/u.xml "$OUTD/dump-list.xml" 2>/dev/null; return 1; fi
+  say "first card at [$xy]"; adb shell input tap $xy; sleep 5; return 0; }
 open_trip(){ local i=0
   while [ $i -lt 3 ]; do
     ensure_app || return 1
