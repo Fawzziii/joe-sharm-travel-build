@@ -1,4 +1,4 @@
-# 1.91 round (run 2, with a launch diagnosis): the desk reaches its tabs (the welcome tour is walked first), the "Needs a pickup time"
+# 1.91 round (run 3): the desk reaches its tabs, the badge and the three-choice dialog, and the desk settings screen
 # badge and the three-choice dialog, and the desk settings screen that carries the session reads line.
 # Runs against the signed APK of the 1.91 build run, on the live project, with the test admin only.
 name: 1.91 admin desk round
