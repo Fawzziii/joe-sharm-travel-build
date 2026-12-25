@@ -186,17 +186,21 @@ leave_trip(){ adb shell input keyevent 4; sleep 3; ensure_app >/dev/null 2>&1; }
 
 
 say "== item 3: the desk sets a pickup time for a guest who typed a place =="
-adb shell pm clear $PKG >/dev/null 2>&1
+adb uninstall "$PKG" >/dev/null 2>&1
 adb install -r "$NEW_APK" > "$OUTD/install3.log" 2>&1
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch
-# A fresh install opens the tour first: Skip or Next until the welcome step is behind us.
-for i in 1 2 3 4; do
-  if [ "$(has_exact Skip)" = yes ]; then tap_exact "Skip"; sleep 4
-  elif [ "$(has_exact Next)" = yes ]; then tap_exact "Next"; sleep 3
-  else break; fi
+# A fresh install opens a short tour before the welcome step. Walk it: Skip when it is offered, Next
+# otherwise, and do not move on until the welcome step is actually on screen.
+for i in 1 2 3 4 5 6 7 8; do
+  if [ "$(has_exact Skip)" = yes ]; then
+    say "tour: Skip (pass $i)"; tap_exact "Skip" >/dev/null 2>&1; sleep 4
+  elif [ "$(has_exact Next)" = yes ]; then
+    say "tour: Next (pass $i)"; tap_exact "Next" >/dev/null 2>&1; sleep 4
+  fi
+  if [ "$(has_text 'Continue as guest')" = yes ] || [ "$(has_exact 'Sign in')" = yes ]; then break; fi
 done
-sleep 2
+wait_text "Continue as guest" 20 || wait_exact "Sign in" 10 || say "the welcome step did not appear; the screen says: $(screen_text | cut -c1-200)"
 if [ "$(has_text 'Continue as guest')" = yes ]; then tap_text "Continue as guest"; sleep 6; fi
 if [ "$(has_exact 'Sign in')" = yes ]; then
   tap_exact "Sign in"; wait_text "Email" 30
