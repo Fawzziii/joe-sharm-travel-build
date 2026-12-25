@@ -19,11 +19,13 @@ jobs:
         with:
           ref: qa-1.20
           persist-credentials: false
-      - name: Take the script from the repo root
+      # The checkout already carries the script: no network fetch, so a raw-content hiccup cannot
+      # kill the run before the emulator starts.
+      - name: Use the script from the checkout
         run: |
           set -eu
           mkdir -p install-test out-round
-          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.90-reminders.sh" -o install-test/qa-1.90-reminders.sh
+          cp qa-1.90-reminders.sh install-test/qa-1.90-reminders.sh
           chmod +x install-test/qa-1.90-reminders.sh
           bash -n install-test/qa-1.90-reminders.sh
       - uses: actions/download-artifact@v4
