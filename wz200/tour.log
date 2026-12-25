@@ -1,0 +1,347 @@
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.91
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.91
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+##### A. admin signs in #####
+ app not in front, relaunching
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+ FOCUS:   mCurrentFocus=Window{81232a4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+shot 200-home
+saved xml 200-home
+ md5-ok 200-home
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Fri 25 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 1 of 1 checked in | 50 USD | Manage prices | › | Scan ticket | Collect cash  ·  12 | Money movement | Collected: 1210 USD | Refunded: 0 USD | Net: 1210 USD | Owed to guests: 200 USD | Still to collect: 1660 USD | of which 4 undecided · up to 200 USD | Open the log | Home | Manage | Bookings | Profile
+##### B. profile -> App settings row -> the settings screen #####
+shot 200-profile
+saved xml 200-profile
+ md5-ok 200-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | English | Русский | Italiano | العربية | Statistics | Total bookings | 41 | Active bookings | 13 | Boarded | 1 | Cancelled | 27 | Trips | 8 | Users | App settings | › | No forced update | Every account that signed in, with its bookings and a block switch. | Home | Manage | Bookings
+ --- ALL NODES: PROFILE ---
+ NODE COUNT PROFILE: 31
+  197,42: Profile
+  404,268: Joe Sharm Admin
+  447,84: J
+  492,268: zezofawzi1+zzadmin@​gmail.com
+  574,268: Admin
+  747,84: Language
+  851,84: English
+  851,320: Русский
+  851,556: Italiano
+  851,792: العربية
+  1083,84: Statistics
+  1198,84: Total bookings
+  1198,351: 41
+  1286,84: Active bookings
+  1286,368: 13
+  1374,84: Boarded
+  1374,253: 1
+  1462,84: Cancelled
+  1462,270: 27
+  1550,84: Trips
+  1550,194: 8
+  1638,84: Users
+  1638,206: 1
+  1810,981: ›
+  1818,84: App settings
+  1921,84: No forced update
+  2051,42: Every account that signed in, with its bookings and a block switch.
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP App settings/Version/Session reads: App settings
+tap 'App settings' at [532 1859]
+shot 200-settings-screen
+saved xml 200-settings-screen
+ md5-ok 200-settings-screen
+ ON SCREEN: ← | Activity data | Who changed what, newest first. Only an admin sees it. | Activity log | › | Contact numbers | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save changes | Home | Manage | Bookings | Profile
+ TXT: ← | Activity data | Who changed what, newest first. Only an admin sees it. | Activity log | › | Contact numbers | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save changes | Home | Manage | Bookings | Profile
+ ROWS: 144:← || 319:Activity data || 460:Who changed what, newest first. Only an admin sees it. || 586:› || 600:Activity log || 820:Contact numbers || 1003:Business name || 1091:Joe Sharm Travel || 1275:Your guide || 1363:+201015194515 || 1547:Support || 1635:+201015194515 || 1819:Cancellations || 1907:+201015194515 || 1973:Save changes || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ --- ALL NODES: SETTINGS-SCREEN ---
+ NODE COUNT SETTINGS-SCREEN: 19
+  144,16: ←
+  319,42: Activity data
+  460,42: Who changed what, newest first. Only an admin sees it.
+  586,980: ›
+  600,189: Activity log
+  820,42: Contact numbers
+  1003,95: Business name
+  1091,95: Joe Sharm Travel
+  1275,95: Your guide
+  1363,95: +201015194515
+  1547,95: Support
+  1635,95: +201015194515
+  1819,95: Cancellations
+  1907,95: +201015194515
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ FOCUS NOW:   mCurrentFocus=Window{81232a4 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+ GREP Version/Session reads/Currency/USD/Business/App: Business name
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | +201015194515 | Support | Cancellations | Booking | Free cancellation window (hours) | 24 | Last change: — · — | Most admin devices | 10 | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  144,16: ←
+  276,95: +201015194515
+  458,95: Support
+  546,95: +201015194515
+  730,95: Cancellations
+  818,95: +201015194515
+  1065,42: Booking
+  1285,95: Free cancellation window (hours)
+  1373,95: 24
+  1531,95: Last change: — · —
+  1629,95: Most admin devices
+  1717,95: 10
+  1875,95: Last change: — · —
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | 24 | Last change: — · — | Most admin devices | 10 | Notifications | Notifications are on | Update | Installed: v1.91 · build 97 | No settings document yet. Nothing on this page has been saved. | Try again | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  144,16: ←
+  287,95: 24
+  445,95: Last change: — · —
+  543,95: Most admin devices
+  631,95: 10
+  789,95: Last change: — · —
+  950,42: Notifications
+  1133,95: Notifications are on
+  1294,95: Last change: — · —
+  1471,42: Update
+  1654,95: Installed: v1.91 · build 97
+  1753,95: No settings document yet. Nothing on this page has been saved.
+  1868,95: Try again
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | Last change: — · — | Update | Installed: v1.91 · build 97 | No settings document yet. Nothing on this page has been saved. | Try again | Latest release | — | Its build number | From the release page on GitHub: v— · build — | Required from | Update note | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 22
+  144,16: ←
+  276,95: Last change: — · —
+  430,42: Update
+  613,95: Installed: v1.91 · build 97
+  712,95: No settings document yet. Nothing on this page has been saved.
+  827,95: Try again
+  931,95: Latest release
+  931,553: Its build number
+  1019,95: —
+  1019,553: —
+  1182,95: From the release page on GitHub: v— · build —
+  1254,95: Last change: — · —
+  1352,95: Required from
+  1440,95: —
+  1598,95: Last change: — · —
+  1696,95: Update note
+  1942,95: Last change: — · —
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | Try again | Latest release | — | Its build number | From the release page on GitHub: v— · build — | Last change: — · — | Required from | Update note | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  144,16: ←
+  276,95: Try again
+  365,95: Latest release
+  365,553: Its build number
+  453,95: —
+  453,553: —
+  616,95: From the release page on GitHub: v— · build —
+  688,95: Last change: — · —
+  786,95: Required from
+  874,95: —
+  1032,95: Last change: — · —
+  1130,95: Update note
+  1376,95: Last change: — · —
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | Try again | Latest release | — | Its build number | From the release page on GitHub: v— · build — | Last change: — · — | Required from | Update note | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  144,16: ←
+  276,95: Try again
+  365,95: Latest release
+  365,553: Its build number
+  453,95: —
+  453,553: —
+  616,95: From the release page on GitHub: v— · build —
+  688,95: Last change: — · —
+  786,95: Required from
+  874,95: —
+  1032,95: Last change: — · —
+  1130,95: Update note
+  1376,95: Last change: — · —
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 200-settings-1
+saved xml 200-settings-1
+ md5-ok 200-settings-1
+ ON SCREEN: ← | Try again | Latest release | — | Its build number | From the release page on GitHub: v— · build — | Last change: — · — | Required from | Update note | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  144,16: ←
+  276,95: Try again
+  365,95: Latest release
+  365,553: Its build number
+  453,95: —
+  453,553: —
+  616,95: From the release page on GitHub: v— · build —
+  688,95: Last change: — · —
+  786,95: Required from
+  874,95: —
+  1032,95: Last change: — · —
+  1130,95: Update note
+  1376,95: Last change: — · —
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+ -- final look for the counter --
+##### C. the Set the time dialog, read only, nothing saved #####
+shot 200-bookings
+saved xml 200-bookings
+ md5-ok 200-bookings
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Guests going today | Tiran Island boat trip  ·  2026-12-25 08:30 | Test DesignReview  ·  1 person | Sunrise Hotel, Naama Bay | Needs a pickup time | Set the time | Remaining: 50 USD | Tiran Island boat trip | 7ZWXGG | zezofawzi1+zzbook  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Booked on: 22 Dec 2026 · 3:06 PM | Home | Manage | Bookings | Profile
+ --- ALL NODES: BOOKINGS ---
+ NODE COUNT BOOKINGS: 28
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  981,84: Guests going today
+  1074,84: Tiran Island boat trip  ·  2026-12-25 08:30
+  1177,110: Test DesignReview  ·  1 person
+  1254,110: Sunrise Hotel, Naama Bay
+  1336,110: Needs a pickup time
+  1434,110: Set the time
+  1589,110: Remaining: 50 USD
+  1777,74: Tiran Island boat trip
+  1787,815: Cancelled
+  1865,74: 7ZWXGG
+  1956,74: zezofawzi1+zzbook  ·  1 person  ·  Sat, 26 Dec · ⁦8:30⁩ AM
+  2030,74: Pickup point: Test Instinct
+  2104,74: Booked on: 22 Dec 2026 · 3:06 PM
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Needs a pickup time/Set the time: Needs a pickup time || Set the time
+ tapx 'Set the time' at [540 1509]
+shot 200-set-time-dialog
+saved xml 200-set-time-dialog
+ md5-ok 200-set-time-dialog
+ ON SCREEN: Set the time | Sunrise Hotel, Naama Bay | Type a time (for example 08:30) | Save trip | We will contact the guest
+ TXT: Set the time | Sunrise Hotel, Naama Bay | Type a time (for example 08:30) | Save trip | We will contact the guest
+ ROWS: 1611:Set the time || 1738:Sunrise Hotel, Naama Bay || 1842:Type a time (for example 08:30) || 2005:Save trip || 2171:We will contact the guest
+ --- ALL NODES: SET-TIME-DIALOG ---
+ NODE COUNT SET-TIME-DIALOG: 5
+  1611,53: Set the time
+  1738,53: Sunrise Hotel, Naama Bay
+  1842,53: Type a time (for example 08:30)
+  2005,53: Save trip
+  2171,53: We will contact the guest
+ GREP Type a time/Use a listed pickup point/We will contact the guest/Save/Cancel: Type a time (for example 08:30) || Save trip || We will contact the guest
+ closed without saving anything
+12-25 17:38:32.965   520   540 E ActivityManager: startProcessLocked processName:com.joesharmtravel.app with non-zero startSeq:81
+12-25 17:38:33.639  7269  7293 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":190850,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-25 17:39:22.850  7623  7623 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14076; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:39:34.189  7269  7269 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-25 17:39:36.466  7746  7746 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14093; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:39:37.489  7269  7269 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-25 17:39:47.734  7269  7269 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-25 17:40:15.884  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@41cc4; boundsInParent: Rect(0, 0 - 996, 257); boundsInScreen: Rect(42, 2272 - 1038, 2136); boundsInWindow: Rect(42, 2272 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.884  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4370b; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2550 - 1038, 2136); boundsInWindow: Rect(42, 2550 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.884  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4821f; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 3274 - 43, 2136); boundsInWindow: Rect(42, 3274 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.886  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@494e4; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.887  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4a3e8; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.888  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4b2ec; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:15.889  7883  7883 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4c1f0; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(912, 2308 - 954, 2316); boundsInWindow: Rect(912, 2308 - 954, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@41cd0; boundsInParent: Rect(0, 0 - 996, 257); boundsInScreen: Rect(42, 2272 - 1038, 2136); boundsInWindow: Rect(42, 2272 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@43717; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2550 - 1038, 2136); boundsInWindow: Rect(42, 2550 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4822b; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 3274 - 43, 2136); boundsInWindow: Rect(42, 3274 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.984  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@494f0; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.985  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4a3f4; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:40:17.986  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4b2f8; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.91 settings session reads done ---
