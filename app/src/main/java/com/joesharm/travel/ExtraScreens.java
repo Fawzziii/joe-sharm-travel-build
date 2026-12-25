@@ -1016,10 +1016,23 @@ abstract class ExtraScreens extends TouristScreens {
         final EditText kids = field(T("children_hint"), false);
         kids.setInputType(InputType.TYPE_CLASS_NUMBER);
         kids.setText("0");
+        // A number of children larger than the seats is not silently turned into zero: it is said
+        // under the field, the button that would book it goes quiet, and one press fixes it.
+        final TextView kidsErr = tv("", 13, RED, false);
+        kidsErr.setVisibility(View.GONE);
+        final TextView kidsFix = tv(T("kids_set_max"), 13, TEAL, true);
+        kidsFix.setVisibility(View.GONE);
         if (t.childPrice > 0) {
             f.addView(tv(T("children") + "  ·  " + tripChildMoney(t), 13, INK, true), lp(14));
             f.addView(kids, lp(8));
+            f.addView(kidsErr, lp(4));
+            f.addView(kidsFix, lp(4));
         }
+        kidsFix.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            int n;
+            try { n = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception x) { n = 0; }
+            kids.setText(String.valueOf(Math.max(0, n)));
+        } });
         // L-08: the guide needs a number, and a booking made from the app carried none.
         f.addView(tv(T("phone"), 13, INK, true), lp(14));
         final EditText phoneF = field("+20 100 000 0000", false);
@@ -1033,12 +1046,32 @@ abstract class ExtraScreens extends TouristScreens {
         // DS-23.1: the button that commits the booking states the total it commits, from the same
         // function the confirmation card reads, and it follows the seat field.
         final Button bookBtn = btn(String.format(java.util.Locale.US, T("book_for_btn"), tripMoneyTimes(t, 1)), CORAL);
+        // The same test the confirm runs, drawn as the fields are typed, so the answer is on screen
+        // before the press instead of after it.
+        final Runnable checkKids = new Runnable() { public void run() {
+            int n;
+            try { n = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception x) { n = 0; }
+            int k;
+            try { k = Integer.parseInt(kids.getText().toString().trim()); } catch (Exception x) { k = 0; }
+            boolean over = n > 0 && k > n;
+            kidsErr.setVisibility(over ? View.VISIBLE : View.GONE);
+            kidsFix.setVisibility(over ? View.VISIBLE : View.GONE);
+            if (over) kidsErr.setText(String.format(java.util.Locale.US, T("kids_over_max"), n));
+            bookBtn.setEnabled(!over);
+            bookBtn.setAlpha(over ? 0.45f : 1f);
+        } };
         seats.addTextChangedListener(new android.text.TextWatcher() {
             public void afterTextChanged(android.text.Editable e) {
                 int n;
                 try { n = Integer.parseInt(e.toString().trim()); } catch (Exception x) { n = 0; }
                 bookBtn.setText(String.format(java.util.Locale.US, T("book_for_btn"), tripMoneyTimes(t, Math.max(1, n))));
+                checkKids.run();
             }
+            public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+            public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
+        });
+        kids.addTextChangedListener(new android.text.TextWatcher() {
+            public void afterTextChanged(android.text.Editable e) { checkKids.run(); }
             public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) { }
             public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
         });
@@ -1052,13 +1085,16 @@ abstract class ExtraScreens extends TouristScreens {
                 if (picked == null || n > picked.seatsLeft) { toast(T("no_seats")); return; }
                 String pk = pickup.getText().toString().trim();
                 if (pk.isEmpty()) { toast(T("pickup_need")); return; }
-                if (busy) return;
-                busy = true;
-                final int count = n;
                 int k;
                 try { k = Integer.parseInt(kids.getText().toString().trim()); }
                 catch (Exception e) { k = 0; }
-                if (k < 0 || k > n) k = 0;
+                if (k < 0) k = 0;
+                // Checked again at the press: the field is checked as it is typed, but the confirm
+                // is the write, and the write is what has to be right.
+                if (k > n) { toast(String.format(java.util.Locale.US, T("kids_over_max"), n)); return; }
+                if (busy) return;
+                busy = true;
+                final int count = n;
                 final int kidsCount = k;
                 final String selected = chosenSlot;
                 final String typedPhone = phoneF.getText().toString().trim();

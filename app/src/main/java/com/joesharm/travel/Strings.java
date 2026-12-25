@@ -349,6 +349,8 @@ public class Strings {
         P("season_to", "Season to (yyyy-mm-dd)", "Сезон по (гггг-мм-дд)", "Stagione al (aaaa-mm-gg)", "الموسم إلى (سنة-شهر-يوم)");
         P("children", "Children", "Дети", "Bambini", "أطفال");
         P("children_hint", "Children (0 if none)", "Дети (0 если нет)", "Bambini (0 se nessuno)", "عدد الأطفال (0 لو مفيش)");
+        P("kids_over_max", "Only %1$d seats available for children.", "\u0414\u043b\u044f \u0434\u0435\u0442\u0435\u0439 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0442\u043e\u043b\u044c\u043a\u043e %1$d \u043c\u0435\u0441\u0442.", "Solo %1$d posti disponibili per i bambini.", "\u0627\u0644\u0645\u062a\u0627\u062d %1$d \u0645\u0642\u0639\u062f \u0644\u0644\u0623\u0637\u0641\u0627\u0644");
+        P("kids_set_max", "Set it to the available number", "\u041f\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0435 \u0447\u0438\u0441\u043b\u043e", "Imposta il numero disponibile", "\u0638\u0628\u0637 \u0627\u0644\u0639\u062f\u062f \u0639\u0644\u0649 \u0627\u0644\u0645\u062a\u0627\u062d");
         P("child_price_lbl", "Child price", "Цена для ребёнка", "Prezzo bambino", "سعر الطفل");
         P("season_lbl", "Season discount", "Скидка сезона", "Sconto stagione", "خصم الموسم");
         P("reply_btn", "Reply", "Ответить", "Rispondi", "رد");
