@@ -1948,12 +1948,11 @@ class AdminExtra {
         LinearLayout appc = m.cardPlain(0, 4);
         srow(m, appc, m.T("currency_lbl"), "USD");
         appc.addView(sdiv(m));
-        srow(m, appc, m.T("version_word"), m.appVersion());
+        String vcode = BuildConfig.VERSION_CODE > 0 ? " (" + BuildConfig.VERSION_CODE + ")" : "";
+        srow(m, appc, m.T("version_word"), m.appVersion() + vcode);
         appc.addView(sdiv(m));
         if (cs != null) {
-            TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads()))), 13, MainActivity.MUTED, false);
-            rd.setGravity(android.view.Gravity.CENTER);
-            appc.addView(rd, m.lp(6));
+            srow(m, appc, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads())));
         }
         b.addView(appc, m.lp(8));
 
