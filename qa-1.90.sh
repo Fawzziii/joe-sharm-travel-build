@@ -194,17 +194,46 @@ adb exec-out screencap -p > "$OUTD/s1-signed-in.png"
 # The trip screen is opened by the app's own link handler (https://<host>/trip/<id>), so the round
 # does not depend on finding a card in the Explore list at all.
 TRIP_IDS="t_demo_251 t_demo_265 t_demo_310 t_demo_316 t_demo_324 t_demo_328 t_demo_339 t_demo_341"
-# The app reads a trip link in onCreate AND in onNewIntent, but only for a trip it already holds, so
-# the app is opened once (trips load) and every link is then sent to the running activity.
-prime_trips(){ adb shell am force-stop $PKG; sleep 2
-  adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 9
-  ensure_app >/dev/null 2>&1
-  if [ "$(has_text 'Continue as guest')" = yes ]; then tap_text "Continue as guest"; sleep 8; fi
-  if [ "$(has_exact 'Sign in')" = yes ]; then signin; fi
-  if [ "$(has_exact 'Explore')" = yes ]; then tap_exact "Explore"; fi
-  sleep 8; }
-open_trip_id(){ adb shell am start -W -a android.intent.action.VIEW -d "https://joe-sharm-travel-demo.web.app/trip/$1" -n "$ACT" >/dev/null 2>&1
-  sleep 6; trip_open; }
+# A trip is reached the way a guest reaches it: Explore, then a card. The card is found by its price
+# (the only text on the list that carries a currency), so no coordinate is guessed and no clickable
+# flag is trusted. If no price is on screen the list is scrolled, and a category row is opened first.
+tap_price_node(){ dump
+  local xy; xy=$(python3 - "$SH" <<'PYPRICE'
+import re,sys
+sh=int(sys.argv[1])
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: raise SystemExit
+cur=re.compile(r'(\u20ac|\$|\u00a3|EGP|USD|EUR|SAR|AED|\u0631\.\u0633)\s?\d|\d\s?(\u20ac|EGP|USD|EUR|\u00a3)')
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    t=m.group(1).strip()
+    if not cur.search(t): continue
+    a,bb,c,d=map(int,m.groups()[1:])
+    if bb < int(sh*0.10) or d > int(sh*0.94): continue
+    print((a+c)//2,(bb+d)//2); raise SystemExit
+PYPRICE
+)
+  [ -n "$xy" ] && { say "price node at [$xy]"; adb shell input tap $xy; sleep 6; return 0; }
+  return 1; }
+open_trip(){ ensure_app || return 1
+  [ "$(has_exact 'Explore')" = yes ] && { tap_exact "Explore" >/dev/null 2>&1; sleep 4; }
+  local i=0
+  while [ $i -lt 4 ]; do
+    i=$((i+1))
+    if tap_price_node; then trip_open && return 0; say "the price tap did not open a trip screen"; fi
+    adb shell input swipe $((SW/2)) $((SH*75/100)) $((SW/2)) $((SH*35/100)) 350; sleep 2
+  done
+  # nothing priced on the list: open a category row and try there
+  local cat; cat=$(line_with 'trip$')
+  say "no price on the list; opening a category row [$cat]"
+  [ -n "$cat" ] && { tap_text "$cat" >/dev/null 2>&1; sleep 5; }
+  for i in 1 2 3; do
+    if tap_price_node; then trip_open && return 0; fi
+    adb shell input swipe $((SW/2)) $((SH*75/100)) $((SW/2)) $((SH*35/100)) 350; sleep 2
+  done
+  say "the screen says: $(screen_nodes | cut -c1-400)"
+  return 1; }
+prime_trips(){ :; }
+open_trip_id(){ open_trip; }
 
 say "== step 2 (item 1): the free-cancellation line the guest reads =="
 prime_trips
