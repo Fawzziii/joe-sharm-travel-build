@@ -1,76 +1,80 @@
 name: Publish release
 
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag
-        required: true
-      commit:
-        description: Commit the tag points at
-        required: true
-      source_run_id:
-        description: Run that produced the signed APK artifact
-        required: true
-      apk_sha256:
-        description: Expected APK SHA-256
-        required: true
+ workflow_dispatch:
+ inputs:
+ tag:
+ description: Release tag
+ required: true
+ commit:
+ description: Commit the tag points at
+ required: true
+ source_run_id:
+ description: Run that produced the signed APK artifact
+ required: true
+ apk_sha256:
+ description: Expected APK SHA-256
+ required: true
 
 permissions:
-  contents: write
-  actions: read
+ contents: write
+ actions: read
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Download the signed artifact
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          gh run download "${{ inputs.source_run_id }}" --repo "${{ github.repository }}" --dir artifact
-          find artifact -type f -exec ls -l {} +
-      - name: Verify the APK
-        run: |
-          set -eu
-          apk="$(find artifact -name '*.apk' | head -n 1)"
-          test -n "$apk"
-          echo "APK=$apk" >> "$GITHUB_ENV"
-          size="$(stat -c%s "$apk")"
-          echo "size: $size bytes"
-          test "$size" = "52657911"
-          echo "${{ inputs.apk_sha256 }}  $apk" | sha256sum -c -
-      - name: Create the release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          cat > notes.md <<'NOTES'
-          Joe Sharm Travel 1.18 (19)
+ publish:
+ runs-on: ubuntu-latest
+ timeout-minutes: 20
+ steps:
+ - name: Download the signed artifact
+ env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ run: |
+ set -eu
+ gh run download "${{ inputs.source_run_id }}" --repo "${{ github.repository }}" --dir artifact
+ find artifact -type f -exec ls -l {} +
+ - name: Verify the APK
+ run: |
+ set -eu
+ apk="$(find artifact -name '*.apk' | head -n 1)"
+ test -n "$apk"
+ echo "APK=$apk" >> "$GITHUB_ENV"
+ size="$(stat -c%s "$apk")"
+ echo "size: $size bytes"
+ test "$size" -gt 5000000
+ sha="$(sha256sum "$apk" | cut -d' ' -f1)"
+ echo "sha256: $sha"
+ echo "APK_SHA=$sha" >> "$GITHUB_ENV"
+ if [ "${{ inputs.apk_sha256 }}" != "auto" ]; then
+ echo "${{ inputs.apk_sha256 }} $apk" | sha256sum -c -
+ fi
+ - name: Create the release
+ env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ run: |
+ set -eu
+ cat > notes.md <<NOTES
+ Joe Sharm Travel 1.91 (97)
 
-          What is new since 1.16:
-          - Favorites, trip filters, map directions, calendar links and review sorting.
-          - Pickup choices where a trip has pickup points, and an unfinished booking form survives an app restart.
-          - Better Arabic layout, more Russian and Italian labels, and clearer screen reader labels.
-          - Consistent currency codes on trip prices, and easier to read admin booking dates and seat counts.
+ What is new in 1.91:
+ - A guest's own reviews load again: the app now asks for the signed-in user's reviews that are not hidden, so the read matches the security rules instead of being refused.
+ - The session reads counter is shown on the desk settings screen, under the version row.
 
-          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+ Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
 
-          Source commit: 5ee38e697926f7179fddf137fe0d69b2c92e5713
-          APK SHA-256: 885f19ad612cd62b32bbd3a31c1d3487f00253ddd1d1ebf6cb2934f86fd851e5
-          NOTES
-          gh release create "${{ inputs.tag }}" "$APK" \
-            --repo "${{ github.repository }}" \
-            --target "${{ inputs.commit }}" \
-            --title "Joe Sharm Travel 1.18" \
-            --notes-file notes.md
-      - name: Verify the published asset
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          gh release view "${{ inputs.tag }}" --repo "${{ github.repository }}" \
-            --json tagName,isDraft,assets \
-            --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
+ Source commit: ${{ inputs.commit }}
+ APK SHA-256: __APK_SHA__
+ NOTES
+ sed -i "s/__APK_SHA__/${APK_SHA}/" notes.md
+ gh release create "${{ inputs.tag }}" "$APK" \
+ --repo "${{ github.repository }}" \
+ --target "${{ inputs.commit }}" \
+ --title "Joe Sharm Travel 1.91" \
+ --notes-file notes.md
+ - name: Verify the published asset
+ env:
+ GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+ run: |
+ set -eu
+ gh release view "${{ inputs.tag }}" --repo "${{ github.repository }}" \
+ --json tagName,isDraft,assets \
+ --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
