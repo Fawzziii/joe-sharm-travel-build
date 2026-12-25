@@ -23,14 +23,14 @@ jobs:
         run: |
           set -eu
           mkdir -p install-test out-round
-          curl -fsSL "https://raw.githubusercontent.com/${{{{ github.repository }}}}/qa-1.20/qa-1.90-reminders.sh" -o install-test/qa-1.90-reminders.sh
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.90-reminders.sh" -o install-test/qa-1.90-reminders.sh
           chmod +x install-test/qa-1.90-reminders.sh
           bash -n install-test/qa-1.90-reminders.sh
       - uses: actions/download-artifact@v4
         with:
           name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
           run-id: 51767507766
-          github-token: ${{{{ secrets.GITHUB_TOKEN }}}}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: out-round
       - name: Enable KVM
         run: |
@@ -40,7 +40,7 @@ jobs:
       - name: Reminders on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          ZZ_PASS: ${{{{ secrets.ZZ_PASS }}}}
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
         with:
           api-level: 34
           target: google_apis
