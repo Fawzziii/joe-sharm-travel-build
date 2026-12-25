@@ -1,4 +1,4 @@
-# attempt 2: the round script finds the cards from the dump and never leaves the app behind.
+# attempt 3: the round finds the cards by their text, keeps the dump on failure, and a script fix alone re-triggers the round.
 # 1.90 round and publish. No rebuild: the APK under test is the artifact from the build run below,
 # which was built from 3ab617a2248cfb201f617e5ac0dec763f5e4b8ae on qa-1.20. The round is a repo file
 # (qa-1.90.sh at the root -> install-test/qa-1.90.sh), so a script fix is one upload and a re-run.
@@ -8,7 +8,7 @@ name: 1.90 (round + publish)
 on:
   push:
     branches: [qa-1.20]
-    paths: ['.github/workflows/1-190.yml']
+    paths: ['.github/workflows/1-190.yml', 'qa-1.90.sh']
 
 permissions:
   contents: write
@@ -67,7 +67,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: joe-sharm-1.90-round
-          path: out-round/*.png
+          path: |
+            out-round/*.png
+            out-round/*.txt
+            out-round/*.xml
           retention-days: 7
           if-no-files-found: warn
 
