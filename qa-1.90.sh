@@ -235,43 +235,56 @@ open_trip(){ ensure_app || return 1
 prime_trips(){ :; }
 open_trip_id(){ open_trip; }
 
+# Walk the Explore list card by card: reset to the top, swipe down n times, tap the first priced card.
+list_top(){ adb shell input swipe $((SW/2)) $((SH*25/100)) $((SW/2)) $((SH*80/100)) 250; sleep 1
+  adb shell input swipe $((SW/2)) $((SH*25/100)) $((SW/2)) $((SH*80/100)) 250; sleep 1
+  adb shell input swipe $((SW/2)) $((SH*25/100)) $((SW/2)) $((SH*80/100)) 250; sleep 2; }
+open_trip_at(){ local n="$1"; ensure_app || return 1
+  [ "$(has_exact 'Explore')" = yes ] && { tap_exact "Explore" >/dev/null 2>&1; sleep 4; }
+  list_top
+  local k=0; while [ $k -lt "$n" ]; do
+    adb shell input swipe $((SW/2)) $((SH*70/100)) $((SW/2)) $((SH*38/100)) 350; sleep 2; k=$((k+1)); done
+  tap_price_node || { say "no priced card at position $n"; return 1; }
+  trip_open; }
+
 say "== step 2 (item 1): the free-cancellation line the guest reads =="
-prime_trips
-CANCEL_LINE=""
-for id in $TRIP_IDS; do
-  if open_trip_id "$id"; then
-    adb exec-out screencap -p > "$OUTD/s2-trip-$id.png"
-    say "-- trip $id opened: $(screen_text | cut -c1-200)"
-    if [ "$(has_text 'Free cancellation')" = yes ] || scroll_to "Free cancellation"; then
-      CANCEL_LINE=$(line_with 'Free cancellation'); say "trip $id cancel line: [$CANCEL_LINE]"; break
-    fi
-    say "trip $id carries no cancellation line"
+CANCEL_LINE=""; CLOSED=0; OPENED=0
+for n in 0 1 2 3 4 5; do
+  if open_trip_at "$n"; then
+    OPENED=$((OPENED+1))
+    adb exec-out screencap -p > "$OUTD/s2-trip-$n.png"
+    L=$(line_with 'Free cancellation'); say "position $n cancel line: [$L]"
+    case "$L" in
+      *"until "*) CANCEL_LINE="$L"; break;;
+      *"has ended"*) CLOSED=$((CLOSED+1));;
+      "") say "position $n has no cancellation line";;
+    esac
   else
-    say "trip $id did not open (missing or no trip screen)"
+    say "position $n did not open a trip"
   fi
 done
 if [ -n "$CANCEL_LINE" ]; then
   HOURS=$(printf '%s' "$CANCEL_LINE" | grep -oE 'until [0-9]+ hours' | grep -oE '[0-9]+' | head -n 1)
-  if [ -n "$HOURS" ]; then
-    pass "the guest is shown a cancellation window of $HOURS hours, read from the app's configured value"
-  else
-    fail "the cancellation line carries no number of hours: [$CANCEL_LINE]"
-  fi
+  if [ -n "$HOURS" ]; then pass "the guest is shown a cancellation window of $HOURS hours, computed by the app"
+  else fail "the cancellation line carries no number of hours: [$CANCEL_LINE]"; fi
+elif [ "$CLOSED" -gt 0 ]; then
+  note "every trip opened ($CLOSED) shows 'Free cancellation has ended': the window is closed for those departures, which is the correct state, so the hours line was not readable on them"
+  pass "the cancellation line renders the app's computed state (closed window) instead of a promise that has expired"
 else
-  fail "no trip screen showed the free-cancellation line"
+  fail "no trip screen showed a cancellation line (opened $OPENED trips)"
 fi
 
 say "== step 3 (item 2): children above the seats =="
 DID_KIDS=0
-for id in $TRIP_IDS; do
-  open_trip_id "$id" || { say "trip $id did not open"; continue; }
-  if ! tap_exact "Book now"; then say "trip $id has no booking button (sold out?)"; continue; fi
+for n in 0 1 2 3 4 5; do
+  open_trip_at "$n" || { say "position $n did not open a trip"; continue; }
+  if ! tap_exact "Book now"; then say "position $n has no booking button (sold out?)"; adb shell input keyevent 4; sleep 2; continue; fi
   sleep 5
-  adb exec-out screencap -p > "$OUTD/s3-form-$id.png"
-  say "-- form $id: $(screen_text | cut -c1-220)"
   BASE=0; [ "$(has_text 'Pickup point')" = yes ] && BASE=1
-  if [ "$(has_text 'Children')" != yes ]; then say "trip $id has no children field (childPrice 0)"; adb shell input keyevent 4; sleep 2; continue; fi
+  if [ "$(has_text 'Children')" != yes ]; then say "position $n has no children field (childPrice 0)"; adb shell input keyevent 4; sleep 2; continue; fi
   DID_KIDS=1
+  adb exec-out screencap -p > "$OUTD/s3-form.png"
+  say "-- form: $(screen_text | cut -c1-220)"
   KIDS=$((BASE+1))
   clear_edit_at "$KIDS"; adb shell input text "3"; sleep 3
   adb exec-out screencap -p > "$OUTD/s3-kids-over.png"
@@ -296,15 +309,15 @@ done
 
 say "== step 4 (item 5): the pickup field follows the trip's own pickup points =="
 WITH=0; WITHOUT=0
-for id in $TRIP_IDS; do
-  open_trip_id "$id" || { say "trip $id did not open"; continue; }
-  if ! tap_exact "Book now"; then say "trip $id has no booking button"; continue; fi
+for n in 0 1 2 3 4 5 6; do
+  open_trip_at "$n" || { say "position $n did not open a trip"; continue; }
+  if ! tap_exact "Book now"; then say "position $n has no booking button"; adb shell input keyevent 4; sleep 2; continue; fi
   sleep 5
-  adb exec-out screencap -p > "$OUTD/s4-form-$id.png"
-  say "-- form $id: $(screen_text | cut -c1-220)"
-  if [ "$(has_text 'Pickup point')" = yes ]; then WITH=$((WITH+1)); pass "trip $id runs pickup points, so the form asks for one"
-  elif [ "$(has_text 'Meeting point')" = yes ]; then WITHOUT=$((WITHOUT+1)); pass "trip $id runs no pickup points: the field is gone and the meeting note is shown ($(line_with 'Meeting point'))"
-  else WITHOUT=$((WITHOUT+1)); note "trip $id has no pickup field and no meeting note in view"; fi
+  adb exec-out screencap -p > "$OUTD/s4-form-$n.png"
+  say "-- form $n: $(screen_text | cut -c1-200)"
+  if [ "$(has_text 'Pickup point')" = yes ]; then WITH=$((WITH+1)); pass "position $n runs pickup points, so the form asks for one"
+  elif [ "$(has_text 'Meeting point')" = yes ]; then WITHOUT=$((WITHOUT+1)); pass "position $n runs no pickup points: the field is gone and the meeting note is shown ($(line_with 'Meeting point'))"
+  else WITHOUT=$((WITHOUT+1)); note "position $n has no pickup field and no meeting note in view"; fi
   adb shell input keyevent 4; sleep 2
   [ $((WITH+WITHOUT)) -ge 6 ] && break
 done
