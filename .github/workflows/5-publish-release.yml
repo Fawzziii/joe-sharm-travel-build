@@ -56,10 +56,12 @@ jobs:
  Joe Sharm Travel 1.91 (97)
 
  What is new in 1.91:
- - A guest's own reviews load again: the app now asks for the signed-in user's reviews that are not hidden, so the read matches the security rules instead of being refused.
- - The session reads counter is shown on the desk settings screen, under the version row.
 
- Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+ - Your own reviews load again. Hidden reviews remain hidden.
+ - Desk settings now shows the session reads counter, under the version row.
+
+ Install:
+ Download the APK below and open it on the phone. Android may ask you to allow installs from this source.
 
  Source commit: ${{ inputs.commit }}
  APK SHA-256: __APK_SHA__
