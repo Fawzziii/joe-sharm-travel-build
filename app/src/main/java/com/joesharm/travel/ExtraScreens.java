@@ -414,7 +414,18 @@ abstract class ExtraScreens extends TouristScreens {
                 tv(Dates.fmt(lastWhen, LN[li]), 15, NAVY, true)), lp(10));
         dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
                 tv(peopleCount(lastCount), 15, NAVY, true)), lp(8));
-        if (!lastPickup.isEmpty()) dc.addView(kvRow(T("pickup"), tv(lastPickup, 15, NAVY, true)), lp(8));
+        if (!lastPickup.isEmpty()) {
+            // The place the guest chose, and the time when it is known. A place the trip does not
+            // run has no time yet: "to be confirmed" is the honest line, not a blank.
+            String confirmed = "";
+            Store.Booking just = null;
+            for (Store.Booking bb : store.bookings()) {
+                if (lastBookingId != null && lastBookingId.equals(bb.id)) { just = bb; break; }
+            }
+            if (just != null && just.pickupTime != null && just.pickupTime.matches("\\d{1,2}:\\d{2}")) confirmed = just.pickupTime;
+            if (!confirmed.isEmpty()) dc.addView(kvRow(T("pickup"), tv(lastPickup + "  \u00b7  " + confirmed, 15, NAVY, true)), lp(8));
+            else dc.addView(kvRow(T("pickup"), tv(String.format(java.util.Locale.US, T("pickup_tbc_line"), lastPickup), 15, NAVY, true)), lp(8));
+        }
         b.addView(dc, lp(10));
 
         LinearLayout pc = whiteCard(14);

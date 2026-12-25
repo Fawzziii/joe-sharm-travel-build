@@ -265,6 +265,11 @@ public class Store {
     public static class Booking {
         public String id = "", code = "", tripId = "", title = "", date = "", uid = "", name = "", status = "confirmed";
         public String pickup = "";
+        /** The pickup time the desk set for this booking: "08:30", "contact" (they will call the
+         *  guest) or empty when nothing was decided. Older bookings carry it only in the trip list. */
+        public String pickupTime = "";
+        /** When the desk last set that time. 0 means the desk never touched it. */
+        public long pickupSet = 0;
         /** Copied from the tourist's profile at booking time so the guide can reach them. */
         public String phone = "";
         /** When the ticket was taken at boarding, and by which admin. 0 means not used yet. */
@@ -348,7 +353,7 @@ public class Store {
             try {
                 o.put("id", id); o.put("code", code); o.put("tripId", tripId); o.put("title", title);
                 o.put("date", date); o.put("uid", uid); o.put("name", name); o.put("status", status);
-                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("phone", phone); o.put("usedAt", usedAt); o.put("scannedBy", scannedBy); o.put("cancelledBy", cancelledBy);
+                o.put("seats", seats); o.put("ts", ts); o.put("pickup", pickup); o.put("pickupTime", pickupTime); o.put("pickupSet", pickupSet); o.put("phone", phone); o.put("usedAt", usedAt); o.put("scannedBy", scannedBy); o.put("cancelledBy", cancelledBy);
                 o.put("amount", amount); o.put("endsAt", endsAt); o.put("discount", discount);
                 if (!tripDocId.isEmpty()) o.put("tripDocId", tripDocId);
                 if (!departureKey.isEmpty()) o.put("departureKey", departureKey);
@@ -370,7 +375,8 @@ public class Store {
             b.name = o.optString("name"); b.status = o.optString("status", "confirmed");
             b.noShowAt = o.optLong("noShowAt", 0); b.noShowBy = o.optString("noShowBy", "");
             b.startAt = o.optString("startAt", "");
-            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup"); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
+            b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup");
+            b.pickupTime = o.optString("pickupTime", ""); b.pickupSet = o.optLong("pickupSet", 0); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
             b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.cancelledAt = o.optLong("cancelledAt");

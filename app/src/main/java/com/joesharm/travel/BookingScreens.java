@@ -61,7 +61,13 @@ abstract class BookingScreens extends ExtraScreens {
         LinearLayout trip = cardPlain(0, 4);
         if (!k.date.isEmpty()) drow(trip, T("date_time_lbl"), Dates.fmt(k.date, LN[li]), INK);
         drow(trip, T("seats"), String.valueOf(k.seats), INK);
-        if (!k.pickup.isEmpty()) drow(trip, T("pickup"), k.pickup, INK);
+        if (!k.pickup.isEmpty()) {
+            drow(trip, T("pickup"), k.pickup, INK);
+            String pt = pickupTime(k);
+            if (!pt.isEmpty()) drow(trip, T("time_lbl"), pt, INK);
+            else if ("contact".equals(k.pickupTime)) drow(trip, T("time_lbl"), T("pickup_contact_short"), INK);
+            else drow(trip, T("time_lbl"), T("pickup_tbc_short"), INK);
+        }
         f.addView(trip, lp(0));
         // Directions and the calendar belong to the tourist, not to the desk: the admin screen keeps
         // one filled action (Collect cash) and nothing else that looks like one.
@@ -826,8 +832,12 @@ abstract class BookingScreens extends ExtraScreens {
 
     /** The time this guest is picked up, from the trip's pickup list; "" when the place is not listed. */
     String pickupTime(Store.Booking k) {
+        if (k == null) return "";
+        // The time the desk set for this booking wins: it was written for this guest, not derived
+        // from a name that may have been typed by hand.
+        if (k.pickupTime != null && k.pickupTime.matches("\\d{1,2}:\\d{2}")) return k.pickupTime;
         Store.Trip t = store.trip(k.tripId);
-        if (t == null || k.pickup == null || k.pickup.isEmpty()) return "";
+        if (t == null || k.pickup == null || k.pickup.isEmpty() || t.pickups == null) return "";
         for (String line : t.pickups.split("\n")) {
             String[] p = line.split("\\|");
             if (p.length >= 2 && p[0].trim().equalsIgnoreCase(k.pickup.trim())) return p[1].trim();
@@ -845,6 +855,19 @@ abstract class BookingScreens extends ExtraScreens {
         String pt = pickupTime(k);
         String where = (k.pickup == null || k.pickup.isEmpty() ? "" : k.pickup) + (pt.isEmpty() ? "" : "  " + pt);
         if (!where.isEmpty()) r.addView(tv(where, 12, MUTED, false), lp(2));
+        // The desk only. A pickup point that is not one of the trip's own points has no time
+        // anywhere, and no amount of name matching will invent one: the desk sets it.
+        boolean needsTime = adminUi() && k.pickup != null && !k.pickup.isEmpty() && pt.isEmpty()
+                && !"contact".equals(k.pickupTime);
+        if (needsTime) {
+            TextView badge = tv(T("pickup_need_time"), 12, 0xFF9A6400, true);
+            badge.setBackground(round(0xFFFBF0DA, 8));
+            badge.setPadding(dp(8), dp(3), dp(8), dp(3));
+            r.addView(badge, lp(6));
+            Button setT = btn(T("pickup_set_time"), NAVY);
+            setT.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickupTimeDialog(k); } });
+            r.addView(setT, lp(6));
+        }
         r.addView(tv(T("due_lbl") + ": " + bookingPayMoney(k, k.due(), k.dueUsd()), 12, k.dueUsd() > 0 ? RED : GREENOK, false), lp(2));
         if (k.phone != null && !k.phone.isEmpty()) {
             Button wa = btn(T("call_customer"), GREENOK);
@@ -861,6 +884,83 @@ abstract class BookingScreens extends ExtraScreens {
         }
         return r;
     }
+
+    /**
+     * The desk sets the pickup time for one booking, three ways and no guessing: a typed time, one
+     * of the trip's own pickup points (which carries its time with it), or "we will contact the
+     * guest". Nothing is matched by name automatically.
+     */
+    void pickupTimeDialog(final Store.Booking k) {
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), dp(6));
+        f.addView(tv(T("pickup_set_time"), 20, NAVY, true));
+        if (k.pickup != null && !k.pickup.isEmpty()) f.addView(tv(k.pickup, 13, MUTED, false), lp(6));
+        final EditText time = field(T("pickup_time_manual"), false);
+        f.addView(time, lp(12));
+        final Dialog dlg = sheet(f);
+        Button save = btn(T("save"), NAVY);
+        save.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            String v2 = time.getText().toString().trim();
+            if (!v2.matches("\\d{1,2}:\\d{2}")) { toast(T("bad_data")); return; }
+            savePickupTime(k, v2, dlg);
+        } });
+        f.addView(save, lp(6));
+        Store.Trip t = store.trip(k.tripId);
+        if (t != null && t.pickups != null && !t.pickups.trim().isEmpty()) {
+            Button link = btnQuiet(T("pickup_time_link"));
+            link.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                dlg.dismiss();
+                pickupPointDialog(k);
+            } });
+            f.addView(link, lp(6));
+        }
+        Button contact = btnQuiet(T("pickup_time_contact"));
+        contact.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            savePickupTime(k, "contact", dlg);
+        } });
+        f.addView(contact, lp(6));
+        dlg.show();
+    }
+
+
+    void savePickupTime(final Store.Booking k, final String v, final Dialog dlg) {
+        if (store.cloud == null) { toast(T("pickup_time_done")); dlg.dismiss(); return; }
+        store.cloud.setPickupTime(k.id, v, new CloudStore.Done<Void>() {
+            public void ok(Void x) { k.pickupTime = v; toast(T("pickup_time_done")); dlg.dismiss(); render(); }
+            public void fail(Exception e) { showError(e); }
+        });
+    }
+
+
+    /** The trip's own pickup points, by name, so the desk links instead of retyping. */
+    void pickupPointDialog(final Store.Booking k) {
+        Store.Trip t = store.trip(k.tripId);
+        if (t == null || t.pickups == null) return;
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(20), dp(18), dp(20), dp(6));
+        f.addView(tv(T("pickup_time_link"), 20, NAVY, true));
+        final Dialog dlg = sheet(f);
+        for (String line : t.pickups.split("\n")) {
+            String[] p = line.split("\\|");
+            final String place = p[0].trim();
+            if (place.isEmpty()) continue;
+            String label = place + (p.length >= 2 ? "  \u00b7  " + p[1].trim() : "");
+            Button row = btnQuiet(label);
+            row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                dlg.dismiss();
+                if (store.cloud == null) return;
+                store.cloud.updatePickup(k.id, place, new CloudStore.Done<Void>() {
+                    public void ok(Void x) { k.pickup = place; k.pickupTime = ""; toast(T("pickup_time_done")); render(); }
+                    public void fail(Exception e) { showError(e); }
+                });
+            } });
+            f.addView(row, lp(6));
+        }
+        dlg.show();
+    }
+
 
     /** Changing the head count is a cancel plus a fresh booking: the seat counter and the rules stay as they are. */
     void changePeople(final Store.Booking k) {

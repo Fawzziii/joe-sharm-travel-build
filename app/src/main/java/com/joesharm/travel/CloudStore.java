@@ -1717,6 +1717,18 @@ final class CloudStore {
         db.collection("bookings").document(id).update("pickup",v,"pickupTs",System.currentTimeMillis())
           .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
     }
+    /**
+     * Admin: the pickup time for one booking. "08:30" is a time, "contact" means the desk will call
+     * the guest, and empty clears it. Only these two fields may change, exactly like the pickup
+     * point itself.
+     */
+    void setPickupTime(String id,String time,final Done<Void> done){
+        if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
+        String v=time==null?"":time.trim();
+        if(v.length()>20)v=v.substring(0,20);
+        db.collection("bookings").document(id).update("pickupTime",v,"pickupSet",System.currentTimeMillis())
+          .addOnSuccessListener(x->done.ok(null)).addOnFailureListener(done::fail);
+    }
     void cancel(String id,Done<Void> done){
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
