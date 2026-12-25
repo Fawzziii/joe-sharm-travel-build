@@ -1943,6 +1943,20 @@ class AdminExtra {
         cfgField(m, up, m.T("cfg_note"), noteF, metaText(m, cs, "updateNote"));
         b.addView(up, m.lp(8));
 
+        // ---- 6. the app itself: the facts the desk asks about this phone, under the version row
+        b.addView(m.sectionHead(m.T("settings_app")), m.lp(18));
+        LinearLayout appc = m.cardPlain(0, 4);
+        srow(m, appc, m.T("currency_lbl"), "USD");
+        appc.addView(sdiv(m));
+        srow(m, appc, m.T("version_word"), m.appVersion());
+        appc.addView(sdiv(m));
+        if (cs != null) {
+            TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads()))), 13, MainActivity.MUTED, false);
+            rd.setGravity(android.view.Gravity.CENTER);
+            appc.addView(rd, m.lp(6));
+        }
+        b.addView(appc, m.lp(8));
+
         // ---- the one save button lives in the pinned footer, not in the scroll
         m.cfgSaveEnabled = false;
         m.cfgSaveBtn = null;
@@ -2184,14 +2198,6 @@ class AdminExtra {
         srow(m, c, m.T("currency_lbl"), "USD");
         c.addView(sdiv(m));
         srow(m, c, m.T("version_word"), m.appVersion());
-        // The desk only: how many documents this session has actually read, so a performance claim
-        // is measured on a phone instead of estimated on paper. It lives here, on the desk's own
-        // settings screen, not on the guest's account screen where only an admin ever saw it.
-        if (m.store.cloud != null) {
-            TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(m.store.cloud.sessionReads()))), 13, MainActivity.MUTED, false);
-            rd.setGravity(android.view.Gravity.CENTER);
-            c.addView(rd, m.lp(6));
-        }
         b.addView(c, m.lp(0));
         // The sample notifications: the desk's own list only, nothing is sent to anybody else.
         // To retire it, delete this one block and the testNotifs() method.
