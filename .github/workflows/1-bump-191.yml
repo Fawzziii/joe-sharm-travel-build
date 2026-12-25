@@ -1,0 +1,48 @@
+# 1.91 version bump: versionCode 97, versionName 1.91. Applies the patch, compiles it, commits only
+# if it compiled.
+name: 1.91 version bump (97)
+on:
+  push:
+    paths: ['.github/workflows/1-bump-191.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the patch
+        run: |
+          set -eu
+          base64 -d > /tmp/bump.patch <<'B64EOF'
+          ZGlmZiAtLWdpdCBhL2FwcC9idWlsZC5ncmFkbGUgYi9hcHAvYnVpbGQuZ3JhZGxlCmluZGV4IDAzMWI4ZDYuLmVkNGFiZTUgMTAwNjQ0Ci0tLSBhL2FwcC9idWlsZC5ncmFkbGUKKysrIGIvYXBwL2J1aWxkLmdyYWRsZQpAQCAtNiw4ICs2LDggQEAgYW5kcm9pZCB7CiAgICAgYXBwbGljYXRpb25JZCAnY29tLmpvZXNoYXJtdHJhdmVsLmFwcCcKICAgICBtaW5TZGsgMjQKICAgICB0YXJnZXRTZGsgMzYKLSAgICB2ZXJzaW9uQ29kZSA5NgotICAgIHZlcnNpb25OYW1lICcxLjkwJworICAgIHZlcnNpb25Db2RlIDk3CisgICAgdmVyc2lvbk5hbWUgJzEuOTEnCiAgICAgLy8gMzItYml0IHg4NiBpcyBlbXVsYXRvci1vbmx5IGFuZCBkZWFkIG9uIHBob25lczogZHJvcHBpbmcgaXQgdGFrZXMgdGhlIEFQSyBmcm9tIH42OSBNQiB0byB+NTAgTUIuCiAgICAgLy8gRXZlcnkgcmVhbCBwaG9uZSBpcyBhcm02NC12OGEgKG9yIHRoZSBvbGRlciBhcm1lYWJpLXY3YSksIGFuZCB0aGUgdGVzdCBlbXVsYXRvciBpcyB4ODZfNjQuCiAgICAgbmRrIHsgYWJpRmlsdGVycyAnYXJtZWFiaS12N2EnLCAnYXJtNjQtdjhhJywgJ3g4Nl82NCcgfQo=
+          B64EOF
+          git apply --whitespace=nowarn /tmp/bump.patch
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only a patch that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.91: version 1.91 (97)"
+          git push origin HEAD:qa-1.20
