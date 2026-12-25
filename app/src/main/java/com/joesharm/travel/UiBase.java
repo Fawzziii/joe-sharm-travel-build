@@ -1492,6 +1492,29 @@ abstract class UiBase extends Activity {
     boolean adminUi() { return "admin".equals(uiRole()); }
 
 
+    /**
+     * The free-cancellation window, in hours, from the one place the office sets it
+     * (settings/config cancelHours). The same number the server rule enforces, so the promise on
+     * screen and the write it allows can never disagree. 24 is only the fallback.
+     */
+    int cancelHours() {
+        return store != null && store.cloud != null ? store.cloud.cancelHours() : Store.CANCEL_WINDOW_HOURS;
+    }
+
+
+    /**
+     * The hours phrase the cancellation line prints. Arabic needs its own form of the noun for 1,
+     * 2, 3-10 and 11 and up, so the phrase is built here and every sentence keeps one placeholder.
+     */
+    String cancelHoursText(int hours) {
+        if (li != 3) return String.valueOf(hours);
+        if (hours == 1) return "\u0633\u0627\u0639\u0629 \u0648\u0627\u062d\u062f\u0629";
+        if (hours == 2) return "\u0633\u0627\u0639\u062a\u064a\u0646";
+        if (hours >= 3 && hours <= 10) return hours + " \u0633\u0627\u0639\u0627\u062a";
+        return hours + " \u0633\u0627\u0639\u0629";
+    }
+
+
     boolean staffUi() { return "admin".equals(uiRole()) || "company".equals(uiRole()); }
 
 

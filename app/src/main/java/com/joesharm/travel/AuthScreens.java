@@ -930,7 +930,7 @@ abstract class AuthScreens extends UiHelpers {
         if (busy) return;
         Store.Trip bt = store.trip(k.tripId);
         boolean freeCancel = bt != null && ("," + bt.am + ",").contains(",cancel,");
-        if (!byAdmin && (!freeCancel || !Store.cancelAllowed(k))) {
+        if (!byAdmin && (!freeCancel || !Store.cancelAllowed(k, cancelHours()))) {
             LinearLayout g = new LinearLayout(this);
             g.setOrientation(LinearLayout.VERTICAL);
             g.setPadding(dp(20), dp(18), dp(20), 0);
@@ -974,7 +974,7 @@ abstract class AuthScreens extends UiHelpers {
         Store.Trip pol = store.trip(k.tripId);
         // One number, from the function the cancel write also uses. A missing trip is not "no refund":
         // it is an unknown policy, and the sheet says so instead of promising or denying money.
-        long refundDue = Store.refundDue(k, pol != null, pol == null ? "" : pol.am);
+        long refundDue = Store.refundDue(k, pol != null, pol == null ? "" : pol.am, cancelHours());
         String moneyLine;
         boolean unknown = paidBooking && pol == null;
         if (!paidBooking) moneyLine = T("no_payment_recorded");
@@ -987,7 +987,7 @@ abstract class AuthScreens extends UiHelpers {
         f.addView(moneyTv, lp(4));
         // The reason under it, quiet: the deadline itself while it is still open. A closed window is
         // already said by the result line, so it is not repeated here.
-        long deadline = Store.cancelDeadlineMillis(k);
+        long deadline = Store.cancelDeadlineMillis(k, cancelHours());
         if (paidBooking && !unknown && refundDue > 0 && deadline > System.currentTimeMillis()) {
             // The deadline is an instant; it is shown in the trip's own zone, so 24 hours before an
             // 8:30 departure reads 8:30 the day before on every phone.

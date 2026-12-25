@@ -165,8 +165,12 @@ abstract class ExtraScreens extends TouristScreens {
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
             // Two states, computed now: while the window is open it says how long, and after it
             // closes it says so plainly instead of repeating a promise that has expired.
-            TextView sfree = tv(T(Store.cancelWindowOpen(t) ? "free_cancel_12" : "free_cancel_over"),
-                    13, 0xFF4A5560, false);
+            int winHours = cancelHours();
+            String winLine = winHours <= 0 ? T("cancel_free_until_start")
+                    : String.format(java.util.Locale.US,
+                        T(Store.cancelWindowOpen(t, winHours) ? "free_cancel_12" : "free_cancel_over"),
+                        cancelHoursText(winHours));
+            TextView sfree = tv(winLine, 13, 0xFF4A5560, false);
             sfree.setGravity(ga);
             sum.addView(sfree, lp(4));
         }
@@ -277,7 +281,11 @@ abstract class ExtraScreens extends TouristScreens {
 
         if ("tourist".equals(u.role) || "guest".equals(u.role)) {
             boolean freeCancel = ("," + t.am + ",").contains(",cancel,");
-            TextView pol = tv(T(freeCancel ? "cancel_policy" : "cancel_no_free"), 12, MUTED, false);
+            int polHours = cancelHours();
+            String polLine = !freeCancel ? T("cancel_no_free")
+                    : polHours <= 0 ? T("cancel_free_until_start")
+                    : String.format(java.util.Locale.US, T("cancel_policy"), cancelHoursText(polHours));
+            TextView pol = tv(polLine, 12, MUTED, false);
             bookingCard.addView(pol, lp(12));
             boolean open = !firstOpenStart(t.id).isEmpty();
             // A9-01: the pinned bar at the bottom is the only Book press on this page.

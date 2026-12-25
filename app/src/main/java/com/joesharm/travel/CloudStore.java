@@ -1725,7 +1725,7 @@ final class CloudStore {
             Store.Booking booking=Store.Booking.from(new JSONObject(bs.getData()));
             if(me==null||!writeUid().equals(booking.uid))throw new IllegalStateException("This booking cannot be cancelled.");
             if(booking.cancelled())return (Void)null;   // already cancelled: the state the caller wanted
-            if(!Store.cancelAllowed(booking))throw new IllegalStateException("Cancelling closes 24 hours before the trip.");
+            if(!Store.cancelAllowed(booking,cancelHours()))throw new IllegalStateException("Cancelling closes "+cancelHours()+" hours before the trip.");
             DocumentReference dr=db.collection("trips").document(booking.tripId).collection("dates").document(booking.date);
             DocumentSnapshot ds=tx.get(dr);
             DocumentSnapshot tripDoc=tx.get(db.collection("trips").document(booking.tripId));
@@ -1805,7 +1805,7 @@ final class CloudStore {
                 try{ tr=tx.get(db.collection("trips").document(booking.tripId)); }catch(Exception e){ tr=null; }
             }
             if(tr!=null&&tr.exists()){ tripKnown=true; Object am=tr.get("am"); amenities=am==null?"":String.valueOf(am); }
-            long refund=Store.refundDue(booking,tripKnown,amenities);
+            long refund=Store.refundDue(booking,tripKnown,amenities,cancelHours());
             // The desk decides the money, and the decision is the one on the sheet. It can never
             // exceed what the guest actually paid.
             boolean decided = refundChoice >= 0;

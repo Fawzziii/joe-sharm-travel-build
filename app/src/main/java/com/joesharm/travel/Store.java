@@ -907,8 +907,18 @@ public class Store {
      * is not a licence to cancel: without a real deadline there is no way to say a refund is due.
      */
     public static boolean cancelAllowed(Booking b) {
+        return cancelAllowed(b, CANCEL_WINDOW_HOURS);
+    }
+
+
+    /**
+     * The same test against the window the office actually set (settings/config cancelHours), which
+     * is the number the server rule enforces. The constant is only the fallback for a device with
+     * no settings yet.
+     */
+    public static boolean cancelAllowed(Booking b, int hours) {
         double h = hoursToStart(b);
-        return !Double.isNaN(h) && h >= CANCEL_WINDOW_HOURS;
+        return !Double.isNaN(h) && h >= hours;
     }
 
 
@@ -918,21 +928,31 @@ public class Store {
      * the same sentence is a promise the app cannot keep.
      */
     public static boolean cancelWindowOpen(Trip t) {
+        return cancelWindowOpen(t, CANCEL_WINDOW_HOURS);
+    }
+
+
+    public static boolean cancelWindowOpen(Trip t, int hours) {
         if (t == null) return false;
         String start = t.nextStart();
         if (start == null || start.trim().isEmpty()) return false;
         java.util.Date d = Dates.parseIn(start, TRIP_ZONE);
         if (d == null) return false;
-        return System.currentTimeMillis() < d.getTime() - CANCEL_WINDOW_HOURS * 3600000L;
+        return System.currentTimeMillis() < d.getTime() - hours * 3600000L;
     }
 
     /** The instant the free-cancellation window closes, or 0 when the departure time is unreadable. */
     public static long cancelDeadlineMillis(Booking b) {
+        return cancelDeadlineMillis(b, CANCEL_WINDOW_HOURS);
+    }
+
+
+    public static long cancelDeadlineMillis(Booking b, int hours) {
         if (b == null) return 0;
         String when = b.date == null ? "" : b.date.trim();
         if (when.length() == 10) when = when + " 23:59";
         java.util.Date t = Dates.parseIn(when, TRIP_ZONE);
-        return t == null ? 0 : t.getTime() - CANCEL_WINDOW_HOURS * 3600000L;
+        return t == null ? 0 : t.getTime() - hours * 3600000L;
     }
 
 
@@ -944,8 +964,13 @@ public class Store {
      * booking already past the window.
      */
     public long refundDue(Booking b) {
+        return refundDue(b, CANCEL_WINDOW_HOURS);
+    }
+
+
+    public long refundDue(Booking b, int hours) {
         Trip t = b == null ? null : trip(b.tripId);
-        return refundDue(b, t != null, t == null ? "" : t.am);
+        return refundDue(b, t != null, t == null ? "" : t.am, hours);
     }
 
 
@@ -954,9 +979,15 @@ public class Store {
      * transaction and has no Store) reaches the same answer as the sheet.
      */
     public static long refundDue(Booking b, boolean tripKnown, String amenities) {
+        return refundDue(b, tripKnown, amenities, CANCEL_WINDOW_HOURS);
+    }
+
+
+    /** The same decision against the window the office set, so the sheet and the rule agree. */
+    public static long refundDue(Booking b, boolean tripKnown, String amenities, int hours) {
         if (b == null || b.cancelled() || !tripKnown) return 0;
         if (amenities == null || !("," + amenities + ",").contains(",cancel,")) return 0;
-        if (!cancelAllowed(b)) return 0;
+        if (!cancelAllowed(b, hours)) return 0;
         return b.paidUsd();
     }
 
