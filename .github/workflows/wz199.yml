@@ -336,7 +336,9 @@ jobs:
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
           sleep 3
-          adb install -r /tmp/apk/v198.apk >> "$LOG" 2>&1
+          adb install -r /tmp/apk/v199.apk >> "$LOG" 2>&1
+          if ! adb shell pm list packages | grep -q joesharmtravel; then say " INSTALL FAILED: the apk did not land on the device"; exit 1; fi
+          say " INSTALL OK: $(adb shell dumpsys package com.joesharmtravel.app | grep -m1 versionName)"
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           snap() { say " == $1"; screen_text; save_xml "$1"; shot "$1"; }
           mail_ok() { dump; grep -q "@" /tmp/u.xml; }
@@ -807,7 +809,7 @@ jobs:
           adb shell settings put secure anr_show_background 0 2>/dev/null
           say "##### STAGE 0: version check #####"
           adb uninstall $PKG 2>&1 | tee -a "$LOG"
-          adb install -r /tmp/apk/v198.apk 2>&1 | tail -3 | tee -a "$LOG"
+          adb install -r /tmp/apk/v199.apk 2>&1 | tail -3 | tee -a "$LOG"
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           adb shell dumpsys package "$PKG" | grep -E 'versionName|versionCode' | head -2 | tee -a "$LOG"
           adb shell wm size 2>&1 | tee -a "$LOG"; adb shell wm density 2>&1 | tee -a "$LOG"
