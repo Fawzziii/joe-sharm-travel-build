@@ -190,13 +190,15 @@ leave_trip(){ adb shell input keyevent 4; sleep 3; ensure_app >/dev/null 2>&1; }
 # worker's cron picks it up and sends the push. This script signs the guest in, force-stops the
 # app so it is genuinely closed, then watches the notification shade.
 # ============================================================================
-say "== 1.91 item 1: refund push with the app closed =="
-ensure_app || { say "app not reachable"; exit 1; }
+say "== 1.91 step 1: install the published build, launch it and sign the guest in =="
+install_apk "$NEW_APK"; adb logcat -c; launch
+sleep 3
+if [ "$(has_exact 'Sign in')" = yes ] || [ "$(has_text 'Continue as guest')" = yes ]; then signin; fi
+if wait_exact "Explore" 60 || wait_exact "Bookings" 60; then pass "the build launches and signs in"; else fail "never reached the tabs"; fi
+adb exec-out screencap -p > "$OUTD/refund-step1.png"
 
-if [ "$(has_exact 'Sign in')" = yes ] || [ "$(has_text 'Sign in with')" = yes ]; then
-  say "signing in as the guest"; signin || fail "sign-in failed"
-fi
-sleep 4
+say "== 1.91 item 1: refund push with the app closed =="
+ensure_app || fail "app not reachable"
 if [ "$(has_text 'Bookings')" = yes ]; then pass "guest is signed in (Bookings tab present)"; else note "Bookings tab not seen; continuing"; fi
 adb exec-out screencap -p > "$OUTD/refund-signed-in.png"
 
