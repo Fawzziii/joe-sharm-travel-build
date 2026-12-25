@@ -194,11 +194,12 @@ say "-- launch screen: $(screen_text | cut -c1-200)"
 if [ "$(has_text 'Continue as guest')" = yes ]; then tap_text "Continue as guest"; sleep 8; fi
 if [ "$(has_exact 'Sign in')" = yes ]; then signin; fi
 
+if [ "$(has_exact 'Explore')" = yes ]; then tap_exact "Explore"; fi
+sleep 8
 LINE=""
 for id in t_demo_251 t_demo_265 t_demo_310 t_demo_316 t_demo_324 t_demo_328; do
-  adb shell am force-stop $PKG; sleep 2
   adb shell am start -W -a android.intent.action.VIEW -d "https://joe-sharm-travel-demo.web.app/trip/$id" -n "$ACT" >/dev/null 2>&1
-  sleep 8
+  sleep 6
   if trip_open; then
     say "-- trip $id: $(screen_text | cut -c1-200)"
     if [ "$(has_text 'Free cancellation')" = yes ] || scroll_to "Free cancellation"; then
