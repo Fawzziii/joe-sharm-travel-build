@@ -1,0 +1,60 @@
+# The reminders switch on 1.90, the same way the 1.23 check measures it. Same artifact, no rebuild.
+name: 1.90 focused reminders
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/6-190-reminders.yml', 'qa-1.90-reminders.sh']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Take the script from the repo root
+        run: |
+          set -eu
+          mkdir -p install-test out-round
+          curl -fsSL "https://raw.githubusercontent.com/${{{{ github.repository }}}}/qa-1.20/qa-1.90-reminders.sh" -o install-test/qa-1.90-reminders.sh
+          chmod +x install-test/qa-1.90-reminders.sh
+          bash -n install-test/qa-1.90-reminders.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          run-id: 51767507766
+          github-token: ${{{{ secrets.GITHUB_TOKEN }}}}
+          path: out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Reminders on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{{{ secrets.ZZ_PASS }}}}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.90-reminders.sh
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.90-reminders
+          path: |
+            out-round/*.png
+            out-round/*.txt
+          retention-days: 7
+          if-no-files-found: warn
