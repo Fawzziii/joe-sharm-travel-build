@@ -579,6 +579,7 @@ public class Strings {
         P("next_departure", "Next departure", "Ближайший выезд", "Prossima partenza", "أقرب ميعاد");
                 P("pickup", "Pickup point", "Место посадки", "Punto di ritiro", "مكان الاستلام");
         P("pickup_hint", "Hotel name or address", "Название отеля или адрес", "Nome dell'hotel o indirizzo", "اسم الفندق أو العنوان");
+        P("meeting_point", "Meeting point: %1$s", "\u041c\u0435\u0441\u0442\u043e \u0441\u0431\u043e\u0440\u0430: %1$s", "Punto di ritrovo: %1$s", "\u0646\u0642\u0637\u0629 \u0627\u0644\u062a\u062c\u0645\u0639: %1$s");
         P("bar_need_pickup", "Add pickup point", "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u043c\u0435\u0441\u0442\u043e \u043f\u043e\u0441\u0430\u0434\u043a\u0438", "Aggiungi il punto di ritiro", "\u0627\u0643\u062a\u0628 \u0645\u0643\u0627\u0646 \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645");
         P("bar_need_phone", "Add your phone", "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u043b\u0435\u0444\u043e\u043d", "Aggiungi il telefono", "\u0627\u0643\u062a\u0628 \u0631\u0642\u0645\u0643");
         P("pickup_need", "Enter your hotel or pickup point", "Укажите отель или место посадки", "Inserisci hotel o punto di ritiro", "اكتب الفندق أو مكان الاستلام");

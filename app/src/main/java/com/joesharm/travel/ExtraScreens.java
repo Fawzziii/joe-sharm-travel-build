@@ -1006,8 +1006,19 @@ abstract class ExtraScreens extends TouristScreens {
         f.addView(depBox, lp(8));
         f.addView(chosenView, lp(8));
         final EditText pickup = field(T("pickup_hint"), false);
-        f.addView(tv(T("pickup"), 15, INK, true), lp(14));
-        f.addView(pickup, lp(6));
+        // A trip that runs pickup points asks for one. A trip that runs none does not: asking for a
+        // place the office never collects from is a question with no answer, so the field is not
+        // drawn and the trip's own meeting note takes its place.
+        final boolean runsPickups = t.pickups != null && !t.pickups.trim().isEmpty();
+        if (runsPickups) {
+            f.addView(tv(T("pickup"), 15, INK, true), lp(14));
+            f.addView(pickup, lp(6));
+        } else {
+            String meet = t.meet(li);
+            if (meet != null && !meet.trim().isEmpty()) {
+                f.addView(tv(String.format(java.util.Locale.US, T("meeting_point"), meet), 13, INK, true), lp(14));
+            }
+        }
         f.addView(tv(T("seats"), 13, INK, true), lp(14));
         final EditText seats = field(T("seats"), false);
         seats.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -1086,8 +1097,8 @@ abstract class ExtraScreens extends TouristScreens {
                 if (n < 1) { toast(T("bad_data")); return; }
                 Store.Departure picked = store.departure(t.id, chosenSlot);
                 if (picked == null || n > picked.seatsLeft) { toast(T("no_seats")); return; }
-                String pk = pickup.getText().toString().trim();
-                if (pk.isEmpty()) { toast(T("pickup_need")); return; }
+                String pk = runsPickups ? pickup.getText().toString().trim() : "";
+                if (runsPickups && pk.isEmpty()) { toast(T("pickup_need")); return; }
                 int k;
                 try { k = Integer.parseInt(kids.getText().toString().trim()); }
                 catch (Exception e) { k = 0; }
