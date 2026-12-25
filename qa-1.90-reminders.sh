@@ -197,8 +197,14 @@ adb uninstall "$PKG" >/dev/null 2>&1
 adb install -r "$NEW_APK" > "$OUTD/install-rem.log" 2>&1
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
 launch
-if [ "$(has_text 'Continue as guest')" = yes ]; then tap_text "Continue as guest"; sleep 8; fi
-if [ "$(has_exact 'Sign in')" = yes ]; then signin; fi
+# The welcome step can take a few seconds to draw: wait for it, then sign in the same way the 1.90
+# round does. Reading the account screen without signing in reads the welcome screen instead.
+if wait_text "Continue as guest" 60 || wait_exact "Sign in" 20; then
+  say "-- welcome step is up, signing in"; signin
+else
+  say "-- the welcome step never appeared: $(screen_text | cut -c1-200)"
+fi
+wait_exact "Explore" 45 || wait_exact "Bookings" 15 || say "the tabs did not appear after sign-in"
 ensure_app >/dev/null 2>&1
 adb exec-out screencap -p > "$OUTD/r1-landing.png"
 say "-- landing: $(screen_text | cut -c1-200)"
