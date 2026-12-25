@@ -1,0 +1,88 @@
+# Muse's wording for the App card: the head becomes About, the currency row says it is the app
+# currency, the version row carries the build code, and the reads counter becomes a normal row.
+# Applies the edit and compiles it, commits only if it compiled. No build, no publish.
+name: 1.91c apply (App card wording)
+
+on:
+  push:
+    paths: ['.github/workflows/1-apply-193.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the wording and the rows
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import re
+          p='app/src/main/java/com/joesharm/travel/Strings.java'
+          s=open(p,encoding='utf-8').read()
+          def setline(src, key, en, ru, it, ar):
+              pat=re.compile(r'^        P\("%s", .*\);$' % key, re.M)
+              assert pat.search(src), 'missing key ' + key
+              line='        P("%s", "%s", "%s", "%s", "%s");' % (key, en, ru, it, ar)
+              return pat.sub(lambda m: line, src, count=1)
+          s=setline(s,'settings_app','About',
+                    r'\u041e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438','Informazioni',
+                    r'\u0639\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642')
+          s=setline(s,'currency_lbl','App currency',
+                    r'\u0412\u0430\u043b\u044e\u0442\u0430 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u044f',
+                    "Valuta dell'app",
+                    r'\u0639\u0645\u0644\u0629 \u0627\u0644\u062a\u0637\u0628\u064a\u0642')
+          s=setline(s,'session_reads','Firestore reads (this session)',
+                    r'\u0427\u0442\u0435\u043d\u0438\u044f Firestore (\u0442\u0435\u043a\u0443\u0449\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f)',
+                    'Letture Firestore (sessione corrente)',
+                    r'\u0642\u0631\u0627\u0621\u0627\u062a Firestore (\u0627\u0644\u062c\u0644\u0633\u0629 \u062f\u064a)')
+          open(p,'w',encoding='utf-8').write(s)
+
+          q='app/src/main/java/com/joesharm/travel/AdminExtra.java'
+          a=open(q,encoding='utf-8').read()
+          old='''        srow(m, appc, m.T("version_word"), m.appVersion());
+                  appc.addView(sdiv(m));
+                  if (cs != null) {
+                      TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads()))), 13, MainActivity.MUTED, false);
+                      rd.setGravity(android.view.Gravity.CENTER);
+                      appc.addView(rd, m.lp(6));
+                  }'''
+          new='''        String vcode = BuildConfig.VERSION_CODE > 0 ? " (" + BuildConfig.VERSION_CODE + ")" : "";
+                  srow(m, appc, m.T("version_word"), m.appVersion() + vcode);
+                  appc.addView(sdiv(m));
+                  if (cs != null) {
+                      srow(m, appc, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads())));
+                  }'''
+          assert old in a, 'admin block not found'
+          a=a.replace(old,new)
+          open(q,'w',encoding='utf-8').write(a)
+          print('patched')
+          PY
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only an edit that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.91c: About card wording from Muse, version row with the build code, reads as a row"
+          git push origin HEAD:qa-1.20
