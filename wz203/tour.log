@@ -1,0 +1,510 @@
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.91
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION OK 1.91
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=97 minSdk=24 targetSdk=36
+    versionName=1.91
+##### A. one cold open #####
+ LAUNCH 1 of 1 (force-stop done, nothing will relaunch it)
+ FOCUS:   mCurrentFocus=Window{b55e7a8 u0 com.joesharmtravel.app/com.joesharm.travel.MainActivity}
+shot 203-cold-open
+saved xml 203-cold-open
+ md5-ok 203-cold-open
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Fri 25 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 1 of 1 checked in | 50 USD | Manage prices | › | Scan ticket | Collect cash  ·  12 | Money movement | Collected: 1210 USD | Refunded: 0 USD | Net: 1210 USD | Owed to guests: 200 USD | Still to collect: 1660 USD | of which 4 undecided · up to 200 USD | Open the log | Home | Manage | Bookings | Profile
+ --- ALL NODES: COLD-OPEN ---
+ NODE COUNT COLD-OPEN: 28
+  176,95: Welcome
+  212,721: Notifications
+  212,848: J
+  217,785: 9+
+  253,95: Joe Sharm Admin
+  364,163: Search booking, name or code
+  364,912: Filters
+  554,42: Today  ·  Fri 25 Dec
+  684,84: ⁦8:30⁩ AM
+  780,879: 50 USD
+  800,84: Tiran Island boat trip
+  882,84: 1 of 1 checked in
+  1032,980: ›
+  1046,84: Manage prices
+  1201,42: Scan ticket
+  1201,556: Collect cash  ·  12
+  1390,84: Money movement
+  1494,84: Collected: 1210 USD
+  1577,84: Refunded: 0 USD
+  1670,84: Net: 1210 USD
+  1814,84: Owed to guests: 200 USD
+  1897,84: Still to collect: 1660 USD
+  1977,84: of which 4 undecided · up to 200 USD
+  2064,84: Open the log
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Sign in/Profile/Money movement/Welcome: Welcome || Money movement || Profile
+##### B. if it opened on a sub-screen, walk back to the tabs #####
+ tabs are on screen (step 1)
+shot 203-tabs
+saved xml 203-tabs
+ !! DUP 203-tabs identical to 203-cold-open.png
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Fri 25 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 1 of 1 checked in | 50 USD | Manage prices | › | Scan ticket | Collect cash  ·  12 | Money movement | Collected: 1210 USD | Refunded: 0 USD | Net: 1210 USD | Owed to guests: 200 USD | Still to collect: 1660 USD | of which 4 undecided · up to 200 USD | Open the log | Home | Manage | Bookings | Profile
+ --- ALL NODES: TABS ---
+ NODE COUNT TABS: 28
+  176,95: Welcome
+  212,721: Notifications
+  212,848: J
+  217,785: 9+
+  253,95: Joe Sharm Admin
+  364,163: Search booking, name or code
+  364,912: Filters
+  554,42: Today  ·  Fri 25 Dec
+  684,84: ⁦8:30⁩ AM
+  780,879: 50 USD
+  800,84: Tiran Island boat trip
+  882,84: 1 of 1 checked in
+  1032,980: ›
+  1046,84: Manage prices
+  1201,42: Scan ticket
+  1201,556: Collect cash  ·  12
+  1390,84: Money movement
+  1494,84: Collected: 1210 USD
+  1577,84: Refunded: 0 USD
+  1670,84: Net: 1210 USD
+  1814,84: Owed to guests: 200 USD
+  1897,84: Still to collect: 1660 USD
+  1977,84: of which 4 undecided · up to 200 USD
+  2064,84: Open the log
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+##### C. sign in only if the sign in screen is really there #####
+ already signed in, no sign in screen
+shot 203-after-auth
+saved xml 203-after-auth
+ !! DUP 203-after-auth identical to 203-tabs.png
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Fri 25 Dec | ⁦8:30⁩ AM | Tiran Island boat trip | 1 of 1 checked in | 50 USD | Manage prices | › | Scan ticket | Collect cash  ·  12 | Money movement | Collected: 1210 USD | Refunded: 0 USD | Net: 1210 USD | Owed to guests: 200 USD | Still to collect: 1660 USD | of which 4 undecided · up to 200 USD | Open the log | Home | Manage | Bookings | Profile
+ --- ALL NODES: AFTER-AUTH ---
+ NODE COUNT AFTER-AUTH: 28
+  176,95: Welcome
+  212,721: Notifications
+  212,848: J
+  217,785: 9+
+  253,95: Joe Sharm Admin
+  364,163: Search booking, name or code
+  364,912: Filters
+  554,42: Today  ·  Fri 25 Dec
+  684,84: ⁦8:30⁩ AM
+  780,879: 50 USD
+  800,84: Tiran Island boat trip
+  882,84: 1 of 1 checked in
+  1032,980: ›
+  1046,84: Manage prices
+  1201,42: Scan ticket
+  1201,556: Collect cash  ·  12
+  1390,84: Money movement
+  1494,84: Collected: 1210 USD
+  1577,84: Refunded: 0 USD
+  1670,84: Net: 1210 USD
+  1814,84: Owed to guests: 200 USD
+  1897,84: Still to collect: 1660 USD
+  1977,84: of which 4 undecided · up to 200 USD
+  2064,84: Open the log
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+##### D. profile tab, by its own text #####
+tap 'Profile' at [933 2267]
+ profile open on try 1
+shot 203-profile
+saved xml 203-profile
+ md5-ok 203-profile
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | English | Русский | Italiano | العربية | Statistics | Total bookings | 41 | Active bookings | 13 | Boarded | 1 | Cancelled | 27 | Trips | 8 | Users | App settings | › | No forced update | Every account that signed in, with its bookings and a block switch. | Home | Manage | Bookings
+ --- ALL NODES: PROFILE ---
+ NODE COUNT PROFILE: 31
+  197,42: Profile
+  404,268: Joe Sharm Admin
+  447,84: J
+  492,268: zezofawzi1+zzadmin@​gmail.com
+  574,268: Admin
+  747,84: Language
+  851,84: English
+  851,320: Русский
+  851,556: Italiano
+  851,792: العربية
+  1083,84: Statistics
+  1198,84: Total bookings
+  1198,351: 41
+  1286,84: Active bookings
+  1286,368: 13
+  1374,84: Boarded
+  1374,253: 1
+  1462,84: Cancelled
+  1462,270: 27
+  1550,84: Trips
+  1550,194: 8
+  1638,84: Users
+  1638,206: 1
+  1810,981: ›
+  1818,84: App settings
+  1921,84: No forced update
+  2051,42: Every account that signed in, with its bookings and a block switch.
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Notifications/App settings/Statistics/Version: Statistics || App settings
+##### E. the Notifications row and the settings screen #####
+ MISS row Notifications
+ MISS row Notifications
+ MISS row Notifications
+ tap row 'Notifications' at [540 1588]
+ settings screen reached on step 1
+shot 203-settings
+saved xml 203-settings
+ md5-ok 203-settings
+ ON SCREEN: Send to everyone | Last sent: Joe Sharm Travel | Best selling trips | Speed boat adventure | 10 seats  ·  400 USD | Tiran Island boat trip | 10 seats  ·  500 USD | Evening cruise | 10 seats  ·  450 USD | Super Safari | 7 seats  ·  420 USD | Quick links | Manage trips | › | Bookings | Notification check | Notifications: on | Token: registered | Account type: admin | Last restart: pid 6874 fresh | Open notification settings | Notification devices | Home | Manage | Profile
+ TXT: Send to everyone | Last sent: Joe Sharm Travel | Best selling trips | Speed boat adventure | 10 seats  ·  400 USD | Tiran Island boat trip | 10 seats  ·  500 USD | Evening cruise | 10 seats  ·  450 USD | Super Safari | 7 seats  ·  420 USD | Quick links | Manage trips | › | Bookings | Notification check | Notifications: on | Token: registered | Account type: admin | Last restart: pid 6874 fresh | Open notification settings | Notification devices | Home | Manage | Profile
+ ROWS: 128:Send to everyone || 238:Last sent: Joe Sharm Travel || 404:Best selling trips || 500:10 seats  ·  400 USD || 500:Speed boat adventure || 598:10 seats  ·  500 USD || 598:Tiran Island boat trip || 696:10 seats  ·  450 USD || 696:Evening cruise || 794:7 seats  ·  420 USD || 794:Super Safari || 990:Quick links || 1094:› || 1108:Manage trips || 1226:› || 1240:Bookings || 1453:Notification check || 1552:Notifications: on || 1629:Token: registered || 1706:Account type: admin || 1783:Last restart: pid 6874 fresh || 1870:Open notification settings || 2130:Notification devices || 2234:Bookings || 2234:Home || 2234:Manage || 2234:Profile
+ --- ALL NODES: SETTINGS ---
+ NODE COUNT SETTINGS: 27
+  128,84: Send to everyone
+  238,84: Last sent: Joe Sharm Travel
+  404,84: Best selling trips
+  500,84: Speed boat adventure
+  500,677: 10 seats  ·  400 USD
+  598,84: Tiran Island boat trip
+  598,677: 10 seats  ·  500 USD
+  696,84: Evening cruise
+  696,677: 10 seats  ·  450 USD
+  794,84: Super Safari
+  794,696: 7 seats  ·  420 USD
+  990,84: Quick links
+  1094,977: ›
+  1108,110: Manage trips
+  1226,977: ›
+  1240,110: Bookings
+  1453,84: Notification check
+  1552,84: Notifications: on
+  1629,84: Token: registered
+  1706,84: Account type: admin
+  1783,84: Last restart: pid 6874 fresh
+  1870,84: Open notification settings
+  2130,84: Notification devices
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ FOCUS IN SETTINGS:   mCurrentFocus=Window{b55e7a8 u0 com.joesharmtravel.app/com.joesharm.travel.MainActivity}
+ GREP Version/Session reads/Currency/USD/Business/App: 10 seats  ·  400 USD || 10 seats  ·  500 USD || 10 seats  ·  450 USD || 7 seats  ·  420 USD
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: Quick links | Manage trips | › | Bookings | Notification check | Notifications: on | Token: registered | Account type: admin | Last restart: pid 6874 fresh | Open notification settings | Notification devices | 10 of 10 | At the limit: the oldest device is removed when a new one signs in | sdk_gphone64_x86_64 | Added 25 Dec · 9:12 PM |   ·   | including this one | ⋯ | Added 25 Dec · 8:28 PM | Last used 44 minutes ago | Remove | Added 25 Dec · 7:53 PM | Last used 1 hour ago | Added 25 Dec · 7:36 PM | Home | Manage | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 41
+  128,84: Quick links
+  162,977: ›
+  176,110: Manage trips
+  294,977: ›
+  308,110: Bookings
+  521,84: Notification check
+  620,84: Notifications: on
+  697,84: Token: registered
+  774,84: Account type: admin
+  851,84: Last restart: pid 6874 fresh
+  938,84: Open notification settings
+  1198,84: Notification devices
+  1303,84: 10 of 10
+  1385,84: At the limit: the oldest device is removed when a new one signs in
+  1516,84: sdk_gphone64_x86_64
+  1526,880: ⋯
+  1598,84: Added 25 Dec · 9:12 PM
+  1598,391: ·
+  1598,427: including this one
+  1680,84: sdk_gphone64_x86_64
+  1710,719: ⋯
+  1719,835: Remove
+  1762,84: Added 25 Dec · 8:28 PM
+  1762,391: ·
+  1762,427: Last used 44 minutes ago
+  1884,84: sdk_gphone64_x86_64
+  1894,719: ⋯
+  1903,835: Remove
+  1966,84: Added 25 Dec · 7:53 PM
+  1966,391: ·
+  1966,427: Last used 1 hour ago
+  2048,84: sdk_gphone64_x86_64
+  2058,719: ⋯
+  2067,835: Remove
+  2130,84: Added 25 Dec · 7:36 PM
+  2130,391: ·
+  2130,427: Last used 1 hour ago
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: Notification devices | 10 of 10 | At the limit: the oldest device is removed when a new one signs in | sdk_gphone64_x86_64 | Added 25 Dec · 9:12 PM |   ·   | including this one | ⋯ | Added 25 Dec · 8:28 PM | Last used 44 minutes ago | Remove | Added 25 Dec · 7:53 PM | Last used 1 hour ago | Added 25 Dec · 7:36 PM | Added 25 Dec · 6:59 PM | Last used 2 hours ago | Added 25 Dec · 5:57 PM | Last used 3 hours ago | Added 25 Dec · 12:25 PM | Last used 8 hours ago | Added 22 Dec · 5:16 PM | Last used 3 days ago | Added 22 Dec · 3:54 PM | Added 22 Dec · 3:03 PM | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 66
+  135,84: Notification devices
+  240,84: 10 of 10
+  322,84: At the limit: the oldest device is removed when a new one signs in
+  453,84: sdk_gphone64_x86_64
+  463,880: ⋯
+  535,84: Added 25 Dec · 9:12 PM
+  535,391: ·
+  535,427: including this one
+  617,84: sdk_gphone64_x86_64
+  647,719: ⋯
+  656,835: Remove
+  699,84: Added 25 Dec · 8:28 PM
+  699,391: ·
+  699,427: Last used 44 minutes ago
+  821,84: sdk_gphone64_x86_64
+  831,719: ⋯
+  840,835: Remove
+  903,84: Added 25 Dec · 7:53 PM
+  903,391: ·
+  903,427: Last used 1 hour ago
+  985,84: sdk_gphone64_x86_64
+  995,719: ⋯
+  1004,835: Remove
+  1067,84: Added 25 Dec · 7:36 PM
+  1067,391: ·
+  1067,427: Last used 1 hour ago
+  1149,84: sdk_gphone64_x86_64
+  1159,719: ⋯
+  1168,835: Remove
+  1231,84: Added 25 Dec · 6:59 PM
+  1231,391: ·
+  1231,427: Last used 2 hours ago
+  1313,84: sdk_gphone64_x86_64
+  1323,719: ⋯
+  1332,835: Remove
+  1395,84: Added 25 Dec · 5:57 PM
+  1395,391: ·
+  1395,427: Last used 3 hours ago
+  1477,84: sdk_gphone64_x86_64
+  1507,719: ⋯
+  1516,835: Remove
+  1559,84: Added 25 Dec · 12:25 PM
+  1559,407: ·
+  1559,443: Last used 8 hours ago
+  1681,84: sdk_gphone64_x86_64
+  1691,719: ⋯
+  1700,835: Remove
+  1763,84: Added 22 Dec · 5:16 PM
+  1763,391: ·
+  1763,427: Last used 3 days ago
+  1845,84: sdk_gphone64_x86_64
+  1855,719: ⋯
+  1864,835: Remove
+  1927,84: Added 22 Dec · 3:54 PM
+  1927,391: ·
+  1927,427: Last used 3 days ago
+  2009,84: sdk_gphone64_x86_64
+  2019,719: ⋯
+  2028,835: Remove
+  2091,84: Added 22 Dec · 3:03 PM
+  2091,391: ·
+  2091,427: Last used 3 days ago
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: sdk_gphone64_x86_64 | Added 25 Dec · 6:59 PM |   ·   | Last used 2 hours ago | ⋯ | Remove | Added 25 Dec · 5:57 PM | Last used 3 hours ago | Added 25 Dec · 12:25 PM | Last used 8 hours ago | Added 22 Dec · 5:16 PM | Last used 3 days ago | Added 22 Dec · 3:54 PM | Added 22 Dec · 3:03 PM | Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | Notifications | New booking | Test | New review | Cancellation | Support messages | › | Account and security | Change password | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 52
+  128,84: sdk_gphone64_x86_64
+  128,719: ⋯
+  128,835: Remove
+  171,84: Added 25 Dec · 6:59 PM
+  171,391: ·
+  171,427: Last used 2 hours ago
+  253,84: sdk_gphone64_x86_64
+  263,719: ⋯
+  272,835: Remove
+  335,84: Added 25 Dec · 5:57 PM
+  335,391: ·
+  335,427: Last used 3 hours ago
+  417,84: sdk_gphone64_x86_64
+  447,719: ⋯
+  456,835: Remove
+  499,84: Added 25 Dec · 12:25 PM
+  499,407: ·
+  499,443: Last used 8 hours ago
+  621,84: sdk_gphone64_x86_64
+  631,719: ⋯
+  640,835: Remove
+  703,84: Added 22 Dec · 5:16 PM
+  703,391: ·
+  703,427: Last used 3 days ago
+  785,84: sdk_gphone64_x86_64
+  795,719: ⋯
+  804,835: Remove
+  867,84: Added 22 Dec · 3:54 PM
+  867,391: ·
+  867,427: Last used 3 days ago
+  949,84: sdk_gphone64_x86_64
+  959,719: ⋯
+  968,835: Remove
+  1031,84: Added 22 Dec · 3:03 PM
+  1031,391: ·
+  1031,427: Last used 3 days ago
+  1118,84: Removing stops the notifications on this device. If the device is not with you, sign out of the account on it.
+  1335,84: Notifications
+  1429,760: Test
+  1437,110: New booking
+  1528,760: Test
+  1536,110: New review
+  1627,760: Test
+  1635,110: Cancellation
+  1817,980: ›
+  1831,189: Support messages
+  2031,84: Account and security
+  2135,84: Change password
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: Removing stops the notifications on this device. If the device is not with you, sign out of the account on it. | Notifications | New booking | Test | New review | Cancellation | Support messages | › | Account and security | Change password | About the app | Joe Sharm Travel · v1.91 | Privacy | Terms | Replay app tour | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 24
+  143,84: Removing stops the notifications on this device. If the device is not with you, sign out of the account on it.
+  360,84: Notifications
+  454,760: Test
+  462,110: New booking
+  553,760: Test
+  561,110: New review
+  652,760: Test
+  660,110: Cancellation
+  842,980: ›
+  856,189: Support messages
+  1056,84: Account and security
+  1160,84: Change password
+  1426,84: About the app
+  1520,84: Joe Sharm Travel · v1.91
+  1614,938: ›
+  1628,231: Privacy
+  1785,938: ›
+  1799,231: Terms
+  1956,938: ›
+  1970,231: Replay app tour
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: Support messages | › | Account and security | Change password | About the app | Joe Sharm Travel · v1.91 | Privacy | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  191,980: ›
+  205,189: Support messages
+  405,84: Account and security
+  509,84: Change password
+  775,84: About the app
+  869,84: Joe Sharm Travel · v1.91
+  963,938: ›
+  977,231: Privacy
+  1134,938: ›
+  1148,231: Terms
+  1305,938: ›
+  1319,231: Replay app tour
+  1555,84: Replay app tour
+  1748,84: Sign out
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+shot 203-settings-1
+saved xml 203-settings-1
+ md5-ok 203-settings-1
+ ON SCREEN: Support messages | › | Account and security | Change password | About the app | Joe Sharm Travel · v1.91 | Privacy | Terms | Replay app tour | Sign out | Home | Manage | Bookings | Profile
+ --- ALL NODES: SETTINGS-1 ---
+ NODE COUNT SETTINGS-1: 18
+  191,980: ›
+  205,189: Support messages
+  405,84: Account and security
+  509,84: Change password
+  775,84: About the app
+  869,84: Joe Sharm Travel · v1.91
+  963,938: ›
+  977,231: Privacy
+  1134,938: ›
+  1148,231: Terms
+  1305,938: ›
+  1319,231: Replay app tour
+  1555,84: Replay app tour
+  1748,84: Sign out
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP Version/Session reads/Currency: NONE
+ COUNTER LINES: NONE ON THIS SCREEN
+12-25 19:10:13.153  3753  3823 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":171990,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-25 19:10:13.505   520   589 E JobScheduler.JobStatus: App com.joesharmtravel.app became active but still in NEVER bucket
+12-25 19:10:24.832  1426  4321 E UninstallPackageIntentO: Package still installed com.joesharmtravel.app
+12-25 19:10:58.686  5543  5674 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel-demo.web.app. Error hosts: . [CONTEXT service_id=244 ]
+12-25 19:11:43.902  6339  6339 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f63; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:11:45.400  3753  3753 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-25 19:11:51.022  5543  6381 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel-demo.web.app. Error hosts: . [CONTEXT service_id=244 ]
+12-25 19:11:55.138  3753  3753 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-25 19:11:57.566  6540  6540 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f7b; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1662 - 1022, 1517); boundsInWindow: Rect(58, 1662 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:11:58.267  3753  3753 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-25 19:12:08.779  3753  3753 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-25 19:12:34.673  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@56d8a; boundsInParent: Rect(0, 0 - 996, 257); boundsInScreen: Rect(42, 2272 - 1038, 2136); boundsInWindow: Rect(42, 2272 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.674  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@587d1; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2550 - 1038, 2136); boundsInWindow: Rect(42, 2550 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.674  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5d2e5; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 3274 - 43, 2136); boundsInWindow: Rect(42, 3274 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.675  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5e5aa; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.675  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5f4ae; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.675  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@603b2; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:34.676  6731  6731 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@612b6; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(912, 2308 - 954, 2316); boundsInWindow: Rect(912, 2308 - 954, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:36.664  6748  6748 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@56d9b; boundsInParent: Rect(0, 0 - 996, 257); boundsInScreen: Rect(42, 2272 - 1038, 2136); boundsInWindow: Rect(42, 2272 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 19:12:36.664  6748  6748 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@587e2; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2550 - 1038, 2136); boundsInWindow: Rect(42, 2550 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.91 settings session reads done ---
