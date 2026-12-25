@@ -1020,7 +1020,7 @@ abstract class ExtraScreens extends TouristScreens {
         // under the field, the button that would book it goes quiet, and one press fixes it.
         final TextView kidsErr = tv("", 13, RED, false);
         kidsErr.setVisibility(View.GONE);
-        final TextView kidsFix = tv(T("kids_set_max"), 13, TEAL, true);
+        final TextView kidsFix = tv("", 13, TEAL, true);
         kidsFix.setVisibility(View.GONE);
         if (t.childPrice > 0) {
             f.addView(tv(T("children") + "  ·  " + tripChildMoney(t), 13, INK, true), lp(14));
@@ -1053,10 +1053,13 @@ abstract class ExtraScreens extends TouristScreens {
             try { n = Integer.parseInt(seats.getText().toString().trim()); } catch (Exception x) { n = 0; }
             int k;
             try { k = Integer.parseInt(kids.getText().toString().trim()); } catch (Exception x) { k = 0; }
-            boolean over = n > 0 && k > n;
+            boolean over = k > n;
             kidsErr.setVisibility(over ? View.VISIBLE : View.GONE);
-            kidsFix.setVisibility(over ? View.VISIBLE : View.GONE);
-            if (over) kidsErr.setText(String.format(java.util.Locale.US, T("kids_over_max"), n));
+            kidsFix.setVisibility(over && n > 0 ? View.VISIBLE : View.GONE);
+            if (over) {
+                kidsErr.setText(kidsMaxText(n));
+                kidsFix.setText(String.format(java.util.Locale.US, T("kids_set_max"), n));
+            }
             bookBtn.setEnabled(!over);
             bookBtn.setAlpha(over ? 0.45f : 1f);
         } };
@@ -1091,7 +1094,7 @@ abstract class ExtraScreens extends TouristScreens {
                 if (k < 0) k = 0;
                 // Checked again at the press: the field is checked as it is typed, but the confirm
                 // is the write, and the write is what has to be right.
-                if (k > n) { toast(String.format(java.util.Locale.US, T("kids_over_max"), n)); return; }
+                if (k > n) { toast(kidsMaxText(n)); return; }
                 if (busy) return;
                 busy = true;
                 final int count = n;

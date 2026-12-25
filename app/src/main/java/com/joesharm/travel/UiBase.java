@@ -1506,6 +1506,31 @@ abstract class UiBase extends Activity {
      * The hours phrase the cancellation line prints. Arabic needs its own form of the noun for 1,
      * 2, 3-10 and 11 and up, so the phrase is built here and every sentence keeps one placeholder.
      */
+    /**
+     * How many seats are left for children, in the plural each language needs: English and Italian
+     * split one from the rest, Russian one / two-to-four / five and up, Arabic one / two /
+     * three-to-ten / eleven and up. Zero is its own sentence: a sold-out trip is a fact, not a limit.
+     */
+    String kidsMaxText(int n) {
+        if (n <= 0) return T("kids_none");
+        if (li == 1) {
+            int t = n % 10, h = n % 100;
+            if (t == 1 && h != 11) return T("kids_max_1");
+            if (t >= 2 && t <= 4 && !(h >= 12 && h <= 14))
+                return String.format(java.util.Locale.US, T("kids_max_2"), n);
+            return String.format(java.util.Locale.US, T("kids_max_5"), n);
+        }
+        if (li == 3) {
+            if (n == 1) return T("kids_max_1");
+            if (n == 2) return T("kids_max_2");
+            if (n <= 10) return String.format(java.util.Locale.US, T("kids_max_3"), n);
+            return String.format(java.util.Locale.US, T("kids_max_11"), n);
+        }
+        if (n == 1) return T("kids_max_1");
+        return String.format(java.util.Locale.US, T("kids_max_2"), n);
+    }
+
+
     String cancelHoursText(int hours) {
         if (li != 3) return String.valueOf(hours);
         if (hours == 1) return "\u0633\u0627\u0639\u0629 \u0648\u0627\u062d\u062f\u0629";
