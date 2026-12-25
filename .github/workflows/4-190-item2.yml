@@ -1,3 +1,4 @@
+# attempt 2: the trip carries a child price while this runs (set by the agent, reverted right after).
 # Focused 1.90 check: the children count above the seats. Same artifact as the published build, no rebuild.
 name: 1.90 focused item 2 (children over seats)
 
