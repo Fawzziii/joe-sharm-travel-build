@@ -194,11 +194,20 @@ adb exec-out screencap -p > "$OUTD/s1-signed-in.png"
 # The trip screen is opened by the app's own link handler (https://<host>/trip/<id>), so the round
 # does not depend on finding a card in the Explore list at all.
 TRIP_IDS="t_demo_251 t_demo_265 t_demo_310 t_demo_316 t_demo_324 t_demo_328 t_demo_339 t_demo_341"
-open_trip_id(){ adb shell am force-stop $PKG; sleep 2
-  adb shell am start -W -a android.intent.action.VIEW -d "https://joe-sharm-travel-demo.web.app/trip/$1" -n "$ACT" >/dev/null 2>&1
-  sleep 8; ensure_app >/dev/null 2>&1; trip_open; }
+# The app reads a trip link in onCreate AND in onNewIntent, but only for a trip it already holds, so
+# the app is opened once (trips load) and every link is then sent to the running activity.
+prime_trips(){ adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 9
+  ensure_app >/dev/null 2>&1
+  if [ "$(has_text 'Continue as guest')" = yes ]; then tap_text "Continue as guest"; sleep 8; fi
+  if [ "$(has_exact 'Sign in')" = yes ]; then signin; fi
+  if [ "$(has_exact 'Explore')" = yes ]; then tap_exact "Explore"; fi
+  sleep 8; }
+open_trip_id(){ adb shell am start -W -a android.intent.action.VIEW -d "https://joe-sharm-travel-demo.web.app/trip/$1" -n "$ACT" >/dev/null 2>&1
+  sleep 6; trip_open; }
 
 say "== step 2 (item 1): the free-cancellation line the guest reads =="
+prime_trips
 CANCEL_LINE=""
 for id in $TRIP_IDS; do
   if open_trip_id "$id"; then
@@ -276,8 +285,6 @@ elif [ "$WITH" -ge 1 ] || [ "$WITHOUT" -ge 1 ]; then note "only one side of the 
 else fail "no booking form opened in the pickup pass"; fi
 
 say "== step 5 (item 4): the pickup time on a booking the guest already has =="
-adb shell am force-stop $PKG; sleep 2
-adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 8
 ensure_app; tap_exact "Bookings"; sleep 6
 adb exec-out screencap -p > "$OUTD/s5-bookings.png"
 say "-- bookings: $(screen_text | cut -c1-300)"
