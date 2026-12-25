@@ -1,0 +1,62 @@
+# Focused item 1 check: with cancelHours set in settings/config, does the guest's cancellation line
+# read it? Same artifact, no rebuild. The agent creates the document when the run reaches the trip
+# screen and deletes it as soon as the line reads the new number.
+name: 1.90 focused item 1 (cancel hours)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/3-190-item1.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  item1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Take the focused script from the repo root
+        run: |
+          set -eu
+          mkdir -p install-test out-round
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.90-item1.sh" -o install-test/qa-1.90-item1.sh
+          chmod +x install-test/qa-1.90-item1.sh
+          bash -n install-test/qa-1.90-item1.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          run-id: 51767507766
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Read the cancellation line while the setting changes
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.90-item1.sh
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.90-item1
+          path: |
+            out-round/*.png
+            out-round/*.txt
+          retention-days: 7
+          if-no-files-found: warn
