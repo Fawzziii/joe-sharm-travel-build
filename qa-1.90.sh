@@ -134,14 +134,43 @@ signin(){ tap_exact "Sign in"; wait_text "Email" 30 || { fail "sign-in form did 
   if [ "$(has_text 'Your phone number')" = yes ]; then clear_edit_at 0; adb shell input text "201000000001"; sleep 1
     adb shell input keyevent 4; sleep 2; tap_exact "Save"; sleep 12; fi
   for i in 1 2 3; do [ "$(has_exact Skip)" = yes ] && { tap_exact "Skip"; sleep 3; }; done; return 0; }
-# The Explore list is a scroll of cards with no stable text handle, so the card is found by tapping
-# the list and checking whether the trip screen came up.
-open_trip(){ local y; for y in 42 52 34 62 26 72; do
-    adb shell input tap $((SW/2)) $((SH*y/100)); sleep 5
-    if [ "$(has_text 'Free cancellation')" = yes ] || [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'About this trip')" = yes ]; then return 0; fi
-    # a card may have opened something else: go back before trying the next row
-    adb shell input keyevent 4; sleep 3
-  done; return 1; }
+# A stray back press can leave the app: if the tabs are not on screen, bring the app back.
+ensure_app(){ if [ "$(has_text 'Explore')" = yes ] || [ "$(has_text 'Bookings')" = yes ]; then return 0; fi
+  say "the app is not in front: relaunching"; adb shell am force-stop $PKG; sleep 2
+  adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 7
+  wait_exact "Explore" 30 || wait_exact "Bookings" 30 || return 1; return 0; }
+trip_open(){ [ "$(has_text 'Free cancellation')" = yes ] || [ "$(has_text 'About this trip')" = yes ] || [ "$(has_exact 'Book now')" = yes ]; }
+# The first card in the list is taken from the dump, not from a guessed coordinate: a blind tap at a
+# percentage of the screen landed on nothing on this device.
+tap_first_card(){ dump
+  local xy; xy=$(python3 - "$SH" <<'PYCARD'
+import re,sys
+sh=int(sys.argv[1])
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: raise SystemExit
+for m in re.finditer(r'<node[^>]*>',x):
+    s=m.group(0)
+    if 'clickable="true"' not in s: continue
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',s)
+    if not b: continue
+    a,bb,c,d=map(int,b.groups())
+    if (d-bb)<40 or (c-a)<100: continue
+    if bb < int(sh*0.18) or bb > int(sh*0.90): continue
+    print((a+c)//2,(bb+d)//2); raise SystemExit
+PYCARD
+)
+  say "first card at [$xy]"; [ -n "$xy" ] || return 1; adb shell input tap $xy; sleep 5; return 0; }
+open_trip(){ local i=0
+  while [ $i -lt 3 ]; do
+    ensure_app || return 1
+    [ "$(has_exact 'Explore')" = yes ] && { tap_exact "Explore" >/dev/null 2>&1; sleep 3; }
+    i=$((i+1))
+    if ! tap_first_card; then say "no card found in the list (attempt $i)"; adb shell input swipe $((SW/2)) $((SH*75/100)) $((SW/2)) $((SH*35/100)) 300; sleep 2; continue; fi
+    if trip_open; then return 0; fi
+    say "the tap did not open a trip screen (attempt $i): $(screen_text | cut -c1-160)"
+  done
+  return 1; }
+leave_trip(){ adb shell input keyevent 4; sleep 3; ensure_app >/dev/null 2>&1; }
 
 say "== step 1: the build launches, signs in and reaches the tabs =="
 install_apk "$NEW_APK"; adb logcat -c; launch
@@ -164,7 +193,7 @@ for i in 1 2 3; do
     fi
     scroll_to "Free cancellation" && { CANCEL_LINE=$(line_with 'Free cancellation'); say "trip $i cancel line: [$CANCEL_LINE]"; break; }
     say "trip $i has no cancellation line in view"
-    adb shell input keyevent 4; sleep 3
+    leave_trip
   else
     fail "no trip screen opened from Explore (attempt $i)"; break
   fi
@@ -182,7 +211,7 @@ else
 fi
 
 say "== step 3 (item 2): children above the seats =="
-if [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'Book now')" = yes ]; then :; else open_trip; fi
+ensure_app; if [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'Book now')" = yes ]; then :; else open_trip; fi
 if tap_exact "Book now"; then
   sleep 5
   adb exec-out screencap -p > "$OUTD/s3-form.png"
@@ -213,7 +242,7 @@ if tap_exact "Book now"; then
 else
   note "the first trip did not open its booking form; item 2 was not exercised"
 fi
-adb shell input keyevent 4; sleep 3
+leave_trip
 
 say "== step 4 (item 5): the pickup field follows the trip's own pickup points =="
 tap_exact "Explore"; sleep 5
@@ -238,7 +267,7 @@ for i in 1 2 3 4; do
     else
       note "trip $i did not open the booking form (sold out or no departure)"
     fi
-    adb shell input keyevent 4; sleep 3
+    leave_trip
   else
     say "no trip opened on attempt $i"; break
   fi
@@ -249,10 +278,10 @@ elif [ "$WITH" -ge 1 ] || [ "$WITHOUT" -ge 1 ]; then note "only one side of the 
 else fail "no booking form opened in the pickup pass"; fi
 
 say "== step 5 (item 4): the pickup time on a booking the guest already has =="
-tap_exact "Bookings"; sleep 6
+ensure_app; tap_exact "Bookings"; sleep 6
 adb exec-out screencap -p > "$OUTD/s5-bookings.png"
 say "-- bookings: $(screen_text)"
-adb shell input tap $((SW/2)) $((SH*38/100)); sleep 5
+tap_first_card; sleep 2
 adb exec-out screencap -p > "$OUTD/s5-detail.png"
 DET=$(screen_text); say "-- booking detail: $DET"
 if [ "$(has_text 'Pickup point')" = yes ]; then
