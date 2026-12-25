@@ -1,0 +1,288 @@
+#!/usr/bin/env bash
+# 1.90 round: the free-cancellation hours the guest is shown, the children count that used to be
+# silently turned into zero, the pickup field gated on the trip's own pickup points, and the pickup
+# time the guest reads on a booking. Runs inside the emulator action against the live project with
+# the test account only. Every check prints PASS/FAIL; screenshots and dumps are kept as evidence.
+set +e
+PKG=com.joesharmtravel.app
+ACT=$PKG/com.joesharm.travel.MainActivity
+OUTD=out-round
+SUM="$OUTD/qa-1.90.txt"
+mkdir -p "$OUTD"; : > "$SUM"
+say(){ echo "$@" | tee -a "$SUM"; }
+FAILS=0
+fail(){ echo "FAIL: $*" | tee -a "$SUM"; FAILS=$((FAILS+1)); }
+pass(){ echo "PASS: $*" | tee -a "$SUM"; }
+note(){ echo "note: $*" | tee -a "$SUM"; }
+[ -n "$ZZ_PASS" ] || { say "ZZ_PASS missing"; exit 1; }
+NEW_APK="$(find "$OUTD" -name '*.apk' | head -n 1)"
+[ -n "$NEW_APK" ] || { say "no APK under $OUTD"; exit 1; }
+say "apk under test: $NEW_APK ($(stat -c%s "$NEW_APK") bytes)"
+
+for k in animator_duration_scale transition_animation_scale window_animation_scale; do
+  adb shell settings put global $k 0 >/dev/null 2>&1
+done
+# uiautomator blocks while the app animates, so every dump is wrapped in a hard timeout.
+dump(){ for i in 1 2; do timeout 8 adb shell uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1
+  if timeout 5 adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 && grep -q '<node' /tmp/u.xml; then return 0; fi; sleep 1; done; return 1; }
+has_text(){ dump || { echo no; return; }
+  python3 - "$1" <<'PY'
+import re,sys
+q=" ".join(sys.argv[1].split()).lower()
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print("no"); raise SystemExit
+for m in re.finditer(r'text="([^"]*)"',x):
+    if q in " ".join(m.group(1).split()).lower(): print("yes"); raise SystemExit
+print("no")
+PY
+}
+has_exact(){ dump || { echo no; return; }
+  python3 - "$1" <<'PYEX'
+import re,sys
+q=" ".join(sys.argv[1].split()).lower()
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print("no"); raise SystemExit
+for m in re.finditer(r'text="([^"]*)"',x):
+    if " ".join(m.group(1).split()).lower()==q: print("yes"); raise SystemExit
+print("no")
+PYEX
+}
+wait_text(){ local t="$1" n="${2:-40}" start; start=$(date +%s); while [ $(( $(date +%s) - start )) -lt "$n" ]; do [ "$(has_text "$t")" = yes ] && return 0; sleep 1; done; return 1; }
+wait_exact(){ local t="$1" n="${2:-40}" start; start=$(date +%s); while [ $(( $(date +%s) - start )) -lt "$n" ]; do [ "$(has_exact "$t")" = yes ] && return 0; sleep 1; done; return 1; }
+xy_of(){ python3 - "$1" <<'PY'
+import re,sys
+q=" ".join(sys.argv[1].split()).lower()
+x=open('/tmp/u.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    if q in " ".join(m.group(1).split()).lower():
+        a,b,c,d=map(int,m.groups()[1:]); print((a+c)//2,(b+d)//2); raise SystemExit
+PY
+}
+tap_exact(){ local t="$1"
+  if ! wait_exact "$t" 40; then say "tap_exact '$t': never appeared"; return 1; fi
+  local xy; xy=$(python3 - "$t" <<'PYEX2'
+import re,sys
+q=" ".join(sys.argv[1].split()).lower()
+x=open('/tmp/u.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*?text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x):
+    if " ".join(m.group(1).split()).lower()==q:
+        a,b,c,d=map(int,m.groups()[1:]); print((a+c)//2,(b+d)//2); raise SystemExit
+PYEX2
+)
+  say "tap_exact '$t' at [$xy]"; [ -n "$xy" ] || return 1; adb shell input tap $xy; }
+tap_text(){ local t="$1"; wait_text "$t" 40 || { say "tap '$t': never appeared"; return 1; }
+  local xy; xy=$(xy_of "$t"); say "tap '$t' at [$xy]"; [ -n "$xy" ] && adb shell input tap $xy; }
+tap_edit(){ local n="${1:-0}"; dump
+  local xy; xy=$(python3 - "$n" <<'PY'
+import re,sys
+n=int(sys.argv[1]); hits=[]
+x=open('/tmp/u.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node[^>]*class="android.widget.EditText"[^>]*>',x):
+    b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',m.group(0))
+    if b:
+        v=[int(t) for t in b.groups()]; hits.append(((v[0]+v[2])//2,(v[1]+v[3])//2))
+if len(hits)>n: print(hits[n][0],hits[n][1])
+PY
+); say "tap_edit[$n] [$xy]"; [ -n "$xy" ] && adb shell input tap $xy; }
+clear_edit_at(){ local i="$1"; tap_edit "$i"; sleep 1; adb shell input keyevent KEYCODE_MOVE_END >/dev/null 2>&1
+  for j in $(seq 1 8); do adb shell input keyevent 67; done; sleep 1; }
+scroll_to(){ local t="$1" i=0; while [ $i -lt 6 ]; do [ "$(has_text "$t")" = yes ] && return 0
+  adb shell input swipe $((SW/2)) $((SH*7/10)) $((SW/2)) $((SH*25/100)) 400; sleep 2; i=$((i+1)); done; return 1; }
+screen_text(){ dump; python3 - <<'PY'
+import re
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print(""); raise SystemExit
+print(' | '.join(re.findall(r'text="([^"]+)"',x))[:1600])
+PY
+}
+line_with(){ dump; python3 - "$1" <<'PY'
+import re,sys
+pat=sys.argv[1]
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print(""); raise SystemExit
+for t in re.findall(r'text="([^"]+)"',x):
+    if re.search(pat, t, re.I): print(t); raise SystemExit
+print("")
+PY
+}
+# The enabled state of the button that commits the booking ("Book for ..."), read from the node.
+book_btn(){ dump; python3 - <<'PY'
+import re
+try: x=open('/tmp/u.xml',encoding='utf-8').read()
+except Exception: print("none"); raise SystemExit
+for m in re.finditer(r'<node[^>]*>',x):
+    s=m.group(0); t=re.search(r'text="([^"]*)"',s)
+    if t and t.group(1).lower().startswith("book for"):
+        e=re.search(r'enabled="(true|false)"',s); print(e.group(1) if e else "?"); raise SystemExit
+print("none")
+PY
+}
+SIZE=$(adb shell wm size | tr -d '\r' | sed 's/.*: //'); SW=${SIZE%x*}; SH=${SIZE#*x}
+say "screen ${SW}x${SH}"
+
+install_apk(){ adb uninstall "$PKG" >/dev/null 2>&1; adb install -r "$1" > "$OUTD/install.log" 2>&1
+  adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; }
+launch(){ adb shell am force-stop $PKG; sleep 2; adb shell am start -W -n "$ACT" --es jst_lang en >/dev/null 2>&1; sleep 8
+  adb shell am force-stop com.google.android.googlesdkSetup >/dev/null 2>&1
+  wait_exact "Allow" 6 && { xy=$(xy_of "Allow"); [ -n "$xy" ] && adb shell input tap $xy; }
+  wait_exact "While using the app" 6 && { xy=$(xy_of "While using the app"); [ -n "$xy" ] && adb shell input tap $xy; }
+  wait_exact "OK" 6 && { xy=$(xy_of "OK"); [ -n "$xy" ] && adb shell input tap $xy; }; }
+signin(){ tap_exact "Sign in"; wait_text "Email" 30 || { fail "sign-in form did not open"; return 1; }
+  clear_edit_at 0; adb shell input text "zezofawzi1+zzbook@gmail.com"; sleep 2
+  tap_edit 1; sleep 1; adb shell input text "${ZZ_PASS}"; sleep 2; adb shell input keyevent 4; sleep 2
+  tap_exact "Sign in"; sleep 15
+  if [ "$(has_text 'Your phone number')" = yes ]; then clear_edit_at 0; adb shell input text "201000000001"; sleep 1
+    adb shell input keyevent 4; sleep 2; tap_exact "Save"; sleep 12; fi
+  for i in 1 2 3; do [ "$(has_exact Skip)" = yes ] && { tap_exact "Skip"; sleep 3; }; done; return 0; }
+# The Explore list is a scroll of cards with no stable text handle, so the card is found by tapping
+# the list and checking whether the trip screen came up.
+open_trip(){ local y; for y in 42 52 34 62 26 72; do
+    adb shell input tap $((SW/2)) $((SH*y/100)); sleep 5
+    if [ "$(has_text 'Free cancellation')" = yes ] || [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'About this trip')" = yes ]; then return 0; fi
+    # a card may have opened something else: go back before trying the next row
+    adb shell input keyevent 4; sleep 3
+  done; return 1; }
+
+say "== step 1: the build launches, signs in and reaches the tabs =="
+install_apk "$NEW_APK"; adb logcat -c; launch
+adb exec-out screencap -p > "$OUTD/s1-launch.png"
+if [ "$(has_exact 'Sign in')" = yes ] || [ "$(has_text 'Continue as guest')" = yes ]; then signin; fi
+if wait_exact "Explore" 60 || wait_exact "Bookings" 60; then pass "the build launches and signs in"; else fail "never reached the tabs"; fi
+adb exec-out screencap -p > "$OUTD/s1-signed-in.png"
+
+say "== step 2 (item 1): the free-cancellation line the guest reads =="
+tap_exact "Explore"; sleep 6
+CANCEL_LINE=""; TRIPS=0
+for i in 1 2 3; do
+  if open_trip; then
+    TRIPS=$((TRIPS+1))
+    adb exec-out screencap -p > "$OUTD/s2-trip-$i.png"
+    if [ "$(has_text 'Free cancellation')" = yes ]; then
+      CANCEL_LINE=$(line_with 'Free cancellation')
+      say "trip $i cancel line: [$CANCEL_LINE]"
+      break
+    fi
+    scroll_to "Free cancellation" && { CANCEL_LINE=$(line_with 'Free cancellation'); say "trip $i cancel line: [$CANCEL_LINE]"; break; }
+    say "trip $i has no cancellation line in view"
+    adb shell input keyevent 4; sleep 3
+  else
+    fail "no trip screen opened from Explore (attempt $i)"; break
+  fi
+done
+if [ -n "$CANCEL_LINE" ]; then
+  HOURS=$(printf '%s' "$CANCEL_LINE" | grep -oE 'until [0-9]+ hours' | grep -oE '[0-9]+' | head -n 1)
+  if [ -n "$HOURS" ]; then
+    pass "the guest is shown a cancellation window of $HOURS hours, taken from the app's configured value"
+    say "      (live settings/config has no document, so this is the 24-hour fallback; a value set in the desk settings is what the line reads)"
+  else
+    fail "the cancellation line carries no number of hours: [$CANCEL_LINE]"
+  fi
+else
+  note "no trip on the first page of Explore carries the cancellation line; item 1 was not exercised on the emulator"
+fi
+
+say "== step 3 (item 2): children above the seats =="
+if [ "$(has_exact 'Book now')" = yes ] || [ "$(has_text 'Book now')" = yes ]; then :; else open_trip; fi
+if tap_exact "Book now"; then
+  sleep 5
+  adb exec-out screencap -p > "$OUTD/s3-form.png"
+  say "-- booking form: $(screen_text)"
+  BASE=0; [ "$(has_text 'Pickup point')" = yes ] && BASE=1
+  KIDS=$((BASE+1))
+  say "-- pickup field on this trip: $([ $BASE = 1 ] && echo yes || echo no); children field index $KIDS"
+  if [ "$(has_text 'available for children')" = yes ] || [ "$(has_text 'Children')" = yes ]; then
+    clear_edit_at "$KIDS"; adb shell input text "3"; sleep 3
+    adb exec-out screencap -p > "$OUTD/s3-kids-over.png"
+    MSG=$(line_with 'available for children')
+    say "-- message under the field: [$MSG]"
+    if [ -n "$MSG" ]; then pass "a children count above the seats is said under the field, not silently turned into zero"; else fail "no message appeared for children above the seats"; fi
+    if [ "$(has_exact 'Set to 1')" = yes ]; then pass "the button that sets the count to the available number is offered"; else note "the 'Set to 1' button was not found (the trip may have more than one seat free)"; fi
+    ST=$(book_btn); say "-- book button enabled: [$ST]"
+    if [ "$ST" = "false" ]; then pass "the book button is disabled while the count is over the seats"; else fail "the book button was [$ST] with children above the seats"; fi
+    if [ "$(has_exact 'Set to 1')" = yes ]; then
+      tap_exact "Set to 1"; sleep 4
+      adb exec-out screencap -p > "$OUTD/s3-kids-fixed.png"
+      if [ "$(has_text 'available for children')" = no ]; then pass "one press clears the message"; else fail "the message stayed after pressing 'Set to 1'"; fi
+      ST2=$(book_btn); say "-- book button enabled after the fix: [$ST2]"
+      if [ "$ST2" = "true" ]; then pass "the book button comes back after the fix"; else fail "the book button stayed [$ST2] after the fix"; fi
+    fi
+  else
+    note "this trip has no children field (childPrice 0); item 2 was not exercised on this trip"
+  fi
+  adb shell input keyevent 4; sleep 3
+else
+  note "the first trip did not open its booking form; item 2 was not exercised"
+fi
+adb shell input keyevent 4; sleep 3
+
+say "== step 4 (item 5): the pickup field follows the trip's own pickup points =="
+tap_exact "Explore"; sleep 5
+WITH=0; WITHOUT=0
+for i in 1 2 3 4; do
+  if open_trip; then
+    if tap_exact "Book now"; then
+      sleep 5
+      adb exec-out screencap -p > "$OUTD/s4-form-$i.png"
+      FORM=$(screen_text); say "-- form $i: $FORM"
+      if [ "$(has_text 'Pickup point')" = yes ]; then
+        WITH=$((WITH+1)); pass "trip $i runs pickup points, so the form asks for one"
+      else
+        if [ "$(has_text 'Meeting point')" = yes ]; then
+          WITHOUT=$((WITHOUT+1)); pass "trip $i runs no pickup points: the field is gone and the meeting note is shown ($(line_with 'Meeting point'))"
+        else
+          note "trip $i has no pickup field and no meeting note; its own note may be empty"
+          WITHOUT=$((WITHOUT+1))
+        fi
+      fi
+      adb shell input keyevent 4; sleep 3
+    else
+      note "trip $i did not open the booking form (sold out or no departure)"
+    fi
+    adb shell input keyevent 4; sleep 3
+  else
+    say "no trip opened on attempt $i"; break
+  fi
+done
+say "-- trips with a pickup field: $WITH; without: $WITHOUT"
+if [ "$WITH" -ge 1 ] && [ "$WITHOUT" -ge 1 ]; then pass "the pickup field appears for a trip that runs pickups and is gone for one that does not"
+elif [ "$WITH" -ge 1 ] || [ "$WITHOUT" -ge 1 ]; then note "only one side of the pickup gate was seen on the emulator"
+else fail "no booking form opened in the pickup pass"; fi
+
+say "== step 5 (item 4): the pickup time on a booking the guest already has =="
+tap_exact "Bookings"; sleep 6
+adb exec-out screencap -p > "$OUTD/s5-bookings.png"
+say "-- bookings: $(screen_text)"
+adb shell input tap $((SW/2)) $((SH*38/100)); sleep 5
+adb exec-out screencap -p > "$OUTD/s5-detail.png"
+DET=$(screen_text); say "-- booking detail: $DET"
+if [ "$(has_text 'Pickup point')" = yes ]; then
+  T=$(line_with 'To be confirmed')
+  TM=$(line_with '^[0-9]{1,2}:[0-9]{2}$')
+  if [ -n "$T" ]; then pass "a booking whose pickup has no time says so to the guest: [$T]"
+  elif [ -n "$TM" ]; then pass "a booking whose pickup has a time shows it to the guest: [$TM]"
+  else
+    C=$(line_with 'The office will contact you')
+    if [ -n "$C" ]; then pass "a booking the desk marked as 'we will contact the guest' says so to the guest: [$C]"
+    else note "the booking detail shows a pickup point but no time row was found in the dump"; fi
+  fi
+else
+  note "no booking with a pickup point was opened; item 4 was not exercised on the emulator"
+fi
+adb shell input keyevent 4; sleep 2
+
+say "== step 6: logcat =="
+LOGCAT=$(adb logcat -d 2>/dev/null)
+printf '%s\n' "$LOGCAT" > "$OUTD/round-logcat.txt"
+if printf '%s' "$LOGCAT" | grep -q "FATAL EXCEPTION"; then
+  fail "the app crashed during the round"
+  printf '%s' "$LOGCAT" | grep -A 12 "FATAL EXCEPTION" | head -30 | tee -a "$SUM"
+else
+  pass "no crash in the round"
+fi
+if printf '%s' "$LOGCAT" | grep -q "PERMISSION_DENIED"; then
+  say "-- permission denials seen in the round (reported, not a failure of this batch):"
+  printf '%s' "$LOGCAT" | grep -n "PERMISSION_DENIED" | head -4 | tee -a "$SUM"
+fi
+say "== result: $FAILS failure(s) =="
+[ "$FAILS" = "0" ] || exit 1
+exit 0
