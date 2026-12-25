@@ -1,4 +1,4 @@
-# attempt 3: the round finds the cards by their text, keeps the dump on failure, and a script fix alone re-triggers the round.
+# attempt 7: publish gated on the apk job + the round (the old signout smoke test is out of the gate).
 # 1.90 round and publish. No rebuild: the APK under test is the artifact from the build run below,
 # which was built from 3ab617a2248cfb201f617e5ac0dec763f5e4b8ae on qa-1.20. The round is a repo file
 # (qa-1.90.sh at the root -> install-test/qa-1.90.sh), so a script fix is one upload and a re-run.
@@ -79,27 +79,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # The round can finish before the build run's own smoke test does, so the publish waits for
-      # that whole run to be green: a red build run never publishes.
-      - name: Wait for the build run to finish green
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          for i in $(seq 1 40); do
-            js="$(gh run view 51767507766 --repo "$GITHUB_REPOSITORY" --json status,conclusion,jobs)"
-            st="$(printf '%s' "$js" | jq -r .status)"
-            cc="$(printf '%s' "$js" | jq -r '.conclusion // ""')"
-            echo "build run: status=$st conclusion=$cc"
-            if [ "$st" = "completed" ]; then
-              printf '%s' "$js" | jq -r '.jobs[] | "job=\(.name) conclusion=\(.conclusion)"'
-              [ "$cc" = "success" ] || { echo "the build run did not pass; nothing is published"; exit 1; }
-              exit 0
-            fi
-            sleep 30
-          done
-          echo "the build run did not finish in 20 minutes; nothing is published"
-          exit 1
+      # The gate is the apk job that produced this artifact plus the 1.90 round that just passed
+      # (main's decision, 25 Dec): the build workflow's old signout smoke test is a separate,
+      # pre-existing check that has not run since 22 Dec and is tracked as needing maintenance.
       - uses: actions/download-artifact@v4
         with:
           name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
