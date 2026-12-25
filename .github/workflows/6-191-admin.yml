@@ -1,0 +1,99 @@
+# 1.91 round: the desk reaches its tabs (the welcome tour is walked first), the "Needs a pickup time"
+# badge and the three-choice dialog, and the desk settings screen that carries the session reads line.
+# Runs against the signed APK of the 1.91 build run, on the live project, with the test admin only.
+name: 1.91 admin desk round
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Build the round script with the tour walked
+        run: |
+          set -eu
+          mkdir -p install-test out-round
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.90-admin.sh" -o install-test/qa-1.90-admin.sh
+          {
+            sed -n '1,191p' install-test/qa-1.90-admin.sh
+            cat <<'TOUR'
+          # A fresh install opens a short tour before the welcome step. Give it time to render, then
+          # walk it: Skip when it is offered, Next otherwise. Every pass logs the screen, so a stuck
+          # tour shows up in the log instead of burning the loop silently.
+          tour_done(){ [ "$(has_text 'Continue as guest')" = yes ] || [ "$(has_exact 'Sign in')" = yes ]; }
+          say "== waiting for the first screen to settle =="
+          sleep 8
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+           if tour_done; then say "tour: the welcome step is on screen (pass $i)"; break; fi
+           if [ "$(has_text 'Skip')" = yes ]; then
+           say "tour: Skip (pass $i)"; xy=$(xy_of "Skip"); [ -n "$xy" ] && adb shell input tap $xy; sleep 5
+           elif [ "$(has_text 'Next')" = yes ]; then
+           say "tour: Next (pass $i)"; xy=$(xy_of "Next"); [ -n "$xy" ] && adb shell input tap $xy; sleep 5
+           else
+           say "tour: nothing to tap (pass $i): $(screen_text | cut -c1-140)"; sleep 3
+           fi
+          done
+          say "-- after the tour: $(screen_text | cut -c1-220)"
+          wait_text "Continue as guest" 20 || wait_exact "Sign in" 10 || say "the welcome step did not appear; the screen says: $(screen_text | cut -c1-200)"
+          TOUR
+            sed -n '203,254p' install-test/qa-1.90-admin.sh
+            cat <<'SETT'
+          say "== the desk settings screen carries the session reads line =="
+          ensure_app >/dev/null 2>&1
+          for w in Settings Profile Account; do
+           if [ "$(has_text "$w")" = yes ]; then say "opening $w"; xy=$(xy_of "$w"); [ -n "$xy" ] && adb shell input tap $xy; sleep 6; break; fi
+          done
+          adb exec-out screencap -p > "$OUTD/a6-desk-settings.png"
+          say "-- desk settings: $(screen_text | cut -c1-400)"
+          SETT
+            sed -n '255,257p' install-test/qa-1.90-admin.sh
+          } > install-test/qa-1.91-admin.sh
+          chmod +x install-test/qa-1.91-admin.sh
+          bash -n install-test/qa-1.91-admin.sh
+          grep -c . install-test/qa-1.91-admin.sh
+      - name: Take the signed APK from the 1.91 build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          run=51808235638
+          name=$(gh api "repos/${{ github.repository }}/actions/runs/$run/artifacts" --jq '.artifacts[0].name')
+          echo "artifact: $name"
+          gh run download "$run" -n "$name" -D out-round
+          ls -l out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the round on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.91-admin.sh
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.91-admin
+          path: |
+            out-round/*.png
+            out-round/*.txt
+            out-round/*.xml
+          retention-days: 7
