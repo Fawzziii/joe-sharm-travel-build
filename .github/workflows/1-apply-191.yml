@@ -1,0 +1,48 @@
+# 1.91 items 2+3: the reviews read carries hidden == false, and the session-reads line moves to the
+# desk's own settings screen. Applies the patch, compiles it, commits only if it compiled.
+name: 1.91 apply items 2-3 (reviews read + session reads)
+on:
+  push:
+    paths: ['.github/workflows/1-apply-191.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the patch
+        run: |
+          set -eu
+          base64 -d > /tmp/item.patch <<'B64EOF'
+          ZGlmZiAtLWdpdCBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvQWRtaW5FeHRyYS5qYXZhIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9BZG1pbkV4dHJhLmphdmEKaW5kZXggMzMyYzM2Ni4uYWIyODRmMiAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9BZG1pbkV4dHJhLmphdmEKKysrIGIvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9BZG1pbkV4dHJhLmphdmEKQEAgLTIxODQsNiArMjE4NCwxNCBAQCBjbGFzcyBBZG1pbkV4dHJhIHsKICAgICAgICAgc3JvdyhtLCBjLCBtLlQoImN1cnJlbmN5X2xibCIpLCAiVVNEIik7CiAgICAgICAgIGMuYWRkVmlldyhzZGl2KG0pKTsKICAgICAgICAgc3JvdyhtLCBjLCBtLlQoInZlcnNpb25fd29yZCIpLCBtLmFwcFZlcnNpb24oKSk7CisgICAgICAgIC8vIFRoZSBkZXNrIG9ubHk6IGhvdyBtYW55IGRvY3VtZW50cyB0aGlzIHNlc3Npb24gaGFzIGFjdHVhbGx5IHJlYWQsIHNvIGEgcGVyZm9ybWFuY2UgY2xhaW0KKyAgICAgICAgLy8gaXMgbWVhc3VyZWQgb24gYSBwaG9uZSBpbnN0ZWFkIG9mIGVzdGltYXRlZCBvbiBwYXBlci4gSXQgbGl2ZXMgaGVyZSwgb24gdGhlIGRlc2sncyBvd24KKyAgICAgICAgLy8gc2V0dGluZ3Mgc2NyZWVuLCBub3Qgb24gdGhlIGd1ZXN0J3MgYWNjb3VudCBzY3JlZW4gd2hlcmUgb25seSBhbiBhZG1pbiBldmVyIHNhdyBpdC4KKyAgICAgICAgaWYgKG0uc3RvcmUuY2xvdWQgIT0gbnVsbCkgeworICAgICAgICAgICAgVGV4dFZpZXcgcmQgPSBtLnR2KFN0cmluZy5mb3JtYXQoamF2YS51dGlsLkxvY2FsZS5VUywgbS5UKCJzZXNzaW9uX3JlYWRzIiksIG0ubmQoU3RyaW5nLnZhbHVlT2YobS5zdG9yZS5jbG91ZC5zZXNzaW9uUmVhZHMoKSkpKSwgMTMsIE1haW5BY3Rpdml0eS5NVVRFRCwgZmFsc2UpOworICAgICAgICAgICAgcmQuc2V0R3Jhdml0eShhbmRyb2lkLnZpZXcuR3Jhdml0eS5DRU5URVIpOworICAgICAgICAgICAgYy5hZGRWaWV3KHJkLCBtLmxwKDYpKTsKKyAgICAgICAgfQogICAgICAgICBiLmFkZFZpZXcoYywgbS5scCgwKSk7CiAgICAgICAgIC8vIFRoZSBzYW1wbGUgbm90aWZpY2F0aW9uczogdGhlIGRlc2sncyBvd24gbGlzdCBvbmx5LCBub3RoaW5nIGlzIHNlbnQgdG8gYW55Ym9keSBlbHNlLgogICAgICAgICAvLyBUbyByZXRpcmUgaXQsIGRlbGV0ZSB0aGlzIG9uZSBibG9jayBhbmQgdGhlIHRlc3ROb3RpZnMoKSBtZXRob2QuCmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL0Nsb3VkU3RvcmUuamF2YSBiL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvQ2xvdWRTdG9yZS5qYXZhCmluZGV4IDc1N2YxYjYuLjFhZDk2NTEgMTAwNjQ0Ci0tLSBhL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvQ2xvdWRTdG9yZS5qYXZhCisrKyBiL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvQ2xvdWRTdG9yZS5qYXZhCkBAIC0xMjIwLDcgKzEyMjAsMTAgQEAgZmluYWwgY2xhc3MgQ2xvdWRTdG9yZSB7CiAgICAgcHJpdmF0ZSB2b2lkIGxvYWRNeVJldmlld3MoKXsKICAgICAgICAgZmluYWwgU3RyaW5nIHVpZCA9IHdyaXRlVWlkKCk7CiAgICAgICAgIGlmICh1aWQuaXNFbXB0eSgpKSByZXR1cm47Ci0gICAgICAgIGRiLmNvbGxlY3Rpb24oInJldmlld3MiKS53aGVyZUVxdWFsVG8oInVpZCIsIHVpZCkubGltaXQoNTApLmdldCgpCisgICAgICAgIC8vIGhpZGRlbiA9PSBmYWxzZSBpcyBwYXJ0IG9mIHRoZSBxdWVyeSwgbm90IG9ubHkgb2YgdGhlIHJ1bGU6IEZpcmVzdG9yZSBjYW5ub3QgcHJvdmUgYQorICAgICAgICAvLyBwZXItZG9jdW1lbnQgcnVsZSBvbiBhIHF1ZXJ5IHRoYXQgZG9lcyBub3QgY2FycnkgdGhlIHNhbWUgZmlsdGVyLCBzbyB0aGUgb2xkIHJlYWQgd2FzCisgICAgICAgIC8vIHJlZnVzZWQgb3V0cmlnaHQgKFBFUk1JU1NJT05fREVOSUVEKSBmb3IgZXZlcnkgdG91cmlzdC4gVGhlIGRlc2sgc3RpbGwgcmVhZHMgYWxsIG9mIHRoZW0uCisgICAgICAgIGRiLmNvbGxlY3Rpb24oInJldmlld3MiKS53aGVyZUVxdWFsVG8oInVpZCIsIHVpZCkud2hlcmVFcXVhbFRvKCJoaWRkZW4iLCBmYWxzZSkubGltaXQoNTApLmdldCgpCiAgICAgICAgICAgLmFkZE9uU3VjY2Vzc0xpc3RlbmVyKHFzIC0+IHsKICAgICAgICAgICAgICAgaWYgKHFzID09IG51bGwpIHJldHVybjsKICAgICAgICAgICAgICAgY291bnRlZChxcyk7CmRpZmYgLS1naXQgYS9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1RvdXJpc3RTY3JlZW5zLmphdmEgYi9hcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVsL1RvdXJpc3RTY3JlZW5zLmphdmEKaW5kZXggNmUxN2ViMy4uOTIxNzAzMSAxMDA2NDQKLS0tIGEvYXBwL3NyYy9tYWluL2phdmEvY29tL2pvZXNoYXJtL3RyYXZlbC9Ub3VyaXN0U2NyZWVucy5qYXZhCisrKyBiL2FwcC9zcmMvbWFpbi9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvVG91cmlzdFNjcmVlbnMuamF2YQpAQCAtMjQzLDEzICsyNDMsNiBAQCBhYnN0cmFjdCBjbGFzcyBUb3VyaXN0U2NyZWVucyBleHRlbmRzIEF1dGhTY3JlZW5zIHsKICAgICAgICAgVGV4dFZpZXcgdmVyID0gdHYoIlZlcnNpb24gIiArIEJ1aWxkQ29uZmlnLlZFUlNJT05fTkFNRSwgMTMsIDB4RkY0QTU1NjAsIGZhbHNlKTsKICAgICAgICAgdmVyLnNldEdyYXZpdHkoR3Jhdml0eS5DRU5URVIpOwogICAgICAgICBhYy5hZGRWaWV3KHZlciwgbHAoMjQpKTsKLSAgICAgICAgLy8gVGhlIGRlc2sgb25seTogaG93IG1hbnkgZG9jdW1lbnRzIHRoaXMgc2Vzc2lvbiBoYXMgYWN0dWFsbHkgcmVhZCwgc28gYSBwZXJmb3JtYW5jZSBjbGFpbQotICAgICAgICAvLyBpcyBtZWFzdXJlZCBvbiBhIHBob25lIGluc3RlYWQgb2YgZXN0aW1hdGVkIG9uIHBhcGVyLgotICAgICAgICBpZiAoYWRtaW5VaSgpICYmIHN0b3JlLmNsb3VkICE9IG51bGwpIHsKLSAgICAgICAgICAgIFRleHRWaWV3IHJkID0gdHYoU3RyaW5nLmZvcm1hdChqYXZhLnV0aWwuTG9jYWxlLlVTLCBUKCJzZXNzaW9uX3JlYWRzIiksIG5kKFN0cmluZy52YWx1ZU9mKHN0b3JlLmNsb3VkLnNlc3Npb25SZWFkcygpKSkpLCAxMywgMHhGRjRBNTU2MCwgZmFsc2UpOwotICAgICAgICAgICAgcmQuc2V0R3Jhdml0eShHcmF2aXR5LkNFTlRFUik7Ci0gICAgICAgICAgICBhYy5hZGRWaWV3KHJkLCBscCg2KSk7Ci0gICAgICAgIH0KICAgICAgICAgbGVnYWxMaW5rcyhhYyk7CiAgICAgICAgIGIuYWRkVmlldyhhYywgbHAoMTApKTsKIAo=
+          B64EOF
+          git apply --whitespace=nowarn /tmp/item.patch
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only a patch that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.91: reviews read filters hidden; session reads on the desk screen"
+          git push origin HEAD:qa-1.20
