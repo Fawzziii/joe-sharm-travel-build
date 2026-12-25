@@ -1,0 +1,155 @@
+# 1.90 round and publish. No rebuild: the APK under test is the artifact from the build run below,
+# which was built from 3ab617a2248cfb201f617e5ac0dec763f5e4b8ae on qa-1.20. The round is a repo file
+# (qa-1.90.sh at the root -> install-test/qa-1.90.sh), so a script fix is one upload and a re-run.
+# Publish runs only when the round job succeeds: a failed round never publishes.
+name: 1.90 (round + publish)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/1-190.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  SRC_RUN: "51767507766"
+  SRC_SHA: "3ab617a2248cfb201f617e5ac0dec763f5e4b8ae"
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Take the round script from the repo root
+        run: |
+          set -eu
+          mkdir -p install-test out-round
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.90.sh" -o install-test/qa-1.90.sh
+          chmod +x install-test/qa-1.90.sh
+          bash -n install-test/qa-1.90.sh
+          grep -c "wait_exact" install-test/qa-1.90.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          run-id: 51767507766
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out-round
+      - name: Show the APK under test
+        run: |
+          set -eu
+          find out-round -type f -exec ls -l {} +
+          find out-round -name verification.txt -exec cat {} + | head -20
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Round on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.90.sh
+      - name: Keep the round evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.90-round
+          path: out-round/*.png
+          retention-days: 7
+          if-no-files-found: warn
+
+  publish:
+    needs: round
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # The round can finish before the build run's own smoke test does, so the publish waits for
+      # that whole run to be green: a red build run never publishes.
+      - name: Wait for the build run to finish green
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          for i in $(seq 1 40); do
+            js="$(gh run view 51767507766 --repo "$GITHUB_REPOSITORY" --json status,conclusion,jobs)"
+            st="$(printf '%s' "$js" | jq -r .status)"
+            cc="$(printf '%s' "$js" | jq -r '.conclusion // ""')"
+            echo "build run: status=$st conclusion=$cc"
+            if [ "$st" = "completed" ]; then
+              printf '%s' "$js" | jq -r '.jobs[] | "job=\(.name) conclusion=\(.conclusion)"'
+              [ "$cc" = "success" ] || { echo "the build run did not pass; nothing is published"; exit 1; }
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "the build run did not finish in 20 minutes; nothing is published"
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          run-id: 51767507766
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifact
+      - name: Verify the APK is the 1.90 build that passed the round
+        run: |
+          set -eu
+          find artifact -type f -exec ls -l {} +
+          src="$(find artifact -name '*.apk' | head -n 1)"
+          test -n "$src"
+          ( cd "$(dirname "$src")" && sha256sum -c SHA256SUMS )
+          echo "sha256: $(sha256sum "$src" | awk '{print $1}')"
+          echo "size: $(stat -c%s "$src") bytes"
+          ver="$(find artifact -name verification.txt | head -n 1)"
+          test -n "$ver"
+          cat "$ver" | tail -3
+          grep -q "versionCode='96'" "$ver"
+          grep -q "versionName='1.90'" "$ver"
+          grep -q "3ab617a2248cfb201f617e5ac0dec763f5e4b8ae" "$ver"
+          cp "$src" JoeSharm-Travel-1.90.apk
+          sha256sum JoeSharm-Travel-1.90.apk
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          cat > notes.md <<'NOTES'
+          Joe Sharm Travel 1.90 (96)
+
+          What is new in 1.90:
+          - The free-cancellation window the guest reads now comes from the hours set in the office settings, instead of a fixed 24 hours.
+          - A children count above the seats is no longer quietly saved as zero: the form says how many seats are free, offers to set the count to that number, and will not book it. The same check runs again when the booking is confirmed.
+          - A pickup point typed by the guest now shows the desk a "needs a pickup time" badge with three ways to settle it: type the time, link one of the trip's own pickup points, or mark that the office will contact the guest. Nothing is matched by name.
+          - The guest sees the pickup time on the confirmation, in the booking details and on the booking card, and reads "time to be confirmed" while it is still unknown.
+          - A trip that runs no pickup points no longer asks for one: the field is gone and the trip's own meeting note is shown instead.
+
+          Install: download the APK below and open it on the phone. Android may ask you to allow installs from this source.
+
+          Source commit: 3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          NOTES
+          echo "" >> notes.md
+          echo "APK SHA-256: $(sha256sum JoeSharm-Travel-1.90.apk | awk '{print $1}')" >> notes.md
+          gh release create "v1.90" JoeSharm-Travel-1.90.apk \
+            --repo "${{ github.repository }}" \
+            --target "3ab617a2248cfb201f617e5ac0dec763f5e4b8ae" \
+            --title "Joe Sharm Travel 1.90" \
+            --notes-file notes.md
+      - name: Verify the published asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh release view v1.90 --repo "${{ github.repository }}" \
+            --json tagName,isDraft,assets \
+            --jq '"tag=\(.tagName) draft=\(.isDraft)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
