@@ -1,0 +1,62 @@
+# The test booking carries refundAmount + refundSetAt while this runs (set by the agent, reverted right after).
+# Focused 1.90 check: the children count above the seats. Same artifact as the published build, no rebuild.
+name: 1.91 focused item 1 (refund push, app closed)
+
+on:
+  push:
+    branches: [qa-1.20]
+    paths: ['.github/workflows/4-191-refund.yml', 'qa-1.91-refund.sh']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          persist-credentials: false
+      - name: Take the script from the repo root
+        run: |
+          set -eu
+          mkdir -p install-test out-round
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/qa-1.20/qa-1.91-refund.sh" -o install-test/qa-1.91-refund.sh
+          chmod +x install-test/qa-1.91-refund.sh
+          bash -n install-test/qa-1.91-refund.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-sharm-signed-apk-3ab617a2248cfb201f617e5ac0dec763f5e4b8ae
+          run-id: 51767507766
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out-round
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the check on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ZZ_PASS: ${{ secrets.ZZ_PASS }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
+          script: bash install-test/qa-1.91-refund.sh
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe-sharm-1.91-refund
+          path: |
+            out-round/*.png
+            out-round/*.txt
+            out-round/*.xml
+          retention-days: 7
+          if-no-files-found: warn
