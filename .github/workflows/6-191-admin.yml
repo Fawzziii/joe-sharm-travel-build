@@ -5,6 +5,8 @@ name: 1.91 admin desk round
 
 on:
   workflow_dispatch:
+  push:
+    paths: [".github/workflows/6-191-admin.yml"]
 
 permissions:
   contents: read
