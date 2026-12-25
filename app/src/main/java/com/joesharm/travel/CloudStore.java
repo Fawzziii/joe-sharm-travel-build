@@ -1220,7 +1220,10 @@ final class CloudStore {
     private void loadMyReviews(){
         final String uid = writeUid();
         if (uid.isEmpty()) return;
-        db.collection("reviews").whereEqualTo("uid", uid).limit(50).get()
+        // hidden == false is part of the query, not only of the rule: Firestore cannot prove a
+        // per-document rule on a query that does not carry the same filter, so the old read was
+        // refused outright (PERMISSION_DENIED) for every tourist. The desk still reads all of them.
+        db.collection("reviews").whereEqualTo("uid", uid).whereEqualTo("hidden", false).limit(50).get()
           .addOnSuccessListener(qs -> {
               if (qs == null) return;
               counted(qs);

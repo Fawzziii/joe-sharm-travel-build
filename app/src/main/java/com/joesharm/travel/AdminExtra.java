@@ -2184,6 +2184,14 @@ class AdminExtra {
         srow(m, c, m.T("currency_lbl"), "USD");
         c.addView(sdiv(m));
         srow(m, c, m.T("version_word"), m.appVersion());
+        // The desk only: how many documents this session has actually read, so a performance claim
+        // is measured on a phone instead of estimated on paper. It lives here, on the desk's own
+        // settings screen, not on the guest's account screen where only an admin ever saw it.
+        if (m.store.cloud != null) {
+            TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(m.store.cloud.sessionReads()))), 13, MainActivity.MUTED, false);
+            rd.setGravity(android.view.Gravity.CENTER);
+            c.addView(rd, m.lp(6));
+        }
         b.addView(c, m.lp(0));
         // The sample notifications: the desk's own list only, nothing is sent to anybody else.
         // To retire it, delete this one block and the testNotifs() method.
