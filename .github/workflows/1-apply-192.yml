@@ -1,0 +1,81 @@
+# The App card: Currency / Version / Session reads inside the screen that "App settings >" opens,
+# under the version row. Temporary labels are the existing string keys; Muse's wording replaces
+# them before any build. Applies the edit and compiles it, commits only if it compiled.
+name: 1.91b apply (App card in App settings)
+
+on:
+  push:
+    paths: ['.github/workflows/1-apply-192.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the edit
+        run: |
+          set -eu
+          python3 - <<'PY'
+          p='app/src/main/java/com/joesharm/travel/AdminExtra.java'
+          s=open(p,encoding='utf-8').read()
+          anchor='        b.addView(up, m.lp(8));\n'
+          assert s.count(anchor)==1, 'anchor count %d' % s.count(anchor)
+          card = anchor + '''
+                  // ---- 6. the app itself: the facts the desk asks about this phone, under the version row
+                  b.addView(m.sectionHead(m.T("settings_app")), m.lp(18));
+                  LinearLayout appc = m.cardPlain(0, 4);
+                  srow(m, appc, m.T("currency_lbl"), "USD");
+                  appc.addView(sdiv(m));
+                  srow(m, appc, m.T("version_word"), m.appVersion());
+                  appc.addView(sdiv(m));
+                  if (cs != null) {
+                      TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(cs.sessionReads()))), 13, MainActivity.MUTED, false);
+                      rd.setGravity(android.view.Gravity.CENTER);
+                      appc.addView(rd, m.lp(6));
+                  }
+                  b.addView(appc, m.lp(8));
+          '''
+          s=s.replace(anchor, card)
+          dead='''        // The desk only: how many documents this session has actually read, so a performance claim
+                  // is measured on a phone instead of estimated on paper. It lives here, on the desk's own
+                  // settings screen, not on the guest's account screen where only an admin ever saw it.
+                  if (m.store.cloud != null) {
+                      TextView rd = m.tv(String.format(java.util.Locale.US, m.T("session_reads"), m.nd(String.valueOf(m.store.cloud.sessionReads()))), 13, MainActivity.MUTED, false);
+                      rd.setGravity(android.view.Gravity.CENTER);
+                      c.addView(rd, m.lp(6));
+                  }
+          '''
+          assert dead in s, 'dead block not found'
+          s=s.replace(dead,'')
+          open(p,'w',encoding='utf-8').write(s)
+          print('patched')
+          PY
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only an edit that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.91b: the App card (currency, version, session reads) on the App settings screen"
+          git push origin HEAD:qa-1.20
