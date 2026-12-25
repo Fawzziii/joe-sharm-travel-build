@@ -6,7 +6,7 @@ name: 1.90 focused item 1 (cancel hours)
 on:
   push:
     branches: [qa-1.20]
-    paths: ['.github/workflows/3-190-item1.yml']
+    paths: ['.github/workflows/3-190-item1.yml', 'qa-1.90-item1.sh']
 
 permissions:
   contents: read
