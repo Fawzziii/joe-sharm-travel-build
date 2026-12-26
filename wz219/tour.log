@@ -1,0 +1,72 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+##### A. can the deleted account sign in again? (no dialog clearing, so the error text survives) #####
+ FOCUS after launch: com.joesharmtravel.app
+MISS text among: Sign in تسجيل الدخول
+ MISS exact 'Sign in'
+MISS field 0
+MISS field 1
+shot 193-del3-signin-filled-s10
+saved xml 193-del3-signin-filled-s10
+ md5-ok 193-del3-signin-filled-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+MISS text among: Sign in تسجيل الدخول
+ bottom CTA at [540 1359]
+shot 193-del3-signin-attempt-s10
+saved xml 193-del3-signin-attempt-s10
+ md5-ok 193-del3-signin-attempt-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: SIGNIN-ATTEMPT ---
+ NODE COUNT SIGNIN-ATTEMPT: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS +14s: com.joesharmtravel.app
+shot 193-del3-signin-attempt2-s10
+saved xml 193-del3-signin-attempt2-s10
+ md5-ok 193-del3-signin-attempt2-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: SIGNIN-ATTEMPT2 ---
+ NODE COUNT SIGNIN-ATTEMPT2: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS +26s: com.joesharmtravel.app
+ GREP wrong/not found/invalid/Error/error/deleted/Welcome/Continue as guest/Sign in: NONE
+##### B. admin: HKZD2S now #####
+shot 193-del3-admin-after-signin-s10
+saved xml 193-del3-admin-after-signin-s10
+ !! DUP 193-del3-admin-after-signin-s10 identical to 193-del3-signin-attempt2-s10.png
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-AFTER-SIGNIN ---
+ NODE COUNT ADMIN-AFTER-SIGNIN: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+MISS text among: Bookings حجوزاتي
+shot 193-del3-admin-bookings-s10
+saved xml 193-del3-admin-bookings-s10
+ !! DUP 193-del3-admin-bookings-s10 identical to 193-del3-admin-after-signin-s10.png
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ CARD STATUS: NONE
+shot 193-del3-admin-search-s10
+saved xml 193-del3-admin-search-s10
+ md5-ok 193-del3-admin-search-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS: com.joesharmtravel.app
+ CARD STATUS: NONE
+ GREP HKZD2S/Tiran/Test Delete/Deleted user/Pickup point/Booked on: NONE
+no crash
+##### DONE #####
