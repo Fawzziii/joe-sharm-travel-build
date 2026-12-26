@@ -1,0 +1,54 @@
+# 1.92 version bump: versionCode 98, versionName 1.92. Applies the edit, compiles it, commits only
+# if it compiled. No build, no tag, no publish.
+name: 1.92 version bump (98)
+on:
+  push:
+    paths: ['.github/workflows/4-bump-192.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the bump
+        run: |
+          set -eu
+          base64 -d > /tmp/b.py <<'B64EOF'
+          aW1wb3J0IGlvCnAgPSAnYXBwL2J1aWxkLmdyYWRsZScKcyA9IGlvLm9wZW4ocCwgZW5jb2Rpbmc9
+          J3V0Zi04JykucmVhZCgpCmFzc2VydCBzLmNvdW50KCd2ZXJzaW9uQ29kZSA5NycpID09IDEsIHMu
+          Y291bnQoJ3ZlcnNpb25Db2RlIDk3JykKYXNzZXJ0IHMuY291bnQoInZlcnNpb25OYW1lICcxLjkx
+          JyIpID09IDEsIHMuY291bnQoInZlcnNpb25OYW1lICcxLjkxJyIpCnMgPSBzLnJlcGxhY2UoJ3Zl
+          cnNpb25Db2RlIDk3JywgJ3ZlcnNpb25Db2RlIDk4JykucmVwbGFjZSgidmVyc2lvbk5hbWUgJzEu
+          OTEnIiwgInZlcnNpb25OYW1lICcxLjkyJyIpCmlvLm9wZW4ocCwgJ3cnLCBlbmNvZGluZz0ndXRm
+          LTgnLCBuZXdsaW5lPSdcbicpLndyaXRlKHMpCnByaW50KCdidW1wZWQgdG8gMS45MiAoOTgpJykK
+          B64EOF
+          python3 /tmp/b.py
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only a bump that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.92: version 1.92 (98)"
+          git push origin HEAD:qa-1.20
