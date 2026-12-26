@@ -1,0 +1,76 @@
+# 1.92 prep: the share link moves to the domain that actually serves the site, and the App Links
+# host follows it. Also prints the signing certificate SHA-256, which is what assetlinks.json needs.
+# Compiles and commits only if it compiled. No build, no publish.
+name: 1.92 prep (share domain + cert fingerprint)
+
+on:
+  push:
+    paths: ['.github/workflows/1-apply-194.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the domain change
+        run: |
+          set -eu
+          python3 - <<'PY'
+          p='app/src/main/java/com/joesharm/travel/Extras.java'
+          s=open(p,encoding='utf-8').read()
+          old='static final String WEB_HOST = "joe-sharm-travel-demo.web.app";'
+          new='static final String WEB_HOST = "joe-sharm-travel.pages.dev";'
+          assert old in s, 'WEB_HOST not found'
+          s=s.replace(old,new)
+          open(p,'w',encoding='utf-8').write(s)
+          m='app/src/main/AndroidManifest.xml'
+          a=open(m,encoding='utf-8').read()
+          om='android:host="joe-sharm-travel-demo.web.app"'
+          nm='android:host="joe-sharm-travel.pages.dev"'
+          assert om in a, 'manifest host not found'
+          a=a.replace(om,nm)
+          open(m,'w',encoding='utf-8').write(a)
+          print('domain changed')
+          PY
+          git diff --stat
+      - name: Print the signing certificate fingerprint
+        env:
+          KS_B64: ${{ secrets.JS_KS_B64 }}
+          JS_KS_ALIAS: ${{ secrets.JS_KS_ALIAS }}
+          JS_KS_PASS: ${{ secrets.JS_KS_PASS }}
+        run: |
+          set -eu
+          umask 077
+          ks="$(mktemp "$RUNNER_TEMP/joe-sharm.XXXXXX")"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$KS_B64" | base64 --decode > "$ks"
+          keytool -list -v -keystore "$ks" -alias "$JS_KS_ALIAS" -storepass "$JS_KS_PASS" \
+            | grep -E "SHA256:|Owner:|Valid from" | sed 's/^ *//'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only an edit that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.92 prep: share links and App Links move to joe-sharm-travel.pages.dev"
+          git push origin HEAD:qa-1.20
