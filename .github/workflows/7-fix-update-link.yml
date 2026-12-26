@@ -26,27 +26,26 @@ jobs:
           set -eu
           python3 - <<'PY'
           p='.github/workflows/5-publish-release.yml'
-          s=open(p,encoding='utf-8').read()
-          old='''          gh release create "${{ inputs.tag }}" "$APK" \\
-                    --repo "${{ github.repository }}" \\
-                    --target "${{ inputs.commit }}" \\
-                    --title "Joe Sharm Travel 1.91" \\
-                    --notes-file notes.md'''
-          new='''          ver="${{ inputs.tag }}"
-                    ver="${ver#v}"
-                    gh release create "${{ inputs.tag }}" "$APK" \\
-                    --repo "${{ github.repository }}" \\
-                    --target "${{ inputs.commit }}" \\
-                    --title "Joe Sharm Travel ${ver}" \\
-                    --notes-file notes.md
-                    # The app builds its download link from the version name, so the numbered name
-                    # has to exist next to the artifact name the build uploaded.
-                    cp "$APK" "JoeSharm-Travel-${ver}.apk"
-                    gh release upload "${{ inputs.tag }}" "JoeSharm-Travel-${ver}.apk" \\
-                    --repo "${{ github.repository }}" --clobber'''
-          assert old in s, 'release step not found'
-          s=s.replace(old,new)
-          open(p,'w',encoding='utf-8').write(s)
+          lines=open(p,encoding='utf-8').read().split('\n')
+          idx=[k for k,l in enumerate(lines) if 'gh release create' in l]
+          assert len(idx)==1, 'release create lines: %d' % len(idx)
+          i=idx[0]
+          j=i
+          while '--notes-file' not in lines[j]:
+              j+=1
+          TAGREF='$'+'{{ inputs.tag }}'
+          REPO='$'+'{{ github.repository }}'
+          tail=['          # The app builds its download link from the version name, so the numbered name',
+                '          # has to exist next to the artifact name the build uploaded.',
+                '          cp "$APK" "JoeSharm-Travel-${ver}.apk"',
+                '          gh release upload "'+TAGREF+'" "JoeSharm-Travel-${ver}.apk" \\',
+                '            --repo "'+REPO+'" --clobber']
+          lines[j+1:j+1]=tail
+          lines[i:i]=['          ver="'+TAGREF+'"','          ver="${ver#v}"']
+          for k,l in enumerate(lines):
+              if '--title "Joe Sharm Travel' in l:
+                  lines[k]='            --title "Joe Sharm Travel ${ver}" \\'
+          open(p,'w',encoding='utf-8').write('\n'.join(lines))
           print('publish workflow patched')
           PY
           git diff --stat
