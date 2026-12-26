@@ -377,7 +377,11 @@ public class Store {
             b.startAt = o.optString("startAt", "");
             b.seats = o.optInt("seats", 1); b.ts = o.optLong("ts"); b.pickup = o.optString("pickup");
             b.pickupTime = o.optString("pickupTime", ""); b.pickupSet = o.optLong("pickupSet", 0); b.phone = o.optString("phone"); b.usedAt = o.optLong("usedAt"); b.scannedBy = o.optString("scannedBy");
-            b.amount = o.optLong("amount"); b.amountUsd = o.optLong("amountUSD", 0);
+            b.amount = o.optLong("amount");
+            // A booking carries its dollars as amountUSD; amountUsd is read as a fallback so a
+            // document written by another path still shows its dollars instead of zero.
+            b.amountUsd = o.optLong("amountUSD", 0);
+            if (b.amountUsd == 0) b.amountUsd = o.optLong("amountUsd", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.cancelledAt = o.optLong("cancelledAt");
             b.refundKnown = o.has("refundAmount");
@@ -416,10 +420,14 @@ public class Store {
         }
         static Payment from(JSONObject o) {
             Payment p = new Payment();
-            p.amount = o.optLong("amount"); p.amountUsd = o.optLong("amountUSD", 0);
+            p.amount = o.optLong("amount");
             p.ts = o.optLong("ts"); p.by = o.optString("by");
             p.opId = o.optString("opId");
+            // A payment map stores its dollars as amountUsd, the only spelling the rules accept;
+            // amountUSD is read as a fallback for anything written before that. The old code read
+            // only amountUSD here, so every instalment in the live data showed 0 dollars.
             p.amountUsd = o.optLong("amountUsd", 0);
+            if (p.amountUsd == 0) p.amountUsd = o.optLong("amountUSD", 0);
             return p;
         }
     }
