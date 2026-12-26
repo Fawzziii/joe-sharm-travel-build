@@ -2338,7 +2338,7 @@ public class AppTest {
         MainActivity a = seeded(0);
         Store.Trip t = a.store.trips().get(0);
         a.openTripLink(new android.content.Intent(android.content.Intent.ACTION_VIEW,
-                android.net.Uri.parse("https://joe-sharm-travel-demo.web.app/trip/" + t.id)));
+                android.net.Uri.parse("https://joe-sharm-travel.pages.dev/trip/" + t.id)));
         assertEquals("trip", a.screen);
         assertEquals(t.id, a.curTrip);
         a.screen = "home";
