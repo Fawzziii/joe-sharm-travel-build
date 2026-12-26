@@ -1556,6 +1556,14 @@ abstract class UiWidgets extends UiBase {
 
 
     String tripMoneyTimes(Store.Trip t, int seats) { return amountWithCode(usdOf(t) * Math.max(1, seats), "USD"); }
+    /** The same total, with the child seats priced at the trip's own child price. */
+    String tripMoneySeatsKids(Store.Trip t, int seats, int kids) {
+        int n = Math.max(1, seats);
+        long usd = usdOf(t) * n;
+        int k = Math.max(0, Math.min(kids, n));
+        if (t != null && t.childPrice > 0 && k > 0) usd -= Math.max(0, usdOf(t) - usdChildOf(t)) * k;
+        return amountWithCode(usd, "USD");
+    }
 
 
     String tripChildMoney(Store.Trip t) { return amountWithCode(usdChildOf(t), "USD"); }

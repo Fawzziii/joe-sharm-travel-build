@@ -611,6 +611,36 @@ abstract class ExtraScreens extends TouristScreens {
         qrow.addView(plus, new LinearLayout.LayoutParams(dp(48), dp(48)));
         if (rtl()) mirrorRow(qrow);
         qc.addView(qrow);
+        // Child seats are priced by the trip itself, so the stepper only exists where the trip
+        // has a child price, and it can never go past the people on the booking.
+        if (t.childPrice > 0) {
+            LinearLayout krow = new LinearLayout(this);
+            krow.setGravity(Gravity.CENTER_VERTICAL);
+            krow.addView(tv(T("children"), 13, INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            GradientDrawable kd1 = new GradientDrawable();
+            kd1.setColor(0xFFF7F2E8); kd1.setCornerRadius(dp(14)); kd1.setStroke(dp(1), 0xFFEDE6D6);
+            TextView kminus = tv("\u2212", 20, NAVY, true);
+            kminus.setBackground(kd1); kminus.setGravity(Gravity.CENTER);
+            tap(kminus, new Runnable() { public void run() {
+                if (bkChildren > 0) { bkChildren--; paintBooking(); }
+            } });
+            bkKidsTxt = tv("0", 20, NAVY, true);
+            bkKidsTxt.setGravity(Gravity.CENTER);
+            GradientDrawable kd2 = new GradientDrawable();
+            kd2.setColor(0xFFF7F2E8); kd2.setCornerRadius(dp(14)); kd2.setStroke(dp(1), 0xFFEDE6D6);
+            TextView kplus = tv("+", 20, NAVY, true);
+            kplus.setBackground(kd2); kplus.setGravity(Gravity.CENTER);
+            bkKidsPlus = kplus;
+            tap(kplus, new Runnable() { public void run() {
+                if (bkChildren < bkSeats) { bkChildren++; paintBooking(); }
+                else toast(kidsMaxText(bkSeats));
+            } });
+            krow.addView(kminus, new LinearLayout.LayoutParams(dp(48), dp(48)));
+            krow.addView(bkKidsTxt, new LinearLayout.LayoutParams(dp(36), dp(48)));
+            krow.addView(kplus, new LinearLayout.LayoutParams(dp(48), dp(48)));
+            if (rtl()) mirrorRow(krow);
+            qc.addView(krow);
+        }
         b.addView(qc, lp(10));
 
         // 3. the price in the chosen currency, with the paid and remaining split
@@ -965,11 +995,16 @@ abstract class ExtraScreens extends TouristScreens {
         bkLeftTxt.setVisibility(noSlot ? View.VISIBLE : View.GONE);
         bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));
         if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);
+        if (bkKidsTxt != null) {
+            if (bkChildren > bkSeats) bkChildren = bkSeats;
+            bkKidsTxt.setText(nd(String.valueOf(bkChildren)));
+            if (bkKidsPlus != null) bkKidsPlus.setAlpha(bkChildren >= bkSeats ? 0.45f : 1f);
+        }
         // The label is the total, full stop: the number of people sits on its own row above.
         if (bkPriceSeen <= 0) bkPriceSeen = usdOf(t);
         bkTotalLbl.setText(nd(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a")));
-        bkTotalTxt.setText(tripMoneyTimes(t, bkSeats));
-        if (bkBarTotal != null) bkBarTotal.setText(tripMoneyTimes(t, bkSeats));
+        bkTotalTxt.setText(tripMoneySeatsKids(t, bkSeats, bkChildren));
+        if (bkBarTotal != null) bkBarTotal.setText(tripMoneySeatsKids(t, bkSeats, bkChildren));
     }
 
 

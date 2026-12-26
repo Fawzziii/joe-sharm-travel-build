@@ -418,6 +418,7 @@ abstract class UiBase extends Activity {
 
 
     int bkSeats = 1;
+    int bkChildren = 0;
 
 
     EditText bkPickup;
@@ -452,7 +453,7 @@ abstract class UiBase extends Activity {
     Flow bkTimesBox;
 
 
-    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt, bkPlusBtn;
+    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt, bkPlusBtn, bkKidsTxt, bkKidsPlus;
 
 
 

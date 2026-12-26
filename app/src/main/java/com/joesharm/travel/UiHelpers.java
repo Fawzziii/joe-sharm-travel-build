@@ -389,7 +389,7 @@ abstract class UiHelpers extends UiWidgets {
         if (sp == null || curTrip == null || curTrip.isEmpty()) return;
         sp.edit().putString("bk_trip", curTrip)
                 .putString("bk_date", bkDate).putString("bk_time", bkTime)
-                .putInt("bk_seats", bkSeats).putString("bk_pickup", bkPickupText).apply();
+                .putInt("bk_seats", bkSeats).putInt("bk_children", bkChildren).putString("bk_pickup", bkPickupText).apply();
     }
 
 
@@ -519,6 +519,7 @@ abstract class UiHelpers extends UiWidgets {
         bkDate = first.length() >= 10 ? first.substring(0, 10) : "";
         bkTime = first.length() > 11 ? first.substring(11).trim() : "";
         bkSeats = 1;
+        bkChildren = 0;
         bkPickup = null;
         bkPickupText = "";
         // Android may have killed the app while this form was half filled: put it back.
@@ -527,6 +528,7 @@ abstract class UiHelpers extends UiWidgets {
             String slot = tm == null || tm.isEmpty() ? d : d + " " + tm;
             if (!d.isEmpty() && store.departure(t.id, slot) != null) { bkDate = d; bkTime = tm; }
             bkSeats = Math.max(1, sp.getInt("bk_seats", 1));
+            bkChildren = Math.max(0, Math.min(bkSeats, sp.getInt("bk_children", 0)));
             bkPickupText = sp.getString("bk_pickup", "");
         }
         screen = "book";
@@ -630,7 +632,7 @@ abstract class UiHelpers extends UiWidgets {
                 if (busy) return;
                 busy = true;
                 setBusy(go, true, T("busy_booking"));
-                store.book(t.id, count, 0, li, place, selected, new CloudStore.Done<Store.Booking>() {
+                store.book(t.id, count, Math.max(0, Math.min(bkChildren, count)), li, place, selected, new CloudStore.Done<Store.Booking>() {
                     public void ok(Store.Booking b) {
                         busy = false;
                         setBusy(go, false, null);
