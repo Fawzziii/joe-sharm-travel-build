@@ -1,0 +1,3 @@
+release v1.93
+/tmp/apk/v207.apk 6868604
+caf710ea5c70fe54aceb5142ecc269705431222c7e5164d5143dd64749d9263a  /tmp/apk/v207.apk
