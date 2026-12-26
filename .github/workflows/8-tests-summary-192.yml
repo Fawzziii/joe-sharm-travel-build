@@ -1,0 +1,49 @@
+# 1.92 diagnosis 2: run the unit tests un-masked and write every failing test and its message into the
+# run summary, which the run page shows. No build, no commit, no publish.
+name: 1.92 unit test failures to the summary
+on:
+  push:
+    paths: ['.github/workflows/8-tests-summary-192.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: Run the unit tests (this is allowed to fail the job)
+        run: bash ./gradlew :app:testDebugUnitTest --no-daemon
+      - name: Write the failures into the run summary
+        if: always()
+        run: |
+          set -u
+          shopt -s nullglob
+          files=(app/build/test-results/testDebugUnitTest/*.xml)
+          {
+            echo "## unit tests"
+            echo "report files: ${#files[@]}"
+            echo '```'
+            grep -h -B1 '<failure' "${files[@]}" 2>/dev/null | head -60 || echo "no failure blocks"
+            echo '```'
+            echo "totals:"
+            echo '```'
+            grep -h -o 'tests="[0-9]*" skipped="[0-9]*" failures="[0-9]*" errors="[0-9]*"' "${files[@]}" 2>/dev/null | head -10 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
