@@ -1,0 +1,56 @@
+# 1.92: the trip-link test still used the retired web.app host. The app moved to pages.dev in 7515ab1e,
+# so the test's link is updated and nothing else in it changes. The unit tests must pass before the commit.
+name: 1.92 trip link test host
+on:
+  push:
+    paths: ['.github/workflows/9-fixtest-192.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the edit
+        run: |
+          set -eu
+          base64 -d > /tmp/ft.py <<'B64EOF'
+          aW1wb3J0IGlvCgpQID0gJ2FwcC9zcmMvdGVzdC9qYXZhL2NvbS9qb2VzaGFybS90cmF2ZWwvQXBw
+          VGVzdC5qYXZhJwpPTEQgPSAnaHR0cHM6Ly9qb2Utc2hhcm0tdHJhdmVsLWRlbW8ud2ViLmFwcC90
+          cmlwLycKTkVXID0gJ2h0dHBzOi8vam9lLXNoYXJtLXRyYXZlbC5wYWdlcy5kZXYvdHJpcC8nCgpz
+          ID0gaW8ub3BlbihQLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKYXNzZXJ0IHMuY291bnQoT0xE
+          KSA9PSAxLCBzLmNvdW50KE9MRCkKYXNzZXJ0IHMuY291bnQoJ2h0dHBzOi8vZXZpbC5leGFtcGxl
+          LmNvbS90cmlwLycpID09IDEKcyA9IHMucmVwbGFjZShPTEQsIE5FVykKaW8ub3BlbihQLCAndycs
+          IGVuY29kaW5nPSd1dGYtOCcsIG5ld2xpbmU9J1xuJykud3JpdGUocykKcHJpbnQoJ3RyaXBMaW5r
+          T3BlbnNUaGVUcmlwOiB0aGUgc2hhcmVkIGxpbmsgbm93IHBvaW50cyBhdCB0aGUgaG9zdCB0aGUg
+          YXBwIGFjY2VwdHMnKQo=
+          B64EOF
+          python3 /tmp/ft.py
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: The whole suite has to pass
+        run: bash ./gradlew :app:testDebugUnitTest --no-daemon
+      - name: Commit only a green suite
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.92: the trip-link test points at the host the app accepts"
+          git push origin HEAD:qa-1.20
