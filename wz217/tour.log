@@ -1,0 +1,407 @@
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.91
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### A. sign in as the throwaway account #####
+ --- ALL NODES: WELCOME ---
+ NODE COUNT WELCOME: 12
+  1032,63: Joe Sharm Travel
+  1214,63: All kinds of trips, booked in a tap
+  1329,58: Language
+  1422,58: English
+  1422,304: Русский
+  1422,550: Italiano
+  1422,796: العربية
+  1570,58: Sign Up
+  1749,58: Continue with Google
+  1923,276: Already have an account?
+  1923,690: Sign in
+  2027,58: Continue as guest
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+shot 193-del-signin-filled-s10
+saved xml 193-del-signin-filled-s10
+ md5-ok 193-del-signin-filled-s10
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa26dec.del1@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+tap 'Sign in' at [540 1404]
+ --- ALL NODES: AFTER-SIGNIN ---
+ NODE COUNT AFTER-SIGNIN: 4
+  254,882: Skip
+  1584,74: Find your trip
+  1754,74: Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates.
+  2092,74: Next
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+ --- ALL NODES: HOME ---
+ NODE COUNT HOME: 32
+  176,95: Welcome
+  212,594: Favourites
+  212,594: ♡
+  212,721: Notifications
+  212,848: T
+  253,95: Test Delete
+  364,163: Search trips or islands
+  364,912: Filters
+  719,84: Half day  ·  40 USD
+  885,84: Top rated
+  959,84: Speed boat adventure
+  959,928: ›
+  1105,929: See all
+  1112,42: Top rated
+  1547,74: Evening cruise
+  1547,521: Super Safari
+  1678,74: Half day  ·  20 left
+  1678,521: Half day  ·  20 left
+  1771,74: 45 USD
+  1771,246: ★
+  1771,282: 3.5
+  1771,338: (2)
+  1771,521: 60 USD
+  1771,693: ★
+  1771,729: 3.5
+  1771,785: (2)
+  1998,315: Tiran Island boat trip
+  2092,315: Full day  ·  20 left  ·  ★ 3.3 (3)
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+##### B. bookings list before the delete #####
+tap 'Bookings' at [671 2267]
+shot 193-del-bookings-before-s10
+saved xml 193-del-bookings-before-s10
+ md5-ok 193-del-bookings-before-s10
+ ON SCREEN: Bookings | Upcoming trips | Tiran Island boat trip | Booked | HKZD2S | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Show QR | Book again | Cancel booking | Home | Explore | Account
+ --- ALL NODES: BOOKINGS-BEFORE ---
+ NODE COUNT BOOKINGS-BEFORE: 17
+  197,42: Bookings
+  356,42: Upcoming trips
+  529,74: Tiran Island boat trip
+  539,848: Booked
+  617,74: HKZD2S
+  708,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  782,74: Pickup point: GT
+  856,74: Booked on: 26 Dec 2026 · 7:56 PM
+  943,873: 50 USD
+  948,74: Booking total
+  1026,74: Show QR
+  1184,74: Book again
+  1184,540: Cancel booking
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+ GREP HKZD2S/Confirmed/Tiran: Tiran Island boat trip || HKZD2S
+##### C. account screen, then delete #####
+tap 'Account' at [933 2267]
+shot 193-del-account-s10
+saved xml 193-del-account-s10
+ md5-ok 193-del-account-s10
+ ON SCREEN: Account | T | Test Delete | qa26dec.del1@gmail.com | Tourist | Language | English | Русский | Italiano | العربية | Trip reminders | Remind me 20 hours before the trip | Your invite code | JSRMDM2 | ⎘ | Share the code with a friend. They write it when they book. | Share on WhatsApp | Replay app tour | Home | Explore | Bookings
+ --- ALL NODES: ACCOUNT ---
+ NODE COUNT ACCOUNT: 22
+  223,42: Account
+  441,243: Test Delete
+  475,95: T
+  475,803: Tourist
+  560,243: qa26dec.del1@gmail.com
+  758,95: Language
+  862,95: English
+  862,325: Русский
+  862,555: Italiano
+  862,786: العربية
+  1110,95: Trip reminders
+  1201,95: Remind me 20 hours before the trip
+  1383,79: Your invite code
+  1476,879: ⎘
+  1497,121: JSRMDM2
+  1640,79: Share the code with a friend. They write it when they book.
+  1738,79: Share on WhatsApp
+  1969,84: Replay app tour
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+MISS text among: Delete my account احذف حسابي
+ no delete row yet, scrolling (step 1)
+MISS text among: Delete my account احذف حسابي
+ no delete row yet, scrolling (step 1)
+tap 'Delete my account' at [540 1913]
+ delete row tapped on step 1
+shot 193-del-dialog-before-s10
+saved xml 193-del-dialog-before-s10
+ md5-ok 193-del-dialog-before-s10
+ ON SCREEN: Delete your account? | This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone. | Delete | Keep my account
+ TXT: Delete your account? | This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone. | Delete | Keep my account
+ --- ALL NODES: DELETE-BEFORE ---
+ NODE COUNT DELETE-BEFORE: 4
+  870,173: Delete your account?
+  1013,173: This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone.
+  1316,173: Delete
+  1489,173: Keep my account
+ GREP Delete your account/cannot be undone/تحذف: Delete your account? || This clears your profile, your favourites and your saved details, and you will be signed out. Bookings you already made stay on record for the guide and the office. This cannot be undone.
+ tapx 'Delete' at [540 1389]
+shot 193-del-dialog-confirm-s10
+saved xml 193-del-dialog-confirm-s10
+ md5-ok 193-del-dialog-confirm-s10
+ ON SCREEN: Delete your account? This cannot be undone. | Cancel | Delete
+ TXT: Delete your account? This cannot be undone. | Cancel | Delete
+ --- ALL NODES: DELETE-CONFIRM ---
+ NODE COUNT DELETE-CONFIRM: 3
+  1066,173: Delete your account? This cannot be undone.
+  1267,220: Cancel
+  1267,486: Delete
+ GREP Delete/احذف/Sign in again/ادخل تاني: Delete your account? This cannot be undone. || Delete
+ tapx 'Delete' at [672 1330]
+shot 193-del-after-confirm-s10
+saved xml 193-del-after-confirm-s10
+ md5-ok 193-del-after-confirm-s10
+ ON SCREEN: Action could not finish | You are not allowed to do this. | Close
+ TXT: Action could not finish | You are not allowed to do this. | Close
+ --- ALL NODES: DELETE-AFTER ---
+ NODE COUNT DELETE-AFTER: 3
+  1904,53: Action could not finish
+  2036,53: You are not allowed to do this.
+  2140,53: Close
+ GREP deleted/اتحذف/Sign in again/ادخل تاني/could not/مقدرناش: Action could not finish
+##### D. wait for the worker, then the admin looks at HKZD2S #####
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+tap 'Bookings' at [671 2267]
+shot 193-del-admin-bookings-s10
+saved xml 193-del-admin-bookings-s10
+ md5-ok 193-del-admin-bookings-s10
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | HKZD2S | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 30
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1977,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+shot 193-del-admin-search-s10
+saved xml 193-del-admin-search-s10
+ md5-ok 193-del-admin-search-s10
+ ON SCREEN: All bookings | HKZD2S | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 30
+  197,42: All bookings
+  351,42: HKZD2S
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1976,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP HKZD2S/Cancelled/Deleted/Tiran: HKZD2S || Cancelled || Tiran Island boat trip
+12-26 20:16:20.507  4239  4263 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":154243,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-26 20:16:20.690   526  2131 E JobScheduler.JobStatus: App com.joesharmtravel.app became active but still in NEVER bucket
+12-26 20:16:23.285  4063  4094 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.joesharmtravel.app/com.joesharm.travel.MainActivity}
+12-26 20:16:29.041  1586  1723 E .apps.wellbeing: Failed to open APK '/data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk': I/O error
+12-26 20:16:29.104  1586  1723 W ResourcesManager: failed to preload asset path '/data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk'
+12-26 20:16:29.104  1586  1723 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk
+12-26 20:16:29.104  1586  1723 E .apps.wellbeing: Failed to open APK '/data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk': I/O error
+12-26 20:16:29.104  1586  1723 E ResourcesManager: failed to add asset path '/data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk'
+12-26 20:16:29.104  1586  1723 E ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~f-tIx_F6oBnPgR6R1npZqg==/com.joesharmtravel.app-Qlb6AEyrFhb5qLK00p_dhg==/base.apk
+12-26 20:16:29.104  1586  1723 W PackageManager: Failure retrieving resources for com.joesharmtravel.app
+12-26 20:16:29.375  1506  3426 E UninstallPackageIntentO: Package still installed com.joesharmtravel.app
+12-26 20:17:55.519  6508  6508 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f68; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 20:18:03.195  5465  6602 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel.pages.dev. Error hosts: . [CONTEXT service_id=244 ]
+12-26 20:18:06.918  4239  4239 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 20:18:10.058  4239  4239 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-26 20:18:10.080  6715  6715 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f7e; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 20:18:21.433  4239  4239 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 20:18:47.549  6897  6897 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45f42; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 20:18:47.549  6897  6897 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4aa56; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 2903 - 43, 2136); boundsInWindow: Rect(42, 2903 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 20:18:47.551  6897  6897 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4bd1b; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.91 settings session reads done ---
+ -- notifications off banner --
+tap 'Bookings' at [671 2267]
+shot 192-tourist-ar-bookings-notifsoff-s13
+saved xml 192-tourist-ar-bookings-notifsoff-s13
+ md5-ok 192-tourist-ar-bookings-notifsoff-s13
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | HKZD2S | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: NOTIFSOFF ---
+ NODE COUNT NOTIFSOFF: 30
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1977,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP الإشعارات/Notifications are off: NONE
+MISS text among: الإشعارات مقفولة من الإعدادات Notifications are off in the settings
+ MISS notifications-off banner
+##### CANCEL the test booking #####
+MISS text among: حجوزاتي Bookings
+ --- ALL NODES: BEFORE-CANCEL ---
+ NODE COUNT BEFORE-CANCEL: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ --- ALL NODES: CANCEL-SHEET ---
+ NODE COUNT CANCEL-SHEET: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ GREP إلغاء/Cancel: NONE
+MISS text among: إلغاء الحجز Cancel booking
+ MISS cancel
+ GREP سبب/Why/reason: NONE
+MISS text among: طلب العميل Customer asked
+ MISS reason chip
