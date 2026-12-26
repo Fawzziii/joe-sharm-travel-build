@@ -247,7 +247,7 @@ class Extras {
     }
 
     /** The public link for one trip. The same host the app's App Link filter names. */
-    static final String WEB_HOST = "joe-sharm-travel-demo.web.app";
+    static final String WEB_HOST = "joe-sharm-travel.pages.dev";
 
     static String tripLink(String tripId) {
         return "https://" + WEB_HOST + "/trip/" + tripId;

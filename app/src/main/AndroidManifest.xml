@@ -18,7 +18,7 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="https" android:host="joe-sharm-travel-demo.web.app" android:pathPrefix="/trip"/>
+        <data android:scheme="https" android:host="joe-sharm-travel.pages.dev" android:pathPrefix="/trip"/>
       </intent-filter>
     </activity>
     <receiver android:name=".Reminder" android:exported="false"/>
