@@ -1,0 +1,78 @@
+# 1.92: Muse's correction to device_remove_note - the device is NOT with you. Compiles, then commits.
+name: 1.92 Russian note correction
+on:
+  push:
+    paths: ['.github/workflows/6-ru-note-192.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the correction
+        run: |
+          set -eu
+          base64 -d > /tmp/n.py <<'B64EOF'
+          aW1wb3J0IGlvLCByZQoKUCA9ICdhcHAvc3JjL21haW4vamF2YS9jb20vam9lc2hhcm0vdHJhdmVs
+          L1N0cmluZ3MuamF2YScKCmRlZiBqZXNjKHQpOgogICAgb3V0ID0gW10KICAgIGZvciBjaCBpbiB0
+          OgogICAgICAgIGlmIGNoID09ICciJzogICBvdXQuYXBwZW5kKCdcXCInKQogICAgICAgIGVsaWYg
+          Y2ggPT0gJ1xcJzogb3V0LmFwcGVuZCgnXFxcXCcpCiAgICAgICAgZWxpZiBvcmQoY2gpIDwgMTI4
+          OiBvdXQuYXBwZW5kKGNoKQogICAgICAgIGVsc2U6IG91dC5hcHBlbmQoJ1xcdSUwNHgnICUgb3Jk
+          KGNoKSkKICAgIHJldHVybiAnIicgKyAnJy5qb2luKG91dCkgKyAnIicKCk9MRCA9ICJcdTA0MjNc
+          dTA0MzRcdTA0MzBcdTA0M2JcdTA0MzVcdTA0M2RcdTA0MzhcdTA0MzUgXHUwNDNlXHUwNDQyXHUw
+          NDNhXHUwNDNiXHUwNDRlXHUwNDQ3XHUwNDMwXHUwNDM1XHUwNDQyIFx1MDQ0M1x1MDQzMlx1MDQz
+          NVx1MDQzNFx1MDQzZVx1MDQzY1x1MDQzYlx1MDQzNVx1MDQzZFx1MDQzOFx1MDQ0ZiBcdTA0M2Rc
+          dTA0MzAgXHUwNDRkXHUwNDQyXHUwNDNlXHUwNDNjIFx1MDQ0M1x1MDQ0MVx1MDQ0Mlx1MDQ0MFx1
+          MDQzZVx1MDQzOVx1MDQ0MVx1MDQ0Mlx1MDQzMlx1MDQzNS4gXHUwNDE1XHUwNDQxXHUwNDNiXHUw
+          NDM4IFx1MDQ0M1x1MDQ0MVx1MDQ0Mlx1MDQ0MFx1MDQzZVx1MDQzOVx1MDQ0MVx1MDQ0Mlx1MDQz
+          Mlx1MDQzZSBcdTA0NDMgXHUwNDMyXHUwNDMwXHUwNDQxLCBcdTA0MzJcdTA0NGJcdTA0MzlcdTA0
+          MzRcdTA0MzhcdTA0NDJcdTA0MzUgXHUwNDNkXHUwNDMwIFx1MDQzZFx1MDQ1MVx1MDQzYyBcdTA0
+          MzhcdTA0MzcgXHUwNDMwXHUwNDNhXHUwNDNhXHUwNDMwXHUwNDQzXHUwNDNkXHUwNDQyXHUwNDMw
+          LiIKTkVXID0gIlx1MDQyM1x1MDQzNFx1MDQzMFx1MDQzYlx1MDQzNVx1MDQzZFx1MDQzOFx1MDQz
+          NSBcdTA0M2VcdTA0NDJcdTA0M2FcdTA0M2JcdTA0NGVcdTA0NDdcdTA0MzBcdTA0MzVcdTA0NDIg
+          XHUwNDQzXHUwNDMyXHUwNDM1XHUwNDM0XHUwNDNlXHUwNDNjXHUwNDNiXHUwNDM1XHUwNDNkXHUw
+          NDM4XHUwNDRmIFx1MDQzZFx1MDQzMCBcdTA0NGRcdTA0NDJcdTA0M2VcdTA0M2MgXHUwNDQzXHUw
+          NDQxXHUwNDQyXHUwNDQwXHUwNDNlXHUwNDM5XHUwNDQxXHUwNDQyXHUwNDMyXHUwNDM1LiBcdTA0
+          MTVcdTA0NDFcdTA0M2JcdTA0MzggXHUwNDQzXHUwNDQxXHUwNDQyXHUwNDQwXHUwNDNlXHUwNDM5
+          XHUwNDQxXHUwNDQyXHUwNDMyXHUwNDNlIFx1MDQzZFx1MDQzNSBcdTA0NDMgXHUwNDMyXHUwNDMw
+          XHUwNDQxLCBcdTA0MzJcdTA0NGJcdTA0MzlcdTA0MzRcdTA0MzhcdTA0NDJcdTA0MzUgXHUwNDM4
+          XHUwNDM3IFx1MDQzMFx1MDQzYVx1MDQzYVx1MDQzMFx1MDQ0M1x1MDQzZFx1MDQ0Mlx1MDQzMCBc
+          dTA0M2RcdTA0MzAgXHUwNDNkXHUwNDUxXHUwNDNjLiIKCnMgPSBpby5vcGVuKFAsIGVuY29kaW5n
+          PSd1dGYtOCcpLnJlYWQoKQpwYXQgPSByZS5jb21waWxlKHInKFBcKCJkZXZpY2VfcmVtb3ZlX25v
+          dGUiLCAoIig/OlteIlxcXXxcXC4pKiIpLCApKCIoPzpbXiJcXF18XFwuKSoiKScpCm1zID0gcGF0
+          LmZpbmRhbGwocykKYXNzZXJ0IGxlbihtcykgPT0gMSwgbGVuKG1zKQphc3NlcnQgbXNbMF1bMl0g
+          PT0gamVzYyhPTEQpLCBtc1swXVsyXQpzID0gcGF0LnN1YihsYW1iZGEgbTogbS5ncm91cCgxKSAr
+          IGplc2MoTkVXKSwgcywgY291bnQ9MSkKaW8ub3BlbihQLCAndycsIGVuY29kaW5nPSd1dGYtOCcs
+          IG5ld2xpbmU9J1xuJykud3JpdGUocykKcHJpbnQoImRldmljZV9yZW1vdmVfbm90ZTogTXVzZSdz
+          IGNvcnJlY3RlZCBjb25kaXRpb24gYXBwbGllZCIpCg==
+          B64EOF
+          python3 /tmp/n.py
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only a correction that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.92: device_remove_note says the device is not with you"
+          git push origin HEAD:qa-1.20
