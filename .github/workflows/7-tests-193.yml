@@ -1,0 +1,51 @@
+# 1.92 diagnosis: run the unit tests and print the failure blocks from the JUnit XML, so the failing
+# test and its message are visible in the log. No build, no commit, no publish.
+name: 1.93 unit tests (on demand)
+on:
+  push:
+    paths: ['.github/workflows/7-tests-193.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: Run the unit tests, but do not stop here
+        run: bash ./gradlew :app:testDebugUnitTest --no-daemon || echo "the suite is red, the next step prints why"
+      - name: Print every failing test and its message
+        if: always()
+        run: |
+          set -u
+          shopt -s nullglob
+          files=(app/build/test-results/testDebugUnitTest/*.xml)
+          echo "report files: ${#files[@]}"
+          for f in "${files[@]}"; do
+            python3 - "$f" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          t = ET.parse(sys.argv[1]).getroot()
+          for case in t.iter('testcase'):
+              for bad in list(case.iter('failure')) + list(case.iter('error')):
+                  print('FAILED TEST:', case.get('classname') + ' > ' + case.get('name'))
+                  print((bad.get('message') or '')[:1500])
+                  print((bad.text or '')[:2500])
+                  print('-----')
+          PY
+          done
