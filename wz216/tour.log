@@ -1,0 +1,628 @@
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.91
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### A. sign up the throwaway account qa26dec.del1@gmail.com #####
+ --- ALL NODES: WELCOME ---
+ NODE COUNT WELCOME: 12
+  1032,63: Joe Sharm Travel
+  1214,63: All kinds of trips, booked in a tap
+  1329,58: Language
+  1422,58: English
+  1422,304: Русский
+  1422,550: Italiano
+  1422,796: العربية
+  1570,58: Sign Up
+  1749,58: Continue with Google
+  1923,276: Already have an account?
+  1923,690: Sign in
+  2027,58: Continue as guest
+tap 'Sign Up' at [540 1643]
+shot 193-del-signup-form-s10
+saved xml 193-del-signup-form-s10
+ md5-ok 193-del-signup-form-s10
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+ --- ALL NODES: SIGNUP-FORM ---
+ NODE COUNT SIGNUP-FORM: 13
+  362,63: Joe Sharm Travel
+  538,195: Full name
+  733,195: Email
+  928,195: Password
+  947,865: Show
+  1097,58: At least 6 characters.
+  1200,195: +20 100 123 4567
+  1390,58: Sign Up
+  1558,58: Continue with Google
+  1744,691: Sign in
+  1770,215: Already have an account?
+  1900,685: Terms
+  1934,234: By signing up you agree to the
+tap field 0 at [592 611]
+tap field 1 at [592 806]
+tap field 2 at [530 1001]
+tap field 3 at [592 1273]
+shot 193-del-signup-filled-s10
+saved xml 193-del-signup-filled-s10
+ md5-ok 193-del-signup-filled-s10
+ ON SCREEN: Joe Sharm Travel | Test Delete | qa26dec.del1@gmail.com | •••••••••••••••••••• | Show | At least 6 characters. | +201000000000 | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+tap 'Sign Up' at [540 1461]
+shot 193-del-after-signup-s10
+saved xml 193-del-after-signup-s10
+ md5-ok 193-del-after-signup-s10
+ ON SCREEN: Skip | Find your trip | Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates. | Next
+ --- ALL NODES: AFTER-SIGNUP ---
+ NODE COUNT AFTER-SIGNUP: 4
+  254,882: Skip
+  1584,74: Find your trip
+  1754,74: Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates.
+  2092,74: Next
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+ --- ALL NODES: HOME-NEW ---
+ NODE COUNT HOME-NEW: 32
+  176,95: Welcome
+  212,594: Favourites
+  212,594: ♡
+  212,721: Notifications
+  212,848: T
+  253,95: Test Delete
+  364,163: Search trips or islands
+  364,912: Filters
+  719,84: Half day  ·  40 USD
+  885,84: Top rated
+  959,84: Speed boat adventure
+  959,928: ›
+  1105,929: See all
+  1112,42: Top rated
+  1547,74: Evening cruise
+  1547,521: Super Safari
+  1678,74: Half day  ·  20 left
+  1678,521: Half day  ·  20 left
+  1771,74: 45 USD
+  1771,246: ★
+  1771,282: 3.5
+  1771,338: (2)
+  1771,521: 60 USD
+  1771,693: ★
+  1771,729: 3.5
+  1771,785: (2)
+  1998,315: Tiran Island boat trip
+  2092,315: Full day  ·  20 left  ·  ★ 3.3 (3)
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+ FOCUS:   mCurrentFocus=Window{ca1ff45 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+##### B. one booking on a far date #####
+tap 'Tiran Island boat trip' at [655 2039]
+ tapped trip 'Tiran Island boat trip'
+ --- ALL NODES: TRIP ---
+ NODE COUNT TRIP: 22
+  175,42: ←
+  178,190: Tiran Island boat trip
+  371,754: Share
+  371,754: ↗
+  371,890: Favourites
+  371,890: ♡
+  996,79: 20 left
+  1095,79: Free cancellation has ended
+  1225,42: Sun, 27 Dec · ⁦8:30⁩ AM
+  1225,472: Full day
+  1225,684: Snorkeling
+  1366,42: About this trip
+  1493,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1631,42: Read more
+  1819,84: What is included
+  1923,84: ✓
+  1923,163: Free cancellation
+  2027,84: ✓
+  2027,163: Hotel pickup
+  2122,42: 50 USD
+  2145,644: Book now
+  2233,42: per person
+tap 'Book now' at [841 2218]
+shot 193-del-booking-1-s10
+saved xml 193-del-booking-1-s10
+ md5-ok 193-del-booking-1-s10
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test Delete  ·  +20 100 000 0000 | Date and departure | December 2026 | Sun
+27 December | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Fri
+1 January 2027 | Sat
+2 January 2027 | Sun
+3 January 2027 | Mon
+4 January 2027 | Tue
+5 January 2027 | Wed
+6 January 2027 | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 50 USD | Add pickup point
+ furthest date candidate at [162 1351]
+ --- ALL NODES: FORM-DATE ---
+ NODE COUNT FORM-DATE: 26
+  175,42: ←
+  178,190: Book your trip
+  318,42: Tiran Island boat trip
+  459,152: Booking for  ·  Test Delete  ·  +20 100 000 0000
+  637,153: Date and departure
+  752,79: January 2027
+  861,79: Sun
+27 December
+  861,267: Mon
+28 December
+  861,455: Tue
+29 December
+  861,643: Wed
+30 December
+  861,831: Thu
+31 December
+  1082,79: Fri
+1 January 2027
+  1082,267: Sat
+2 January 2027
+  1082,455: Sun
+3 January 2027
+  1082,643: Mon
+4 January 2027
+  1082,831: Tue
+5 January 2027
+  1351,79: Wed
+6 January 2027
+  1631,79: Departure time
+  1724,79: Departure  ·  ⁦8:30⁩ AM
+  1907,654: −
+  1907,780: 1
+  1907,875: +
+  1934,79: Number of people
+  2150,565: Add pickup point
+  2154,347: 50 USD
+  2184,42: Booking total
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1441]
+ --- ALL NODES: FORM2 ---
+ NODE COUNT FORM2: 15
+  215,654: −
+  215,780: 1
+  215,875: +
+  242,79: Number of people
+  441,79: Price
+  539,79: per person
+  539,884: 50 USD
+  678,821: 50 USD
+  697,79: Total
+  821,79: No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends.
+  1042,79: Pickup point  ·  Required
+  1135,79: Hotel name or address
+  1330,565: Add pickup point
+  1334,347: 50 USD
+  1364,42: Booking total
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+tap 'Confirm booking' at [801 1401]
+ advanced on try 1
+ --- ALL NODES: FORM3 ---
+ NODE COUNT FORM3: 21
+  202,387: Joe Sharm Travel
+  615,89: Booking confirmed
+  753,89: Tiran Island boat trip
+  857,319: HKZD2S
+  876,625: Copy
+  990,89: Booking code
+  1166,79: Your booking
+  1264,519: Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1269,79: Date and departure
+  1368,834: 1 person
+  1373,79: Number of people
+  1472,337: Pickup: GT  ·  time to be confirmed
+  1477,79: Pickup point
+  1655,79: Payment
+  1753,79: Price per person
+  1753,884: 50 USD
+  1846,868: 50 USD
+  1851,79: Total
+  1961,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+shot 193-del-confirm-s10
+saved xml 193-del-confirm-s10
+ md5-ok 193-del-confirm-s10
+ ON SCREEN: Booking confirmed | Tiran Island boat trip | HKZD2S | Copy | Booking code | Your booking | Date and departure | Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ TXT: Booking confirmed | Tiran Island boat trip | HKZD2S | Copy | Booking code | Your booking | Date and departure | Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ --- ALL NODES: CONFIRM ---
+ NODE COUNT CONFIRM: 20
+  191,89: Booking confirmed
+  329,89: Tiran Island boat trip
+  433,319: HKZD2S
+  452,625: Copy
+  566,89: Booking code
+  742,79: Your booking
+  840,519: Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  845,79: Date and departure
+  944,834: 1 person
+  949,79: Number of people
+  1048,337: Pickup: GT  ·  time to be confirmed
+  1053,79: Pickup point
+  1231,79: Payment
+  1329,79: Price per person
+  1329,884: 50 USD
+  1422,868: 50 USD
+  1427,79: Total
+  1537,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+ CODE GRABBED: [HKZD2S]
+MISS text among: Done تم
+MISS text among: Bookings حجوزاتي
+shot 193-del-bookings-before-s10
+saved xml 193-del-bookings-before-s10
+ md5-ok 193-del-bookings-before-s10
+ ON SCREEN: Booking confirmed | Tiran Island boat trip | HKZD2S | Copy | Booking code | Your booking | Date and departure | Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ --- ALL NODES: BOOKINGS-BEFORE ---
+ NODE COUNT BOOKINGS-BEFORE: 20
+  191,89: Booking confirmed
+  329,89: Tiran Island boat trip
+  433,319: HKZD2S
+  452,625: Copy
+  566,89: Booking code
+  742,79: Your booking
+  840,519: Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  845,79: Date and departure
+  944,834: 1 person
+  949,79: Number of people
+  1048,337: Pickup: GT  ·  time to be confirmed
+  1053,79: Pickup point
+  1231,79: Payment
+  1329,79: Price per person
+  1329,884: 50 USD
+  1422,868: 50 USD
+  1427,79: Total
+  1537,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+##### C. delete the account #####
+ --- ALL NODES: PROFILE ---
+ NODE COUNT PROFILE: 32
+  176,95: Welcome
+  212,594: Favourites
+  212,594: ♡
+  212,721: Notifications
+  212,848: T
+  253,95: Test Delete
+  364,163: Search trips or islands
+  364,912: Filters
+  719,84: Half day  ·  40 USD
+  885,84: Top rated
+  959,84: Speed boat adventure
+  959,928: ›
+  1105,929: See all
+  1112,42: Top rated
+  1547,74: Evening cruise
+  1547,521: Super Safari
+  1678,74: Half day  ·  20 left
+  1678,521: Half day  ·  20 left
+  1771,74: 45 USD
+  1771,246: ★
+  1771,282: 3.5
+  1771,338: (2)
+  1771,521: 60 USD
+  1771,693: ★
+  1771,729: 3.5
+  1771,785: (2)
+  1998,315: Tiran Island boat trip
+  2092,315: Full day  ·  20 left  ·  ★ 3.3 (3)
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+shot 193-del-dialog-before-s10
+saved xml 193-del-dialog-before-s10
+ md5-ok 193-del-dialog-before-s10
+ ON SCREEN: 25 USD | Submarine | Half day  ·  20 left | 30 USD | Bedouin dinner with camel ride | 35 USD | Speed boat adventure | Half day  ·  20 left  ·  ★ 4.7 (3) | 40 USD | Super Safari | Half day  ·  20 left  ·  ★ 3.5 (2) | 60 USD | Home | Explore | Bookings | Account
+ --- ALL NODES: DELETE-BEFORE ---
+ NODE COUNT DELETE-BEFORE: 17
+  128,315: 25 USD
+  343,315: Submarine
+  437,315: Half day  ·  20 left
+  525,315: 30 USD
+  752,315: Bedouin dinner with camel ride
+  846,315: Half day  ·  20 left
+  934,315: 35 USD
+  1161,315: Speed boat adventure
+  1255,315: Half day  ·  20 left  ·  ★ 4.7 (3)
+  1343,315: 40 USD
+  1570,315: Super Safari
+  1664,315: Half day  ·  20 left  ·  ★ 3.5 (2)
+  1752,315: 60 USD
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+ GREP Delete your account/cannot be undone/تحذف: NONE
+ MISS exact 'Delete'
+ MISS exact 'احذف'
+MISS text among: Delete my account احذف حسابي
+shot 193-del-dialog-confirm-s10
+saved xml 193-del-dialog-confirm-s10
+ md5-ok 193-del-dialog-confirm-s10
+ ON SCREEN: 25 USD | Submarine | Half day  ·  20 left | 30 USD | Bedouin dinner with camel ride | 35 USD | Speed boat adventure | Half day  ·  20 left  ·  ★ 4.7 (3) | 40 USD | Super Safari | Half day  ·  20 left  ·  ★ 3.5 (2) | 60 USD | Home | Explore | Bookings | Account
+ --- ALL NODES: DELETE-CONFIRM ---
+ NODE COUNT DELETE-CONFIRM: 17
+  128,315: 25 USD
+  343,315: Submarine
+  437,315: Half day  ·  20 left
+  525,315: 30 USD
+  752,315: Bedouin dinner with camel ride
+  846,315: Half day  ·  20 left
+  934,315: 35 USD
+  1161,315: Speed boat adventure
+  1255,315: Half day  ·  20 left  ·  ★ 4.7 (3)
+  1343,315: 40 USD
+  1570,315: Super Safari
+  1664,315: Half day  ·  20 left  ·  ★ 3.5 (2)
+  1752,315: 60 USD
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+ GREP Delete/احذف/Sign in again/ادخل تاني: NONE
+ -- pressing the final delete --
+ MISS exact 'Delete'
+ MISS exact 'احذف'
+ MISS final delete
+ GREP deleted/اتحذف/Sign in again/ادخل تاني/could not: NONE
+##### D. admin looks at the booking after the worker ran (code=HKZD2S) #####
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+shot 193-del-admin-bookings-s10
+saved xml 193-del-admin-bookings-s10
+ md5-ok 193-del-admin-bookings-s10
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | HKZD2S | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 30
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1977,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ -- search the code in the admin bookings --
+shot 193-del-admin-search-s10
+saved xml 193-del-admin-search-s10
+ md5-ok 193-del-admin-search-s10
+ ON SCREEN: All bookings | HKZD2S | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 30
+  197,42: All bookings
+  351,42: HKZD2S
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1976,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+12-26 19:48:58.444  4318  4359 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":168438,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-26 19:48:59.020   526  1949 E JobScheduler.JobStatus: App com.joesharmtravel.app became active but still in NEVER bucket
+12-26 19:49:02.816  1472  2831 W FA-SVC  : Failed to get dsid. appId, exception type, exception: com.joesharmtravel.app, java.util.concurrent.TimeoutException, java.util.concurrent.TimeoutException: Waited 1000 milliseconds (plus 1 milliseconds, 94817 nanoseconds delay) for dlnx@9b4d37d[status=PENDING, setFuture=[dlrt@a1c5272[status=PENDING, info=[task=[running=[RUNNING ON highpool[11]], com.google.android.gms.ads.social.n@b402a79]]]]]: dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):30)
+12-26 19:49:03.885  1582  1630 E .apps.wellbeing: Failed to open APK '/data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk': I/O error
+12-26 19:49:03.886  1582  1630 W ResourcesManager: failed to preload asset path '/data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk'
+12-26 19:49:03.886  1582  1630 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk
+12-26 19:49:03.892  1582  1630 E .apps.wellbeing: Failed to open APK '/data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk': I/O error
+12-26 19:49:03.892  1582  1630 E ResourcesManager: failed to add asset path '/data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk'
+12-26 19:49:03.892  1582  1630 E ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~fu8jt4TVG_Zeo5bhv6mN5w==/com.joesharmtravel.app-licbsobCBWZz-3k5eC8Bgg==/base.apk
+12-26 19:49:03.894  1582  1630 W PackageManager: Failure retrieving resources for com.joesharmtravel.app
+12-26 19:49:14.600  1472  4915 E UninstallPackageIntentO: Package still installed com.joesharmtravel.app
+12-26 19:50:01.568  5789  5861 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel.pages.dev. Error hosts: . [CONTEXT service_id=244 ]
+12-26 19:50:37.692  4318  4318 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-26 19:50:38.072  6532  6532 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f74; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 19:50:49.314  4318  4318 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 19:50:52.080  6669  6669 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f95; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 19:50:52.660  4318  4318 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-26 19:50:56.553  5789  6708 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel.pages.dev. Error hosts: . [CONTEXT service_id=244 ]
+12-26 19:51:03.402  4318  4318 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 19:51:29.625  6950  6950 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45f52; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.91 settings session reads done ---
+ -- notifications off banner --
+tap 'Bookings' at [671 2267]
+shot 192-tourist-ar-bookings-notifsoff-s13
+saved xml 192-tourist-ar-bookings-notifsoff-s13
+ md5-ok 192-tourist-ar-bookings-notifsoff-s13
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | Booked | HKZD2S | Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Pickup point: GT | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Remaining | Cash on the day | Collect cash | Cancel booking | Home | Manage | Bookings | Profile
+ --- ALL NODES: NOTIFSOFF ---
+ NODE COUNT NOTIFSOFF: 30
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,848: Booked
+  1054,74: HKZD2S
+  1145,74: Test Delete  ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Pickup point: GT
+  1293,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,853: 0 USD
+  1521,116: Paid so far
+  1615,831: 50 USD
+  1620,116: Remaining
+  1740,74: Cash on the day
+  1827,74: Collect cash
+  1977,74: Cancel booking
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP الإشعارات/Notifications are off: NONE
+MISS text among: الإشعارات مقفولة من الإعدادات Notifications are off in the settings
+ MISS notifications-off banner
+##### CANCEL the test booking #####
+MISS text among: حجوزاتي Bookings
+ --- ALL NODES: BEFORE-CANCEL ---
+ NODE COUNT BEFORE-CANCEL: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ --- ALL NODES: CANCEL-SHEET ---
+ NODE COUNT CANCEL-SHEET: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ GREP إلغاء/Cancel: NONE
+MISS text among: إلغاء الحجز Cancel booking
+ MISS cancel
+ GREP سبب/Why/reason: NONE
+MISS text among: طلب العميل Customer asked
+ MISS reason chip
