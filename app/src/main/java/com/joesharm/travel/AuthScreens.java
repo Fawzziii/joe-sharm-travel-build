@@ -787,6 +787,24 @@ abstract class AuthScreens extends UiHelpers {
 
 
     // ---------- home ----------
+    /**
+     * The guest's own line above the bookings: pushes cannot reach this phone, and the press goes
+     * straight to the phone's notification settings. Nothing is sent to anybody from here.
+     */
+    android.view.View notifOffLine() {
+        TextView t = tv(T("notif_off_line"), 13, RED, false);
+        t.setPadding(dp(12), dp(10), dp(12), dp(10));
+        t.setOnClickListener(new android.view.View.OnClickListener() {
+            public void onClick(android.view.View v) {
+                try {
+                    startActivity(new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                            .putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+                } catch (Throwable ignore) { }
+            }
+        });
+        return t;
+    }
+
     void homeScreen(LinearLayout b) {
         Store.User u = store.session();
         if (u == null) { screen = store.cloud != null && store.cloud.hasAuth() ? "loading" : "login"; render(); return; }
@@ -802,6 +820,7 @@ abstract class AuthScreens extends UiHelpers {
                 exploreScreen(b);
             } else if (tab == 2) {
                 if (customerTabs()) { tabWordmark(b); tabTitle(b, T("nav_bookings")); } else b.addView(tv(T("nav_bookings"), 20, NAVY, true), lp(2));
+                if (!Notif.canPost(this)) b.addView(notifOffLine(), lp(8));
                 if (isGuest()) b.addView(guestCard(), lp(10)); else
                 bookingsList(b);
             } else {

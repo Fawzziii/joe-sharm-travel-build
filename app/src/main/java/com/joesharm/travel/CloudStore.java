@@ -772,12 +772,25 @@ final class CloudStore {
         final FirebaseUser fu = auth.getCurrentUser();
         final String uid = writeUid();
         if (fu == null || uid.isEmpty()) { done.fail(new IllegalStateException("Sign in first.")); return; }
+        // The worker does the part the rules will not let a client do: it cancels the future
+        // bookings and strips the name and the pickup point from the old ones on its service
+        // account. This is the request it reads, written before anything is removed, so a
+        // deletion that stops halfway still leaves the request behind.
+        Map<String,Object> req = new HashMap<String,Object>();
+        req.put("ts", System.currentTimeMillis());
+        req.put("email", fu.getEmail() == null ? "" : fu.getEmail());
         Map<String,Object> tomb = new HashMap<String,Object>();
         tomb.put("name", "Deleted user");
-        tomb.put("email", fu.getEmail() == null ? "" : fu.getEmail());
-        db.collection("profiles").document(uid).set(tomb)
-                .addOnSuccessListener(v -> deleteSupportThenAccount(fu, uid, done))
-                .addOnFailureListener(done::fail);
+        // Nothing that identifies the person stays on the profile, the email included.
+        tomb.put("email", "");
+        db.collection("deleteRequests").document(uid).set(req)
+                .addOnCompleteListener(t -> {
+                    if (!t.isSuccessful())
+                        android.util.Log.e("JSDelete", "deleteRequests write failed: " + t.getException());
+                    db.collection("profiles").document(uid).set(tomb)
+                            .addOnSuccessListener(v -> deleteSupportThenAccount(fu, uid, done))
+                            .addOnFailureListener(done::fail);
+                });
     }
 
     private void deleteSupportThenAccount(final FirebaseUser fu, final String uid, final Done<Void> done) {
@@ -827,7 +840,16 @@ final class CloudStore {
     private void finishDeleteAccount(final FirebaseUser fu, final Done<Void> done) {
         fu.delete()
                 .addOnSuccessListener(v -> { me = null; stop(); done.ok(null); })
-                .addOnFailureListener(done::fail);
+                .addOnFailureListener(e -> {
+                    // A sign-in older than the security window refuses the delete. The data is
+                    // already gone by now, so stopping silently would leave a half-deleted
+                    // account: the caller signs out and says so, and the worker still finishes
+                    // the request that was written before any of this.
+                    String m = e == null ? "" : String.valueOf(e.getMessage());
+                    if (m.contains("RECENT_LOGIN") || m.toLowerCase().contains("recent"))
+                        done.fail(new IllegalStateException("RECENT_LOGIN"));
+                    else done.fail(e);
+                });
     }
 
     void stop() {

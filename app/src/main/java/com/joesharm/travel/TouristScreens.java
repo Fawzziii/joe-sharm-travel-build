@@ -94,6 +94,16 @@ abstract class TouristScreens extends AuthScreens {
             }
             public void fail(Exception e) {
                 busy = false;
+                if (e != null && "RECENT_LOGIN".equals(e.getMessage())) {
+                    // Auth refused the delete because the sign-in was too old. The worker request
+                    // is already written, so the account is not half-deleted: sign out and say so.
+                    store.logout();
+                    authMode = "welcome";
+                    screen = "login";
+                    render();
+                    toast(T("delete_recent_login"));
+                    return;
+                }
                 showError(e, new Runnable() { public void run() { runDeleteAccount(); } });
             }
         });

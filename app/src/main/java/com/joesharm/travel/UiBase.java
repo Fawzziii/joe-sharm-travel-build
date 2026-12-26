@@ -380,7 +380,6 @@ abstract class UiBase extends Activity {
 
 
     // ---------- currency: admin enters EUR, the tourist sees one price in the currency chosen in Settings ----------
-    static final String[] CURS = {"USD", "EUR", "GBP", "EGP"};
 
 
 
@@ -1045,6 +1044,7 @@ abstract class UiBase extends Activity {
             b.setElevation(0);
             b.setMinHeight(dp(48));
             b.setPadding(dp(18), dp(12), dp(18), dp(12));
+            fitOne(b, 15);
             return b;
         }
         b.setTextColor(bg == 0xFFC8A24A ? NAVY : Color.WHITE);
@@ -1058,6 +1058,7 @@ abstract class UiBase extends Activity {
         b.setBackground(g);
         b.setElevation(dp(2));
         b.setPadding(dp(18), dp(12), dp(18), dp(12));
+        fitOne(b, 15);
         return b;
     }
 
@@ -2104,6 +2105,29 @@ abstract class UiBase extends Activity {
         return t;
     }
 
+
+    /**
+     * One line, never two: the box keeps the height it was given whatever the language or the
+     * phone's font scale says, and the text shrinks inside it down to 85% before it is cut. A
+     * button that wrapped to a second line used to push down everything under it.
+     */
+    void fitOne(TextView t, int size) {
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        if (android.os.Build.VERSION.SDK_INT >= 26)
+            t.setAutoSizeTextTypeUniformWithConfiguration(Math.max(1, Math.round(size * 0.85f)), size, 1,
+                    android.util.TypedValue.COMPLEX_UNIT_SP);
+    }
+
+    /**
+     * Two lines reserved from the start: a label or a card title that grows to two lines in another
+     * language must already own those two lines in this one, or every row under it moves.
+     */
+    void twoLines(TextView t) {
+        t.setMaxLines(2);
+        t.setMinLines(2);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+    }
 
     /** DS-14.3: the text that opens the row. Explicit, because a bare TextView falls back to the left. */
     TextView atStart(TextView t) {

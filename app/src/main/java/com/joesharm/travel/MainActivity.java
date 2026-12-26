@@ -40,6 +40,20 @@ import java.util.List;
  */
 public class MainActivity extends BookingScreens {
 
+    /**
+     * The phone's own font scale is capped at 1.3 before any screen is built. Android lets the user
+     * go to 2.0, and past 1.3 the fixed-height rows and the pinned bars start to collide. A cap
+     * below the phone's setting is a deliberate limit, not an oversight: full support for larger
+     * text is a separate piece of work.
+     */
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        android.content.res.Configuration cfg =
+                new android.content.res.Configuration(base.getResources().getConfiguration());
+        if (cfg.fontScale > 1.3f) cfg.fontScale = 1.3f;
+        super.attachBaseContext(base.createConfigurationContext(cfg));
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -51,8 +65,6 @@ public class MainActivity extends BookingScreens {
         sp = getSharedPreferences("jst", MODE_PRIVATE);
         String forced = getIntent() == null ? null : getIntent().getStringExtra("jst_lang");
         if (forced != null && java.util.Arrays.asList(LN).contains(forced)) sp.edit().putString("lang", forced).apply();
-        String forcedCur = getIntent() == null ? null : getIntent().getStringExtra("jst_cur");
-        if (forcedCur != null && java.util.Arrays.asList(CURS).contains(forcedCur)) sp.edit().putString("cur", forcedCur).apply();
         li = Math.max(0, java.util.Arrays.asList(LN).indexOf(sp.getString("lang", deviceLang())));
         Strings.init();
         store = new TrialStore(this, testMode);

@@ -1534,13 +1534,6 @@ abstract class UiWidgets extends UiBase {
      * that the data itself holds, because that is what it settles in.
      */
     /** Money on screen keeps the unit it was stored in; a trip price is always the dollar price. */
-    /** One currency on screen for everyone: the desk reads the same numbers the tourist reads. */
-    String curCode() {
-        String c = sp.getString("cur", "USD");
-        return c == null || c.trim().isEmpty() ? "USD" : c;
-    }
-
-
     /** A trip's adult price in USD: the price the data carries when it has one, else the fixed rate. */
     long usdOf(Store.Trip t) { return t == null ? 0 : t.usdPrice(); }
 
