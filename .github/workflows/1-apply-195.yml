@@ -1,0 +1,140 @@
+# Child seats in the live booking path. The live form is openBooking/paintBooking/confirmBooking;
+# bookDialog (and its children field) was dead code, and confirmBooking passed children = 0.
+name: 1.92 apply (child seats in the real booking path)
+
+on:
+  push:
+    paths: ['.github/workflows/1-apply-195.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Apply the child seats
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import io
+          def rd(p): return open(p,encoding='utf-8').read()
+          def wr(p,s): open(p,'w',encoding='utf-8').write(s)
+          def sub(s, old, new, tag):
+              assert old in s, 'anchor missing: ' + tag
+              return s.replace(old, new, 1)
+
+          base='app/src/main/java/com/joesharm/travel/'
+          # 1. state
+          p=base+'UiBase.java'; s=rd(p)
+          s=sub(s, '    int bkSeats = 1;', '    int bkSeats = 1;\n    int bkChildren = 0;', 'uiBase state')
+          s=sub(s, '    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt, bkPlusBtn;',
+                   '    TextView bkLeftTxt, bkSeatsTxt, bkTotalLbl, bkTotalTxt, bkRemainTxt, bkPlusBtn, bkKidsTxt, bkKidsPlus;', 'uiBase views')
+          wr(p,s)
+
+          # 2. the money helper for seats + children
+          p=base+'UiWidgets.java'; s=rd(p)
+          old='    String tripMoneyTimes(Store.Trip t, int seats) { return amountWithCode(usdOf(t) * Math.max(1, seats), "USD"); }'
+          new=('    String tripMoneyTimes(Store.Trip t, int seats) { return amountWithCode(usdOf(t) * Math.max(1, seats), "USD"); }\n'
+               '    /** The same total, with the child seats priced at the trip\'s own child price. */\n'
+               '    String tripMoneySeatsKids(Store.Trip t, int seats, int kids) {\n'
+               '        int n = Math.max(1, seats);\n'
+               '        long usd = usdOf(t) * n;\n'
+               '        int k = Math.max(0, Math.min(kids, n));\n'
+               '        if (t != null && t.childPrice > 0 && k > 0) usd -= Math.max(0, usdOf(t) - usdChildOf(t)) * k;\n'
+               '        return amountWithCode(usd, "USD");\n'
+               '    }')
+          s=sub(s, old, new, 'uiWidgets helper')
+          wr(p,s)
+
+          # 3. the draft, the reset, the restore, and the write
+          p=base+'UiHelpers.java'; s=rd(p)
+          s=sub(s, '.putInt("bk_seats", bkSeats).putString("bk_pickup", bkPickupText).apply();',
+                   '.putInt("bk_seats", bkSeats).putInt("bk_children", bkChildren).putString("bk_pickup", bkPickupText).apply();', 'draft save')
+          s=sub(s, '        bkSeats = 1;\n        bkPickup = null;',
+                   '        bkSeats = 1;\n        bkChildren = 0;\n        bkPickup = null;', 'reset')
+          s=sub(s, '            bkSeats = Math.max(1, sp.getInt("bk_seats", 1));',
+                   '            bkSeats = Math.max(1, sp.getInt("bk_seats", 1));\n            bkChildren = Math.max(0, Math.min(bkSeats, sp.getInt("bk_children", 0)));', 'restore')
+          s=sub(s, 'store.book(t.id, count, 0, li, place, selected, new CloudStore.Done<Store.Booking>() {',
+                   'store.book(t.id, count, Math.max(0, Math.min(bkChildren, count)), li, place, selected, new CloudStore.Done<Store.Booking>() {', 'write')
+          wr(p,s)
+
+          # 4. the stepper under the people row, and the total that follows it
+          p=base+'ExtraScreens.java'; s=rd(p)
+          old='        qc.addView(qrow);\n        b.addView(qc, lp(10));'
+          new=('        qc.addView(qrow);\n'
+               '        // Child seats are priced by the trip itself, so the stepper only exists where the trip\n'
+               '        // has a child price, and it can never go past the people on the booking.\n'
+               '        if (t.childPrice > 0) {\n'
+               '            LinearLayout krow = new LinearLayout(this);\n'
+               '            krow.setGravity(Gravity.CENTER_VERTICAL);\n'
+               '            krow.addView(tv(T("children"), 13, INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));\n'
+               '            GradientDrawable kd1 = new GradientDrawable();\n'
+               '            kd1.setColor(0xFFF7F2E8); kd1.setCornerRadius(dp(14)); kd1.setStroke(dp(1), 0xFFEDE6D6);\n'
+               '            TextView kminus = tv("\\u2212", 20, NAVY, true);\n'
+               '            kminus.setBackground(kd1); kminus.setGravity(Gravity.CENTER);\n'
+               '            tap(kminus, new Runnable() { public void run() {\n'
+               '                if (bkChildren > 0) { bkChildren--; paintBooking(); }\n'
+               '            } });\n'
+               '            bkKidsTxt = tv("0", 20, NAVY, true);\n'
+               '            bkKidsTxt.setGravity(Gravity.CENTER);\n'
+               '            GradientDrawable kd2 = new GradientDrawable();\n'
+               '            kd2.setColor(0xFFF7F2E8); kd2.setCornerRadius(dp(14)); kd2.setStroke(dp(1), 0xFFEDE6D6);\n'
+               '            TextView kplus = tv("+", 20, NAVY, true);\n'
+               '            kplus.setBackground(kd2); kplus.setGravity(Gravity.CENTER);\n'
+               '            bkKidsPlus = kplus;\n'
+               '            tap(kplus, new Runnable() { public void run() {\n'
+               '                if (bkChildren < bkSeats) { bkChildren++; paintBooking(); }\n'
+               '                else toast(kidsMaxText(bkSeats));\n'
+               '            } });\n'
+               '            krow.addView(kminus, new LinearLayout.LayoutParams(dp(48), dp(48)));\n'
+               '            krow.addView(bkKidsTxt, new LinearLayout.LayoutParams(dp(36), dp(48)));\n'
+               '            krow.addView(kplus, new LinearLayout.LayoutParams(dp(48), dp(48)));\n'
+               '            if (rtl()) mirrorRow(krow);\n'
+               '            qc.addView(krow);\n'
+               '        }\n'
+               '        b.addView(qc, lp(10));')
+          s=sub(s, old, new, 'stepper')
+
+          old='        bkSeatsTxt.setText(nd(String.valueOf(bkSeats)));\n        if (bkPlusBtn != null) bkPlusBtn.setAlpha(bkSeats >= Math.max(1, left) ? 0.45f : 1f);'
+          new=(old+'\n'
+               '        if (bkKidsTxt != null) {\n'
+               '            if (bkChildren > bkSeats) bkChildren = bkSeats;\n'
+               '            bkKidsTxt.setText(nd(String.valueOf(bkChildren)));\n'
+               '            if (bkKidsPlus != null) bkKidsPlus.setAlpha(bkChildren >= bkSeats ? 0.45f : 1f);\n'
+               '        }')
+          s=sub(s, old, new, 'kids text')
+
+          old='        bkTotalTxt.setText(tripMoneyTimes(t, bkSeats));\n        if (bkBarTotal != null) bkBarTotal.setText(tripMoneyTimes(t, bkSeats));'
+          new='        bkTotalTxt.setText(tripMoneySeatsKids(t, bkSeats, bkChildren));\n        if (bkBarTotal != null) bkBarTotal.setText(tripMoneySeatsKids(t, bkSeats, bkChildren));'
+          s=sub(s, old, new, 'total')
+          wr(p,s)
+          print('patched')
+          PY
+          git diff --stat
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --licenses || true
+          "$sdkmanager" 'platforms;android-36' 'build-tools;34.0.0'
+      - name: It has to compile
+        run: bash ./gradlew :app:compileDebugJavaWithJavac --no-daemon
+      - name: Commit only an edit that compiled
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.92: child seats in the live booking path, priced and written"
+          git push origin HEAD:qa-1.20
