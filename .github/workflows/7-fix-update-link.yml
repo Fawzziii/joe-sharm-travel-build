@@ -1,0 +1,80 @@
+# The forced-update button builds its link from the version name (JoeSharm-Travel-<ver>.apk), but
+# the release only carried the artifact name. This puts the numbered name on v1.91 with the same
+# bytes, and makes every future publish upload both names.
+name: 7 fix update link (release asset names)
+
+on:
+  push:
+    paths: ['.github/workflows/7-fix-update-link.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+      - name: Publish both asset names from now on
+        run: |
+          set -eu
+          python3 - <<'PY'
+          p='.github/workflows/5-publish-release.yml'
+          s=open(p,encoding='utf-8').read()
+          old='''          gh release create "${{ inputs.tag }}" "$APK" \\
+                    --repo "${{ github.repository }}" \\
+                    --target "${{ inputs.commit }}" \\
+                    --title "Joe Sharm Travel 1.91" \\
+                    --notes-file notes.md'''
+          new='''          ver="${{ inputs.tag }}"
+                    ver="${ver#v}"
+                    gh release create "${{ inputs.tag }}" "$APK" \\
+                    --repo "${{ github.repository }}" \\
+                    --target "${{ inputs.commit }}" \\
+                    --title "Joe Sharm Travel ${ver}" \\
+                    --notes-file notes.md
+                    # The app builds its download link from the version name, so the numbered name
+                    # has to exist next to the artifact name the build uploaded.
+                    cp "$APK" "JoeSharm-Travel-${ver}.apk"
+                    gh release upload "${{ inputs.tag }}" "JoeSharm-Travel-${ver}.apk" \\
+                    --repo "${{ github.repository }}" --clobber'''
+          assert old in s, 'release step not found'
+          s=s.replace(old,new)
+          open(p,'w',encoding='utf-8').write(s)
+          print('publish workflow patched')
+          PY
+          git diff --stat
+      - name: Put the numbered name on v1.91 with the same bytes
+        run: |
+          set -eu
+          mkdir -p dl
+          gh release download v1.91 --repo "${{ github.repository }}" -p 'JoeSharm-Travel-release.apk' -D dl
+          got="$(sha256sum dl/JoeSharm-Travel-release.apk | cut -d' ' -f1)"
+          echo "downloaded sha256: $got"
+          test "$got" = "22c200554074f9bf4803701654e98ba9fffd6a48b72a5f776a3499e4b2d442b8"
+          cp dl/JoeSharm-Travel-release.apk JoeSharm-Travel-1.91.apk
+          gh release upload v1.91 JoeSharm-Travel-1.91.apk --repo "${{ github.repository }}" --clobber
+          gh release view v1.91 --repo "${{ github.repository }}" --json assets \
+            --jq '.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")"'
+      - name: Both links answer
+        run: |
+          set -eu
+          for n in JoeSharm-Travel-1.91.apk JoeSharm-Travel-release.apk; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' -L "https://github.com/Fawzziii/joe-sharm-travel-build/releases/download/v1.91/$n")"
+            echo "$n -> $code"
+            test "$code" = "200"
+          done
+      - name: Commit the publish change
+        run: |
+          set -eu
+          git config user.name "qa-apply"
+          git config user.email "qa-apply@users.noreply.github.com"
+          git add -A
+          git commit -m "publish: upload the numbered asset name next to the artifact name"
+          git push origin HEAD:qa-1.20
