@@ -808,7 +808,7 @@ abstract class ExtraScreens extends TouristScreens {
         java.util.Date start = Dates.parse(bkDate);
         java.util.Calendar c = java.util.Calendar.getInstance();
         if (start != null) c.setTime(start);
-        android.app.DatePickerDialog d = new android.app.DatePickerDialog(this, new android.app.DatePickerDialog.OnDateSetListener() {
+        android.app.DatePickerDialog d = new android.app.DatePickerDialog(locCtx(), new android.app.DatePickerDialog.OnDateSetListener() {
             public void onDateSet(android.widget.DatePicker view, int y, int m, int d2) {
                 String iso = String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d2);
                 if (!days.containsKey(iso)) {

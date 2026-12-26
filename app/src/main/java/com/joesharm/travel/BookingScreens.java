@@ -1903,7 +1903,7 @@ abstract class BookingScreens extends ExtraScreens {
                 ? "2026-01-01" : target.getText().toString().trim());
         java.util.Calendar c = java.util.Calendar.getInstance();
         if (cur != null) c.setTime(cur);
-        new android.app.DatePickerDialog(this, new android.app.DatePickerDialog.OnDateSetListener() {
+        new android.app.DatePickerDialog(locCtx(), new android.app.DatePickerDialog.OnDateSetListener() {
             public void onDateSet(android.widget.DatePicker dp, int y, int m, int d) {
                 target.setText(String.format(java.util.Locale.US, "%04d-%02d-%02d", y, m + 1, d));
             }

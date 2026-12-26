@@ -179,6 +179,18 @@ abstract class UiBase extends Activity {
     // Language order is EN, RU, IT, AR. English is the default.
     static final String[] LN = {"en", "ru", "it", "ar"};
 
+    /**
+     * A context that carries the language picked inside the app, not the phone's language. Android's own
+     * dialogs read their month and weekday names from the context they are built with, so the date picker
+     * is built with this one instead of the activity. The theme still comes from the app's own AppTheme.
+     */
+    android.content.Context locCtx() {
+        java.util.Locale loc = new java.util.Locale(LN[Math.max(0, Math.min(li, LN.length - 1))]);
+        android.content.res.Configuration cfg = new android.content.res.Configuration(getResources().getConfiguration());
+        cfg.setLocale(loc);
+        return createConfigurationContext(cfg);
+    }
+
 
     /** Each language in its own script: "AR" on a chip told an Arabic reader nothing. */
     static final String[] LNAME = {"English", "Русский", "Italiano", "العربية"};
