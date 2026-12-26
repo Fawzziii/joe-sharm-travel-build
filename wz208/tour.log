@@ -1,0 +1,484 @@
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### STAGE 0: version check #####
+Success
+Performing Streamed Install
+Success
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+Physical size: 1080x2400
+Physical density: 420
+ DEVICE: sdk_gphone64_x86_64 / Android 14
+ VERSION MISMATCH not 1.91
+ SCREEN H=2400
+ NAVCUT=2140
+##### admin sign in (EN) #####
+ tapx 'sign in' at [747 1959]
+ tap field 'email' at [592 907]
+ cleared field 'email'
+ typed 'email' OK
+ tap field 'password' at [530 1102]
+ cleared field 'password'
+ typed 'password' NOT CONFIRMED
+ tapx 'sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next
+    versionCode=99 minSdk=24 targetSdk=36
+    versionName=1.93
+##### A. sign up the throwaway account qa26dec.del1@gmail.com #####
+ --- ALL NODES: WELCOME ---
+ NODE COUNT WELCOME: 12
+  1032,63: Joe Sharm Travel
+  1214,63: All kinds of trips, booked in a tap
+  1329,58: Language
+  1422,58: English
+  1422,304: Русский
+  1422,550: Italiano
+  1422,796: العربية
+  1570,58: Sign Up
+  1749,58: Continue with Google
+  1923,276: Already have an account?
+  1923,690: Sign in
+  2027,58: Continue as guest
+tap 'Sign Up' at [540 1643]
+shot 193-del-signup-form-s10
+saved xml 193-del-signup-form-s10
+ md5-ok 193-del-signup-form-s10
+ ON SCREEN: Joe Sharm Travel | Full name | Email | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+ --- ALL NODES: SIGNUP-FORM ---
+ NODE COUNT SIGNUP-FORM: 13
+  362,63: Joe Sharm Travel
+  538,195: Full name
+  733,195: Email
+  928,195: Password
+  947,865: Show
+  1097,58: At least 6 characters.
+  1200,195: +20 100 123 4567
+  1390,58: Sign Up
+  1558,58: Continue with Google
+  1744,691: Sign in
+  1770,215: Already have an account?
+  1900,685: Terms
+  1934,234: By signing up you agree to the
+tap field 0 at [592 611]
+tap field 1 at [592 806]
+shot 193-del-signup-filled-s10
+saved xml 193-del-signup-filled-s10
+ md5-ok 193-del-signup-filled-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+tap 'Sign Up' at [540 1461]
+shot 193-del-after-signup-s10
+saved xml 193-del-after-signup-s10
+ md5-ok 193-del-after-signup-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up | Continue with Google | Already have an account?  | Sign in | By signing up you agree to the  | Terms
+ --- ALL NODES: AFTER-SIGNUP ---
+ NODE COUNT AFTER-SIGNUP: 14
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+  1635,58: Continue with Google
+  1821,691: Sign in
+  1847,215: Already have an account?
+  1977,685: Terms
+  2011,234: By signing up you agree to the
+tap 'Continue' at [540 1709]
+tap 'Continue' at [540 1709]
+tap 'Continue' at [540 1709]
+tap 'Continue' at [540 1709]
+tap 'Continue' at [540 1709]
+tap 'Continue' at [540 1709]
+ --- ALL NODES: HOME-NEW ---
+ NODE COUNT HOME-NEW: 14
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+  1635,58: Continue with Google
+  1821,691: Sign in
+  1847,215: Already have an account?
+  1977,685: Terms
+  2011,234: By signing up you agree to the
+ FOCUS:   mCurrentFocus=Window{859db30 u0 com.joesharmtravel.app/com.joesharm.travel.MainActivity}
+##### B. one booking on a far date #####
+ --- ALL NODES: TRIP ---
+ NODE COUNT TRIP: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+MISS text among: Book now احجز الآن
+ bottom CTA at [540 1492]
+shot 193-del-booking-1-s10
+saved xml 193-del-booking-1-s10
+ md5-ok 193-del-booking-1-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ no date candidates on this screen
+ --- ALL NODES: FORM-DATE ---
+ NODE COUNT FORM-DATE: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+MISS text among: Next التالي
+ bottom CTA at [540 1492]
+ --- ALL NODES: FORM2 ---
+ NODE COUNT FORM2: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+MISS text among: Next التالي
+ bottom CTA at [540 1492]
+ --- ALL NODES: FORM3 ---
+ NODE COUNT FORM3: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+MISS text among: Confirm booking تأكيد الحجز
+ bottom CTA at [540 1492]
+shot 193-del-confirm-s10
+saved xml 193-del-confirm-s10
+ md5-ok 193-del-confirm-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ TXT: Joe Sharm Travel | qa26dec.del1@gmail.com | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ --- ALL NODES: CONFIRM ---
+ NODE COUNT CONFIRM: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+ CODE GRABBED: []
+MISS text among: Done تم
+MISS text among: Bookings حجوزاتي
+shot 193-del-bookings-before-s10
+saved xml 193-del-bookings-before-s10
+ md5-ok 193-del-bookings-before-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com  | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ --- ALL NODES: BOOKINGS-BEFORE ---
+ NODE COUNT BOOKINGS-BEFORE: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+##### C. delete the account #####
+ --- ALL NODES: PROFILE ---
+ NODE COUNT PROFILE: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+MISS text among: Delete my account احذف حسابي
+shot 193-del-dialog-before-s10
+saved xml 193-del-dialog-before-s10
+ md5-ok 193-del-dialog-before-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com  By By By By By By | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ --- ALL NODES: DELETE-BEFORE ---
+ NODE COUNT DELETE-BEFORE: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com  By By By By By By
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+ GREP Delete your account/cannot be undone/تحذف: NONE
+ MISS exact 'Delete'
+ MISS exact 'احذف'
+MISS text among: Delete my account احذف حسابي
+shot 193-del-dialog-confirm-s10
+saved xml 193-del-dialog-confirm-s10
+ md5-ok 193-del-dialog-confirm-s10
+ ON SCREEN: Joe Sharm Travel | qa26dec.del1@gmail.com  By By By By By By | Please enter your first and last name. | JsfSxKTnFGBqAlwT6Ip6 | Password | Show | At least 6 characters. | +20 100 123 4567 | Sign Up
+ --- ALL NODES: DELETE-CONFIRM ---
+ NODE COUNT DELETE-CONFIRM: 9
+  362,63: Joe Sharm Travel
+  538,195: qa26dec.del1@gmail.com  By By By By By By
+  707,58: Please enter your first and last name.
+  810,195: JsfSxKTnFGBqAlwT6Ip6
+  1005,195: Password
+  1024,865: Show
+  1174,58: At least 6 characters.
+  1277,195: +20 100 123 4567
+  1467,58: Sign Up
+ GREP Delete/احذف/Sign in again/ادخل تاني: NONE
+ -- pressing the final delete --
+ MISS exact 'Delete'
+ MISS exact 'احذف'
+ MISS final delete
+ GREP deleted/اتحذف/Sign in again/ادخل تاني/could not: NONE
+##### D. admin looks at the booking after the worker ran (code=) #####
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+shot 193-del-admin-bookings-s10
+saved xml 193-del-admin-bookings-s10
+ md5-ok 193-del-admin-bookings-s10
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | BQNNGH | zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Booked on: 26 Dec 2026 · 5:35 PM | Booking total | 50 USD | Paid so far | Refund | Check refund with the office | Collected by Joe Sharm Admin  ·  7:47 PM | Payment history:  +50 USD | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 32
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,815: Cancelled
+  1054,74: BQNNGH
+  1145,74: zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM
+  1219,74: Pickup point: Test Instinct
+  1293,74: Booked on: 26 Dec 2026 · 5:35 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,831: 50 USD
+  1521,116: Paid so far
+  1615,410: Check refund with the office
+  1620,116: Refund
+  1740,74: Collected by Joe Sharm Admin  ·  7:47 PM
+  1817,74: Paid
+  1888,74: Payment history:  +50 USD
+  2050,74: Tiran Island boat trip
+  2060,815: Cancelled
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ -- search the code in the admin bookings --
+shot 193-del-admin-search-s10
+saved xml 193-del-admin-search-s10
+ md5-ok 193-del-admin-search-s10
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | BQNNGH | zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Booked on: 26 Dec 2026 · 5:35 PM | Booking total | 50 USD | Paid so far | Refund | Check refund with the office | Collected by Joe Sharm Admin  ·  7:47 PM | Payment history:  +50 USD | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 32
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,815: Cancelled
+  1054,74: BQNNGH
+  1145,74: zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM
+  1219,74: Pickup point: Test Instinct
+  1293,74: Booked on: 26 Dec 2026 · 5:35 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,831: 50 USD
+  1521,116: Paid so far
+  1615,410: Check refund with the office
+  1620,116: Refund
+  1740,74: Collected by Joe Sharm Admin  ·  7:47 PM
+  1817,74: Paid
+  1888,74: Payment history:  +50 USD
+  2050,74: Tiran Island boat trip
+  2060,815: Cancelled
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+12-26 18:10:20.872  3710  3765 D FirebaseSessions: Fetched settings: {"settings_version":3,"cache_duration":175385,"features":{"collect_logged_exceptions":true,"collect_reports":true,"collect_anrs":true,"collect_metric_kit":false,"collect_build_ids":true},"app":{"status":"activated","update_required":false,"report_upload_variant":2,"native_report_upload_variant":2},"fabric":{"org_id":"6b104a1bbe07fef25eda3ee9","bundle_id":"com.joesharmtravel.app"},"on_demand_upload_rate_per_minute":10,"on_demand_backoff_base":1.2,"on_demand_backoff_step_duration_seconds":60,"app_quality":{"sessions_enabled":true,"sampling_rate":1,"session_timeout_seconds":1800},"on_demand_thread_recording_suspension_enabled":true}
+12-26 18:10:21.342   518   910 E JobScheduler.JobStatus: App com.joesharmtravel.app became active but still in NEVER bucket
+12-26 18:10:35.732  1463  4480 E UninstallPackageIntentO: Package still installed com.joesharmtravel.app
+12-26 18:10:51.103  1409  3460 E bwfc    : bwdx: 29501: Stale snapshot for com.google.android.gms.measurement#com.joesharmtravel.app(change count changed - expected 1  but was 0)
+12-26 18:10:51.105  1409  3460 W AsyncOperation: OperationException[Status{statusCode=Stale snapshot for com.google.android.gms.measurement#com.joesharmtravel.app(change count changed - expected 1  but was 0), resolution=null}]
+12-26 18:10:51.106  3710  3794 W FlagStore: Failed to commit to updated flags for com.google.android.gms.measurement#com.joesharmtravel.app
+12-26 18:11:56.488  6311  6311 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f6d; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:07.769  3710  3710 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 18:12:10.864  6450  6450 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f86; boundsInParent: Rect(0, 0 - 964, 166); boundsInScreen: Rect(58, 1661 - 1022, 1517); boundsInWindow: Rect(58, 1661 - 1022, 1517); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:10.930  3710  3710 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.joesharmtravel.app>
+12-26 18:12:14.612  5536  6438 I AppLinksHostsVerifierV2: Verification com.joesharmtravel.app complete. Successful hosts: . Failed hosts: joe-sharm-travel.pages.dev. Error hosts: . [CONTEXT service_id=244 ]
+12-26 18:12:22.089  3710  3710 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.joesharmtravel.app>
+12-26 18:12:48.122  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45f4d; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:48.122  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4aa61; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 2903 - 43, 2136); boundsInWindow: Rect(42, 2903 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:48.123  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4bd26; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(126, 2308 - 168, 2316); boundsInWindow: Rect(126, 2308 - 168, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:48.124  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4cc2a; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(388, 2308 - 430, 2316); boundsInWindow: Rect(388, 2308 - 430, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:48.125  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4db2e; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(650, 2308 - 692, 2316); boundsInWindow: Rect(650, 2308 - 692, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:48.126  6742  6742 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4ea32; boundsInParent: Rect(0, 0 - 42, 8); boundsInScreen: Rect(912, 2308 - 954, 2316); boundsInWindow: Rect(912, 2308 - 954, 2316); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:50.141  6758  6758 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45f52; boundsInParent: Rect(0, 0 - 996, 724); boundsInScreen: Rect(42, 2179 - 1038, 2136); boundsInWindow: Rect(42, 2179 - 1038, 2136); packageName: com.joesharmtravel.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-26 18:12:50.141  6758  6758 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4aa66; boundsInParent: Rect(0, 0 - 1, 63); boundsInScreen: Rect(42, 2903 - 43, 2136); boundsInWindow: Rect(42, 2903 - 43, 2136); packageName: com.joesharmtravel.app; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+no crash
+--- 1.91 settings session reads done ---
+ -- notifications off banner --
+tap 'Bookings' at [671 2267]
+shot 192-tourist-ar-bookings-notifsoff-s13
+saved xml 192-tourist-ar-bookings-notifsoff-s13
+ md5-ok 192-tourist-ar-bookings-notifsoff-s13
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | BQNNGH | zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Booked on: 26 Dec 2026 · 5:35 PM | Booking total | 50 USD | Paid so far | Refund | Check refund with the office | Collected by Joe Sharm Admin  ·  7:47 PM | Payment history:  +50 USD | Home | Manage | Bookings | Profile
+ --- ALL NODES: NOTIFSOFF ---
+ NODE COUNT NOTIFSOFF: 32
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,815: Cancelled
+  1054,74: BQNNGH
+  1145,74: zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM
+  1219,74: Pickup point: Test Instinct
+  1293,74: Booked on: 26 Dec 2026 · 5:35 PM
+  1417,831: 50 USD
+  1422,116: Booking total
+  1516,831: 50 USD
+  1521,116: Paid so far
+  1615,410: Check refund with the office
+  1620,116: Refund
+  1740,74: Collected by Joe Sharm Admin  ·  7:47 PM
+  1817,74: Paid
+  1888,74: Payment history:  +50 USD
+  2050,74: Tiran Island boat trip
+  2060,815: Cancelled
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ GREP الإشعارات/Notifications are off: NONE
+MISS text among: الإشعارات مقفولة من الإعدادات Notifications are off in the settings
+ MISS notifications-off banner
+##### CANCEL the test booking #####
+MISS text among: حجوزاتي Bookings
+ --- ALL NODES: BEFORE-CANCEL ---
+ NODE COUNT BEFORE-CANCEL: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ --- ALL NODES: CANCEL-SHEET ---
+ NODE COUNT CANCEL-SHEET: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ GREP إلغاء/Cancel: NONE
+MISS text among: إلغاء الحجز Cancel booking
+ MISS cancel
+ GREP سبب/Why/reason: NONE
+MISS text among: طلب العميل Customer asked
+ MISS reason chip
