@@ -1779,7 +1779,25 @@ final class CloudStore {
                 tx.update(dr,"seatsLeft",back,"lastBooking",id);
             }
             return (Void)null;
-        }).addOnSuccessListener(v->{markCancelledLocal(id);done.ok(v);}).addOnFailureListener(done::fail);
+        }).addOnSuccessListener(v->{markCancelledLocal(id);logGuestCancellation(id);done.ok(v);}).addOnFailureListener(done::fail);
+    }
+    /**
+     * The guest's own cancellation leaves one line in the activity log. The rules allow this exact
+     * shape and nothing else - action booking_cancelled, ref a booking the caller owns, no amount -
+     * so a client can never write any other kind of activity. One line per booking follows from the
+     * cancel itself: a booking that is already cancelled returns before this runs.
+     */
+    void logGuestCancellation(String bookingId) {
+        if (me == null || bookingId == null || bookingId.isEmpty()) return;
+        Map<String,Object> m = new HashMap<>();
+        m.put("ts", System.currentTimeMillis());
+        m.put("uid", uid());
+        m.put("email", "");
+        m.put("action", "booking_cancelled");
+        m.put("ref", bookingId);
+        m.put("amount", 0);
+        db.collection("activity").add(m).addOnFailureListener(e ->
+                android.util.Log.w("JSCancel", "guest cancel line not written: " + e.getMessage()));
     }
     /** The card turns to cancelled the moment the server takes it; the next snapshot confirms it. */
     private void markCancelledLocal(String id) {
@@ -1871,10 +1889,11 @@ final class CloudStore {
             return (Void)null;
         }).addOnSuccessListener(v->{
             markCancelledLocal(id);
-            if(reason!=null&&!reason.isEmpty()){
-                String act="booking_cancelled: "+reason;
-                logActivity(act.length()>60?act.substring(0,60):act,id,0);
-            }
+            // Every cancellation leaves a line. A cancel with no reason typed is still a cancellation,
+            // and staying silent is what made the log read as if the desk had not acted at all.
+            String why = (reason == null || reason.trim().isEmpty()) ? "no reason given" : reason.trim();
+            String act = "booking_cancelled: " + why;
+            logActivity(act.length() > 60 ? act.substring(0, 60) : act, id, 0);
             done.ok(v);
         }).addOnFailureListener(done::fail);
     }

@@ -1187,17 +1187,28 @@ abstract class BookingScreens extends ExtraScreens {
                 int pillFg = !live ? 0xFFC0392B : noShow ? 0xFF9A6400 : 0xFF157347;
                 int pillBg = !live ? 0xFFFBEAE8 : noShow ? 0xFFFBF0DA : 0xFFE6F0E9;
                 TextView pill = tv(T(pillKey), 12, pillFg, true);
-                pill.setBackground(round(pillBg, 8));
+                // 192-AR-07: the pill holds the whole word at every font scale. A fixed 24dp height cut
+                // the Arabic word in half once the font grew, so the height is a floor, not a cap.
+                pill.setBackground(round(pillBg, 10));
                 pill.setGravity(Gravity.CENTER);
-                pill.setPadding(dp(8), dp(4), dp(8), dp(4));
-                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, dp(24));
+                pill.setSingleLine(true);
+                pill.setMaxLines(1);
+                pill.setEllipsize(null);
+                pill.setMinWidth(dp(56));
+                pill.setMinHeight(dp(24));
+                pill.setPadding(dp(10), dp(4), dp(10), dp(4));
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
                 plp.leftMargin = dp(8);
                 trow.addView(pill, plp);
             }
             if (rtl()) mirrorRow(trow);
             c.addView(trow);
             // The code is the second most important thing on the card, so it reads like it.
-            c.addView(tv(k.code, 15, INK, true), lp(2));
+            // 193-ADM-01: the code is a reference, not a second title. Smaller, muted and spaced,
+            // so the trip name keeps the weight on the card.
+            TextView codeTv = tv(k.code, 14, 0xFF4A5560, true);
+            codeTv.setLetterSpacing(0.05f);
+            c.addView(codeTv, lp(2));
             if (!staff && !k.cancelled()) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {

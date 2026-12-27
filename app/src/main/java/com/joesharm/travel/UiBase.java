@@ -445,7 +445,7 @@ abstract class UiBase extends Activity {
     String bkPickupText = "";
 
 
-    Flow bkDatesRow;
+    LinearLayout bkDatesRow;
     LinearLayout bkMoreBox;
     Runnable bkConfirmAction;
     TextView bkMonthLbl;
@@ -1416,8 +1416,20 @@ abstract class UiBase extends Activity {
         bkBarBtn.setText(st == 1 ? T("signin_to_confirm")
                 : st == 2 ? T("bar_need_pickup")
                 : st == 3 ? T("bar_need_phone") : T("confirm_booking"));
-        bkBarBtn.setEnabled(st == 0 || st == 1);
-        bkBarBtn.setBackgroundColor((st == 0 || st == 1) ? CORAL : MUTED);
+        boolean ready = st == 0 || st == 1;
+        bkBarBtn.setEnabled(ready);
+        // 192-AR-05 / 193-SU-02: the bar button is a rounded button in both states. A flat fill with
+        // dark text on a dark grey read as 1.98:1, so the waiting state is a light sand with dark
+        // text instead, and the press state keeps the app's primary colour.
+        GradientDrawable barBg = new GradientDrawable();
+        barBg.setCornerRadius(dp(18));
+        barBg.setColor(ready ? CORAL : 0xFFEDE6D6);
+        bkBarBtn.setBackground(barBg);
+        bkBarBtn.setTextColor(ready ? NAVY : 0xFF4A5560);
+        bkBarBtn.setTextSize(14);
+        bkBarBtn.setAllCaps(false);
+        bkBarBtn.setTypeface(bkBarBtn.getTypeface(), android.graphics.Typeface.BOLD);
+        bkBarBtn.setMinHeight(dp(54));
     }
 
     /** Shows the refusal under the field and brings that field into view. */
@@ -1608,6 +1620,9 @@ abstract class UiBase extends Activity {
     /** Dark status-bar icons on the light background. Needs the decor view, so call it after setContentView. */
     void lightSystemBars() {
         try {
+            // 193-SU-05: the navigation bar is the same sand as the page on every screen. The
+            // onboarding screen was leaving it white, so the app looked like two surfaces.
+            getWindow().setNavigationBarColor(SAND);
             if (Build.VERSION.SDK_INT >= 30) {
                 WindowInsetsController wic = getWindow().getInsetsController();
                 if (wic != null) wic.setSystemBarsAppearance(WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
@@ -1733,6 +1748,10 @@ abstract class UiBase extends Activity {
         c.addView(ic, new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
         e.setBackground(null);
         e.setPadding(dp(12), dp(10), dp(8), dp(10));
+        // 192-AR-13: the text starts right after the icon at the reading edge, instead of being
+        // pushed to the far side of the field while the icon sits on the other one.
+        e.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        e.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG);
         r.addView(c, new LinearLayout.LayoutParams(dp(40), dp(40)));
         r.addView(e, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (trailing != null) r.addView(trailing, new LinearLayout.LayoutParams(
@@ -2174,13 +2193,14 @@ abstract class UiBase extends Activity {
         e.setHint(hint);
         e.setHintTextColor(0xFF8A94A0);
         e.setTextColor(INK);
-        e.setTextSize(15);
+        e.setTextSize(14);
         e.setSingleLine(true);
-        e.setMinHeight(dp(56));
+        // 192-AR-12: one field height everywhere - login, pickup and search used to be 46, 77 and 54.
+        e.setMinHeight(dp(54));
         if (password) e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         GradientDrawable g = new GradientDrawable();
         g.setColor(Color.WHITE);
-        g.setCornerRadius(dp(14));
+        g.setCornerRadius(dp(18));
         g.setStroke(dp(1), 0xFFEDE6D6);
         e.setBackground(g);
         e.setPadding(dp(16), dp(14), dp(16), dp(14));

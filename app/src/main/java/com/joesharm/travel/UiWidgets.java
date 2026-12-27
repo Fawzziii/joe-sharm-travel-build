@@ -2084,7 +2084,9 @@ abstract class UiWidgets extends UiBase {
         f.setBackground(hbg);
         f.setElevation(dp(2));
         f.setClipToOutline(true);
-        FrameLayout ph = photo(t.photos().get(0), 124, 0, false);
+        // 192-AR-01: the hero card is 228dp at every font scale - a 150dp photo and a 78dp footer.
+        // At 124 + 72 the title was clipped to a 6dp sliver once the font grew.
+        FrameLayout ph = photo(t.photos().get(0), 150, 0, false);
         scrim(ph, 86, false);
         // Arabic reads right to left, so the duration has to come last in the string to sit first on screen.
         String chipText = rtl()
@@ -2098,10 +2100,11 @@ abstract class UiWidgets extends UiBase {
         FrameLayout.LayoutParams chl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | (rtl() ? Gravity.RIGHT : Gravity.LEFT));
         chl.leftMargin = dp(16); chl.rightMargin = dp(16); chl.bottomMargin = dp(16);
         ph.addView(chip, chl);
-        f.addView(ph, new LinearLayout.LayoutParams(-1, dp(124)));
+        f.addView(ph, new LinearLayout.LayoutParams(-1, dp(150)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(dp(16), dp(12), dp(16), dp(14));
+        col.setMinimumHeight(dp(78));
         GradientDrawable navy = new GradientDrawable();
         navy.setColor(NAVY);
         navy.setCornerRadii(new float[]{0, 0, 0, 0, dp(20), dp(20), dp(20), dp(20)});
@@ -2111,13 +2114,18 @@ abstract class UiWidgets extends UiBase {
         if (hasRatings()) {
             TextView lab = tv(T("home_top_rated"), 12, GOLDTX, true);
             lab.setGravity(ga);
+            lab.setSingleLine(true);
+            lab.setEllipsize(android.text.TextUtils.TruncateAt.END);
             col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
         }
         TextView nm = tv(t.title(li).trim(), 20, Color.WHITE, true);
-        nm.setGravity(ga); nm.setMaxLines(3);
+        nm.setGravity(ga);
+        nm.setMaxLines(2);
+        nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        nm.setMinHeight(dp(31));
         col.addView(tripOpenHint(nm, 0xFFC8A24A), lp(3));
-        // 124 + 72 = the 196dp hero card.
-        f.addView(col, new LinearLayout.LayoutParams(-1, dp(72)));
+        // 150 + 78 = the 228dp hero card, and the title keeps its two lines inside the footer.
+        f.addView(col, new LinearLayout.LayoutParams(-1, dp(78)));
         tap(f, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return f;
     }
@@ -2184,9 +2192,9 @@ abstract class UiWidgets extends UiBase {
         // row matches, and the body is measured to hold all four lines without clipping the price.
         c.setMinimumHeight(dp(230));
         int w = dp(widthDp);
-        FrameLayout ph = photoTop(t.photos().get(0), 110, 20, true);
+        FrameLayout ph = photoTop(t.photos().get(0), 112, 20, true);
         scrim(ph, 64, false);
-        c.addView(ph, new LinearLayout.LayoutParams(w, dp(110)));
+        c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(12), dp(4), dp(12), dp(16));
@@ -2198,14 +2206,17 @@ abstract class UiWidgets extends UiBase {
         nm.setMaxLines(2);
         nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(42)));
+        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(44)));
         // 134dp of card cannot hold "Full day - 20 seats left", so the narrow card says "20 left".
-        String narrowMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t).replace(" " + T("seats_left"), " " + T("left_word"));
+        // 192-AR-06: the meta keeps two lines - the duration, then the seat count in full. At one
+        // line the count was cut to "\u0641\u0627\u0636\u0644 ..." and the number disappeared.
+        String narrowMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t);
         TextView meta = tv(narrowMeta, 13, MUTED, false);
-        meta.setMaxLines(1); meta.setGravity(ga);
-        meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, -2);
-        ml.topMargin = dp(8);
+        meta.setMaxLines(2);
+        meta.setGravity(ga);
+        meta.setEllipsize(null);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, dp(44));
+        ml.topMargin = dp(6);
         body.addView(meta, ml);
         // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
         LinearLayout priceRow = new LinearLayout(this);

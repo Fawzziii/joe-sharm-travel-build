@@ -325,7 +325,7 @@ public class Strings {
         P("scan_bad_qr", "This QR is not a Joe Sharm ticket.", "Этот QR не является билетом Joe Sharm.", "Questo QR non è un biglietto Joe Sharm.", "هذا الـQR ليس تذكرة Joe Sharm.");
         P("find_booking", "Find booking", "Найти бронь", "Trova prenotazione", "ابحث عن الحجز");
         P("code_not_found", "No booking with this code.", "Брони с таким кодом нет.", "Nessuna prenotazione con questo codice.", "لا يوجد حجز بهذا الكود.");
-        P("st_boarded", "Boarded", "Посадка пройдена", "Imbarcato", "ركب");
+        P("st_boarded", "Boarded", "Посадка пройдена", "Imbarcato", "تم الركوب");
         P("pay_cash", "Pay cash to the guide", "Оплата гиду наличными", "Paghi in contanti alla guida", "الدفع كاش للمرشد");
         P("no_bookings", "No bookings yet", "Броней пока нет.", "Ancora nessuna prenotazione.", "مفيش حجوزات.");
         P("enter_code", "Enter the ticket code", "Введите код билета", "Inserisci il codice del biglietto", "اكتب كود التذكرة");
@@ -660,7 +660,7 @@ public class Strings {
         P("home_explore", "Explore", "Обзор", "Esplora", "استكشف");
         P("home_top_rated", "Top rated", "Лучшие оценки", "I più votati", "الأعلى تقييماً");
         P("all", "All", "Все", "Tutti", "الكل");
-        P("cancelled_tag", "Cancelled", "Отменён", "Annullata", "ملغي");
+        P("cancelled_tag", "Cancelled", "Отменено", "Annullata", "ملغي");
         P("unpaid_chip", "Unpaid", "Не оплачено", "Non pagato", "غير مدفوع");
         P("deposit_chip", "Deposit", "Аванс", "Acconto", "عربون");
         P("unpaid_state", "Unpaid", "\u041d\u0435 \u043e\u043f\u043b\u0430\u0447\u0435\u043d\u043e", "Non pagato", "\u063a\u064a\u0631 \u0645\u062f\u0641\u0648\u0639");

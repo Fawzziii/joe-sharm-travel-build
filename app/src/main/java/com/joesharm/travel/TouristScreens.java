@@ -1237,8 +1237,10 @@ abstract class TouristScreens extends AuthScreens {
         LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, dp(48), 1f);
         ql.leftMargin = dp(10); ql.rightMargin = dp(10);
         View qf = searchField(q, qHint, 0, 0);
-        if (rtl()) { box.addView(qf, ql); box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); }
-        else { box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20))); box.addView(qf, ql); }
+        // 192-AR-14: the magnifier sits at the reading edge. The box follows the app's layout
+        // direction, so the first child is the start in both languages - the icon, then the text.
+        box.addView(si, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        box.addView(qf, ql);
         row.setClipChildren(false);
         row.setClipToPadding(false);
         b.setClipChildren(false);

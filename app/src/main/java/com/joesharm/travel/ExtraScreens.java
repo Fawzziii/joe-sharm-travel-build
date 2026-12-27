@@ -176,7 +176,11 @@ abstract class ExtraScreens extends TouristScreens {
         }
         b.addView(sum, lp(10));
 
-        Flow chips = new Flow(this, rtl(), dp(6));
+        // 192-AR-10: the chips stay on one row at every font scale. They used to wrap into two rows
+        // at 1.3 and push the whole page down, so the row scrolls sideways instead of reflowing.
+        LinearLayout chipRow = new LinearLayout(this);
+        chipRow.setOrientation(LinearLayout.HORIZONTAL);
+        chipRow.setMinimumHeight(dp(44));
         String[] meta = {Dates.fmt(t.nextStart(), LN[li]), T(t.durKey), T(t.lvlKey)};
         for (int i = 0; i < meta.length; i++) {
             if (meta[i] == null || meta[i].trim().isEmpty()) continue;
@@ -190,9 +194,15 @@ abstract class ExtraScreens extends TouristScreens {
             mg.setStroke(dp(1), i == 0 ? NAVY : 0xFFEDE6D6);
             c.setBackground(mg);
             c.setSingleLine(true);
-            chips.addView(c);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, dp(36));
+            if (rtl()) clp.leftMargin = dp(6); else clp.rightMargin = dp(6);
+            chipRow.addView(c, clp);
         }
-        b.addView(chips, lp(10));
+        android.widget.HorizontalScrollView chipScroll = new android.widget.HorizontalScrollView(this);
+        chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.setMinimumHeight(dp(44));
+        chipScroll.addView(chipRow);
+        b.addView(chipScroll, lp(10));
 
         TextView about = tv(T("about"), 20, NAVY, true);
         about.setGravity(ga);
@@ -485,7 +495,11 @@ abstract class ExtraScreens extends TouristScreens {
 
         TextView sub = tv(t.title(li), 15, 0xFF4A5560, false);
         sub.setGravity(ga);
-        b.addView(sub, lp(4));
+        // 192-AR-11 / 193-SU-03: the subtitle starts where the page title starts - past the 44dp back
+        // arrow and its 12dp gap - instead of at the page edge, in both languages.
+        LinearLayout.LayoutParams subLp = lp(4);
+        if (rtl()) subLp.rightMargin = dp(56); else subLp.leftMargin = dp(56);
+        b.addView(sub, subLp);
 
         // A trip with nothing bookable gets an honest empty state instead of a live confirm button.
         if (!staffUi() && !hasBookableDeparture(t.id)) {
@@ -552,13 +566,12 @@ abstract class ExtraScreens extends TouristScreens {
         if (rtl()) mirrorRow(dlRow);
         dc.addView(dlRow);
         // Dates wrap onto a second line instead of scrolling, so no date is ever cut off.
-        bkDatesRow = new Flow(this, rtl(), dp(8));
+        bkDatesRow = new LinearLayout(this);
+        bkDatesRow.setOrientation(LinearLayout.VERTICAL);
         // A12-03: the grid says which month it is showing.
         bkMonthLbl = tv("", 15, NAVY, true);
         bkMonthLbl.setGravity(ga);
         dc.addView(bkMonthLbl, lp(12));
-        // 5 x 3: fifteen dates in a grid, no horizontal scrolling and no clipped chip.
-        bkDatesRow.cols = 5;
         dc.addView(bkDatesRow, lp(10));
         bkMoreBox = new LinearLayout(this);
         bkMoreBox.setOrientation(LinearLayout.VERTICAL);
@@ -826,6 +839,14 @@ abstract class ExtraScreens extends TouristScreens {
     }
 
 
+    /** The day of the month, digits only: the month name lives in the row above the grid. */
+    String dayNumber(String iso) {
+        if (iso == null || iso.length() < 10) return iso == null ? "" : iso;
+        String d = iso.substring(8, 10);
+        return d.startsWith("0") ? d.substring(1) : d;
+    }
+
+
     /** Repaints the day chips, the departure chips and the money, without rebuilding the screen. */
     void paintBooking() {
         saveBookDraft();
@@ -865,26 +886,58 @@ abstract class ExtraScreens extends TouristScreens {
             }
         }
         bkDatesRow.removeAllViews();
-        // Fifteen dates fill the 5 x 3 grid; the rest sit behind one month picker.
+        // Fifteen dates fill the grid; the rest sit behind one month picker.
         final int dayKeysAll = days.size();
         java.util.List<String> dayKeys = new java.util.ArrayList<String>(days.keySet());
         final boolean more = dayKeys.size() > 15;
         if (more && !datesExpanded) dayKeys = dayKeys.subList(0, 15);
+        // 193-SU-01: the cell carries only the weekday and the day number. The month leaves the cell
+        // and becomes a full-width row before the first date of each month, so no language can break
+        // a month name inside a 63dp box.
+        String shownMonth = "";
+        Flow monthGrid = null;
         for (final String day : dayKeys) {
             int dLeft = dayLeft.get(day) == null ? 0 : dayLeft.get(day);
             boolean full = dLeft <= 0;
             boolean sel = day.equals(bkDate);
             java.util.Date dt = Dates.parse(day);
-            String dm = dt == null ? day : new java.text.SimpleDateFormat("d MMMM", loc()).format(dt);
-            String yr = dt == null ? "" : new java.text.SimpleDateFormat("yyyy", loc()).format(dt);
-            // One line that is never clipped: the day and month always, the year only when it is not this year.
-            String todayIso = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(new java.util.Date());
-            if (!yr.isEmpty() && day.length() >= 4 && !day.substring(0, 4).equals(todayIso.substring(0, 4))) dm = dm + " " + yr;
-            // A12-08: the weekday sits over the date. A12-06: the cell is 56dp.
+            String monthKey = day.length() >= 7 ? day.substring(0, 7) : day;
+            if (!monthKey.equals(shownMonth)) {
+                shownMonth = monthKey;
+                TextView sep = tv(dt == null ? monthKey
+                        : new java.text.SimpleDateFormat("LLLL yyyy", loc()).format(dt), 12, 0xFF4A5560, true);
+                sep.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
+                slp.topMargin = dp(monthGrid == null ? 0 : 12);
+                slp.bottomMargin = dp(6);
+                bkDatesRow.addView(sep, slp);
+                monthGrid = new Flow(this, rtl(), dp(8));
+                LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(-1, -2);
+                glp.bottomMargin = dp(2);
+                bkDatesRow.addView(monthGrid, glp);
+            }
+            // A12-08: the weekday sits over the day number. A12-03: a date only talks about seats
+            // when they are nearly gone, and never when chosen.
             String dow = dt == null ? "" : new java.text.SimpleDateFormat("EEE", loc()).format(dt);
+            String top = dow;
+            int topColor = sel ? NAVY : 0xFF4A5560;
+            if (!sel && (full || (dLeft > 0 && dLeft <= 5))) {
+                top = full ? L4("Full", "\u041c\u0435\u0441\u0442 \u043d\u0435\u0442", "Completo", "\u0645\u0643\u062a\u0645\u0644")
+                        : dLeft + " " + L4("left", "\u0441\u0432\u043e\u0431.", "liberi", "\u0645\u062a\u0627\u062d");
+                topColor = 0xFFC0392B;
+            }
             TextView c = tv("", 13, full ? MUTED : NAVY, true);
             c.setSingleLine(false);
+            c.setMaxLines(2);
             c.setGravity(Gravity.CENTER);
+            c.setIncludeFontPadding(false);
+            c.setMinWidth(dp(63));
+            c.setMinHeight(dp(76));
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                c.setAutoSizeTextTypeUniformWithConfiguration(10, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
+            c.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+            c.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
             if (sel) {
                 c.setBackground(round(0xFFC8A24A, 14));
             } else {
@@ -894,22 +947,14 @@ abstract class ExtraScreens extends TouristScreens {
                 dbg.setStroke(dp(1), full ? 0xFFE7E1D4 : 0xFFEDE6D6);
                 c.setBackground(dbg);
             }
-            c.setPadding(dp(8), dp(6), dp(8), dp(6));
-            c.setMinHeight(dp(56));
+            c.setPadding(dp(6), dp(8), dp(6), dp(8));
             if (full) c.setAlpha(0.55f);
-            // A12-03: a date only talks about seats when they are nearly gone, and never when chosen.
-            String top = dow;
-            int topColor = sel ? NAVY : 0xFF4A5560;
-            if (!sel && (full || (dLeft > 0 && dLeft <= 5))) {
-                top = full ? L4("Full", "\u041c\u0435\u0441\u0442 \u043d\u0435\u0442", "Completo", "\u0645\u0643\u062a\u0645\u0644")
-                        : dLeft + " " + L4("left", "\u0441\u0432\u043e\u0431.", "liberi", "\u0645\u062a\u0627\u062d");
-                topColor = 0xFFC0392B;
-            }
-            android.text.SpannableString two = new android.text.SpannableString(top + "\n" + dm);
+            android.text.SpannableString two = new android.text.SpannableString(top + "\n" + dayNumber(day));
             two.setSpan(new android.text.style.ForegroundColorSpan(topColor), 0, top.length(), 0);
             two.setSpan(new android.text.style.RelativeSizeSpan(0.9f), 0, top.length(), 0);
             two.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.NORMAL), 0, top.length(), 0);
             two.setSpan(new android.text.style.ForegroundColorSpan(full ? MUTED : NAVY), top.length() + 1, two.length(), 0);
+            two.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), top.length() + 1, two.length(), 0);
             c.setText(two);
             if (!full) {
                 c.setOnClickListener(new View.OnClickListener() {
@@ -922,8 +967,7 @@ abstract class ExtraScreens extends TouristScreens {
                     }
                 });
             }
-            // Arabic reads the days from the right: Flow handles the direction and the gap.
-            bkDatesRow.addView(c);
+            monthGrid.addView(c);
         }
         if (bkMonthLbl != null) {
             java.util.Date md = Dates.parse(bkDate);
@@ -1561,7 +1605,9 @@ abstract class ExtraScreens extends TouristScreens {
             // and the review once written. There is no fourth button and no review entry anywhere else.
             final Store.Review mine = store.cloud == null ? null : store.cloud.reviewFor(k.id);
             if (reviewOpen(k)) {
-                Button rv = mine == null ? btn(T("rate_trip"), NAVY) : btnOutline(T("see_review"), TEAL);
+                // 192-AR-09: one primary per card. The review is the outline action, never a second
+                // filled button beside the ticket.
+                Button rv = mine == null ? btnOutline(T("rate_trip"), 0xFFC8A24A) : btnOutline(T("see_review"), 0xFFC8A24A);
                 rv.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         if (mine != null) { showMyReview(mine); return; }
@@ -1570,25 +1616,26 @@ abstract class ExtraScreens extends TouristScreens {
                 });
                 row.addView(rv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             } else {
-                Button q = btn(T("show_qr"), NAVY);
+                Button q = btn(T("show_qr"), 0xFFC8A24A);
                 q.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { showQr(k.code, k.title, k.date, k.seats); }
                 });
                 row.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
+            c.addView(row, lp(10));
+            // 192-AR-09: cancelling is a quiet red link under the actions, not a third button
+            // competing with the ticket.
             if (!k.cancelled()) {
-                Button cx = btnOutline(T("cancel_book"), RED);
+                TextView cx = tv(T("cancel_book"), 14, RED, true);
+                cx.setGravity(Gravity.CENTER);
+                cx.setPadding(0, dp(10), 0, dp(4));
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         confirmCancelBooking(k, false);
                     }
                 });
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0,
-                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                p.leftMargin = dp(8);
-                row.addView(cx, p);
+                c.addView(cx);
             }
-            c.addView(row, lp(10));
             b.addView(c, lp(12));
         }
         if (shown == 0) b.addView(emptyState(R.drawable.ic_ticket, T("no_bookings"),

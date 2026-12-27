@@ -111,9 +111,15 @@ abstract class AuthScreens extends UiHelpers {
         boolean live = !bk.cancelled();
         TextView pill = tv(live ? T("st_booked") : T("cancelled_tag"), 12,
                 live ? 0xFF157347 : 0xFFC0392B, true);
-        pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 8));
+        pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 10));
         pill.setGravity(Gravity.CENTER);
-        pill.setPadding(dp(8), dp(4), dp(8), dp(4));
+        // 192-AR-07: the whole word, never clipped, at every font scale.
+        pill.setSingleLine(true);
+        pill.setMaxLines(1);
+        pill.setEllipsize(null);
+        pill.setMinWidth(dp(56));
+        pill.setMinHeight(dp(24));
+        pill.setPadding(dp(10), dp(4), dp(10), dp(4));
         return pill;
     }
 
@@ -381,6 +387,14 @@ abstract class AuthScreens extends UiHelpers {
     }
 
 
+    /** A static label above an auth field: the placeholder alone left the box unlabelled once typed. */
+    void authLabel(LinearLayout s, String text, int topMargin) {
+        TextView l = tv(text, 12, 0xFF4A5560, true);
+        l.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
+        l.setPadding(0, dp(topMargin), 0, dp(4));
+        s.addView(l, new LinearLayout.LayoutParams(-1, -2));
+    }
+
     void buildAuthSheet(LinearLayout s, final boolean signup) {
         final EditText name = signup ? glassField(L4("Full name", "\u041f\u043e\u043b\u043d\u043e\u0435 \u0438\u043c\u044f", "Nome completo", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644"), false, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME | InputType.TYPE_TEXT_FLAG_CAP_WORDS) : null;
         final TextView nameErr = tv(L4("Please enter your first and last name.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0438\u043c\u044f \u0438 \u0444\u0430\u043c\u0438\u043b\u0438\u044e.", "Inserisci nome e cognome.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 \u0648\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629."), 12, RED, false);
@@ -412,11 +426,15 @@ abstract class AuthScreens extends UiHelpers {
         emailErr.setVisibility(View.GONE);
         final TextView passErr = tv(L4("Enter your password.", "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043f\u0430\u0440\u043e\u043b\u044c.", "Inserisci la password.", "\u0627\u0643\u062a\u0628 \u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f"), 12, RED, false);
         passErr.setVisibility(View.GONE);
-        if (signup) { s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
-        s.addView(fieldCard(1, email), lp(signup ? 10 : 0));
+        // 193-SU-04: every field keeps a label above it. Once the tourist types, the placeholder is
+        // gone and the icon alone said nothing about what the box was for.
+        if (signup) { authLabel(s, L4("Full name", "\u041f\u043e\u043b\u043d\u043e\u0435 \u0438\u043c\u044f", "Nome completo", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644"), 0); s.addView(fieldCard(0, name), lp(0)); s.addView(nameErr, lp(4)); }
+        authLabel(s, T("email"), signup ? 10 : 0);
+        s.addView(fieldCard(1, email), lp(signup ? 0 : 0));
         s.addView(emailErr, lp(4));
+        authLabel(s, T("password"), 10);
         passCardBox = fieldCard(2, pass, eye);
-        s.addView(passCardBox, lp(10));
+        s.addView(passCardBox, lp(0));
         s.addView(passErr, lp(4));
         // A14-08: a wrong password is a state on the field, not a dialog over the form.
         authErrLine = tv("", 13, RED, false);
@@ -435,7 +453,8 @@ abstract class AuthScreens extends UiHelpers {
         if (signup) {
             TextView rule = tv(T("pw_rule_line"), 12, MUTED, false);
             s.addView(rule, lp(4));
-            s.addView(fieldCard(3, phone), lp(10));
+            authLabel(s, T("phone"), 10);
+            s.addView(fieldCard(3, phone), lp(0));
             s.addView(phoneErr, lp(4));
         }
         if (!signup) {
@@ -792,8 +811,26 @@ abstract class AuthScreens extends UiHelpers {
      * straight to the phone's notification settings. Nothing is sent to anybody from here.
      */
     android.view.View notifOffLine() {
+        // 192-AR-08: a banner, not a loose red sentence. It carries the app's card edge and a bell,
+        // and it uses the em dash the rest of the app uses.
+        LinearLayout banner = new LinearLayout(this);
+        banner.setOrientation(LinearLayout.HORIZONTAL);
+        banner.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable bgbg = new GradientDrawable();
+        bgbg.setColor(0xFFFFFFFF);
+        bgbg.setCornerRadius(dp(16));
+        bgbg.setStroke(dp(1), 0xFFEDE6D6);
+        banner.setBackground(bgbg);
+        banner.setPadding(dp(12), dp(12), dp(12), dp(12));
+        banner.setMinimumHeight(dp(56));
+        ImageView bell = vicon(R.drawable.ic_bell, RED, 18);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(18), dp(18));
+        if (rtl()) blp.leftMargin = dp(10); else blp.rightMargin = dp(10);
+        banner.addView(bell, blp);
         TextView t = tv(T("notif_off_line"), 13, RED, false);
-        t.setPadding(dp(12), dp(10), dp(12), dp(10));
+        t.setPadding(0, 0, 0, 0);
+        banner.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (rtl()) mirrorRow(banner);
         t.setOnClickListener(new android.view.View.OnClickListener() {
             public void onClick(android.view.View v) {
                 try {
@@ -802,7 +839,15 @@ abstract class AuthScreens extends UiHelpers {
                 } catch (Throwable ignore) { }
             }
         });
-        return t;
+        banner.setOnClickListener(new android.view.View.OnClickListener() {
+            public void onClick(android.view.View v) {
+                try {
+                    startActivity(new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                            .putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+                } catch (Throwable ignore) { }
+            }
+        });
+        return banner;
     }
 
     void homeScreen(LinearLayout b) {
