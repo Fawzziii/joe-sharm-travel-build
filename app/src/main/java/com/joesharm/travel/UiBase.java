@@ -1749,10 +1749,16 @@ abstract class UiBase extends Activity {
         e.setPadding(dp(12), dp(10), dp(8), dp(10));
         // 192-AR-13: the text starts right after the icon at the reading edge, instead of being
         // pushed to the far side of the field while the icon sits on the other one.
-        e.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        // 198: an explicit gravity, never START. With FIRST_STRONG set, START resolved against the
+        // value's own direction, so a Latin password sat at the left edge and left 182dp of dead
+        // space before the padlock. Every field now reads from the icon side, email and password alike.
+        e.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         e.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG);
         r.addView(c, new LinearLayout.LayoutParams(dp(40), dp(40)));
-        r.addView(e, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        // 198: 8dp keeps the value off the trailing control when the line is long.
+        if (trailing != null) elp.setMarginEnd(dp(8));
+        r.addView(e, elp);
         if (trailing != null) r.addView(trailing, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         if (rtl()) mirrorRow(r);

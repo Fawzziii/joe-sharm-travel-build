@@ -2178,8 +2178,9 @@ abstract class UiWidgets extends UiBase {
     int rowCardW() {
         float density = getResources().getDisplayMetrics().density;
         int swDp = Math.round(getResources().getDisplayMetrics().widthPixels / density);
-        // Two 158dp cards and the 12dp gap, with 16dp on each side, leave the next card peeking.
-        return Math.min(158, (swDp - 28 - 12) / 2);
+        // 198: 20dp at each side, a 12dp gap, and the two cards split what is left: at 411dp that is
+        // 178.5dp each. The old 158dp cap left 68dp of dead space on the reading edge.
+        return (swDp - 40 - 12) / 2;
     }
 
     /** "\u2605 0.0 (0)": the star, the average and the count, exactly as Fawzi asked for it. */
@@ -2233,6 +2234,22 @@ abstract class UiWidgets extends UiBase {
         int w = dp(widthDp);
         FrameLayout ph = photoTop(t.photos().get(0), 150, 20, true);
         scrim(ph, 64, false);
+        // 198: the rating is a pill on the photo - 26dp tall, radius 13, navy at 78%, 8dp in from the
+        // reading edge. A fixed height means a bigger font can never cut it.
+        if (store.reviewCount(t.id) > 0) {
+            TextView pill = tvExact("\u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 12f, Color.WHITE, true);
+            GradientDrawable pg = new GradientDrawable();
+            pg.setColor(0xC70A1F33);
+            pg.setCornerRadius(dp(13));
+            pill.setBackground(pg);
+            pill.setGravity(Gravity.CENTER);
+            pill.setSingleLine(true);
+            pill.setPadding(dp(8), 0, dp(8), 0);
+            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(26), Gravity.BOTTOM | (rtl() ? Gravity.LEFT : Gravity.RIGHT));
+            plp.bottomMargin = dp(8); plp.leftMargin = dp(8); plp.rightMargin = dp(8);
+            ph.addView(pill, plp);
+        }
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(150)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -2261,26 +2278,12 @@ abstract class UiWidgets extends UiBase {
         // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.CENTER_VERTICAL);
-        // 197-AR-06: the review count is gone from every card - "(2) 3.5 * 45 dollars" never fits
-        // 157dp at 1.3, and the count lives on the trip screen only. A rated card reads
-        // "* 3.5 - 45 dollars" in one TextView; an unrated card keeps its price and the New chip.
-        int rvc = store.reviewCount(t.id);
-        TextView price;
-        if (rvc > 0) {
-            price = tvExact("\u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))
-                    + "  \u00b7  " + tripMoney(t), 15f, NAVY, true);
-            priceRow.addView(price, new LinearLayout.LayoutParams(-1, -2));
-        } else {
-            price = tvExact(tripMoney(t), 17f, NAVY, true);
-            priceRow.addView(price, new LinearLayout.LayoutParams(-2, -2));
-            LinearLayout badge = ratingBadge(t);
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
-            blp.leftMargin = dp(8);
-            priceRow.addView(badge, blp);
-        }
+        // 198: the price line carries the price and nothing else - 16sp, no separator, no ellipsis.
+        // The rating moved to a pill on the photo, so it can never take width from the price.
+        TextView price = tvExact(tripMoney(t), 16f, NAVY, true);
         price.setGravity(ga);
         price.setSingleLine(true);
-        price.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        priceRow.addView(price, new LinearLayout.LayoutParams(-1, -2));
         if (rtl()) mirrorRow(priceRow);
         LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
         lpz.topMargin = dp(6);
@@ -2322,6 +2325,9 @@ abstract class UiWidgets extends UiBase {
         // so two cards fit and 24dp of the third shows, which is what tells a tourist the row scrolls.
         final int cardW = rowCardW();
         final android.widget.HorizontalScrollView hs = new SnapRow(this, dp(cardW + 12));
+        // 198: the row body already pads 16dp; 4 more makes the 20dp the card width assumes.
+        hs.setPadding(dp(4), 0, dp(4), 0);
+        hs.setClipToPadding(false);
         LinearLayout row = new LinearLayout(this);
         for (int k = 0; k < l.size(); k++) {
             // Equal heights across the row come from here, so no card needs a minimum of its own.

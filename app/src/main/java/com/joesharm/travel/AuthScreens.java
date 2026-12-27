@@ -414,7 +414,8 @@ abstract class AuthScreens extends UiHelpers {
         // A typed password is invisible by default; the tourist can check what they typed.
         final boolean[] shown = {false};
         final TextView eye = tv(T("show_pw"), 12, TEAL, true);
-        eye.setPadding(dp(8), dp(8), dp(8), dp(8));
+        // 198: the card already pads 12dp, so the toggle's own side padding would put it at 20dp.
+        eye.setPadding(0, dp(8), 0, dp(8));
         eye.setOnClickListener(v -> {
             shown[0] = !shown[0];
             pass.setInputType(InputType.TYPE_CLASS_TEXT
