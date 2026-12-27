@@ -455,3 +455,9 @@ MISS text among: تخطي Skip التالي Next
 tap 'استكشف' at [671 2267]
 tap 'رحلة مركب لجزيرة تيران' at [466 2114]
  tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ far chip at [918 1512]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
