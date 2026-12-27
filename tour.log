@@ -159,3 +159,13 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  no CTA visible, scrolling (try 1)
 MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
  no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 2017]
+ CODE GRABBED: []
+ BOOKING CODE: []
+shot 198c-tourist-ar-confirm-two
+saved xml 198c-tourist-ar-confirm-two
+ md5-ok 198c-tourist-ar-confirm-two
+ ON SCREEN: Chrome notifications make things easier | You’ll be able to easily manage media controls, Incognito sessions, downloads and more | No thanks | Continue
+ CODE2=[]
