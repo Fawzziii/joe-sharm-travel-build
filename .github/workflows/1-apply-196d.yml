@@ -1,0 +1,42 @@
+name: 1-apply-196d
+
+# 1.96 fourth pass: the last four activity-log labels, so every logActivity code has a key.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-196d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.96 fourth pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIAINBMWsC/51WS08jRxC+8ytK1q4EAtv4EQeSCxspivaQCAmkXCJZbU8b99Ludrp7YGEvPMIhSqQVyiGnPUYoKGi9xBsBu2z+
+          wsxt/G9S3TODx2MkB0DuqX7UV189+uGxTgeKxS1mgJRJv1/Wql3uESbKL8gOKbdlr/xCUt0lqlc2iuxQXt4wioktXbILoPUIpbli
+          sfgoa3OLi4uPs7i2BsXVWn2pAYv2U1mGtbU5SP/W5wukbZotKbdRpdkmok05p15hCQpfxYMwMRichgfBp+A2/BWCT+FR8DF4H9y6
+          38BOrysqpCH7TAoKRAifc2KInYkuor+iS4jOovPRT9HN6OfCwpdTPLZ85tGmRi+csW9sF+66wW/BVTCE8BAtnyCNAdI4DW7TlQRX
+          8p3UHNqJLkaH0RWMTqJ30TB6e59B7ff7UpmmRzk11CpuxCMg/F6LKognYvNv0HH0NzyA4F8Uh/iPneCf4Ca4gvAYu4PgQ8roO79H
+          lQSiNdOGin0ClLMeE8TIlB8S+zu6gOjd6Gh0gpHBuLyNrkcnluhinig1xiZ1HJyNZCQTnzfBIDwMj1yGrmNWmVjZLIW/2IXPe32p
+          4yyxJGh0MmjRecznj+gaOZ253/l9vAxrb1PTbHcpfr0mExZn0w2CxsoRadlg6j5guI5c2SCtG0fpynG9tLIrObbFGfolna5GflPh
+          sszOo8HoGJP6532M0loWsqm7ctflQhZTEWP0PnyNFm/igv0WixtLBvqKaiqSys3UKxo9Q+EsGv4PW01feDJjEGw/hsvavXfn3Esk
+          t4VseoY2Ly45k9QmKpvzZp8qJl3sn3EOhvViGr9b85dYJaf2c4D2P4avXc58G3bGIVZ0boyOU1OHaDmJd9ZQX7E2Re9daDe7FNwA
+          MA04Bk8rTzTM7xINT6tP9ELJLvrBX65XK7atfebaVdvWP3fyspMr4D6NzCIvnk4QXcdh1FtObqXTd2aecxvI/X0JUhGLt0xXEm2K
+          AxN8GlVrvVGv27ZWc+2qax2TRrUznq6vuLbqxomTyZhVo17L4DVSM/mgkb00ZOtkz2mnkalQ50kn65Xzs+rklbFcb98prpMtkkVJ
+          7Ce0K7E/8QJk4j382nvm4bn19UvsPezmy+k96PLL6z7k/svr2iuwsVqxV6D95K5A1oH5gq+pwt3b4tIeY4US/dEnXM/jHsdtuLAA
+          ihpfCeiVNuONn1ufzbDDy15kM8Gyi6eQcjfUTLDc+uyhFeNNXiSz8SbXT+FNXwAzIadVplDzh/hMzLzCLMT4qH4obKyVzVG5DPbc
+          i99IwJmwslKMajA4rijRUgDpGHxLEGhLLsUXKGzTPXtKYokKjcc79aBLFV3C894DMoGeIOwqZvAZge8J6HOsftiVytPQ2kMVkNxD
+          +JbPuGdRLVMB9CU6wPesBu51ewonGKXJCot9L+F7QBn9PTPdcazGLz8Mzau5/wDoxzE6MgsAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.96: the last four activity-log labels'
+          git push origin HEAD:qa-1.20
