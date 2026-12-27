@@ -146,4 +146,4 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 
 // 1.98: the gate runs on the final tree after this comment.
 
-// 1.98: the gate runs on the tree where the reason text picks the reason.
+// 1.98: the gate runs on the tree where the guest line names the guest.
