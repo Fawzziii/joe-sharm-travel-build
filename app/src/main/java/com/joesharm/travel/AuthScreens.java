@@ -402,6 +402,14 @@ abstract class AuthScreens extends UiHelpers {
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
         final EditText phone = signup ? glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE) : null;
+        // 194-AR-13: the box is laid out right to left while its value is Latin, so bidi read the
+        // paragraph as LTR and put the text at the far edge, 218dp from the icon. ANY_RTL keeps
+        // the value starting at the icon on the right and growing left.
+        if (rtl()) {
+            android.view.View[] authFields = {name, email, pass, phone};
+            for (android.view.View af : authFields)
+                if (af != null) af.setTextDirection(android.view.View.TEXT_DIRECTION_ANY_RTL);
+        }
         if (phone != null) phoneField(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);
@@ -450,7 +458,16 @@ abstract class AuthScreens extends UiHelpers {
             }
         });
         if (signup) {
-            TextView rule = tv(T("pw_rule_line"), 12, MUTED, false);
+            // 194-AR-35: the rule lives under the field, not in the label. It is also the error:
+            // under six characters it turns red, so the condition and the failure are one line.
+            final TextView rule = tv(T("pass_min"), 12, MUTED, false);
+            pass.addTextChangedListener(new android.text.TextWatcher() {
+                public void beforeTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                public void onTextChanged(CharSequence a, int b2, int c2, int d2) { }
+                public void afterTextChanged(android.text.Editable a) {
+                    rule.setTextColor(a == null || a.length() < 6 ? RED : MUTED);
+                }
+            });
             s.addView(rule, lp(4));
             authLabel(s, T("phone"), 10);
             s.addView(fieldCard(3, phone), lp(0));
@@ -1093,7 +1110,7 @@ abstract class AuthScreens extends UiHelpers {
 
 
     /** Three choices, each with its amount on it, and the amount can never exceed what was paid. */
-    void refundDecisionSheet(final Store.Booking k, final String reason, final CloudStore.Done<Void> after) {
+    void refundDecisionSheet(final Store.Booking k, final String reasonKey, final String reason, final CloudStore.Done<Void> after) {
         final long paid = k.paidUsd();
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
@@ -1173,7 +1190,7 @@ abstract class AuthScreens extends UiHelpers {
                 long amount = chosen[0] == 0 ? paid : (chosen[0] == 2 ? 0 : Math.min(num(part.getText().toString()), paid));
                 dlg.dismiss();
                 busy = true;
-                store.adminCancel(k.id, reason, amount, after);
+                store.adminCancel(k.id, reasonKey, reason, amount, after);
             }
         });
         f.addView(hint, lp(8));
@@ -1263,7 +1280,7 @@ abstract class AuthScreens extends UiHelpers {
                 };
                 // The money is decided before the booking leaves: a cancel with no decision is a
                 // promise nobody made. The amount is in the choice, so the desk sees it first.
-                refundDecisionSheet(k, T(keys[chosen[0]]), after);
+                refundDecisionSheet(k, keys[chosen[0]], T(keys[chosen[0]]), after);
             }
         });
         f.addView(confirm, new LinearLayout.LayoutParams(

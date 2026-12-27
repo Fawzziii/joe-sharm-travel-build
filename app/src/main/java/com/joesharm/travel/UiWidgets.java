@@ -138,6 +138,16 @@ abstract class UiWidgets extends UiBase {
     void phoneField(EditText e) {
         e.setHint(T("phone_hint"));
         e.setInputType(InputType.TYPE_CLASS_PHONE);
+        // 195-AR-36: the box read 201000000001. The digits are typed as they are, and the field
+        // says +20 100 000 0001 as soon as it loses focus - never while the caret is in it.
+        e.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            public void onFocusChange(View v, boolean has) {
+                if (has || !(v instanceof EditText)) return;
+                EditText t = (EditText) v;
+                String shown = fmtPhone(t.getText().toString().trim());
+                if (!shown.equals(t.getText().toString())) t.setText(shown);
+            }
+        });
     }
 
 
@@ -1741,6 +1751,9 @@ abstract class UiWidgets extends UiBase {
         if (u == null || isGuest() || u.name == null) return null;
         String nm = u.name.trim();
         if (nm.isEmpty()) return null;
+        // A deleted account keeps the anonymous name the worker writes on the document. The stored
+        // word never changes; the desk reads it in the app's own language.
+        if ("Deleted user".equals(nm)) return T("deleted_user");
         if (nm.indexOf(64) > 0) {
             nm = nm.substring(0, nm.indexOf(64));
             int plus = nm.indexOf(43);
@@ -2101,8 +2114,8 @@ abstract class UiWidgets extends UiBase {
         f.setBackground(hbg);
         f.setElevation(dp(2));
         f.setClipToOutline(true);
-        // 192-AR-01: the hero card is 228dp at every font scale - a 150dp photo and a 78dp footer.
-        // At 124 + 72 the title was clipped to a 6dp sliver once the font grew.
+        // 194-AR-01: 150dp photo + a 104dp footer = 254dp at every font scale. The footer was
+        // 85.4dp and the title ended on the card edge with no padding under it at 1.3.
         FrameLayout ph = photo(t.photos().get(0), 150, 0, false);
         scrim(ph, 86, false);
         // Arabic reads right to left, so the duration has to come last in the string to sit first on screen.
@@ -2120,8 +2133,8 @@ abstract class UiWidgets extends UiBase {
         f.addView(ph, new LinearLayout.LayoutParams(-1, dp(150)));
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(16), dp(12), dp(16), dp(14));
-        col.setMinimumHeight(dp(78));
+        col.setPadding(dp(16), dp(12), dp(16), dp(12));
+        col.setMinimumHeight(dp(104));
         GradientDrawable navy = new GradientDrawable();
         navy.setColor(NAVY);
         navy.setCornerRadii(new float[]{0, 0, 0, 0, dp(20), dp(20), dp(20), dp(20)});
@@ -2133,16 +2146,20 @@ abstract class UiWidgets extends UiBase {
             lab.setGravity(ga);
             lab.setSingleLine(true);
             lab.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            col.addView(lab, new LinearLayout.LayoutParams(-1, -2));
+            // The label has its own 20dp box: 12 + 20 + 4 + 56 + 12 = 104dp, so the title sits at the
+            // same place on every font scale and the label never clips at 1.3.
+            col.addView(lab, new LinearLayout.LayoutParams(-1, dp(20)));
         }
-        TextView nm = tv(t.title(li).trim(), 20, Color.WHITE, true);
-        nm.setGravity(ga);
+        TextView nm = tv(t.title(li).trim(), 18, Color.WHITE, true);
+        nm.setGravity(ga | Gravity.CENTER_VERTICAL);
         nm.setMaxLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        nm.setMinHeight(dp(31));
-        col.addView(tripOpenHint(nm, 0xFFC8A24A), lp(3));
-        // 150 + 78 = the 228dp hero card, and the title keeps its two lines inside the footer.
-        f.addView(col, new LinearLayout.LayoutParams(-1, dp(78)));
+        // 56dp holds two lines at 1.3 (2 x 27dp = 54dp), so the title never ends on the edge.
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(-1, dp(56));
+        nlp.topMargin = dp(4);
+        col.addView(tripOpenHint(nm, 0xFFC8A24A), nlp);
+        // 150 + 104 = the 254dp hero card: 12 + 20 + 4 + 56 + 12 = 104dp of content, never cut.
+        f.addView(col, new LinearLayout.LayoutParams(-1, dp(104)));
         tap(f, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });
         return f;
     }
@@ -2205,16 +2222,16 @@ abstract class UiWidgets extends UiBase {
         gbg.setStroke(dp(1), 0xFFEDE6D6);
         c.setBackground(gbg);
         c.setElevation(dp(2));
-        // A2-04: 158x214 = a 110dp photo and a 104dp body. The height is fixed, so every card in a
-        // row matches, and the body is measured to hold all four lines without clipping the price.
-        c.setMinimumHeight(dp(230));
+        // A2-04 + 194-AR-06: the card is 264dp at the least - the photo, the title, two meta lines
+        // and the price line - so a longer meta or a bigger font never pushes the price off the edge.
+        c.setMinimumHeight(dp(264));
         int w = dp(widthDp);
         FrameLayout ph = photoTop(t.photos().get(0), 112, 20, true);
         scrim(ph, 64, false);
         c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(12), dp(4), dp(12), dp(16));
+        body.setPadding(dp(12), dp(4), dp(12), dp(12));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);

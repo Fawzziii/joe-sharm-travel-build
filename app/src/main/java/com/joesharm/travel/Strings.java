@@ -84,7 +84,8 @@ public class Strings {
         P("tagline", "Trips and easy booking, pay cash to your guide", "Поездки и удобное бронирование, оплата гиду наличными", "Gite e prenotazione facile, paghi in contanti alla guida", "رحلات وحجز سهل، والدفع كاش للمرشد");
         P("name", "Name", "Имя", "Nome", "الاسم");
         P("email", "Email", "Эл. почта", "Email", "الإيميل");
-        P("password", "Password (min 6 characters)", "Пароль (минимум 6 символов)", "Password (minimo 6 caratteri)", "كلمة السر (6 حروف على الأقل)");
+        P("password", "Password", "Пароль", "Password", "كلمة السر");
+        P("pass_min", "At least 6 characters", "Минимум 6 символов", "Almeno 6 caratteri", "6 حروف على الأقل");
         P("login", "Log in", "Войти", "Accedi", "دخول");
         P("auth_signup", "Sign Up", "Регистрация", "Registrati", "إنشاء حساب");
   P("auth_signin", "Sign in", "Войти", "Accedi", "تسجيل الدخول");
@@ -95,6 +96,8 @@ public class Strings {
   P("auth_google", "Continue with Google", "Продолжить с Google", "Continua con Google", "المتابعة عبر جوجل");
   P("auth_or", "or", "или", "oppure", "أو");
   P("auth_forgot", "Forgot password?", "Забыли пароль?", "Password dimenticata?", "نسيت كلمة السر؟");
+  P("deleted_user", "Deleted user", "\u0423\u0434\u0430\u043b\u0451\u043d\u043d\u044b\u0439 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c", "Utente eliminato", "\u0645\u0633\u062a\u062e\u062f\u0645 \u0645\u062d\u0630\u0648\u0641");
+  P("cancel_reason", "Cancellation reason", "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043e\u0442\u043c\u0435\u043d\u044b", "Motivo dell'annullamento", "\u0633\u0628\u0628 \u0627\u0644\u0625\u0644\u063a\u0627\u0621");
   P("auth_hero", "Sea trips, booked in a tap", "Морские поездки в одно касание", "Gite in mare, prenotate con un tocco", "رحلاتك البحرية بلمسة واحدة");
   P("auth_create", "Create your account", "Создайте аккаунт", "Crea il tuo account", "أنشئ حسابك");
   P("auth_back", "Welcome back", "С возвращением", "Bentornato", "أهلاً بعودتك");
@@ -301,7 +304,7 @@ public class Strings {
         P("err_cannot_cancel", "This booking cannot be cancelled.", "Эту бронь нельзя отменить.", "Questa prenotazione non può essere annullata.", "الحجز ده مينفعش يتلغي.");
         P("err_credentials", "Wrong email or password.", "Неверная почта или пароль.", "Email o password errata.", "الإيميل أو الباسورد غلط.");
         P("err_email_used", "This email already has an account.", "Для этой почты уже есть аккаунт.", "Questa email ha già un account.", "هذا البريد له حساب بالفعل.");
-        P("err_wrong_pass", "Wrong password. Try again, or use Forgot password.", "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u044c. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u0438\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 \u00ab\u0417\u0430\u0431\u044b\u043b\u0438 \u043f\u0430\u0440\u043e\u043b\u044c\u00bb.", "Password errata. Riprova o usa Password dimenticata.", "\u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f \u063a\u0644\u0637. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0633\u064a\u062a \u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062f.");
+        P("err_wrong_pass", "Wrong password. Try again, or use Forgot password.", "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u044c. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u0438\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 \u00ab\u0417\u0430\u0431\u044b\u043b\u0438 \u043f\u0430\u0440\u043e\u043b\u044c\u00bb.", "Password errata. Riprova o usa Password dimenticata.", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u063a\u0644\u0637. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0646\u0633\u064a\u062a \u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631.");
         P("err_no_account", "There is no account with this email.", "\u0410\u043a\u043a\u0430\u0443\u043d\u0442\u0430 \u0441 \u044d\u0442\u043e\u0439 \u043f\u043e\u0447\u0442\u043e\u0439 \u043d\u0435\u0442.", "Non c'\u00e8 nessun account con questa email.", "\u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628 \u0628\u0627\u0644\u0625\u064a\u0645\u064a\u0644 \u062f\u0647.");
         P("err_too_many", "Too many attempts. Wait a little and try again.", "\u0421\u043b\u0438\u0448\u043a\u043e\u043c \u043c\u043d\u043e\u0433\u043e \u043f\u043e\u043f\u044b\u0442\u043e\u043a. \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043d\u0435\u043c\u043d\u043e\u0433\u043e \u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435.", "Troppi tentativi. Aspetta un po' e riprova.", "\u0645\u062d\u0627\u0648\u0644\u0627\u062a \u0643\u062a\u064a\u0631. \u0627\u0633\u062a\u0646\u0649 \u0634\u0648\u064a\u0629 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.");
 
@@ -457,7 +460,6 @@ public class Strings {
         P("cancel_wa_msg", "Hello, I would like to cancel booking %1$s (%2$s).", "Здравствуйте, я хочу отменить бронь %1$s (%2$s).", "Salve, vorrei annullare la prenotazione %1$s (%2$s).", "السلام عليكم، عايز ألغي الحجز %1$s (%2$s).");
         P("cancel_book_q", "Cancel this booking? Its seats go back on sale.", "Отменить эту бронь? Места снова поступят в продажу.", "Annullare questa prenotazione? I posti tornano in vendita.", "تلغي الحجز ده؟ الأماكن هترجع تتباع تاني.");
         P("keep_booking", "Keep booking", "Оставить бронь", "Mantieni la prenotazione", "خلّي الحجز");
-        P("pw_rule_line", "At least 6 characters.", "\u041c\u0438\u043d\u0438\u043c\u0443\u043c 6 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432.", "Almeno 6 caratteri.", "6 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.");
         P("terms_prefix", "By signing up you agree to the", "\u0421\u043e\u0437\u0434\u0430\u0432\u0430\u044f \u0430\u043a\u043a\u0430\u0443\u043d\u0442, \u0432\u044b \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0435", "Registrandoti accetti i", "\u0628\u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0628\u062a\u0648\u0627\u0641\u0642 \u0639\u0644\u0649");
         P("cancel_title", "Cancel this booking?", "\u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u044d\u0442\u0443 \u0431\u0440\u043e\u043d\u044c?", "Annullare questa prenotazione?", "\u062a\u0644\u063a\u064a \u0627\u0644\u062d\u062c\u0632 \u062f\u0647\u061f");
         P("cancel_body", "Your seats go back on sale. This can't be undone.", "\u0412\u0430\u0448\u0438 \u043c\u0435\u0441\u0442\u0430 \u0441\u043d\u043e\u0432\u0430 \u043f\u043e\u0441\u0442\u0443\u043f\u044f\u0442 \u0432 \u043f\u0440\u043e\u0434\u0430\u0436\u0443. \u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u044d\u0442\u043e \u0431\u0443\u0434\u0435\u0442 \u043d\u0435\u043b\u044c\u0437\u044f.", "I tuoi posti tornano in vendita. Non si pu\u00f2 annullare.", "\u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0628\u062a\u0627\u0639\u062a\u0643 \u0647\u062a\u0631\u062c\u0639 \u062a\u062a\u0628\u0627\u0639 \u062a\u0627\u0646\u064a\u060c \u0648\u0645\u0641\u064a\u0634 \u0631\u062c\u0648\u0639 \u0628\u0639\u062f \u0643\u062f\u0647.");
@@ -468,7 +470,6 @@ public class Strings {
         P("show_qr", "Show QR", "Показать QR", "Mostra QR", "اعرض الـQR");
         P("ticket", "Ticket", "Билет", "Biglietto", "التذكرة");
         P("scan_hint", "The tourist shows the QR on their phone. Scan it with the phone camera to read the code, or type it here.", "Турист показывает QR. Отсканируйте камерой или введите код здесь.", "Il turista mostra il QR sul telefono. Scansionalo con la fotocamera per leggere il codice, oppure scrivilo qui.", "الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا.");
-        P("forgot", "Forgot password?", "Забыли пароль?", "Password dimenticata?", "نسيت كلمة السر؟");
         P("err_email", "Enter your email first", "Сначала введите почту", "Inserisci prima la tua email", "اكتب الإيميل الأول");
         P("seed_done", "3 trips added", "Добавлены 3 поездки", "3 gite aggiunte", "اتضافت 3 رحلات");
         P("role_change", "Change role", "Изменить роль", "Cambia ruolo", "تغيير الدور");
@@ -1015,7 +1016,7 @@ public class Strings {
         P("loading_now", "Loading...", "\u0417\u0430\u0433\u0440\u0443\u0437\u043a\u0430...", "Caricamento...", "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644");
         P("checking_access", "Checking access...", "Проверяем доступ...", "Verifico l'accesso...", "بنتأكد من الصلاحية...");
         P("dep_passed", "This departure has passed", "\u042d\u0442\u043e\u0442 \u0440\u0435\u0439\u0441 \u0443\u0436\u0435 \u0443\u0448\u0435\u043b", "Questa partenza \u00e8 passata", "الميعاد ده عدّى");
-  P("view_booking", "View booking", "\u041c\u043e\u044f \u0431\u0440\u043e\u043d\u044c", "La mia prenotazione", "\u0627\u0644\u062d\u062c\u0632 \u0628\u062a\u0627\u0639\u064a");
+  P("view_booking", "View my booking", "Моя бронь", "La mia prenotazione", "اعرض حجزي");
   P("back_home", "Back to home", "\u041d\u0430 \u0433\u043b\u0430\u0432\u043d\u0443\u044e", "Torna alla home", "\u0631\u062c\u0648\u0639 \u0644\u0644\u0631\u0626\u064a\u0633\u064a\u0629");
   P("pick_dep", "Choose a departure", "Выберите выезд", "Scegli una partenza", "اختار الميعاد");
         P("add_date", "+ Add date and time", "+ Добавить дату и время", "+ Aggiungi data e ora", "+ ضيف تاريخ وميعاد");

@@ -377,12 +377,27 @@ class AdminExtra {
                 sc.addView(f);
                 final android.app.Dialog dlg = m.sheet(sc);
                 final com.google.firebase.firestore.ListenerRegistration[] reg =
-                        new com.google.firebase.firestore.ListenerRegistration[1];
+                        new com.google.firebase.firestore.ListenerRegistration[2];
                 dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-                    public void onDismiss(android.content.DialogInterface d) { if (reg[0] != null) reg[0].remove(); }
+                    public void onDismiss(android.content.DialogInterface d) {
+                        for (com.google.firebase.firestore.ListenerRegistration r : reg) if (r != null) r.remove();
+                    }
+                });
+                final List<Store.User>[] shown = new List[1];
+                // The role is not on the profile document: it lives in the admins collection. Without
+                // this read every row claimed "Tourist", the admin included.
+                reg[1] = m.store.watchAdmins(new CloudStore.Done<java.util.Set<String>>() {
+                    public void ok(java.util.Set<String> ids) {
+                        adminIds = ids;
+                        if (shown[0] != null) fillUsers(m, f, shown[0]);
+                    }
+                    public void fail(Exception e) {
+                        adminIds = null;
+                        if (shown[0] != null) fillUsers(m, f, shown[0]);
+                    }
                 });
                 reg[0] = m.store.cloud.watchUsers(new CloudStore.Done<List<Store.User>>() {
-                    public void ok(List<Store.User> users) { fillUsers(m, f, users); }
+                    public void ok(List<Store.User> users) { shown[0] = users; fillUsers(m, f, users); }
                     public void fail(Exception e) { m.showError(e); }
                 });
                 dlg.show();
@@ -473,9 +488,14 @@ class AdminExtra {
             row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             // 192-AR-31: the role is a badge at the end of the row - 24dp tall, 8dp of side padding,
             // 12dp corners, 11sp bold. Before this the list never said who was an admin.
-            String roleKey = u.role == null || u.role.isEmpty() ? "tourist" : u.role;
-            boolean isAdmin = "admin".equals(roleKey);
-            TextView roleBadge = m.tv(m.T("r_" + roleKey), 11, isAdmin ? 0xFF0A1F33 : 0xFF4A5560, true);
+            // Same test as the roles screen: an admin is whoever has an admin document. The profile
+            // carries no role, so reading it alone labelled every account "Tourist".
+            boolean isAdmin = "admin".equals(u.role)
+                    || (adminIds != null && u.uid != null && adminIds.contains(u.uid));
+            String roleKey = isAdmin ? "admin" : ("company".equals(u.role) ? "company" : "tourist");
+            if (!isAdmin && adminIds == null && (u.role == null || u.role.isEmpty())) roleKey = "";
+            TextView roleBadge = m.tv(roleKey.isEmpty() ? "" : m.T("r_" + roleKey),
+                    11, isAdmin ? 0xFF0A1F33 : 0xFF4A5560, true);
             roleBadge.setGravity(Gravity.CENTER);
             android.graphics.drawable.GradientDrawable rbg = new android.graphics.drawable.GradientDrawable();
             rbg.setCornerRadius(m.dp(12));
@@ -486,7 +506,8 @@ class AdminExtra {
                     ViewGroup.LayoutParams.WRAP_CONTENT, m.dp(24));
             rblp.leftMargin = m.dp(10);
             rblp.rightMargin = m.dp(10);
-            row.addView(roleBadge, rblp);
+            // Nothing is drawn while the roles are unread: an empty pill would still read as a label.
+            if (!roleKey.isEmpty()) row.addView(roleBadge, rblp);
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { showUserBookings(m, u); }
             });

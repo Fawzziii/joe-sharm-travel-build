@@ -1813,6 +1813,8 @@ final class CloudStore {
     /** Admin-side cancellation: the same seat return without the owner check, recording who did it. */
     void adminCancel(String id,Done<Void> done){ adminCancel(id, "", -1, done); }
     void adminCancel(String id,String reason,Done<Void> done){ adminCancel(id, reason, -1, done); }
+    /** The same, with the reason kept on the booking as well as in the activity line. */
+    void adminCancel(String id,String reasonKey,String reason,Done<Void> done){ adminCancel(id, reasonKey, reason, -1, done); }
 
     /**
      * The desk handed the money back. Only the two refund keys move; the cancel record itself is
@@ -1839,6 +1841,14 @@ final class CloudStore {
     /** ADM-05: the desk cancels, and the reason it picked goes into the log with the booking. */
     /** The desk's decision travels with the cancel: -1 means no decision was made. */
     void adminCancel(String id, final String reason, final long refundChoice, Done<Void> done){
+        adminCancel(id, "", reason, refundChoice, done);
+    }
+
+    /**
+     * The desk's cancel, with the reason it picked. The key is what goes on the booking, so the
+     * record reads the same in every language; the readable text is what the activity line says.
+     */
+    void adminCancel(String id, final String reasonKey, final String reason, final long refundChoice, Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
@@ -1871,6 +1881,9 @@ final class CloudStore {
             Map<String,Object> upd=new HashMap<>();
             upd.put("status","cancelled");
             upd.put("cancelledBy",writeUid());
+            // The reason belongs to the cancel record, not only to the log stream: the desk asks
+            // "why was this cancelled" months later, and a stream is not a record.
+            if (reasonKey != null && !reasonKey.trim().isEmpty()) upd.put("cancelReason", reasonKey.trim());
             android.util.Log.d("JSCancel", "adminCancel actingBy=" + writeUid() + " ownerUid=" + booking.uid);
             upd.put("cancelledAt",System.currentTimeMillis());
             // refundSetAt is the worker's watermark for "a refund was decided": it is written with

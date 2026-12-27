@@ -281,6 +281,8 @@ public class Store {
         public long noShowAt = 0;
         public String noShowBy = "";
         public long cancelledAt = 0;
+        /** The desk's reason key when it cancelled: reason_customer, reason_weather, ... Empty if none. */
+        public String cancelReason = "";
         /** End of the departure, copied from the trip at booking time. Empty means not specified. */
         public String endsAt = "";
         /** When the boat leaves. Written by the web form; older bookings only carry endsAt or date. */
@@ -384,6 +386,7 @@ public class Store {
             if (b.amountUsd == 0) b.amountUsd = o.optLong("amountUsd", 0);
             b.endsAt = o.optString("endsAt"); b.cancelledBy = o.optString("cancelledBy");
             b.cancelledAt = o.optLong("cancelledAt");
+            b.cancelReason = o.optString("cancelReason", "");
             b.refundKnown = o.has("refundAmount");
             b.refundAmount = o.optLong("refundAmount");
             b.refunded = o.optBoolean("refunded");

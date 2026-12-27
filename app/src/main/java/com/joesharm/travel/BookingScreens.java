@@ -91,7 +91,7 @@ abstract class BookingScreens extends ExtraScreens {
         if (adminUi() && !shownPhone.isEmpty()) {
             LinearLayout phRow = plainRow();
             phRow.addView(atStart(tv(T("phone"), 13, MUTED, false)));
-            phRow.addView(atEnd(tv(ltrBlock(shownPhone), 15, INK, true)),
+            phRow.addView(atEnd(tv(ltrBlock(fmtPhone(shownPhone)), 15, INK, true)),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             android.widget.ImageView waIcon = new android.widget.ImageView(this);
             waIcon.setImageResource(R.drawable.ic_wa);
@@ -111,7 +111,7 @@ abstract class BookingScreens extends ExtraScreens {
             });
             who.addView(phRow);
         } else if (adminUi()) {
-            drow(who, T("phone"), ltrBlock(shownPhone), INK);
+            drow(who, T("phone"), ltrBlock(fmtPhone(shownPhone)), INK);
         }
         if (k.ts > 0) drow(who, T("booked_at"), bookedOnValue(k), INK);
         if (!live && k.cancelledAt > 0) drow(who, T("cancelled_on"), Dates.ts(k.cancelledAt, LN[li]), INK);
@@ -123,6 +123,12 @@ abstract class BookingScreens extends ExtraScreens {
             String by = adminName(k.cancelledBy);
             if (T("admin_generic").equals(by) && k.name != null && !k.name.isEmpty()) by = k.name;
             drow(who, T("cancelled_by"), by, INK);
+        }
+        if (!live && k.cancelReason != null && !k.cancelReason.isEmpty()) {
+            // The desk stores the reason as a key, so the row reads in the reader's language; a
+            // value written some other way is shown as it is rather than swallowed.
+            String why = k.cancelReason.startsWith("reason_") ? T(k.cancelReason) : k.cancelReason;
+            drow(who, T("cancel_reason"), why, INK);
         }
         f.addView(who, lp(0));
 
@@ -253,16 +259,14 @@ abstract class BookingScreens extends ExtraScreens {
             });
             f.addView(ep, btnLp(8, 48));
             if (!k.cancelled()) {
-                TextView cx = textLink(T("cancel_book"));
-                cx.setTextColor(0xFFC0392B);
-                cx.setGravity(Gravity.CENTER);
-                cx.setPadding(0, dp(14), 0, 0);
-                cx.setMinHeight(dp(44));
+                // The desk cancels here, in the action block where an action belongs. It used to be
+                // a bare red line under the payment history, and a desk that cannot find its own
+                // cancel sends the guest back to a phone nobody answers.
+                Button cx = btnOutline(T("cancel_book"), 0xFFC0392B);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { closeDetail(); confirmCancelBooking(k, true); }
                 });
-                f.addView(cx, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                f.addView(cx, btnLp(10, 48));
             } else {
                 // A cancelled booking offers nothing to cancel: say so instead of a dead-looking button.
                 f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(10));
@@ -1257,7 +1261,7 @@ abstract class BookingScreens extends ExtraScreens {
             if (!k.pickup.isEmpty()) c.addView(tv(T("pickup") + ": " + k.pickup, 12, INK, false), lp(3));
             if (staff && (k.phone == null || k.phone.isEmpty())) {
                 String local = store.localPhone(k.id);
-                if (!local.isEmpty()) c.addView(tv(T("phone") + ": " + local, 12, INK, false), lp(3));
+                if (!local.isEmpty()) c.addView(tv(T("phone") + ": " + fmtPhone(local), 12, INK, false), lp(3));
             }
             if (k.ts > 0) c.addView(tv(bookedAt(k), 12, MUTED, false), lp(3));
             if (staff) c.addView(moneyBlock(k), lp(8));
@@ -1339,7 +1343,11 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { collectSheet(k); }
                 });
                 c.addView(col, lp(8));
-                // B02: cancelling is a red link, centred - the same shape as Yes, cancel in A18.
+            }
+            // B02: cancelling is a red link, centred - the same shape as Yes, cancel in A18.
+            // It is not tied to the payment state: a paid booking is exactly the case the app tells
+            // the guest to call the office about, so that is the one the desk needs it on most.
+            if (staff && !k.cancelled()) {
                 TextView cx = textLink(T("cancel_book"));
                 cx.setTextColor(0xFFC0392B);
                 cx.setGravity(Gravity.CENTER);

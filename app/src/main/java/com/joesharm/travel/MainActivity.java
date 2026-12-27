@@ -282,7 +282,11 @@ public class MainActivity extends BookingScreens {
         if ("trip".equals(screen) && !staffUi()) padBottom += 72;
         // A13-01: the pinned booking bar is 88dp, so the last line of the form clears it.
         else if ("book".equals(screen) && !staffUi()) padBottom += 88;
-        else if ("confirm".equals(screen) && !staffUi()) padBottom += 88;
+        // 195-AR-38: the confirm bar is 80dp plus the system nav inset, and the scroll ends 16dp
+        // above it. Taken from the bar itself, so a bigger font or a taller inset cannot cut the
+        // last card's rounded corner behind it.
+        else if ("confirm".equals(screen) && !staffUi())
+            padBottom = 80 + 16 + Math.round(navInset / getResources().getDisplayMetrics().density);
         else if ("publish".equals(screen)) padBottom += 72;
         else if ("walkin".equals(screen)) padBottom += 72;
         // The settings page keeps its one save button pinned: it must be reachable from anywhere on

@@ -782,7 +782,7 @@ abstract class ExtraScreens extends TouristScreens {
         // L-08: the guide needs a number. A profile that has none gets the field, and it is required.
         final String profilePhone = store.session() == null || store.session().phone == null ? "" : store.session().phone;
         bkPhone = field("+20 100 000 0000", false);
-        if (!profilePhone.isEmpty()) bkPhone.setText(profilePhone);
+        if (!profilePhone.isEmpty()) bkPhone.setText(fmtPhone(profilePhone));
         bkPhone.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
         bkPhone.setTextDirection(View.TEXT_DIRECTION_RTL);
         bkPhone.setGravity(ga | Gravity.CENTER_VERTICAL);
