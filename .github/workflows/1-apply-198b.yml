@@ -1,0 +1,65 @@
+name: 1-apply-198b
+
+# 1.98 second pass: the field gravity in fieldRow, the show-password toggle at 12dp, the 178.5dp card
+# with a price-only line and the rating as a pill on the photo.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198b.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 second pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          XFC6lDTOOfovXHwBqMAdAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the field gravity, the price line and the rating pill'
+          git push origin HEAD:qa-1.20
