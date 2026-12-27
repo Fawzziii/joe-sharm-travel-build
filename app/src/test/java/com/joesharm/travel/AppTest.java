@@ -2046,12 +2046,17 @@ public class AppTest {
         String ar = LocalizedLabels.priceWithCode(3224, "EGP", true);
         // No thousands separator: priceWithCode formats with %d, in every version since 1.85.
         assertEquals("3224\u00a0EGP", en);
-        assertEquals("\u20663224\u00a0\u062c.\u0645\u2069", ar);
-        assertTrue("the amount comes before the label", ar.indexOf("3224") < ar.indexOf("\u062c.\u0645"));
+        // The Arabic currency word sits outside the LTR isolate and the number alone sits inside it:
+        // wrapped together, the bidi algorithm reorders the word and splits its letters apart.
+        assertEquals("\u062c.\u0645\u00a0\u20663224\u2069", ar);
+        assertTrue("the currency word comes before the number and outside the isolate",
+                ar.indexOf("\u062c.\u0645") < ar.indexOf("\u2066"));
+        assertTrue("the number is the only thing inside the LTR isolate",
+                ar.indexOf("\u2066") < ar.indexOf("3224") && ar.indexOf("3224") < ar.indexOf("\u2069"));
         assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
-        // Arabic reads the currency as a word: 25 دولار, never 25 USD.
-        assertTrue("Arabic names the currency in words",
-                LocalizedLabels.priceWithCode(25, "USD", true).contains("\u062f\u0648\u0644\u0627\u0631"));
+        // Arabic reads the currency as a word: the word, then the number inside its own isolate.
+        assertEquals("\u062f\u0648\u0644\u0627\u0631\u00a0\u206625\u2069",
+                LocalizedLabels.priceWithCode(25, "USD", true));
     }
 
 
