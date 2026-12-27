@@ -366,3 +366,12 @@ tap 'إلغاء الحجز' at [540 2147]
   1411,193: خلّي الحجز
   1553,193: أيوه، الغي
  no reason field
+tap 'أيوه' at [539 1615]
+ after the admin cancel:
+ ON SCREEN: مش عارفين نكمل العملية، جرّب تاني. | مش مسموح لك بالعملية دي. | إغلاق
+  CLICK Button text='إغلاق' desc='' bounds="[53,2140][1027,2290]"
+  CLICKABLE COUNT 1
+shot MISS-197-admin-ar-cancelled-255TNT-s10
+saved xml MISS-197-admin-ar-cancelled-255TNT-s10
+ md5-ok MISS-197-admin-ar-cancelled-255TNT-s10
+ ON SCREEN: مش عارفين نكمل العملية، جرّب تاني. | مش مسموح لك بالعملية دي. | إغلاق
