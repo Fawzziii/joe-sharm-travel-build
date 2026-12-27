@@ -1,0 +1,34 @@
+name: 1-apply-195d
+
+# 1.95 fix: two assertTrue calls in the new date test were written with one argument, so the
+# unit-test job failed to compile (String cannot be converted to boolean, AppTest:2059-2060).
+on:
+  push:
+    paths: ['.github/workflows/1-apply-195d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Fix the two assertTrue calls
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIAJUYMWsC/7VTTU/CQBS891e89ETTbndbagt4gcQYD5p44Ojl0W5poV/ZXYhE/O8uFhOQikp0D9vk7fTNm9nZJE9TIGSeK0CK
+          TUOliKniUtEFrpHGdUkXNZcZipIqgWte0EnTTDXA3QFgdsFPRl4l/BlYOkzYIHTdoRfyPkbgMRYGgUEIuWgWw7bty+YZj4H47Cp0
+          BmDvv7rUrGZFHkNcoJSwx8OLAYdLH3GhpmLFewXYYMKS80aCyjhsOIqRrtiQOpC6cV0pzCvZM33mh6ZlXX/TSXBMJPhB1tnEi0Z9
+          9lWXWyzkR5sMJVQ1YEmbEkoUS9491dOKBV7a7qYF2+3R6ePDOxc5O7FUWDadDtygvg1XyZ4XDQf9iLXr3oHCOjbmByyZ9iWv5md4
+          EtzcaVDrNPF84kfmKVV7B/bfK3J+Kdf+J7nOBXacj2Rc1PES8oNU7pXmJdeRDHaRPHLgU/0wv8FJfl+NLmZzJ3kicKafYrcX5nmh
+          pkZ0an0DU/keavsEAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.95: the date test asserts with two arguments'
+          git push origin HEAD:qa-1.20
