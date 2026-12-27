@@ -1,0 +1,55 @@
+name: 1-apply-196c
+
+# 1.96 third pass (195-AR-40 / 195-AR-42): the activity log translates every code it can print and
+# reads the cancel reason as a key; the period row's first chip says "All time", not "All dates".
+on:
+  push:
+    paths: ['.github/workflows/1-apply-196c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.96 third pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          nwgLRpwuhh91uNXq4iqe/hXWDcCeshQAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.96: the activity log covers every code and the period chip says All time'
+          git push origin HEAD:qa-1.20
