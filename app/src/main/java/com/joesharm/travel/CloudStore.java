@@ -1904,8 +1904,11 @@ final class CloudStore {
             markCancelledLocal(id);
             // Every cancellation leaves a line. A cancel with no reason typed is still a cancellation,
             // and staying silent is what made the log read as if the desk had not acted at all.
-            String why = (reason == null || reason.trim().isEmpty()) ? "no reason given" : reason.trim();
-            String act = "booking_cancelled: " + why;
+            // The key goes in the log, not the words the desk saw: a line is read months later in
+            // whatever language the reader has, and free text can never be translated.
+            String why = (reasonKey != null && !reasonKey.trim().isEmpty()) ? reasonKey.trim()
+                    : ((reason == null || reason.trim().isEmpty()) ? "" : reason.trim());
+            String act = why.isEmpty() ? "booking_cancelled" : "booking_cancelled: " + why;
             logActivity(act.length() > 60 ? act.substring(0, 60) : act, id, 0);
             done.ok(v);
         }).addOnFailureListener(done::fail);

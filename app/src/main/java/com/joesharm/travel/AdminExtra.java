@@ -620,7 +620,9 @@ class AdminExtra {
         LinearLayout drow = new LinearLayout(m);
         drow.setGravity(Gravity.CENTER_VERTICAL);
         for (final int[] d : days) {
-            String label = d[0] == 0 ? m.T("any_date")
+            // 195-AR-42: the period row is all periods, so its first chip is not "All dates" -
+            // that word already sits 60dp above it as the section filter.
+            String label = d[0] == 0 ? m.T("all_period")
                     : d[0] == 1 ? m.T("today_bookings") : d[0] + " " + m.T("days_word");
             TextView c = m.pickChip(label, actDays == d[0]);
             c.setOnClickListener(new View.OnClickListener() {
@@ -687,6 +689,17 @@ class AdminExtra {
         if ("cash_collected".equals(action)) return m.T("act_cash_collected");
         if ("user_blocked".equals(action)) return m.T("act_user_blocked");
         if ("user_unblocked".equals(action)) return m.T("act_user_unblocked");
+        if ("guide_saved".equals(action)) return m.T("act_guide_saved");
+        if ("support_delete".equals(action)) return m.T("act_support_delete");
+        // The cancel line carries the reason after a colon: a key is translated here, and a
+        // reason written as plain words by an older build is shown exactly as it was written.
+        if (action.startsWith("booking_cancelled")) {
+            int c = action.indexOf((char) 58);
+            String why = c < 0 ? "" : action.substring(c + 1).trim();
+            if (why.isEmpty()) return m.T("act_booking_cancelled");
+            return m.T("act_booking_cancelled") + "  \u00b7  "
+                    + (why.startsWith("reason_") ? m.T(why) : why);
+        }
         return action;
     }
 

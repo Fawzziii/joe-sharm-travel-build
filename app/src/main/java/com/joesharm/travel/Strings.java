@@ -931,6 +931,10 @@ public class Strings {
         P("act_trip_saved", "Trip edited", "\u041f\u043e\u0435\u0437\u0434\u043a\u0430 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0430", "Gita modificata", "\u0627\u062a\u0639\u062f\u0644\u062a \u0631\u062d\u0644\u0629");
         P("act_price_changed", "Price changed", "\u0426\u0435\u043d\u0430 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0430", "Prezzo modificato", "\u0627\u0644\u0633\u0639\u0631 \u0627\u062a\u063a\u064a\u0631");
         P("act_cash_collected", "Cash collected", "\u041d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u044b", "Contanti incassati", "\u0627\u062a\u062d\u0635\u0651\u0644 \u0643\u0627\u0634");
+        P("act_booking_cancelled", "Booking cancelled", "Бронь отменена", "Prenotazione annullata", "حجز اتلغى");
+        P("act_guide_saved", "Guide saved", "Гид сохранён", "Guida salvata", "اتحفظ مرشد");
+        P("act_support_delete", "Support number deleted", "Номер поддержки удалён", "Numero assistenza eliminato", "اتمسح رقم الدعم");
+        P("all_period", "All time", "За всё время", "Tutto il periodo", "كل الفترة");
         P("price_now", "The price is now %1$s (was %2$s).", "\u0421\u0435\u0439\u0447\u0430\u0441 \u0446\u0435\u043d\u0430 %1$s (\u0431\u044b\u043b\u0430 %2$s).", "Il prezzo ora \u00e8 %1$s (era %2$s).", "\u0627\u0644\u0633\u0639\u0631 \u062f\u0644\u0648\u0642\u062a\u064a %1$s (\u0643\u0627\u0646 %2$s).");
         P("pay_now", "Pay %1$s", "\u041e\u043f\u043b\u0430\u0442\u0438\u0442\u044c %1$s", "Paga %1$s", "\u0627\u062f\u0641\u0639 %1$s");
         P("act_dep_done", "Date marked done", "\u0412\u044b\u0435\u0437\u0434 \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d", "Data segnata fatta", "ميعاد اتعلّم اتعمل");
