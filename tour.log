@@ -176,3 +176,13 @@ saved xml 198c-tourist-ar-confirm-two
  md5-ok 198c-tourist-ar-confirm-two
  ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | اكتب الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
  CODE2=[]
+ TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | اكتب الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
+##### D. office: collect cash on CODE1, then cancel it with a reason #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
