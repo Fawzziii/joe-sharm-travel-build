@@ -26,7 +26,11 @@ public class Dates {
         String day = new SimpleDateFormat(pat, loc).format(d);
         String clockNum = new SimpleDateFormat("h:mm", loc).format(d);
         String marker = new SimpleDateFormat("a", loc).format(d);
-        return day + " \u00b7 " + "\u2066" + clockNum + "\u2069" + "\u00A0" + marker;
+        // 192-AR-15: the year and the clock were merging into one number ("20271" - the 1 was the
+        // hour of the next part). Each side is its own run, so the bidi algorithm cannot join them.
+        if ("ar".equals(lang)) day = "\u2067" + day + "\u2069";
+        // 192-AR-16: the clock reads "8:30 pm" in one order everywhere, never "pm 8:30".
+        return day + " \u00b7 " + "\u2066" + clockNum + "\u00A0" + marker + "\u2069";
     }
 
 

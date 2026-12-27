@@ -660,7 +660,8 @@ abstract class BookingScreens extends ExtraScreens {
         dc.addView(kvRow(L4("Total", "\u0418\u0442\u043e\u0433\u043e", "Totale", "\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a"),
                 tv(bookingTotalMoney(k), 24, NAVY, true)), lp(10));
         // The payment line belongs to the card, not to the sand between the card and the buttons.
-        TextView cash = tv(L4("Cash only \u00b7 pay the guide on the day of the trip.", "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u00b7 \u043e\u043f\u043b\u0430\u0442\u0430 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.", "Solo contanti \u00b7 paga la guida il giorno della gita.", "\u0643\u0627\u0634 \u0628\u0633 \u00b7 \u0627\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 14, 0xFF4A5560, false);
+        // 192-AR-20: two sentences, so an em dash - the middle dot belongs between data fields.
+        TextView cash = tv(L4("Cash only \u2014 pay the guide on the day of the trip.", "\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u2014 \u043e\u043f\u043b\u0430\u0442\u0430 \u0433\u0438\u0434\u0443 \u0432 \u0434\u0435\u043d\u044c \u043f\u043e\u0435\u0437\u0434\u043a\u0438.", "Solo contanti \u2014 paga la guida il giorno della gita.", "\u0643\u0627\u0634 \u0628\u0633 \u2014 \u0627\u062f\u0641\u0639 \u0644\u0644\u0645\u0631\u0634\u062f \u064a\u0648\u0645 \u0627\u0644\u0631\u062d\u0644\u0629."), 14, 0xFF4A5560, false);
         dc.addView(cash, lp(16));
         dc.setPadding(dp(16), dp(16), dp(16), dp(20));
         b.addView(dc, lp(10));
