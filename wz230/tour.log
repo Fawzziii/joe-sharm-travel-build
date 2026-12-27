@@ -1,0 +1,187 @@
+##### A. tourist s10: signin, signup, bookings, discover, details, grid, confirm, ticket #####
+ font scale now 1.0
+MISS text among: تسجيل الدخول Sign in
+MISS text among: تسجيل الدخول Sign in
+ no signin link, relaunching
+MISS text among: حجوزاتي My bookings
+ bookings top:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: استكشف Explore
+ discover top:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة سفاري
+MISS text among: جولة تاريخية
+ MISS any trip card
+ trip details:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+ date grid:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ --- ALL NODES: GRID-AR ---
+ NODE COUNT GRID-AR: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Clock
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+ no date candidates on this screen
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+ form 2:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+ confirm:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ CODE GRABBED: []
+ CONFIRM CODE: []
+ TXT: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ --- ALL NODES: CONFIRM-AR ---
+ NODE COUNT CONFIRM-AR: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Clock
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+MISS text among: الحجز بتاعي My booking
+##### C. english date grid s10 #####
+ font scale now 1.0
+ after launch (en):
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: Explore استكشف
+ discover en:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+ trip details en:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: Book now
+MISS text among: Book now
+MISS text among: Book now
+ en grid:
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ --- ALL NODES: GRID-EN ---
+ NODE COUNT GRID-EN: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Clock
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+shot 194-tourist-en-date-grid-s10
+saved xml 194-tourist-en-date-grid-s10
+ md5-ok 194-tourist-en-date-grid-s10
+ ON SCREEN: YouTube | Settings | Photos | Clock | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+no crash
+##### DONE #####
