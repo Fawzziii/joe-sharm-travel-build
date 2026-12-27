@@ -1,0 +1,297 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.96
+##### A. admin edit trip #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الإدارة' at [671 2267]
+ manage:
+ ON SCREEN: إدارة الرحلات | + | رحلة مركب لجزيرة تيران | ⁧دولار ⁦50⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦8:30⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁧دولار ⁦55⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦9:00⁩ ص | جولة في مدينة شرم الشيخ | ⁧دولار ⁦25⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦9:30⁩ ص | الغواصة | ⁧دولار ⁦30⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦10:00⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: MANAGE196 ---
+ NODE COUNT MANAGE196: 28
+  197,158: إدارة الرحلات
+  205,42: +
+  394,247: رحلة مركب لجزيرة تيران
+  482,247: ⁧دولار ⁦50⁩⁩  ·  للفرد
+  530,74: ⋯
+  562,247: الاثنين، 28 ديسمبر 2026 · ⁦8:30⁩ ص
+  633,247: 20 من 20 متاح
+  705,663: ظاهرة
+  883,247: رحلة مركب لراس محمد وجزيرة وايت آيلاند
+  1026,247: ⁧دولار ⁦55⁩⁩  ·  للفرد
+  1047,74: ⋯
+  1106,247: الاثنين، 28 ديسمبر 2026 · ⁦9:00⁩ ص
+  1177,247: 20 من 20 متاح
+  1249,663: ظاهرة
+  1427,247: جولة في مدينة شرم الشيخ
+  1515,247: ⁧دولار ⁦25⁩⁩  ·  للفرد
+  1563,74: ⋯
+  1595,247: الاثنين، 28 ديسمبر 2026 · ⁦9:30⁩ ص
+  1666,247: 20 من 20 متاح
+  1738,663: ظاهرة
+  1916,247: الغواصة
+  2004,247: ⁧دولار ⁦30⁩⁩  ·  للفرد
+  2052,74: ⋯
+  2084,247: الاثنين، 28 ديسمبر 2026 · ⁦10:00⁩ ص
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+tap 'رحلة مركب لجزيرة تيران' at [516 435]
+ trip screen:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: TRIP196 ---
+ NODE COUNT TRIP196: 19
+  144,948: →
+  146,64: تعديل الرحلة
+  308,42: تعديل الرحلة
+  482,42: التفاصيل
+  602,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  679,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  771,42: اسم الرحلة بالإنجليزي
+  886,42: Tiran Island boat trip
+  1049,42: وصف قصير
+  1164,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1395,42: Included in the price, one per line
+  1510,42: داخل السعر، سطر لكل بند
+  1741,42: Paid extra in cash, one per line
+  1856,42: مدفوع زيادة كاش، سطر لكل بند
+  1968,42: حفظ التعديلات
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+MISS text among: ⋯ ⋮ المزيد خيارات
+tap 'تعديل' at [506 201]
+ edit form:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: EDIT196 ---
+ NODE COUNT EDIT196: 19
+  144,948: →
+  146,64: تعديل الرحلة
+  308,42: تعديل الرحلة
+  482,42: التفاصيل
+  602,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  679,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  771,42: اسم الرحلة بالإنجليزي
+  886,42: Tiran Island boat trip
+  1049,42: وصف قصير
+  1164,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1395,42: Included in the price, one per line
+  1510,42: داخل السعر، سطر لكل بند
+  1741,42: Paid extra in cash, one per line
+  1856,42: مدفوع زيادة كاش، سطر لكل بند
+  1968,42: حفظ التعديلات
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ OK edit form
+shot 196-admin-ar-edit-trip-s10
+saved xml 196-admin-ar-edit-trip-s10
+ md5-ok 196-admin-ar-edit-trip-s10
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+##### B. admin cancel a booking with a reason, then read the activity log #####
+tap 'الحجوزات' at [540 635]
+ admin bookings:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ filtered:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip2S5YYN | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ booking sheet:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip2S5YYN | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: SHEET196 ---
+ NODE COUNT SHEET196: 14
+  144,948: →
+  146,64: تعديل الرحلة
+  338,42: التفاصيل
+  458,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  535,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  627,42: اسم الرحلة بالإنجليزي
+  742,42: Tiran Island boat trip2S5YYN
+  905,42: وصف قصير
+  1020,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1148,42: حفظ التعديلات
+  1414,16: حسابي
+  1414,278: الحجوزات
+  1414,540: الإدارة
+  1414,802: الرئيسية
+ sheet scrolled:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip2S5YYN | وصف قصير | Sunbathe, snorkel or dive in t ft ft ft fthe clear water around Tiran Island. Intro dive is optional. | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: SHEET196B ---
+ NODE COUNT SHEET196B: 14
+  144,948: →
+  146,64: تعديل الرحلة
+  338,42: التفاصيل
+  458,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  535,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  627,42: اسم الرحلة بالإنجليزي
+  742,42: Tiran Island boat trip2S5YYN
+  905,42: وصف قصير
+  1020,42: Sunbathe, snorkel or dive in t ft ft ft fthe clear water around Tiran Island. Intro dive is optional.
+  1148,42: حفظ التعديلات
+  1414,16: حسابي
+  1414,278: الحجوزات
+  1414,540: الإدارة
+  1414,802: الرئيسية
+MISS text among: إلغاء الحجز Cancel booking
+ NO cancel control in the admin booking sheet
+shot MISS-196-admin-ar-cancelled-2S5YYN-s10
+saved xml MISS-196-admin-ar-cancelled-2S5YYN-s10
+ md5-ok MISS-196-admin-ar-cancelled-2S5YYN-s10
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip2S5YYN | وصف قصير | Sunbathe, snorkel or dive in t ft ft ft fthe clear water around Tiran Island. Intro dive is optional. | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip2S5YYN | وصف قصير | Sunbathe, snorkel or dive in t ft ft ft fthe clear water around Tiran Island. Intro dive is optional. | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+tap 'حسابي' at [147 1447]
+tap 'إعدادات التطبيق' at [547 1859]
+tap 'سجل النشاط' at [537 641]
+ activity log after the admin cancel:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م 
+ --- ALL NODES: LOG196 ---
+ NODE COUNT LOG196: 31
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,138: 30 يوم
+  471,324: 7 يوم
+  471,491: حاجزين النهاردة
+  471,805: كل الفترة
+  605,53: اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3
+  682,53: 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  784,53: اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI
+  861,53: 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  963,53: اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ
+  1040,53: 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  1142,53: اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl
+  1219,53: 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  1321,53: اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs
+  1398,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  1500,53: حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  1577,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  1679,53: اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m
+  1756,53: 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+  1858,53: حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  1935,53: 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin
+  2037,53: اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU
+  2114,53: 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin
+  2216,53: حجز اتلغى  ·  Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  2293,53: 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin
+shot 196-admin-ar-activity-after-cancel-s10
+saved xml 196-admin-ar-activity-after-cancel-s10
+ md5-ok 196-admin-ar-activity-after-cancel-s10
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م 
+##### C. the session reads counter after one cold start (tourist) #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+ pid after force-stop: []
+ after the cold start:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | ★ | 3.5 | (2) | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+tap 'حسابي' at [147 2267]
+ profile:
+ ON SCREEN: الحساب | T | Test Refund | qa27dec.ref1@gmail.com | سائح | اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: COUNTER-PROFILE ---
+ NODE COUNT COUNTER-PROFILE: 22
+  223,42: الحساب
+  441,245: Test Refund
+  475,95: سائح
+  475,869: T
+  560,245: qa27dec.ref1@gmail.com
+  758,95: اللغة
+  862,95: العربية
+  862,326: Italiano
+  862,557: Русский
+  862,787: English
+  1110,221: تنبيهات الرحلات
+  1201,221: فكّرني قبل الرحلة بـ20 ساعة
+  1383,79: كود الدعوة بتاعك
+  1476,121: ⎘
+  1497,211: JS4ZNG1
+  1640,79: شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز.
+  1738,79: شارك على واتساب
+  1969,84: شوف الجولة التعريفية تاني
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+MISS text among: إعدادات التطبيق App settings
+MISS text among: التطبيق About
+ GREP reads/قراءات/Session/session/Firestore/Version: NONE
+shot 196-tourist-ar-session-reads-s10
+saved xml 196-tourist-ar-session-reads-s10
+ md5-ok 196-tourist-ar-session-reads-s10
+ ON SCREEN: الحساب | T | Test Refund | qa27dec.ref1@gmail.com | سائح | اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: الحساب | T | Test Refund | qa27dec.ref1@gmail.com | سائح | اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+##### D. the rating button #####
+tap 'حجوزاتي' at [409 2267]
+ bookings list:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | 255TNT | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 5:53 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | ملغي | CVVL3Z | الخميس، 7 يناير 2027 | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الرئيسية | استكشف | حسابي
+ --- ALL NODES: RATE-BOOKINGS ---
+ NODE COUNT RATE-BOOKINGS: 27
+  197,42: حجوزاتي
+  356,42: رحلات جاية
+  529,95: محجوز
+  535,242: رحلة مركب لجزيرة تيران
+  640,74: 255TNT
+  737,74: ⁨Test Refund⁩  ·  شخص واحد
+  811,74: الأربعاء، 6 يناير 2027
+  882,74: ⁦8:30⁩ ص
+  956,74: مكان الاستلام: GT GT GT
+  1030,74: وقت الحجز: 27 ديسمبر 2026 · 5:53 م
+  1117,74: ⁧دولار ⁦50⁩⁩
+  1122,208: الإجمالي
+  1200,74: اعرض الـQR
+  1358,74: إلغاء الحجز
+  1358,540: احجز تاني
+  1589,95: ملغي
+  1595,242: رحلة مركب لجزيرة تيران
+  1700,74: CVVL3Z
+  1797,74: ⁨Test Refund⁩  ·  شخص واحد
+  1871,74: الخميس، 7 يناير 2027
+  1942,74: ⁦8:30⁩ ص
+  2016,74: مكان الاستلام: GT
+  2090,74: وقت الحجز: 27 ديسمبر 2026 · 9:56 ص
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ GREP قيّم/تقييم/رأيك/نجوم/Rate/Review: NONE
+ no rating word on the list, opening the first booking sheet
+ booking sheet:
+ ON SCREEN: التذكرة | 255TNT | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+ --- ALL NODES: RATE-SHEET ---
+ NODE COUNT RATE-SHEET: 4
+  1015,53: التذكرة
+  1860,95: 255TNT
+  2004,95: رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  2134,106: إغلاق
+ GREP قيّم/تقييم/رأيك/نجوم: NONE
+shot MISS-196-tourist-ar-rating-s10
+saved xml MISS-196-tourist-ar-rating-s10
+ md5-ok MISS-196-tourist-ar-rating-s10
+ ON SCREEN: التذكرة | 255TNT | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+ TXT: التذكرة | 255TNT | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+no crash
+##### DONE #####

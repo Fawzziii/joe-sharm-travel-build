@@ -1,0 +1,3 @@
+release v1.96
+/tmp/apk/v254.apk 6868600
+65e8fc0867426a6f000f81c15bcb035bffcbc93fcebce454ba11df4751ab2cbc  /tmp/apk/v254.apk
