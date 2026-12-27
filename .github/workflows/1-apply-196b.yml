@@ -1,0 +1,47 @@
+name: 1-apply-196b
+
+# 1.96 second pass: the hero tag reads "Our pick" (the section head already says top rated) and the
+# lone chevron in the hero corner goes away - the whole card is tappable.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-196b.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.96 second pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          CgAA
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.96: the hero tag says Our pick and the corner chevron goes'
+          git push origin HEAD:qa-1.20
