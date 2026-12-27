@@ -228,3 +228,13 @@ saved xml 197-tourist-ar-ticket-s13
  font scale now 1.0
 tap 'حسابي' at [147 2267]
  profile for the counter:
+ ON SCREEN: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.97 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
+  CLICK TextView text='تسجيل الخروج' desc='' bounds="[84,1465][996,1548]"
+  CLICK TextView text='احذف حسابي' desc='' bounds="[84,1601][996,1684]"
+  CLICKABLE COUNT 2
+MISS text among: إعدادات التطبيق App settings
+ no app settings row
+shot MISS-197-tourist-ar-session-reads-s10
+saved xml MISS-197-tourist-ar-session-reads-s10
+ md5-ok MISS-197-tourist-ar-session-reads-s10
+ ON SCREEN: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.97 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
