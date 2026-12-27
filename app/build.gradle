@@ -146,4 +146,4 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 
 // 1.98: the gate runs on the final tree after this comment.
 
-// 1.98: the gate runs on the tree with the fixed card boxes and the non-breaking phrases.
+// 1.98: the gate runs on the tree with the Arabic note label fixed.
