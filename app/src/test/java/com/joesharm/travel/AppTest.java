@@ -2056,8 +2056,8 @@ public class AppTest {
             assertTrue(l + " keeps the year: " + f, f.contains("2026"));
             assertTrue(l + " reads 24h: " + f, f.contains("17:30"));
             assertFalse(l + " has no am/pm marker: " + f, f.contains("\u041f\u041f") || f.contains("PM"));
-            assertTrue(l + " stamp keeps the year: " + Dates.ts(1798370000000L, l).contains("202"));
-            assertTrue(l + " heading keeps the year: " + Dates.dayHead("2026-12-27", l).contains("2026"));
+            assertTrue(l + " stamp keeps the year: " + Dates.ts(1798370000000L, l), Dates.ts(1798370000000L, l).contains("202"));
+            assertTrue(l + " heading keeps the year: " + Dates.dayHead("2026-12-27", l), Dates.dayHead("2026-12-27", l).contains("2026"));
             assertTrue(l + " clock is 24h: " + Dates.time("14:30", l), Dates.time("14:30", l).contains("14:30"));
         }
         assertTrue("the Arabic heading keeps the year", Dates.dayHead("2026-12-27", "ar").contains("2026"));
