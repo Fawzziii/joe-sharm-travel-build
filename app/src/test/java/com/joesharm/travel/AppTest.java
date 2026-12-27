@@ -1294,9 +1294,15 @@ public class AppTest {
         assertNotNull("the reason sheet carries its own confirm", rc);
         rc.performClick();
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
-        assertEquals("the confirm tap cancels [date=" + dbg.date + " hours=" + Store.hoursToStart(dbg)
+        // Read the booking back by id: the row the screen renders is not necessarily the last one
+        // in the stored list, and a test that checks "the last booking" can pass or fail by luck.
+        Store.Booking after = null;
+        for (Store.Booking b2 : a.store.bookings()) if (b2.id.equals(dbg.id)) after = b2;
+        assertNotNull("the cancelled booking is still in the list", after);
+        assertEquals("the confirm tap cancels [id=" + dbg.id + " status=" + after.status
+                        + " date=" + dbg.date + " hours=" + Store.hoursToStart(dbg)
                         + " allowed=" + Store.cancelAllowed(dbg) + " tz=" + java.util.TimeZone.getDefault().getID() + "]",
-                "cancelled", a.store.bookings().get(a.store.bookings().size() - 1).status);
+                "cancelled", after.status);
     }
 
     /** A tourist cancels a paid booking only when the trip has the free-cancellation option. */
