@@ -1,0 +1,164 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.94
+##### cancel the live test bookings #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ bookings list before:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مسائية بالمركب | محجوز | B9VZVL | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:01 م | الإجمالي | دولار ⁦45⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 2S5YYN | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | الرئيسية | استكشف | حسابي
+ --- ALL NODES: BEFORE ---
+ NODE COUNT BEFORE: 27
+  197,42: حجوزاتي
+  356,42: رحلات جاية
+  529,95: محجوز
+  535,242: رحلة مسائية بالمركب
+  640,74: B9VZVL
+  737,74: ⁨Test Refund⁩  ·  شخص واحد
+  811,74: الأحد، 27 ديسمبر
+  882,74: ⁦5:30⁩ م
+  956,74: مكان الاستلام: GT GT GT
+  1030,74: وقت الحجز: 27 ديسمبر 2026 · 1:01 م
+  1117,74: دولار ⁦45⁩
+  1122,208: الإجمالي
+  1200,74: اعرض الـQR
+  1358,74: إلغاء الحجز
+  1358,540: احجز تاني
+  1589,95: محجوز
+  1595,242: رحلة مسائية بالمركب
+  1700,74: 2S5YYN
+  1797,74: ⁨Test Refund⁩  ·  شخص واحد
+  1871,74: الأحد، 27 ديسمبر
+  1942,74: ⁦5:30⁩ م
+  2016,74: مكان الاستلام: GT GT GT
+  2090,74: وقت الحجز: 27 ديسمبر 2026 · 1:00 م
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ --- 6Y7289 ---
+tap 'حجوزاتي' at [540 263]
+ 6Y7289 not in view, scrolling (try 1)
+ 6Y7289 not in view, scrolling (try 2)
+ 6Y7289 not in view, scrolling (try 3)
+ 6Y7289 not in view, scrolling (try 4)
+ cancel button for 6Y7289 at [307 1398]
+ after cancel tap:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  23M5UY | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- ALL NODES: C1-6Y7289 ---
+ NODE COUNT C1-6Y7289: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  23M5UY
+  1037,225: Tiran Island boat trip
+  1114,225: الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+MISS text among: تأكيد الإلغاء تأكيد نعم Confirm إلغاء الحجز موافق
+ after confirm:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  23M5UY | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- ALL NODES: C2-6Y7289 ---
+ NODE COUNT C2-6Y7289: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  23M5UY
+  1037,225: Tiran Island boat trip
+  1114,225: الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ NOT cancelled
+shot MISS-cancelled-6Y7289
+saved xml MISS-cancelled-6Y7289
+ md5-ok MISS-cancelled-6Y7289
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  23M5UY | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ TXT: تلغي الحجز ده؟ | Test Refund  ·  23M5UY | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- 23M5UY ---
+MISS text among: حجوزاتي My bookings
+ cancel button for 23M5UY at [307 338]
+ after cancel tap:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  CVVL3Z | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- ALL NODES: C1-23M5UY ---
+ NODE COUNT C1-23M5UY: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  CVVL3Z
+  1037,225: Tiran Island boat trip
+  1114,225: الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+MISS text among: تأكيد الإلغاء تأكيد نعم Confirm إلغاء الحجز موافق
+ after confirm:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  CVVL3Z | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- ALL NODES: C2-23M5UY ---
+ NODE COUNT C2-23M5UY: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  CVVL3Z
+  1037,225: Tiran Island boat trip
+  1114,225: الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ NOT cancelled
+shot MISS-cancelled-23M5UY
+saved xml MISS-cancelled-23M5UY
+ md5-ok MISS-cancelled-23M5UY
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  CVVL3Z | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ TXT: تلغي الحجز ده؟ | Test Refund  ·  CVVL3Z | Tiran Island boat trip | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+ --- CVVL3Z ---
+MISS text among: حجوزاتي My bookings
+ CVVL3Z not in view, scrolling (try 1)
+ CVVL3Z not in view, scrolling (try 2)
+ CVVL3Z not in view, scrolling (try 3)
+ CVVL3Z not in view, scrolling (try 4)
+ CVVL3Z not in view, scrolling (try 5)
+ CVVL3Z not in view, scrolling (try 6)
+ CVVL3Z has no cancel button (not found or window closed)
+shot MISS-cancel-CVVL3Z
+saved xml MISS-cancel-CVVL3Z
+ md5-ok MISS-cancel-CVVL3Z
+ ON SCREEN: الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مسائية بالمركب | محجوز | 6Y7289 | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 7 مارس 20273 | ⁦5:30⁩ م | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 12:04 م | دولار ⁦45⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- 2S5YYN ---
+tap 'حجوزاتي' at [409 2267]
+ 2S5YYN not in view, scrolling (try 1)
+ 2S5YYN not in view, scrolling (try 2)
+ 2S5YYN not in view, scrolling (try 3)
+ 2S5YYN not in view, scrolling (try 4)
+ 2S5YYN not in view, scrolling (try 5)
+ 2S5YYN not in view, scrolling (try 6)
+ 2S5YYN has no cancel button (not found or window closed)
+shot MISS-cancel-2S5YYN
+saved xml MISS-cancel-2S5YYN
+ md5-ok MISS-cancel-2S5YYN
+ ON SCREEN: الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مسائية بالمركب | محجوز | 6Y7289 | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 7 مارس 20273 | ⁦5:30⁩ م | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 12:04 م | دولار ⁦45⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- B9VZVL ---
+tap 'حجوزاتي' at [409 2267]
+ B9VZVL not in view, scrolling (try 1)
+ B9VZVL not in view, scrolling (try 2)
+ B9VZVL not in view, scrolling (try 3)
+ B9VZVL not in view, scrolling (try 4)
+ B9VZVL not in view, scrolling (try 5)
+ B9VZVL not in view, scrolling (try 6)
+ B9VZVL has no cancel button (not found or window closed)
+shot MISS-cancel-B9VZVL
+saved xml MISS-cancel-B9VZVL
+ md5-ok MISS-cancel-B9VZVL
+ ON SCREEN: الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مسائية بالمركب | محجوز | 6Y7289 | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 7 مارس 20273 | ⁦5:30⁩ م | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 12:04 م | دولار ⁦45⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ bookings list after:
+ ON SCREEN: الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مسائية بالمركب | محجوز | 6Y7289 | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 7 مارس 20273 | ⁦5:30⁩ م | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 12:04 م | دولار ⁦45⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+shot 194-tourist-ar-bookings-after-cancel-s10
+saved xml 194-tourist-ar-bookings-after-cancel-s10
+ !! DUP 194-tourist-ar-bookings-after-cancel-s10 identical to MISS-cancel-B9VZVL.png
+ ON SCREEN: الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مسائية بالمركب | محجوز | 6Y7289 | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 7 مارس 20273 | ⁦5:30⁩ م | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 12:04 م | دولار ⁦45⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+no crash
+##### DONE #####
