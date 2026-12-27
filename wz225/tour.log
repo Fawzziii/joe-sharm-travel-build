@@ -1,0 +1,1047 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+##### A0. admin activity log: who cancelled BQNNGH #####
+ FOCUS after launch: com.joesharmtravel.app
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+ post-login:
+ ON SCREEN: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+ FOCUS after login: com.joesharmtravel.app
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+shot 193-ref2-admin-home-s10
+saved xml 193-ref2-admin-home-s10
+ md5-ok 193-ref2-admin-home-s10
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Sun 27 Dec | No trips today | Guests going tomorrow: 0 people | Manage prices | › | Scan ticket | Collect cash  ·  13 | Money movement | Collected: 1260 USD | Refunded: 0 USD | Net: 1260 USD | Owed to guests: 300 USD | Still to collect: 1710 USD | of which 5 undecided · up to 250 USD | Open the log | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-HOME ---
+ NODE COUNT ADMIN-HOME: 26
+  176,95: Welcome
+  212,721: Notifications
+  212,848: J
+  217,785: 9+
+  253,95: Joe Sharm Admin
+  364,163: Search booking, name or code
+  364,912: Filters
+  554,42: Today  ·  Sun 27 Dec
+  684,84: No trips today
+  783,84: Guests going tomorrow: 0 people
+  939,980: ›
+  953,84: Manage prices
+  1108,42: Scan ticket
+  1108,556: Collect cash  ·  13
+  1297,84: Money movement
+  1401,84: Collected: 1260 USD
+  1484,84: Refunded: 0 USD
+  1577,84: Net: 1260 USD
+  1721,84: Owed to guests: 300 USD
+  1804,84: Still to collect: 1710 USD
+  1884,84: of which 5 undecided · up to 250 USD
+  1971,84: Open the log
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ FOCUS: com.joesharmtravel.app
+tap 'Profile' at [933 2267]
+shot 193-ref2-admin-profile-s10
+saved xml 193-ref2-admin-profile-s10
+ md5-ok 193-ref2-admin-profile-s10
+ ON SCREEN: Profile | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | Admin | Language | English | Русский | Italiano | العربية | Statistics | Total bookings | 44 | Active bookings | 14 | Boarded | 1 | Cancelled | 29 | Trips | 8 | Users | App settings | › | No forced update | Every account that signed in, with its bookings and a block switch. | Home | Manage | Bookings
+ --- ALL NODES: ADMIN-PROFILE ---
+ NODE COUNT ADMIN-PROFILE: 31
+  197,42: Profile
+  404,268: Joe Sharm Admin
+  447,84: J
+  492,268: zezofawzi1+zzadmin@​gmail.com
+  574,268: Admin
+  747,84: Language
+  851,84: English
+  851,320: Русский
+  851,556: Italiano
+  851,792: العربية
+  1083,84: Statistics
+  1198,84: Total bookings
+  1198,351: 44
+  1286,84: Active bookings
+  1286,368: 14
+  1374,84: Boarded
+  1374,253: 1
+  1462,84: Cancelled
+  1462,270: 29
+  1550,84: Trips
+  1550,194: 8
+  1638,84: Users
+  1638,206: 1
+  1810,981: ›
+  1818,84: App settings
+  1921,84: No forced update
+  2051,42: Every account that signed in, with its bookings and a block switch.
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+tap 'App settings' at [532 1859]
+shot 193-ref2-admin-appsettings-s10
+saved xml 193-ref2-admin-appsettings-s10
+ md5-ok 193-ref2-admin-appsettings-s10
+ ON SCREEN: ← | Activity data | Who changed what, newest first. Only an admin sees it. | Activity log | › | Contact numbers | Business name | Joe Sharm Travel | Your guide | +201015194515 | Support | Cancellations | Save changes | Home | Manage | Bookings | Profile
+ --- ALL NODES: APP-SETTINGS ---
+ NODE COUNT APP-SETTINGS: 19
+  144,16: ←
+  319,42: Activity data
+  460,42: Who changed what, newest first. Only an admin sees it.
+  586,980: ›
+  600,189: Activity log
+  820,42: Contact numbers
+  1003,95: Business name
+  1091,95: Joe Sharm Travel
+  1275,95: Your guide
+  1363,95: +201015194515
+  1547,95: Support
+  1635,95: +201015194515
+  1819,95: Cancellations
+  1907,95: +201015194515
+  1973,42: Save changes
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+tap 'Activity log' at [584 641]
+shot 193-ref2-admin-activity-s10
+saved xml 193-ref2-admin-activity-s10
+ md5-ok 193-ref2-admin-activity-s10
+ ON SCREEN: Activity log | All | Trips | Departures | Money | People | Any date | Guests going today | 7 days | 30 days | Cash collected  ·  6ZWyZ7h20FTLkOanneFs | 26 Dec · 7:47 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 Dec · 5:20 PM  ·  Joe Sharm Admin | Cash collected  ·  5sBrLYZ4w9qKHjdpYU9m | 22 Dec · 5:17 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:59 PM  ·  Joe Sharm Admin | Cash collected  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:55 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:08 PM  ·  Joe Sharm Admin | Cash collected  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:05 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 De
+ TXT: Activity log | All | Trips | Departures | Money | People | Any date | Guests going today | 7 days | 30 days | Cash collected  ·  6ZWyZ7h20FTLkOanneFs | 26 Dec · 7:47 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 Dec · 5:20 PM  ·  Joe Sharm Admin | Cash collected  ·  5sBrLYZ4w9qKHjdpYU9m | 22 Dec · 5:17 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:59 PM  ·  Joe Sharm Admin | Cash collected  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:55 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:08 PM  ·  Joe Sharm Admin | Cash collected  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:05 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:03 PM  ·  Joe Sharm Admin | Cash collected  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:00 PM  ·  Joe Sharm Admin
+ --- ALL NODES: ACTIVITY ---
+ NODE COUNT ACTIVITY: 28
+  154,53: Activity log
+  291,53: All
+  291,186: Trips
+  291,359: Departures
+  291,641: Money
+  291,845: People
+  428,53: Any date
+  428,294: Guests going today
+  428,713: 7 days
+  428,910: 30 days
+  562,53: Cash collected  ·  6ZWyZ7h20FTLkOanneFs
+  639,53: 26 Dec · 7:47 PM  ·  Joe Sharm Admin
+  741,53: booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  866,53: 22 Dec · 5:20 PM  ·  Joe Sharm Admin
+  968,53: Cash collected  ·  5sBrLYZ4w9qKHjdpYU9m
+  1045,53: 22 Dec · 5:17 PM  ·  Joe Sharm Admin
+  1147,53: booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  1272,53: 22 Dec · 3:59 PM  ·  Joe Sharm Admin
+  1374,53: Cash collected  ·  iGV74QORYxo5qMVIeOHU
+  1451,53: 22 Dec · 3:55 PM  ·  Joe Sharm Admin
+  1553,53: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  1678,53: 22 Dec · 3:08 PM  ·  Joe Sharm Admin
+  1780,53: Cash collected  ·  F1wJfkxUlK8acFeco7yh
+  1857,53: 22 Dec · 3:05 PM  ·  Joe Sharm Admin
+  1959,53: booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h
+  2084,53: 22 Dec · 2:03 PM  ·  Joe Sharm Admin
+  2186,53: Cash collected  ·  j7IzrSNixE4ltWYTwB2h
+  2263,53: 22 Dec · 2:00 PM  ·  Joe Sharm Admin
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m || booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU || booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh || booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: 22 Dec · 5:20 PM  ·  Joe Sharm Admin | Cash collected  ·  5sBrLYZ4w9qKHjdpYU9m | 22 Dec · 5:17 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:59 PM  ·  Joe Sharm Admin | Cash collected  ·  iGV74QORYxo5qMVIeOHU | 22 Dec · 3:55 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:08 PM  ·  Joe Sharm Admin | Cash collected  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:05 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:03 PM  ·  Joe Sharm Admin | Cash collected  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:00 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS | 22 Dec · 1:16 PM  ·  Joe Sharm Admin | Cash collected  ·  8w9OA3Pp8kRW3cSzZf
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 22
+  131,53: 22 Dec · 5:20 PM  ·  Joe Sharm Admin
+  233,53: Cash collected  ·  5sBrLYZ4w9qKHjdpYU9m
+  310,53: 22 Dec · 5:17 PM  ·  Joe Sharm Admin
+  412,53: booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  537,53: 22 Dec · 3:59 PM  ·  Joe Sharm Admin
+  639,53: Cash collected  ·  iGV74QORYxo5qMVIeOHU
+  716,53: 22 Dec · 3:55 PM  ·  Joe Sharm Admin
+  818,53: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  943,53: 22 Dec · 3:08 PM  ·  Joe Sharm Admin
+  1045,53: Cash collected  ·  F1wJfkxUlK8acFeco7yh
+  1122,53: 22 Dec · 3:05 PM  ·  Joe Sharm Admin
+  1224,53: booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h
+  1349,53: 22 Dec · 2:03 PM  ·  Joe Sharm Admin
+  1451,53: Cash collected  ·  j7IzrSNixE4ltWYTwB2h
+  1528,53: 22 Dec · 2:00 PM  ·  Joe Sharm Admin
+  1630,53: booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS
+  1755,53: 22 Dec · 1:16 PM  ·  Joe Sharm Admin
+  1857,53: Cash collected  ·  8w9OA3Pp8kRW3cSzZfMS
+  1934,53: 22 Dec · 1:12 PM  ·  Joe Sharm Admin
+  2036,53: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85
+  2161,53: 22 Dec · 12:42 PM  ·  Joe Sharm Admin
+  2263,53: Cash collected  ·  2qqzO2DleGjZLLc6JJ85
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU || booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh || booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h || booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS || booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:08 PM  ·  Joe Sharm Admin | Cash collected  ·  F1wJfkxUlK8acFeco7yh | 22 Dec · 3:05 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:03 PM  ·  Joe Sharm Admin | Cash collected  ·  j7IzrSNixE4ltWYTwB2h | 22 Dec · 2:00 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS | 22 Dec · 1:16 PM  ·  Joe Sharm Admin | Cash collected  ·  8w9OA3Pp8kRW3cSzZfMS | 22 Dec · 1:12 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85 | 22 Dec · 12:42 PM  ·  Joe Sharm Admin | Cash collected  ·  2qqzO2DleGjZLLc6JJ85 | 22 Dec · 12:38 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK | 22 Dec · 11:5
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 23
+  128,53: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  181,53: 22 Dec · 3:08 PM  ·  Joe Sharm Admin
+  283,53: Cash collected  ·  F1wJfkxUlK8acFeco7yh
+  360,53: 22 Dec · 3:05 PM  ·  Joe Sharm Admin
+  462,53: booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h
+  587,53: 22 Dec · 2:03 PM  ·  Joe Sharm Admin
+  689,53: Cash collected  ·  j7IzrSNixE4ltWYTwB2h
+  766,53: 22 Dec · 2:00 PM  ·  Joe Sharm Admin
+  868,53: booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS
+  993,53: 22 Dec · 1:16 PM  ·  Joe Sharm Admin
+  1095,53: Cash collected  ·  8w9OA3Pp8kRW3cSzZfMS
+  1172,53: 22 Dec · 1:12 PM  ·  Joe Sharm Admin
+  1274,53: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85
+  1399,53: 22 Dec · 12:42 PM  ·  Joe Sharm Admin
+  1501,53: Cash collected  ·  2qqzO2DleGjZLLc6JJ85
+  1578,53: 22 Dec · 12:38 PM  ·  Joe Sharm Admin
+  1680,53: booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK
+  1805,53: 22 Dec · 11:52 AM  ·  Joe Sharm Admin
+  1907,53: Cash collected  ·  Rw8UzxIpMIeCtIfOQrDK
+  1984,53: 22 Dec · 11:48 AM  ·  Joe Sharm Admin
+  2086,53: booking_cancelled: Customer asked  ·  kjhUtIWbcU976kXDvMPP
+  2211,53: 22 Dec · 11:19 AM  ·  Joe Sharm Admin
+  2313,53: Cash collected  ·  kjhUtIWbcU976kXDvMPP
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh || booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h || booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS || booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85 || booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK || booking_cancelled: Customer asked  ·  kjhUtIWbcU976kXDvMPP
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85 | 22 Dec · 12:42 PM  ·  Joe Sharm Admin | Cash collected  ·  2qqzO2DleGjZLLc6JJ85 | 22 Dec · 12:38 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK | 22 Dec · 11:52 AM  ·  Joe Sharm Admin | Cash collected  ·  Rw8UzxIpMIeCtIfOQrDK | 22 Dec · 11:48 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  kjhUtIWbcU976kXDvMPP | 22 Dec · 11:19 AM  ·  Joe Sharm Admin | Cash collected  ·  kjhUtIWbcU976kXDvMPP | 22 Dec · 11:15 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  9fbNJO4IrsBKVPQOvnPA | 22 Dec · 1:41 AM  ·  Joe Sharm Admin | Cash collected  ·  9fbNJO4IrsBKVPQOvnPA | 22 Dec · 1:37 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR | 22 Dec · 
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 23
+  128,53: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85
+  175,53: 22 Dec · 12:42 PM  ·  Joe Sharm Admin
+  277,53: Cash collected  ·  2qqzO2DleGjZLLc6JJ85
+  354,53: 22 Dec · 12:38 PM  ·  Joe Sharm Admin
+  456,53: booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK
+  581,53: 22 Dec · 11:52 AM  ·  Joe Sharm Admin
+  683,53: Cash collected  ·  Rw8UzxIpMIeCtIfOQrDK
+  760,53: 22 Dec · 11:48 AM  ·  Joe Sharm Admin
+  862,53: booking_cancelled: Customer asked  ·  kjhUtIWbcU976kXDvMPP
+  987,53: 22 Dec · 11:19 AM  ·  Joe Sharm Admin
+  1089,53: Cash collected  ·  kjhUtIWbcU976kXDvMPP
+  1166,53: 22 Dec · 11:15 AM  ·  Joe Sharm Admin
+  1268,53: booking_cancelled: Customer asked  ·  9fbNJO4IrsBKVPQOvnPA
+  1393,53: 22 Dec · 1:41 AM  ·  Joe Sharm Admin
+  1495,53: Cash collected  ·  9fbNJO4IrsBKVPQOvnPA
+  1572,53: 22 Dec · 1:37 AM  ·  Joe Sharm Admin
+  1674,53: booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR
+  1799,53: 22 Dec · 12:56 AM  ·  Joe Sharm Admin
+  1901,53: Cash collected  ·  vwFZAmoKOU1OE8R57tgR
+  1978,53: 22 Dec · 12:53 AM  ·  Joe Sharm Admin
+  2080,53: booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8
+  2205,53: 22 Dec · 12:12 AM  ·  Joe Sharm Admin
+  2307,53: Cash collected  ·  4BpeMQX5IUMGjWKVMax8
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85 || booking_cancelled: Customer asked  ·  Rw8UzxIpMIeCtIfOQrDK || booking_cancelled: Customer asked  ·  kjhUtIWbcU976kXDvMPP || booking_cancelled: Customer asked  ·  9fbNJO4IrsBKVPQOvnPA || booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR || booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: 22 Dec · 1:41 AM  ·  Joe Sharm Admin | Cash collected  ·  9fbNJO4IrsBKVPQOvnPA | 22 Dec · 1:37 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR | 22 Dec · 12:56 AM  ·  Joe Sharm Admin | Cash collected  ·  vwFZAmoKOU1OE8R57tgR | 22 Dec · 12:53 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8 | 22 Dec · 12:12 AM  ·  Joe Sharm Admin | Cash collected  ·  4BpeMQX5IUMGjWKVMax8 | 22 Dec · 12:09 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 Dec · 11:38 PM  ·  Joe Sharm Admin | Cash collected  ·  cTPzHpUUyvQyqeJzSIiB | 21 Dec · 11:35 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 Dec · 10:20 PM  ·  Joe Sharm Admin | Cash collected  ·  IUSx5jW2V02
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 22
+  129,53: 22 Dec · 1:41 AM  ·  Joe Sharm Admin
+  231,53: Cash collected  ·  9fbNJO4IrsBKVPQOvnPA
+  308,53: 22 Dec · 1:37 AM  ·  Joe Sharm Admin
+  410,53: booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR
+  535,53: 22 Dec · 12:56 AM  ·  Joe Sharm Admin
+  637,53: Cash collected  ·  vwFZAmoKOU1OE8R57tgR
+  714,53: 22 Dec · 12:53 AM  ·  Joe Sharm Admin
+  816,53: booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8
+  941,53: 22 Dec · 12:12 AM  ·  Joe Sharm Admin
+  1043,53: Cash collected  ·  4BpeMQX5IUMGjWKVMax8
+  1120,53: 22 Dec · 12:09 AM  ·  Joe Sharm Admin
+  1222,53: booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  1347,53: 21 Dec · 11:38 PM  ·  Joe Sharm Admin
+  1449,53: Cash collected  ·  cTPzHpUUyvQyqeJzSIiB
+  1526,53: 21 Dec · 11:35 PM  ·  Joe Sharm Admin
+  1628,53: booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  1753,53: 21 Dec · 10:20 PM  ·  Joe Sharm Admin
+  1855,53: Cash collected  ·  IUSx5jW2V02PKnYMrkrA
+  1932,53: 21 Dec · 10:17 PM  ·  Joe Sharm Admin
+  2034,53: booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  2159,53: 21 Dec · 9:33 PM  ·  Joe Sharm Admin
+  2261,53: Cash collected  ·  kMQUJ1nBeCUWJqcsydid
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  vwFZAmoKOU1OE8R57tgR || booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8 || booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB || booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA || booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8 | 22 Dec · 12:12 AM  ·  Joe Sharm Admin | Cash collected  ·  4BpeMQX5IUMGjWKVMax8 | 22 Dec · 12:09 AM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 Dec · 11:38 PM  ·  Joe Sharm Admin | Cash collected  ·  cTPzHpUUyvQyqeJzSIiB | 21 Dec · 11:35 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 Dec · 10:20 PM  ·  Joe Sharm Admin | Cash collected  ·  IUSx5jW2V02PKnYMrkrA | 21 Dec · 10:17 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 Dec · 9:33 PM  ·  Joe Sharm Admin | Cash collected  ·  kMQUJ1nBeCUWJqcsydid | 21 Dec · 9:29 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 Dec · 
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 23
+  128,53: booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8
+  167,53: 22 Dec · 12:12 AM  ·  Joe Sharm Admin
+  269,53: Cash collected  ·  4BpeMQX5IUMGjWKVMax8
+  346,53: 22 Dec · 12:09 AM  ·  Joe Sharm Admin
+  448,53: booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  573,53: 21 Dec · 11:38 PM  ·  Joe Sharm Admin
+  675,53: Cash collected  ·  cTPzHpUUyvQyqeJzSIiB
+  752,53: 21 Dec · 11:35 PM  ·  Joe Sharm Admin
+  854,53: booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  979,53: 21 Dec · 10:20 PM  ·  Joe Sharm Admin
+  1081,53: Cash collected  ·  IUSx5jW2V02PKnYMrkrA
+  1158,53: 21 Dec · 10:17 PM  ·  Joe Sharm Admin
+  1260,53: booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  1385,53: 21 Dec · 9:33 PM  ·  Joe Sharm Admin
+  1487,53: Cash collected  ·  kMQUJ1nBeCUWJqcsydid
+  1564,53: 21 Dec · 9:29 PM  ·  Joe Sharm Admin
+  1666,53: booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  1791,53: 21 Dec · 8:48 PM  ·  Joe Sharm Admin
+  1893,53: Cash collected  ·  ksSli8wNy3Fc4xuLCt5i
+  1970,53: 21 Dec · 8:45 PM  ·  Joe Sharm Admin
+  2072,53: booking_cancelled: Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  2197,53: 21 Dec · 8:02 PM  ·  Joe Sharm Admin
+  2299,53: Cash collected  ·  45TmIWNSsNMAamI3w5SG
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  4BpeMQX5IUMGjWKVMax8 || booking_cancelled: Customer asked  ·  cTPzHpUUyvQyqeJzSIiB || booking_cancelled: Customer asked  ·  IUSx5jW2V02PKnYMrkrA || booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid || booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i || booking_cancelled: Customer asked  ·  45TmIWNSsNMAamI3w5SG
+shot 193-ref2-admin-activity-1-s10
+saved xml 193-ref2-admin-activity-1-s10
+ md5-ok 193-ref2-admin-activity-1-s10
+ ON SCREEN: booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 Dec · 9:33 PM  ·  Joe Sharm Admin | Cash collected  ·  kMQUJ1nBeCUWJqcsydid | 21 Dec · 9:29 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 Dec · 8:48 PM  ·  Joe Sharm Admin | Cash collected  ·  ksSli8wNy3Fc4xuLCt5i | 21 Dec · 8:45 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  45TmIWNSsNMAamI3w5SG | 21 Dec · 8:02 PM  ·  Joe Sharm Admin | Cash collected  ·  45TmIWNSsNMAamI3w5SG | 21 Dec · 7:58 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  9KPmgXXvtpd4GmVEGIcG | 21 Dec · 7:21 PM  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  2xqhDriEIADFwU36F1cE | 21 Dec · 7:17 PM  ·  Joe Sharm Admin | Cash collected  ·  2xqhDriEIADFwU36F1cE | 21 Dec · 7:14 P
+ --- ALL NODES: ACTIVITY-1 ---
+ NODE COUNT ACTIVITY-1: 24
+  128,53: booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  138,53: 21 Dec · 9:33 PM  ·  Joe Sharm Admin
+  240,53: Cash collected  ·  kMQUJ1nBeCUWJqcsydid
+  317,53: 21 Dec · 9:29 PM  ·  Joe Sharm Admin
+  419,53: booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  544,53: 21 Dec · 8:48 PM  ·  Joe Sharm Admin
+  646,53: Cash collected  ·  ksSli8wNy3Fc4xuLCt5i
+  723,53: 21 Dec · 8:45 PM  ·  Joe Sharm Admin
+  825,53: booking_cancelled: Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  950,53: 21 Dec · 8:02 PM  ·  Joe Sharm Admin
+  1052,53: Cash collected  ·  45TmIWNSsNMAamI3w5SG
+  1129,53: 21 Dec · 7:58 PM  ·  Joe Sharm Admin
+  1231,53: booking_cancelled: Customer asked  ·  9KPmgXXvtpd4GmVEGIcG
+  1356,53: 21 Dec · 7:21 PM  ·  Joe Sharm Admin
+  1458,53: booking_cancelled: Customer asked  ·  2xqhDriEIADFwU36F1cE
+  1583,53: 21 Dec · 7:17 PM  ·  Joe Sharm Admin
+  1685,53: Cash collected  ·  2xqhDriEIADFwU36F1cE
+  1762,53: 21 Dec · 7:14 PM  ·  Joe Sharm Admin
+  1864,53: Cash collected  ·  ImRGrYO4fEXwaJUiSYqi
+  1941,53: 21 Dec · 6:31 PM  ·  Joe Sharm Admin
+  2043,53: Cash collected  ·  9MM6xeNOHoRtQjrMit1w
+  2120,53: 21 Dec · 4:10 PM  ·  Joe Sharm Admin
+  2222,53: Cash collected  ·  eN6mCeXokQ5zRc1Lg4CX
+  2299,53: 21 Dec · 2:54 PM  ·  Joe Sharm Admin
+ GREP BQNNGH/Cancel/cancel/delete/Delete/refund/Refund: booking_cancelled: Customer asked  ·  kMQUJ1nBeCUWJqcsydid || booking_cancelled: Customer asked  ·  ksSli8wNy3Fc4xuLCt5i || booking_cancelled: Customer asked  ·  45TmIWNSsNMAamI3w5SG || booking_cancelled: Customer asked  ·  9KPmgXXvtpd4GmVEGIcG || booking_cancelled: Customer asked  ·  2xqhDriEIADFwU36F1cE
+##### A. sign in as the refund guest #####
+ FOCUS after launch: com.joesharmtravel.app
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+ post-login:
+ ON SCREEN: Skip | Find your trip | Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates. | Next
+ FOCUS after login: com.joesharmtravel.app
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+shot 193-ref2-after-signin-s10
+saved xml 193-ref2-after-signin-s10
+ md5-ok 193-ref2-after-signin-s10
+ ON SCREEN: Welcome | Test Refund | ♡ | T | Search trips or islands | Half day  ·  40 USD | Top rated | Speed boat adventure | › | See all | Evening cruise | Half day  ·  20 left | 45 USD | ★ | 3.5 | (2) | Super Safari | 60 USD | Tiran Island boat trip | Full day  ·  20 left  ·  ★ 3.3 (3) | Home | Explore | Bookings | Account
+ --- ALL NODES: AFTER-SIGNIN ---
+ NODE COUNT AFTER-SIGNIN: 32
+  176,95: Welcome
+  212,594: Favourites
+  212,594: ♡
+  212,721: Notifications
+  212,848: T
+  253,95: Test Refund
+  364,163: Search trips or islands
+  364,912: Filters
+  719,84: Half day  ·  40 USD
+  885,84: Top rated
+  959,84: Speed boat adventure
+  959,928: ›
+  1105,929: See all
+  1112,42: Top rated
+  1547,74: Evening cruise
+  1547,521: Super Safari
+  1678,74: Half day  ·  20 left
+  1678,521: Half day  ·  20 left
+  1771,74: 45 USD
+  1771,246: ★
+  1771,282: 3.5
+  1771,338: (2)
+  1771,521: 60 USD
+  1771,693: ★
+  1771,729: 3.5
+  1771,785: (2)
+  1998,315: Tiran Island boat trip
+  2092,315: Full day  ·  20 left  ·  ★ 3.3 (3)
+  2234,16: Home
+  2234,278: Explore
+  2234,540: Bookings
+  2234,802: Account
+ FOCUS: com.joesharmtravel.app
+ GREP Test Refund/Bookings/Home/Welcome/error/invalid: Welcome || Test Refund || Home || Bookings
+##### B. a new booking (new code, never refunded) #####
+tap 'Tiran Island boat trip' at [655 2039]
+ tapped trip 'Tiran Island boat trip'
+ --- ALL NODES: TRIP ---
+ NODE COUNT TRIP: 22
+  175,42: ←
+  178,190: Tiran Island boat trip
+  371,754: Share
+  371,754: ↗
+  371,890: Favourites
+  371,890: ♡
+  996,79: 20 left
+  1095,79: Free cancellation has ended
+  1225,42: Mon, 28 Dec · ⁦8:30⁩ AM
+  1225,484: Full day
+  1225,696: Snorkeling
+  1366,42: About this trip
+  1493,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1631,42: Read more
+  1819,84: What is included
+  1923,84: ✓
+  1923,163: Free cancellation
+  2027,84: ✓
+  2027,163: Hotel pickup
+  2122,42: 50 USD
+  2145,644: Book now
+  2233,42: per person
+tap 'Book now' at [841 2218]
+shot 193-ref2-booking-1-s10
+saved xml 193-ref2-booking-1-s10
+ md5-ok 193-ref2-booking-1-s10
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test Refund  ·  +20 100 000 0000 | Date and departure | December 2026 | Mon
+28 December | Tue
+29 December | Wed
+30 December | Thu
+31 December | Fri
+1 January 2027 | Sat
+2 January 2027 | Sun
+3 January 2027 | Mon
+4 January 2027 | Tue
+5 January 2027 | Wed
+6 January 2027 | Thu
+7 January 2027 | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 50 USD | Add pickup point
+ furthest date candidate at [162 1399]
+ --- ALL NODES: FORM-DATE ---
+ NODE COUNT FORM-DATE: 26
+  175,42: ←
+  178,190: Book your trip
+  318,42: Tiran Island boat trip
+  459,152: Booking for  ·  Test Refund  ·  +20 100 000 0000
+  637,153: Date and departure
+  752,79: January 2027
+  861,79: Mon
+28 December
+  861,267: Tue
+29 December
+  861,455: Wed
+30 December
+  861,643: Thu
+31 December
+  861,831: Fri
+1 January 2027
+  1130,79: Sat
+2 January 2027
+  1130,267: Sun
+3 January 2027
+  1130,455: Mon
+4 January 2027
+  1130,643: Tue
+5 January 2027
+  1130,831: Wed
+6 January 2027
+  1399,79: Thu
+7 January 2027
+  1679,79: Departure time
+  1772,79: Departure  ·  ⁦8:30⁩ AM
+  1955,654: −
+  1955,780: 1
+  1955,875: +
+  1982,79: Number of people
+  2150,565: Add pickup point
+  2154,347: 50 USD
+  2184,42: Booking total
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1441]
+ --- ALL NODES: FORM2 ---
+ NODE COUNT FORM2: 15
+  215,654: −
+  215,780: 1
+  215,875: +
+  242,79: Number of people
+  441,79: Price
+  539,79: per person
+  539,884: 50 USD
+  678,821: 50 USD
+  697,79: Total
+  821,79: No online payment. Pay the guide in cash on the day of the trip, the full amount before the trip ends.
+  1042,79: Pickup point  ·  Required
+  1135,79: Hotel name or address
+  1330,565: Add pickup point
+  1334,347: 50 USD
+  1364,42: Booking total
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+tap 'Confirm booking' at [801 1401]
+ advanced on try 1
+ --- ALL NODES: FORM3 ---
+ NODE COUNT FORM3: 21
+  202,387: Joe Sharm Travel
+  615,89: Booking confirmed
+  753,89: Tiran Island boat trip
+  857,326: CVVL3Z
+  876,618: Copy
+  990,89: Booking code
+  1166,79: Your booking
+  1264,530: Thu, 7 Jan 2027 · ⁦8:30⁩ AM
+  1269,79: Date and departure
+  1368,834: 1 person
+  1373,79: Number of people
+  1472,337: Pickup: GT  ·  time to be confirmed
+  1477,79: Pickup point
+  1655,79: Payment
+  1753,79: Price per person
+  1753,884: 50 USD
+  1846,868: 50 USD
+  1851,79: Total
+  1961,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+shot 193-ref2-confirm-s10
+saved xml 193-ref2-confirm-s10
+ md5-ok 193-ref2-confirm-s10
+ ON SCREEN: Booking confirmed | Tiran Island boat trip | CVVL3Z | Copy | Booking code | Your booking | Date and departure | Thu, 7 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ TXT: Booking confirmed | Tiran Island boat trip | CVVL3Z | Copy | Booking code | Your booking | Date and departure | Thu, 7 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ --- ALL NODES: CONFIRM ---
+ NODE COUNT CONFIRM: 20
+  191,89: Booking confirmed
+  329,89: Tiran Island boat trip
+  433,326: CVVL3Z
+  452,618: Copy
+  566,89: Booking code
+  742,79: Your booking
+  840,530: Thu, 7 Jan 2027 · ⁦8:30⁩ AM
+  845,79: Date and departure
+  944,834: 1 person
+  949,79: Number of people
+  1048,337: Pickup: GT  ·  time to be confirmed
+  1053,79: Pickup point
+  1231,79: Payment
+  1329,79: Price per person
+  1329,884: 50 USD
+  1422,868: 50 USD
+  1427,79: Total
+  1537,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+ CODE GRABBED: [CVVL3Z]
+ REFUND BOOKING CODE 2: [CVVL3Z]
+MISS text among: Done تم
+MISS text among: Bookings حجوزاتي
+shot 193-ref2-bookings-s10
+saved xml 193-ref2-bookings-s10
+ !! DUP 193-ref2-bookings-s10 identical to 193-ref2-confirm-s10.png
+ ON SCREEN: Booking confirmed | Tiran Island boat trip | CVVL3Z | Copy | Booking code | Your booking | Date and departure | Thu, 7 Jan 2027 · ⁦8:30⁩ AM | Number of people | 1 person | Pickup point | Pickup: GT  ·  time to be confirmed | Payment | Price per person | 50 USD | Total | Cash only · pay the guide on the day of the trip. | View booking | Back to home
+ --- ALL NODES: BOOKINGS ---
+ NODE COUNT BOOKINGS: 20
+  191,89: Booking confirmed
+  329,89: Tiran Island boat trip
+  433,326: CVVL3Z
+  452,618: Copy
+  566,89: Booking code
+  742,79: Your booking
+  840,530: Thu, 7 Jan 2027 · ⁦8:30⁩ AM
+  845,79: Date and departure
+  944,834: 1 person
+  949,79: Number of people
+  1048,337: Pickup: GT  ·  time to be confirmed
+  1053,79: Pickup point
+  1231,79: Payment
+  1329,79: Price per person
+  1329,884: 50 USD
+  1422,868: 50 USD
+  1427,79: Total
+  1537,79: Cash only · pay the guide on the day of the trip.
+  2161,42: View booking
+  2161,553: Back to home
+ GREP Test Refund/Booked/Tiran/USD: Tiran Island boat trip || 50 USD
+##### C. baseline notifications, permission, T0 #####
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+ BASELINE:
+ APP NOTIF RECORDS: 0
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+ T0 epoch=1798365530 host=2026-12-27T09:58:50Z code=CVVL3Z mail=qa27dec.ref1@gmail.com
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=app_open_signed_in host=2026-12-27T09:58:50Z
+##### D. T0+60: background + am kill (NOT force-stop), then watch 15 min #####
+ APP KILLED: pid after am kill = [] (empty means the process is gone)
+ APP KILLED AT: 2026-12-27T09:59:52Z  FOCUS: com.google.android.apps.nexuslauncher
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=app_closed closed_at=2026-12-27T09:59:52Z pid=[]
+ watch 1/30 app-records=0 at 2026-12-27T10:00:23Z
+ watch 2/30 app-records=0 at 2026-12-27T10:00:53Z
+ watch 3/30 app-records=0 at 2026-12-27T10:01:23Z
+ watch 4/30 app-records=0 at 2026-12-27T10:01:53Z
+ watch 5/30 app-records=0 at 2026-12-27T10:02:24Z
+ watch 6/30 app-records=0 at 2026-12-27T10:02:54Z
+ watch 7/30 app-records=0 at 2026-12-27T10:03:24Z
+ watch 8/30 app-records=0 at 2026-12-27T10:03:54Z
+ watch 9/30 app-records=0 at 2026-12-27T10:04:24Z
+ watch 10/30 app-records=0 at 2026-12-27T10:04:54Z
+ watch 11/30 app-records=2 at 2026-12-27T10:05:24Z
+ APP NOTIFICATION PRESENT (hit 1)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-11-s10
+saved xml 193-ref2-shade-11-s10
+ md5-ok 193-ref2-shade-11-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | now | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:05  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=1 records=2
+ watch 12/30 app-records=2 at 2026-12-27T10:06:05Z
+ APP NOTIFICATION PRESENT (hit 2)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-12-s10
+saved xml 193-ref2-shade-12-s10
+ md5-ok 193-ref2-shade-12-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | now | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:06  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=2 records=2
+ watch 13/30 app-records=2 at 2026-12-27T10:06:45Z
+ APP NOTIFICATION PRESENT (hit 3)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-13-s10
+saved xml 193-ref2-shade-13-s10
+ !! DUP 193-ref2-shade-13-s10 identical to 193-ref2-shade-12-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 1 minute ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:06  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=3 records=2
+ watch 14/30 app-records=2 at 2026-12-27T10:07:26Z
+ APP NOTIFICATION PRESENT (hit 4)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-14-s10
+saved xml 193-ref2-shade-14-s10
+ md5-ok 193-ref2-shade-14-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 2 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:07  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=4 records=2
+ watch 15/30 app-records=2 at 2026-12-27T10:08:07Z
+ APP NOTIFICATION PRESENT (hit 5)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-15-s10
+saved xml 193-ref2-shade-15-s10
+ md5-ok 193-ref2-shade-15-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 2 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:08  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=5 records=2
+ watch 16/30 app-records=2 at 2026-12-27T10:08:48Z
+ APP NOTIFICATION PRESENT (hit 6)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-16-s10
+saved xml 193-ref2-shade-16-s10
+ !! DUP 193-ref2-shade-16-s10 identical to 193-ref2-shade-15-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 3 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:08  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=6 records=2
+ watch 17/30 app-records=2 at 2026-12-27T10:09:28Z
+ APP NOTIFICATION PRESENT (hit 7)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-17-s10
+saved xml 193-ref2-shade-17-s10
+ md5-ok 193-ref2-shade-17-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 4 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:09  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=7 records=2
+ watch 18/30 app-records=2 at 2026-12-27T10:10:09Z
+ APP NOTIFICATION PRESENT (hit 8)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-18-s10
+saved xml 193-ref2-shade-18-s10
+ md5-ok 193-ref2-shade-18-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 5 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:10  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=8 records=2
+ watch 19/30 app-records=2 at 2026-12-27T10:10:50Z
+ APP NOTIFICATION PRESENT (hit 9)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-19-s10
+saved xml 193-ref2-shade-19-s10
+ !! DUP 193-ref2-shade-19-s10 identical to 193-ref2-shade-18-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 5 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:10  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=9 records=2
+ watch 20/30 app-records=2 at 2026-12-27T10:11:31Z
+ APP NOTIFICATION PRESENT (hit 10)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-20-s10
+saved xml 193-ref2-shade-20-s10
+ md5-ok 193-ref2-shade-20-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 6 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:11  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=10 records=2
+ watch 21/30 app-records=2 at 2026-12-27T10:12:11Z
+ APP NOTIFICATION PRESENT (hit 11)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-21-s10
+saved xml 193-ref2-shade-21-s10
+ md5-ok 193-ref2-shade-21-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 7 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:12  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=11 records=2
+ watch 22/30 app-records=2 at 2026-12-27T10:12:52Z
+ APP NOTIFICATION PRESENT (hit 12)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-22-s10
+saved xml 193-ref2-shade-22-s10
+ !! DUP 193-ref2-shade-22-s10 identical to 193-ref2-shade-21-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 7 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:12  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=12 records=2
+ watch 23/30 app-records=2 at 2026-12-27T10:13:32Z
+ APP NOTIFICATION PRESENT (hit 13)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-23-s10
+saved xml 193-ref2-shade-23-s10
+ md5-ok 193-ref2-shade-23-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 8 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:13  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=13 records=2
+ watch 24/30 app-records=2 at 2026-12-27T10:14:13Z
+ APP NOTIFICATION PRESENT (hit 14)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-24-s10
+saved xml 193-ref2-shade-24-s10
+ md5-ok 193-ref2-shade-24-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 9 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:14  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=14 records=2
+ watch 25/30 app-records=2 at 2026-12-27T10:14:54Z
+ APP NOTIFICATION PRESENT (hit 15)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-25-s10
+saved xml 193-ref2-shade-25-s10
+ md5-ok 193-ref2-shade-25-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 9 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:15  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=15 records=2
+ watch 26/30 app-records=2 at 2026-12-27T10:15:35Z
+ APP NOTIFICATION PRESENT (hit 16)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-26-s10
+saved xml 193-ref2-shade-26-s10
+ md5-ok 193-ref2-shade-26-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 10 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:15  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=16 records=2
+ watch 27/30 app-records=2 at 2026-12-27T10:16:16Z
+ APP NOTIFICATION PRESENT (hit 17)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-27-s10
+saved xml 193-ref2-shade-27-s10
+ md5-ok 193-ref2-shade-27-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 11 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:16  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=17 records=2
+ watch 28/30 app-records=2 at 2026-12-27T10:16:57Z
+ APP NOTIFICATION PRESENT (hit 18)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-28-s10
+saved xml 193-ref2-shade-28-s10
+ md5-ok 193-ref2-shade-28-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 11 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:17  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=18 records=2
+ watch 29/30 app-records=2 at 2026-12-27T10:17:37Z
+ APP NOTIFICATION PRESENT (hit 19)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-29-s10
+saved xml 193-ref2-shade-29-s10
+ !! DUP 193-ref2-shade-29-s10 identical to 193-ref2-shade-28-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 12 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:17  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=19 records=2
+ watch 30/30 app-records=2 at 2026-12-27T10:18:18Z
+ APP NOTIFICATION PRESENT (hit 20)
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-30-s10
+saved xml 193-ref2-shade-30-s10
+ md5-ok 193-ref2-shade-30-s10
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 13 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:18  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=20 records=2
+ WATCH DONE: hits=20
+##### E. what arrived #####
+12-27 10:05:15.735 10410 10458 E JSPush  : calling Notif.post channel=jst_booking_v2 nid=-140746626
+12-27 10:05:15.735 10410 10458 E JSPush  : Notif.post channel=jst_booking_v2 canPost=true enabled=true
+ FINAL:
+ APP NOTIF RECORDS: 2
+  REC: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x210 color=0x00000000 groupKey=jst_booking
+  REC: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff0a1f33 cat
+  LINE: NotificationRecord(0x0a0dcb6a: pkg=com.joesharmtravel.app user=UserHandle{0} id=1000 tag=null importance=2 key=0|com.joesharmtravel.app|1000|null|10192: Notification(channel=jst_misc shortcut=null contentView=null vibrat
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Joe Sharm Travel)
+  LINE: NotificationRecord(0x0cfa473f: pkg=com.joesharmtravel.app user=UserHandle{0} id=-140746626 tag=null importance=4 key=0|com.joesharmtravel.app|-140746626|null|10192: Notification(channel=jst_booking_v2 shortcut=null conte
+  LINE: icon=Icon(typ=RESOURCE pkg=com.joesharmtravel.app id=0x7f060036)
+  LINE: android.title=String (Refund amount set · 50.00 USD)
+  LINE: android.text=String (CVVL3Z · Tiran Island boat trip. This refund has not been sent yet.)
+  LINE: android.title=String (Serial console enabled)
+  LINE: android.text=String (Performance is impacted. To disable, check bootloader.)
+  LINE: android.title=String (Configure AT Translated Set 2 keyboard)
+  LINE: android.text=String (Tap to select language and layout)
+shot 193-ref2-shade-final-s10
+saved xml 193-ref2-shade-final-s10
+ !! DUP 193-ref2-shade-final-s10 identical to 193-ref2-shade-30-s10.png
+ ON SCREEN: Internet, AndroidWifi | Internet | Bluetooth, On | Bluetooth | Flashlight, Off | Flashlight | Do Not Disturb, Off | Do Not Disturb | Joe Sharm Travel | • | 13 minutes ago | Refund amount set · 50.00 USD | CVVL3Z · Tiran Island boat trip. This refund has not been sent yet. | Silent | Android System | 2 | Serial console enabled | Performance is impacted. To disable, check bootloader. | Configure AT Translated Set 2 keyboard | Tap to select language and layout | Manage | Clear all | 10:18  | Sun, Dec 27 | 100%
+ STATUS PUSHED: t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=done hits=20
