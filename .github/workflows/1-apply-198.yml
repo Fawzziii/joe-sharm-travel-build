@@ -1,0 +1,106 @@
+name: 1-apply-198
+
+# 1.98 first pass: the desk cancel sheet with six reasons, an optional note and a stated refund;
+# the reason kept on the booking and hidden from the customer; no zero refundSetAt.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 first pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          ubBezfL/f2zOOHwFB/5yyRLo/x/bGsyOE0gAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the desk cancel sheet and the hidden reason'
+          git push origin HEAD:qa-1.20
