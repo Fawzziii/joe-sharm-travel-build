@@ -1,0 +1,41 @@
+name: 1-apply-194f
+
+# 192-AR-19 (booking code weight on the card and the details screen) and 192-AR-07 at font scale
+# 1.3 (the status pill takes its height from the text instead of a fixed 24dp box).
+on:
+  push:
+    paths: ['.github/workflows/1-apply-194f.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the code weight and pill fixes
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIANfyMGsC/61WS3PbNhC+61esfchQI5IiKYqW08k0cio3ntqZjK22l14gEpQQQQQDQA+30//eBR+xHrT8Kg8ACe4Cu9jd79uEpSk4zpRpIF2S510l4+6C
+          sKz7jaxINxaL7jdB1YzIRVdLsqK8eyHEnGXTu1hSminXyMHk9botliV0A4nnJ2FEXbcX9sjkjIDveVEYthzHeYtlrU6n8ybrPn4EJwp69hl0zDQAXCAThRqx
+          hpgTpWBXDehG0yxRMNqgUL34TwvqZ0ZJ4pIk+YPRtfVd2pDRNVyzjBJ5Te7FUrvl9JVIslBWkluB57VtqF7a7Z8e9tpWg1gk9Fas4cPBjpaeMbWtV4m6iupf
+          0Xem761qdj+NvoxHtyjs1MJj9MgYW2jh7nplzV3zbkPg2XD15TcbtFxS1OnUOt0u+OeBM7x1/PP3oGe0VGYKCEiaUkmzGPUzgXkHisYiS0AzzSk44Ecqh8VS
+          08SGKMnxusUKVbX7sP0Rk/zIBm9zeRkO+/3I+2HZjuvG72uqNZV3OYkxdpbn+kHadEN1oMz39v+UZYRv2ZEbK/ALr31uXYfW6SeR35/acPrX0gt9YsYeLca0
+          GAdmDFMjgZKMVKJRGJmx1zNjQE9NtE0K+nibth9AB1965uXNabgVKROeoSQTFsNayARYBjPCUxAYo+JnKjINU0nXNihRrMwom850Gc+UCyHrWMYkdw8PyRnn
+          5tIvSDyfSrHMEqsczY+LKUbN28nrfb1Hk7TT4E6VeN4ZEA2+2yvzz2wFmsypwlRStQOpFIvit4mdKcUVleUi+sU2NIGJ2LiHx9SGXWUxXyb0Ei/oK6aKSaX9
+          hNtXuUMhTk151qLOY6I3ZGPklOUf23DEOcsV+5ta2ZLzY5I3LPuTJXpmQKUftY8ezbLPxRUVABQela09R0m/QqqwnB4+m2J1RL+/q99vzI5HQRNynjfA4C6w
+          OoENTtB4XTx3OU3x+uUUa+GDsWDQJKjlFkIYb2yjW5ds4J3Z51ixgTewfe//qVhM7/EWmJrMrdBzIRTW4yIXUhOsVkT8bIoVXGIvkUlRukjzEulHAWfzElIP
+          i6fnDH+5cTz/RbDtwt2CcE4RBwrkBoJ/FIIrgvjBGRWGaMlyyMiCwpzSvHRmXZbllt3ubt7tIP94tYf9YSP2d56/wRPkUTPDeNVEIV4/3S+TeIdAxisbOJbT
+          QTU8nsmxLlIZtaJ9pcO9jfC+uSwF60Rpgn3eu3dwgp4SjCGGKrHa7SZCuNNCUndsgrPQeLQqvk2w8JrMdJU01YI5B+VPsOwMCuHOyct7y+FSz17VWO4rVl1l
+          hETbDwbYVZJg4tH+a7rKg61f0lIeKJdkHlZcjrPfAAxbWj9Q4Xf2mfKcyh1IeJRXOcOW6ecil0fRpTc6h/fFx+XFaDgaHPDtkzzbyK8lQqxnAts20zjU/Bkj
+          H+Wme0P+NQv3ZQOhYoJA8ZDDL+DQZ3Dncc58miufwZHP4cbXcuJruVBSvZRZoV6t/tuC1n9w/AtZ1w0AAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.94: booking code weight and the status pill at font scale 1.3'
+          git push origin HEAD:qa-1.20
