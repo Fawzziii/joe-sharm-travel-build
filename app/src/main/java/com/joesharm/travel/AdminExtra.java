@@ -645,6 +645,10 @@ class AdminExtra {
             c.set(java.util.Calendar.MILLISECOND, 0);
             from = c.getTimeInMillis();
         }
+        // 197-AR-41: one snapshot of the loaded bookings for the whole screen. The code lookup below
+        // is a loop over a list already in memory - no Firestore read per row, and no read at all.
+        final java.util.List<Store.Booking> codeBook =
+                (m.store == null || m.store.cloud == null) ? null : m.store.cloud.bookings();
         int shown = 0;
         for (Map<String, Object> r : actRows) {
             String action = r.get("action") == null ? "" : String.valueOf(r.get("action"));
@@ -657,7 +661,7 @@ class AdminExtra {
             // 197-AR-41: the line used to print the booking's Firestore id, which the desk cannot
             // match to anything. It prints the code the customer holds, and the amount when one was
             // stored (cash collected, a price change).
-            String refShown = bookingCodeOf(m, ref);
+            String refShown = bookingCodeOf(codeBook, ref);
             long amt = 0;
             Object amtObj = r.get("amount");
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
@@ -679,10 +683,10 @@ class AdminExtra {
      * 197-AR-41: a booking id in the log becomes the code the customer holds, whenever the booking is
      * still in the loaded list. An old line that stored the id keeps showing it when nothing matches.
      */
-    static String bookingCodeOf(MainActivity m, String ref) {
+    static String bookingCodeOf(java.util.List<Store.Booking> list, String ref) {
         if (ref == null || ref.isEmpty()) return "";
-        if (m.store == null || m.store.cloud == null) return ref;
-        for (Store.Booking b : m.store.cloud.bookings())
+        if (list == null) return ref;
+        for (Store.Booking b : list)
             if (b != null && ref.equals(b.id) && b.code != null && !b.code.isEmpty()) return b.code;
         return ref;
     }

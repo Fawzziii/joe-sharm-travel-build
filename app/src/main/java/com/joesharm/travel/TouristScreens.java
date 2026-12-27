@@ -1207,7 +1207,8 @@ abstract class TouristScreens extends AuthScreens {
                 ? L4("Search booking, name or code", "\u041f\u043e\u0438\u0441\u043a \u0431\u0440\u043e\u043d\u0438, \u0438\u043c\u0435\u043d\u0438 \u0438\u043b\u0438 \u043a\u043e\u0434\u0430", "Cerca prenotazione, nome o codice", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u062d\u062c\u0632 \u0623\u0648 \u0627\u0633\u0645 \u0623\u0648 \u0643\u0648\u062f")
                 : L4("Search trips or islands", "\u041f\u043e\u0438\u0441\u043a \u043f\u043e\u0435\u0437\u0434\u043e\u043a \u0438\u043b\u0438 \u043e\u0441\u0442\u0440\u043e\u0432\u043e\u0432", "Cerca gite o isole", "\u062f\u0648\u0631 \u0639\u0644\u0649 \u0631\u062d\u0644\u0629 \u0623\u0648 \u062c\u0632\u064a\u0631\u0629");
         q.setHint(qHint);
-        if (rtl()) q.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        // 197-AR-13: the same gravity rule as every other field, both directions.
+        q.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         q.setHintTextColor(0xFF4A5560);
         q.setTextColor(INK);
         q.setTextSize(15);
@@ -1289,6 +1290,8 @@ abstract class TouristScreens extends AuthScreens {
     /** Search box, the three filter chips and the two content shortcuts at the top of Explore. */
     void exploreTop(LinearLayout b) {
         EditText e = new EditText(this);
+        // 197-AR-13: the Explore search box was the last field with no gravity of its own.
+        e.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         e.setHint(T("search_trips"));
         e.setText(exploreQuery);
         e.setTextSize(15);
