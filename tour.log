@@ -145,3 +145,10 @@ MISS text among: استكشف Explore
 tap 'رحلة مركب لجزيرة تيران' at [540 445]
  tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
 MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+ no date chip
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
