@@ -169,3 +169,14 @@ saved xml 198b-10-home-scrolled
 ##### C. signin s13, one shot #####
  font scale now 1.3
  after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+ signin:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198b-tourist-ar-signin-s13 (anchors: كلمة السر الإيميل)
+shot 198b-tourist-ar-signin-s13
+saved xml 198b-tourist-ar-signin-s13
+ md5-ok 198b-tourist-ar-signin-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
