@@ -1270,6 +1270,30 @@ public class AppTest {
         assertNotNull("the sheet has a confirm button", confirm);
         confirm.performClick();
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        // 198: the desk now names a reason before the cancel lands. "Yes, cancel" opens the reason
+        // sheet, and a sheet nobody confirms is not a cancellation - the booking stays confirmed.
+        assertEquals("a cancel with no reason picked is not a cancel", "confirmed",
+                a.store.bookings().get(a.store.bookings().size() - 1).status);
+        android.app.Dialog rs = org.robolectric.shadows.ShadowDialog.getLatestDialog();
+        assertNotNull("the reason sheet asks why", rs);
+        java.util.List<android.widget.TextView> rss = new java.util.ArrayList<android.widget.TextView>();
+        collectText(rs.getWindow().getDecorView(), rss);
+        android.widget.TextView reason = null;
+        for (android.widget.TextView x : rss)
+            if (a.T("reason_customer_cancelled").contentEquals(x.getText())) reason = x;
+        assertNotNull("the sheet offers the six reasons", reason);
+        reason.performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+        assertEquals("picking a reason alone is not a cancel either", "confirmed",
+                a.store.bookings().get(a.store.bookings().size() - 1).status);
+        java.util.List<android.widget.TextView> rss2 = new java.util.ArrayList<android.widget.TextView>();
+        collectText(rs.getWindow().getDecorView(), rss2);
+        android.widget.TextView rc = null;
+        for (android.widget.TextView x : rss2)
+            if (a.T("confirm_cancellation").contentEquals(x.getText())) rc = x;
+        assertNotNull("the reason sheet carries its own confirm", rc);
+        rc.performClick();
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
         assertEquals("the confirm tap cancels [date=" + dbg.date + " hours=" + Store.hoursToStart(dbg)
                         + " allowed=" + Store.cancelAllowed(dbg) + " tz=" + java.util.TimeZone.getDefault().getID() + "]",
                 "cancelled", a.store.bookings().get(a.store.bookings().size() - 1).status);
