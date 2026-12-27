@@ -1,0 +1,291 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.97
+##### A. admin cancel of a live booking, after the rules change #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين النهاردة | رحلة مسائية بالمركب  ·  2026-12-27 17:30 | Test Refund  ·  شخص واحد | GT GT GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦45⁩⁩ | كلّم العميل واتساب | الرئيسية | الإدارة | الحجوزات | حسابي
+ filtered F7LCZL:
+ ON SCREEN: كل الحجوزات | F7LCZL | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='F7LCZL' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[74,1996][1006,2136]"
+  CLICKABLE COUNT 11
+ admin booking sheet:
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪F7LCZL‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 27 ديسمبر 2026 · 8:08 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩
+ --- cancel attempt: admin-F7LCZL ---
+  CLICKABLE COUNT 0
+ tapping cancel at [540 2096]
+ dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  F7LCZL | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+ --- ALL NODES: DIALOG-admin-F7LCZL ---
+ NODE COUNT DIALOG-admin-F7LCZL: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  F7LCZL
+  1037,225: رحلة مركب لجزيرة تيران
+  1114,225: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ no reason field
+tap 'أيوه، الغي' at [539 1615]
+ result:
+ ON SCREEN: كل الحجوزات | F7LCZL | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='F7LCZL' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICKABLE COUNT 10
+ --- ALL NODES: RESULT-admin-F7LCZL ---
+ NODE COUNT RESULT-admin-F7LCZL: 30
+  197,42: كل الحجوزات
+  351,42: F7LCZL
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  961,95: ملغي
+  967,242: رحلة مركب لجزيرة تيران
+  1072,74: F7LCZL
+  1169,74: ⁨Test Refund⁩  ·  شخص واحد
+  1243,74: الأربعاء، 6 يناير 2027
+  1314,74: ⁦8:30⁩ ص
+  1388,74: مكان الاستلام: GT GT GT
+  1462,74: وقت الحجز: 27 ديسمبر 2026 · 8:08 م
+  1586,116: ⁧دولار ⁦50⁩⁩
+  1591,250: إجمالي الحجز
+  1685,116: ⁧دولار ⁦0⁩⁩
+  1690,228: المدفوع
+  1784,116: ⁧دولار ⁦0⁩⁩
+  1789,228: مفيش استرداد
+  1909,74: الدفع يوم الرحلة
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ --- Firestore / permission lines in logcat ---
+ --- logcat line count: 82119 ---
+ CANCEL OK for admin-F7LCZL
+shot 197-cancel-ok-admin-F7LCZL
+saved xml 197-cancel-ok-admin-F7LCZL
+ md5-ok 197-cancel-ok-admin-F7LCZL
+ ON SCREEN: كل الحجوزات | F7LCZL | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | F7LCZL | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+##### B. the activity log right after the office cancel #####
+MISS text among: حسابي Profile
+ admin profile:
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+  CLICK FrameLayout text='' desc='Open account menu' bounds="[922,139][1048,265]"
+  CLICK ViewGroup text='' desc='Search…' bounds="[42,506][1038,632]"
+  CLICK ImageButton text='' desc='Voice search' bounds="[764,506][890,632]"
+  CLICK ImageButton text='' desc='Camera search' bounds="[901,506][1027,632]"
+  CLICK FrameLayout text='' desc='Snapshot' bounds="[236,2190][439,2337]"
+  CLICK FrameLayout text='' desc='Search' bounds="[439,2190][642,2337]"
+  CLICK FrameLayout text='' desc='Collections Button' bounds="[642,2190][845,2337]"
+  CLICK FrameLayout text='' desc='More' bounds="[845,2190][1048,2337]"
+  CLICKABLE COUNT 8
+MISS text among: إعدادات التطبيق App settings
+shot MISS-197-admin-ar-activity-s10
+saved xml MISS-197-admin-ar-activity-s10
+ md5-ok MISS-197-admin-ar-activity-s10
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+##### C. the customer cancel from the live card in the list #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ tourist bookings:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | ملغي | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | الرئيسية | استكشف | حسابي
+  CLICK Button text='اعرض الـQR' desc='' bounds="[74,1200][1006,1342]"
+  CLICK TextView text='احجز تاني' desc='' bounds="[540,1358][1006,1493]"
+  CLICK TextView text='إلغاء الحجز' desc='' bounds="[74,1358][540,1493]"
+  CLICKABLE COUNT 3
+ --- ALL NODES: TOURIST-LIST258 ---
+ NODE COUNT TOURIST-LIST258: 27
+  197,42: حجوزاتي
+  356,42: رحلات جاية
+  529,95: محجوز
+  535,242: رحلة مركب لجزيرة تيران
+  640,74: T2R6DW
+  737,74: ⁨Test Refund⁩  ·  شخص واحد
+  811,74: الأربعاء، 6 يناير 2027
+  882,74: ⁦8:30⁩ ص
+  956,74: مكان الاستلام: GT GT GT
+  1030,74: وقت الحجز: 27 ديسمبر 2026 · 7:25 م
+  1117,74: ⁧دولار ⁦50⁩⁩
+  1122,208: الإجمالي
+  1200,74: اعرض الـQR
+  1358,74: إلغاء الحجز
+  1358,540: احجز تاني
+  1589,95: ملغي
+  1595,242: رحلة مركب لجزيرة تيران
+  1700,74: F7LCZL
+  1797,74: ⁨Test Refund⁩  ·  شخص واحد
+  1871,74: الأربعاء، 6 يناير 2027
+  1942,74: ⁦8:30⁩ ص
+  2016,74: مكان الاستلام: GT GT GT
+  2090,74: وقت الحجز: 27 ديسمبر 2026 · 8:08 م
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ first live code on the list: [T2R6DW]
+ customer cancel control at [307 1425]
+ customer dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  T2R6DW | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+ --- ALL NODES: CDIALOG ---
+ NODE COUNT CDIALOG: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  T2R6DW
+  1037,225: رحلة مركب لجزيرة تيران
+  1114,225: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ no reason field
+tap 'أيوه، الغي' at [539 1615]
+ customer result:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | محجوز | الرئيسية | استكشف | حسابي
+  CLICKABLE COUNT 0
+ --- ALL NODES: CRESULT ---
+ NODE COUNT CRESULT: 28
+  197,42: حجوزاتي
+  356,42: رحلات جاية
+  529,95: ملغي
+  535,242: رحلة مركب لجزيرة تيران
+  640,74: T2R6DW
+  737,74: ⁨Test Refund⁩  ·  شخص واحد
+  811,74: الأربعاء، 6 يناير 2027
+  882,74: ⁦8:30⁩ ص
+  956,74: مكان الاستلام: GT GT GT
+  1030,74: وقت الحجز: 27 ديسمبر 2026 · 7:25 م
+  1117,74: ⁧دولار ⁦50⁩⁩
+  1122,208: الإجمالي
+  1296,95: ملغي
+  1302,242: رحلة مركب لجزيرة تيران
+  1407,74: F7LCZL
+  1504,74: ⁨Test Refund⁩  ·  شخص واحد
+  1578,74: الأربعاء، 6 يناير 2027
+  1649,74: ⁦8:30⁩ ص
+  1723,74: مكان الاستلام: GT GT GT
+  1797,74: وقت الحجز: 27 ديسمبر 2026 · 8:08 م
+  1884,74: ⁧دولار ⁦50⁩⁩
+  1889,208: الإجمالي
+  2063,95: محجوز
+  2069,242: رحلة مركب لجزيرة تيران
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ --- Firestore / permission lines in logcat ---
+ --- logcat line count: 95436 ---
+ CUSTOMER CANCEL OK
+shot 197-customer-ar-cancel-ok-s10
+saved xml 197-customer-ar-cancel-ok-s10
+ md5-ok 197-customer-ar-cancel-ok-s10
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | محجوز | الرئيسية | استكشف | حسابي
+ TXT: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | محجوز | الرئيسية | استكشف | حسابي
+##### D. admin: the log after the customer cancel #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+tap 'إعدادات التطبيق' at [547 1859]
+tap 'سجل النشاط' at [537 641]
+ log after the customer cancel:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  7ZWXGG | 22
+ --- ALL NODES: LOG258B ---
+ NODE COUNT LOG258B: 31
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,138: 30 يوم
+  471,324: 7 يوم
+  471,491: حاجزين النهاردة
+  471,805: كل الفترة
+  605,53: حجز اتلغى  ·  T2R6DW
+  682,53: 27 ديسمبر 2026 · 10:24 م
+  784,53: حجز اتلغى  ·  F7LCZL
+  861,53: 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin
+  963,53: اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩
+  1040,53: 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin
+  1142,53: اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩
+  1219,53: 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  1321,53: اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩
+  1398,53: 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  1500,53: اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩
+  1577,53: 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  1679,53: اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩
+  1756,53: 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  1858,53: اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩
+  1935,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  2037,53: حجز اتلغى  ·  Customer asked  ·  7ZWXGG
+  2114,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  2216,53: اتحصّل كاش  ·  7ZWXGG  ·  ⁧دولار ⁦50⁩⁩
+  2293,53: 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+shot 197-admin-ar-activity-after-customer-s10
+saved xml 197-admin-ar-activity-after-customer-s10
+ md5-ok 197-admin-ar-activity-after-customer-s10
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  7ZWXGG | 22
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  7ZWXGG | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  7ZWXGG  ·  ⁧دولار ⁦50⁩⁩ | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+no crash
+##### DONE #####
