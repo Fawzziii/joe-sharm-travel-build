@@ -134,3 +134,10 @@ tap 'متابعة' at [540 1799]
  advanced on try 1
 tap 'متابعة' at [540 1799]
  advanced on try 1
+ CODE GRABBED: []
+ BOOKING CODE: []
+shot 198c-tourist-ar-confirm-one
+saved xml 198c-tourist-ar-confirm-one
+ md5-ok 198c-tourist-ar-confirm-one
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | اكتب الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ CODE1=[]
