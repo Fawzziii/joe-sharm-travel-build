@@ -191,3 +191,11 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين النهاردة | رحلة مسائية بالمركب  ·  2026-12-27 17:30 | Test Refund  ·  شخص واحد | GT GT GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦45⁩⁩ | كلّم العميل واتساب | الرئيسية | الإدارة | الحجوزات | حسابي
+##### E. the log after the office cancel #####
+MISS text among: حسابي Profile
+MISS text among: إعدادات التطبيق App settings
+shot MISS-198c-admin-ar-activity-s10
+saved xml MISS-198c-admin-ar-activity-s10
+ md5-ok MISS-198c-admin-ar-activity-s10
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
