@@ -174,3 +174,5 @@ tap 'متابعة' at [540 1799]
 shot 198c-tourist-ar-confirm-two
 saved xml 198c-tourist-ar-confirm-two
  md5-ok 198c-tourist-ar-confirm-two
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | اكتب الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ CODE2=[]
