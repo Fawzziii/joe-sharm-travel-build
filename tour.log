@@ -225,3 +225,8 @@ saved xml MISS-198c-admin-ar-reason-sheet
  TXT: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 6 | USD | إلغاء | تحصيل ⁧دولار ⁦6⁩⁩
 ##### E. the log after the office cancel #####
 tap 'Profile' at [540 633]
+MISS text among: إعدادات التطبيق App settings
+shot MISS-198c-admin-ar-activity-s10
+saved xml MISS-198c-admin-ar-activity-s10
+ md5-ok MISS-198c-admin-ar-activity-s10
+ ON SCREEN: Share on WhatsApp | Navigation menu | WhatsApp.com | Profile Picture | Joe Sharm travel | Open app | Don't have the app? | Download it now | Download | WhatsApp Main Logo | What we do | •  | Features | Blog | Security | For Business | Who we are | About us | Careers | Brand Center | Privacy | Use WhatsApp | Mobile | Desktop | Tablet | WhatsApp Web | Need help? | Contact Us | Help Center | Apps | Security Advisories | 2026 © WhatsApp LLC | Terms & Privacy Policy | Sitemap | English
