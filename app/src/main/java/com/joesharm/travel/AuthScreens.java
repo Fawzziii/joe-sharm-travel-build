@@ -1265,16 +1265,21 @@ abstract class AuthScreens extends UiHelpers {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(48));
-            row.addView(tv(T(keys[i]), 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // The label carries the pick too: the reason text is the thing the desk aims at, and a
+            // tap that lands on the words must select the reason the same way the row does.
+            TextView label = tv(T(keys[i]), 15, INK, false);
+            row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView ring = tv("", 13, Color.WHITE, true);
             ring.setGravity(Gravity.CENTER);
             ring.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
             rings[i] = ring;
             row.addView(ring);
             if (rtl()) mirrorRow(row);
-            row.setOnClickListener(new View.OnClickListener() {
+            View.OnClickListener pick = new View.OnClickListener() {
                 public void onClick(View v) { chosen[0] = idx; paint.run(); }
-            });
+            };
+            row.setOnClickListener(pick);
+            label.setOnClickListener(pick);
             f.addView(row);
         }
         // Optional, two lines, 44dp: the desk writes a sentence when there is one worth writing.
