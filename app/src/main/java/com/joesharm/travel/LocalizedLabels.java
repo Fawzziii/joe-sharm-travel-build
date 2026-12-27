@@ -20,7 +20,11 @@ final class LocalizedLabels {
         return result == null ? text : result.toString();
     }
 
-    /** Arabic reads the pound as "\u062c.\u0645", and keeps the amount before it exactly like English. */
+    /**
+     * Arabic names the currency in words and keeps only the number in an LTR isolate, so the word
+     * keeps its joined letters and the digits keep their order. Money carries no thousands
+     * separator: that is a product decision guarded by arabicMoneyLabel.
+     */
     static String priceWithCode(long amount, String code, boolean rtl) {
         // Arabic reads the currency as a word, not as a Latin code: the amount and the Arabic word for
         // the currency, never the Latin code.
