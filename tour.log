@@ -206,3 +206,101 @@ tap 'الحجوزات' at [409 2267]
   CLICK Button text='إلغاء الحجز' desc='' bounds="[53,2033][1027,2159]"
   CLICK TextView text='إغلاق' desc='' bounds="[53,2159][1027,2295]"
   CLICKABLE COUNT 5
+tap 'إلغاء الحجز' at [540 2096]
+ first dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  255TNT | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+tap 'أيوه، الغي' at [539 1615]
+ reason sheet:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  255TNT | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحطة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[116,1055][1027,1138]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[116,1181][1027,1264]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[116,1307][1027,1390]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[116,1433][1027,1516]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[116,1559][1027,1642]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[116,1685][1027,1768]"
+  CLICK EditText text='ملاحطة (اختياري)' desc='' bounds="[53,1816][1027,1940]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ --- ALL NODES: REASON-198b-admin-ar-cancelled-255TNT-s10 ---
+ NODE COUNT REASON-198b-admin-ar-cancelled-255TNT-s10: 12
+  840,53: الحجز اتلغى ليه؟
+  962,53: Test Refund  ·  255TNT
+  1055,116: العميل لغى
+  1181,116: العميل مجاش
+  1307,116: ظروف جوية
+  1433,116: المرشد مش متاح
+  1559,116: حجز مكرر
+  1685,116: حجز غلط
+  1816,53: ملاحطة (اختياري)
+  1961,53: اختار سبب عشان تكمل.
+  2033,53: تأكيد الإلغاء
+  2174,53: رجوع
+tap 'العميل لغى' at [571 1096]
+ after picking the reason:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  255TNT | العميل لغى | ✓ | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحطة (اختياري) | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[116,1148][1027,1231]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[116,1274][1027,1357]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[116,1400][1027,1483]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[116,1526][1027,1609]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[116,1652][1027,1735]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[116,1778][1027,1861]"
+  CLICK EditText text='ملاحطة (اختياري)' desc='' bounds="[53,1909][1027,2033]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ confirm button state: [true 540 2103]
+tap 'تأكيد الإلغاء' at [540 2103]
+ after the cancel:
+ ON SCREEN: كل الحجوزات | 255TNT | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 5:53 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='255TNT' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICKABLE COUNT 10
+ --- ALL NODES: AFTER-198b-admin-ar-cancelled-255TNT-s10 ---
+ NODE COUNT AFTER-198b-admin-ar-cancelled-255TNT-s10: 30
+  197,42: كل الحجوزات
+  351,42: 255TNT
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  961,95: ملغي
+  967,242: رحلة مركب لجزيرة تيران
+  1072,74: 255TNT
+  1169,74: ⁨Test Refund⁩  ·  شخص واحد
+  1243,74: الأربعاء، 6 يناير 2027
+  1314,74: ⁦8:30⁩ ص
+  1388,74: مكان الاستلام: GT GT GT
+  1462,74: وقت الحجز: 27 ديسمبر 2026 · 5:53 م
+  1586,116: ⁧دولار ⁦50⁩⁩
+  1591,250: إجمالي الحجز
+  1685,116: ⁧دولار ⁦0⁩⁩
+  1690,228: المدفوع
+  1784,116: ⁧دولار ⁦0⁩⁩
+  1789,228: مفيش استرداد
+  1909,74: الدفع يوم الرحلة
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ CANCEL OK 255TNT
+shot OK-198b-admin-ar-cancelled-255TNT-s10
+saved xml OK-198b-admin-ar-cancelled-255TNT-s10
+ md5-ok OK-198b-admin-ar-cancelled-255TNT-s10
+ ON SCREEN: كل الحجوزات | 255TNT | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 5:53 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
