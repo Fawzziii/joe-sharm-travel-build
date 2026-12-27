@@ -1,0 +1,98 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.95
+##### A. admin users s10 with the new role badge #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+ admin profile:
+ ON SCREEN: المستخدمين | 1 | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | ‹ | المرشدين والسواقين | مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ | إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | نص الرسالة | رحلة جديدة | تذكير | عرض | ابعت للكل | الرئيسية | الإدارة | الحجوزات | حسابي
+ tap_nth 'المستخدمين' #2 at [537 720]
+ admin users:
+ ON SCREEN: المستخدمين | zezofawzi1+zzbook | 12 حجز  ·  ⁧دولار ⁦50⁩⁩ | سائح | QA OneTwenty | 0 حجز  ·  ⁧دولار ⁦0⁩⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | حجزين  ·  ⁧دولار ⁦0⁩⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  ⁧دولار ⁦60⁩⁩ | Joe Fun | 1 حجز  ·  ⁧دولار ⁦0⁩⁩ | Deleted user
+ --- ALL NODES: USERS195 ---
+ NODE COUNT USERS195: 32
+  197,53: المستخدمين
+  332,213: zezofawzi1+zzbook
+  375,79: سائح
+  420,213: 12 حجز  ·  ⁧دولار ⁦50⁩⁩
+  529,213: QA OneTwenty
+  572,79: سائح
+  617,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  726,213: Fawzi Abdallatif
+  769,79: سائح
+  814,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  923,213: Test DesignReview
+  966,79: سائح
+  1011,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  1120,213: Test Refund
+  1163,79: سائح
+  1208,213: حجزين  ·  ⁧دولار ⁦0⁩⁩
+  1317,213: Joe Sharm Admin
+  1360,79: سائح
+  1405,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  1514,213: Test DesignReview
+  1557,79: سائح
+  1602,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  1711,213: Abdeelatif Fawzi
+  1754,79: سائح
+  1799,213: 1 حجز  ·  ⁧دولار ⁦60⁩⁩
+  1908,213: Joe Fun
+  1951,79: سائح
+  1996,213: 0 حجز  ·  ⁧دولار ⁦0⁩⁩
+  2105,213: Test DesignReview
+  2148,79: سائح
+  2193,213: 1 حجز  ·  ⁧دولار ⁦0⁩⁩
+  2302,213: Deleted user
+ GREP إدارة/سائق/مرشد/سائح/أدوار/دور/Admin/Tourist: سائح || Joe Sharm Admin
+shot 195-admin-ar-users-s10
+saved xml 195-admin-ar-users-s10
+ md5-ok 195-admin-ar-users-s10
+ ON SCREEN: المستخدمين | zezofawzi1+zzbook | 12 حجز  ·  ⁧دولار ⁦50⁩⁩ | سائح | QA OneTwenty | 0 حجز  ·  ⁧دولار ⁦0⁩⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | حجزين  ·  ⁧دولار ⁦0⁩⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  ⁧دولار ⁦60⁩⁩ | Joe Fun | 1 حجز  ·  ⁧دولار ⁦0⁩⁩ | Deleted user
+ TXT: المستخدمين | zezofawzi1+zzbook | 12 حجز  ·  ⁧دولار ⁦50⁩⁩ | سائح | QA OneTwenty | 0 حجز  ·  ⁧دولار ⁦0⁩⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | حجزين  ·  ⁧دولار ⁦0⁩⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  ⁧دولار ⁦60⁩⁩ | Joe Fun | 1 حجز  ·  ⁧دولار ⁦0⁩⁩ | Deleted user
+##### B. the activity log #####
+MISS text among: الإدارة Manage
+ manage:
+ ON SCREEN: Test DesignReview | qa16dec@gmail.com | مغامرة قارب السرعة  ·  A4G397  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩ | مغامرة قارب السرعة  ·  D66FSM  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | رحلة مركب لجزيرة تيران  ·  YAS2CR  ·  الجمعة، 25 ديسمبر 2026 · ⁦8:30⁩ ص | محجوز  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦50⁩⁩ | وقف الحساب
+ --- ALL NODES: MANAGE195 ---
+ NODE COUNT MANAGE195: 9
+  1495,53: Test DesignReview
+  1614,53: qa16dec@gmail.com
+  1696,53: مغامرة قارب السرعة  ·  A4G397  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص
+  1767,53: ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩
+  1844,53: مغامرة قارب السرعة  ·  D66FSM  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص
+  1915,53: ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩
+  1992,53: رحلة مركب لجزيرة تيران  ·  YAS2CR  ·  الجمعة، 25 ديسمبر 2026 · ⁦8:30⁩ ص
+  2063,53: محجوز  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦50⁩⁩
+  2161,53: وقف الحساب
+ no activity entry on the manage screen
+ manage scrolled:
+ ON SCREEN: Test DesignReview | qa16dec@gmail.com | مغامرة قارب السرعة  ·  A4G397  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩ | مغامرة قارب السرعة  ·  D66FSM  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | رحلة مركب لجزيرة تيران  ·  YAS2CR  ·  الجمعة، 25 ديسمبر 2026 · ⁦8:30⁩ ص | محجوز  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦50⁩⁩ | وقف الحساب
+ --- ALL NODES: MANAGE195B ---
+ NODE COUNT MANAGE195B: 9
+  1495,53: Test DesignReview
+  1614,53: qa16dec@gmail.com
+  1696,53: مغامرة قارب السرعة  ·  A4G397  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص
+  1767,53: ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩
+  1844,53: مغامرة قارب السرعة  ·  D66FSM  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص
+  1915,53: ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩
+  1992,53: رحلة مركب لجزيرة تيران  ·  YAS2CR  ·  الجمعة، 25 ديسمبر 2026 · ⁦8:30⁩ ص
+  2063,53: محجوز  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦50⁩⁩
+  2161,53: وقف الحساب
+shot MISS-195-admin-ar-activity-s10
+saved xml MISS-195-admin-ar-activity-s10
+ md5-ok MISS-195-admin-ar-activity-s10
+ ON SCREEN: Test DesignReview | qa16dec@gmail.com | مغامرة قارب السرعة  ·  A4G397  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | ملغي  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦40⁩⁩ | مغامرة قارب السرعة  ·  D66FSM  ·  السبت، 19 ديسمبر 2026 · ⁦11:00⁩ ص | رحلة مركب لجزيرة تيران  ·  YAS2CR  ·  الجمعة، 25 ديسمبر 2026 · ⁦8:30⁩ ص | محجوز  ·  ⁧دولار ⁦0⁩⁩ / ⁧دولار ⁦50⁩⁩ | وقف الحساب
+no crash
+##### DONE #####
