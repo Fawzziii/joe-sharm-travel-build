@@ -1,0 +1,660 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.96
+##### A. ticket-s13 from a live booking (tourist, 1.3) #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+tap field 0 at [487 883]
+tap field 1 at [554 1187]
+tap 'تسجيل الدخول' at [540 1520]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2257]
+ tap '255TNT' at [540 754]
+ sheet for 255TNT:
+ ON SCREEN: محجوز | حجزك | → | رحلة مركب لجزيرة تيران | 255TNT | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 5:53 م | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: SHEET-255TNT ---
+ NODE COUNT SHEET-255TNT: 19
+  144,228: حجزك
+  159,32: محجوز
+  159,948: →
+  380,42: رحلة مركب لجزيرة تيران
+  1193,359: نسخ
+  1217,507: 255TNT
+  1369,84: اعرض الكود ده للمرشد
+  1595,758: التاريخ والموعد
+  1620,84: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  1774,84: شخص واحد
+  1780,352: عدد الأشخاص
+  1903,84: GT GT GT
+  1909,311: مكان الاستلام
+  2032,84: 27 ديسمبر 2026 · 5:53 م
+  2038,639: اتحجز في
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+MISS text among: اعرض الـQR اعرض ال-QR QR
+ no QR control in the sheet for 255TNT
+shot MISS-196-tourist-ar-ticket-s13
+saved xml MISS-196-tourist-ar-ticket-s13
+ md5-ok MISS-196-tourist-ar-ticket-s13
+ ON SCREEN: محجوز | حجزك | → | رحلة مركب لجزيرة تيران | 255TNT | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 5:53 م | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: محجوز | حجزك | → | رحلة مركب لجزيرة تيران | 255TNT | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 5:53 م | الرئيسية | استكشف | حجوزاتي | حسابي
+##### B. AR-38: a new test booking, the confirm screen top and scrolled to the end #####
+MISS text among: استكشف Explore
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+ MISS any trip card
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+ no date chip
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [177 455]
+ form 2:
+ ON SCREEN: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+ confirm top:
+ ON SCREEN: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+ --- ALL NODES: CONFIRM255 ---
+ NODE COUNT CONFIRM255: 13
+  128,0: YouTube
+  128,848: Search
+  128,975: More options
+  1240,310: Update available
+  1355,127: You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute.
+  2211,0: Home
+  2211,270: Shorts
+  2211,540: Subscriptions
+  2211,810: Library
+  2293,97: Home
+  2293,364: Shorts
+  2293,593: Subscriptions
+  2293,903: Library
+ CODE GRABBED: []
+ CONFIRM CODE: []
+shot 196-tourist-ar-confirm-top-s13
+saved xml 196-tourist-ar-confirm-top-s13
+ md5-ok 196-tourist-ar-confirm-top-s13
+ ON SCREEN: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+ confirm bottom:
+ ON SCREEN: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+ --- ALL NODES: CONFIRMBOT255 ---
+ NODE COUNT CONFIRMBOT255: 13
+  128,0: YouTube
+  128,848: Search
+  128,975: More options
+  1240,310: Update available
+  1355,127: You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute.
+  2211,0: Home
+  2211,270: Shorts
+  2211,540: Subscriptions
+  2211,810: Library
+  2293,97: Home
+  2293,364: Shorts
+  2293,593: Subscriptions
+  2293,903: Library
+  BOUNDS y=1240-1355 Update available
+  BOUNDS y=1355-1749 You are using an old version of YouTube. Please update to ge
+  BOUNDS y=2293-2323 Home  <<< UNDER THE BAR
+  BOUNDS y=2293-2323 Library  <<< UNDER THE BAR
+  BOUNDS y=2293-2323 Shorts  <<< UNDER THE BAR
+  BOUNDS y=2293-2323 Subscriptions  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 6
+shot 196-tourist-ar-confirm-bottom-s13
+saved xml 196-tourist-ar-confirm-bottom-s13
+ !! DUP 196-tourist-ar-confirm-bottom-s13 identical to 196-tourist-ar-confirm-top-s13.png
+ ON SCREEN: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+ TXT: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+ TXT: Update available | You are using an old version of YouTube. Please update to get important bug fixes and improvements. It typically takes less than 1 minute. | Home | Shorts | Subscriptions | Library
+##### C. the session reads counter after one cold start (tourist, 1.0) #####
+ font scale now 1.0
+ pid after force-stop: []
+ after the cold start:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | ★ | 3.5 | (2) | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+tap 'حسابي' at [147 2267]
+ profile:
+ ON SCREEN: الحساب | T | Test Refund | qa27dec.ref1@gmail.com | سائح | اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: COUNTER-PROFILE ---
+ NODE COUNT COUNTER-PROFILE: 22
+  223,42: الحساب
+  441,245: Test Refund
+  475,95: سائح
+  475,869: T
+  560,245: qa27dec.ref1@gmail.com
+  758,95: اللغة
+  862,95: العربية
+  862,326: Italiano
+  862,557: Русский
+  862,787: English
+  1110,221: تنبيهات الرحلات
+  1201,221: فكّرني قبل الرحلة بـ20 ساعة
+  1383,79: كود الدعوة بتاعك
+  1476,121: ⎘
+  1497,211: JS4ZNG1
+  1640,79: شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز.
+  1738,79: شارك على واتساب
+  1969,84: شوف الجولة التعريفية تاني
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ profile scrolled:
+ ON SCREEN: اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | مساعدة | كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: COUNTER-PROFILE-B ---
+ NODE COUNT COUNTER-PROFILE-B: 23
+  128,95: اللغة
+  157,95: العربية
+  157,326: Italiano
+  157,557: Русский
+  157,787: English
+  405,221: تنبيهات الرحلات
+  496,221: فكّرني قبل الرحلة بـ20 ساعة
+  678,79: كود الدعوة بتاعك
+  771,121: ⎘
+  792,211: JS4ZNG1
+  935,79: شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز.
+  1033,79: شارك على واتساب
+  1264,84: شوف الجولة التعريفية تاني
+  1474,95: مساعدة
+  1606,137: ‹
+  1620,195: كلّمنا
+  1777,137: ‹
+  1791,195: الأسئلة الشائعة
+  2049,95: التطبيق
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+tap 'التطبيق' at [540 2090]
+ app settings:
+ ON SCREEN: اللغة | English | Русский | Italiano | العربية | تنبيهات الرحلات | فكّرني قبل الرحلة بـ20 ساعة | كود الدعوة بتاعك | JS4ZNG1 | ⎘ | شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز. | شارك على واتساب | شوف الجولة التعريفية تاني | مساعدة | كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: COUNTER-SETTINGS ---
+ NODE COUNT COUNTER-SETTINGS: 23
+  128,95: اللغة
+  157,95: العربية
+  157,326: Italiano
+  157,557: Русский
+  157,787: English
+  405,221: تنبيهات الرحلات
+  496,221: فكّرني قبل الرحلة بـ20 ساعة
+  678,79: كود الدعوة بتاعك
+  771,121: ⎘
+  792,211: JS4ZNG1
+  935,79: شارك الكود مع صاحبك، وهو بيكتبه وقت الحجز.
+  1033,79: شارك على واتساب
+  1264,84: شوف الجولة التعريفية تاني
+  1474,95: مساعدة
+  1606,137: ‹
+  1620,195: كلّمنا
+  1777,137: ‹
+  1791,195: الأسئلة الشائعة
+  2049,95: التطبيق
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ app settings scrolled:
+ ON SCREEN: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.96 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: COUNTER-SETTINGS-B ---
+ NODE COUNT COUNTER-SETTINGS-B: 19
+  156,137: ‹
+  170,195: كلّمنا
+  327,137: ‹
+  341,195: الأسئلة الشائعة
+  599,95: التطبيق
+  745,95: Version 1.96
+  845,137: ‹
+  859,195: الخصوصية
+  1016,137: ‹
+  1030,195: الشروط والأحكام
+  1187,137: ‹
+  1201,195: شوف الجولة التعريفية تاني
+  1465,84: تسجيل الخروج
+  1601,84: احذف حسابي
+  1695,84: بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه.
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+ GREP قراءات/قراءة/reads/Reads/جلسة/Session/Version: Version 1.96
+  BOUNDS y=156-267 ‹
+  BOUNDS y=170-253 كلّمنا
+  BOUNDS y=327-438 ‹
+  BOUNDS y=341-424 الأسئلة الشائعة
+  BOUNDS y=599-682 التطبيق
+  BOUNDS y=745-817 Version 1.96
+  BOUNDS y=845-956 ‹
+  BOUNDS y=859-942 الخصوصية
+  BOUNDS y=1016-1127 ‹
+  BOUNDS y=1030-1113 الشروط والأحكام
+  BOUNDS y=1187-1298 ‹
+  BOUNDS y=1201-1284 شوف الجولة التعريفية تاني
+  BOUNDS y=1465-1548 تسجيل الخروج
+  BOUNDS y=1601-1684 احذف حسابي
+  BOUNDS y=1695-1863 بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجز
+  BOUNDS y=2234-2300 استكشف  <<< UNDER THE BAR
+  BOUNDS y=2234-2300 الرئيسية  <<< UNDER THE BAR
+  BOUNDS y=2234-2300 حجوزاتي  <<< UNDER THE BAR
+  BOUNDS y=2234-2300 حسابي  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 19
+shot 196-tourist-ar-session-reads-s10
+saved xml 196-tourist-ar-session-reads-s10
+ md5-ok 196-tourist-ar-session-reads-s10
+ ON SCREEN: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.96 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.96 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
+##### D. admin: cancel 255TNT with a reason, then read the activity log #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين النهاردة | رحلة مسائية بالمركب  ·  2026-12-27 17:30 | Test Refund  ·  شخص واحد | GT GT GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦45⁩⁩ | كلّم العميل واتساب | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 27
+  197,42: كل الحجوزات
+  351,42: ابحث بالاسم أو الكود
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  976,84: حاجزين النهاردة
+  1069,84: رحلة مسائية بالمركب  ·  2026-12-27 17:30
+  1172,110: Test Refund  ·  شخص واحد
+  1249,110: GT GT GT
+  1331,110: محتاج ميعاد استقبال
+  1429,110: حدد الميعاد
+  1584,110: الباقي: ⁧دولار ⁦45⁩⁩
+  1666,110: كلّم العميل واتساب
+  1874,110: Test Refund  ·  شخص واحد
+  1951,110: GT GT GT
+  2033,110: محتاج ميعاد استقبال
+  2131,110: حدد الميعاد
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ search field at [540 422]
+ filtered:
+ ON SCREEN: كل الحجوزات | 255TNT | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 5:53 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-BOOKINGS-F ---
+ NODE COUNT ADMIN-BOOKINGS-F: 31
+  197,42: كل الحجوزات
+  351,42: 255TNT
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  961,95: محجوز
+  967,242: رحلة مركب لجزيرة تيران
+  1072,74: 255TNT
+  1169,74: ⁨Test Refund⁩  ·  شخص واحد
+  1243,74: الأربعاء، 6 يناير 2027
+  1314,74: ⁦8:30⁩ ص
+  1388,74: مكان الاستلام: GT GT GT
+  1462,74: وقت الحجز: 27 ديسمبر 2026 · 5:53 م
+  1586,116: ⁧دولار ⁦50⁩⁩
+  1591,250: إجمالي الحجز
+  1685,116: ⁧دولار ⁦0⁩⁩
+  1690,228: المدفوع
+  1784,116: ⁧دولار ⁦50⁩⁩
+  1789,250: الباقي
+  1909,74: الدفع يوم الرحلة
+  1996,74: تحصيل الكاش
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ tap '255TNT' at [540 422]
+ sheet for 255TNT:
+ ON SCREEN: كل الحجوزات | 255TNT | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: SHEET-255TNT ---
+ NODE COUNT SHEET-255TNT: 21
+  197,42: كل الحجوزات
+  351,42: 255TNT
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  960,95: محجوز
+  966,242: رحلة مركب لجزيرة تيران
+  1071,74: 255TNT
+  1168,74: ⁨Test Refund⁩  ·  شخص واحد
+  1242,74: الأربعاء، 6 يناير 2027
+  1313,74: ⁦8:30⁩ ص
+  1414,16: حسابي
+  1414,278: الحجوزات
+  1414,540: الإدارة
+  1414,802: الرئيسية
+ 'إلغاء الحجز' not found in the sheet
+ NO cancel control in the sheet for 255TNT
+shot MISS-196-admin-ar-cancelled-255TNT-s10-255TNT
+saved xml MISS-196-admin-ar-cancelled-255TNT-s10-255TNT
+ md5-ok MISS-196-admin-ar-cancelled-255TNT-s10-255TNT
+ ON SCREEN: كل الحجوزات | 255TNT by see see see see see | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | مفيش حجوزات بالفلاتر دي. | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | 255TNT by see see see see see | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | مفيش حجوزات بالفلاتر دي. | الرئيسية | الإدارة | الحجوزات | حسابي
+tap 'حسابي' at [147 1447]
+ admin profile:
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | English | Русский | Italiano | العربية | الإحصائيات | كل الحجوزات | 56 | الحجوزات الشغالة | 16 | اتسجل حضورهم | 1 | الملغية | 39 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | الرئيسية | الإدارة | الحجوزات
+ --- ALL NODES: ADMIN-PROFILE ---
+ NODE COUNT ADMIN-PROFILE: 31
+  197,42: حسابي
+  404,121: Joe Sharm Admin
+  447,849: J
+  492,121: zezofawzi1+zzadmin@​gmail.com
+  574,748: إدارة
+  747,84: اللغة
+  851,84: العربية
+  851,320: Italiano
+  851,556: Русский
+  851,792: English
+  1083,84: الإحصائيات
+  1198,116: 56
+  1198,817: كل الحجوزات
+  1286,116: 16
+  1286,756: الحجوزات الشغالة
+  1374,116: 1
+  1374,775: اتسجل حضورهم
+  1462,116: 39
+  1462,901: الملغية
+  1550,116: 8
+  1550,833: عدد الرحلات
+  1638,116: 1
+  1638,821: المستخدمين
+  1810,84: ›
+  1818,99: إعدادات التطبيق
+  1921,84: مفيش تحديث إجباري
+  2051,42: كل الحسابات بحجوزاتها
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+tap 'إعدادات التطبيق' at [547 1859]
+ admin app settings:
+ ON SCREEN: → | بيانات النشاط | مين عمل إيه، والأدمن بس اللي يشوفه | سجل النشاط | ‹ | التواصل | اسم النشاط | Joe Sharm Travel | رقم المرشد | +201015194515 | الدعم | الإلغاء | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-SETTINGS ---
+ NODE COUNT ADMIN-SETTINGS: 19
+  144,948: →
+  319,42: بيانات النشاط
+  460,42: مين عمل إيه، والأدمن بس اللي يشوفه
+  586,84: ‹
+  600,142: سجل النشاط
+  820,42: التواصل
+  1003,95: اسم النشاط
+  1091,95: Joe Sharm Travel
+  1270,95: رقم المرشد
+  1358,95: +201015194515
+  1537,95: الدعم
+  1625,95: +201015194515
+  1804,95: الإلغاء
+  1892,95: +201015194515
+  1973,42: حفظ التعديلات
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+tap 'سجل النشاط' at [537 641]
+ activity log after the admin cancel:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م 
+ --- ALL NODES: LOG255 ---
+ NODE COUNT LOG255: 31
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,138: 30 يوم
+  471,324: 7 يوم
+  471,491: حاجزين النهاردة
+  471,805: كل الفترة
+  605,53: اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3
+  682,53: 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  784,53: اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI
+  861,53: 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  963,53: اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ
+  1040,53: 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  1142,53: اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl
+  1219,53: 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  1321,53: اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs
+  1398,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  1500,53: حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  1577,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  1679,53: اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m
+  1756,53: 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+  1858,53: حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  1935,53: 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin
+  2037,53: اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU
+  2114,53: 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin
+  2216,53: حجز اتلغى  ·  Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  2293,53: 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin
+  BOUNDS y=197-308 سجل النشاط
+  BOUNDS y=334-450 الحضور
+  BOUNDS y=334-450 الرحلات
+  BOUNDS y=334-450 الفلوس
+  BOUNDS y=334-450 الكل
+  BOUNDS y=334-450 المواعيد
+  BOUNDS y=334-450 الناس
+  BOUNDS y=471-587 30 يوم
+  BOUNDS y=471-587 7 يوم
+  BOUNDS y=471-587 حاجزين النهاردة
+  BOUNDS y=471-587 كل الفترة
+  BOUNDS y=605-677 اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3
+  BOUNDS y=682-748 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  BOUNDS y=784-856 اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI
+  BOUNDS y=861-927 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  BOUNDS y=963-1035 اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ
+  BOUNDS y=1040-1106 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  BOUNDS y=1142-1214 اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl
+  BOUNDS y=1219-1285 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  BOUNDS y=1321-1393 اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs
+  BOUNDS y=1398-1464 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  BOUNDS y=1500-1572 حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  BOUNDS y=1577-1643 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  BOUNDS y=1679-1751 اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m
+  BOUNDS y=1756-1822 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+  BOUNDS y=1858-1930 حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  BOUNDS y=1935-2001 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin
+  BOUNDS y=2037-2109 اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU
+  BOUNDS y=2114-2180 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS y=2216-2288 حجز اتلغى  ·  Customer asked  ·  F1wJfkxUlK8acFeco7yh  <<< UNDER THE BAR
+  BOUNDS y=2293-2337 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 31
+shot 196-admin-ar-activity-after-cancel-s10
+saved xml 196-admin-ar-activity-after-cancel-s10
+ md5-ok 196-admin-ar-activity-after-cancel-s10
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م 
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin
+##### E. admin: try the past booking 2S5YYN #####
+MISS text among: الحجوزات Bookings
+ filtered 2S5YYN:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  sEyb5c2deJtQYJosgxo3 | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  A9OnyRK50V8AETEeVQeI | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م 
+ sheet for 2S5YYN:
+ ON SCREEN: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحص
+ --- ALL NODES: SHEET-2S5YYN ---
+ NODE COUNT SHEET-2S5YYN: 25
+  175,53: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin
+  277,53: اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8
+  354,53: 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin
+  456,53: حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  533,53: 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin
+  635,53: اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB
+  712,53: 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin
+  814,53: حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  891,53: 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin
+  993,53: اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA
+  1070,53: 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin
+  1172,53: حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  1249,53: 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin
+  1351,53: اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid
+  1428,53: 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin
+  1530,53: حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  1607,53: 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin
+  1709,53: اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i
+  1786,53: 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin
+  1888,53: حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  1965,53: 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin
+  2067,53: اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG
+  2144,53: 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin
+  2246,53: حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG
+  2323,53: 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+ TXT: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG | 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG | 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG | 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+##### F. admin edit trip, clean, no typing #####
+MISS text among: الإدارة Manage
+ manage:
+ ON SCREEN: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحص
+ --- ALL NODES: MANAGE255 ---
+ NODE COUNT MANAGE255: 25
+  175,53: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin
+  277,53: اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8
+  354,53: 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin
+  456,53: حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  533,53: 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin
+  635,53: اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB
+  712,53: 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin
+  814,53: حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  891,53: 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin
+  993,53: اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA
+  1070,53: 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin
+  1172,53: حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  1249,53: 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin
+  1351,53: اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid
+  1428,53: 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin
+  1530,53: حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  1607,53: 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin
+  1709,53: اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i
+  1786,53: 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin
+  1888,53: حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  1965,53: 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin
+  2067,53: اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG
+  2144,53: 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin
+  2246,53: حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG
+  2323,53: 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+MISS text among: رحلة مركب لجزيرة تيران Tiran Island boat trip
+ trip screen:
+ ON SCREEN: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحص
+ --- ALL NODES: TRIP255 ---
+ NODE COUNT TRIP255: 25
+  175,53: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin
+  277,53: اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8
+  354,53: 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin
+  456,53: حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  533,53: 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin
+  635,53: اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB
+  712,53: 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin
+  814,53: حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  891,53: 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin
+  993,53: اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA
+  1070,53: 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin
+  1172,53: حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  1249,53: 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin
+  1351,53: اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid
+  1428,53: 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin
+  1530,53: حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  1607,53: 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin
+  1709,53: اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i
+  1786,53: 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin
+  1888,53: حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  1965,53: 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin
+  2067,53: اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG
+  2144,53: 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin
+  2246,53: حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG
+  2323,53: 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+ trip screen 2:
+ ON SCREEN: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحص
+ --- ALL NODES: TRIP255B ---
+ NODE COUNT TRIP255B: 25
+  175,53: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin
+  277,53: اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8
+  354,53: 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin
+  456,53: حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB
+  533,53: 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin
+  635,53: اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB
+  712,53: 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin
+  814,53: حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA
+  891,53: 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin
+  993,53: اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA
+  1070,53: 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin
+  1172,53: حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid
+  1249,53: 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin
+  1351,53: اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid
+  1428,53: 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin
+  1530,53: حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i
+  1607,53: 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin
+  1709,53: اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i
+  1786,53: 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin
+  1888,53: حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG
+  1965,53: 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin
+  2067,53: اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG
+  2144,53: 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin
+  2246,53: حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG
+  2323,53: 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+MISS text among: ⋯ ⋮ المزيد خيارات
+MISS text among: تعديل Edit
+ no edit control
+shot MISS-196-admin-ar-edit-trip-s10
+saved xml MISS-196-admin-ar-edit-trip-s10
+ md5-ok MISS-196-admin-ar-edit-trip-s10
+ ON SCREEN: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحص
+ TXT: 22 ديسمبر 2026 · 12:12 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BpeMQX5IUMGjWKVMax8 | 22 ديسمبر 2026 · 12:09 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:38 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  cTPzHpUUyvQyqeJzSIiB | 21 ديسمبر 2026 · 11:35 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  IUSx5jW2V02PKnYMrkrA | 21 ديسمبر 2026 · 10:17 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:33 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  kMQUJ1nBeCUWJqcsydid | 21 ديسمبر 2026 · 9:29 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:48 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  ksSli8wNy3Fc4xuLCt5i | 21 ديسمبر 2026 · 8:45 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  45TmIWNSsNMAamI3w5SG | 21 ديسمبر 2026 · 8:02 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  45TmIWNSsNMAamI3w5SG | 21 ديسمبر 2026 · 7:58 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  9KPmgXXvtpd4GmVEGIcG | 21 ديسمبر 2026 · 7:21 م  ·  Joe Sharm Admin
+no crash
+##### DONE #####
