@@ -105,3 +105,17 @@ saved xml 198c-tourist-ar-signin-s13
  TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
 ##### C. two test bookings #####
 tap 'تسجيل الدخول' at [540 1520]
+MISS text among: تخطي Skip التالي Next
+MISS text among: استكشف Explore
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
