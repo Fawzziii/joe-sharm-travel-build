@@ -314,3 +314,10 @@ saved xml MISS-198b-admin-ar-activity-s10
  ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
  TXT: Search… | Discover | Snapshot | Search | Collections | More
 ##### F. customer cancel of CKMBUK and its log line #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
