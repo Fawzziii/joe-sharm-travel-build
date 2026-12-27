@@ -1,0 +1,35 @@
+name: 1-apply-194g
+
+# 192-AR-18: the cancel link under the actions on the tickets card is underlined, the same as
+# the cancel link on the details screen, so the same action looks the same in both places.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-194g.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Underline the cancel link on the card
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIAKP1MGsC/6VSwW7bMAy95yu4nmzYlu3A85IOA1q0bjEgyIrMG3YLZIlx1DiyJylpiu3jxzgd2qbrpeNFwtMj+cgnqRYLiKJa
+          OeAx77rYGhGvudLxLd/yWLTr+LZFu+RmHTvDt9jExY4uX4VB1JbtWVC9NXOgtMQd5NlolFTIWMbf58NFDmmS5Fk2iKLo7aoGQRD8
+          h7KzM4jSfJiHHyDozzEQxCtLROFANNxaeJoGuHOopYWy3Rhl3V/41wCeRhxDOh5G57MoGZ+C4Fpg0yhdg7LA4edGoQODEghbwYbW
+          Y8AtEainarUNQbfkFEHKSKg2zrX6RX0asEO3r3mn3LJPd0qs0LHnVLUA792KPWhA6fk+qQ3gKB4Vp6PTvprla3wUyW0PSnRcNRZs
+          P3d40E4EoikNVUtKuoYLtEcq9lHS7r4rvAOxg0/gtl7pnRxkzau2XZ34IaRZCLPiMgRnNuh/fClT7JhFd0M2u6uG19YjoH4G+PAb
+          uJamVZLVhndLJSzr39m36WUxm3yeFvOy+FHOrybn19QD/t3jmv6Mcvfew8kuimlZzF7n33ApyQ0vCUF2XprQNIdr5r+e9EVfNGTa
+          hH4SajSepu3sV8SOH/ae/QEvqTYTxgMAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.94: the cancel link on the card is underlined like the details screen (AR-18)'
+          git push origin HEAD:qa-1.20
