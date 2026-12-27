@@ -33,10 +33,10 @@ public class Dates {
         String clockNum = new SimpleDateFormat(clock24 ? "H:mm" : "h:mm", loc).format(d);
         if (clock24) return day + " \u00b7 " + "\u2066" + clockNum + "\u2069";
         String marker = new SimpleDateFormat("a", loc).format(d);
-        // 192-AR-16: the number AND its marker share one isolate. With the marker outside it, a
-        // right-to-left line put the marker before the digits ("\u0635 8:30" on the booking card while
-        // the details screen read "8:30 \u0635").
-        return day + " \u00b7 " + "\u2066" + clockNum + "\u00A0" + marker + "\u2069";
+        // 192-AR-16 (Muse, 1.95): the marker stays OUTSIDE the isolate. A right-to-left line then
+        // puts it to the left of the digits - "\u0645 5:30", which is the Arabic order. Wrapping the marker
+        // inside the isolate forced "5:30 \u0645", the shape she marked as broken.
+        return day + " \u00b7 " + "\u2066" + clockNum + "\u2069" + "\u00A0" + marker;
     }
 
 
@@ -200,7 +200,7 @@ public class Dates {
         String num = new SimpleDateFormat(clock24 ? "H:mm" : "h:mm", loc).format(d);
         if (clock24) return "\u2066" + num + "\u2069";
         String marker = new SimpleDateFormat("a", loc).format(d);
-        // The marker rides inside the isolate with its digits, so an RTL line cannot put it first.
-        return "\u2066" + num + "\u00A0" + marker + "\u2069";
+        // The marker stays outside the isolate, so an RTL line reads "\u0645 5:30" (192-AR-16).
+        return "\u2066" + num + "\u2069" + "\u00A0" + marker;
     }
 }

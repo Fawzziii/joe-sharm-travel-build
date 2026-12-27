@@ -2043,13 +2043,17 @@ public class AppTest {
     @Test
     public void dateLineCarriesTheYearEverywhere() {
         // English is stable across JDKs, so it is pinned whole.
-        assertEquals("Sun, 27 Dec 2026 \u00b7 \u20665:30\u00a0PM\u2069",
+        assertEquals("Sun, 27 Dec 2026 \u00b7 \u20665:30\u2069\u00a0PM",
                 Dates.fmt("2026-12-27 17:30", "en"));
         String ar = Dates.fmt("2026-12-27 17:30", "ar");
         assertTrue(ar, ar.contains("27 \u062f\u064a\u0633\u0645\u0628\u0631 2026"));
         assertFalse("no month digit may ride behind the year: " + ar, ar.matches(".*2026\\d.*"));
         // The clock and its marker share one isolate, so a right-to-left line cannot put the marker first.
-        assertTrue(ar, ar.contains("\u2066" + "5:30" + "\u00a0" + "\u0645" + "\u2069"));
+        // The digits sit in their own isolate and the marker stays outside it: an RTL line then
+        // reads "\u0645 5:30", the order Muse confirmed for Arabic.
+        assertTrue(ar, ar.contains("\u2066" + "5:30" + "\u2069" + "\u00a0" + "\u0645"));
+        assertFalse("the marker must not ride inside the isolate: " + ar,
+                ar.contains("\u2066" + "5:30" + "\u00a0" + "\u0645" + "\u2069"));
         // Russian and Italian read the clock on 24 hours, carry no marker, and keep the year everywhere.
         for (String l : new String[]{"ru", "it"}) {
             String f = Dates.fmt("2026-12-27 17:30", l);
