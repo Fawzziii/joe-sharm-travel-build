@@ -1,0 +1,3 @@
+release v1.95
+/tmp/apk/v250.apk 6868604
+5ba77095e56f73ae93fee191e473fc3a68544c18300aa3f1a065450f79537a02  /tmp/apk/v250.apk
