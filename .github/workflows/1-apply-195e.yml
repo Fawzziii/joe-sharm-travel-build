@@ -1,0 +1,44 @@
+name: 1-apply-195e
+
+# 1.95 AR-16 correction from Muse: the Arabic clock reads "\u0645 5:30" - the marker outside the isolate.
+# The 1.95 patch had wrapped the marker inside it, which forces "5:30 \u0645", the shape she called broken.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-195e.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Put the clock marker back outside the isolate
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIAN8aMWsC/7VWUW/bNhB+96846MmuLVmSbTlxMSzGkqLd2m5IPAzDsgdaoiI2EumRVDKjyH/fkZJtyXbSJEMdIKZJ3vF4933f
+          MWFpCq57wzSQIVmthkrGw4IwPvxC7sgwFsXwi6AqI7IYaknuaD48J5oqzyzD8sUmHcYT+i9EQTQ9SQLPG02jJEgpBL4fjccd13Vf
+          EUen3++/JpazM3BHo0HgQ7/6wolVucxZDHFOlAK7F752YPO50pLxG1wV8e3nsoAfgNN7uGLFKqdm8zshC6K7dj0cw4/gvJ8VhQMz
+          cDIzGACu9Ly02pb03u5csxQ2dj2QVJeSQ0LW0AcHrkvfX05xgD+uy9CPIjPcRrGZPXXeHoRaEHlL5WOBOuRISO7GxXAIwWnozi/d
+          IJqBzijwsliit/nnc2BabZyb/FIQnAJTIkfvHvzBdGYt6i2i1IoluEEPgLROkOwm064Wbk5TDTlDL6tSN22XFIOjdiZhN+bcLt7X
+          j0YTOJmNfAdPtotLIW5tdYhM4D5jOW0dZO2pJixXoGJJKcc0kwQc4wQqh07P29m8ogi+P/fNbB15szD9Y1mF7qdS0QEE3umkN2te
+          WmmyVvDr74urD+cXdmGb2/mxnOEO3joDk6gw3aCFtbY7RdrMomsjjsYTmJg0DkzO4gzPsZvmkiyRCEImVGI9JbLLJHcXYus0xm15
+          G3ECFi2mmN7JJr3jCZ5hdiBeVuZ/7SkBomApxS3l3s7paylwrBA1LR46gH+G9aHvD6bQr76ey3r+/QnfuBr/vsRe7KAmsXLqWAXv
+          DYkNUirADEAJIBwuFx8rzMWEc6EtXRFoKZNKH9Ln2JWeSZPFPh02KtII8iAow2nVRjZ0t4TrHSLs0Zw/jaSHTnKsdyJ09OPNZ75a
+          LXDDfvd8vlHdP0+DiI7I1PNCGk7S6fR4/3yB23YHfYFhxaYxts+R4ZMZHDKqtthw6sz8qIb1tjvBEqS6ph+xhD8RKRlVWP0/KZEX
+          d1Su7zMqabfXJCXi44Lf5ExZxUJ8LHMKJJYCz/v5/JcKrVgaXETh4tS0BJHTBkAxMir1xT8lyVXXuSr5AMIpnNMYQj+MNopTocPg
+          yEwQ/7dPNTwGOyS93JPxsPGHnmD/U71S0gKZbFy4Qeiix2BaCbVDudPrHWoCMXrwDVMinaZlFfpClrRLJPZm6cWCY5PkeJFwanU7
+          TC2ZiG2Ro4pYdv7EzgT2ku14Kq/vMB2063ABBfrMKhlBIq2t5GBfzxDNlsxrLPTMinsdBEpWnFGMwXtjvF9fJ96b9hG1PlgFRQFI
+          nnyQVCpxrG82NKzRffe17Kks7eTDqdSmlg2yHZrO19AVc419matbsjKAta8Zhm+me76VYlIn6qgcMj1rSeDBW+CIJlad2HZ3MG8Q
+          wAvhrQvkCXaMuvt7+xB/SQZaGtpORisDLaw07liUqBimNhYsh+1pi5edq63L/12fJswuS6UY5tfU4IMmuRnbl6Pe4g9foNj9M1FK
+          1B18f8o1GNTbiwys4S2lqy3UgW5FzdsdZfLerZmc4wvCNnb786+/vzqyNOxl2nloyWCD/ek3yZ/jzf4D98YswfINAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.95: the Arabic clock marker stays outside the isolate'
+          git push origin HEAD:qa-1.20
