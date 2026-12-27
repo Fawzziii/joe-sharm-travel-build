@@ -667,14 +667,18 @@ class AdminExtra {
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
             String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
             String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
-            // 198: the guest's own cancel carries no actor - the rule allows no email on that line -
-            // so the desk reads who cancelled from the shape of the line itself, not from a blank.
-            String who = action.startsWith("booking_cancelled") && whoEmail.isEmpty()
-                    ? m.T("act_cancelled_by_guest") : actorName(m, whoEmail);
+            String lineUid = r.get("uid") == null ? "" : String.valueOf(r.get("uid"));
+            // 198: who cancelled is read from the account that wrote the line, not from a blank
+            // email. A uid that matches an admin is the desk; a uid that matches a tourist is the
+            // customer; a uid this device cannot place keeps the plain label and no actor, because
+            // a guess in the log is worse than a missing name.
+            int actor = action.startsWith("booking_cancelled") ? lineActor(m, lineUid) : 0;
+            String label = actor < 0 ? m.T("act_cancelled_by_guest") : activityLabel(m, action);
+            String who = actor < 0 ? "" : actorName(m, whoEmail);
             LinearLayout row = new LinearLayout(m);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, m.dp(7), 0, m.dp(7));
-            row.addView(m.tv(activityLabel(m, action) + (refShown.isEmpty() ? "" : "  \u00b7  " + refShown) + amtShown, 13, MainActivity.INK, true));
+            row.addView(m.tv(label + (refShown.isEmpty() ? "" : "  \u00b7  " + refShown) + amtShown, 13, MainActivity.INK, true));
             row.addView(m.tv((ts > 0 ? Dates.ts(ts, MainActivity.LN[m.li]) : "") + (who.isEmpty() ? "" : "  \u00b7  " + who),
                     12, MainActivity.MUTED, false), m.lp(2));
             host.addView(row);
@@ -1344,6 +1348,18 @@ class AdminExtra {
 
 
     /** The readable name behind an activity row's email: the account's own name, else the address. */
+    /**
+     * 198: which side wrote a log line. 1 is the desk, -1 is the customer, 0 is a uid this device
+     * cannot place - the caller keeps the plain label for 0 rather than naming the wrong person.
+     */
+    static int lineActor(MainActivity m, String uid) {
+        if (uid == null || uid.isEmpty()) return 0;
+        for (Store.User u : m.store.users())
+            if (uid.equals(u.uid)) return "admin".equals(u.role) ? 1 : -1;
+        return 0;
+    }
+
+
     static String actorName(MainActivity m, String email) {
         if (email == null || email.isEmpty()) return "";
         for (Store.User u : m.store.users()) {

@@ -1265,6 +1265,11 @@ abstract class AuthScreens extends UiHelpers {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(48));
+            // A row that carries its own tap must take the touch itself: without this the words
+            // inside keep focus and eat the first tap, which is the defect the sheet shipped with.
+            row.setClickable(true);
+            row.setFocusable(true);
+            row.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
             // The label carries the pick too: the reason text is the thing the desk aims at, and a
             // tap that lands on the words must select the reason the same way the row does.
             TextView label = tv(T(keys[i]), 15, INK, false);

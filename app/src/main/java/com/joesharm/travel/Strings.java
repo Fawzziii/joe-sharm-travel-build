@@ -941,7 +941,7 @@ public class Strings {
         P("act_price_changed", "Price changed", "\u0426\u0435\u043d\u0430 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0430", "Prezzo modificato", "\u0627\u0644\u0633\u0639\u0631 \u0627\u062a\u063a\u064a\u0631");
         P("act_cash_collected", "Cash collected", "\u041d\u0430\u043b\u0438\u0447\u043d\u044b\u0435 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u044b", "Contanti incassati", "\u0627\u062a\u062d\u0635\u0651\u0644 \u0643\u0627\u0634");
         P("act_booking_cancelled", "Booking cancelled", "Бронь отменена", "Prenotazione annullata", "حجز اتلغى");
-        P("act_cancelled_by_guest", "Guest cancelled", "Клиент отменил", "Annullata dal cliente", "العميل لغى");
+        P("act_cancelled_by_guest", "Booking cancelled by customer", "Бронь отменена клиентом", "Prenotazione annullata dal cliente", "حجز اتلغى من العميل");
         P("act_guide_saved", "Guide saved", "Гид сохранён", "Guida salvata", "اتحفظ مرشد");
         P("act_support_delete", "Support number deleted", "Номер поддержки удалён", "Numero assistenza eliminato", "اتمسح رقم الدعم");
         P("act_settings_saved", "Settings saved", "Настройки сохранены", "Impostazioni salvate", "اتحفظت الإعدادات");
