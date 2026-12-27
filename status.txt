@@ -1,1 +1,1 @@
-t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=1 records=2
+t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=notification_seen hit=2 records=2
