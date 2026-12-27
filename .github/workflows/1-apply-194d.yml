@@ -1,0 +1,36 @@
+name: 1-apply-194d
+
+# Updates the arabicMoneyLabel expectation to the shape Muse chose: the currency word outside the
+# LTR isolate, the number inside it. One test file, one commit.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-194d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Update the price test
+        run: |
+          cat > /tmp/t.b64 <<'B64'
+          H4sIAPDwMGsC/51UTW/TQBC951eMLFE1ir/iOGkpILUCxKUCRIO49LK218lWzq7ZXTcUxI0D/4Qj4t+0/4bZtZPYSVtKE2Vjze7MvH1vnjOW5+B5M6aBBKQs
+          AyXTQFOlgwtySYJULIILQdWcyEWgJbmkRXBSllM84JsDkDwiqcd4Rr9APg7jfBT6/mh8EOXpCIZhOInjnud5j8LSGwwGj8NzfAxeFMYTdxjBoH44AAyWVVKw
+          FNKCKAVNBnzrwepzpiXjMyASXsCpSEnBvtLslCS0UH4pWUo/MT1/KTK6P4qi2AXn9Zv3jgtaVrT/bFMmCOCtAD0XlSI8U6BoSSTRQh5BpwrkQi6IVrDEADzJ
+          XGAc6CWVV4CLYoKDYjylMPQPx/6mPqKnUr/+XJFC7TsGynkVhiSs0VCOWLzbz55XUTiZbDJwnUSpb/7isd18ihWI3K0wxTvuO3pOgSxExTWgCFRBQvEOFEy8
+          MDzZbN/Ow7u8xub04Xkn2Gnq9LHXoMXcFEudSJIYnSopKU+vYClkhlQgU6LSimV1w9PpB2BKFEQjKJ7ZGK8WCZVACsFpncG4TWD6qNNmKXGuKCaJGcVE6dr0
+          hGUMk2dCoiILkBQboxJ2z4IwfVRZ2ML4K6jWZp+gwNrfNNhmvcNyTfxGiDbrg7tY73KxQ/7q3givTVFDj+NuCq8b3K3Ijl4Ga1eobXhNf1ZTJXhxhQ/GSw39
+          W3r9G1DdcgtJM057ew8ZMktrv+3LripRI8XHs1fI/v12j8Zo9vpgjsm03zYITlMzsJKSrGZgLRfB4bCaHUE0huvfNz9vflz/uv7jAjdON0Gs699ut6YsJ0bt
+          Tll8UZiiCon0tol88FXse8tPBdcEZWrGILdTcGjX2EYOzDoa7jj1QZdeOcf6i7dndW1MdPWSrybjfhPdCa7tqmj9Jtsdsv/jZjU833uA379e+BWYWwcAAA==
+          B64
+          base64 -d /tmp/t.b64 | gunzip > /tmp/t.patch
+          git apply --recount --whitespace=nowarn /tmp/t.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am 'test: arabicMoneyLabel follows the new price shape'
+          git push origin HEAD:qa-1.20
