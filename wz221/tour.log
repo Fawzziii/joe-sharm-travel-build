@@ -1,0 +1,177 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+##### A. can the deleted account sign in again? #####
+ FOCUS after launch: com.joesharmtravel.app
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+shot 193-del4-signin-filled-s10
+saved xml 193-del4-signin-filled-s10
+ md5-ok 193-del4-signin-filled-s10
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa26dec.del1@gmail.com | •••••••••••••••••••• | Show | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+tap 'Sign in' at [540 1404]
+shot 193-del4-signin-attempt-s10
+saved xml 193-del4-signin-attempt-s10
+ md5-ok 193-del4-signin-attempt-s10
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa26dec.del1@gmail.com | •••••••••••••••••••• | Show | Wrong password. Try again, or use Forgot password. | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ --- ALL NODES: SIGNIN-ATTEMPT ---
+ NODE COUNT SIGNIN-ATTEMPT: 11
+  570,63: Joe Sharm Travel
+  697,63: Welcome back
+  834,195: qa26dec.del1@gmail.com
+  1029,195: ••••••••••••••••••••
+  1048,865: Show
+  1203,58: Wrong password. Try again, or use Forgot password.
+  1280,58: Forgot password?
+  1421,58: Sign in
+  1589,58: Continue with Google
+  1775,546: Sign Up
+  1801,343: New here?
+ FOCUS +14s: com.joesharmtravel.app
+shot 193-del4-signin-attempt2-s10
+saved xml 193-del4-signin-attempt2-s10
+ md5-ok 193-del4-signin-attempt2-s10
+ ON SCREEN: Joe Sharm Travel | Welcome back | qa26dec.del1@gmail.com | •••••••••••••••••••• | Show | Wrong password. Try again, or use Forgot password. | Forgot password? | Sign in | Continue with Google | New here?  | Sign Up
+ --- ALL NODES: SIGNIN-ATTEMPT2 ---
+ NODE COUNT SIGNIN-ATTEMPT2: 11
+  570,63: Joe Sharm Travel
+  697,63: Welcome back
+  834,195: qa26dec.del1@gmail.com
+  1029,195: ••••••••••••••••••••
+  1048,865: Show
+  1203,58: Wrong password. Try again, or use Forgot password.
+  1280,58: Forgot password?
+  1421,58: Sign in
+  1589,58: Continue with Google
+  1775,546: Sign Up
+  1801,343: New here?
+ FOCUS +26s: com.joesharmtravel.app
+ GREP wrong/not found/invalid/Error/error/deleted/Welcome/Continue as guest/Sign in: Welcome back || Wrong password. Try again, or use Forgot password. || Sign in
+##### B. admin: HKZD2S now #####
+ FOCUS after launch: com.joesharmtravel.app
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 907]
+tap field 1 at [530 1102]
+tap 'Sign in' at [540 1404]
+ post-login:
+ ON SCREEN: Skip | Manage trips | Add or edit trips, photos, prices and departure dates from the Manage tab. | Next
+ FOCUS after login: com.joesharmtravel.app
+tap 'Skip' at [944 316]
+MISS text among: Skip Next Got it Continue
+shot 193-del4-admin-after-signin-s10
+saved xml 193-del4-admin-after-signin-s10
+ md5-ok 193-del4-admin-after-signin-s10
+ ON SCREEN: Welcome | Joe Sharm Admin | 9+ | J | Search booking, name or code | Today  ·  Sun 27 Dec | No trips today | Guests going tomorrow: 0 people | Manage prices | › | Scan ticket | Collect cash  ·  12 | Money movement | Collected: 1260 USD | Refunded: 0 USD | Net: 1260 USD | Owed to guests: 250 USD | Still to collect: 1660 USD | of which 5 undecided · up to 250 USD | Open the log | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-AFTER-SIGNIN ---
+ NODE COUNT ADMIN-AFTER-SIGNIN: 26
+  176,95: Welcome
+  212,721: Notifications
+  212,848: J
+  217,785: 9+
+  253,95: Joe Sharm Admin
+  364,163: Search booking, name or code
+  364,912: Filters
+  554,42: Today  ·  Sun 27 Dec
+  684,84: No trips today
+  783,84: Guests going tomorrow: 0 people
+  939,980: ›
+  953,84: Manage prices
+  1108,42: Scan ticket
+  1108,556: Collect cash  ·  12
+  1297,84: Money movement
+  1401,84: Collected: 1260 USD
+  1484,84: Refunded: 0 USD
+  1577,84: Net: 1260 USD
+  1721,84: Owed to guests: 250 USD
+  1804,84: Still to collect: 1660 USD
+  1884,84: of which 5 undecided · up to 250 USD
+  1971,84: Open the log
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+tap 'Bookings' at [671 2267]
+shot 193-del4-admin-bookings-s10
+saved xml 193-del4-admin-bookings-s10
+ md5-ok 193-del4-admin-bookings-s10
+ ON SCREEN: All bookings | Search name or code | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip | HKZD2S |   ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Refund | Check refund with the office | Cash on the day | BQNNGH | zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 32
+  197,42: All bookings
+  351,42: Search name or code
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,815: Cancelled
+  1054,74: HKZD2S
+  1145,74: ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1343,831: 50 USD
+  1348,116: Booking total
+  1442,853: 0 USD
+  1447,116: Paid so far
+  1541,410: Check refund with the office
+  1546,116: Refund
+  1666,74: Cash on the day
+  1828,74: Tiran Island boat trip
+  1838,815: Cancelled
+  1916,74: BQNNGH
+  2007,74: zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM
+  2081,74: Pickup point: Test Instinct
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ CARD STATUS: ['Cancelled@910,976', 'Cancelled@910,1838']
+shot 193-del4-admin-search-s10
+saved xml 193-del4-admin-search-s10
+ md5-ok 193-del4-admin-search-s10
+ ON SCREEN: All bookings | HKZD2S | All | Unpaid | Deposit | Paid | Cancelled | Any date | Today | Tomorrow | Scan ticket | Tiran Island boat trip |   ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM | Booked on: 26 Dec 2026 · 7:56 PM | Booking total | 50 USD | Paid so far | 0 USD | Refund | Check refund with the office | Cash on the day | BQNNGH | zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM | Pickup point: Test Instinct | Home | Manage | Bookings | Profile
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 32
+  197,42: All bookings
+  351,42: HKZD2S
+  514,42: All
+  514,139: Unpaid
+  514,308: Deposit
+  514,483: Paid
+  514,608: Cancelled
+  628,42: Any date
+  628,379: Today
+  628,716: Tomorrow
+  752,42: Scan ticket
+  966,74: Tiran Island boat trip
+  976,815: Cancelled
+  1054,74: HKZD2S
+  1145,74: ·  1 person  ·  Wed, 6 Jan 2027 · ⁦8:30⁩ AM
+  1219,74: Booked on: 26 Dec 2026 · 7:56 PM
+  1343,831: 50 USD
+  1348,116: Booking total
+  1442,853: 0 USD
+  1447,116: Paid so far
+  1541,410: Check refund with the office
+  1546,116: Refund
+  1666,74: Cash on the day
+  1828,74: Tiran Island boat trip
+  1838,815: Cancelled
+  1916,74: BQNNGH
+  2007,74: zezofawzi1+zzbook  ·  1 person  ·  Sun, 27 Dec · ⁦8:30⁩ AM
+  2081,74: Pickup point: Test Instinct
+  2234,16: Home
+  2234,278: Manage
+  2234,540: Bookings
+  2234,802: Profile
+ FOCUS: com.joesharmtravel.app
+ CARD STATUS: ['Cancelled@910,976', 'Cancelled@910,1838']
+ GREP HKZD2S/Tiran/Test Delete/Deleted user/Pickup point/Booked on: HKZD2S || Tiran Island boat trip || Booked on: 26 Dec 2026 · 7:56 PM || Pickup point: Test Instinct
+no crash
+##### DONE #####
