@@ -1,0 +1,37 @@
+name: 1-apply-198f
+
+# 1.98: the reason label carries the same pick as its row, so a tap on the words selects the reason.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198f.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 reason label tap
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICMZ8MWsCA2RlbHRhLTE5OGYucGF0Y2gArVRNT+MwEL33V4w4JWo+2tIiFoQEqipA2wXU7cIBrdA0cYghsSPbaahW/Pcdp6xo
+          QssBbS52xm/Gb2beOOZJAr7/yA1giEURahWFOXIRPuESw0jm4ZNkOkWVh0bhkmXhWWnSn5FiTOjAgmDxRccOFzF7AXYYj0Y4CILB
+          fj/pj75Bv9c7GA47vu9/mVOn2+1+ndfpKfj9wcHI6x9At94M+kBGXGhyiQxEGWoNG37AXgwTsYZf/IJlBVMa/nRg85tywVBNcSVL
+          A0pWcAKCVQ2zY1Ku3eOmH0EDzcw5UeVm5bytwXhyNZ/MHm4ns/nl+Gy6w+sHFzwv8wvGH1PjxIUzPHQJ6rehGMe3nFWOWTpz55mt
+          9D3/7XrQH3lwefXdgwQzzcjQZhyslxtUmGun54GNcq5kWTROgrvZ2c3D+JooX80pbGJJdDdJhCHMUwYZLlgGESrFmQZDloJHz2Ck
+          PKr/FEMtBRiqNvA1gGomHutdzPQzIM81oPEARQz44RKDBWHR0E22WzYWeVZS0U9eagOaZYwavHkZbTXmhMLV2k7Ni0lCQTP6nEjZ
+          9N+SOIHPi9kqwGYX6gD/t9iwlamypauJ7u0Rct+DscykCu4uLucTD4wq2QdhkctuPe5CN5h/nheJdDCkcq1Xd1tEW1CibbdbZP+v
+          iva47c0TcJTJHNeFnCsl1UwSUFbbZoJoX4txRvqbck3DzVTN3MYO2gcuTXujndtQay2vx35nFGh/RbkgECwlj0mutYNTN29JcIhS
+          qZm479l68PjlGAp66UygSuG4x/DazOq1LbrXLSLckrbl3XatNfoJuJFD8t6UutbvBDqbw3ldGC4FkvRNJSEjiWgPhsO4OHqf70px
+          Q08D0qAKujCisUxZPaSK2SdBinqcTVojrfw6fwG7bSAW4wYAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: a tap on the reason text picks the reason'
+          git push origin HEAD:qa-1.20
