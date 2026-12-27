@@ -1,0 +1,34 @@
+name: 1-apply-195c
+
+# 1.95 fix: the role badge built its background with GradientDrawable, which AdminExtra.java does
+# not import. The unit-test job caught it as a compile error (cannot find symbol, AdminExtra:480).
+on:
+  push:
+    paths: ['.github/workflows/1-apply-195c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Fix the badge background type
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sIAJ4XMWsC/52QXU/CMBSG7/kVJ1yVjHUbjI9ojHxtXph4QYi35mwto7h1s90A45+3ICJgJIbetKfv+5wvJuZzsO1ElIAOFoWj
+          VexkKKSzxBU6cZ45y5zrBarMKRWueOoMWSZksDER3Xoguo6rCcn4BuY88lvzPqWu3+tHfgye63Z9v2bb9rUd1SzLurqrwQBsv9dr
+          9sD6usxHnKLW8OOEjxocnyjPU44ShN554A7quH3UKX+rMNVEGf2RvzduT7kZ35TPgq9hq4+QJdygGS1XJKMzUlcvdbDgm22C5zUP
+          Je7B3YShO/TCdhtudoE/7HS6bhNKVfHzSocCVPPywUwuyneyv+k4eJoFU4PYx4hRmeCynChcY5RyUFFi2pOm3XOJGNY6ZlEylQtG
+          E4XFQsSasr2TXsj6f4j8Gi9KtoONcyW5mhpzpc0KWUG8VuNPb5orcrrOYBJ0J939OsNWEAb9i4scYfyaqLySjJisxvoJfeX6J04D
+          AAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.95: name the badge background type in full'
+          git push origin HEAD:qa-1.20
