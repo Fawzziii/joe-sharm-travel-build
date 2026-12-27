@@ -1,0 +1,40 @@
+name: 1-apply-198d
+
+# 1.98: the cancel test follows the new two-step desk cancel (reason, then its own confirm) and keeps
+# every original assertion, plus "no reason picked is not a cancel".
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 test update
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICJFzMWsCA2RlbHRhLTE5OGQucGF0Y2gAvVXfb9s2EH73X3HQkwTblONlyZatQ4NlDwPS9iFGi60oApo62Wxo0eNRldP98z1S
+          UmznR9NmWPwi8Xz33Xd331GFLksYjxfag8zlep2TU7lH8vlH+Unmyq7yjxZpKd0q905+QpOfrtczdhDBAeZPCBroqsANTHH6Y3l8
+          LITCyeF8egQHk8nR4eFgPB4/ictgOBw+jc/LlzA+mB5PRkcwjM8fJsC2dT03WoEykgi6APh3AP2Pzej8a+tf18akiV8i0BLRw1IS
+          SFC2KrVbwbz23lbJqDdkv2whOpNYoyutW/3O+a7SXQfrFsLZuTWovNNKXCxlYRsSFJ9vylRWhbO6EJbEubWMIxboX0ldtac0y4Qu
+          DAbQYQ+a53Dw808nEBgXSFdQ2QYqucJA26EkW8EcmRBGFyUrhQYMpyIByV9Io86WAOeoKHq1cXtJYjdGwHGM27am4lqK675uAk1s
+          8qFbEdBIrzn5OCLOrb3S1QLIy2vqQ7AQ2xztBP74p5aG0qQHgUb7JcP2pay5qVjcTsUDSW4wk9EW9AZckOcWiI4GpVlobXqPmfRn
+          bjCzPuB3L31Nu93uJ8TCFGdaGrsAR/DizmipG2074tYzZDyXQcrteW+M9+ivq7jttaQrgmZ5zZW6PUZB9KL22ohzTf7XnmCjC04n
+          ZrjxbzU2v3FU4FlhsxNx6py8/mrYHkdlTagv/Jk6CuW84+23TdvMM1TWhaA0Cxzvbdst+L5E5sVV7/izXCF9KGgDJxF/f8q65Agx
+          S5MW81LVPNoVustOjKyLTLBGPFa9yDaBdqwmy7Itl83Xx9LOw5YlunZZSG+6YArTiW+7xbeWO9fC8H+9Fva3KWxN2L6bG4H1V+Ht
+          LQLkXUP3bMv0HdKdPq92p98kXvU04U4fUm7X9Mvd6/Mx0arHBbt3jyjpnOZvg/YEtqn6mzgIV+2JVj2PYOF+wcZPVffN9XLdCZTg
+          fcEX6IsEhlDMFyIc+DWBpa0dRfNFlGA8z+yFl86n7JkN4KFfCJfG2AaLHYA232lrjwjR0X+OPlsVzvQK/+ZVakVUytr4VlF/nqUx
+          5AMv0J2cyfZOGv3XbfoCVQr4CfUJAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the cancel test follows the reason step'
+          git push origin HEAD:qa-1.20
