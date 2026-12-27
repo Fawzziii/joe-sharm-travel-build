@@ -108,3 +108,19 @@ saved xml 197-cancel-ok-admin-F7LCZL
  TXT: كل الحجوزات | F7LCZL | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
 ##### B. the activity log right after the office cancel #####
 MISS text among: حسابي Profile
+ admin profile:
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+  CLICK FrameLayout text='' desc='Open account menu' bounds="[922,139][1048,265]"
+  CLICK ViewGroup text='' desc='Search…' bounds="[42,506][1038,632]"
+  CLICK ImageButton text='' desc='Voice search' bounds="[764,506][890,632]"
+  CLICK ImageButton text='' desc='Camera search' bounds="[901,506][1027,632]"
+  CLICK FrameLayout text='' desc='Snapshot' bounds="[236,2190][439,2337]"
+  CLICK FrameLayout text='' desc='Search' bounds="[439,2190][642,2337]"
+  CLICK FrameLayout text='' desc='Collections Button' bounds="[642,2190][845,2337]"
+  CLICK FrameLayout text='' desc='More' bounds="[845,2190][1048,2337]"
+  CLICKABLE COUNT 8
+MISS text among: إعدادات التطبيق App settings
+shot MISS-197-admin-ar-activity-s10
+saved xml MISS-197-admin-ar-activity-s10
+ md5-ok MISS-197-admin-ar-activity-s10
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
