@@ -1,0 +1,187 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.94
+##### A. the QR ticket #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ bookings:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مسائية بالمركب | محجوز | B9VZVL | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:01 م | الإجمالي | دولار ⁦45⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 2S5YYN | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | الرئيسية | استكشف | حسابي
+tap 'QR' at [540 1271]
+ QR screen:
+ ON SCREEN: التذكرة | B9VZVL | رحلة مسائية بالمركب  ·  الأحد، 27 ديسمبر · ⁦5:30⁩ م | إغلاق
+ --- ALL NODES: QR ---
+ NODE COUNT QR: 4
+  1015,53: التذكرة
+  1860,95: B9VZVL
+  2004,95: رحلة مسائية بالمركب  ·  الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  2134,106: إغلاق
+shot MISS-194-tourist-ar-ticket-s10
+saved xml MISS-194-tourist-ar-ticket-s10
+ md5-ok MISS-194-tourist-ar-ticket-s10
+ ON SCREEN: التذكرة | B9VZVL | رحلة مسائية بالمركب  ·  الأحد، 27 ديسمبر · ⁦5:30⁩ م | إغلاق
+ TXT: التذكرة | B9VZVL | رحلة مسائية بالمركب  ·  الأحد، 27 ديسمبر · ⁦5:30⁩ م | إغلاق
+##### B. cancel every live booking on this account #####
+tap 'حجوزاتي' at [540 263]
+ cancel tap #1 at [307 1425]
+ dialog:
+ ON SCREEN: إلغاء الحجز | الحجز ده مدفوع والرحلة دي مفيهاش إلغاء مجاني. كلمنا عشان نلغيه ليك. | الإلغاء | +201015194515 | واتساب | اتصال | إغلاق
+ no confirm dialog, stopping
+MISS text among: خلّي الحجز Keep
+shot 194-tourist-ar-bookings-after-cancel-s10
+saved xml 194-tourist-ar-bookings-after-cancel-s10
+ md5-ok 194-tourist-ar-bookings-after-cancel-s10
+ ON SCREEN: إلغاء الحجز | الحجز ده مدفوع والرحلة دي مفيهاش إلغاء مجاني. كلمنا عشان نلغيه ليك. | الإلغاء | +201015194515 | واتساب | اتصال | إغلاق
+ TXT: إلغاء الحجز | الحجز ده مدفوع والرحلة دي مفيهاش إلغاء مجاني. كلمنا عشان نلغيه ليك. | الإلغاء | +201015194515 | واتساب | اتصال | إغلاق
+ --- ALL NODES: AFTERCANCEL ---
+ NODE COUNT AFTERCANCEL: 7
+  1483,53: إلغاء الحجز
+  1610,53: الحجز ده مدفوع والرحلة دي مفيهاش إلغاء مجاني. كلمنا عشان نلغيه ليك.
+  1746,90: الإلغاء
+  1823,90: +201015194515
+  1932,106: اتصال
+  1942,540: واتساب
+  2140,53: إغلاق
+##### C. delete the throwaway account #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+ delete control visible after 3 swipes
+ profile bottom:
+ ON SCREEN: كلّمنا | ‹ | الأسئلة الشائعة | التطبيق | Version 1.94 | الخصوصية | الشروط والأحكام | شوف الجولة التعريفية تاني | تسجيل الخروج | احذف حسابي | بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه. | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: PROFBOTTOM ---
+ NODE COUNT PROFBOTTOM: 19
+  156,137: ‹
+  170,195: كلّمنا
+  327,137: ‹
+  341,195: الأسئلة الشائعة
+  599,95: التطبيق
+  745,95: Version 1.94
+  845,137: ‹
+  859,195: الخصوصية
+  1016,137: ‹
+  1030,195: الشروط والأحكام
+  1187,137: ‹
+  1201,195: شوف الجولة التعريفية تاني
+  1465,84: تسجيل الخروج
+  1601,84: احذف حسابي
+  1695,84: بيمسح بيانات البروفايل وبيشيل تسجيل الدخول. الرحلات اللي حجزتها بتفضل في سجل المرشد: التاريخ والمبلغ والاسم اللي اتحجز بيه.
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+tap 'احذف حسابي' at [540 1642]
+ delete dialog:
+ ON SCREEN: تحذف حسابك؟ | ده هيمسح بروفايلك ومفضلتك وبياناتك المحفوظة، وهيسجّل خروجك. الحجوزات اللي عملتها قبل كده هتفضل مسجلة عند المرشد والمكتب. مفيش رجوع بعد كده. | احذف | سيب حسابي
+ --- ALL NODES: DELDIALOG ---
+ NODE COUNT DELDIALOG: 4
+  898,173: تحذف حسابك؟
+  1041,173: ده هيمسح بروفايلك ومفضلتك وبياناتك المحفوظة، وهيسجّل خروجك. الحجوزات اللي عملتها قبل كده هتفضل مسجلة عند المرشد والمكتب. مفيش رجوع بعد كده.
+  1289,173: احذف
+  1462,173: سيب حسابي
+shot 194-delete-ar-dialog-s10
+saved xml 194-delete-ar-dialog-s10
+ md5-ok 194-delete-ar-dialog-s10
+ ON SCREEN: تحذف حسابك؟ | ده هيمسح بروفايلك ومفضلتك وبياناتك المحفوظة، وهيسجّل خروجك. الحجوزات اللي عملتها قبل كده هتفضل مسجلة عند المرشد والمكتب. مفيش رجوع بعد كده. | احذف | سيب حسابي
+tap 'احذف' at [540 1362]
+ after delete:
+ ON SCREEN: تحذف الحساب؟ مش هينفع ترجع بعدها. | إلغاء | احذف
+ --- ALL NODES: AFTERDELETE ---
+ NODE COUNT AFTERDELETE: 3
+  1066,173: تحذف الحساب؟ مش هينفع ترجع بعدها.
+  1267,221: احذف
+  1267,594: إلغاء
+shot 194-delete-ar-after-confirm-s10
+saved xml 194-delete-ar-after-confirm-s10
+ md5-ok 194-delete-ar-after-confirm-s10
+ ON SCREEN: تحذف الحساب؟ مش هينفع ترجع بعدها. | إلغاء | احذف
+##### D. sign in must be refused #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ signin after delete:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+ --- ALL NODES: AFTERLOGIN ---
+ NODE COUNT AFTERLOGIN: 4
+  254,863: تخطي
+  1639,74: اختار رحلتك
+  1809,74: تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد.
+  2092,74: التالي
+shot 194-delete-ar-signin-refused-s10
+saved xml 194-delete-ar-signin-refused-s10
+ md5-ok 194-delete-ar-signin-refused-s10
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+##### E. admin: the account must be gone #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+ admin profile:
+ ON SCREEN: الإحصائيات | كل الحجوزات | 50 | الحجوزات الشغالة | 19 | اتسجل حضورهم | 1 | الملغية | 30 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | ‹ | المرشدين والسواقين | مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ | إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | الرئيسية | الإدارة | الحجوزات | حسابي
+ tap_nth 'المستخدمين' #2 at [537 1298]
+ admin users:
+ ON SCREEN: المستخدمين | zezofawzi1+zzbook | 12 حجوزاتي  ·  دولار ⁦50⁩ | QA OneTwenty | 0 حجوزاتي  ·  دولار ⁦0⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | 5 حجوزاتي  ·  دولار ⁦0⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  دولار ⁦60⁩ | Joe Fun | 1 حجز  ·  دولار ⁦0⁩ | QA Delete2
+ PROBLEM: QA Delete2 still listed
+shot 194-admin-ar-users-after-delete-s10
+saved xml 194-admin-ar-users-after-delete-s10
+ md5-ok 194-admin-ar-users-after-delete-s10
+ ON SCREEN: المستخدمين | zezofawzi1+zzbook | 12 حجوزاتي  ·  دولار ⁦50⁩ | QA OneTwenty | 0 حجوزاتي  ·  دولار ⁦0⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | 5 حجوزاتي  ·  دولار ⁦0⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  دولار ⁦60⁩ | Joe Fun | 1 حجز  ·  دولار ⁦0⁩ | QA Delete2
+ TXT: المستخدمين | zezofawzi1+zzbook | 12 حجوزاتي  ·  دولار ⁦50⁩ | QA OneTwenty | 0 حجوزاتي  ·  دولار ⁦0⁩ | Fawzi Abdallatif | Test DesignReview | Test Refund | 5 حجوزاتي  ·  دولار ⁦0⁩ | Joe Sharm Admin | Abdeelatif Fawzi | 1 حجز  ·  دولار ⁦60⁩ | Joe Fun | 1 حجز  ·  دولار ⁦0⁩ | QA Delete2
+ --- ALL NODES: ADMINUSERS3 ---
+ NODE COUNT ADMINUSERS3: 22
+  154,53: المستخدمين
+  289,53: zezofawzi1+zzbook
+  377,53: 12 حجوزاتي  ·  دولار ⁦50⁩
+  486,53: QA OneTwenty
+  574,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  683,53: Fawzi Abdallatif
+  771,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  880,53: Test DesignReview
+  968,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  1077,53: Test Refund
+  1165,53: 5 حجوزاتي  ·  دولار ⁦0⁩
+  1274,53: Joe Sharm Admin
+  1362,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  1471,53: Test DesignReview
+  1559,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  1668,53: Abdeelatif Fawzi
+  1756,53: 1 حجز  ·  دولار ⁦60⁩
+  1865,53: Joe Fun
+  1953,53: 0 حجوزاتي  ·  دولار ⁦0⁩
+  2062,53: Test DesignReview
+  2150,53: 1 حجز  ·  دولار ⁦0⁩
+  2259,53: QA Delete2
+no crash
+##### DONE #####
