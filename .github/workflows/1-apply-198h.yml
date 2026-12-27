@@ -1,0 +1,58 @@
+name: 1-apply-198h
+
+# 1.98: who cancelled is read from the writer's account, the guest wording is Muse's, and the
+# reason rows take their own tap.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198h.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 actor and row fixes
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the log names the customer from the writer, and the reason rows take their own tap'
+          git push origin HEAD:qa-1.20
