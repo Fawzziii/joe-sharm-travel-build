@@ -1159,7 +1159,13 @@ abstract class BookingScreens extends ExtraScreens {
         for (final Store.Booking k : all.subList(0, shown)) {
             if (!staff) {
                 boolean isPast = pastTrip(k, nowForSections);
-                if (!isPast && !upHeader) { b.addView(sectionHead(T("sec_upcoming")), lp(10)); upHeader = true; }
+                if (!isPast && !upHeader) {
+                    b.addView(sectionHead(T("sec_upcoming")), lp(10));
+                    upHeader = true;
+                    // 192-AR-34 / AR-35: the notifications-off banner sits under the section head,
+                    // directly above the first booking, on the same 16dp edge as the cards.
+                    if (!staffUi() && !Notif.canPost(this)) b.addView(notifOffLine(), lp(12));
+                }
                 if (isPast && !pastHeader) { b.addView(sectionHead(T("sec_past")), lp(10)); pastHeader = true; }
             }
             LinearLayout c = (LinearLayout) card(12);

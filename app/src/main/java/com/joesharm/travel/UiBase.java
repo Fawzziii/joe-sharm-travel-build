@@ -1416,17 +1416,16 @@ abstract class UiBase extends Activity {
         bkBarBtn.setText(st == 1 ? T("signin_to_confirm")
                 : st == 2 ? T("bar_need_pickup")
                 : st == 3 ? T("bar_need_phone") : T("confirm_booking"));
-        boolean ready = st == 0 || st == 1;
-        bkBarBtn.setEnabled(ready);
-        // 192-AR-05 / 193-SU-02: the bar button is a rounded button in both states. A flat fill with
-        // dark text on a dark grey read as 1.98:1, so the waiting state is a light sand with dark
-        // text instead, and the press state keeps the app's primary colour.
+        // 192-AR-30: this is the only action on the screen, so it is the gold primary in every
+        // state. The sand "waiting" fill read as a disabled button; a press now says what is
+        // missing (the field error and the scroll to it) instead of refusing silently.
+        bkBarBtn.setEnabled(true);
         GradientDrawable barBg = new GradientDrawable();
         barBg.setCornerRadius(dp(18));
-        barBg.setColor(ready ? CORAL : 0xFFEDE6D6);
+        barBg.setColor(CORAL);
         bkBarBtn.setBackground(barBg);
-        bkBarBtn.setTextColor(ready ? NAVY : 0xFF4A5560);
-        bkBarBtn.setTextSize(14);
+        bkBarBtn.setTextColor(NAVY);
+        bkBarBtn.setTextSize(16);
         bkBarBtn.setAllCaps(false);
         bkBarBtn.setTypeface(bkBarBtn.getTypeface(), android.graphics.Typeface.BOLD);
         bkBarBtn.setMinHeight(dp(54));
@@ -2310,10 +2309,10 @@ abstract class UiBase extends Activity {
         for (int k = 0; k < cats.size(); k += 2) {
             LinearLayout r2 = new LinearLayout(this);
             for (int m = 0; m < 2; m++) {
-                // 152dp on Explore: room for a two-line category name under the icon, so a long
-                // name wraps and ends in "…" instead of losing its second line to the card edge.
-                // A7-01: 158x132 on Explore, so a two-line name still fits under the icon.
-                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(132), 1f);
+                // 192-AR-23: the card is a fixed 162dp tall on Explore: 14 padding + a 44dp icon +
+                // 10 + a 60dp title box (two 17sp lines) + a 22dp counter + 12 padding. A fixed 132dp
+                // cut the title to a 2.3dp strip at font scale 1.3.
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, fromHome ? ViewGroup.LayoutParams.WRAP_CONTENT : dp(162), 1f);
                 if (m == 1) { if (rtl()) l2.rightMargin = dp(12); else l2.leftMargin = dp(12); }
                 if (k + m >= cats.size()) { r2.addView(new View(this), l2); continue; }
                 final String cat = cats.get(k + m);
@@ -2324,7 +2323,7 @@ abstract class UiBase extends Activity {
                 // A7-01: one axis - the icon, the name and the count all start on the same edge.
                 cell.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
                 // One fixed card size on Explore: 158x124, so two of them plus the 12dp gap fill 328.
-                cell.setPadding(dp(16), dp(16), dp(16), dp(12));
+                cell.setPadding(dp(16), dp(14), dp(16), dp(12));
                 cell.setBackground(glassBg(20));
                 cell.setElevation(dp(1));
 
@@ -2335,18 +2334,17 @@ abstract class UiBase extends Activity {
                 ibg.setCornerRadius(dp(12));
                 ibg.setStroke(dp(1), 0xFFEDE6D6);
                 ic.setBackground(ibg);
-                cell.addView(ic, new LinearLayout.LayoutParams(dp(40), dp(40)));
-                TextView nm = tv(T(Store.catKey(cat)), 15, INK, true);
+                cell.addView(ic, new LinearLayout.LayoutParams(dp(44), dp(44)));
+                TextView nm = tv(T(Store.catKey(cat)), 17, INK, true);
                 nm.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP);
                 nm.setMaxLines(2);
-                nm.setIncludeFontPadding(false);
+                nm.setIncludeFontPadding(true);
                 nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                LinearLayout.LayoutParams nlp = lp(10);
-                nlp.weight = 1f;
-                cell.addView(nm, nlp);
+                cell.addView(nm, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
                 TextView ct = tv(LocalizedLabels.tripCount(cnt, li), 13, MUTED, false);
                 ct.setGravity(rtl() ? Gravity.RIGHT : Gravity.LEFT);
-                cell.addView(ct, lp(0));
+                ct.setSingleLine(true);
+                cell.addView(ct, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(22)));
                 cell.setOnClickListener(v -> { exploreCat = cat; if (fromHome) tab = 1; render(); });
                 r2.addView(cell, l2);
             }

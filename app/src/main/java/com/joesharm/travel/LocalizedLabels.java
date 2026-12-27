@@ -41,14 +41,39 @@ final class LocalizedLabels {
         }
         String n = String.format(Locale.US, "%d", amount);
         // Only the number sits inside the LTR isolate. The Arabic currency word stays outside it: inside,
-        // the bidi algorithm reorders it and Arabic shaping splits the word into loose letters.
-        return rtl ? label + "\u00a0" + "\u2066" + n + "\u2069" : n + "\u00a0" + label;
+        // the bidi algorithm reorders it and Arabic shaping splits the word into loose letters. The whole
+        // amount is then one RTL isolate, so a line that starts with a Latin number or ends with a Latin
+        // code cannot pull the word apart (192-AR-02: seven places still read it broken).
+        return rtl ? "\u2067" + label + "\u00a0" + "\u2066" + n + "\u2069" + "\u2069"
+                : n + "\u00a0" + label;
     }
 
     /** Keep a seat count together when neighbors have their own text directions. */
     static String seatCount(int n, String word, boolean rtl) {
         if (!rtl) return n + " " + word;
         return "\u2067\u2066" + n + "\u2069\u00a0" + word + "\u2069";
+    }
+
+    /**
+     * 192-AR-31: a booking counter, not a possessive. "12 \u062d\u062c\u0648\u0632\u0627\u062a\u064a" read as "my bookings", which
+     * is a title, not a number. Arabic counts 0 \u062d\u062c\u0632, 1 \u062d\u062c\u0632, 2 \u062d\u062c\u0632\u064a\u0646, then the plural.
+     */
+    static String bookingCount(int n, int language) {
+        if (language == 3) {
+            if (n == 0) return "0 \u062d\u062c\u0632";
+            if (n == 1) return "1 \u062d\u062c\u0632";
+            // The dual carries the number itself: "\u062d\u062c\u0632\u064a\u0646", never "2 \u062d\u062c\u0632\u064a\u0646".
+            if (n == 2) return "\u062d\u062c\u0632\u064a\u0646";
+            return n + (n <= 10 ? " \u062d\u062c\u0648\u0632\u0627\u062a" : " \u062d\u062c\u0632");
+        }
+        if (language == 2) return n + (n == 1 ? " prenotazione" : " prenotazioni");
+        if (language == 1) {
+            int last = n % 10, lastTwo = n % 100;
+            if (last == 1 && lastTwo != 11) return n + " \u0431\u0440\u043e\u043d\u044c";
+            if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return n + " \u0431\u0440\u043e\u043d\u0438";
+            return n + " \u0431\u0440\u043e\u043d\u0435\u0439";
+        }
+        return n + (n == 1 ? " booking" : " bookings");
     }
 
     static String tripCount(int n, int language) {

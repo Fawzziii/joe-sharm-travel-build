@@ -591,6 +591,27 @@ abstract class UiHelpers extends UiWidgets {
         return r;
     }
 
+    /**
+     * 192-AR-21: the same row for a value that can run long. The key keeps one line, the value
+     * keeps two with 44dp reserved and the row is 66dp, so a wrapped value at font scale 1.3 grows
+     * inside the card instead of being covered by the pinned bar.
+     */
+    LinearLayout kvRowTall(String label, TextView value) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(66));
+        TextView k = tv(label, 13, MUTED, false);
+        k.setSingleLine(true);
+        k.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        r.addView(k, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        value.setMaxLines(2);
+        value.setEllipsize(null);
+        value.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+        r.addView(value, new LinearLayout.LayoutParams(0, dp(44), 1.4f));
+        if (rtl()) mirrorRow(r);
+        return r;
+    }
+
 
     void applyCoupon(String code) {
         if (code == null || code.isEmpty()) { toast(T("coupon_bad")); return; }

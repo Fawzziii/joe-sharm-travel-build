@@ -18,26 +18,32 @@ public class Dates {
         if (d == null) return s;
         String pat;
         Locale loc;
-        if ("ru".equals(lang)) { pat = "EEE, d MMM"; loc = new Locale("ru"); }
-        else if ("it".equals(lang)) { pat = "EEE, d MMM"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
-        else { pat = "EEE, d MMM"; loc = Locale.ENGLISH; }
-        // The year goes inside the date, right after the month: "Sat, 2 Jan 2027 · 2:30 PM".
-        // Appending it to the finished line put it after the time, which read as a different date.
-        if (yearDiffers(d)) pat = pat.replace("MMM", "MMM yyyy");
+        boolean clock24;
+        if ("ru".equals(lang)) { pat = "EEE, d MMM yyyy"; loc = new Locale("ru"); clock24 = true; }
+        else if ("it".equals(lang)) { pat = "EEE, d MMM yyyy"; loc = Locale.ITALIAN; clock24 = true; }
+        else if ("ar".equals(lang)) { pat = "EEE\u060c d MMMM yyyy"; loc = Locale.forLanguageTag("ar-u-nu-latn"); clock24 = false; }
+        else { pat = "EEE, d MMM yyyy"; loc = Locale.ENGLISH; clock24 = false; }
+        // 192-AR-15: the year is part of the pattern in every language, never appended afterwards.
+        // Replacing "MMM" with "MMM yyyy" inside the Arabic "d MMMM" left the last M standing and
+        // printed the month number after the year ("7 \u064a\u0646\u0627\u064a\u0631 20271"); hiding the year
+        // when it matched the current one is what dropped it from the confirmation screen.
+        String day = new SimpleDateFormat(pat, loc).format(d);
         // The clock is built the same way as Dates.time(): the digits in one isolate, then the
         // marker, so the Arabic am/pm never jumps to the other side of the number.
-        String day = new SimpleDateFormat(pat, loc).format(d);
-        String clockNum = new SimpleDateFormat("h:mm", loc).format(d);
+        String clockNum = new SimpleDateFormat(clock24 ? "H:mm" : "h:mm", loc).format(d);
+        if (clock24) return day + " \u00b7 " + "\u2066" + clockNum + "\u2069";
         String marker = new SimpleDateFormat("a", loc).format(d);
-        return day + " \u00b7 " + "\u2066" + clockNum + "\u2069" + "\u00A0" + marker;
+        // 192-AR-16: the number AND its marker share one isolate. With the marker outside it, a
+        // right-to-left line put the marker before the digits ("\u0635 8:30" on the booking card while
+        // the details screen read "8:30 \u0635").
+        return day + " \u00b7 " + "\u2066" + clockNum + "\u00A0" + marker + "\u2069";
     }
 
 
     /**
-     * The date in three separate strings: weekday, day+month (+year when it is not this year), and
-     * the clock. One string let the year merge into the clock digits ("20271"), so the caller puts
-     * each part in its own view and the layout direction does the ordering.
+     * The date in three separate strings: weekday, day+month+year, and the clock. One string let the
+     * year merge into the clock digits ("20271"), so the caller puts each part in its own view and
+     * the layout direction does the ordering.
      */
     public static String[] parts(String iso, String lang) {
         Date d = parse(iso);
@@ -48,20 +54,11 @@ public class Dates {
         else if ("it".equals(lang)) { loc = Locale.ITALIAN; dayPat = "EEE"; datePat = "d MMM"; }
         else if ("ar".equals(lang)) { loc = Locale.forLanguageTag("ar-u-nu-latn"); dayPat = "EEE"; datePat = "d MMMM"; }
         else { loc = Locale.ENGLISH; dayPat = "EEE"; datePat = "d MMM"; }
-        if (yearDiffers(d)) datePat = datePat + " yyyy";
+        datePat = datePat + " yyyy";
         String weekday = new SimpleDateFormat(dayPat, loc).format(d);
         String day = new SimpleDateFormat(datePat, loc).format(d);
         String clock = time(new SimpleDateFormat("HH:mm", Locale.US).format(d), lang);
         return new String[]{weekday, day, clock};
-    }
-
-
-    /** True when this date is not in the current year, so the year has to be shown. */
-    static boolean yearDiffers(Date d) {
-        java.util.Calendar now = java.util.Calendar.getInstance();
-        java.util.Calendar then = java.util.Calendar.getInstance();
-        then.setTime(d);
-        return then.get(java.util.Calendar.YEAR) != now.get(java.util.Calendar.YEAR);
     }
 
 
@@ -81,7 +78,7 @@ public class Dates {
         return new SimpleDateFormat(pat, loc).format(d);
     }
 
-    /** A day heading: the weekday and the date, never a time. "Wed, 16 Dec" / "الأربعاء 16 ديسمبر". */
+    /** A day heading: the weekday and the date with its year, never a time. "Wed, 16 Dec 2026". */
     public static String dayHead(String iso, String lang) {
         if (iso == null) return "";
         String s = iso.trim();
@@ -89,10 +86,10 @@ public class Dates {
         Date d = parse(s);
         if (d == null) return s;
         String pat; Locale loc;
-        if ("ru".equals(lang)) { pat = "EEE, d MMM"; loc = new Locale("ru"); }
-        else if ("it".equals(lang)) { pat = "EEE, d MMM"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "EEEE d MMMM"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
-        else { pat = "EEE, d MMM"; loc = Locale.ENGLISH; }
+        if ("ru".equals(lang)) { pat = "EEE, d MMM yyyy"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "EEE, d MMM yyyy"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "EEEE d MMMM yyyy"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
+        else { pat = "EEE, d MMM yyyy"; loc = Locale.ENGLISH; }
         return new SimpleDateFormat(pat, loc).format(d);
     }
 
@@ -116,13 +113,13 @@ public class Dates {
     static java.util.TimeZone displayZone() { return DISPLAY.get(); }
 
 
-    /** Formats an epoch-millis timestamp ("d MMM · h:mm a") per language, for payment history. */
+    /** Formats an epoch-millis timestamp ("d MMM yyyy · h:mm a") per language, for payment history. */
     public static String ts(long millis, String lang) {
         String pat; Locale loc;
-        if ("ru".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = new Locale("ru"); }
-        else if ("it".equals(lang)) { pat = "d MMM \u00b7 H:mm"; loc = Locale.ITALIAN; }
-        else if ("ar".equals(lang)) { pat = "d MMMM \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
-        else { pat = "d MMM \u00b7 h:mm a"; loc = Locale.ENGLISH; }
+        if ("ru".equals(lang)) { pat = "d MMM yyyy \u00b7 H:mm"; loc = new Locale("ru"); }
+        else if ("it".equals(lang)) { pat = "d MMM yyyy \u00b7 H:mm"; loc = Locale.ITALIAN; }
+        else if ("ar".equals(lang)) { pat = "d MMMM yyyy \u00b7 h:mm a"; loc = Locale.forLanguageTag("ar-u-nu-latn"); }
+        else { pat = "d MMM yyyy \u00b7 h:mm a"; loc = Locale.ENGLISH; }
         SimpleDateFormat f = new SimpleDateFormat(pat, loc);
         java.util.TimeZone z = DISPLAY.get();
         if (z != null) f.setTimeZone(z);
@@ -174,13 +171,13 @@ public class Dates {
         return f.format(new Date(millis));
     }
 
-    /** "12 Dec" in the reader's language, for a row older than yesterday. */
+    /** "12 Dec 2026" in the reader's language, for a row older than yesterday. */
     static String dayMonth(long millis, int lang) {
         String code = (lang >= 0 && lang < UiBase.LN.length) ? UiBase.LN[lang] : "en";
         Locale loc = "ru".equals(code) ? new Locale("ru")
                 : "it".equals(code) ? Locale.ITALIAN
                 : "ar".equals(code) ? Locale.forLanguageTag("ar-u-nu-latn") : Locale.ENGLISH;
-        SimpleDateFormat f = new SimpleDateFormat("d MMM", loc);
+        SimpleDateFormat f = new SimpleDateFormat("d MMM yyyy", loc);
         java.util.TimeZone z = DISPLAY.get();
         if (z != null) f.setTimeZone(z);
         return f.format(new Date(millis));
@@ -197,9 +194,13 @@ public class Dates {
         else if ("ar".equals(lang)) loc = Locale.forLanguageTag("ar-u-nu-latn");
         else loc = Locale.ENGLISH;
         // The number is one isolate, then a no-break space, then the marker: without this the
-        // Arabic marker jumped to the other side of the digits from screen to screen.
-        String num = new SimpleDateFormat("h:mm", loc).format(d);
+        // Arabic marker jumped to the other side of the digits from screen to screen. Russian and
+        // Italian read the clock on 24 hours, so they carry no marker at all (192-AR-16).
+        boolean clock24 = "ru".equals(lang) || "it".equals(lang);
+        String num = new SimpleDateFormat(clock24 ? "H:mm" : "h:mm", loc).format(d);
+        if (clock24) return "\u2066" + num + "\u2069";
         String marker = new SimpleDateFormat("a", loc).format(d);
-        return "\u2066" + num + "\u2069" + "\u00A0" + marker;
+        // The marker rides inside the isolate with its digits, so an RTL line cannot put it first.
+        return "\u2066" + num + "\u00A0" + marker + "\u2069";
     }
 }

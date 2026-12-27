@@ -2039,6 +2039,32 @@ public class AppTest {
     }
 
 
+    /** 192-AR-15: one date line, the year always, the clock in one isolate with its marker. */
+    @Test
+    public void dateLineCarriesTheYearEverywhere() {
+        // English is stable across JDKs, so it is pinned whole.
+        assertEquals("Sun, 27 Dec 2026 \u00b7 \u20665:30\u00a0PM\u2069",
+                Dates.fmt("2026-12-27 17:30", "en"));
+        String ar = Dates.fmt("2026-12-27 17:30", "ar");
+        assertTrue(ar, ar.contains("27 \u062f\u064a\u0633\u0645\u0628\u0631 2026"));
+        assertFalse("no month digit may ride behind the year: " + ar, ar.matches(".*2026\\d.*"));
+        // The clock and its marker share one isolate, so a right-to-left line cannot put the marker first.
+        assertTrue(ar, ar.contains("\u2066" + "5:30" + "\u00a0" + "\u0645" + "\u2069"));
+        // Russian and Italian read the clock on 24 hours, carry no marker, and keep the year everywhere.
+        for (String l : new String[]{"ru", "it"}) {
+            String f = Dates.fmt("2026-12-27 17:30", l);
+            assertTrue(l + " keeps the year: " + f, f.contains("2026"));
+            assertTrue(l + " reads 24h: " + f, f.contains("17:30"));
+            assertFalse(l + " has no am/pm marker: " + f, f.contains("\u041f\u041f") || f.contains("PM"));
+            assertTrue(l + " stamp keeps the year: " + Dates.ts(1798370000000L, l).contains("202"));
+            assertTrue(l + " heading keeps the year: " + Dates.dayHead("2026-12-27", l).contains("2026"));
+            assertTrue(l + " clock is 24h: " + Dates.time("14:30", l), Dates.time("14:30", l).contains("14:30"));
+        }
+        assertTrue("the Arabic heading keeps the year", Dates.dayHead("2026-12-27", "ar").contains("2026"));
+        assertTrue("the Arabic stamp keeps the year", Dates.ts(1798370000000L, "ar").contains("202"));
+    }
+
+
     /** Arabic money keeps the English order and reads the pound as ج.م. */
     @Test
     public void arabicMoneyLabel() {
@@ -2046,16 +2072,19 @@ public class AppTest {
         String ar = LocalizedLabels.priceWithCode(3224, "EGP", true);
         // No thousands separator: priceWithCode formats with %d, in every version since 1.85.
         assertEquals("3224\u00a0EGP", en);
-        // The Arabic currency word sits outside the LTR isolate and the number alone sits inside it:
-        // wrapped together, the bidi algorithm reorders the word and splits its letters apart.
-        assertEquals("\u062c.\u0645\u00a0\u20663224\u2069", ar);
-        assertTrue("the currency word comes before the number and outside the isolate",
+        // The whole Arabic amount is one RTL isolate; inside it the currency word sits outside the
+        // LTR isolate and the number alone sits inside. 192-AR-02: without the outer isolate the word
+        // came apart in seven places where the amount sits beside Latin text.
+        assertEquals("\u2067\u062c.\u0645\u00a0\u20663224\u2069\u2069", ar);
+        assertTrue("the amount opens one RTL isolate",
+                ar.charAt(0) == '\u2067' && ar.charAt(ar.length() - 1) == '\u2069');
+        assertTrue("the currency word comes before the number and outside the LTR isolate",
                 ar.indexOf("\u062c.\u0645") < ar.indexOf("\u2066"));
         assertTrue("the number is the only thing inside the LTR isolate",
                 ar.indexOf("\u2066") < ar.indexOf("3224") && ar.indexOf("3224") < ar.indexOf("\u2069"));
         assertEquals("25\u00a0USD", LocalizedLabels.priceWithCode(25, "USD", false));
         // Arabic reads the currency as a word: the word, then the number inside its own isolate.
-        assertEquals("\u062f\u0648\u0644\u0627\u0631\u00a0\u206625\u2069",
+        assertEquals("\u2067\u062f\u0648\u0644\u0627\u0631\u00a0\u206625\u2069\u2069",
                 LocalizedLabels.priceWithCode(25, "USD", true));
     }
 

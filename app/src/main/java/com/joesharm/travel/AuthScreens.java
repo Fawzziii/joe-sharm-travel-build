@@ -864,7 +864,8 @@ abstract class AuthScreens extends UiHelpers {
                 exploreScreen(b);
             } else if (tab == 2) {
                 if (customerTabs()) { tabWordmark(b); tabTitle(b, T("nav_bookings")); } else b.addView(tv(T("nav_bookings"), 20, NAVY, true), lp(2));
-                if (!Notif.canPost(this)) b.addView(notifOffLine(), lp(8));
+                // 192-AR-34: the banner is added under the \u00ab\u0631\u062d\u0644\u0627\u062a \u062c\u0627\u064a\u0629\u00bb head (see fillBookingCards),
+                // not between the page title and its subtitle.
                 if (isGuest()) b.addView(guestCard(), lp(10)); else
                 bookingsList(b);
             } else {

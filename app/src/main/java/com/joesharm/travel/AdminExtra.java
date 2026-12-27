@@ -466,10 +466,27 @@ class AdminExtra {
             LinearLayout mid = new LinearLayout(m);
             mid.setOrientation(LinearLayout.VERTICAL);
             mid.addView(m.tv(u.name == null || u.name.isEmpty() ? u.email : u.name, 15, MainActivity.INK, true));
-            mid.addView(m.tv(count + " " + m.T(count == 1 ? "booking_one" : "nav_bookings") + "  \u00b7  " + m.money(paid)
+            // 192-AR-31: a counter, not the possessive "my bookings".
+            mid.addView(m.tv(LocalizedLabels.bookingCount(count, m.li) + "  \u00b7  " + m.money(paid)
                     + (u.blocked ? "  \u00b7  " + m.T("blocked_tag") : ""),
                     11, u.blocked ? MainActivity.RED : MainActivity.MUTED, false), m.lp(2));
             row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            // 192-AR-31: the role is a badge at the end of the row - 24dp tall, 8dp of side padding,
+            // 12dp corners, 11sp bold. Before this the list never said who was an admin.
+            String roleKey = u.role == null || u.role.isEmpty() ? "tourist" : u.role;
+            boolean isAdmin = "admin".equals(roleKey);
+            TextView roleBadge = m.tv(m.T("r_" + roleKey), 11, isAdmin ? 0xFF0A1F33 : 0xFF4A5560, true);
+            roleBadge.setGravity(Gravity.CENTER);
+            GradientDrawable rbg = new GradientDrawable();
+            rbg.setCornerRadius(m.dp(12));
+            rbg.setColor(isAdmin ? 0xFFEDE6D6 : 0xFFF2EFE8);
+            roleBadge.setBackground(rbg);
+            roleBadge.setPadding(m.dp(8), 0, m.dp(8), 0);
+            LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, m.dp(24));
+            rblp.leftMargin = m.dp(10);
+            rblp.rightMargin = m.dp(10);
+            row.addView(roleBadge, rblp);
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { showUserBookings(m, u); }
             });

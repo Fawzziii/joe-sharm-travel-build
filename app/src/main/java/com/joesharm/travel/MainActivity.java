@@ -505,7 +505,13 @@ public class MainActivity extends BookingScreens {
                 }
             });
             Button home = btnQuiet(T("back_home"));
+            // 192-AR-27: the label is longer than half the bar at font scale 1.3 and was cut on both
+            // sides. It shrinks its own text down to 12sp before it ever ellipsises.
             home.setTextSize(17);
+            home.setSingleLine(true);
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                home.setAutoSizeTextTypeUniformWithConfiguration(12, 17, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
             home.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { screen = "home"; tab = 0; render(); }
             });

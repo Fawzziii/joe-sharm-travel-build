@@ -145,6 +145,12 @@ abstract class ExtraScreens extends TouristScreens {
         sum.setOrientation(LinearLayout.VERTICAL);
         sum.setBackground(round(Color.WHITE, 20));
         sum.setPadding(dp(14), dp(12), dp(14), dp(12));
+        // 192-AR-29: the seats badge and the cancellation line share one row, so the card is 56dp
+        // instead of 89dp with 60% of its width empty.
+        LinearLayout srow = new LinearLayout(this);
+        srow.setOrientation(LinearLayout.HORIZONTAL);
+        srow.setGravity(Gravity.CENTER_VERTICAL);
+        srow.setMinimumHeight(dp(56));
         // The price and the way to book live in the pinned bar under the page, once. This card says
         // only what the bar cannot: how the next departure stands and how cancellation works.
         Store.Departure sdep = store.departure(t.id, t.nextStart());
@@ -158,9 +164,8 @@ abstract class ExtraScreens extends TouristScreens {
             srem.setBackground(sbg);
             srem.setPadding(dp(8), dp(4), dp(8), dp(4));
             LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(-2, -2);
-            srlp.topMargin = dp(8);
             srlp.gravity = ga;
-            sum.addView(srem, srlp);
+            srow.addView(srem, srlp);
         }
         if (t.am != null && ("," + t.am + ",").contains(",cancel,")) {
             // Two states, computed now: while the window is open it says how long, and after it
@@ -172,7 +177,14 @@ abstract class ExtraScreens extends TouristScreens {
                         cancelHoursText(winHours));
             TextView sfree = tv(winLine, 13, 0xFF4A5560, false);
             sfree.setGravity(ga);
-            sum.addView(sfree, lp(4));
+            LinearLayout.LayoutParams sflp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            sflp.leftMargin = dp(10);
+            sflp.rightMargin = dp(10);
+            srow.addView(sfree, sflp);
+        }
+        if (srow.getChildCount() > 0) {
+            if (rtl()) mirrorRow(srow);
+            sum.addView(srow);
         }
         b.addView(sum, lp(10));
 
@@ -433,8 +445,14 @@ abstract class ExtraScreens extends TouristScreens {
                 if (lastBookingId != null && lastBookingId.equals(bb.id)) { just = bb; break; }
             }
             if (just != null && just.pickupTime != null && just.pickupTime.matches("\\d{1,2}:\\d{2}")) confirmed = just.pickupTime;
-            if (!confirmed.isEmpty()) dc.addView(kvRow(T("pickup"), tv(lastPickup + "  \u00b7  " + confirmed, 15, NAVY, true)), lp(8));
-            else dc.addView(kvRow(T("pickup"), tv(String.format(java.util.Locale.US, T("pickup_tbc_line"), lastPickup), 15, NAVY, true)), lp(8));
+            // 192-AR-21 / AR-22: the key stays on one line at the start and the value gets two lines
+            // with 44dp reserved, so a long hotel name wraps inside the card instead of pushing into
+            // the pinned bar. The value no longer repeats the key word ("\u0627\u0644\u0627\u0633\u062a\u0642\u0628\u0627\u0644:") - the
+            // label above it already says \u00ab\u0645\u0643\u0627\u0646 \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645\u00bb.
+            String pickupVal = confirmed.isEmpty()
+                    ? ltrBlock(lastPickup) + "  \u00b7  " + T("pickup_tbc_short")
+                    : ltrBlock(lastPickup) + "  \u00b7  " + confirmed;
+            dc.addView(kvRowTall(T("pickup"), tv(pickupVal, 15, NAVY, true)), lp(8));
         }
         b.addView(dc, lp(10));
 
@@ -460,7 +478,9 @@ abstract class ExtraScreens extends TouristScreens {
         // The ways out live in the pinned bar now, so the body ends with the guide.
         final String cc = lastCode, ti = t == null ? "" : t.title(li), wh = lastWhen, pk = lastPickup;
         final int nn = lastCount;
-        b.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(6)));
+        // 192-AR-27: 24dp of clearance under the last card, so a value that wraps at font scale 1.3
+        // ends above the pinned bar instead of running under it.
+        b.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(24)));
         // Communication lives in the booking details screen; the confirmation screen only confirms.
     }
 
@@ -539,12 +559,16 @@ abstract class ExtraScreens extends TouristScreens {
             idb.setSpan(new android.text.style.ForegroundColorSpan(NAVY), ns, idb.length(), 0);
             idb.append("  \u00b7  ");
             int ps = idb.length();
-            idb.append(fmtPhone(me.phone.trim()));
+            // 192-AR-25: the phone is a Latin run inside an Arabic line, so it carries its own
+            // isolate - without it the bidi algorithm moved the number in front of the name.
+            idb.append("\u2066" + fmtPhone(me.phone.trim()) + "\u2069");
             idb.setSpan(new android.text.style.ForegroundColorSpan(0xFF4A5560), ps, idb.length(), 0);
             TextView idt = tv("", 13, NAVY, false);
             idt.setText(idb);
-            idt.setSingleLine(true);
-            idt.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            // 192-AR-26: a cut phone number cannot be dialled, so the line wraps to a second row
+            // (44dp reserved) at font scale 1.3 instead of ellipsising the digits away.
+            idt.setMaxLines(2);
+            idt.setMinHeight(dp(44));
             LinearLayout.LayoutParams idlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             idlp.leftMargin = dp(10);
             idc.addView(idt, idlp);
@@ -569,9 +593,11 @@ abstract class ExtraScreens extends TouristScreens {
         bkDatesRow = new LinearLayout(this);
         bkDatesRow.setOrientation(LinearLayout.VERTICAL);
         // A12-03: the grid says which month it is showing.
+        // 192-AR-24: the month is named once, by the muted separator row above its dates. A bold
+        // 15sp header here printed "\u062f\u064a\u0633\u0645\u0628\u0631 2026" twice in a row.
         bkMonthLbl = tv("", 15, NAVY, true);
         bkMonthLbl.setGravity(ga);
-        dc.addView(bkMonthLbl, lp(12));
+        bkMonthLbl.setVisibility(View.GONE);
         dc.addView(bkDatesRow, lp(10));
         bkMoreBox = new LinearLayout(this);
         bkMoreBox.setOrientation(LinearLayout.VERTICAL);

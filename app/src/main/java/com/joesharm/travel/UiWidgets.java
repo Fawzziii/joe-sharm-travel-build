@@ -794,6 +794,20 @@ abstract class UiWidgets extends UiBase {
         root.setBackground(g);
         // A dialog is its own window and does not inherit the activity's direction: set it here.
         root.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        // 192-AR-33: a 40x4dp handle in the middle of the top edge, so the sheet says it can be
+        // dismissed. It was a full-height panel with nothing to grab.
+        LinearLayout handleRow = new LinearLayout(this);
+        handleRow.setGravity(Gravity.CENTER_HORIZONTAL);
+        View handle = new View(this);
+        GradientDrawable hg = new GradientDrawable();
+        hg.setCornerRadius(dp(2));
+        hg.setColor(0xFFD9D2C4);
+        handle.setBackground(hg);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(dp(40), dp(4));
+        hlp.topMargin = dp(8);
+        hlp.bottomMargin = dp(4);
+        handleRow.addView(handle, hlp);
+        root.addView(handleRow);
         root.addView(content);
         d.setContentView(root);
         // The sheet hugs the bottom edge: lift its last button clear of the system navigation bar.
@@ -1491,7 +1505,10 @@ abstract class UiWidgets extends UiBase {
         col.addView(tv(L4("Egypt guide", "\u0413\u0438\u0434 \u043f\u043e \u0415\u0433\u0438\u043f\u0442\u0443", "Guida Egitto", "\u062f\u0644\u064a\u0644 \u0645\u0635\u0631"), 15, NAVY, true));
         col.addView(tv(L4("Where to go and what to see", "\u041a\u0443\u0434\u0430 \u043f\u043e\u0435\u0445\u0430\u0442\u044c \u0438 \u0447\u0442\u043e \u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c", "Dove andare e cosa vedere", "\u062a\u0631\u0648\u062d \u0641\u064a\u0646 \u0648\u062a\u0634\u0648\u0641 \u0625\u064a\u0647"), 13, MUTED, false), lp(4));
         c.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
-        c.addView(tv(rtl() ? "\u2039" : "\u203a", 20, GOLDTX, false));
+        // 192-AR-32: U+2039/U+203A are a mirrored pair, so a right-to-left paragraph flipped the
+        // "\u2039" this line already chose back to "\u203a". The arrow sits in its own LTR isolate, where
+        // no mirroring applies, and the glyph is picked by hand.
+        c.addView(tv("\u2066" + (rtl() ? "\u2039" : "\u203a") + "\u2069", 20, GOLDTX, false));
         c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { screen = "articles"; render(); } });
         b.addView(c, lp(12));
     }
