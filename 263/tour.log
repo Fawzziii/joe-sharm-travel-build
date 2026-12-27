@@ -1,0 +1,237 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.98
+##### A. home at 1.3 on the final build #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+tap field 0 at [487 883]
+tap field 1 at [544 1187]
+tap 'تسجيل الدخول' at [540 1520]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
+tap 'الرئيسية' at [933 2257]
+ home top 198c-13:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | سوبر سفاري | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOME-198c-13 ---
+ NODE COUNT HOME-198c-13: 23
+  176,486: أهلا بيك
+  233,116: T
+  233,243: الإشعارات
+  233,370: المفضلة
+  233,370: ♡
+  276,486: Test Refund
+  407,42: الفلاتر
+  407,236: دور على رحلة أو جزيرة
+  810,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  996,84: اختيارنا ليك
+  1060,84: مغامرة قارب السرعة
+  1300,251: الأعلى تقييماً
+  1302,42: شوف الكل
+  1752,76: ★ 3.5
+  1752,578: ★ 3.5
+  1867,87: سوبر سفاري
+  1867,589: رحلة مسائية بالمركب
+  2030,87: نصف يوم  ·  فاضل 20 مقعدًا
+  2030,589: نصف يوم  ·  فاضل 20 مقعدًا
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+shot 198c-13-home-top
+saved xml 198c-13-home-top
+ md5-ok 198c-13-home-top
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | سوبر سفاري | الرئيسية | استكشف | حجوزاتي | حسابي
+ home scrolled 198c-13:
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOMEB-198c-13 ---
+ NODE COUNT HOMEB-198c-13: 20
+  128,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  308,84: اختيارنا ليك
+  372,84: مغامرة قارب السرعة
+  612,251: الأعلى تقييماً
+  614,42: شوف الكل
+  1064,76: ★ 3.5
+  1064,578: ★ 3.5
+  1179,87: سوبر سفاري
+  1179,589: رحلة مسائية بالمركب
+  1342,87: نصف يوم  ·  فاضل 20 مقعدًا
+  1342,589: نصف يوم  ·  فاضل 20 مقعدًا
+  1474,87: ⁧دولار ⁦60⁩⁩
+  1474,589: ⁧دولار ⁦45⁩⁩
+  1702,126: رحلة مركب لجزيرة تيران
+  1821,126: يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3
+  1932,126: ⁧دولار ⁦50⁩⁩
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+shot 198c-13-home-scrolled
+saved xml 198c-13-home-scrolled
+ md5-ok 198c-13-home-scrolled
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+  GLYPHS box y=1474-1548 (28.2dp) glyphs 1508-1547 = 40px = 15.2dp
+  GLYPHS box y=1474-1548 (28.2dp) glyphs 1508-1547 = 40px = 15.2dp
+  GLYPHS box y=1932-2063 (49.9dp) glyphs 1971-2030 = 60px = 22.9dp
+  CROP saved 198c-13-price-zoom.png box 47,1450,1035,2087
+  NODE TextView x=578-996 w=159.2dp y=128-234 h=40.4dp '\u2067\u2067دولار\xa0\u206640\u2069\u2069  ·  نصف يوم\u2069'
+  NODE TextView x=578-723 w=55.2dp y=1064-1132 h=25.9dp '★\xa03.5'
+  NODE TextView x=589-995 w=154.7dp y=1342-1458 h=44.2dp 'نصف\xa0يوم  ·  فاضل\xa020\xa0مقعدًا'
+  NODE TextView x=589-995 w=154.7dp y=1474-1548 h=28.2dp '\u2067دولار\xa0\u206645\u2069\u2069'
+  NODE TextView x=76-221 w=55.2dp y=1064-1132 h=25.9dp '★\xa03.5'
+  NODE TextView x=87-493 w=154.7dp y=1342-1458 h=44.2dp 'نصف\xa0يوم  ·  فاضل\xa020\xa0مقعدًا'
+  NODE TextView x=87-493 w=154.7dp y=1474-1548 h=28.2dp '\u2067دولار\xa0\u206660\u2069\u2069'
+  NODE TextView x=126-807 w=259.4dp y=1821-1916 h=36.2dp 'يوم كامل  ·  فاضل 20 مقعدًا  ·'
+  NODE TextView x=126-807 w=259.4dp y=1932-2063 h=49.9dp '\u2067دولار\xa0\u206650\u2069\u2069'
+ TXT: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+##### B. signin s13 one shot #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+ signin:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198c-tourist-ar-signin-s13 (anchors: كلمة السر الإيميل)
+shot 198c-tourist-ar-signin-s13
+saved xml 198c-tourist-ar-signin-s13
+ md5-ok 198c-tourist-ar-signin-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
+##### C. two test bookings #####
+tap 'تسجيل الدخول' at [540 1520]
+tap field 0 at [487 883]
+tap field 1 at [544 1284]
+tap 'تسجيل الدخول' at [540 1617]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2257]
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+tap 'رحلة مركب لجزيرة تيران' at [466 1398]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2196]
+ far chip at [918 1644]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1417]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1399]
+ CODE GRABBED: [6JMHUF]
+ BOOKING CODE: [6JMHUF]
+shot 198c-tourist-ar-confirm-one
+saved xml 198c-tourist-ar-confirm-one
+ md5-ok 198c-tourist-ar-confirm-one
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | 6JMHUF | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪by by by‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | اعرض حجزي | رجوع للرئيسية
+ CODE1=[6JMHUF]
+MISS text among: استكشف Explore
+tap 'رحلة مركب لجزيرة تيران' at [540 445]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+MISS text among: احجز الآن Book now
+ no date chip
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [577 1774]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 2017]
+ CODE GRABBED: []
+ BOOKING CODE: []
+shot 198c-tourist-ar-confirm-two
+saved xml 198c-tourist-ar-confirm-two
+ md5-ok 198c-tourist-ar-confirm-two
+ ON SCREEN: Chrome notifications make things easier | You’ll be able to easily manage media controls, Incognito sessions, downloads and more | No thanks | Continue
+ CODE2=[]
+ TXT: Chrome notifications make things easier | You’ll be able to easily manage media controls, Incognito sessions, downloads and more | No thanks | Continue
+##### D. office: collect cash on CODE1, then cancel it with a reason #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ === collect cash for 6JMHUF ===
+ sheet for collect:
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪6JMHUF‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | by by by | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 27 ديسمبر 2026 · 11:00 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩
+tap 'تحصيل الكاش' at [540 2307]
+ collect dialog:
+ ON SCREEN: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 50 | USD | إلغاء | تحصيل ⁧دولار ⁦50⁩⁩
+  CLICK EditText text='50' desc='' bounds="[173,1936][985,2106]"
+  CLICK TextView text='إلغاء' desc='' bounds="[614,2148][980,2274]"
+  CLICK Button text='تحصيل \u2067دولار\xa0\u206650\u2069\u2069' desc='' bounds="[101,2148][614,2274]"
+  CLICKABLE COUNT 3
+ --- ALL NODES: COLLECT-6JMHUF ---
+ NODE COUNT COLLECT-6JMHUF: 8
+  1529,53: تحصيل الكاش
+  1656,53: Test Refund  ·  ‪6JMHUF‬
+  1744,53: رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  1821,53: المتبقي ⁧دولار ⁦50⁩⁩
+  1936,173: 50
+  1979,95: USD
+  2148,101: تحصيل ⁧دولار ⁦50⁩⁩
+  2148,614: إلغاء
+tap 'تحصيل' at [540 1584]
+ after collect:
+ ON SCREEN: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 50 | USD | إلغاء | تحصيل ⁧دولار ⁦50⁩⁩
+ no paid marker
+shot 198c-admin-ar-collected-6JMHUF
+saved xml 198c-admin-ar-collected-6JMHUF
+ md5-ok 198c-admin-ar-collected-6JMHUF
+ ON SCREEN: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 50 | USD | إلغاء | تحصيل ⁧دولار ⁦50⁩⁩
+ TXT: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 50 | USD | إلغاء | تحصيل ⁧دولار ⁦50⁩⁩
+ === office cancel 6JMHUF with reason 'العميل مجاش' ===
+ filtered:
+ ON SCREEN: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 6 | USD | إلغاء | تحصيل ⁧دولار ⁦6⁩⁩
+ code not on screen
+shot MISS-198c-admin-ar-reason-sheet
+saved xml MISS-198c-admin-ar-reason-sheet
+ md5-ok MISS-198c-admin-ar-reason-sheet
+ ON SCREEN: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 6 | USD | إلغاء | تحصيل ⁧دولار ⁦6⁩⁩
+  REFUND no refund line on screen
+ TXT: تحصيل الكاش | Test Refund  ·  ‪6JMHUF‬ | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | المتبقي ⁧دولار ⁦50⁩⁩ | 6 | USD | إلغاء | تحصيل ⁧دولار ⁦6⁩⁩
+##### E. the log after the office cancel #####
+tap 'Profile' at [540 633]
+MISS text among: إعدادات التطبيق App settings
+shot MISS-198c-admin-ar-activity-s10
+saved xml MISS-198c-admin-ar-activity-s10
+ md5-ok MISS-198c-admin-ar-activity-s10
+ ON SCREEN: Share on WhatsApp | Navigation menu | WhatsApp.com | Profile Picture | Joe Sharm travel | Open app | Don't have the app? | Download it now | Download | WhatsApp Main Logo | What we do | •  | Features | Blog | Security | For Business | Who we are | About us | Careers | Brand Center | Privacy | Use WhatsApp | Mobile | Desktop | Tablet | WhatsApp Web | Need help? | Contact Us | Help Center | Apps | Security Advisories | 2026 © WhatsApp LLC | Terms & Privacy Policy | Sitemap | English
+ TXT: Share on WhatsApp | Navigation menu | WhatsApp.com | Profile Picture | Joe Sharm travel | Open app | Don't have the app? | Download it now | Download | WhatsApp Main Logo | What we do | • | Features | Blog | Security | For Business | Who we are | About us | Careers | Brand Center | Privacy | Use WhatsApp | Mobile | Desktop | Tablet | WhatsApp Web | Need help? | Contact Us | Help Center | Apps | Security Advisories | 2026 © WhatsApp LLC | Terms & Privacy Policy | Sitemap | English
+##### F. the customer cancels CODE2, then its log line #####
+ TXT: Share on WhatsApp | Navigation menu | WhatsApp.com | Profile Picture | Joe Sharm travel | Open app | Don't have the app? | Download it now | Download | WhatsApp Main Logo | What we do | • | Features | Blog | Security | For Business | Who we are | About us | Careers | Brand Center | Privacy | Use WhatsApp | Mobile | Desktop | Tablet | WhatsApp Web | Need help? | Contact Us | Help Center | Apps | Security Advisories | 2026 © WhatsApp LLC | Terms & Privacy Policy | Sitemap | English
+no crash
+##### DONE #####
