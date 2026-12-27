@@ -1,0 +1,36 @@
+name: 1-apply-198j
+
+# 1.98: the Arabic note label says "note" with the right letter.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198j.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the Arabic note label fix
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICI6PMWsCA2RlbHRhLTE5OGoucGF0Y2gA5ZXNjtMwFIX3fQqrAqlVJs2PnaQVmwEhIRbACBZskKqbxGk949qR43YQvPw4TpNY
+          7UwF3bAgixvbuba/c67llKyqkO9vmEYQQF0HjSqCHTAR3MMBgkLugntJmy2oXaAVHCgPvmnFxKZZtAkov2LShImS/kQJxmESpYtF
+          GFUZLHMUhWFKyMT3/atYJp7nXcdze4v8VYhvlsjrXmag3uecFajg0DTomI1+T1D/3M2mikIjxbrc1yYTNJ3eoOn7voNyKR/MpHbw
+          xz4kEWkjwW3EkY25jUsbwcbQ5sRoTCJ2CFMby25Cu+SdokJq+MWkoKiUdc3guFMalzYWbcR2rZQkNmI7FHVxOn/znJpHJcVm7cB/
+          bwfO1FggsnQURCMoyRzcTlN1URMpzjQ1OWw4A31JlnXNHBnbzk4FPTLO14pWe1FaHaaLui56Hb1qBimx5UgcMsuUdIKKIfkr2+VS
+          NdKdnVqpKbEgMYz+xlWXZph8h6kAUVC+NjLpesuEbpf5bDpoJmttdAOfD1zZaB8uHMbYPTBo5lidOL52Tle2nbmHy8nMO++dFej8
+          SARoVkEhuQbNDjAf5Caj43E2lgV37ZXF6b/Q0ZSjQdloEDGLXjCH57z35u8M6fn/lLiF8P6HCi2vrJD3zyq0HCv0zEWVm/dDKR9F
+          u847CRpJhajYMHN51ErmnO4GrsqxPXfaxSnXhz00WvZkeDWeFEJe4DDXiqCNvRA+jk27bXS2beJU27n5PgEHrdmJJcebOn1hY6m3
+          VLUzvvQN5z8TOn8b7GAkbd5brtUgMsbjUTgW3lr+BOQ3PwEaCAAA
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the Arabic note label is spelled with the right letter'
+          git push origin HEAD:qa-1.20
