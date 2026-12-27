@@ -63,3 +63,114 @@ saved xml 198-tourist-ar-signin-s13
     gap 57px=21.7dp
     gap 62px=23.6dp
 tap field 0 at [487 883]
+tap field 1 at [544 1187]
+ signin filled:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  FIELD bounds=[90,804][885,963] w=795px text='qa27dec.ref1@gmail.com'
+  FIELD bounds=[203,1108][885,1267] w=682px text='••••••••••••••••••••'
+shot 198-tourist-ar-signin-filled-s13
+saved xml 198-tourist-ar-signin-filled-s13
+ md5-ok 198-tourist-ar-signin-filled-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  PX SIGNIN-FILLED rows 814-953 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=280-303 w=23px=8.8dp from_left=106.7dp from_right=295.6dp
+    run x=310-331 w=21px=8.0dp from_left=118.1dp from_right=285.0dp
+    run x=337-360 w=23px=8.8dp from_left=128.4dp from_right=273.9dp
+    run x=365-388 w=23px=8.8dp from_left=139.0dp from_right=263.2dp
+    run x=394-416 w=22px=8.4dp from_left=150.1dp from_right=252.6dp
+    run x=424-446 w=22px=8.4dp from_left=161.5dp from_right=241.1dp
+    run x=452-470 w=18px=6.9dp from_left=172.2dp from_right=232.0dp
+    run x=476-482 w=6px=2.3dp from_left=181.3dp from_right=227.4dp
+    run x=490-505 w=15px=5.7dp from_left=186.7dp from_right=218.7dp
+    run x=508-530 w=22px=8.4dp from_left=193.5dp from_right=209.1dp
+    run x=533-551 w=18px=6.9dp from_left=203.0dp from_right=201.1dp
+    run x=554-567 w=13px=5.0dp from_left=211.0dp from_right=195.0dp
+    run x=581-619 w=38px=14.5dp from_left=221.3dp from_right=175.2dp
+    run x=625-647 w=22px=8.4dp from_left=238.1dp from_right=164.6dp
+    run x=656-693 w=37px=14.1dp from_left=249.9dp from_right=147.0dp
+    run x=700-721 w=21px=8.0dp from_left=266.7dp from_right=136.4dp
+    run x=729-733 w=4px=1.5dp from_left=277.7dp from_right=131.8dp
+    run x=742-746 w=4px=1.5dp from_left=282.7dp from_right=126.9dp
+    run x=754-760 w=6px=2.3dp from_left=287.2dp from_right=121.5dp
+    run x=767-785 w=18px=6.9dp from_left=292.2dp from_right=112.0dp
+    run x=790-814 w=24px=9.1dp from_left=301.0dp from_right=101.0dp
+    run x=822-859 w=37px=14.1dp from_left=313.1dp from_right=83.8dp
+    run x=919-955 w=36px=13.7dp from_left=350.1dp from_right=47.2dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 217px=82.7dp
+    gap 7px=2.7dp
+    gap 6px=2.3dp
+    gap 5px=1.9dp
+    gap 6px=2.3dp
+    gap 8px=3.0dp
+    gap 6px=2.3dp
+    gap 6px=2.3dp
+    gap 8px=3.0dp
+    gap 3px=1.1dp
+    gap 3px=1.1dp
+    gap 3px=1.1dp
+    gap 14px=5.3dp
+    gap 6px=2.3dp
+    gap 9px=3.4dp
+    gap 7px=2.7dp
+    gap 8px=3.0dp
+    gap 9px=3.4dp
+    gap 8px=3.0dp
+    gap 7px=2.7dp
+    gap 5px=1.9dp
+    gap 8px=3.0dp
+    gap 60px=22.9dp
+    gap 61px=23.2dp
+  PX SIGNIN-FILLED rows 1118-1257 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=90-103 w=13px=5.0dp from_left=34.3dp from_right=371.8dp
+    run x=108-170 w=62px=23.6dp from_left=41.1dp from_right=346.3dp
+    run x=173-181 w=8px=3.0dp from_left=65.9dp from_right=342.1dp
+    run x=508-518 w=10px=3.8dp from_left=193.5dp from_right=213.7dp
+    run x=526-536 w=10px=3.8dp from_left=200.4dp from_right=206.9dp
+    run x=544-554 w=10px=3.8dp from_left=207.2dp from_right=200.0dp
+    run x=562-572 w=10px=3.8dp from_left=214.1dp from_right=193.1dp
+    run x=580-590 w=10px=3.8dp from_left=221.0dp from_right=186.3dp
+    run x=598-608 w=10px=3.8dp from_left=227.8dp from_right=179.4dp
+    run x=616-626 w=10px=3.8dp from_left=234.7dp from_right=172.6dp
+    run x=634-644 w=10px=3.8dp from_left=241.5dp from_right=165.7dp
+    run x=652-662 w=10px=3.8dp from_left=248.4dp from_right=158.9dp
+    run x=670-680 w=10px=3.8dp from_left=255.2dp from_right=152.0dp
+    run x=688-698 w=10px=3.8dp from_left=262.1dp from_right=145.1dp
+    run x=706-716 w=10px=3.8dp from_left=269.0dp from_right=138.3dp
+    run x=724-734 w=10px=3.8dp from_left=275.8dp from_right=131.4dp
+    run x=742-752 w=10px=3.8dp from_left=282.7dp from_right=124.6dp
+    run x=760-770 w=10px=3.8dp from_left=289.5dp from_right=117.7dp
+    run x=778-788 w=10px=3.8dp from_left=296.4dp from_right=110.9dp
+    run x=796-806 w=10px=3.8dp from_left=303.2dp from_right=104.0dp
+    run x=814-824 w=10px=3.8dp from_left=310.1dp from_right=97.1dp
+    run x=832-842 w=10px=3.8dp from_left=317.0dp from_right=90.3dp
+    run x=850-863 w=13px=5.0dp from_left=323.8dp from_right=82.3dp
+    run x=920-954 w=34px=13.0dp from_left=350.5dp from_right=47.6dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 27px=10.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
+    gap 327px=124.6dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 57px=21.7dp
+    gap 62px=23.6dp
