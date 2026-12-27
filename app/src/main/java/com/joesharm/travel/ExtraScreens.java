@@ -1626,7 +1626,9 @@ abstract class ExtraScreens extends TouristScreens {
             // 192-AR-09: cancelling is a quiet red link under the actions, not a third button
             // competing with the ticket.
             if (!k.cancelled()) {
+                // 192-AR-18: the same red link as the details screen, underlined in both places.
                 TextView cx = tv(T("cancel_book"), 14, RED, true);
+                cx.setPaintFlags(cx.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
                 cx.setGravity(Gravity.CENTER);
                 cx.setPadding(0, dp(10), 0, dp(4));
                 cx.setOnClickListener(new View.OnClickListener() {
