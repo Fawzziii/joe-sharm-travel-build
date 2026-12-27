@@ -903,8 +903,8 @@ public class Strings {
         P("reason_duplicate", "Duplicate booking", "\u0414\u0443\u0431\u043b\u0438\u043a\u0430\u0442 \u0431\u0440\u043e\u043d\u0438", "Prenotazione doppia", "\u062d\u062c\u0632 \u0645\u0643\u0631\u0631");
         P("reason_wrong_booking", "Wrong booking", "\u041e\u0448\u0438\u0431\u043e\u0447\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c", "Prenotazione sbagliata", "\u062d\u062c\u0632 \u063a\u0644\u0637");
         P("will_refund", "Will refund %1$s", "\u0412\u0435\u0440\u043d\u0451\u043c %1$s", "Rimborso %1$s", "\u0647\u064a\u062a\u0631\u062f %1$s");
-        P("cancel_note_hint", "Note (optional)", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430 (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)", "Nota (facoltativa)", "\u0645\u0644\u0627\u062d\u0637\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)");
-        P("cancel_note_lbl", "Note", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430", "Nota", "\u0645\u0644\u0627\u062d\u0637\u0629");
+        P("cancel_note_hint", "Note (optional)", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430 (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)", "Nota (facoltativa)", "\u0645\u0644\u0627\u062d\u0638\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)");
+        P("cancel_note_lbl", "Note", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430", "Nota", "\u0645\u0644\u0627\u062d\u0638\u0629");
         P("reason_breakdown", "Boat or engine problem", "\u041f\u043e\u043b\u043e\u043c\u043a\u0430", "Guasto", "\u0639\u0637\u0644");
         P("reason_illness", "Illness", "\u0411\u043e\u043b\u0435\u0437\u043d\u044c", "Malattia", "\u0645\u0631\u0636");
         P("reason_other", "Other", "\u0414\u0440\u0443\u0433\u043e\u0435", "Altro", "\u0623\u062e\u0631\u0649");
