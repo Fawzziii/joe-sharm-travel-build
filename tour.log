@@ -106,3 +106,9 @@ saved xml 198c-tourist-ar-signin-s13
 ##### C. two test bookings #####
 tap 'تسجيل الدخول' at [540 1520]
 tap field 0 at [487 883]
+tap field 1 at [544 1284]
+tap 'تسجيل الدخول' at [540 1617]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
