@@ -1,0 +1,136 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.94
+##### admin cancel attempt via the card body #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+ --- 2S5YYN ---
+tap 'الحجوزات' at [409 2267]
+tap 'ابحث بالاسم أو الكود' at [540 422]
+ search field at [540 422]
+ filtered list:
+ ON SCREEN: كل الحجوزات | 2S5YYN | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مسائية بالمركب | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | إجمالي الحجز | دولار ⁦45⁩ | المدفوع | دولار ⁦0⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+ tapping the card body
+ after body tap:
+ ON SCREEN: رحلة مسائية بالمركب | ‪2S5YYN‬ | محجوز | الرحلة | التاريخ والوقت | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+201000000000‬ | وقت الحجز | 27 ديسمبر 2026 · 1:00 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | دولار ⁦45⁩ | المدفوع | دولار ⁦0⁩
+ --- ALL NODES: BODY-2S5YYN ---
+ NODE COUNT BODY-2S5YYN: 28
+  175,53: رحلة مسائية بالمركب
+  312,74: محجوز
+  312,224: ‪2S5YYN‬
+  437,53: الرحلة
+  589,121: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  594,793: التاريخ والوقت
+  739,121: 1
+  744,826: عدد المقاعد
+  889,121: GT GT GT
+  894,805: مكان الاستلام
+  1039,121: لسه هيتأكد
+  1044,891: الميعاد
+  1207,53: السائح
+  1359,121: Test Refund
+  1364,912: الاسم
+  1506,190: ‪+201000000000‬
+  1511,822: رقم التليفون
+  1516,127: كلّم العميل واتساب
+  1656,121: 27 ديسمبر 2026 · 1:00 م
+  1661,835: وقت الحجز
+  1824,53: غير مدفوع
+  1824,233: الدفع
+  1950,121: الدفع يوم الرحلة
+  1955,829: طريقة الدفع
+  2100,121: دولار ⁦45⁩
+  2105,810: إجمالي الحجز
+  2250,121: دولار ⁦0⁩
+  2255,882: المدفوع
+ no cancel after body tap, trying a long press
+ after long press:
+ ON SCREEN: رحلة مسائية بالمركب | ‪2S5YYN‬ | محجوز | الرحلة | التاريخ والوقت | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+201000000000‬ | وقت الحجز | 27 ديسمبر 2026 · 1:00 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | دولار ⁦45⁩ | المدفوع | دولار ⁦0⁩
+ --- ALL NODES: LONG-2S5YYN ---
+ NODE COUNT LONG-2S5YYN: 28
+  175,53: رحلة مسائية بالمركب
+  312,74: محجوز
+  312,224: ‪2S5YYN‬
+  437,53: الرحلة
+  589,121: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  594,793: التاريخ والوقت
+  739,121: 1
+  744,826: عدد المقاعد
+  889,121: GT GT GT
+  894,805: مكان الاستلام
+  1039,121: لسه هيتأكد
+  1044,891: الميعاد
+  1207,53: السائح
+  1359,121: Test Refund
+  1364,912: الاسم
+  1506,190: ‪+201000000000‬
+  1511,822: رقم التليفون
+  1516,127: كلّم العميل واتساب
+  1656,121: 27 ديسمبر 2026 · 1:00 م
+  1661,835: وقت الحجز
+  1824,53: غير مدفوع
+  1824,233: الدفع
+  1950,121: الدفع يوم الرحلة
+  1955,829: طريقة الدفع
+  2100,121: دولار ⁦45⁩
+  2105,810: إجمالي الحجز
+  2250,121: دولار ⁦0⁩
+  2255,882: المدفوع
+MISS text among: إلغاء الحجز إلغاء Cancel booking Cancel
+ NO cancel control found for 2S5YYN
+shot MISS-194-admin-ar-cancelled-2S5YYN
+saved xml MISS-194-admin-ar-cancelled-2S5YYN
+ md5-ok MISS-194-admin-ar-cancelled-2S5YYN
+ ON SCREEN: رحلة مسائية بالمركب | ‪2S5YYN‬ | محجوز | الرحلة | التاريخ والوقت | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+201000000000‬ | وقت الحجز | 27 ديسمبر 2026 · 1:00 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | دولار ⁦45⁩ | المدفوع | دولار ⁦0⁩
+ TXT: رحلة مسائية بالمركب | ‪2S5YYN‬ | محجوز | الرحلة | التاريخ والوقت | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+201000000000‬ | وقت الحجز | 27 ديسمبر 2026 · 1:00 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | دولار ⁦45⁩ | المدفوع | دولار ⁦0⁩
+ --- B9VZVL ---
+MISS text among: الحجوزات Bookings
+MISS text among: ابحث بالاسم أو الكود Search
+ filtered list:
+ ON SCREEN: Sun, Dec 27 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ tapping the card body
+ after body tap:
+ ON SCREEN: Sun, Dec 27 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ --- ALL NODES: BODY-B9VZVL ---
+ NODE COUNT BODY-B9VZVL: 13
+  128,0: Home
+  292,99: Sun, Dec 27
+  1479,309: Gmail
+  1479,561: Photos
+  1479,813: YouTube
+  1873,76: Phone
+  1873,328: Messages
+  1873,580: Chrome
+  1873,832: Joe Sharm Travel
+  2125,75: Search
+  2125,741: Voice search
+  2125,867: Google Lens
+  2144,86: Google app
+ no cancel after body tap, trying a long press
+ after long press:
+ ON SCREEN: Wallpaper & style | Widgets | Home settings
+ --- ALL NODES: LONG-B9VZVL ---
+ NODE COUNT LONG-B9VZVL: 3
+  693,472: Wallpaper & style
+  835,472: Widgets
+  977,472: Home settings
+MISS text among: إلغاء الحجز إلغاء Cancel booking Cancel
+ NO cancel control found for B9VZVL
+shot MISS-194-admin-ar-cancelled-B9VZVL
+saved xml MISS-194-admin-ar-cancelled-B9VZVL
+ md5-ok MISS-194-admin-ar-cancelled-B9VZVL
+ ON SCREEN: Wallpaper & style | Widgets | Home settings
+ TXT: Wallpaper & style | Widgets | Home settings
+no crash
+##### DONE #####
