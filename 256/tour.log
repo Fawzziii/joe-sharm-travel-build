@@ -1,0 +1,368 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.96
+##### A. AR-38: a new test booking, the confirm screen top and scrolled to the very end #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+ explore:
+ ON SCREEN: استكشف | دور على رحلة أو جزيرة | الأقسام | 8 رحلات | جولات تاريخية وفي المدينة | رحلة واحدة | مغامرات | رحلات السفاري | رحلتان | رحلات بحرية | 4 رحلات | دليل مصر | تروح فين وتشوف إيه | ⁦‹⁩ | كل الرحلات | رحلة مركب لجزيرة تيران | الرئيسية | حجوزاتي | حسابي
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ grid:
+ ON SCREEN: → | احجز رحلتك | رحلة مركب لجزيرة تيران | الحجز باسم  ·  Test Refund  ·  ⁦+20 100 000 0000⁩ | التاريخ والموعد | ديسمبر 2026 | الاثنين
+28 | الثلاثاء
+29 | الأربعاء
+30 | الخميس
+31 | يناير 2027 | الجمعة
+1 | السبت
+2 | الأحد
+3 | الاثنين
+4 | الثلاثاء
+5 | الأربعاء
+6 | الخميس
+7 | موعد المغادرة | المغادرة  ·  ⁦8:30⁩ ص | عدد الأشخاص | − | 1 | + | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | اكتب مكان الاستلام
+ far chip at [918 1512]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+ form 2:
+ ON SCREEN: عدد الأشخاص | − | 1 | + | السعر | للفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | إجمالي الحجز | اكتب مكان الاستلام
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ confirm top:
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | T2R6DW | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ --- ALL NODES: CONFIRM256 ---
+ NODE COUNT CONFIRM256: 21
+  202,387: Joe Sharm Travel
+  615,89: تم تأكيد الحجز
+  753,89: رحلة مركب لجزيرة تيران
+  857,458: T2R6DW
+  876,335: نسخ
+  990,89: كود الحجز
+  1166,79: حجزك
+  1264,79: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  1269,593: التاريخ والموعد
+  1368,79: شخص واحد
+  1373,285: عدد الأشخاص
+  1500,79: ‪GT GT GT‬  ·  لسه هيتأكد
+  1522,617: مكان الاستلام
+  1745,79: الدفع
+  1843,79: ⁧دولار ⁦50⁩⁩
+  1843,197: سعر الفرد
+  1936,79: ⁧دولار ⁦50⁩⁩
+  1941,213: الإجمالي
+  2051,79: كاش بس — تدفع للمرشد يوم الرحلة.
+  2161,68: رجوع للرئيسية
+  2161,553: اعرض حجزي
+ CODE GRABBED: [T2R6DW]
+ CONFIRM CODE: [T2R6DW]
+  BOUNDS y=202-274 Joe Sharm Travel
+  BOUNDS y=615-748 تم تأكيد الحجز
+  BOUNDS y=753-836 رحلة مركب لجزيرة تيران
+  BOUNDS y=857-990 T2R6DW
+  BOUNDS y=876-970 نسخ
+  BOUNDS y=990-1056 كود الحجز
+  BOUNDS y=1166-1238 حجزك
+  BOUNDS y=1264-1347 الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  BOUNDS y=1269-1341 التاريخ والموعد
+  BOUNDS y=1368-1451 شخص واحد
+  BOUNDS y=1373-1445 عدد الأشخاص
+  BOUNDS y=1500-1616 ‪GT GT GT‬  ·  لسه هيتأكد
+  BOUNDS y=1522-1594 مكان الاستلام
+  BOUNDS y=1745-1817 الدفع
+  BOUNDS y=1843-1915 سعر الفرد
+  BOUNDS y=1843-1915 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1936-2019 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1941-2013 الإجمالي
+  BOUNDS y=2051-2123 كاش بس — تدفع للمرشد يوم الرحلة.
+  BOUNDS y=2161-2303 اعرض حجزي  <<< UNDER THE BAR
+  BOUNDS y=2161-2303 رجوع للرئيسية  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 21
+shot 196-tourist-ar-confirm-top-s10
+saved xml 196-tourist-ar-confirm-top-s10
+ md5-ok 196-tourist-ar-confirm-top-s10
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | T2R6DW | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ confirm bottom:
+ ON SCREEN: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | T2R6DW | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ --- ALL NODES: CONFIRMBOT256 ---
+ NODE COUNT CONFIRMBOT256: 20
+  264,89: تم تأكيد الحجز
+  402,89: رحلة مركب لجزيرة تيران
+  506,458: T2R6DW
+  525,335: نسخ
+  639,89: كود الحجز
+  815,79: حجزك
+  913,79: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  918,593: التاريخ والموعد
+  1017,79: شخص واحد
+  1022,285: عدد الأشخاص
+  1149,79: ‪GT GT GT‬  ·  لسه هيتأكد
+  1171,617: مكان الاستلام
+  1394,79: الدفع
+  1492,79: ⁧دولار ⁦50⁩⁩
+  1492,197: سعر الفرد
+  1585,79: ⁧دولار ⁦50⁩⁩
+  1590,213: الإجمالي
+  1700,79: كاش بس — تدفع للمرشد يوم الرحلة.
+  2161,68: رجوع للرئيسية
+  2161,553: اعرض حجزي
+  BOUNDS y=264-397 تم تأكيد الحجز
+  BOUNDS y=402-485 رحلة مركب لجزيرة تيران
+  BOUNDS y=506-639 T2R6DW
+  BOUNDS y=525-619 نسخ
+  BOUNDS y=639-705 كود الحجز
+  BOUNDS y=815-887 حجزك
+  BOUNDS y=913-996 الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  BOUNDS y=918-990 التاريخ والموعد
+  BOUNDS y=1017-1100 شخص واحد
+  BOUNDS y=1022-1094 عدد الأشخاص
+  BOUNDS y=1149-1265 ‪GT GT GT‬  ·  لسه هيتأكد
+  BOUNDS y=1171-1243 مكان الاستلام
+  BOUNDS y=1394-1466 الدفع
+  BOUNDS y=1492-1564 سعر الفرد
+  BOUNDS y=1492-1564 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1585-1668 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1590-1662 الإجمالي
+  BOUNDS y=1700-1772 كاش بس — تدفع للمرشد يوم الرحلة.
+  BOUNDS y=2161-2303 اعرض حجزي  <<< UNDER THE BAR
+  BOUNDS y=2161-2303 رجوع للرئيسية  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 20
+shot 196-tourist-ar-confirm-bottom-s10
+saved xml 196-tourist-ar-confirm-bottom-s10
+ md5-ok 196-tourist-ar-confirm-bottom-s10
+ ON SCREEN: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | T2R6DW | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ TXT: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | T2R6DW | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+##### B. admin: cancel that booking with a reason, then the newest activity-log entry #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين النهاردة | رحلة مسائية بالمركب  ·  2026-12-27 17:30 | Test Refund  ·  شخص واحد | GT GT GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦45⁩⁩ | كلّم العميل واتساب | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='ابحث بالاسم أو الكود' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICK Button text='حدد الميعاد' desc='' bounds="[110,1429][970,1579]"
+  CLICK Button text='كلّم العميل واتساب' desc='' bounds="[110,1666][970,1816]"
+  CLICK Button text='حدد الميعاد' desc='' bounds="[110,2131][970,2136]"
+  CLICKABLE COUNT 13
+ search field at [540 422], typing T2R6DW
+ filtered:
+ ON SCREEN: كل الحجوزات | T2R6DW | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='T2R6DW' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[74,1996][1006,2136]"
+  CLICKABLE COUNT 11
+ tap the card body under 'T2R6DW' at [540 1231]
+ after the card tap:
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪T2R6DW‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 27 ديسمبر 2026 · 7:25 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩
+  CLICKABLE COUNT 0
+ --- ALL NODES: ADMINSHEET256 ---
+ NODE COUNT ADMINSHEET256: 28
+  218,53: رحلة مركب لجزيرة تيران
+  355,74: محجوز
+  355,224: ‪T2R6DW‬
+  480,53: الرحلة
+  632,121: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  637,793: التاريخ والوقت
+  782,121: 1
+  787,826: عدد المقاعد
+  932,121: GT GT GT
+  937,805: مكان الاستلام
+  1082,121: لسه هيتأكد
+  1087,891: الميعاد
+  1250,53: السائح
+  1402,121: Test Refund
+  1407,912: الاسم
+  1549,190: ‪+20 100 000 0000‬
+  1554,822: رقم التليفون
+  1559,127: كلّم العميل واتساب
+  1699,121: 27 ديسمبر 2026 · 7:25 م
+  1704,835: وقت الحجز
+  1867,53: غير مدفوع
+  1867,233: الدفع
+  1993,121: الدفع يوم الرحلة
+  1998,829: طريقة الدفع
+  2143,121: ⁧دولار ⁦50⁩⁩
+  2148,810: إجمالي الحجز
+  2293,121: ⁧دولار ⁦0⁩⁩
+  2298,882: المدفوع
+ 'إلغاء الحجز' present after 3 swipes
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[53,1561][1027,1708]"
+  CLICK Button text='تحويل لتاريخ تاني' desc='' bounds="[53,1734][1027,1860]"
+  CLICK Button text='عدّل مكان الاستلام' desc='' bounds="[53,1881][1027,2007]"
+  CLICK Button text='إلغاء الحجز' desc='' bounds="[53,2033][1027,2159]"
+  CLICK TextView text='إغلاق' desc='' bounds="[53,2159][1027,2295]"
+  CLICKABLE COUNT 5
+tap 'إلغاء الحجز' at [540 2096]
+ cancel dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  T2R6DW | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+ --- ALL NODES: CANCEL256 ---
+ NODE COUNT CANCEL256: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  T2R6DW
+  1037,225: رحلة مركب لجزيرة تيران
+  1114,225: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ no reason field
+tap 'أيوه' at [539 1615]
+ after the admin cancel:
+ ON SCREEN: مش عارفين نكمل العملية، جرّب تاني. | مش مسموح لك بالعملية دي. | إغلاق
+  CLICK Button text='إغلاق' desc='' bounds="[53,2140][1027,2290]"
+  CLICKABLE COUNT 1
+shot MISS-196-admin-ar-cancelled-T2R6DW-s10
+saved xml MISS-196-admin-ar-cancelled-T2R6DW-s10
+ md5-ok MISS-196-admin-ar-cancelled-T2R6DW-s10
+ ON SCREEN: مش عارفين نكمل العملية، جرّب تاني. | مش مسموح لك بالعملية دي. | إغلاق
+ TXT: مش عارفين نكمل العملية، جرّب تاني. | مش مسموح لك بالعملية دي. | إغلاق
+MISS text among: حسابي Profile
+MISS text among: إعدادات التطبيق App settings
+shot MISS-196-admin-ar-activity-s10
+saved xml MISS-196-admin-ar-activity-s10
+ md5-ok MISS-196-admin-ar-activity-s10
+ ON SCREEN: كل الحجوزات | T2R6DW | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | T2R6DW | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+##### C. admin edit trip, clean, fresh launch, no typing #####
+ after the relaunch:
+ ON SCREEN: أهلا بيك | Joe Sharm Admin | 9+ | J | دور على حجز أو اسم أو كود | النهاردة  ·  الأحد 27 ديسمبر | ⁦5:30⁩ م | رحلة مسائية بالمركب | 0 من 2 حضروا | ⁧دولار ⁦90⁩⁩ | إدارة الأسعار | ‹ | امسح التذكرة | تحصيل الكاش  ·  16 | حركة الفلوس | اتحصّل: ⁧دولار ⁦1510⁩⁩ | اترجّع: ⁧دولار ⁦0⁩⁩ | الصافي: ⁧دولار ⁦1510⁩⁩ | لسه هنرجّع: ⁧دولار ⁦600⁩⁩ | لسه هنتحصّل: ⁧دولار ⁦1850⁩⁩ | منها 10 حجوزات مش محدد · لحد ⁧دولار ⁦500⁩⁩ | افتح السجل | الرئيسية | الإدارة | الحجوزات | حسابي
+tap 'الإدارة' at [671 2267]
+ manage:
+ ON SCREEN: إدارة الرحلات | + | رحلة مركب لجزيرة تيران | ⁧دولار ⁦50⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦8:30⁩ ص | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁧دولار ⁦55⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦9:00⁩ ص | جولة في مدينة شرم الشيخ | ⁧دولار ⁦25⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦9:30⁩ ص | الغواصة | ⁧دولار ⁦30⁩⁩  ·  للفرد | الاثنين، 28 ديسمبر 2026 · ⁦10:00⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK TextView text='+' desc='إضافة رحلة' bounds="[42,205][158,321]"
+  CLICK TextView text='⋯' desc='إجراءات أخرى' bounds="[74,530][200,656]"
+  CLICK TextView text='⋯' desc='إجراءات أخرى' bounds="[74,1047][200,1173]"
+  CLICK TextView text='⋯' desc='إجراءات أخرى' bounds="[74,1563][200,1689]"
+  CLICK TextView text='⋯' desc='إجراءات أخرى' bounds="[74,2052][200,2136]"
+  CLICKABLE COUNT 5
+ --- ALL NODES: MANAGE256 ---
+ NODE COUNT MANAGE256: 28
+  197,158: إدارة الرحلات
+  205,42: +
+  394,247: رحلة مركب لجزيرة تيران
+  482,247: ⁧دولار ⁦50⁩⁩  ·  للفرد
+  530,74: ⋯
+  562,247: الاثنين، 28 ديسمبر 2026 · ⁦8:30⁩ ص
+  633,247: 20 من 20 متاح
+  705,663: ظاهرة
+  883,247: رحلة مركب لراس محمد وجزيرة وايت آيلاند
+  1026,247: ⁧دولار ⁦55⁩⁩  ·  للفرد
+  1047,74: ⋯
+  1106,247: الاثنين، 28 ديسمبر 2026 · ⁦9:00⁩ ص
+  1177,247: 20 من 20 متاح
+  1249,663: ظاهرة
+  1427,247: جولة في مدينة شرم الشيخ
+  1515,247: ⁧دولار ⁦25⁩⁩  ·  للفرد
+  1563,74: ⋯
+  1595,247: الاثنين، 28 ديسمبر 2026 · ⁦9:30⁩ ص
+  1666,247: 20 من 20 متاح
+  1738,663: ظاهرة
+  1916,247: الغواصة
+  2004,247: ⁧دولار ⁦30⁩⁩  ·  للفرد
+  2052,74: ⋯
+  2084,247: الاثنين، 28 ديسمبر 2026 · ⁦10:00⁩ ص
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+tap 'رحلة مركب لجزيرة تيران' at [516 435]
+ trip screen:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK TextView text='→' desc='رجوع' bounds="[948,144][1064,260]"
+  CLICK EditText text='Tiran Island boat trip' desc='' bounds="[42,886][1038,1028]"
+  CLICK EditText text='Sunbathe, snorkel or dive in the clear water ' desc='' bounds="[42,1164][1038,1374]"
+  CLICK EditText text='داخل السعر، سطر لكل بند' desc='' bounds="[42,1510][1038,1720]"
+  CLICK EditText text='مدفوع زيادة كاش، سطر لكل بند' desc='' bounds="[42,1856][1038,1947]"
+  CLICK Button text='حفظ التعديلات' desc='' bounds="[42,1968][1038,2115]"
+  CLICKABLE COUNT 6
+ trip screen 2:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK TextView text='→' desc='رجوع' bounds="[948,144][1064,260]"
+  CLICK EditText text='Tiran Island boat trip' desc='' bounds="[42,886][1038,1028]"
+  CLICK EditText text='Sunbathe, snorkel or dive in the clear water ' desc='' bounds="[42,1164][1038,1374]"
+  CLICK EditText text='داخل السعر، سطر لكل بند' desc='' bounds="[42,1510][1038,1720]"
+  CLICK EditText text='مدفوع زيادة كاش، سطر لكل بند' desc='' bounds="[42,1856][1038,1947]"
+  CLICK Button text='حفظ التعديلات' desc='' bounds="[42,1968][1038,2115]"
+  CLICKABLE COUNT 6
+MISS text among: ⋯ ⋮ المزيد خيارات
+tap 'تعديل' at [506 201]
+ edit form:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: EDIT256 ---
+ NODE COUNT EDIT256: 19
+  144,948: →
+  146,64: تعديل الرحلة
+  308,42: تعديل الرحلة
+  482,42: التفاصيل
+  602,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  679,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  771,42: اسم الرحلة بالإنجليزي
+  886,42: Tiran Island boat trip
+  1049,42: وصف قصير
+  1164,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1395,42: Included in the price, one per line
+  1510,42: داخل السعر، سطر لكل بند
+  1741,42: Paid extra in cash, one per line
+  1856,42: مدفوع زيادة كاش، سطر لكل بند
+  1968,42: حفظ التعديلات
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+shot 196-admin-ar-edit-trip-s10
+saved xml 196-admin-ar-edit-trip-s10
+ md5-ok 196-admin-ar-edit-trip-s10
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+no crash
+##### DONE #####
