@@ -146,4 +146,4 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 
 // 1.98: the gate runs on the final tree after this comment.
 
-// 1.98: the gate runs on the tree with the updated cancel test.
+// 1.98: the gate runs on the tree where the cancel test reads the booking back by id.
