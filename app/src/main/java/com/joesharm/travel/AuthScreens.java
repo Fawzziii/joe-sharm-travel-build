@@ -114,12 +114,11 @@ abstract class AuthScreens extends UiHelpers {
         pill.setBackground(round(live ? 0xFFE6F0E9 : 0xFFFBEAE8, 10));
         pill.setGravity(Gravity.CENTER);
         // 192-AR-07: the whole word, never clipped, at every font scale.
+        pill.setIncludeFontPadding(true);
         pill.setSingleLine(true);
-        pill.setMaxLines(1);
         pill.setEllipsize(null);
         pill.setMinWidth(dp(56));
-        pill.setMinHeight(dp(24));
-        pill.setPadding(dp(10), dp(4), dp(10), dp(4));
+        pill.setPadding(dp(10), dp(5), dp(10), dp(5));
         return pill;
     }
 

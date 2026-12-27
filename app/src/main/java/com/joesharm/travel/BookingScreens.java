@@ -623,7 +623,8 @@ abstract class BookingScreens extends ExtraScreens {
         head.addView(qr, new LinearLayout.LayoutParams(dp(200), dp(200)));
         LinearLayout codeRow = new LinearLayout(this);
         codeRow.setGravity(Gravity.CENTER);
-        TextView code = tv(k.code, 20, INK, true);
+        // 192-AR-19: the code is a reference, not a second title - 16sp muted, 6dp above it.
+        TextView code = tv(k.code, 16, 0xFF4A5560, true);
         code.setLetterSpacing(0.12f);
         codeRow.addView(code);
         final TextView cp = textLink(L4("Copy", "\u041a\u043e\u043f\u0438\u044f", "Copia", "\u0646\u0633\u062e"));
@@ -1192,12 +1193,12 @@ abstract class BookingScreens extends ExtraScreens {
                 // the Arabic word in half once the font grew, so the height is a floor, not a cap.
                 pill.setBackground(round(pillBg, 10));
                 pill.setGravity(Gravity.CENTER);
+                // 192-AR-07 at 1.3: the pill takes its height from the text, never from a fixed box.
+                pill.setIncludeFontPadding(true);
                 pill.setSingleLine(true);
-                pill.setMaxLines(1);
                 pill.setEllipsize(null);
                 pill.setMinWidth(dp(56));
-                pill.setMinHeight(dp(24));
-                pill.setPadding(dp(10), dp(4), dp(10), dp(4));
+                pill.setPadding(dp(10), dp(5), dp(10), dp(5));
                 LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
                 plp.leftMargin = dp(8);
                 trow.addView(pill, plp);
@@ -1207,9 +1208,10 @@ abstract class BookingScreens extends ExtraScreens {
             // The code is the second most important thing on the card, so it reads like it.
             // 193-ADM-01: the code is a reference, not a second title. Smaller, muted and spaced,
             // so the trip name keeps the weight on the card.
-            TextView codeTv = tv(k.code, 14, 0xFF4A5560, true);
+            TextView codeTv = tv(k.code, 16, 0xFF4A5560, true);
             codeTv.setLetterSpacing(0.05f);
-            c.addView(codeTv, lp(2));
+            LinearLayout.LayoutParams ctlp = lp(6);
+            c.addView(codeTv, ctlp);
             if (!staff && !k.cancelled()) {
                 Store.Trip mt = store.trip(k.tripId);
                 if (mt != null) {
