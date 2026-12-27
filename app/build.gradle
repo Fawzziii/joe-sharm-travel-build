@@ -133,3 +133,5 @@ tasks.register('fetchDemoAssets') {
   }
 }
 tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAssets' }
+
+// 1.96 (102): the desk cancel, the login wording and the card fixes.
