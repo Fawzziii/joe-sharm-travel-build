@@ -137,3 +137,5 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 // 1.96 (102): the desk cancel, the login wording and the card fixes.
 
 // 1.96 (102): gate run for the full 1.96 tree.
+
+// 1.96 (102): gate run after the four log labels.
