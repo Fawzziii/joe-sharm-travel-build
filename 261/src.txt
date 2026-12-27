@@ -1,0 +1,3 @@
+apk 1.98b from the repo
+/tmp/apk/v261.apk 6868600
+41a6972b993fc609b693b9c38338f809eb3958638910b517481fb3ec062053f6  /tmp/apk/v261.apk
