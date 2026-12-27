@@ -1,0 +1,322 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.94
+##### A. tourist s10: signin, signup, bookings, discover, details, grid, confirm, ticket #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+ signin filled:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر (6 حروف على الأقل) | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ FOCUS: com.joesharmtravel.app
+ WRONG SCREEN for 194-tourist-ar-signin-s10 — missing: [كلمة المرور]
+ TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر (6 حروف على الأقل) | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
+shot WRONG-194-tourist-ar-signin-s10
+saved xml WRONG-194-tourist-ar-signin-s10
+ md5-ok WRONG-194-tourist-ar-signin-s10
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر (6 حروف على الأقل) | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ welcome again:
+ ON SCREEN: Sun, Dec 27 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+MISS text among: إنشاء حساب Create account Sign up
+MISS text among: تسجيل الدخول Sign in
+ no signin link, relaunching
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ bookings top:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | CVVL3Z | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 23M5UY | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الرئيسية | استكشف | حسابي
+ FOCUS: com.joesharmtravel.app
+ OK screen for 194-tourist-ar-bookings-top-s10 (anchors: حجوزاتي)
+shot 194-tourist-ar-bookings-top-s10
+saved xml 194-tourist-ar-bookings-top-s10
+ md5-ok 194-tourist-ar-bookings-top-s10
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | CVVL3Z | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | دولار ⁦50⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 23M5UY | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الرئيسية | استكشف | حسابي
+tap 'استكشف' at [671 2267]
+ discover top:
+ ON SCREEN: استكشف | دور على رحلة أو جزيرة | الأقسام | 8 رحلات | جولات تاريخية وفي المدينة | رحلة واحدة | مغامرات | رحلات السفاري | رحلتان | رحلات بحرية | 4 رحلات | دليل مصر | تروح فين وتشوف إيه | ‹ | كل الرحلات | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | دولار ⁦45⁩ | الرئيسية | حجوزاتي | حسابي
+ FOCUS: com.joesharmtravel.app
+ OK screen for 194-tourist-ar-discover-top-s10 (anchors: استكشف الأقسام)
+shot 194-tourist-ar-discover-top-s10
+saved xml 194-tourist-ar-discover-top-s10
+ md5-ok 194-tourist-ar-discover-top-s10
+ ON SCREEN: استكشف | دور على رحلة أو جزيرة | الأقسام | 8 رحلات | جولات تاريخية وفي المدينة | رحلة واحدة | مغامرات | رحلات السفاري | رحلتان | رحلات بحرية | 4 رحلات | دليل مصر | تروح فين وتشوف إيه | ‹ | كل الرحلات | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | دولار ⁦45⁩ | الرئيسية | حجوزاتي | حسابي
+MISS text among: رحلة مركب لجزيرة تيران
+tap 'رحلة مسائية بالمركب' at [466 1977]
+ tapped trip 'رحلة مسائية بالمركب' on scroll 1
+ trip details:
+ ON SCREEN: → | رحلة مسائية بالمركب | ↗ | ♡ | فاضل 20 مقعدًا | انتهت مدة الإلغاء المجاني | الأحد، 27 ديسمبر · ⁦5:30⁩ م | نصف يوم | لكل المستويات | عن الرحلة | أمسية في البحر الأحمر المفتوح. موسيقى شرقية وعرض وعشاء رومانسي، وأضواء شرم على الساحل. | المزيد | المميزات | ✓ | إلغاء مجاني | استلام من الفندق | دولار ⁦45⁩ | للفرد | احجز الآن
+ FOCUS: com.joesharmtravel.app
+ OK screen for 194-tourist-ar-trip-details-s10 (anchors: احجز الآن)
+shot 194-tourist-ar-trip-details-s10
+saved xml 194-tourist-ar-trip-details-s10
+ md5-ok 194-tourist-ar-trip-details-s10
+ ON SCREEN: → | رحلة مسائية بالمركب | ↗ | ♡ | فاضل 20 مقعدًا | انتهت مدة الإلغاء المجاني | الأحد، 27 ديسمبر · ⁦5:30⁩ م | نصف يوم | لكل المستويات | عن الرحلة | أمسية في البحر الأحمر المفتوح. موسيقى شرقية وعرض وعشاء رومانسي، وأضواء شرم على الساحل. | المزيد | المميزات | ✓ | إلغاء مجاني | استلام من الفندق | دولار ⁦45⁩ | للفرد | احجز الآن
+tap 'احجز الآن' at [281 2218]
+ date grid:
+ ON SCREEN: → | احجز رحلتك | رحلة مسائية بالمركب | الحجز باسم  ·  Test Refund  ·  +20 100 000 0000 | التاريخ والموعد | ديسمبر 2026 | الأحد
+27 | يناير 2027 | الأحد
+3 | الأحد
+10 | الأحد
+17 | الأحد
+24 | الأحد
+31 | فبراير 2027 | الأحد
+7 | الأحد
+14 | الأحد
+21 | الأحد
+28 | مارس 2027 | إجمالي الحجز | دولار ⁦45⁩ | اكتب مكان الاستلام
+ --- ALL NODES: GRID-AR ---
+ NODE COUNT GRID-AR: 24
+  175,922: →
+  178,74: احجز رحلتك
+  318,42: رحلة مسائية بالمركب
+  459,105: الحجز باسم  ·  Test Refund  ·  +20 100 000 0000
+  637,699: التاريخ والموعد
+  752,79: ديسمبر 2026
+  861,79: ديسمبر 2026
+  943,836: الأحد
+27
+  1180,79: يناير 2027
+  1262,92: الأحد
+31
+  1262,278: الأحد
+24
+  1262,464: الأحد
+17
+  1262,650: الأحد
+10
+  1262,836: الأحد
+3
+  1499,79: فبراير 2027
+  1581,278: الأحد
+28
+  1581,464: الأحد
+21
+  1581,650: الأحد
+14
+  1581,836: الأحد
+7
+  1818,79: مارس 2027
+  1900,836: الأحد
+7
+  2150,42: اكتب مكان الاستلام
+  2154,547: دولار ⁦45⁩
+  2184,765: إجمالي الحجز
+ FOCUS: com.joesharmtravel.app
+ OK screen for 194-tourist-ar-date-grid-s10 (anchors: التاريخ والموعد)
+shot 194-tourist-ar-date-grid-s10
+saved xml 194-tourist-ar-date-grid-s10
+ md5-ok 194-tourist-ar-date-grid-s10
+ ON SCREEN: → | احجز رحلتك | رحلة مسائية بالمركب | الحجز باسم  ·  Test Refund  ·  +20 100 000 0000 | التاريخ والموعد | ديسمبر 2026 | الأحد
+27 | يناير 2027 | الأحد
+3 | الأحد
+10 | الأحد
+17 | الأحد
+24 | الأحد
+31 | فبراير 2027 | الأحد
+7 | الأحد
+14 | الأحد
+21 | الأحد
+28 | مارس 2027 | إجمالي الحجز | دولار ⁦45⁩ | اكتب مكان الاستلام
+ furthest date candidate at [540 1818]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+ form 2:
+ ON SCREEN: عدد الأشخاص | − | 1 | + | السعر | للفرد | دولار ⁦45⁩ | الإجمالي | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | إجمالي الحجز | اكتب مكان الاستلام
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ confirm:
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مسائية بالمركب | 2S5YYN | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | الاستقبال: GT GT GT  ·  الميعاد لسه هيتأكد | الدفع | سعر الفرد | دولار ⁦45⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | الحجز بتاعي | رجوع للرئيسية
+ CODE GRABBED: [2S5YYN]
+ CONFIRM CODE: [2S5YYN]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 194-tourist-ar-confirm-s10 (anchors: 2S5YYN)
+shot 194-tourist-ar-confirm-s10
+saved xml 194-tourist-ar-confirm-s10
+ md5-ok 194-tourist-ar-confirm-s10
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مسائية بالمركب | 2S5YYN | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | الاستقبال: GT GT GT  ·  الميعاد لسه هيتأكد | الدفع | سعر الفرد | دولار ⁦45⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | الحجز بتاعي | رجوع للرئيسية
+ TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مسائية بالمركب | 2S5YYN | نسخ | كود الحجز | حجزك | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | الاستقبال: GT GT GT  ·  الميعاد لسه هيتأكد | الدفع | سعر الفرد | دولار ⁦45⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | الحجز بتاعي | رجوع للرئيسية
+ --- ALL NODES: CONFIRM-AR ---
+ NODE COUNT CONFIRM-AR: 21
+  202,387: Joe Sharm Travel
+  615,89: تم تأكيد الحجز
+  753,89: رحلة مسائية بالمركب
+  857,468: 2S5YYN
+  876,345: نسخ
+  990,89: كود الحجز
+  1166,79: حجزك
+  1264,79: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  1269,509: التاريخ والموعد
+  1368,79: شخص واحد
+  1373,285: عدد الأشخاص
+  1472,79: الاستقبال: GT GT GT  ·  الميعاد لسه هيتأكد
+  1477,810: مكان الاستلام
+  1655,79: الدفع
+  1753,79: دولار ⁦45⁩
+  1753,197: سعر الفرد
+  1846,79: دولار ⁦45⁩
+  1851,213: الإجمالي
+  1961,79: كاش بس — تدفع للمرشد يوم الرحلة.
+  2161,68: رجوع للرئيسية
+  2161,553: الحجز بتاعي
+tap 'الحجز بتاعي' at [795 2232]
+ bookings after confirm:
+ ON SCREEN: محجوز | حجزك | → | رحلة مسائية بالمركب | 2S5YYN | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 1:00 م | الإجمالي | دولار ⁦45⁩ | كاش بس — ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+tap '2S5YYN' at [612 1227]
+ booking screen (ticket?):
+ ON SCREEN: محجوز | حجزك | → | رحلة مسائية بالمركب | 2S5YYN | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 1:00 م | الإجمالي | دولار ⁦45⁩ | كاش بس — ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: TICKET ---
+ NODE COUNT TICKET: 22
+  144,211: حجزك
+  152,948: →
+  163,32: محجوز
+  367,42: رحلة مسائية بالمركب
+  1160,395: نسخ
+  1183,518: 2S5YYN
+  1311,84: اعرض الكود ده للمرشد
+  1514,84: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  1519,514: التاريخ والموعد
+  1618,84: شخص واحد
+  1623,290: عدد الأشخاص
+  1722,84: GT GT GT
+  1727,257: مكان الاستلام
+  1826,84: 27 ديسمبر 2026 · 1:00 م
+  1831,506: اتحجز في
+  1935,84: دولار ⁦45⁩
+  1965,302: الإجمالي
+  2110,84: كاش بس — ادفع للمرشد يوم الرحلة.
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+MISS text among: التذكرة تذكرتك التذكرة بتاعتك Ticket
+ MISS ticket control on the booking screen
+shot MISS-194-tourist-ar-ticket-s10
+saved xml MISS-194-tourist-ar-ticket-s10
+ md5-ok MISS-194-tourist-ar-ticket-s10
+ ON SCREEN: محجوز | حجزك | → | رحلة مسائية بالمركب | 2S5YYN | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 1:00 م | الإجمالي | دولار ⁦45⁩ | كاش بس — ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- cancelling 2S5YYN ---
+tap 'حجوزاتي' at [409 2267]
+tap '2S5YYN' at [540 1744]
+ opened 2S5YYN on try 1
+ booking screen:
+ ON SCREEN: محجوز | حجزك | → | رحلة مسائية بالمركب | 2S5YYN | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 1:00 م | الإجمالي | دولار ⁦45⁩ | كاش بس — ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+MISS text among: إلغاء الحجز Cancel booking
+ MISS cancel control for 2S5YYN
+shot MISS-194-cancel-2S5YYN
+saved xml MISS-194-cancel-2S5YYN
+ md5-ok MISS-194-cancel-2S5YYN
+ ON SCREEN: محجوز | حجزك | → | رحلة مسائية بالمركب | 2S5YYN | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | عدد الأشخاص | شخص واحد | مكان الاستلام | GT GT GT | اتحجز في | 27 ديسمبر 2026 · 1:00 م | الإجمالي | دولار ⁦45⁩ | كاش بس — ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+##### C. english date grid s10 #####
+ font scale now 1.0
+ after launch (en):
+ ON SCREEN: Joe Sharm Travel | All kinds of trips, booked in a tap | Language | English | Русский | Italiano | العربية | Sign Up | Continue with Google | Already have an account?  | Sign in | Continue as guest
+tap 'Sign in' at [747 1959]
+tap field 0 at [592 910]
+tap field 1 at [530 1177]
+tap 'Sign in' at [540 1476]
+ post-login:
+ ON SCREEN: Skip | Find your trip | Browse sea trips, city tours and adventures. Filter by category and open any trip to see photos, what is included and the dates. | Next
+tap 'Skip' at [944 316]
+MISS text among: تخطي Skip التالي Next
+tap 'Explore' at [409 2267]
+ discover en:
+ ON SCREEN: Explore | Search trips or islands | Categories | 8 trips | Historical & city tours | 1 trip | Adventure trips | Safari excursions | 2 trips | Sea excursions | 4 trips | Egypt guide | Where to go and what to see | › | All trips | Evening cruise | Half day  ·  18 left  ·  ★ 3.5 (2) | 45 USD | Home | Bookings | Account
+MISS text among: Tiran Island boat trip Evening boat trip Speed boat
+tap 'Tiran Island boat trip' at [655 1462]
+ trip details en:
+ ON SCREEN: ← | Tiran Island boat trip | ↗ | ♡ | 20 left | Free cancellation has ended | Mon, 28 Dec · ⁦8:30⁩ AM | Full day | Snorkeling | About this trip | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Read more | What is included | ✓ | Free cancellation | Hotel pickup | 50 USD | per person | Book now
+tap 'Book now' at [841 2218]
+ en grid:
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test Refund  ·  +20 100 000 0000 | Date and departure | December 2026 | Mon
+28 | Tue
+29 | Wed
+30 | Thu
+31 | January 2027 | Fri
+1 | Sat
+2 | Sun
+3 | Mon
+4 | Tue
+5 | Wed
+6 | Thu
+7 | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 50 USD | Add pickup point
+ --- ALL NODES: GRID-EN ---
+ NODE COUNT GRID-EN: 28
+  175,42: ←
+  178,190: Book your trip
+  318,189: Tiran Island boat trip
+  459,152: Booking for  ·  Test Refund  ·  +20 100 000 0000
+  637,153: Date and departure
+  752,79: December 2026
+  861,79: December 2026
+  943,79: Mon
+28
+  943,265: Tue
+29
+  943,451: Wed
+30
+  943,637: Thu
+31
+  1180,79: January 2027
+  1262,79: Fri
+1
+  1262,265: Sat
+2
+  1262,451: Sun
+3
+  1262,637: Mon
+4
+  1262,823: Tue
+5
+  1483,79: Wed
+6
+  1483,265: Thu
+7
+  1720,79: Departure time
+  1813,79: Departure  ·  ⁦8:30⁩ AM
+  1996,654: −
+  1996,780: 1
+  1996,875: +
+  2023,79: Number of people
+  2150,565: Add pickup point
+  2154,347: 50 USD
+  2184,42: Booking total
+shot 194-tourist-en-date-grid-s10
+saved xml 194-tourist-en-date-grid-s10
+ md5-ok 194-tourist-en-date-grid-s10
+ ON SCREEN: ← | Book your trip | Tiran Island boat trip | Booking for  ·  Test Refund  ·  +20 100 000 0000 | Date and departure | December 2026 | Mon
+28 | Tue
+29 | Wed
+30 | Thu
+31 | January 2027 | Fri
+1 | Sat
+2 | Sun
+3 | Mon
+4 | Tue
+5 | Wed
+6 | Thu
+7 | Departure time | Departure  ·  ⁦8:30⁩ AM | Number of people | − | 1 | + | Booking total | 50 USD | Add pickup point
+no crash
+##### DONE #####
