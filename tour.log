@@ -46,3 +46,26 @@ saved xml 197-tourist-ar-signin-s13
  md5-ok 197-tourist-ar-signin-s13
  ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
 tap field 0 at [487 883]
+tap field 1 at [554 1187]
+ signin s13 filled:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ --- ALL NODES: SIGNIN197F ---
+ NODE COUNT SIGNIN197F: 12
+  402,63: Joe Sharm Travel
+  545,63: أهلاً بعودتك
+  696,58: الإيميل
+  804,90: qa27dec.ref1@gmail.com
+  974,58: كلمة السر
+  1108,224: ••••••••••••••••••••
+  1123,90: إظهار
+  1283,58: نسيت كلمة السر؟
+  1449,58: تسجيل الدخول
+  1617,58: المتابعة عبر جوجل
+  1825,252: إنشاء حساب
+  1851,581: جديد عندنا؟
+  FIELD bounds=[90,804][885,963] w=795px text='qa27dec.ref1@gmail.com'
+  FIELD bounds=[224,1108][885,1267] w=661px text='••••••••••••••••••••'
+shot 197-tourist-ar-signin-filled-s13
+saved xml 197-tourist-ar-signin-filled-s13
+ md5-ok 197-tourist-ar-signin-filled-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
