@@ -1,1 +1,1 @@
-t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=app_open_signed_in host=2026-12-27T09:58:50Z
+t=1798365530 code=CVVL3Z mail=qa27dec.ref1@gmail.com state=app_closed closed_at=2026-12-27T09:59:52Z pid=[]
