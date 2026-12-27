@@ -6,7 +6,7 @@ android {
     applicationId 'com.joesharmtravel.app'
     minSdk 24
     targetSdk 36
-    // 1.95 (101): the date, money and layout pass from the 1.94 review.
+    // 1.95 (101): the date, money and layout pass from the 1.94 review, with the badge and test fixes.
     versionCode 101
     versionName '1.95'
     // 32-bit x86 is emulator-only and dead on phones: dropping it takes the APK from ~69 MB to ~50 MB.
