@@ -1,0 +1,674 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.98
+##### A. signin s13 (1.3) with the numbers #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+ signin s13:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ --- ALL NODES: SIGNIN198 ---
+ NODE COUNT SIGNIN198: 12
+  402,63: Joe Sharm Travel
+  545,63: أهلاً بعودتك
+  696,58: الإيميل
+  804,90: الإيميل
+  974,58: كلمة السر
+  1108,203: كلمة السر
+  1123,90: إظهار
+  1283,58: نسيت كلمة السر؟
+  1449,58: تسجيل الدخول
+  1617,58: المتابعة عبر جوجل
+  1825,252: إنشاء حساب
+  1851,581: جديد عندنا؟
+  FIELD bounds=[90,804][885,963] w=795px text='الإيميل'
+  FIELD bounds=[203,1108][885,1267] w=682px text='كلمة السر'
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198-tourist-ar-signin-s13 (anchors: كلمة السر الإيميل)
+shot 198-tourist-ar-signin-s13
+saved xml 198-tourist-ar-signin-s13
+ md5-ok 198-tourist-ar-signin-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  PX SIGNIN-EMPTY rows 814-953 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=727-819 w=92px=35.0dp from_left=277.0dp from_right=99.0dp
+    run x=825-848 w=23px=8.8dp from_left=314.3dp from_right=88.0dp
+    run x=855-860 w=5px=1.9dp from_left=325.7dp from_right=83.4dp
+    run x=919-955 w=36px=13.7dp from_left=350.1dp from_right=47.2dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 664px=253.0dp
+    gap 6px=2.3dp
+    gap 7px=2.7dp
+    gap 59px=22.5dp
+    gap 61px=23.2dp
+  PX SIGNIN-EMPTY rows 1118-1257 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=90-103 w=13px=5.0dp from_left=34.3dp from_right=371.8dp
+    run x=108-170 w=62px=23.6dp from_left=41.1dp from_right=346.3dp
+    run x=173-181 w=8px=3.0dp from_left=65.9dp from_right=342.1dp
+    run x=677-748 w=71px=27.0dp from_left=257.9dp from_right=126.1dp
+    run x=755-760 w=5px=1.9dp from_left=287.6dp from_right=121.5dp
+    run x=778-863 w=85px=32.4dp from_left=296.4dp from_right=82.3dp
+    run x=920-954 w=34px=13.0dp from_left=350.5dp from_right=47.6dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 27px=10.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
+    gap 496px=189.0dp
+    gap 7px=2.7dp
+    gap 18px=6.9dp
+    gap 57px=21.7dp
+    gap 62px=23.6dp
+tap field 0 at [487 883]
+tap field 1 at [544 1187]
+ signin filled:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  FIELD bounds=[90,804][885,963] w=795px text='qa27dec.ref1@gmail.com'
+  FIELD bounds=[203,1108][885,1267] w=682px text='••••••••••••••••••••'
+shot 198-tourist-ar-signin-filled-s13
+saved xml 198-tourist-ar-signin-filled-s13
+ md5-ok 198-tourist-ar-signin-filled-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  PX SIGNIN-FILLED rows 814-953 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=280-303 w=23px=8.8dp from_left=106.7dp from_right=295.6dp
+    run x=310-331 w=21px=8.0dp from_left=118.1dp from_right=285.0dp
+    run x=337-360 w=23px=8.8dp from_left=128.4dp from_right=273.9dp
+    run x=365-388 w=23px=8.8dp from_left=139.0dp from_right=263.2dp
+    run x=394-416 w=22px=8.4dp from_left=150.1dp from_right=252.6dp
+    run x=424-446 w=22px=8.4dp from_left=161.5dp from_right=241.1dp
+    run x=452-470 w=18px=6.9dp from_left=172.2dp from_right=232.0dp
+    run x=476-482 w=6px=2.3dp from_left=181.3dp from_right=227.4dp
+    run x=490-505 w=15px=5.7dp from_left=186.7dp from_right=218.7dp
+    run x=508-530 w=22px=8.4dp from_left=193.5dp from_right=209.1dp
+    run x=533-551 w=18px=6.9dp from_left=203.0dp from_right=201.1dp
+    run x=554-567 w=13px=5.0dp from_left=211.0dp from_right=195.0dp
+    run x=581-619 w=38px=14.5dp from_left=221.3dp from_right=175.2dp
+    run x=625-647 w=22px=8.4dp from_left=238.1dp from_right=164.6dp
+    run x=656-693 w=37px=14.1dp from_left=249.9dp from_right=147.0dp
+    run x=700-721 w=21px=8.0dp from_left=266.7dp from_right=136.4dp
+    run x=729-733 w=4px=1.5dp from_left=277.7dp from_right=131.8dp
+    run x=742-746 w=4px=1.5dp from_left=282.7dp from_right=126.9dp
+    run x=754-760 w=6px=2.3dp from_left=287.2dp from_right=121.5dp
+    run x=767-785 w=18px=6.9dp from_left=292.2dp from_right=112.0dp
+    run x=790-814 w=24px=9.1dp from_left=301.0dp from_right=101.0dp
+    run x=822-859 w=37px=14.1dp from_left=313.1dp from_right=83.8dp
+    run x=919-955 w=36px=13.7dp from_left=350.1dp from_right=47.2dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 217px=82.7dp
+    gap 7px=2.7dp
+    gap 6px=2.3dp
+    gap 5px=1.9dp
+    gap 6px=2.3dp
+    gap 8px=3.0dp
+    gap 6px=2.3dp
+    gap 6px=2.3dp
+    gap 8px=3.0dp
+    gap 3px=1.1dp
+    gap 3px=1.1dp
+    gap 3px=1.1dp
+    gap 14px=5.3dp
+    gap 6px=2.3dp
+    gap 9px=3.4dp
+    gap 7px=2.7dp
+    gap 8px=3.0dp
+    gap 9px=3.4dp
+    gap 8px=3.0dp
+    gap 7px=2.7dp
+    gap 5px=1.9dp
+    gap 8px=3.0dp
+    gap 60px=22.9dp
+    gap 61px=23.2dp
+  PX SIGNIN-FILLED rows 1118-1257 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=90-103 w=13px=5.0dp from_left=34.3dp from_right=371.8dp
+    run x=108-170 w=62px=23.6dp from_left=41.1dp from_right=346.3dp
+    run x=173-181 w=8px=3.0dp from_left=65.9dp from_right=342.1dp
+    run x=508-518 w=10px=3.8dp from_left=193.5dp from_right=213.7dp
+    run x=526-536 w=10px=3.8dp from_left=200.4dp from_right=206.9dp
+    run x=544-554 w=10px=3.8dp from_left=207.2dp from_right=200.0dp
+    run x=562-572 w=10px=3.8dp from_left=214.1dp from_right=193.1dp
+    run x=580-590 w=10px=3.8dp from_left=221.0dp from_right=186.3dp
+    run x=598-608 w=10px=3.8dp from_left=227.8dp from_right=179.4dp
+    run x=616-626 w=10px=3.8dp from_left=234.7dp from_right=172.6dp
+    run x=634-644 w=10px=3.8dp from_left=241.5dp from_right=165.7dp
+    run x=652-662 w=10px=3.8dp from_left=248.4dp from_right=158.9dp
+    run x=670-680 w=10px=3.8dp from_left=255.2dp from_right=152.0dp
+    run x=688-698 w=10px=3.8dp from_left=262.1dp from_right=145.1dp
+    run x=706-716 w=10px=3.8dp from_left=269.0dp from_right=138.3dp
+    run x=724-734 w=10px=3.8dp from_left=275.8dp from_right=131.4dp
+    run x=742-752 w=10px=3.8dp from_left=282.7dp from_right=124.6dp
+    run x=760-770 w=10px=3.8dp from_left=289.5dp from_right=117.7dp
+    run x=778-788 w=10px=3.8dp from_left=296.4dp from_right=110.9dp
+    run x=796-806 w=10px=3.8dp from_left=303.2dp from_right=104.0dp
+    run x=814-824 w=10px=3.8dp from_left=310.1dp from_right=97.1dp
+    run x=832-842 w=10px=3.8dp from_left=317.0dp from_right=90.3dp
+    run x=850-863 w=13px=5.0dp from_left=323.8dp from_right=82.3dp
+    run x=920-954 w=34px=13.0dp from_left=350.5dp from_right=47.6dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 27px=10.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
+    gap 327px=124.6dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 8px=3.0dp
+    gap 57px=21.7dp
+    gap 62px=23.6dp
+ TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | qa27dec.ref1@gmail.com | كلمة السر | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
+##### B. home top s13 and the grid cards at 1.3 #####
+tap 'تسجيل الدخول' at [540 1520]
+tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
+tap 'الرئيسية' at [933 2257]
+ home s13:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOME198 ---
+ NODE COUNT HOME198: 23
+  176,486: أهلا بيك
+  233,116: T
+  233,243: الإشعارات
+  233,370: المفضلة
+  233,370: ♡
+  276,486: Test Refund
+  407,42: الفلاتر
+  407,236: دور على رحلة أو جزيرة
+  810,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  996,84: اختيارنا ليك
+  1060,84: مغامرة قارب السرعة
+  1300,251: الأعلى تقييماً
+  1302,42: شوف الكل
+  1752,76: ★ 3.5
+  1752,578: ★ 3.5
+  1867,87: سوبر سفاري
+  1867,589: رحلة مسائية بالمركب
+  2041,87: نصف يوم  ·  فاضل 20 مقعدًا
+  2041,589: نصف يوم  ·  فاضل 18 مقعدًا
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198-tourist-ar-home-top-s13 (anchors: الرئيسية)
+shot 198-tourist-ar-home-top-s13
+saved xml 198-tourist-ar-home-top-s13
+ md5-ok 198-tourist-ar-home-top-s13
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | الرئيسية | استكشف | حجوزاتي | حسابي
+ home scrolled:
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOME198B ---
+ NODE COUNT HOME198B: 20
+  150,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  336,84: اختيارنا ليك
+  400,84: مغامرة قارب السرعة
+  640,251: الأعلى تقييماً
+  642,42: شوف الكل
+  1092,76: ★ 3.5
+  1092,578: ★ 3.5
+  1207,87: سوبر سفاري
+  1207,589: رحلة مسائية بالمركب
+  1381,87: نصف يوم  ·  فاضل 20 مقعدًا
+  1381,589: نصف يوم  ·  فاضل 18 مقعدًا
+  1513,87: ⁧دولار ⁦60⁩⁩
+  1513,589: ⁧دولار ⁦45⁩⁩
+  1730,126: رحلة مركب لجزيرة تيران
+  1849,126: يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3
+  1960,126: ⁧دولار ⁦50⁩⁩
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+  BOUNDS y=150-262 ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  BOUNDS y=336-389 اختيارنا ليك
+  BOUNDS y=400-547 مغامرة قارب السرعة
+  BOUNDS y=640-771 الأعلى تقييماً
+  BOUNDS y=642-768 شوف الكل
+  BOUNDS y=1092-1160 ★ 3.5
+  BOUNDS y=1092-1160 ★ 3.5
+  BOUNDS y=1207-1365 رحلة مسائية بالمركب
+  BOUNDS y=1207-1365 سوبر سفاري
+  BOUNDS y=1381-1497 نصف يوم  ·  فاضل 18 مقعدًا
+  BOUNDS y=1381-1497 نصف يوم  ·  فاضل 20 مقعدًا
+  BOUNDS y=1513-1576 ⁧دولار ⁦45⁩⁩
+  BOUNDS y=1513-1576 ⁧دولار ⁦60⁩⁩
+  BOUNDS y=1730-1838 رحلة مركب لجزيرة تيران
+  BOUNDS y=1849-1944 يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3
+  BOUNDS y=1960-2091 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=2214-2300 استكشف  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 الرئيسية  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 حجوزاتي  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 حسابي  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 20
+shot 198-tourist-ar-home-scrolled-s13
+saved xml 198-tourist-ar-home-scrolled-s13
+ md5-ok 198-tourist-ar-home-scrolled-s13
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+  CARD '\u2067\u2067دولار\xa0\u206640\u2069\u2069  ·  نصف يوم\u2069' x=578-996 w=159.2dp y=150-262
+  CARD 'نصف يوم  ·  فاضل 18 مقعدًا' x=589-995 w=154.7dp y=1381-1497
+  CARD '\u2067دولار\xa0\u206645\u2069\u2069' x=589-995 w=154.7dp y=1513-1576
+  CARD 'نصف يوم  ·  فاضل 20 مقعدًا' x=87-493 w=154.7dp y=1381-1497
+  CARD '\u2067دولار\xa0\u206660\u2069\u2069' x=87-493 w=154.7dp y=1513-1576
+  CARD 'يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ ' x=126-807 w=259.4dp y=1849-1944
+  CARD '\u2067دولار\xa0\u206650\u2069\u2069' x=126-807 w=259.4dp y=1960-2091
+  PX PRICEROW rows 1519-1570 image 1080x2400
+    run x=312-337 w=25px=9.5dp from_left=118.9dp from_right=282.7dp
+    run x=342-368 w=26px=9.9dp from_left=130.3dp from_right=270.9dp
+    run x=392-400 w=8px=3.0dp from_left=149.3dp from_right=258.7dp
+    run x=408-433 w=25px=9.5dp from_left=155.4dp from_right=246.1dp
+    run x=445-461 w=16px=6.1dp from_left=169.5dp from_right=235.4dp
+    run x=477-489 w=12px=4.6dp from_left=181.7dp from_right=224.8dp
+    run x=815-836 w=21px=8.0dp from_left=310.5dp from_right=92.6dp
+    run x=845-869 w=24px=9.1dp from_left=321.9dp from_right=80.0dp
+    run x=894-902 w=8px=3.0dp from_left=340.6dp from_right=67.4dp
+    run x=910-935 w=25px=9.5dp from_left=346.7dp from_right=54.9dp
+    run x=947-963 w=16px=6.1dp from_left=360.8dp from_right=44.2dp
+    run x=979-991 w=12px=4.6dp from_left=373.0dp from_right=33.5dp
+    gap 5px=1.9dp
+    gap 24px=9.1dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+    gap 326px=124.2dp
+    gap 9px=3.4dp
+    gap 25px=9.5dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+  PX PRICEROW rows 1519-1570 image 1080x2400
+    run x=312-337 w=25px=9.5dp from_left=118.9dp from_right=282.7dp
+    run x=342-368 w=26px=9.9dp from_left=130.3dp from_right=270.9dp
+    run x=392-400 w=8px=3.0dp from_left=149.3dp from_right=258.7dp
+    run x=408-433 w=25px=9.5dp from_left=155.4dp from_right=246.1dp
+    run x=445-461 w=16px=6.1dp from_left=169.5dp from_right=235.4dp
+    run x=477-489 w=12px=4.6dp from_left=181.7dp from_right=224.8dp
+    run x=815-836 w=21px=8.0dp from_left=310.5dp from_right=92.6dp
+    run x=845-869 w=24px=9.1dp from_left=321.9dp from_right=80.0dp
+    run x=894-902 w=8px=3.0dp from_left=340.6dp from_right=67.4dp
+    run x=910-935 w=25px=9.5dp from_left=346.7dp from_right=54.9dp
+    run x=947-963 w=16px=6.1dp from_left=360.8dp from_right=44.2dp
+    run x=979-991 w=12px=4.6dp from_left=373.0dp from_right=33.5dp
+    gap 5px=1.9dp
+    gap 24px=9.1dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+    gap 326px=124.2dp
+    gap 9px=3.4dp
+    gap 25px=9.5dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+  PX PRICEROW rows 1966-2085 image 1080x2400
+    run x=598-627 w=29px=11.0dp from_left=227.8dp from_right=172.2dp
+    run x=632-662 w=30px=11.4dp from_left=240.8dp from_right=158.9dp
+    run x=679-702 w=23px=8.8dp from_left=258.7dp from_right=143.6dp
+    run x=709-741 w=32px=12.2dp from_left=270.1dp from_right=128.8dp
+    run x=747-772 w=25px=9.5dp from_left=284.6dp from_right=117.0dp
+    run x=777-804 w=27px=10.3dp from_left=296.0dp from_right=104.8dp
+    run x=807-995 w=188px=71.6dp from_left=307.4dp from_right=32.0dp
+    gap 5px=1.9dp
+    gap 17px=6.5dp
+    gap 7px=2.7dp
+    gap 6px=2.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
+ TXT: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+##### C. the office cancel with a reason (255TNT) #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ filtered 255TNT:
+ ON SCREEN: كل الحجوزات | 255TNT | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 5:53 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+ card body at [540 1241]
+ admin sheet:
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪255TNT‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 27 ديسمبر 2026 · 5:53 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩
+ sheet scrolled:
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[53,1561][1027,1708]"
+  CLICK Button text='تحويل لتاريخ تاني' desc='' bounds="[53,1734][1027,1860]"
+  CLICK Button text='عدّل مكان الاستلام' desc='' bounds="[53,1881][1027,2007]"
+  CLICK Button text='إلغاء الحجز' desc='' bounds="[53,2033][1027,2159]"
+  CLICK TextView text='إغلاق' desc='' bounds="[53,2159][1027,2295]"
+  CLICKABLE COUNT 5
+ --- ALL NODES: SHEET198C ---
+ NODE COUNT SHEET198C: 22
+  179,190: ‪+20 100 000 0000‬
+  184,822: رقم التليفون
+  189,127: كلّم العميل واتساب
+  329,121: 27 ديسمبر 2026 · 5:53 م
+  334,835: وقت الحجز
+  497,53: غير مدفوع
+  497,233: الدفع
+  623,121: الدفع يوم الرحلة
+  628,829: طريقة الدفع
+  773,121: ⁧دولار ⁦50⁩⁩
+  778,810: إجمالي الحجز
+  923,121: ⁧دولار ⁦0⁩⁩
+  928,882: المدفوع
+  1073,121: ⁧دولار ⁦50⁩⁩
+  1078,906: الباقي
+  1295,53: سجل الدفع
+  1431,53: مفيش دفعات متسجلة
+  1561,53: تحصيل الكاش
+  1734,53: تحويل لتاريخ تاني
+  1881,53: عدّل مكان الاستلام
+  2033,53: إلغاء الحجز
+  2159,53: إغلاق
+ --- cancel attempt: admin-255TNT ---
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[53,1561][1027,1708]"
+  CLICK Button text='تحويل لتاريخ تاني' desc='' bounds="[53,1734][1027,1860]"
+  CLICK Button text='عدّل مكان الاستلام' desc='' bounds="[53,1881][1027,2007]"
+  CLICK Button text='إلغاء الحجز' desc='' bounds="[53,2033][1027,2159]"
+  CLICK TextView text='إغلاق' desc='' bounds="[53,2159][1027,2295]"
+  CLICKABLE COUNT 5
+ tapping cancel at [540 2096]
+ dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  255TNT | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+ --- ALL NODES: DIALOG-admin-255TNT ---
+ NODE COUNT DIALOG-admin-255TNT: 7
+  797,193: تلغي الحجز ده؟
+  960,225: Test Refund  ·  255TNT
+  1037,225: رحلة مركب لجزيرة تيران
+  1114,225: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد
+  1292,193: مفيش دفع مسجّل
+  1411,193: خلّي الحجز
+  1553,193: أيوه، الغي
+ no reason field
+tap 'أيوه، الغي' at [539 1615]
+ result:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  255TNT | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحطة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[116,1055][1027,1138]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[116,1181][1027,1264]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[116,1307][1027,1390]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[116,1433][1027,1516]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[116,1559][1027,1642]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[116,1685][1027,1768]"
+  CLICK EditText text='ملاحطة (اختياري)' desc='' bounds="[53,1816][1027,1940]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ --- ALL NODES: RESULT-admin-255TNT ---
+ NODE COUNT RESULT-admin-255TNT: 12
+  840,53: الحجز اتلغى ليه؟
+  962,53: Test Refund  ·  255TNT
+  1055,116: العميل لغى
+  1181,116: العميل مجاش
+  1307,116: ظروف جوية
+  1433,116: المرشد مش متاح
+  1559,116: حجز مكرر
+  1685,116: حجز غلط
+  1816,53: ملاحطة (اختياري)
+  1961,53: اختار سبب عشان تكمل.
+  2033,53: تأكيد الإلغاء
+  2174,53: رجوع
+ --- Firestore / permission lines in logcat ---
+ --- logcat line count: 87664 ---
+ CANCEL NOT CONFIRMED for admin-255TNT
+shot MISS-197-cancel-admin-255TNT
+saved xml MISS-197-cancel-admin-255TNT
+ md5-ok MISS-197-cancel-admin-255TNT
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  255TNT | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحطة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+ TXT: الحجز اتلغى ليه؟ | Test Refund  ·  255TNT | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحطة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+##### D. AR-38: a new booking, the confirm screen to the very end #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ far chip at [918 1512]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ confirm top:
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CKMBUK | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ --- ALL NODES: CONFIRM198 ---
+ NODE COUNT CONFIRM198: 21
+  202,387: Joe Sharm Travel
+  615,89: تم تأكيد الحجز
+  753,89: رحلة مركب لجزيرة تيران
+  857,450: CKMBUK
+  876,327: نسخ
+  990,89: كود الحجز
+  1166,79: حجزك
+  1264,79: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  1269,593: التاريخ
+  1368,79: شخص واحد
+  1373,285: عدد الأشخاص
+  1500,79: ‪GT GT GT‬  ·  لسه هيتأكد
+  1522,617: مكان الاستلام
+  1745,79: الدفع
+  1843,79: ⁧دولار ⁦50⁩⁩
+  1843,197: سعر الفرد
+  1936,79: ⁧دولار ⁦50⁩⁩
+  1941,213: الإجمالي
+  2051,79: كاش بس — تدفع للمرشد يوم الرحلة.
+  2161,68: رجوع للرئيسية
+  2161,553: اعرض حجزي
+ CODE GRABBED: [CKMBUK]
+ CONFIRM CODE: [CKMBUK]
+  BOUNDS y=202-274 Joe Sharm Travel
+  BOUNDS y=615-748 تم تأكيد الحجز
+  BOUNDS y=753-836 رحلة مركب لجزيرة تيران
+  BOUNDS y=857-990 CKMBUK
+  BOUNDS y=876-970 نسخ
+  BOUNDS y=990-1056 كود الحجز
+  BOUNDS y=1166-1238 حجزك
+  BOUNDS y=1264-1347 الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  BOUNDS y=1269-1341 التاريخ
+  BOUNDS y=1368-1451 شخص واحد
+  BOUNDS y=1373-1445 عدد الأشخاص
+  BOUNDS y=1500-1616 ‪GT GT GT‬  ·  لسه هيتأكد
+  BOUNDS y=1522-1594 مكان الاستلام
+  BOUNDS y=1745-1817 الدفع
+  BOUNDS y=1843-1915 سعر الفرد
+  BOUNDS y=1843-1915 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1936-2019 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1941-2013 الإجمالي
+  BOUNDS y=2051-2123 كاش بس — تدفع للمرشد يوم الرحلة.
+  BOUNDS y=2161-2303 اعرض حجزي  <<< UNDER THE BAR
+  BOUNDS y=2161-2303 رجوع للرئيسية  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 21
+shot 198-tourist-ar-confirm-top-s10
+saved xml 198-tourist-ar-confirm-top-s10
+ md5-ok 198-tourist-ar-confirm-top-s10
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CKMBUK | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ confirm bottom:
+ ON SCREEN: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CKMBUK | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ --- ALL NODES: CONFIRMBOT198 ---
+ NODE COUNT CONFIRMBOT198: 20
+  264,89: تم تأكيد الحجز
+  402,89: رحلة مركب لجزيرة تيران
+  506,450: CKMBUK
+  525,327: نسخ
+  639,89: كود الحجز
+  815,79: حجزك
+  913,79: الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  918,593: التاريخ
+  1017,79: شخص واحد
+  1022,285: عدد الأشخاص
+  1149,79: ‪GT GT GT‬  ·  لسه هيتأكد
+  1171,617: مكان الاستلام
+  1394,79: الدفع
+  1492,79: ⁧دولار ⁦50⁩⁩
+  1492,197: سعر الفرد
+  1585,79: ⁧دولار ⁦50⁩⁩
+  1590,213: الإجمالي
+  1700,79: كاش بس — تدفع للمرشد يوم الرحلة.
+  2161,68: رجوع للرئيسية
+  2161,553: اعرض حجزي
+  BOUNDS y=264-397 تم تأكيد الحجز
+  BOUNDS y=402-485 رحلة مركب لجزيرة تيران
+  BOUNDS y=506-639 CKMBUK
+  BOUNDS y=525-619 نسخ
+  BOUNDS y=639-705 كود الحجز
+  BOUNDS y=815-887 حجزك
+  BOUNDS y=913-996 الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  BOUNDS y=918-990 التاريخ
+  BOUNDS y=1017-1100 شخص واحد
+  BOUNDS y=1022-1094 عدد الأشخاص
+  BOUNDS y=1149-1265 ‪GT GT GT‬  ·  لسه هيتأكد
+  BOUNDS y=1171-1243 مكان الاستلام
+  BOUNDS y=1394-1466 الدفع
+  BOUNDS y=1492-1564 سعر الفرد
+  BOUNDS y=1492-1564 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1585-1668 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1590-1662 الإجمالي
+  BOUNDS y=1700-1772 كاش بس — تدفع للمرشد يوم الرحلة.
+  BOUNDS y=2161-2303 اعرض حجزي  <<< UNDER THE BAR
+  BOUNDS y=2161-2303 رجوع للرئيسية  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 20
+shot 198-tourist-ar-confirm-bottom-s10
+saved xml 198-tourist-ar-confirm-bottom-s10
+ md5-ok 198-tourist-ar-confirm-bottom-s10
+ ON SCREEN: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CKMBUK | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ TXT: تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CKMBUK | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+##### E. the customer cancel and its log line #####
+tap 'حجوزاتي' at [409 2267]
+ bookings list:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | محجوز | الرئيسية | استكشف | حسابي
+  CLICKABLE COUNT 0
+ no customer cancel control
+shot MISS-198-customer-ar-cancel-s10
+saved xml MISS-198-customer-ar-cancel-s10
+ md5-ok MISS-198-customer-ar-cancel-s10
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | F7LCZL | وقت الحجز: 27 ديسمبر 2026 · 8:08 م | محجوز | الرئيسية | استكشف | حسابي
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+tap 'إعدادات التطبيق' at [547 1859]
+tap 'سجل النشاط' at [537 641]
+ log after both cancels:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26
+ --- ALL NODES: LOG198 ---
+ NODE COUNT LOG198: 31
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,138: 30 يوم
+  471,324: 7 يوم
+  471,491: حاجزين النهاردة
+  471,805: كل الفترة
+  605,53: اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩
+  682,53: 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin
+  784,53: حجز اتلغى  ·  T2R6DW
+  861,53: 27 ديسمبر 2026 · 10:24 م
+  963,53: حجز اتلغى  ·  F7LCZL
+  1040,53: 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin
+  1142,53: اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩
+  1219,53: 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin
+  1321,53: اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩
+  1398,53: 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  1500,53: اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩
+  1577,53: 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  1679,53: اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩
+  1756,53: 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  1858,53: اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩
+  1935,53: 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  2037,53: اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩
+  2114,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  2216,53: حجز اتلغى  ·  Customer asked  ·  7ZWXGG
+  2293,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  BOUNDS y=197-308 سجل النشاط
+  BOUNDS y=334-450 الحضور
+  BOUNDS y=334-450 الرحلات
+  BOUNDS y=334-450 الفلوس
+  BOUNDS y=334-450 الكل
+  BOUNDS y=334-450 المواعيد
+  BOUNDS y=334-450 الناس
+  BOUNDS y=471-587 30 يوم
+  BOUNDS y=471-587 7 يوم
+  BOUNDS y=471-587 حاجزين النهاردة
+  BOUNDS y=471-587 كل الفترة
+  BOUNDS y=605-677 اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=682-748 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin
+  BOUNDS y=784-856 حجز اتلغى  ·  T2R6DW
+  BOUNDS y=861-927 27 ديسمبر 2026 · 10:24 م
+  BOUNDS y=963-1035 حجز اتلغى  ·  F7LCZL
+  BOUNDS y=1040-1106 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin
+  BOUNDS y=1142-1214 اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1219-1285 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin
+  BOUNDS y=1321-1393 اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1398-1464 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+  BOUNDS y=1500-1572 اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1577-1643 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+  BOUNDS y=1679-1751 اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1756-1822 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  BOUNDS y=1858-1930 اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=1935-2001 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  BOUNDS y=2037-2109 اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩
+  BOUNDS y=2114-2180 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS y=2216-2288 حجز اتلغى  ·  Customer asked  ·  7ZWXGG  <<< UNDER THE BAR
+  BOUNDS y=2293-2337 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 31
+shot 198-admin-ar-activity-final-s10
+saved xml 198-admin-ar-activity-final-s10
+ md5-ok 198-admin-ar-activity-final-s10
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  HZYUKJ  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  WSBHJN  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  BQNNGH  ·  ⁧دولار ⁦50⁩⁩ | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | حجز اتلغى  ·  Customer asked  ·  7ZWXGG | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+no crash
+##### DONE #####
