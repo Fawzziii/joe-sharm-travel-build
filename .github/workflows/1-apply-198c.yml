@@ -1,0 +1,34 @@
+name: 1-apply-198c
+
+# 1.98 third pass: the guest cancel line names the booking code, so the desk reads "cancelled - T2R6DW".
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 third pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICARyMWsCA2RlbHRhLTE5OGMucGF0Y2gAnVLBbtswDL3nKwifHDiWkiJNlgwYinUosKFDgXbAjoMi0Y5aWTQkOV3Rnx/tNM26
+          9RQdLEt8JN97lLFVBWVZ2wRKqraVMWjZKOvlvdopqamR94Rxq0IjU1A7dPLSUWfuEgUUPQY2p+WNrDf4G5ReaX2mhFgsp5vz5TnM
+          ptPFfD4qy/JURqOiKE5mdXEB5Wy5mk+WUAz7Cviqsl450E7FCMcMeB7BYTWi7VKeddZkE+BvPh5//C+KzMVxPMveCSqdLPk+uiF6
+          sL7+pZXX6ByaHl7+Aw9YMfYF+tUwojggpITZ6sMa0hbBWY/gVYNxOGoyuP/pYqIGA2zJmTiBSMO1wfgAAZWJkL22hxJ+nN0uvvzM
+          3vSwPiZGAlWg4MoGjIMp1gj4TGkL7HPLbSt+W33p0DlcwwIowGwOmofAijFwb08QseUz50dx7PFGac/8psqPgt+zsKHOJwZP/w6a
+          jdDEOgZ/9z7vbHrKxkIZkzfDduOveDRdwGvLojyGHKH8dKxxWMqbQKywS9aJa6rFY559u7scnOpHV3fsAuyde/GeEjwGm7jqGjIo
+          AEWN6TvGqGrkV8JM/wCK/UgJhQMAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the guest cancel line carries the booking code'
+          git push origin HEAD:qa-1.20
