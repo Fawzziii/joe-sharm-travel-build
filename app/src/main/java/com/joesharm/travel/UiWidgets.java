@@ -2142,7 +2142,9 @@ abstract class UiWidgets extends UiBase {
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         // "Top rated" only once a review exists; before that the card carries no claim at all.
         if (hasRatings()) {
-            TextView lab = tv(T("home_top_rated"), 12, GOLDTX, true);
+            // The card sits inside the "Top rated" section, so its own tag must say something
+            // else: the section head already carries the ranking.
+            TextView lab = tv(T("our_pick"), 12, GOLDTX, true);
             lab.setGravity(ga);
             lab.setSingleLine(true);
             lab.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -2157,7 +2159,7 @@ abstract class UiWidgets extends UiBase {
         // 56dp holds two lines at 1.3 (2 x 27dp = 54dp), so the title never ends on the edge.
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(-1, dp(56));
         nlp.topMargin = dp(4);
-        col.addView(tripOpenHint(nm, 0xFFC8A24A), nlp);
+        col.addView(nm, nlp);
         // 150 + 104 = the 254dp hero card: 12 + 20 + 4 + 56 + 12 = 104dp of content, never cut.
         f.addView(col, new LinearLayout.LayoutParams(-1, dp(104)));
         tap(f, new Runnable() { public void run() { curTrip = t.id; screen = "trip"; render(); } });

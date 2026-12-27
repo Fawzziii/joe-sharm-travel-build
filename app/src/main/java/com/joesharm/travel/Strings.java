@@ -97,6 +97,7 @@ public class Strings {
   P("auth_or", "or", "или", "oppure", "أو");
   P("auth_forgot", "Forgot password?", "Забыли пароль?", "Password dimenticata?", "نسيت كلمة السر؟");
   P("deleted_user", "Deleted user", "\u0423\u0434\u0430\u043b\u0451\u043d\u043d\u044b\u0439 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c", "Utente eliminato", "\u0645\u0633\u062a\u062e\u062f\u0645 \u0645\u062d\u0630\u0648\u0641");
+  P("our_pick", "Our pick", "Наш выбор", "La nostra scelta", "اختيارنا ليك");
   P("cancel_reason", "Cancellation reason", "\u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u043e\u0442\u043c\u0435\u043d\u044b", "Motivo dell'annullamento", "\u0633\u0628\u0628 \u0627\u0644\u0625\u0644\u063a\u0627\u0621");
   P("auth_hero", "Sea trips, booked in a tap", "Морские поездки в одно касание", "Gite in mare, prenotate con un tocco", "رحلاتك البحرية بلمسة واحدة");
   P("auth_create", "Create your account", "Создайте аккаунт", "Crea il tuo account", "أنشئ حسابك");
