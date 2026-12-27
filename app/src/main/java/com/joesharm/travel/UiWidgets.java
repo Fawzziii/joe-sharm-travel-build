@@ -2214,6 +2214,13 @@ abstract class UiWidgets extends UiBase {
 
 
 
+    /**
+     * 198: a phrase that must never break across two lines. The words inside a label are joined with
+     * U+00A0, so only the separator between the parts is a place the line can wrap.
+     */
+    static String nb(String s) { return s == null ? "" : s.replace(' ', '\u00A0'); }
+
+
     /** Card for the sideways rows: rounded photo with a white price chip, then title and meta on the sand. */
     View rowCard(final Store.Trip t) { return rowCard(t, rowCardW()); }
 
@@ -2227,7 +2234,7 @@ abstract class UiWidgets extends UiBase {
         gbg.setStroke(dp(1), 0xFFEDE6D6);
         c.setBackground(gbg);
         c.setElevation(dp(2));
-        // 197-AR-06: the card is 312dp: 150 photo + 10 + 60 title + 6 + 44 meta + 6 + 24 price + 12.
+        // 197-AR-06: the card is 312dp: 150 photo + 10 + 56 title + 6 + 44 meta + 6 + 28 price + 12.
         // Muse measured the old card at 289dp carrying 312dp of content at font scale 1.3, so the box
         // is the sum of its own parts now.
         c.setMinimumHeight(dp(312));
@@ -2237,7 +2244,7 @@ abstract class UiWidgets extends UiBase {
         // 198: the rating is a pill on the photo - 26dp tall, radius 13, navy at 78%, 8dp in from the
         // reading edge. A fixed height means a bigger font can never cut it.
         if (store.reviewCount(t.id) > 0) {
-            TextView pill = tvExact("\u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 12f, Color.WHITE, true);
+            TextView pill = tvExact("\u2605\u00A0" + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)), 12f, Color.WHITE, true);
             GradientDrawable pg = new GradientDrawable();
             pg.setColor(0xC70A1F33);
             pg.setCornerRadius(dp(13));
@@ -2262,12 +2269,13 @@ abstract class UiWidgets extends UiBase {
         nm.setMaxLines(2);
         nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        // 197-AR-06: 60dp holds two title lines at 1.3.
-        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(60)));
+        // 198: every box inside a fixed card is a fixed height, so no line is ever cut by a measurement.
+        // 56dp holds two title lines at 1.3.
+        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(56)));
         // 134dp of card cannot hold "Full day - 20 seats left", so the narrow card says "20 left".
         // 192-AR-06: the meta keeps two lines - the duration, then the seat count in full. At one
         // line the count was cut to "\u0641\u0627\u0636\u0644 ..." and the number disappeared.
-        String narrowMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t);
+        String narrowMeta = nb(T(t.durKey)) + "  \u00b7  " + nb(seatsLeftLine(t));
         TextView meta = tv(narrowMeta, 13, MUTED, false);
         meta.setMaxLines(2);
         meta.setGravity(ga);
@@ -2279,13 +2287,18 @@ abstract class UiWidgets extends UiBase {
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.CENTER_VERTICAL);
         // 198: the price line carries the price and nothing else - 16sp, no separator, no ellipsis.
-        // The rating moved to a pill on the photo, so it can never take width from the price.
-        TextView price = tvExact(tripMoney(t), 16f, NAVY, true);
-        price.setGravity(ga);
+        // The rating moved to a pill on the photo, so it can never take width from the price. The row
+        // is 28dp and the font padding is off, so the ink sits inside the box at 1.3 instead of being
+        // clipped by it.
+        TextView price = tvExact(nb(tripMoney(t)), 16f, NAVY, true);
+        price.setGravity(ga | Gravity.CENTER_VERTICAL);
         price.setSingleLine(true);
-        priceRow.addView(price, new LinearLayout.LayoutParams(-1, -2));
+        price.setMaxLines(1);
+        price.setEllipsize(null);
+        price.setIncludeFontPadding(false);
+        priceRow.addView(price, new LinearLayout.LayoutParams(-1, -1));
         if (rtl()) mirrorRow(priceRow);
-        LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
+        LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(28));
         lpz.topMargin = dp(6);
         body.addView(priceRow, lpz);
         // The body is as tall as its own lines, not a fixed 120dp: the price row was landing on the
