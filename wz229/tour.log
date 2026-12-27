@@ -1,0 +1,65 @@
+##### A. admin: the المستخدمين row #####
+ font scale now 1.0
+MISS text among: حسابي Profile
+ profile:
+ ON SCREEN: Search… | You aren't signed in | Sign in to start using Discover | Sign in | Discover | Search | Collections | More
+ tap_nth: no match 'المستخدمين' #2
+##### B. admin: the المرشدين والسواقين row #####
+MISS text among: حسابي Profile
+ profile:
+ ON SCREEN: Search… | You aren't signed in | Sign in to start using Discover | Sign in | Discover | Search | Collections | More
+ tap_nth: no match 'المرشدين والسواقين' #1
+##### C. admin: edit trip #####
+MISS text among: حسابي Profile
+ profile:
+ ON SCREEN: Search… | You aren't signed in | Sign in to start using Discover | Sign in | Discover | Search | Collections | More
+MISS text among: الإدارة Manage
+ manage:
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+MISS text among: رحلة مركب لجزيرة تيران Tiran Island boat trip
+ trip detail:
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+MISS text among: ⋯ ⋮ المزيد خيارات
+MISS text among: تعديل Edit
+ MISS edit control
+shot MISS-193-admin-ar-edit-trip-s10
+saved xml MISS-193-admin-ar-edit-trip-s10
+ md5-ok MISS-193-admin-ar-edit-trip-s10
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ TXT: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ --- ALL NODES: EDIT2 ---
+ NODE COUNT EDIT2: 4
+  994,0: Welcome to Chrome
+  1904,63: Add account to device
+  2030,63: Use without an account
+  2188,63: By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+##### D. tourist: cancel the test booking 6Y7289 #####
+MISS text among: حجوزاتي My bookings
+ bookings list:
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ --- ALL NODES: BOOKINGS ---
+ NODE COUNT BOOKINGS: 4
+  994,0: Welcome to Chrome
+  1904,63: Add account to device
+  2030,63: Use without an account
+  2188,63: By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+MISS text among: 6Y7289 رحلة مسائية بالمركب
+MISS text among: 6Y7289 رحلة مسائية بالمركب
+MISS text among: 6Y7289 رحلة مسائية بالمركب
+MISS text among: 6Y7289 رحلة مسائية بالمركب
+ booking detail:
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+ --- ALL NODES: BOOKDETAIL ---
+ NODE COUNT BOOKDETAIL: 4
+  994,0: Welcome to Chrome
+  1904,63: Add account to device
+  2030,63: Use without an account
+  2188,63: By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+MISS text among: إلغاء الحجز Cancel booking
+ MISS cancel control on the booking screen
+shot MISS-192-tourist-ar-cancelled-6Y7289
+saved xml MISS-192-tourist-ar-cancelled-6Y7289
+ md5-ok MISS-192-tourist-ar-cancelled-6Y7289
+ ON SCREEN: Welcome to Chrome | Add account to device | Use without an account | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage
+no crash
+##### DONE #####
