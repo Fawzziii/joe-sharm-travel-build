@@ -1,0 +1,49 @@
+name: 1-apply-197c
+
+# 1.97 second pass: the two hand-built search fields get the gravity, and the activity log takes one
+# snapshot of the loaded bookings for the whole screen instead of a lookup per row.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-197c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.97 second pass
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.97 second pass'
+          git push origin HEAD:qa-1.20
