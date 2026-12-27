@@ -1,1 +1,1 @@
-t=1798362885 code=23M5UY mail=qa27dec.ref1@gmail.com state=app_closed closed_at=2026-12-27T09:15:45Z
+t=1798362885 code=23M5UY mail=qa27dec.ref1@gmail.com state=notification_seen hit=1
