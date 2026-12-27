@@ -1794,7 +1794,9 @@ final class CloudStore {
         m.put("uid", uid());
         m.put("email", "");
         m.put("action", "booking_cancelled");
-        m.put("ref", bookingId);
+        // 198: the line names the code the customer holds, so the desk reads "cancelled - T2R6DW"
+        // instead of a Firestore id. Both shapes fit the rule: 6 or 14 characters, no separators.
+        m.put("ref", codeOf(bookingId));
         m.put("amount", 0);
         db.collection("activity").add(m).addOnFailureListener(e ->
                 android.util.Log.w("JSCancel", "guest cancel line not written: " + e.getMessage()));
