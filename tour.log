@@ -178,3 +178,156 @@ saved xml 198-tourist-ar-signin-filled-s13
 ##### B. home top s13 and the grid cards at 1.3 #####
 tap 'تسجيل الدخول' at [540 1520]
 tap 'تخطي' at [919 329]
+MISS text among: تخطي Skip التالي Next
+tap 'الرئيسية' at [933 2257]
+ home s13:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOME198 ---
+ NODE COUNT HOME198: 23
+  176,486: أهلا بيك
+  233,116: T
+  233,243: الإشعارات
+  233,370: المفضلة
+  233,370: ♡
+  276,486: Test Refund
+  407,42: الفلاتر
+  407,236: دور على رحلة أو جزيرة
+  810,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  996,84: اختيارنا ليك
+  1060,84: مغامرة قارب السرعة
+  1300,251: الأعلى تقييماً
+  1302,42: شوف الكل
+  1752,76: ★ 3.5
+  1752,578: ★ 3.5
+  1867,87: سوبر سفاري
+  1867,589: رحلة مسائية بالمركب
+  2041,87: نصف يوم  ·  فاضل 20 مقعدًا
+  2041,589: نصف يوم  ·  فاضل 18 مقعدًا
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198-tourist-ar-home-top-s13 (anchors: الرئيسية)
+shot 198-tourist-ar-home-top-s13
+saved xml 198-tourist-ar-home-top-s13
+ md5-ok 198-tourist-ar-home-top-s13
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | الرئيسية | استكشف | حجوزاتي | حسابي
+ home scrolled:
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: HOME198B ---
+ NODE COUNT HOME198B: 20
+  150,578: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  336,84: اختيارنا ليك
+  400,84: مغامرة قارب السرعة
+  640,251: الأعلى تقييماً
+  642,42: شوف الكل
+  1092,76: ★ 3.5
+  1092,578: ★ 3.5
+  1207,87: سوبر سفاري
+  1207,589: رحلة مسائية بالمركب
+  1381,87: نصف يوم  ·  فاضل 20 مقعدًا
+  1381,589: نصف يوم  ·  فاضل 18 مقعدًا
+  1513,87: ⁧دولار ⁦60⁩⁩
+  1513,589: ⁧دولار ⁦45⁩⁩
+  1730,126: رحلة مركب لجزيرة تيران
+  1849,126: يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3
+  1960,126: ⁧دولار ⁦50⁩⁩
+  2214,16: حسابي
+  2214,278: حجوزاتي
+  2214,540: استكشف
+  2214,802: الرئيسية
+  BOUNDS y=150-262 ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩
+  BOUNDS y=336-389 اختيارنا ليك
+  BOUNDS y=400-547 مغامرة قارب السرعة
+  BOUNDS y=640-771 الأعلى تقييماً
+  BOUNDS y=642-768 شوف الكل
+  BOUNDS y=1092-1160 ★ 3.5
+  BOUNDS y=1092-1160 ★ 3.5
+  BOUNDS y=1207-1365 رحلة مسائية بالمركب
+  BOUNDS y=1207-1365 سوبر سفاري
+  BOUNDS y=1381-1497 نصف يوم  ·  فاضل 18 مقعدًا
+  BOUNDS y=1381-1497 نصف يوم  ·  فاضل 20 مقعدًا
+  BOUNDS y=1513-1576 ⁧دولار ⁦45⁩⁩
+  BOUNDS y=1513-1576 ⁧دولار ⁦60⁩⁩
+  BOUNDS y=1730-1838 رحلة مركب لجزيرة تيران
+  BOUNDS y=1849-1944 يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3
+  BOUNDS y=1960-2091 ⁧دولار ⁦50⁩⁩
+  BOUNDS y=2214-2300 استكشف  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 الرئيسية  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 حجوزاتي  <<< UNDER THE BAR
+  BOUNDS y=2214-2300 حسابي  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 20
+shot 198-tourist-ar-home-scrolled-s13
+saved xml 198-tourist-ar-home-scrolled-s13
+ md5-ok 198-tourist-ar-home-scrolled-s13
+ ON SCREEN: ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 18 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦60⁩⁩ | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ 3.3 | ⁧دولار ⁦50⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+  CARD '\u2067\u2067دولار\xa0\u206640\u2069\u2069  ·  نصف يوم\u2069' x=578-996 w=159.2dp y=150-262
+  CARD 'نصف يوم  ·  فاضل 18 مقعدًا' x=589-995 w=154.7dp y=1381-1497
+  CARD '\u2067دولار\xa0\u206645\u2069\u2069' x=589-995 w=154.7dp y=1513-1576
+  CARD 'نصف يوم  ·  فاضل 20 مقعدًا' x=87-493 w=154.7dp y=1381-1497
+  CARD '\u2067دولار\xa0\u206660\u2069\u2069' x=87-493 w=154.7dp y=1513-1576
+  CARD 'يوم كامل  ·  فاضل 20 مقعدًا  ·  ★ ' x=126-807 w=259.4dp y=1849-1944
+  CARD '\u2067دولار\xa0\u206650\u2069\u2069' x=126-807 w=259.4dp y=1960-2091
+  PX PRICEROW rows 1519-1570 image 1080x2400
+    run x=312-337 w=25px=9.5dp from_left=118.9dp from_right=282.7dp
+    run x=342-368 w=26px=9.9dp from_left=130.3dp from_right=270.9dp
+    run x=392-400 w=8px=3.0dp from_left=149.3dp from_right=258.7dp
+    run x=408-433 w=25px=9.5dp from_left=155.4dp from_right=246.1dp
+    run x=445-461 w=16px=6.1dp from_left=169.5dp from_right=235.4dp
+    run x=477-489 w=12px=4.6dp from_left=181.7dp from_right=224.8dp
+    run x=815-836 w=21px=8.0dp from_left=310.5dp from_right=92.6dp
+    run x=845-869 w=24px=9.1dp from_left=321.9dp from_right=80.0dp
+    run x=894-902 w=8px=3.0dp from_left=340.6dp from_right=67.4dp
+    run x=910-935 w=25px=9.5dp from_left=346.7dp from_right=54.9dp
+    run x=947-963 w=16px=6.1dp from_left=360.8dp from_right=44.2dp
+    run x=979-991 w=12px=4.6dp from_left=373.0dp from_right=33.5dp
+    gap 5px=1.9dp
+    gap 24px=9.1dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+    gap 326px=124.2dp
+    gap 9px=3.4dp
+    gap 25px=9.5dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+  PX PRICEROW rows 1519-1570 image 1080x2400
+    run x=312-337 w=25px=9.5dp from_left=118.9dp from_right=282.7dp
+    run x=342-368 w=26px=9.9dp from_left=130.3dp from_right=270.9dp
+    run x=392-400 w=8px=3.0dp from_left=149.3dp from_right=258.7dp
+    run x=408-433 w=25px=9.5dp from_left=155.4dp from_right=246.1dp
+    run x=445-461 w=16px=6.1dp from_left=169.5dp from_right=235.4dp
+    run x=477-489 w=12px=4.6dp from_left=181.7dp from_right=224.8dp
+    run x=815-836 w=21px=8.0dp from_left=310.5dp from_right=92.6dp
+    run x=845-869 w=24px=9.1dp from_left=321.9dp from_right=80.0dp
+    run x=894-902 w=8px=3.0dp from_left=340.6dp from_right=67.4dp
+    run x=910-935 w=25px=9.5dp from_left=346.7dp from_right=54.9dp
+    run x=947-963 w=16px=6.1dp from_left=360.8dp from_right=44.2dp
+    run x=979-991 w=12px=4.6dp from_left=373.0dp from_right=33.5dp
+    gap 5px=1.9dp
+    gap 24px=9.1dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+    gap 326px=124.2dp
+    gap 9px=3.4dp
+    gap 25px=9.5dp
+    gap 8px=3.0dp
+    gap 12px=4.6dp
+    gap 16px=6.1dp
+  PX PRICEROW rows 1966-2085 image 1080x2400
+    run x=598-627 w=29px=11.0dp from_left=227.8dp from_right=172.2dp
+    run x=632-662 w=30px=11.4dp from_left=240.8dp from_right=158.9dp
+    run x=679-702 w=23px=8.8dp from_left=258.7dp from_right=143.6dp
+    run x=709-741 w=32px=12.2dp from_left=270.1dp from_right=128.8dp
+    run x=747-772 w=25px=9.5dp from_left=284.6dp from_right=117.0dp
+    run x=777-804 w=27px=10.3dp from_left=296.0dp from_right=104.8dp
+    run x=807-995 w=188px=71.6dp from_left=307.4dp from_right=32.0dp
+    gap 5px=1.9dp
+    gap 17px=6.5dp
+    gap 7px=2.7dp
+    gap 6px=2.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
