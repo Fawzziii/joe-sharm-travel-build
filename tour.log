@@ -162,3 +162,8 @@ saved xml OK-198c-admin-ar-reason-sheet
  TXT: كل الحجوزات | 6JMHUF | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: by by by | وقت الحجز: 27 ديسمبر 2026 · 11:00 م | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | مستحق استرداد | اتحصّل بواسطة Joe Sharm Admin  ·  1:32 ص | سجل الدفع:  +⁧دولار ⁦50⁩⁩ | الرئيسية | الإدارة | الحجوزات | حسابي
 ##### B. the log after the paid cancel #####
 MISS text among: حسابي Profile
+MISS text among: إعدادات التطبيق App settings
+shot MISS-198c-admin-ar-activity-s10
+saved xml MISS-198c-admin-ar-activity-s10
+ md5-ok MISS-198c-admin-ar-activity-s10
+ ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
