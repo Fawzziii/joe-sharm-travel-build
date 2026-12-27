@@ -1,0 +1,276 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+##### A. can the deleted account sign in again? #####
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+ FOCUS after launch: com.joesharmtravel.app
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+MISS text among: Sign in تسجيل الدخول
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+ MISS exact 'Sign in'
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+MISS field 0
+MISS field 1
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-signin-filled-s10
+saved xml 193-del4-signin-filled-s10
+ md5-ok 193-del4-signin-filled-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+MISS text among: Sign in تسجيل الدخول
+ bottom CTA at [540 1359]
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-signin-attempt-s10
+saved xml 193-del4-signin-attempt-s10
+ md5-ok 193-del4-signin-attempt-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: SIGNIN-ATTEMPT ---
+ NODE COUNT SIGNIN-ATTEMPT: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS +14s: com.joesharmtravel.app
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-signin-attempt2-s10
+saved xml 193-del4-signin-attempt2-s10
+ md5-ok 193-del4-signin-attempt2-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: SIGNIN-ATTEMPT2 ---
+ NODE COUNT SIGNIN-ATTEMPT2: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS +26s: com.joesharmtravel.app
+ GREP wrong/not found/invalid/Error/error/deleted/Welcome/Continue as guest/Sign in: NONE
+##### B. admin: HKZD2S now #####
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+ FOCUS after launch: com.joesharmtravel.app
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+MISS text among: Sign in تسجيل الدخول
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+ MISS exact 'Sign in'
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+MISS field 0
+MISS field 1
+ WARN email may not have landed
+MISS text among: Sign in تسجيل الدخول
+ bottom CTA at [540 1359]
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+ post-login:
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ FOCUS after login: com.joesharmtravel.app
+MISS text among: Skip Next Got it Continue
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-admin-after-signin-s10
+saved xml 193-del4-admin-after-signin-s10
+ md5-ok 193-del4-admin-after-signin-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-AFTER-SIGNIN ---
+ NODE COUNT ADMIN-AFTER-SIGNIN: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+MISS text among: Bookings حجوزاتي
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-admin-bookings-s10
+saved xml 193-del4-admin-bookings-s10
+ md5-ok 193-del4-admin-bookings-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-BOOKINGS ---
+ NODE COUNT ADMIN-BOOKINGS: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ CARD STATUS: NONE
+ ANR dialog on screen (try 1)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 2)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 3)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 4)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 5)
+ tapping Wait at [540 1359]
+ ANR dialog on screen (try 6)
+ tapping Wait at [540 1359]
+shot 193-del4-admin-search-s10
+saved xml 193-del4-admin-search-s10
+ md5-ok 193-del4-admin-search-s10
+ ON SCREEN: Pixel Launcher isn't responding | Close app | Wait
+ --- ALL NODES: ADMIN-SEARCH ---
+ NODE COUNT ADMIN-SEARCH: 3
+  1068,133: Pixel Launcher isn't responding
+  1170,70: Close app
+  1296,70: Wait
+ FOCUS: com.joesharmtravel.app
+ CARD STATUS: NONE
+ GREP HKZD2S/Tiran/Test Delete/Deleted user/Pickup point/Booked on: NONE
+no crash
+##### DONE #####
