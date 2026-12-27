@@ -1909,7 +1909,7 @@ final class CloudStore {
             String why = (reasonKey != null && !reasonKey.trim().isEmpty()) ? reasonKey.trim()
                     : ((reason == null || reason.trim().isEmpty()) ? "" : reason.trim());
             String act = why.isEmpty() ? "booking_cancelled" : "booking_cancelled: " + why;
-            logActivity(act.length() > 60 ? act.substring(0, 60) : act, id, 0);
+            logActivity(act.length() > 60 ? act.substring(0, 60) : act, codeOf(id), 0);
             done.ok(v);
         }).addOnFailureListener(done::fail);
     }
@@ -1921,7 +1921,7 @@ final class CloudStore {
         m.put("noShowBy", by == null ? "" : (by.length() > 60 ? by.substring(0, 60) : by));
         m.put("noShowAt", System.currentTimeMillis());
         db.collection("bookings").document(bookingId).update(m)
-                .addOnSuccessListener(v -> { logActivity("booking_no_show", bookingId, 0); done.ok(null); })
+                .addOnSuccessListener(v -> { logActivity("booking_no_show", codeOf(bookingId), 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
     }
 
@@ -1933,7 +1933,7 @@ final class CloudStore {
         m.put("noShowBy", "");
         m.put("noShowAt", 0L);
         db.collection("bookings").document(bookingId).update(m)
-                .addOnSuccessListener(v -> { logActivity("booking_no_show_undo", bookingId, 0); done.ok(null); })
+                .addOnSuccessListener(v -> { logActivity("booking_no_show_undo", codeOf(bookingId), 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
     }
 
@@ -2049,7 +2049,7 @@ final class CloudStore {
         // without reading the stamp.
         m.put("status", "used");
         db.collection("bookings").document(bookingId).update(m)
-                .addOnSuccessListener(v -> { logActivity("ticket_checked_in", bookingId, 0); done.ok(null); })
+                .addOnSuccessListener(v -> { logActivity("ticket_checked_in", codeOf(bookingId), 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
     }
 
@@ -2065,7 +2065,7 @@ final class CloudStore {
         String act = why.isEmpty() ? "check_in_reset" : "check_in_reset: " + why;
         final String line = act.length() > 60 ? act.substring(0, 60) : act;
         db.collection("bookings").document(bookingId).update(m)
-                .addOnSuccessListener(v -> { logActivity(line, bookingId, 0); done.ok(null); })
+                .addOnSuccessListener(v -> { logActivity(line, codeOf(bookingId), 0); done.ok(null); })
                 .addOnFailureListener(done::fail);
     }
 
@@ -2081,6 +2081,13 @@ final class CloudStore {
     }
 
 
+    /** 197-AR-41: the log stores the code the customer holds, never the Firestore document id. */
+    String codeOf(String bookingId){
+        if(bookingId==null||bookingId.isEmpty())return "";
+        for(Store.Booking b:bookings)
+            if(b!=null&&bookingId.equals(b.id)&&b.code!=null&&!b.code.isEmpty())return b.code;
+        return bookingId;
+    }
     /** One line in the admin activity log. Fire and forget: a failed log never blocks the action. */
     void logActivity(String action,String ref,long amount){
         if(me==null||!isAdmin())return;

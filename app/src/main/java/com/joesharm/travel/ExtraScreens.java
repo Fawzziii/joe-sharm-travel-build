@@ -432,7 +432,8 @@ abstract class ExtraScreens extends TouristScreens {
         TextView dl = tv(L4("Your booking", "\u0412\u0430\u0448\u0430 \u0431\u0440\u043e\u043d\u044c", "La tua prenotazione", "\u062d\u062c\u0632\u0643"), 13, TEAL, true);
         dl.setGravity(ga);
         dc.addView(dl);
-        dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
+        // 197-AR-43: the label is one word; the value carries the date and the hour.
+        dc.addView(kvRow(L4("Date", "\u0414\u0430\u0442\u0430", "Data", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e"),
                 tv(Dates.fmt(lastWhen, LN[li]), 15, NAVY, true)), lp(10));
         dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
                 tv(peopleCount(lastCount), 15, NAVY, true)), lp(8));

@@ -58,8 +58,9 @@ abstract class UiHelpers extends UiWidgets {
         // A trip with no reviews has no rating yet; printing 0.0 makes a new trip look badly rated.
         int rvc = store.reviewCount(t.id);
         if (rvc > 0) {
-            body.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f (%d)",
-                    store.avgRating(t.id), rvc), 11, 0xFFF0A22E, true), lp(3));
+            // 197-AR-06: the card carries the average only; the count is on the trip screen.
+            body.addView(tv(String.format(java.util.Locale.US, "\u2605 %.1f",
+                    store.avgRating(t.id)), 11, 0xFFF0A22E, true), lp(3));
         } else {
             // A new trip has no rating yet, so say that instead of a word the tourist has to guess.
             body.addView(tv(T("no_reviews"), 12, MUTED, false), lp(3));

@@ -1057,8 +1057,9 @@ abstract class TouristScreens extends AuthScreens {
         body.addView(cname);
         LinearLayout meta = new LinearLayout(this);
         meta.setGravity(Gravity.CENTER_VERTICAL);
+        // 197-AR-06: no review count on a card - it lives on the trip screen only.
         String rt = store.reviewCount(t.id) > 0
-                ? String.format(java.util.Locale.US, "\u2605 %.1f (%d)  \u00b7  ", store.avgRating(t.id), store.reviewCount(t.id)) : "";
+                ? String.format(java.util.Locale.US, "\u2605 %.1f  \u00b7  ", store.avgRating(t.id)) : "";
         String when = firstDep == null
                 ? L4("No upcoming departures", "\u041d\u0435\u0442 \u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u0434\u0430\u0442", "Nessuna data in arrivo", "\u0645\u0641\u064a\u0634 \u0645\u0648\u0627\u0639\u064a\u062f \u062c\u0627\u064a\u0629")
                 : Dates.fmt(firstDep.start, LN[li]) + "  \u00b7  " + T(t.durKey);

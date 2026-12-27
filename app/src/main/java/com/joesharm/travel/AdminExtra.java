@@ -654,11 +654,19 @@ class AdminExtra {
             if (from > 0 && ts < from) continue;
             if (shown++ >= 80) break;
             String ref = r.get("ref") == null ? "" : String.valueOf(r.get("ref"));
+            // 197-AR-41: the line used to print the booking's Firestore id, which the desk cannot
+            // match to anything. It prints the code the customer holds, and the amount when one was
+            // stored (cash collected, a price change).
+            String refShown = bookingCodeOf(m, ref);
+            long amt = 0;
+            Object amtObj = r.get("amount");
+            if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
+            String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
             String who = actorName(m, r.get("email") == null ? "" : String.valueOf(r.get("email")));
             LinearLayout row = new LinearLayout(m);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, m.dp(7), 0, m.dp(7));
-            row.addView(m.tv(activityLabel(m, action) + (ref.isEmpty() ? "" : "  \u00b7  " + ref), 13, MainActivity.INK, true));
+            row.addView(m.tv(activityLabel(m, action) + (refShown.isEmpty() ? "" : "  \u00b7  " + refShown) + amtShown, 13, MainActivity.INK, true));
             row.addView(m.tv((ts > 0 ? Dates.ts(ts, MainActivity.LN[m.li]) : "") + (who.isEmpty() ? "" : "  \u00b7  " + who),
                     12, MainActivity.MUTED, false), m.lp(2));
             host.addView(row);
@@ -666,6 +674,18 @@ class AdminExtra {
         if (shown == 0) host.addView(m.tv(m.T("no_activity"), 13, MainActivity.MUTED, false), m.lp(10));
     }
 
+
+    /**
+     * 197-AR-41: a booking id in the log becomes the code the customer holds, whenever the booking is
+     * still in the loaded list. An old line that stored the id keeps showing it when nothing matches.
+     */
+    static String bookingCodeOf(MainActivity m, String ref) {
+        if (ref == null || ref.isEmpty()) return "";
+        if (m.store == null || m.store.cloud == null) return ref;
+        for (Store.Booking b : m.store.cloud.bookings())
+            if (b != null && ref.equals(b.id) && b.code != null && !b.code.isEmpty()) return b.code;
+        return ref;
+    }
 
     /** Which filter a log line belongs to, read off its code. */
     static String actKindOf(String action) {

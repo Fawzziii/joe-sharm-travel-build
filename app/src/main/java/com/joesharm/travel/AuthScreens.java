@@ -402,14 +402,9 @@ abstract class AuthScreens extends UiHelpers {
         email.setAutofillHints(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS);
         final EditText pass = glassField(T("password"), true, InputType.TYPE_CLASS_TEXT);
         final EditText phone = signup ? glassField(T("phone"), false, InputType.TYPE_CLASS_PHONE) : null;
-        // 194-AR-13: the box is laid out right to left while its value is Latin, so bidi read the
-        // paragraph as LTR and put the text at the far edge, 218dp from the icon. ANY_RTL keeps
-        // the value starting at the icon on the right and growing left.
-        if (rtl()) {
-            android.view.View[] authFields = {name, email, pass, phone};
-            for (android.view.View af : authFields)
-                if (af != null) af.setTextDirection(android.view.View.TEXT_DIRECTION_ANY_RTL);
-        }
+        // 197-AR-13: the field's gravity is set once in field() - right in Arabic, left otherwise -
+        // so the value starts beside the icon on every screen. Setting the direction alone left the
+        // value at the far edge: Muse measured a 70dp gap between the text and the icon.
         if (phone != null) phoneField(phone);
         final TextView phoneErr = tv(T("err_phone_empty"), 12, RED, false);
         phoneErr.setVisibility(View.GONE);

@@ -1008,7 +1008,8 @@ abstract class UiWidgets extends UiBase {
         c.setElevation(dp(2));
         // A2-02: 328x104, 16dp padding, a 72dp photo, a single-line title and the price at 20sp.
         c.setPadding(dp(16), dp(16), dp(16), dp(16));
-        c.setMinimumHeight(dp(104));
+        // 197-AR-06: 130dp, and the meta keeps two lines instead of cutting the rating.
+        c.setMinimumHeight(dp(130));
         LinearLayout summary = new LinearLayout(this);
         summary.setGravity(Gravity.CENTER_VERTICAL);
         FrameLayout ph = photo(t.photos().get(0), 72, 14, false);
@@ -1024,12 +1025,13 @@ abstract class UiWidgets extends UiBase {
         // A3-02/A8-03: the rating belongs on the meta line, not floating at the far edge.
         // QA: the same star was drawn twice on this card - once here and once in the badge beside
         // it. The line keeps the star and takes the count the badge used to carry.
+        // 197-AR-06: two lines on the wide card, and no count - the rating reads "* 3.5" and the
+        // number of reviews stays on the trip screen.
         String wideMeta = T(t.durKey) + "  \u00b7  " + seatsLeftLine(t)
                 + (store.reviewCount(t.id) > 0
-                   ? "  \u00b7  \u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))
-                     + " (" + store.reviewCount(t.id) + ")" : "");
+                   ? "  \u00b7  \u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id)) : "");
         TextView ty = tv(wideMeta, 13, MUTED, false);
-        ty.setGravity(ga); ty.setMaxLines(1);
+        ty.setGravity(ga); ty.setMaxLines(2);
         ty.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout metaRow2 = new LinearLayout(this);
         metaRow2.setGravity(Gravity.CENTER_VERTICAL);
@@ -2224,16 +2226,17 @@ abstract class UiWidgets extends UiBase {
         gbg.setStroke(dp(1), 0xFFEDE6D6);
         c.setBackground(gbg);
         c.setElevation(dp(2));
-        // A2-04 + 194-AR-06: the card is 264dp at the least - the photo, the title, two meta lines
-        // and the price line - so a longer meta or a bigger font never pushes the price off the edge.
-        c.setMinimumHeight(dp(264));
+        // 197-AR-06: the card is 312dp: 150 photo + 10 + 60 title + 6 + 44 meta + 6 + 24 price + 12.
+        // Muse measured the old card at 289dp carrying 312dp of content at font scale 1.3, so the box
+        // is the sum of its own parts now.
+        c.setMinimumHeight(dp(312));
         int w = dp(widthDp);
-        FrameLayout ph = photoTop(t.photos().get(0), 112, 20, true);
+        FrameLayout ph = photoTop(t.photos().get(0), 150, 20, true);
         scrim(ph, 64, false);
-        c.addView(ph, new LinearLayout.LayoutParams(w, dp(112)));
+        c.addView(ph, new LinearLayout.LayoutParams(w, dp(150)));
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(dp(12), dp(4), dp(12), dp(12));
+        body.setPadding(dp(12), dp(10), dp(12), dp(12));
         int ga = rtl() ? Gravity.RIGHT : Gravity.LEFT;
         TextView nm = tv(t.title(li).trim(), 15, INK, true);
         nm.setGravity(ga);
@@ -2242,7 +2245,8 @@ abstract class UiWidgets extends UiBase {
         nm.setMaxLines(2);
         nm.setMinLines(2);
         nm.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(44)));
+        // 197-AR-06: 60dp holds two title lines at 1.3.
+        body.addView(nm, new LinearLayout.LayoutParams(-1, dp(60)));
         // 134dp of card cannot hold "Full day - 20 seats left", so the narrow card says "20 left".
         // 192-AR-06: the meta keeps two lines - the duration, then the seat count in full. At one
         // line the count was cut to "\u0641\u0627\u0636\u0644 ..." and the number disappeared.
@@ -2257,17 +2261,29 @@ abstract class UiWidgets extends UiBase {
         // The price has its own 24dp line, and the New badge follows it 8dp later - never in its place.
         LinearLayout priceRow = new LinearLayout(this);
         priceRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView price = tvExact(tripMoney(t), 17f, NAVY, true);
+        // 197-AR-06: the review count is gone from every card - "(2) 3.5 * 45 dollars" never fits
+        // 157dp at 1.3, and the count lives on the trip screen only. A rated card reads
+        // "* 3.5 - 45 dollars" in one TextView; an unrated card keeps its price and the New chip.
+        int rvc = store.reviewCount(t.id);
+        TextView price;
+        if (rvc > 0) {
+            price = tvExact("\u2605 " + String.format(java.util.Locale.US, "%.1f", store.avgRating(t.id))
+                    + "  \u00b7  " + tripMoney(t), 15f, NAVY, true);
+            priceRow.addView(price, new LinearLayout.LayoutParams(-1, -2));
+        } else {
+            price = tvExact(tripMoney(t), 17f, NAVY, true);
+            priceRow.addView(price, new LinearLayout.LayoutParams(-2, -2));
+            LinearLayout badge = ratingBadge(t);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
+            blp.leftMargin = dp(8);
+            priceRow.addView(badge, blp);
+        }
         price.setGravity(ga);
         price.setSingleLine(true);
-        priceRow.addView(price, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout badge = ratingBadge(t);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
-        blp.leftMargin = dp(8);
-        priceRow.addView(badge, blp);
+        price.setEllipsize(android.text.TextUtils.TruncateAt.END);
         if (rtl()) mirrorRow(priceRow);
         LinearLayout.LayoutParams lpz = new LinearLayout.LayoutParams(-1, dp(24));
-        lpz.topMargin = dp(8);
+        lpz.topMargin = dp(6);
         body.addView(priceRow, lpz);
         // The body is as tall as its own lines, not a fixed 120dp: the price row was landing on the
         // card's bottom edge and being cut in half. The title always takes two lines, so every card

@@ -420,6 +420,8 @@ abstract class BookingScreens extends ExtraScreens {
         box.setMinimumHeight(dp(56));
         box.setPadding(dp(16), 0, dp(16), 0);
         final EditText num = new EditText(this);
+        // 197-AR-13: a field built by hand gets the same gravity as every other field.
+        num.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         num.setInputType(InputType.TYPE_CLASS_NUMBER);
         num.setTextColor(INK);
         num.setTextSize(20);
@@ -653,12 +655,16 @@ abstract class BookingScreens extends ExtraScreens {
 
         // 3. what the booking covers
         LinearLayout dc = whiteCard(16);
-        dc.addView(kvRow(L4("Date and departure", "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043c\u044f", "Data e partenza", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0648\u0639\u062f"),
+        // 197-AR-43: one word - the value already carries the date and the hour, and the two-word
+        // label wrapped onto a second line at font scale 1.3.
+        dc.addView(kvRow(L4("Date", "\u0414\u0430\u0442\u0430", "Data", "\u0627\u0644\u062a\u0627\u0631\u064a\u062e"),
                 tv(Dates.fmt(k.date, LN[li]), 15, NAVY, true)), lp(8));
         dc.addView(kvRow(L4("Number of people", "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0435\u043b\u043e\u0432\u0435\u043a", "Numero di persone", "\u0639\u062f\u062f \u0627\u0644\u0623\u0634\u062e\u0627\u0635"),
                 tv(peopleCount(k.seats), 15, NAVY, true)), lp(8));
         if (!place.isEmpty())
-            dc.addView(kvRow(T("pickup"), tv(place, 15, NAVY, true)), lp(8));
+            // 197-AR-44: a long pickup place wraps to two lines inside 44dp instead of being cut at
+            // the card edge. Not a one-line ellipsis - the tourist needs the whole place.
+            dc.addView(kvRowTall(T("pickup"), tv(place, 15, NAVY, true)), lp(8));
         if (k.ts > 0)
             dc.addView(kvRow(L4("Booked on", "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043e", "Prenotato il", "\u0627\u062a\u062d\u062c\u0632 \u0641\u064a"),
                     tv(bookedOnValue(k), 15, NAVY, true)), lp(8));
@@ -1460,6 +1466,8 @@ abstract class BookingScreens extends ExtraScreens {
         box.setMinimumHeight(dp(56));
         box.setPadding(dp(16), 0, dp(16), 0);
         final EditText num = new EditText(this);
+        // 197-AR-13: a field built by hand gets the same gravity as every other field.
+        num.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         num.setInputType(InputType.TYPE_CLASS_NUMBER);
         num.setTextColor(INK);
         num.setTextSize(20);

@@ -2203,6 +2203,10 @@ abstract class UiBase extends Activity {
         g.setStroke(dp(1), 0xFFEDE6D6);
         e.setBackground(g);
         e.setPadding(dp(16), dp(14), dp(16), dp(14));
+        // 197-AR-13: the paragraph direction was never the bug - the gravity was. The box is laid out
+        // right to left while its value is Latin, so a LEFT gravity pinned the value to the far edge
+        // and left 70dp of dead space before the icon. Every field in the app is built here.
+        e.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         return e;
     }
 
