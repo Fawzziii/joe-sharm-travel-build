@@ -1849,6 +1849,11 @@ final class CloudStore {
      * record reads the same in every language; the readable text is what the activity line says.
      */
     void adminCancel(String id, final String reasonKey, final String reason, final long refundChoice, Done<Void> done){
+        adminCancel(id, reasonKey, reason, refundChoice, "", done);
+    }
+
+    /** 198: the same cancel with the desk's optional note, which the booking keeps for the record. */
+    void adminCancel(String id, final String reasonKey, final String reason, final long refundChoice, final String note, Done<Void> done){
         if(!isAdmin()){done.fail(new IllegalStateException("Admin access required."));return;}
         DocumentReference b=db.collection("bookings").document(id);
         tx(tx->{
@@ -1884,12 +1889,19 @@ final class CloudStore {
             // The reason belongs to the cancel record, not only to the log stream: the desk asks
             // "why was this cancelled" months later, and a stream is not a record.
             if (reasonKey != null && !reasonKey.trim().isEmpty()) upd.put("cancelReason", reasonKey.trim());
+            // 198: the desk's note is optional, and it is capped where the rules cap it.
+            if (note != null && !note.trim().isEmpty()) {
+                String nt = note.trim();
+                upd.put("cancelNote", nt.length() > 200 ? nt.substring(0, 200) : nt);
+            }
             android.util.Log.d("JSCancel", "adminCancel actingBy=" + writeUid() + " ownerUid=" + booking.uid);
             upd.put("cancelledAt",System.currentTimeMillis());
             // refundSetAt is the worker's watermark for "a refund was decided": it is written with
             // the decision so a closed app learns the amount, and a later edit moves it forward.
+            // 198: the watermark is only written when money actually moves. A zero here was what the
+            // rules refused, and a zero says nothing the refundAmount row does not already say.
             if(decided){ upd.put("refundAmount",refund); upd.put("refunded",refund==0);
-                upd.put("refundSetAt",System.currentTimeMillis()); }
+                if(refund>0) upd.put("refundSetAt",System.currentTimeMillis()); }
             tx.update(b,upd);
             if(ds.exists()){
                 Long left=ds.getLong("seatsLeft");

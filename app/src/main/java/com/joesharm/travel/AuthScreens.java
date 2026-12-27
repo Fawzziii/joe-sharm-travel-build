@@ -1088,8 +1088,9 @@ abstract class AuthScreens extends UiHelpers {
             public void onClick(View v) {
                 dlg.dismiss();
                 if (busy) return;
-                // A paid booking needs a reason before it is cancelled: the money has to be explained.
-                if (byAdmin && paidBooking) { cancelReasonSheet(k); return; }
+                // 198: every desk cancel names a reason, paid or not - the reason is the record, and
+                // the sheet states the money itself. The customer's own cancel path is unchanged.
+                if (byAdmin) { cancelReasonSheet(k); return; }
                 busy = true;
                 CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
@@ -1206,19 +1207,34 @@ abstract class AuthScreens extends UiHelpers {
         try { return Long.parseLong(s.trim()); } catch (Exception e) { return -1; }
     }
 
-    /** The five reasons the desk may cancel for. One tap picks it, and it goes into the log. */
+    /**
+     * 198: the desk cancels for one of six reasons. Nothing is preselected - a wrong reason picked
+     * for the desk is worse than none - the note is optional, and the money is stated, never chosen.
+     * Choice then confirm are the only two taps: the confirm sends one write carrying the reason, the
+     * note and the refund the sheet showed, so a cancel can never land without its reason.
+     */
     void cancelReasonSheet(final Store.Booking k) {
+        final long paid = k.paidUsd();
+        Store.Trip trip = store.trip(k.tripId);
+        final long refund = Math.max(0, Math.min(paid,
+                Store.refundDue(k, trip != null, trip == null || trip.am == null ? "" : trip.am, cancelHours())));
         LinearLayout f = new LinearLayout(this);
         f.setOrientation(LinearLayout.VERTICAL);
         f.setPadding(dp(20), dp(20), dp(20), dp(12));
         f.addView(tv(T("cancel_reason_q"), 20, NAVY, true));
         f.addView(tv(friendlyName(k.name) + "  \u00b7  " + k.code, 13, MUTED, false), lp(4));
+        // The money row: paid says what goes back; unpaid has no row at all, never "0 dollars".
+        if (paid > 0) {
+            TextView moneyRow = tv(String.format(java.util.Locale.US, T("will_refund"), money(refund)), 14, 0xFF8A6A1F, true);
+            moneyRow.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+            f.addView(moneyRow, lp(8));
+        }
         final Dialog dlg = sheet(f);
-        final String[] keys = {"reason_customer", "reason_weather", "reason_breakdown", "reason_illness", "reason_other"};
+        final String[] keys = {"reason_customer_cancelled", "reason_customer_no_show", "reason_weather",
+                "reason_guide_unavailable", "reason_duplicate", "reason_wrong_booking"};
         final int[] chosen = {-1};
         final TextView[] rings = new TextView[keys.length];
         final TextView hint = tv(T("pick_reason"), 13, MUTED, false);
-        // CX03: cancelling is not a positive action, so it is a red link, never a gold button.
         final TextView confirm = tv(T("confirm_cancellation"), 15, 0xFF9AA0A6, true);
         confirm.setGravity(Gravity.CENTER);
         confirm.setPadding(dp(8), dp(14), dp(8), dp(8));
@@ -1235,8 +1251,8 @@ abstract class AuthScreens extends UiHelpers {
                     rings[i].setText(on ? "\u2713" : "");
                     rings[i].setTextColor(Color.WHITE);
                 }
-                hint.setVisibility(chosen[0] < 0 ? View.VISIBLE : View.GONE);
                 boolean ready = chosen[0] >= 0;
+                hint.setVisibility(ready ? View.GONE : View.VISIBLE);
                 confirm.setTextColor(ready ? 0xFFC0392B : 0xFF9AA0A6);
                 confirm.setPaintFlags(ready
                         ? (confirm.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG)
@@ -1247,7 +1263,7 @@ abstract class AuthScreens extends UiHelpers {
             final int idx = i;
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setMinimumHeight(dp(52));
+            row.setMinimumHeight(dp(48));
             row.addView(tv(T(keys[i]), 15, INK, false), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView ring = tv("", 13, Color.WHITE, true);
             ring.setGravity(Gravity.CENTER);
@@ -1260,27 +1276,31 @@ abstract class AuthScreens extends UiHelpers {
             });
             f.addView(row);
         }
+        // Optional, two lines, 44dp: the desk writes a sentence when there is one worth writing.
+        final EditText note = field(T("cancel_note_hint"), false);
+        note.setSingleLine(false);
+        note.setMinLines(2);
+        note.setMaxLines(2);
+        note.setMinHeight(dp(44));
+        f.addView(note, lp(10));
         f.addView(hint, lp(8));
         confirm.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if (chosen[0] < 0) return;
-                if (busy) return;
+                if (chosen[0] < 0 || busy) return;
                 dlg.dismiss();
-                // The desk's request is not in flight yet: the refund sheet is the next step, and it
-                // owns the busy flag from the moment it sends. Setting it here made the second
-                // sheet's confirm a dead button - it returned on a flag that was already true.
+                busy = true;
                 final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
                     public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
                     public void fail(Exception e) { busy = false; showError(e); }
                 };
-                // The money is decided before the booking leaves: a cancel with no decision is a
-                // promise nobody made. The amount is in the choice, so the desk sees it first.
-                refundDecisionSheet(k, keys[chosen[0]], T(keys[chosen[0]]), after);
+                // One write, and the booking is still confirmed until it lands: the reason, the note
+                // and the refund go together, so no cancel exists without its reason.
+                store.adminCancel(k.id, keys[chosen[0]], T(keys[chosen[0]]),
+                        refund, note.getText().toString().trim(), after);
             }
         });
         f.addView(confirm, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        // "Cancel" inside a cancel sheet reads as the action, not as going back. It says Back.
         TextView back = tv(T("back"), 15, NAVY, true);
         back.setGravity(Gravity.CENTER);
         back.setPadding(0, dp(12), 0, dp(6));

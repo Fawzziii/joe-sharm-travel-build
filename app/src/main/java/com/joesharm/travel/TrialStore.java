@@ -110,6 +110,8 @@ final class TrialStore {
     void adminCancel(String id,String reason,CloudStore.Done<Void>d){ adminCancel(id,d); }
     /** The desk's refund decision travels with the cancel; -1 means it was never made. */
     void adminCancel(String id,String reason,long refund,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,reason,refund,d);}
+    /** 198: the desk's cancel with its optional note, forwarded as it stands. */
+    void adminCancel(String id,String reasonKey,String reason,long refund,String note,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,reasonKey,reason,refund,note,d);}
     /** The desk's cancel with the reason key it picked: the key is what the booking keeps. */
     void adminCancel(String id,String reasonKey,String reason,long refund,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,reasonKey,reason,refund,d);}
     void adminCancel(String id,CloudStore.Done<Void>d){if(cloud==null){if(local.cancel(id))d.ok(null);else d.fail(new IllegalStateException("Cannot cancel"));}else cloud.adminCancel(id,d);}

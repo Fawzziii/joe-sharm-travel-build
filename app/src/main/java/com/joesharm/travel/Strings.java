@@ -895,7 +895,16 @@ public class Strings {
         P("pick_refund", "Pick a refund decision to continue.", "Выберите решение по возврату, чтобы продолжить.", "Scegli una decisione sul rimborso per continuare.", "اختار قرار الاسترداد عشان تكمل.");
         P("confirm_cancellation", "Confirm cancellation", "\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u043e\u0442\u043c\u0435\u043d\u0443", "Conferma annullamento", "\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0625\u0644\u063a\u0627\u0621");
         P("reason_customer", "Customer asked", "\u041f\u0440\u043e\u0441\u044c\u0431\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430", "Richiesta del cliente", "\u0637\u0644\u0628 \u0627\u0644\u0639\u0645\u064a\u0644");
-        P("reason_weather", "Bad weather", "\u041f\u043b\u043e\u0445\u0430\u044f \u043f\u043e\u0433\u043e\u0434\u0430", "Maltempo", "\u0633\u0648\u0621 \u0627\u0644\u062c\u0648");
+        P("reason_weather", "Bad weather", "\u041f\u043b\u043e\u0445\u0430\u044f \u043f\u043e\u0433\u043e\u0434\u0430", "Maltempo", "\u0638\u0631\u0648\u0641 \u062c\u0648\u064a\u0629");
+        // 198: the six reasons the desk cancels for, the money line, and the optional note.
+        P("reason_customer_cancelled", "Customer cancelled", "\u041a\u043b\u0438\u0435\u043d\u0442 \u043e\u0442\u043c\u0435\u043d\u0438\u043b", "Il cliente ha annullato", "\u0627\u0644\u0639\u0645\u064a\u0644 \u0644\u063a\u0649");
+        P("reason_customer_no_show", "Customer did not show up", "\u041a\u043b\u0438\u0435\u043d\u0442 \u043d\u0435 \u043f\u0440\u0438\u0448\u0451\u043b", "Il cliente non si \u00e8 presentato", "\u0627\u0644\u0639\u0645\u064a\u0644 \u0645\u062c\u0627\u0634");
+        P("reason_guide_unavailable", "Guide unavailable", "\u0413\u0438\u0434 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d", "Guida non disponibile", "\u0627\u0644\u0645\u0631\u0634\u062f \u0645\u0634 \u0645\u062a\u0627\u062d");
+        P("reason_duplicate", "Duplicate booking", "\u0414\u0443\u0431\u043b\u0438\u043a\u0430\u0442 \u0431\u0440\u043e\u043d\u0438", "Prenotazione doppia", "\u062d\u062c\u0632 \u0645\u0643\u0631\u0631");
+        P("reason_wrong_booking", "Wrong booking", "\u041e\u0448\u0438\u0431\u043e\u0447\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c", "Prenotazione sbagliata", "\u062d\u062c\u0632 \u063a\u0644\u0637");
+        P("will_refund", "Will refund %1$s", "\u0412\u0435\u0440\u043d\u0451\u043c %1$s", "Rimborso %1$s", "\u0647\u064a\u062a\u0631\u062f %1$s");
+        P("cancel_note_hint", "Note (optional)", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430 (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)", "Nota (facoltativa)", "\u0645\u0644\u0627\u062d\u0637\u0629 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)");
+        P("cancel_note_lbl", "Note", "\u0417\u0430\u043c\u0435\u0442\u043a\u0430", "Nota", "\u0645\u0644\u0627\u062d\u0637\u0629");
         P("reason_breakdown", "Boat or engine problem", "\u041f\u043e\u043b\u043e\u043c\u043a\u0430", "Guasto", "\u0639\u0637\u0644");
         P("reason_illness", "Illness", "\u0411\u043e\u043b\u0435\u0437\u043d\u044c", "Malattia", "\u0645\u0631\u0636");
         P("reason_other", "Other", "\u0414\u0440\u0443\u0433\u043e\u0435", "Altro", "\u0623\u062e\u0631\u0649");

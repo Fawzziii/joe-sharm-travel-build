@@ -124,11 +124,14 @@ abstract class BookingScreens extends ExtraScreens {
             if (T("admin_generic").equals(by) && k.name != null && !k.name.isEmpty()) by = k.name;
             drow(who, T("cancelled_by"), by, INK);
         }
-        if (!live && k.cancelReason != null && !k.cancelReason.isEmpty()) {
+        // 198: the reason is the desk's record. "Customer did not show up" is an internal sentence,
+        // so the customer's own booking reads "cancelled" and nothing else.
+        if (!live && staffUi() && k.cancelReason != null && !k.cancelReason.isEmpty()) {
             // The desk stores the reason as a key, so the row reads in the reader's language; a
             // value written some other way is shown as it is rather than swallowed.
             String why = k.cancelReason.startsWith("reason_") ? T(k.cancelReason) : k.cancelReason;
             drow(who, T("cancel_reason"), why, INK);
+            if (k.cancelNote != null && !k.cancelNote.isEmpty()) drow(who, T("cancel_note_lbl"), k.cancelNote, INK);
         }
         f.addView(who, lp(0));
 
