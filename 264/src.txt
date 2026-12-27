@@ -1,0 +1,3 @@
+apk 1.98c from the repo
+/tmp/apk/v264.apk 6868600
+fb9087e3daf5224867f36d0fbb2406120ba054d8cad31086748419007dc82071  /tmp/apk/v264.apk
