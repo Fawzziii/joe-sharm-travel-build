@@ -1,0 +1,24 @@
+name: 1-tag-198
+
+# Moves the v1.98 tag onto the commit the APK was built from. The release was created from a draft
+# that had been opened on the branch head, which carries only workflow files; the shipped bytes and
+# the source commit must agree, so the tag is forced back to 1f732b6.
+on:
+  push:
+    paths: ['.github/workflows/1-tag-198.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Move v1.98 to 1f732b6
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/v1.98" \
+            -f sha=1f732b626061110d99d4c40f1454cb74b57ff8b4 -F force=true --jq '.object.sha'
