@@ -1,0 +1,64 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.98
+##### A. signin s13 (1.3) with the numbers #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+ signin s13:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ --- ALL NODES: SIGNIN198 ---
+ NODE COUNT SIGNIN198: 12
+  402,63: Joe Sharm Travel
+  545,63: أهلاً بعودتك
+  696,58: الإيميل
+  804,90: الإيميل
+  974,58: كلمة السر
+  1108,203: كلمة السر
+  1123,90: إظهار
+  1283,58: نسيت كلمة السر؟
+  1449,58: تسجيل الدخول
+  1617,58: المتابعة عبر جوجل
+  1825,252: إنشاء حساب
+  1851,581: جديد عندنا؟
+  FIELD bounds=[90,804][885,963] w=795px text='الإيميل'
+  FIELD bounds=[203,1108][885,1267] w=682px text='كلمة السر'
+ FOCUS: com.joesharmtravel.app
+ OK screen for 198-tourist-ar-signin-s13 (anchors: كلمة السر الإيميل)
+shot 198-tourist-ar-signin-s13
+saved xml 198-tourist-ar-signin-s13
+ md5-ok 198-tourist-ar-signin-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+  PX SIGNIN-EMPTY rows 814-953 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=727-819 w=92px=35.0dp from_left=277.0dp from_right=99.0dp
+    run x=825-848 w=23px=8.8dp from_left=314.3dp from_right=88.0dp
+    run x=855-860 w=5px=1.9dp from_left=325.7dp from_right=83.4dp
+    run x=919-955 w=36px=13.7dp from_left=350.1dp from_right=47.2dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 664px=253.0dp
+    gap 6px=2.3dp
+    gap 7px=2.7dp
+    gap 59px=22.5dp
+    gap 61px=23.2dp
+  PX SIGNIN-EMPTY rows 1118-1257 image 1080x2400
+    run x=58-63 w=5px=1.9dp from_left=22.1dp from_right=387.0dp
+    run x=90-103 w=13px=5.0dp from_left=34.3dp from_right=371.8dp
+    run x=108-170 w=62px=23.6dp from_left=41.1dp from_right=346.3dp
+    run x=173-181 w=8px=3.0dp from_left=65.9dp from_right=342.1dp
+    run x=677-748 w=71px=27.0dp from_left=257.9dp from_right=126.1dp
+    run x=755-760 w=5px=1.9dp from_left=287.6dp from_right=121.5dp
+    run x=778-863 w=85px=32.4dp from_left=296.4dp from_right=82.3dp
+    run x=920-954 w=34px=13.0dp from_left=350.5dp from_right=47.6dp
+    run x=1016-1021 w=5px=1.9dp from_left=387.0dp from_right=22.1dp
+    gap 27px=10.3dp
+    gap 5px=1.9dp
+    gap 3px=1.1dp
+    gap 496px=189.0dp
+    gap 7px=2.7dp
+    gap 18px=6.9dp
+    gap 57px=21.7dp
+    gap 62px=23.6dp
