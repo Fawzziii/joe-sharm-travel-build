@@ -2,6 +2,11 @@ package com.joesharm.travel;
 
 import java.util.Locale;
 
+/**
+ * The strings that depend on the currency rather than on the language: the Arabic name of the
+ * currency in words, and the isolate that keeps the digits beside it in order. The Arabic money
+ * shape is pinned by AppTest.arabicMoneyLabel.
+ */
 final class LocalizedLabels {
     private LocalizedLabels() {}
 
