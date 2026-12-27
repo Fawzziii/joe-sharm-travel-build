@@ -180,3 +180,10 @@ shot 198b-tourist-ar-signin-s13
 saved xml 198b-tourist-ar-signin-s13
  md5-ok 198b-tourist-ar-signin-s13
  ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ TXT: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟ | إنشاء حساب
+##### D. office cancel of 255TNT with a reason #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
