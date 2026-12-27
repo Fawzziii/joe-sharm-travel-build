@@ -209,3 +209,17 @@ tap 'حجوزاتي' at [409 2257]
   2214,540: استكشف
   2214,802: الرئيسية
  ticket control at [540 1477]
+ after the ticket tap:
+ ON SCREEN: التذكرة | T2R6DW | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+  CLICK Button text='إغلاق' desc='' bounds="[106,2108][974,2284]"
+  CLICKABLE COUNT 1
+ --- ALL NODES: TICKET197 ---
+ NODE COUNT TICKET197: 4
+  870,53: التذكرة
+  1735,95: T2R6DW
+  1892,95: رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص
+  2108,106: إغلاق
+shot 197-tourist-ar-ticket-s13
+saved xml 197-tourist-ar-ticket-s13
+ md5-ok 197-tourist-ar-ticket-s13
+ ON SCREEN: التذكرة | T2R6DW | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
