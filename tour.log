@@ -1,0 +1,47 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.97
+##### A. signin s13 FIRST (1.3) #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+ signin s13:
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+ --- ALL NODES: SIGNIN197 ---
+ NODE COUNT SIGNIN197: 12
+  402,63: Joe Sharm Travel
+  545,63: أهلاً بعودتك
+  696,58: الإيميل
+  804,90: الإيميل
+  974,58: كلمة السر
+  1108,224: كلمة السر
+  1123,90: إظهار
+  1283,58: نسيت كلمة السر؟
+  1449,58: تسجيل الدخول
+  1617,58: المتابعة عبر جوجل
+  1825,252: إنشاء حساب
+  1851,581: جديد عندنا؟
+  BOUNDS y=402-540 Joe Sharm Travel
+  BOUNDS y=545-653 أهلاً بعودتك
+  BOUNDS y=696-793 الإيميل
+  BOUNDS y=804-963 الإيميل
+  BOUNDS y=974-1097 كلمة السر
+  BOUNDS y=1108-1267 كلمة السر
+  BOUNDS y=1123-1251 إظهار
+  BOUNDS y=1283-1417 نسيت كلمة السر؟
+  BOUNDS y=1449-1591 تسجيل الدخول
+  BOUNDS y=1617-1788 المتابعة عبر جوجل
+  BOUNDS y=1825-1985 إنشاء حساب
+  BOUNDS y=1851-1959 جديد عندنا؟
+  BOUNDS NODE COUNT 12
+  FIELD bounds=[90,804][885,963] w=795px text='الإيميل'
+  FIELD bounds=[224,1108][885,1267] w=661px text='كلمة السر'
+ FOCUS: com.joesharmtravel.app
+ OK screen for 197-tourist-ar-signin-s13 (anchors: كلمة السر الإيميل)
+shot 197-tourist-ar-signin-s13
+saved xml 197-tourist-ar-signin-s13
+ md5-ok 197-tourist-ar-signin-s13
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | الإيميل | كلمة السر | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
