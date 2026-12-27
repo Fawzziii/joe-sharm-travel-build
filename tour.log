@@ -124,3 +124,11 @@ shot MISS-197-admin-ar-activity-s10
 saved xml MISS-197-admin-ar-activity-s10
  md5-ok MISS-197-admin-ar-activity-s10
  ON SCREEN: Search… | Discover | Snapshot | Search | Collections | More
+ TXT: Search… | Discover | Snapshot | Search | Collections | More
+##### C. the customer cancel from the live card in the list #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
