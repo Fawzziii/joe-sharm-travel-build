@@ -1,0 +1,40 @@
+name: 1-apply-194e
+
+# 192-AR-15 (Arabic year merging into the clock), 192-AR-16 (one clock order), 192-AR-20 (em dash
+# between two sentences). Two source files, one commit.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-194e.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the date and copy fixes
+        run: |
+          cat > /tmp/f.b64 <<'B64'
+          H4sIAG3xMGsC/81VW2/bNhR+96840JMF2zJ1sWynGNBsa57WYmiCAgP6QomUzUQiNYqKYwz77zukpFjOXGwJBqw2QJHnpnP5+ImJooDFYicM0CWt62Wj82VF
+          hVze00e6zFW1vFe82VNdLY2mj7xc/kwNbwKrhuzVLhMhGX+CqEgI3+ZBQLaMhBGBkJA0SSaLxeINeUxms9lbcnn/HhZROl/DDNcwBDzXbVaKHPKSNg04U/hj
+          AsPv1mghd8DoEX4AyQ9wK6q65NbuRumKmmlNzRxKlftB0QmY/+5v/jkaPHxqq28F8fZXVeX9c5yK6geuvxmFXgixGEJoblotXSkz8OBrS0i2xg0evrYRSVO7
+          fU50kG57A0Kuid12GbybzIawyyWE22hx/XkRrq7A7DkcOdVAJXMHFxAOXHOouN7ZIoQ0CpTkINsqw2qmXkSidejBwnmEcKCN3Z29Y69aDapwFpI/GaipNn4A
+          H2i+h0YwDqIBYRpQBwm6lXNolDPOBBNAy53SwuwryKmUysC9EtKqq+D0FlFgKlR7Af+9pWUzLanc+X4/+64ba9uCvoN9ey63Ir0aVa85ZQ14m6uYQF152ABX
+          vtIMq+ePXB8Pe2zQHAvDA3h1BdbWG+X2huGdT+wsYxfyzwngn72eDn5U6gHneJtrzuUreeGCb08QYZEXbJUFAdIDS1L+FoK4FP01THHJ31JGmhLLGfaxsZxB
+          swY9ctOzxrkbIDq5xIF/eEKjQTjiFJYHlLEvgh+mD4+f1WH6SzL17pShJV5fO7gk3Ng1iewac7fG3d5aOFPe26bR2q5J4vYrt+ZOsnqpTajnz09pDD/zOM26
+          AlzgjwjN4/TBn0OUzOHT9Zff5mB0y32UlPU0JP6YlxDyd4jzmh4rLg2UAnGd8VLJHV7h7gLmVDOENl66XtBYbsi4OWBjni2eCSNrjVHY/BNx3WFDbbfQrtnj
+          VcSEbcd+sicly+NwGzAJF2HXWjpQXWx7Y3raQAqtg6HF0bi5mWt37va0k4N7MLeSk1HcTWZ90iadfDVkMQpbjPzIaKIERiN1AePEqeNOEcFJFq9Gr8phFJeP
+          1OuRQ1fAxlV6q0oFuZKGSiNOfdpRKKnrEwVRwk4oLRUwXlqpMHToUprEJxDFCbjDxh3iUb29QVQ4l9DptzACXnICZNypO7gWnRF166Yzgpew7TwiNoL5NkAk
+          Q4j4JE83N8n1aoU3Ewokbe5f5OOIIB8fFDQIUi5z3rjPA5XAK0QI4qj79FSCsRIxg1gdQDzglFFDoRC8ZM2Ilv8FNCMSJv8/NF0W3zU0+z79R9Ac6v3OoHnp
+          G2Ch01Fr6r8wabj5Fc2QmqfM6edw4RmdU3L2HJnlI8r+C1WHt4/4CwAA
+          B64
+          base64 -d /tmp/f.b64 | gunzip > /tmp/f.patch
+          git apply --recount --whitespace=nowarn /tmp/f.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.94: Arabic year no longer merges into the clock; one clock order; em dash between sentences'
+          git push origin HEAD:qa-1.20
