@@ -1,0 +1,112 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.95
+##### A. cancel GNXSAP (scroll to top first) #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ list top:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مسائية بالمركب | محجوز | B9VZVL | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر 2026 | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:01 م | الإجمالي | ⁧دولار ⁦45⁩⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 2S5YYN | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | الرئيسية | استكشف | حسابي
+ no cancel button found for GNXSAP
+shot MISS-195-cancel-GNXSAP
+saved xml MISS-195-cancel-GNXSAP
+ md5-ok MISS-195-cancel-GNXSAP
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مسائية بالمركب | محجوز | B9VZVL | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر 2026 | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:01 م | الإجمالي | ⁧دولار ⁦45⁩⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 2S5YYN | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | الرئيسية | استكشف | حسابي
+ TXT: حجوزاتي | رحلات جاية | رحلة مسائية بالمركب | محجوز | B9VZVL | ⁨Test Refund⁩  ·  شخص واحد | الأحد، 27 ديسمبر 2026 | ⁦5:30⁩ م | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 1:01 م | الإجمالي | ⁧دولار ⁦45⁩⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 2S5YYN | وقت الحجز: 27 ديسمبر 2026 · 1:00 م | الرئيسية | استكشف | حسابي
+##### B. the activity log screen #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [544 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+tap 'إعدادات التطبيق' at [547 1859]
+ app settings:
+ ON SCREEN: → | بيانات النشاط | مين عمل إيه، والأدمن بس اللي يشوفه | سجل النشاط | ‹ | التواصل | اسم النشاط | Joe Sharm Travel | رقم المرشد | +201015194515 | الدعم | الإلغاء | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+tap 'سجل النشاط' at [537 641]
+ activity log:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل المواعيد | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8a
+ --- ALL NODES: ACTIVITY ---
+ NODE COUNT ACTIVITY: 29
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,100: 30 يوم
+  471,286: 7 يوم
+  471,453: حاجزين النهاردة
+  471,767: كل المواعيد
+  605,53: اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ
+  682,53: 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin
+  784,53: اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl
+  861,53: 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin
+  963,53: اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs
+  1040,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  1142,53: booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  1267,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  1369,53: اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m
+  1446,53: 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+  1548,53: booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  1673,53: 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin
+  1775,53: اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU
+  1852,53: 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin
+  1954,53: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  2079,53: 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin
+  2181,53: اتحصّل كاش  ·  F1wJfkxUlK8acFeco7yh
+  2258,53: 22 ديسمبر 2026 · 3:05 م  ·  Joe Sharm Admin
+shot 195-admin-ar-activity-s10
+saved xml 195-admin-ar-activity-s10
+ md5-ok 195-admin-ar-activity-s10
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل المواعيد | حاجزين النهاردة | 7 يوم | 30 يوم | اتحصّل كاش  ·  hFMn9ZkT34hjeRpquiIQ | 27 ديسمبر 2026 · 5:07 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  YE7qjtvFAzvjhRUOqdIl | 27 ديسمبر 2026 · 1:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  6ZWyZ7h20FTLkOanneFs | 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8a
+ activity scrolled:
+ ON SCREEN: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  F1wJfkxUlK8acFeco7yh | 22 ديسمبر 2026 · 3:05 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 ديسمبر 2026 · 2:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  j7IzrSNixE4ltWYTwB2h | 22 ديسمبر 2026 · 2:00 م  ·  Joe Shar
+ --- ALL NODES: ACTIVITY2 ---
+ NODE COUNT ACTIVITY2: 22
+  171,53: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin
+  234,53: booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m
+  359,53: 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin
+  461,53: اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m
+  538,53: 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin
+  640,53: booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU
+  765,53: 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin
+  867,53: اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU
+  944,53: 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin
+  1046,53: booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh
+  1171,53: 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin
+  1273,53: اتحصّل كاش  ·  F1wJfkxUlK8acFeco7yh
+  1350,53: 22 ديسمبر 2026 · 3:05 م  ·  Joe Sharm Admin
+  1452,53: booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h
+  1577,53: 22 ديسمبر 2026 · 2:03 م  ·  Joe Sharm Admin
+  1679,53: اتحصّل كاش  ·  j7IzrSNixE4ltWYTwB2h
+  1756,53: 22 ديسمبر 2026 · 2:00 م  ·  Joe Sharm Admin
+  1858,53: booking_cancelled: Customer asked  ·  8w9OA3Pp8kRW3cSzZfMS
+  1983,53: 22 ديسمبر 2026 · 1:16 م  ·  Joe Sharm Admin
+  2085,53: اتحصّل كاش  ·  8w9OA3Pp8kRW3cSzZfMS
+  2162,53: 22 ديسمبر 2026 · 1:12 م  ·  Joe Sharm Admin
+  2264,53: booking_cancelled: Customer asked  ·  2qqzO2DleGjZLLc6JJ85
+shot 195-admin-ar-activity-scrolled-s10
+saved xml 195-admin-ar-activity-scrolled-s10
+ md5-ok 195-admin-ar-activity-scrolled-s10
+ ON SCREEN: 26 ديسمبر 2026 · 7:47 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:20 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  5sBrLYZ4w9qKHjdpYU9m | 22 ديسمبر 2026 · 5:17 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:59 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  iGV74QORYxo5qMVIeOHU | 22 ديسمبر 2026 · 3:55 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  F1wJfkxUlK8acFeco7yh | 22 ديسمبر 2026 · 3:08 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  F1wJfkxUlK8acFeco7yh | 22 ديسمبر 2026 · 3:05 م  ·  Joe Sharm Admin | booking_cancelled: Customer asked  ·  j7IzrSNixE4ltWYTwB2h | 22 ديسمبر 2026 · 2:03 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  j7IzrSNixE4ltWYTwB2h | 22 ديسمبر 2026 · 2:00 م  ·  Joe Shar
+no crash
+##### DONE #####
