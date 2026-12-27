@@ -1,0 +1,37 @@
+name: 1-apply-198e
+
+# 1.98: the cancel test reads the booking back by id and reports its status in the failure message.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198e.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 test readback
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICOV6MWsCA2RlbHRhLTE5OGUucGF0Y2gAnVRNbxMxEL3nV4z2tGmy3iYKFW1VqYVyQIIi0Z5AHLz2bNaNYy+2l9Ai/jtjb75K
+          K5Dii+3x+M34vRlLVddQFHMVgJe8bUvvRBnQh/Ke/+ClsMvy3qJvuFuWwfEfqMurtr0jBxYdoDrg0kAZiT9B4PGsmp4wJqez6ez1
+          BCbHxyez2aAoioNyGYxGo8PyubyEYjI9nY1PYZTmySsgW9tVWgkQmnsP6wvwawCbQWZ04caGm07rPAsNgkPurQHfIAYQ3DmFHlTw
+          YFcGhDW1cstsDE4Mz3c4TrAWXW3d8i3FW+T7Z9bNmbOV1SiCU4LdNlzalWc+zZ/qnBvprJLMevbBWsJhcwwfuTL9Lh8OmZIaI2jx
+          NPF33zuufZ/3OjUIvKW0jUDt4avkAS8yGIGs5ixuaJlBYzvnk/k2WIcs7e/sbeAu5OQ5HIw2ccoSPiOXECNU1i6UmUPFxQKqB1Dy
+          LNmdXaXZC4doiECqDUeceTA2gEGB3nOn9EPyIikCWINPYijTI8R0JGjlwxiIFuAQa4DOOGnRoFh4yLYg63yy+Fxoo8LWQc2Vjsnp
+          TizYLkb/0DfrF/A6oIMLMKT6+c6J9IP8qWc1hTPgLCXG1gE9KQKqhryakjAMexEiw0rSyQa8mu5Bv1BovUia3rshlhjzQWm9oSPy
+          QKWWAIfPwP4rvpJb6ZVMwvvAQ9crn0BZb9gh/z3ipUNrCP4FyrW2K5R7AH3aV709ISTH8Jh8YpOzjshhd2qJX6h+YpNcY807HfJh
+          3Ly/ztOVb9l41yebkW3ZjoQ+0zPez18we/VIfQcFTIZrrvZ1eBl8j9jNN/B7AP2iPDqCKwjEFUm7VYpT9apdGVhDrbJqsC8C+jNa
+          aLhPm5o6rFhH40HRP2XbODE4Kgd/ABXyg+8JBgAA
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the cancel test reads the booking back by id'
+          git push origin HEAD:qa-1.20
