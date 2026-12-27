@@ -89,3 +89,11 @@ shot 198c-admin-ar-activity-after-paid-cancel
 saved xml 198c-admin-ar-activity-after-paid-cancel
  md5-ok 198c-admin-ar-activity-after-paid-cancel
  ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  العميل مجاش  ·  6JMHUF | 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  6JMHUF  ·  ⁧دولار ⁦50⁩⁩ | 28 ديسمبر 2026 · 1:32 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  BFL95Y  ·  ⁧دولار ⁦50⁩⁩ | 28 ديسمبر 2026 · 12:38 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  العميل لغى  ·  255TNT | 28 ديسمبر 2026 · 12:32 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 دي
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  العميل مجاش  ·  6JMHUF | 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  6JMHUF  ·  ⁧دولار ⁦50⁩⁩ | 28 ديسمبر 2026 · 1:32 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  BFL95Y  ·  ⁧دولار ⁦50⁩⁩ | 28 ديسمبر 2026 · 12:38 ص  ·  Joe Sharm Admin | حجز اتلغى  ·  العميل لغى  ·  255TNT | 28 ديسمبر 2026 · 12:32 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  UL4UY3  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 11:51 م  ·  Joe Sharm Admin | حجز اتلغى  ·  T2R6DW | 27 ديسمبر 2026 · 10:24 م | حجز اتلغى  ·  F7LCZL | 27 ديسمبر 2026 · 10:19 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  4BM9TL  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 9:22 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  UBD5W7  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin | اتحصّل كاش  ·  9GTW7K  ·  ⁧دولار ⁦50⁩⁩ | 27 ديسمبر 2026 · 7:03 م  ·  Joe Sharm Admin
+##### B. the customer cancels D7M9VG, with the reason sheet picture #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
