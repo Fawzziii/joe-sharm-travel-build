@@ -30,7 +30,7 @@ final class LocalizedLabels {
             else if ("EUR".equals(code)) label = "\u064a\u0648\u0631\u0648";
             else if ("EGP".equals(code)) label = "\u062c.\u0645";
         }
-        String n = String.format(Locale.US, "%,d", amount);
+        String n = String.format(Locale.US, "%d", amount);
         // Only the number sits inside the LTR isolate. The Arabic currency word stays outside it: inside,
         // the bidi algorithm reorders it and Arabic shaping splits the word into loose letters.
         return rtl ? label + "\u00a0" + "\u2066" + n + "\u2069" : n + "\u00a0" + label;
