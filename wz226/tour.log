@@ -1,0 +1,321 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.93
+##### A. signed out, Arabic, font 1.0 #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-welcome-default-s10 (anchors: إنشاء حساب)
+shot 192-tourist-ar-welcome-default-s10
+saved xml 192-tourist-ar-welcome-default-s10
+ md5-ok 192-tourist-ar-welcome-default-s10
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+tap 'العربية' at [171 1480]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-welcome-arabic-s10 (anchors: العربية إنشاء حساب)
+shot 192-tourist-ar-welcome-arabic-s10
+saved xml 192-tourist-ar-welcome-arabic-s10
+ md5-ok 192-tourist-ar-welcome-arabic-s10
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+##### A2. sign-in form filled, 1.0 #####
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-signin-filled-s10 (anchors: تسجيل الدخول @)
+shot 192-tourist-ar-signin-filled-s10
+saved xml 192-tourist-ar-signin-filled-s10
+ md5-ok 192-tourist-ar-signin-filled-s10
+ ON SCREEN: Joe Sharm Travel | أهلاً بعودتك | qa27dec.ref1@gmail.com | •••••••••••••••••••• | إظهار | نسيت كلمة السر؟ | تسجيل الدخول | المتابعة عبر جوجل | جديد عندنا؟  | إنشاء حساب
+##### B. tourist bookings + details + final confirm, Arabic 1.0 #####
+tap 'تسجيل الدخول' at [540 1404]
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حجوزاتي' at [409 2267]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-bookings-top-s10 (anchors: حجوزاتي)
+shot 192-tourist-ar-bookings-top-s10
+saved xml 192-tourist-ar-bookings-top-s10
+ md5-ok 192-tourist-ar-bookings-top-s10
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | CVVL3Z | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 23M5UY | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الرئيسية | استكشف | حسابي
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-bookings-bottom-s10 (anchors: حجوزاتي)
+shot 192-tourist-ar-bookings-bottom-s10
+saved xml 192-tourist-ar-bookings-bottom-s10
+ md5-ok 192-tourist-ar-bookings-bottom-s10
+ ON SCREEN: ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | 23M5UY | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الرئيسية | استكشف | حجوزاتي | حسابي
+tap 'CVVL3Z' at [540 658]
+ FOCUS: com.joesharmtravel.app
+ WRONG SCREEN for 192-tourist-ar-details-top-s10 — missing: [USD]
+ TXT: محجوز | حجزك | → | رحلة مركب لجزيرة تيران | CVVL3Z | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT | اتحجز في | 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | كاش بس · ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+shot WRONG-192-tourist-ar-details-top-s10
+saved xml WRONG-192-tourist-ar-details-top-s10
+ md5-ok WRONG-192-tourist-ar-details-top-s10
+ ON SCREEN: محجوز | حجزك | → | رحلة مركب لجزيرة تيران | CVVL3Z | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT | اتحجز في | 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | كاش بس · ادفع للمرشد يوم الرحلة. | الرئيسية | استكشف | حجوزاتي | حسابي
+ FOCUS: com.joesharmtravel.app
+ WRONG SCREEN for 192-tourist-ar-details-bottom-s10 — missing: [USD]
+ TXT: محجوز | حجزك | → | CVVL3Z | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT | اتحجز في | 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | كاش بس · ادفع للمرشد يوم الرحلة. | ضيف للتقويم | تغيير عدد الأشخاص | إلغاء الحجز | WhatsApp | اتصل | الرئيسية | استكشف | حجوزاتي | حسابي
+shot WRONG-192-tourist-ar-details-bottom-s10
+saved xml WRONG-192-tourist-ar-details-bottom-s10
+ md5-ok WRONG-192-tourist-ar-details-bottom-s10
+ ON SCREEN: محجوز | حجزك | → | CVVL3Z | نسخ | اعرض الكود ده للمرشد | التاريخ والموعد | الخميس، 7 يناير 20271 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | GT | اتحجز في | 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | كاش بس · ادفع للمرشد يوم الرحلة. | ضيف للتقويم | تغيير عدد الأشخاص | إلغاء الحجز | WhatsApp | اتصل | الرئيسية | استكشف | حجوزاتي | حسابي
+##### B2. a fresh booking through to the final confirmation, 1.0 #####
+tap 'استكشف' at [671 2267]
+MISS text among: Tiran Island boat trip
+MISS text among: Speed boat adventure
+MISS text among: Super Safari
+MISS text among: Evening cruise
+ MISS any known trip name
+MISS text among: احجز الآن Book now
+ bottom CTA at [629 395]
+ no date candidates on this screen
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ MISS bottom CTA
+ confirmation screen:
+ ON SCREEN: ⁦25 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦30 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦35 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 4.7 (3) | ⁦40 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | ⁦60 دولار⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ CODE GRABBED: []
+ NEW CODE: []
+ FOCUS: com.joesharmtravel.app
+ WRONG SCREEN for 192-tourist-ar-confirm-s10 — missing: [تم]
+ TXT: ⁦25 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦30 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦35 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 4.7 (3) | ⁦40 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | ⁦60 دولار⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+shot WRONG-192-tourist-ar-confirm-s10
+saved xml WRONG-192-tourist-ar-confirm-s10
+ md5-ok WRONG-192-tourist-ar-confirm-s10
+ ON SCREEN: ⁦25 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦30 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦35 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 4.7 (3) | ⁦40 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | ⁦60 دولار⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: ⁦25 دولار⁩ | الغواصة | نصف يوم  ·  فاضل 20 مقعدًا | ⁦30 دولار⁩ | عشاء بدوي وركوب الجمال | ⁦35 دولار⁩ | مغامرة قارب السرعة | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 4.7 (3) | ⁦40 دولار⁩ | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2) | ⁦60 دولار⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: CONFIRM-FINAL ---
+ NODE COUNT CONFIRM-FINAL: 17
+  128,126: ⁦25 دولار⁩
+  343,126: الغواصة
+  437,126: نصف يوم  ·  فاضل 20 مقعدًا
+  525,126: ⁦30 دولار⁩
+  752,126: عشاء بدوي وركوب الجمال
+  846,126: نصف يوم  ·  فاضل 20 مقعدًا
+  934,126: ⁦35 دولار⁩
+  1161,126: مغامرة قارب السرعة
+  1255,126: نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 4.7 (3)
+  1343,126: ⁦40 دولار⁩
+  1570,126: سوبر سفاري
+  1664,126: نصف يوم  ·  فاضل 20 مقعدًا  ·  ★ 3.5 (2)
+  1752,126: ⁦60 دولار⁩
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+##### C. Arabic, font 1.3, notifications ON #####
+ font scale now 1.3
+ after launch:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦40 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁦60 دولار⁩ | ★ | 3.5 | (2) | رحلة مسائية بالمركب | ⁦45 دولار⁩ | رحلة مركب لجزيرة تيران | الرئيسية | استكشف | حجوزاتي | حسابي
+ FOCUS: com.joesharmtravel.app
+tap 'حجوزاتي' at [409 2257]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-bookings-top-s13 (anchors: حجوزاتي)
+shot 192-tourist-ar-bookings-top-s13
+saved xml 192-tourist-ar-bookings-top-s13
+ md5-ok 192-tourist-ar-bookings-top-s13
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | CVVL3Z | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 23M5UY | الرئيسية | استكشف | حسابي
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-bookings-bottom-s13 (anchors: حجوزاتي)
+shot 192-tourist-ar-bookings-bottom-s13
+saved xml 192-tourist-ar-bookings-bottom-s13
+ md5-ok 192-tourist-ar-bookings-bottom-s13
+ ON SCREEN: وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | رحلة مركب لجزيرة تيران | محجوز | 23M5UY | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:12 ص | الرئيسية | استكشف | حجوزاتي | حسابي
+##### D. Arabic, font 1.3, notifications OFF #####
+      android.permission.POST_NOTIFICATIONS
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+ after launch:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁦40 دولار⁩  ·  نصف يوم⁩ | الأعلى تقييماً | ‹ | مغامرة قارب السرعة | شوف الكل | سوبر سفاري | نصف يوم  ·  فاضل 20 مقعدًا | ⁦60 دولار⁩ | ★ | 3.5 | (2) | رحلة مسائية بالمركب | ⁦45 دولار⁩ | رحلة مركب لجزيرة تيران | الرئيسية | استكشف | حجوزاتي | حسابي
+ FOCUS: com.joesharmtravel.app
+tap 'حجوزاتي' at [409 2257]
+ GREP الإشعارات/Notifications: الإشعارات مقفولة على الجهاز ده - اضغط لفتحها.
+ FOCUS: com.joesharmtravel.app
+ OK screen for 192-tourist-ar-bookings-notifsoff-s13 (anchors: حجوزاتي)
+shot 192-tourist-ar-bookings-notifsoff-s13
+saved xml 192-tourist-ar-bookings-notifsoff-s13
+ md5-ok 192-tourist-ar-bookings-notifsoff-s13
+ ON SCREEN: حجوزاتي | الإشعارات مقفولة على الجهاز ده - اضغط لفتحها. | رحلات جاية | رحلة مركب لجزيرة تيران | محجوز | CVVL3Z | ⁨Test Refund⁩  ·  شخص واحد | الخميس، 7 يناير 20271 | ⁦8:30⁩ ص | مكان الاستلام: GT | وقت الحجز: 27 ديسمبر 2026 · 9:56 ص | الإجمالي | ⁦50 دولار⁩ | اعرض الـQR | احجز تاني | إلغاء الحجز | 23M5UY | الرئيسية | استكشف | حسابي
+no crash
+##### DONE #####
+##### E. admin Arabic on 1.93: roles badge + edit trip #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 907]
+tap field 1 at [544 1102]
+tap 'تسجيل الدخول' at [540 1404]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+ FOCUS: com.joesharmtravel.app
+ OK screen for 193-admin-ar-profile-s10 (anchors: حسابي)
+shot 193-admin-ar-profile-s10
+saved xml 193-admin-ar-profile-s10
+ md5-ok 193-admin-ar-profile-s10
+ ON SCREEN: حسابي | J | Joe Sharm Admin | zezofawzi1+zzadmin@​gmail.com | إدارة | اللغة | English | Русский | Italiano | العربية | الإحصائيات | كل الحجوزات | 45 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 29 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | الرئيسية | الإدارة | الحجوزات
+ TXT: كل الحجوزات | 45 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 29 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | ‹ | المرشدين والسواقين | مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ | إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | نص الرسالة | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-PROFILE-SCROLL ---
+ NODE COUNT ADMIN-PROFILE-SCROLL: 29
+  128,116: 45
+  128,817: كل الحجوزات
+  212,116: 15
+  212,756: الحجوزات الشغالة
+  300,116: 1
+  300,775: اتسجل حضورهم
+  388,116: 29
+  388,901: الملغية
+  476,116: 8
+  476,833: عدد الرحلات
+  564,116: 1
+  564,821: المستخدمين
+  736,84: ›
+  744,99: إعدادات التطبيق
+  847,84: مفيش تحديث إجباري
+  977,42: كل الحسابات بحجوزاتها
+  1103,84: ‹
+  1117,142: المستخدمين
+  1306,84: المرشدين والسواقين
+  1397,84: مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ
+  1489,84: المرشدين والسواقين
+  1739,84: إشعار جماعي
+  1830,84: رسالة واحدة لكل الأجهزة اللي عليها التطبيق.
+  1917,84: Joe Sharm Travel
+  2080,84: نص الرسالة
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ FOCUS: com.joesharmtravel.app
+ WRONG SCREEN for 193-admin-ar-users-s10 — missing: [الأدوار]
+ TXT: كل الحجوزات | 45 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 29 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | ‹ | المرشدين والسواقين | مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ | إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | نص الرسالة | الرئيسية | الإدارة | الحجوزات | حسابي
+shot WRONG-193-admin-ar-users-s10
+saved xml WRONG-193-admin-ar-users-s10
+ md5-ok WRONG-193-admin-ar-users-s10
+ ON SCREEN: كل الحجوزات | 45 | الحجوزات الشغالة | 15 | اتسجل حضورهم | 1 | الملغية | 29 | عدد الرحلات | 8 | المستخدمين | إعدادات التطبيق | › | مفيش تحديث إجباري | كل الحسابات بحجوزاتها | ‹ | المرشدين والسواقين | مين بيشتغل معاك: الاسم والرقم ولسه شغال ولا لأ | إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | نص الرسالة | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: إشعار جماعي | رسالة واحدة لكل الأجهزة اللي عليها التطبيق. | Joe Sharm Travel | نص الرسالة | رحلة جديدة | تذكير | عرض | ابعت للكل | آخر إشعار: Joe Sharm Travel | الأكثر مبيعًا | Tiran Island boat trip | 12 مقعد  ·  ⁦600 دولار⁩ | Speed boat adventure | 10 مقعد  ·  ⁦400 دولار⁩ | Evening cruise | 10 مقعد  ·  ⁦450 دولار⁩ | Super Safari | 7 مقعد  ·  ⁦420 دولار⁩ | روابط سريعة | إدارة الرحلات | ‹ | حجوزاتي | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-PROFILE-SCROLL2 ---
+ NODE COUNT ADMIN-PROFILE-SCROLL2: 27
+  168,84: إشعار جماعي
+  259,84: رسالة واحدة لكل الأجهزة اللي عليها التطبيق.
+  346,84: Joe Sharm Travel
+  509,84: نص الرسالة
+  751,497: عرض
+  751,640: تذكير
+  751,778: رحلة جديدة
+  875,84: ابعت للكل
+  1046,84: آخر إشعار: Joe Sharm Travel
+  1212,84: الأكثر مبيعًا
+  1308,84: 12 مقعد  ·  ⁦600 دولار⁩
+  1308,390: Tiran Island boat trip
+  1406,84: 10 مقعد  ·  ⁦400 دولار⁩
+  1406,390: Speed boat adventure
+  1504,84: 10 مقعد  ·  ⁦450 دولار⁩
+  1504,390: Evening cruise
+  1602,84: 7 مقعد  ·  ⁦420 دولار⁩
+  1602,371: Super Safari
+  1798,84: روابط سريعة
+  1902,84: ‹
+  1916,129: إدارة الرحلات
+  2034,84: ‹
+  2048,129: حجوزاتي
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+tap 'إدارة' at [549 1957]
+ TXT: إدارة الرحلات | + | رحلة مسائية بالمركب | ⁦45 دولار⁩  ·  للفرد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لجزيرة تيران | ⁦50 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦8:30⁩ ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦55 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦9:00⁩ ص | جولة في مدينة شرم الشيخ | ⁦25 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦9:30⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-MANAGE ---
+ NODE COUNT ADMIN-MANAGE: 28
+  197,158: إدارة الرحلات
+  205,42: +
+  394,247: رحلة مسائية بالمركب
+  482,247: ⁦45 دولار⁩  ·  للفرد
+  530,74: ⋯
+  562,247: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  633,247: 20 من 20 متاح
+  705,663: ظاهرة
+  883,247: رحلة مركب لجزيرة تيران
+  971,247: ⁦50 دولار⁩  ·  للفرد
+  1019,74: ⋯
+  1051,247: الاثنين، 28 ديسمبر · ⁦8:30⁩ ص
+  1122,247: 20 من 20 متاح
+  1194,663: ظاهرة
+  1372,247: رحلة مركب لراس محمد وجزيرة وايت آيلاند
+  1515,247: ⁦55 دولار⁩  ·  للفرد
+  1536,74: ⋯
+  1595,247: الاثنين، 28 ديسمبر · ⁦9:00⁩ ص
+  1666,247: 20 من 20 متاح
+  1738,663: ظاهرة
+  1916,247: جولة في مدينة شرم الشيخ
+  2004,247: ⁦25 دولار⁩  ·  للفرد
+  2052,74: ⋯
+  2084,247: الاثنين، 28 ديسمبر · ⁦9:30⁩ ص
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+MISS text among: Tiran Island boat trip
+MISS text among: Speed boat adventure
+MISS text among: Super Safari
+MISS text among: Evening cruise
+ MISS any known trip name
+ TXT: إدارة الرحلات | + | رحلة مسائية بالمركب | ⁦45 دولار⁩  ·  للفرد | الأحد، 27 ديسمبر · ⁦5:30⁩ م | 20 من 20 متاح | ظاهرة | ⋯ | رحلة مركب لجزيرة تيران | ⁦50 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦8:30⁩ ص | رحلة مركب لراس محمد وجزيرة وايت آيلاند | ⁦55 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦9:00⁩ ص | جولة في مدينة شرم الشيخ | ⁦25 دولار⁩  ·  للفرد | الاثنين، 28 ديسمبر · ⁦9:30⁩ ص | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: ADMIN-MANAGE-TRIP ---
+ NODE COUNT ADMIN-MANAGE-TRIP: 28
+  197,158: إدارة الرحلات
+  205,42: +
+  394,247: رحلة مسائية بالمركب
+  482,247: ⁦45 دولار⁩  ·  للفرد
+  530,74: ⋯
+  562,247: الأحد، 27 ديسمبر · ⁦5:30⁩ م
+  633,247: 20 من 20 متاح
+  705,663: ظاهرة
+  883,247: رحلة مركب لجزيرة تيران
+  971,247: ⁦50 دولار⁩  ·  للفرد
+  1019,74: ⋯
+  1051,247: الاثنين، 28 ديسمبر · ⁦8:30⁩ ص
+  1122,247: 20 من 20 متاح
+  1194,663: ظاهرة
+  1372,247: رحلة مركب لراس محمد وجزيرة وايت آيلاند
+  1515,247: ⁦55 دولار⁩  ·  للفرد
+  1536,74: ⋯
+  1595,247: الاثنين، 28 ديسمبر · ⁦9:00⁩ ص
+  1666,247: 20 من 20 متاح
+  1738,663: ظاهرة
+  1916,247: جولة في مدينة شرم الشيخ
+  2004,247: ⁦25 دولار⁩  ·  للفرد
+  2052,74: ⋯
+  2084,247: الاثنين، 28 ديسمبر · ⁦9:30⁩ ص
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+MISS text among: تعديل Edit
+ MISS edit row
+no crash
+##### DONE #####
