@@ -691,6 +691,10 @@ class AdminExtra {
         if ("user_unblocked".equals(action)) return m.T("act_user_unblocked");
         if ("guide_saved".equals(action)) return m.T("act_guide_saved");
         if ("support_delete".equals(action)) return m.T("act_support_delete");
+        if ("settings_saved".equals(action)) return m.T("act_settings_saved");
+        if ("ticket_checked_in".equals(action)) return m.T("act_ticket_checked_in");
+        if ("booking_no_show".equals(action)) return m.T("act_booking_no_show");
+        if ("booking_no_show_undo".equals(action)) return m.T("act_booking_no_show_undo");
         // The cancel line carries the reason after a colon: a key is translated here, and a
         // reason written as plain words by an older build is shown exactly as it was written.
         if (action.startsWith("booking_cancelled")) {

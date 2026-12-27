@@ -934,6 +934,10 @@ public class Strings {
         P("act_booking_cancelled", "Booking cancelled", "Бронь отменена", "Prenotazione annullata", "حجز اتلغى");
         P("act_guide_saved", "Guide saved", "Гид сохранён", "Guida salvata", "اتحفظ مرشد");
         P("act_support_delete", "Support number deleted", "Номер поддержки удалён", "Numero assistenza eliminato", "اتمسح رقم الدعم");
+        P("act_settings_saved", "Settings saved", "Настройки сохранены", "Impostazioni salvate", "اتحفظت الإعدادات");
+        P("act_ticket_checked_in", "Ticket scanned", "Билет отсканирован", "Biglietto scansionato", "اتمسحت تذكرة");
+        P("act_booking_no_show", "No-show", "Неявка", "Mancata presentazione", "حجز ماجاش");
+        P("act_booking_no_show_undo", "No-show undone", "Неявка отменена", "Mancata presentazione annullata", "اتشال الماجاش");
         P("all_period", "All time", "За всё время", "Tutto il periodo", "كل الفترة");
         P("price_now", "The price is now %1$s (was %2$s).", "\u0421\u0435\u0439\u0447\u0430\u0441 \u0446\u0435\u043d\u0430 %1$s (\u0431\u044b\u043b\u0430 %2$s).", "Il prezzo ora \u00e8 %1$s (era %2$s).", "\u0627\u0644\u0633\u0639\u0631 \u062f\u0644\u0648\u0642\u062a\u064a %1$s (\u0643\u0627\u0646 %2$s).");
         P("pay_now", "Pay %1$s", "\u041e\u043f\u043b\u0430\u0442\u0438\u0442\u044c %1$s", "Paga %1$s", "\u0627\u062f\u0641\u0639 %1$s");
