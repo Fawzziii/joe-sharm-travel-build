@@ -1,0 +1,52 @@
+name: 1-apply-198i
+
+# 1.98: the card is a sum of fixed boxes, and the phrases inside a line never break in the middle.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-198i.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.98 card boxes
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          uk/+C+4PFmp4EgAA
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.98: the card is fixed boxes, the price box is 28dp, and the phrases carry U+00A0'
+          git push origin HEAD:qa-1.20
