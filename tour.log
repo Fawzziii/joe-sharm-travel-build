@@ -223,3 +223,8 @@ shot 197-tourist-ar-ticket-s13
 saved xml 197-tourist-ar-ticket-s13
  md5-ok 197-tourist-ar-ticket-s13
  ON SCREEN: التذكرة | T2R6DW | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+ TXT: التذكرة | T2R6DW | رحلة مركب لجزيرة تيران  ·  الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | إغلاق
+##### D. the Firestore session reads counter (About card) #####
+ font scale now 1.0
+tap 'حسابي' at [147 2267]
+ profile for the counter:
