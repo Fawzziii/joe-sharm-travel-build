@@ -666,7 +666,11 @@ class AdminExtra {
             Object amtObj = r.get("amount");
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
             String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
-            String who = actorName(m, r.get("email") == null ? "" : String.valueOf(r.get("email")));
+            String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
+            // 198: the guest's own cancel carries no actor - the rule allows no email on that line -
+            // so the desk reads who cancelled from the shape of the line itself, not from a blank.
+            String who = action.startsWith("booking_cancelled") && whoEmail.isEmpty()
+                    ? m.T("act_cancelled_by_guest") : actorName(m, whoEmail);
             LinearLayout row = new LinearLayout(m);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, m.dp(7), 0, m.dp(7));
