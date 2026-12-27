@@ -477,7 +477,7 @@ class AdminExtra {
             boolean isAdmin = "admin".equals(roleKey);
             TextView roleBadge = m.tv(m.T("r_" + roleKey), 11, isAdmin ? 0xFF0A1F33 : 0xFF4A5560, true);
             roleBadge.setGravity(Gravity.CENTER);
-            GradientDrawable rbg = new GradientDrawable();
+            android.graphics.drawable.GradientDrawable rbg = new android.graphics.drawable.GradientDrawable();
             rbg.setCornerRadius(m.dp(12));
             rbg.setColor(isAdmin ? 0xFFEDE6D6 : 0xFFF2EFE8);
             roleBadge.setBackground(rbg);
