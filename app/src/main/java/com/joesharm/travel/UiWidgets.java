@@ -881,6 +881,12 @@ abstract class UiWidgets extends UiBase {
     }
 
     /**
+     * 1.100: the confirm dialog lives in AuthScreens, a child of this class, so the
+     * signature is declared here and the behaviour stays there. One definition, no copy.
+     */
+    abstract void confirmCancelBooking(Store.Booking k, boolean byAdmin);
+
+    /**
      * 1.100: one rule for every card that draws the guest's cancel link. Three cards draw it today;
      * a fourth that invents its own condition is how the closed window ends up saying "cancel" again.
      */
