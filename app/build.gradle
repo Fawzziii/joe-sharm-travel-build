@@ -147,3 +147,5 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 // 1.98: the gate runs on the final tree after this comment.
 
 // 1.99: the gate runs on the tree with the desk-line test on its own account.
+
+// 1.99: the gate runs on the tree with the guest cancel line as an equality on the bare action.
