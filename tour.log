@@ -15,3 +15,11 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): MDL3KV
+  CARDS ON SCREEN (1): MDL3KV
+  CARDS ON SCREEN (1): TFWPLX
+  CARDS ON SCREEN (2): TFWPLX VEALJN
+ 'VEALJN' on screen after 5 scrolls
+tap 'إلغاء الحجز' at [540 2096]
+tap 'أيوه، الغي' at [539 1615]
