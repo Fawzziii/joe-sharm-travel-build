@@ -22,3 +22,10 @@ tap 'الحجوزات' at [409 2267]
   CARDS ON SCREEN (2): UPEDQM B8UTCC
   CARDS ON SCREEN (2): B8UTCC J5GY3B
  'J5GY3B' on screen after 6 scrolls
+MISS text among: إلغاء الحجز
+MISS text among: أيوه، الغي أيوه
+ J5GY3B sheet:
+ ON SCREEN: رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 28 ديسمبر 2026 · 5:20 م | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦100⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | مساعدة في الحجز ده؟ | سجل الدفع | مفيش دفعات متسجلة | تحصيل الكاش | تحويل لتاريخ تاني | عدّل مكان الاستلام | إغلاق
+MISS text among: حجز غلط
+MISS text among: تأكيد الإلغاء
+ J5GY3B after confirm:
