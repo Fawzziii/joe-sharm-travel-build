@@ -1653,16 +1653,13 @@ abstract class ExtraScreens extends TouristScreens {
             // 192-AR-09: cancelling is a quiet red link under the actions, not a third button
             // competing with the ticket.
             if (!k.cancelled()) {
-                // 192-AR-18: the same red link as the details screen, underlined in both places.
-                TextView cx = tv(T("cancel_book"), 14, RED, true);
-                cx.setPaintFlags(cx.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
-                cx.setGravity(Gravity.CENTER);
+                // 1.100: the same cancel link as every other card, from one definition. This card used
+                // to draw its own plain "cancel" with no window at all, so after the deadline the guest
+                // tapped it and landed on the office sheet with no warning. The closed window now says
+                // so in the same words, at the same size, in the same place.
+                boolean cancelOpen = cancelLinkOpen(k);
+                TextView cx = cancelLink(k, cancelOpen);
                 cx.setPadding(0, dp(10), 0, dp(4));
-                cx.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) {
-                        confirmCancelBooking(k, false);
-                    }
-                });
                 c.addView(cx);
             }
             b.addView(c, lp(12));

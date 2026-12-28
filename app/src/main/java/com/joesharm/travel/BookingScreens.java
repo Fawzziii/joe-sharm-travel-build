@@ -697,23 +697,12 @@ abstract class BookingScreens extends ExtraScreens {
             b.addView(chg, btnLp(12, 54));
             // 1.100: after the cancellation window closes the link says so and opens the office,
             // instead of offering a cancel the app refuses. The words are Muse's, not this file's.
-            boolean cancelOpen = Store.cancelAllowed(k, cancelHours());
-            TextView cx = textLink(T(cancelOpen ? "cancel_book" : "cancel_link_closed"));
-            if (cancelOpen) {
-                cx.setTextColor(0xFFC0392B);
-                cx.setGravity(Gravity.CENTER);
-            } else {
-                // 1.100 (Muse): once the window has closed the sentence stays a link at the app's one
-                // link size (15sp, gold, underlined) on its own line, opening at the start of the line -
-                // not a red button that promises a cancel the app will refuse. Cancel itself stays red
-                // while it is still allowed.
-                cx.setTextColor(0xFF8A6A1F);
-                cx.setGravity(Gravity.START);
-            }
+            // 1.100 (Muse): once the window has closed the sentence stays a link at the app's one link
+            // size, gold, opening at the start of the line - not a red action that promises a cancel
+            // the app will refuse. While cancelling is allowed it stays the red link it always was.
+            boolean cancelOpen = cancelLinkOpen(k);
+            TextView cx = cancelLink(k, cancelOpen);
             cx.setPadding(0, dp(24), 0, 0);
-            cx.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { confirmCancelBooking(k, false); }
-            });
             b.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
@@ -1343,12 +1332,8 @@ abstract class BookingScreens extends ExtraScreens {
                 // 1.100: a booking the guest can still cancel keeps the two links side by side; once
                 // the window has closed the longer sentence gets its own full-width line under the
                 // row, so it is never cut and never shrunk to fit.
-                boolean cancelOpen = Store.cancelAllowed(k, cancelHours());
-                TextView cx = textLink(T(cancelOpen ? "cancel_book" : "cancel_link_closed"));
-                cx.setTextColor(0xFFC0392B);
-                cx.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { confirmCancelBooking(k, false); }
-                });
+                boolean cancelOpen = cancelLinkOpen(k);
+                TextView cx = cancelLink(k, cancelOpen);
                 links.addView(again, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (cancelOpen) links.addView(cx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (rtl()) mirrorRow(links);
@@ -1358,8 +1343,6 @@ abstract class BookingScreens extends ExtraScreens {
                     // - still a link at the app's one link size (15sp, gold, underlined), aligned to the
                     // start of the card - while Show QR above it keeps its place and width. The extra
                     // line is a state, not the shape of every card.
-                    cx.setTextColor(0xFF8A6A1F);
-                    cx.setGravity(Gravity.START);
                     c.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 // The review belongs to this booking, not to the trip: one review per booking, and the

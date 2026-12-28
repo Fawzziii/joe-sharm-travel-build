@@ -880,6 +880,25 @@ abstract class UiWidgets extends UiBase {
         }
     }
 
+    /**
+     * 1.100: one rule for every card that draws the guest's cancel link. Three cards draw it today;
+     * a fourth that invents its own condition is how the closed window ends up saying "cancel" again.
+     */
+    boolean cancelLinkOpen(final Store.Booking k) {
+        return Store.cancelAllowed(k, cancelHours());
+    }
+
+    /** The link itself: red and centred while cancelling is allowed, gold at the start once it is not. */
+    TextView cancelLink(final Store.Booking k, boolean open) {
+        TextView cx = textLink(T(open ? "cancel_book" : "cancel_link_closed"));
+        cx.setTextColor(open ? 0xFFC0392B : 0xFF8A6A1F);
+        cx.setGravity(open ? Gravity.CENTER : Gravity.START);
+        cx.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { confirmCancelBooking(k, false); }
+        });
+        return cx;
+    }
+
     Runnable startWaiting(final TextView line, final View wayOut) {
         // 1.100 (Muse, and Fawzi's own rule that nothing moves under the hand): the line's space is
         // held from the moment the button is pressed, empty, so the words appearing eight seconds
