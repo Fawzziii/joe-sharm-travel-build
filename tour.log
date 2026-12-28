@@ -211,3 +211,13 @@ tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
   CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): UPEDQM
+ 'UPEDQM' on screen after 2 scrolls
+tap 'إلغاء الحجز' at [540 2150]
+tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON all the way:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  UPEDQM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ before the confirm:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  UPEDQM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | تأكيد الإلغاء | رجوع
+ confirm button [540 2103 تأكيد الإلغاء true]
