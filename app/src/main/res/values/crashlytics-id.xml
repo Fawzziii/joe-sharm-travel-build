@@ -14,5 +14,6 @@
      The line is 12sp muted at the start, and its space is held from the press so nothing moves.
      A cancel with no network is queued on the phone and sent when there is one. The cancel link is
      one definition for every card, so the closed window reads the same wherever it is drawn.
-     The signature it calls is declared in the parent class, so the tree compiles from the top. -->
+     The signature it calls is declared in the parent class, so the tree compiles from the top.
+     The intent is queued the moment the button is pressed, so a killed app still cancels. -->
 </resources>
