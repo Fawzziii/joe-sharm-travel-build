@@ -129,3 +129,10 @@ saved xml MISS-199b-admin-office-cancel
   REFUND no refund line on screen
  TXT: كل الحجوزات | JsfSxKTnFGBqAlwT6Ip6 | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | مفيش حجوزات بالفلاتر دي. | الرئيسية | الإدارة | الحجوزات | حسابي
 ##### D. the activity log: both lines #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [405 1947]
+tap field 0 at [487 883]
+tap field 1 at [544 1187]
+tap 'تسجيل الدخول' at [540 1520]
