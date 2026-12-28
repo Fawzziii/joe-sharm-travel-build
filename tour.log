@@ -108,3 +108,48 @@ saved xml 110-admin-ar-attendance
  ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
 ##### D. recon: the admin trip screen for ratings #####
 MISS text among: الإدارة Manage
+ manage screen:
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ --- ALL NODES: MANAGE ---
+ NODE COUNT MANAGE: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+  CLICK TextView text='YouTube' desc='YouTube' bounds="[57,328][298,611]"
+  CLICK TextView text='Settings' desc='Settings' bounds="[298,328][540,611]"
+  CLICK TextView text='Photos' desc='Photos' bounds="[540,328][781,611]"
+  CLICK TextView text='Gmail' desc='Gmail' bounds="[781,328][1023,611]"
+  CLICK ImageView text='' desc='Google app' bounds="[67,165][193,291]"
+  CLICK EditText text='Search apps, web and more' desc='' bounds="[214,156][1023,301]"
+  CLICKABLE COUNT 6
+shot 110-admin-ar-manage
+saved xml 110-admin-ar-manage
+ md5-ok 110-admin-ar-manage
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: رحلة مركب لجزيرة تيران
+ trip not found on the manage screen
