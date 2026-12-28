@@ -15,3 +15,10 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (1): PCFQWT
+  CARDS ON SCREEN (1): PCFQWT
+  CARDS ON SCREEN (2): PCFQWT UPEDQM
+  CARDS ON SCREEN (1): UPEDQM
+  CARDS ON SCREEN (2): UPEDQM B8UTCC
+  CARDS ON SCREEN (2): B8UTCC J5GY3B
+ 'J5GY3B' on screen after 6 scrolls
