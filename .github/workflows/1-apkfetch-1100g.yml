@@ -24,9 +24,7 @@ jobs:
           mkdir -p "$DIR"
           gh run download "$RUN_ID" --repo "${{ github.repository }}" -n "$ART" -D /tmp/dl
           find /tmp/dl -maxdepth 2 -type f -printf '%p %s\n'
-          cp /tmp/dl/*.apk "$DIR"/ || true
-          cp /tmp/dl/verification.txt "$DIR"/ || true
-          cp /tmp/dl/SHA256SUMS* "$DIR"/ || true
+          find /tmp/dl -type f -exec cp {} "$DIR"/ \;
           ls -l "$DIR"
       - name: push to the temp branch
         run: |
