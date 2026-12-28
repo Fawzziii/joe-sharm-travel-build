@@ -1,7 +1,8 @@
 name: 1-rel199
 
-# 1.99 release: attaches the APK built in run 52217433144 to v1.99. It downloads the artifact;
-# it never builds. Nothing here compiles gradle or produces a new APK.
+# Publishes v1.99 from the APK that run 52217433144 already built on a9a8b80. No rebuild: the
+# artifact is downloaded by name and attached as-is, so the published bytes stay the ones that
+# were tested and handed over.
 on:
   push:
     paths: ['.github/workflows/1-rel199.yml']
@@ -12,43 +13,49 @@ permissions:
   actions: read
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      # gh release needs a repository to run in; the proven publish job checks out first.
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Download the tested APK
+      - name: Download the built artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          mkdir -p /tmp/rel
-          gh run download 52217433144 --repo Fawzziii/joe-sharm-travel-build \
-            -n joe-sharm-signed-apk-a9a8b8015ab4b024fff39a4a5d3675f7ae138517 -D /tmp/rel
-          APK=$(find /tmp/rel -name '*.apk' | head -1)
-          cp "$APK" /tmp/rel/JoeSharm-Travel-1.99.apk
-          ls -l /tmp/rel/JoeSharm-Travel-1.99.apk
-          GOT=$(sha256sum /tmp/rel/JoeSharm-Travel-1.99.apk | cut -d' ' -f1)
-          echo "local sha256: $GOT"
-          WANT=fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e
-          if [ "$GOT" != "$WANT" ]; then echo "REFUSING: the artifact is not the tested APK"; exit 1; fi
-      - name: Create the release with the tested APK
+          gh run download 52217433144 --repo "$GITHUB_REPOSITORY" -n joe-sharm-signed-apk-a9a8b8015ab4b024fff39a4a5d3675f7ae138517 -D out-release
+          ls -l out-release
+      - name: Publish v1.99
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          cat > /tmp/notes.txt <<'NOTES'
-          شيت سبب الإلغاء: كل سبب بقى جنبه اختياره، أسهل في القراءة.
-          سجل النشاط بقى بيقول مين لغى الحجز: المكتب ولا العميل.
-          والسطور القديمة في السجل بتتصلح لوحدها.
-
-          Source commit: a9a8b8015ab4b024fff39a4a5d3675f7ae138517
-          APK SHA-256: fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e
-          NOTES
-          gh release create v1.99 --repo Fawzziii/joe-sharm-travel-build \
-            --target qa-1.20 --title 'Joe Sharm Travel 1.99' \
-            --notes-file /tmp/notes.txt /tmp/rel/JoeSharm-Travel-1.99.apk
-          gh api repos/Fawzziii/joe-sharm-travel-build/releases/tags/v1.99 \
-            --jq '.assets[] | "asset: \(.name) \(.size) digest=\(.digest)"'
+          tag=v1.99
+          asset=JoeSharm-Travel-1.99.apk
+          src="$(find out-release -name '*.apk' | head -1)"
+          cp "$src" "out-release/$asset"
+          sha="$(sha256sum "out-release/$asset" | awk '{print $1}')"
+          size="$(stat -c %s "out-release/$asset")"
+          echo "sha256 = $sha"
+          echo "bytes = $size"
+          want=fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e
+          if [ "$sha" != "$want" ]; then echo "REFUSING: the artifact is not the tested APK"; exit 1; fi
+          {
+            printf '%s\n' 'شيت سبب الإلغاء: كل سبب بقى جنبه اختياره، أسهل في القراءة.'
+            printf '%s\n' 'سجل النشاط بقى بيقول مين لغى الحجز: المكتب ولا العميل.'
+            printf '%s\n' 'والسطور القديمة في السجل بتتصلح لوحدها.'
+            printf '\n'
+            printf 'Source commit: %s\n' 'a9a8b8015ab4b024fff39a4a5d3675f7ae138517'
+            printf 'APK SHA-256: %s\n' "$sha"
+          } > notes.md
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $tag exists - uploading the asset and publishing"
+            gh release upload "$tag" "out-release/$asset" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Joe Sharm Travel 1.99" --notes-file notes.md
+          else
+            gh release create "$tag" "out-release/$asset" --repo "$GITHUB_REPOSITORY" --target a9a8b8015ab4b024fff39a4a5d3675f7ae138517 --title "Joe Sharm Travel 1.99" --notes-file notes.md --latest
+          fi
+          echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$tag" --jq '.assets[] | "asset: \(.name) \(.size) digest=\(.digest)"'
