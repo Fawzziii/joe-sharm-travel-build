@@ -1,8 +1,9 @@
 name: 1-rel199
 
 # Publishes v1.99 from the APK that run 52217433144 already built on a9a8b80. No rebuild: the
-# artifact is downloaded by name and attached as-is, so the published bytes stay the ones that
-# were tested and handed over.
+# artifact is downloaded by name and attached as-is, so the published bytes stay the tested ones.
+# The release is created with the REST API directly (gh release create was refused with 403 even
+# though POST /releases is authorized), so the create and the upload are two explicit curl calls.
 on:
   push:
     paths: ['.github/workflows/1-rel199.yml']
@@ -50,12 +51,22 @@ jobs:
             printf 'Source commit: %s\n' 'a9a8b8015ab4b024fff39a4a5d3675f7ae138517'
             printf 'APK SHA-256: %s\n' "$sha"
           } > notes.md
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "release $tag exists - uploading the asset and publishing"
-            gh release upload "$tag" "out-release/$asset" --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "Joe Sharm Travel 1.99" --notes-file notes.md
-          else
-            gh release create "$tag" "out-release/$asset" --repo "$GITHUB_REPOSITORY" --target a9a8b8015ab4b024fff39a4a5d3675f7ae138517 --title "Joe Sharm Travel 1.99" --notes-file notes.md --latest
-          fi
-          echo "DIRECT DOWNLOAD: https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag/$asset"
-          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$tag" --jq '.assets[] | "asset: \(.name) \(.size) digest=\(.digest)"'
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          payload=$(jq -n --arg tag "$tag" --arg target a9a8b8015ab4b024fff39a4a5d3675f7ae138517 \
+            --arg name "Joe Sharm Travel 1.99" --rawfile body notes.md \
+            '{tag_name:$tag, target_commitish:$target, name:$name, body:$body, draft:false, prerelease:false, make_latest:"true"}')
+          code=$(curl -sS -o create.json -w '%{http_code}' -X POST "$api/releases" \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -d "$payload")
+          echo "create status = $code"
+          head -c 400 create.json; echo
+          if [ "$code" != "201" ]; then echo "release create failed"; exit 1; fi
+          upload=$(jq -r '.upload_url' create.json | sed 's/{.*$//')
+          code2=$(curl -sS -o upload.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.github+json" \
+            --data-binary "@out-release/$asset" "$upload?name=$asset")
+          echo "upload status = $code2"
+          jq -r '.name, .size, .digest' upload.json 2>/dev/null | head -5
+          if [ "$code2" != "201" ]; then echo "asset upload failed"; exit 1; fi
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" "$api/releases/tags/$tag" \
+            | jq -r '.html_url, (.assets[] | "asset: \(.name) \(.size) digest=\(.digest)")'
