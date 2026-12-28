@@ -142,3 +142,9 @@ saved xml 199-customer-cancelled
  FOCUS: com.joesharmtravel.app
 MISS text among: تسجيل الدخول Sign in
  MISS exact 'Sign in'
+tap field 0 at [576 424]
+MISS field 1
+MISS text among: تسجيل الدخول Sign in
+ MISS bottom CTA
+ post-login:
+ ON SCREEN: ⁧دولار ⁦50⁩⁩ | رحلات قريبة | شوف الكل | جولة في مدينة شرم الشيخ | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦25⁩⁩ | عشاء بدوي وركوب الجمال | ⁧دولار ⁦35⁩⁩ | جميع الرحلات | رحلة مركب لجزيرة تيران | يوم كامل  ·  فاضل 19 مقعدًا  ·  ★ 3.3 | رحلة مركب لراس محمد وجزيرة وايت آيلاند | يوم كامل  ·  فاضل 20 مقعدًا | الرئيسية | استكشف | حجوزاتي | حسابي
