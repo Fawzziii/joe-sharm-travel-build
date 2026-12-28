@@ -225,3 +225,27 @@ tap 'الحجوزات' at [409 2267]
  'T66QFB' on screen after 1 scrolls
 tap 'إلغاء الحجز' at [540 2224]
 tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON all the way:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  T66QFB | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ before the confirm:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  T66QFB | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | تأكيد الإلغاء | رجوع
+ confirm button [540 2103 تأكيد الإلغاء true]
+ 2s after the confirm (network ON):
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦100⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | T66QFB | الرئيسية | الإدارة | الحجوزات | حسابي
+shot 304-NORMAL-2S
+saved xml 304-NORMAL-2S
+ md5-ok 304-NORMAL-2S
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦100⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | T66QFB | الرئيسية | الإدارة | الحجوزات | حسابي
+ NO WAIT LINE with the network on (expected)
+ SHEET CLOSED 2s after the confirm
+tap 'الحجوزات' at [540 263]
+ 'T66QFB' on screen after 0 scrolls
+ BADGE: the code is not on screen
+ BADGEWORD=none
+ NORMAL CASE poll 1 badge=[none]
+tap 'الحجوزات' at [540 263]
+ 'T66QFB' on screen after 0 scrolls
+ BADGE: the code is not on screen
+ BADGEWORD=none
+ NORMAL CASE poll 2 badge=[none]
