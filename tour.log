@@ -58,3 +58,12 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | محجوز | CZZ3H6 | الرئيسية | الإدارة | الحجوزات | حسابي
+ filtered:
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ code not on screen
+shot MISS-110-sheet
+saved xml MISS-110-sheet
+ md5-ok MISS-110-sheet
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
