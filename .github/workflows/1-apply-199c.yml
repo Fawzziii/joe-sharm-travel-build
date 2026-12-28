@@ -1,0 +1,36 @@
+name: 1-apply-199c
+
+# 1.99: a test that the desk cancel line still names the admin and the guest line carries no actor.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-199c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.99 desk-line test
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICCS9MWsCA2RlbHRhLTE5OWMucGF0Y2gAnVPbctowEH33V+z4pSYGGSjNJOl0BtLSh95ekh8Q8oIFtuRKApLJ5N+7km1IOjTT
+          wQzjZVntObvnKJfLJQwGK+mAZ7yuM2tE5tC6bM13PBO6ytYabcFNlTnDd1hms7q+pwLmC2BxxqFIqhwfIB9PxpOrEWOL4ZUYjyYw
+          Gg4vJ5NoMBicxSVK0/Q8PtMpDEbj9x/6l5CG93gMlKu3i1IKECW3FtoD8BRB91AajZv/3vLSJjGHpSEMWGi9kWoFghsj0YLSFCqB
+          ZYkm7kNM3zunDbLbppAtja4ShfvX6aTH1kmvx7qz+e1j72OD/RxBlPogu7hoAriAEbu+vgFXIORoNy0klFIhbBBrG/7ieSXVO+LE
+          K+wDV3nIrrZ+sFD6gjQXRIfBfYEHDH8MaJtU4Ek3Jb8omfT6sC+kKEBaCrijvhSJAsXG3gBvOAWEaktYBnl+6Bp/0wh3XhyYeX60
+          IIU7NMSPCOe0VMu64qwJpl6KJmxF2mkZhvlCQJ/D7D8I7bufnCYIfRuiVGT03sL8QWDtpFakaNop+pNLNRNO7qR7JNafoNaltEUy
+          pNUfijizQSiDK2kdmuTEALHeKzTTznWMluazZK5JfKpXqVdSJf996pXxDpqH/XqNXohNu9Su/RlWGfePfbrnxADhPX+g28KOKvPT
+          g/Xe5vaGvdr78E+wY+vnKKUPtK73rmzm666bJQBCaWxvSTuh1VKaCvPDhdSqfAzqb1dF2EhbwoMLbIHomHcYHB0GfzssYLY3tLHZ
+          zG7sV2msO22tPxoF+dNgBQAA
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.99: test the desk cancel line still names the admin'
+          git push origin HEAD:qa-1.20
