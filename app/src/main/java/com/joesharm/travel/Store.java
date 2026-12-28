@@ -857,7 +857,9 @@ public class Store {
     private static void savePendingCancels(SharedPreferences sp, List<PendingCancel> list) {
         JSONArray a = new JSONArray();
         for (PendingCancel c : list) a.put(c.j());
-        sp.edit().putString("pendingCancels", a.toString()).apply();
+        // 1.100: a queue that has to survive the process being killed cannot be handed to
+        // a background thread. commit() writes the bytes now.
+        sp.edit().putString("pendingCancels", a.toString()).commit();
     }
 
     /** One cancel per booking: a second press while the first is still owed adds nothing. */

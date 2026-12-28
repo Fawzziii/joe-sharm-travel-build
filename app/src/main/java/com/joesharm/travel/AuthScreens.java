@@ -1146,6 +1146,17 @@ abstract class AuthScreens extends UiHelpers {
                         guestErr.setVisibility(View.VISIBLE);
                     }
                 };
+                // 1.100: when the phone already knows there is no connection the intent is
+                // written at the press, not after the transaction spends twenty seconds giving
+                // up. Killing the app inside that window used to lose the cancel entirely.
+                if (!onlineNow()) {
+                    store.addPendingCancel(queuedCancel(k, byAdmin, "", "", "", 0));
+                    stopWaiting(guestWaiting);
+                    dlg.dismiss();
+                    toast(T("saved_will_sync"));
+                    render();
+                    return;
+                }
                 // Nothing was paid, so the decision is already made: zero back.
                 if (byAdmin) store.adminCancel(k.id, "", 0, d); else store.cancel(k.id, d);
             }
@@ -1425,6 +1436,16 @@ abstract class AuthScreens extends UiHelpers {
                         errLine.setVisibility(View.VISIBLE);
                     }
                 };
+                // 1.100: no connection at the press is a queued cancel, not a twenty-second wait.
+                if (!onlineNow()) {
+                    store.addPendingCancel(queuedCancel(k, true, keys[chosen[0]], T(keys[chosen[0]]),
+                            note.getText().toString().trim(), refund));
+                    stopWaiting(waiting);
+                    dlg.dismiss();
+                    toast(T("saved_will_sync"));
+                    render();
+                    return;
+                }
                 // One write, and the booking is still confirmed until it lands: the reason, the note
                 // and the refund go together, so no cancel exists without its reason.
                 store.adminCancel(k.id, keys[chosen[0]], T(keys[chosen[0]]),

@@ -581,7 +581,16 @@ public class MainActivity extends BookingScreens {
     }
 
 
-    private boolean flushingCancels = false;
+    private boolean flushingCancels = false, cancelRetryPending = false;
+
+    /** 1.100: one pending retry at a time, and only while there is something to send. */
+    void scheduleCancelRetry() {
+        if (cancelRetryPending || store == null || store.pendingCancels().isEmpty()) return;
+        cancelRetryPending = true;
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+            public void run() { cancelRetryPending = false; flushPendingCancels(); }
+        }, 5000L);
+    }
     private long lastCancelFlush = 0;
 
     /**

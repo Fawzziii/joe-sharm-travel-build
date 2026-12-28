@@ -905,6 +905,20 @@ abstract class UiWidgets extends UiBase {
         return cx;
     }
 
+    /** 1.100: the queue entry for a cancel the phone cannot send yet. One builder, two sheets. */
+    Store.PendingCancel queuedCancel(final Store.Booking k, boolean desk, String reasonKey,
+                                     String reason, String note, long refundChoice) {
+        Store.PendingCancel pc = new Store.PendingCancel();
+        pc.bookingId = k.id;
+        pc.desk = desk;
+        pc.reasonKey = reasonKey == null ? "" : reasonKey;
+        pc.reason = reason == null ? "" : reason;
+        pc.note = note == null ? "" : note;
+        pc.refundChoice = refundChoice;
+        pc.ts = System.currentTimeMillis();
+        return pc;
+    }
+
     Runnable startWaiting(final TextView line, final View wayOut) {
         // 1.100 (Muse, and Fawzi's own rule that nothing moves under the hand): the line's space is
         // held from the moment the button is pressed, empty, so the words appearing eight seconds
