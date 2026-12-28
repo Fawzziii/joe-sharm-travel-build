@@ -29,3 +29,15 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  bottom CTA at [540 1444]
 MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
  no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ CODE GRABBED: [95NDCU]
+ BOOKING CODE: [95NDCU]
+shot 198c-tourist-ar-confirm-wait110
+saved xml 198c-tourist-ar-confirm-wait110
+ md5-ok 198c-tourist-ar-confirm-wait110
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | 95NDCU | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ CODE1=[95NDCU]
