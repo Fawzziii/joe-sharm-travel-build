@@ -1,0 +1,28 @@
+name: apply 1100d
+on:
+  push:
+    paths: ['.github/workflows/1-apply-1100d.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: apply the patch and push
+        run: |
+          set -eu
+          git config user.email ci@users.noreply.github.com
+          git config user.name ci
+          cat > /tmp/p.b64 <<'B64'
+          H4sICIVGMmsCA2QxMDBlLnBhdGNoAO1XS2/jOAy+91cQvayLOk6cNG06iwGmnUlnCvQBTF/HQrHpRFNZ8kpy0uxi/vtSctI8mj6SxR4Wsz5EsUKKIvnxI5PyLINarc8tsDorirrRST1nXNZ/sCGrJyqv/1BoBkzndavZEEX9qLSDq0QjShM5IehtqLjFZYqPECdxOz1Momiv0WrstQ4gbjT29/a2arXaxnfa2t3d3fxenz5BLW4c7oUd2PXrIdAW6xlSSCwkghkDc1qAjxZlauCGf0NRoDbw1xZMn36Jxna1jgzar2SR23EwWaPP3Yvr7ved31dL33LDe1w4hVuOo+jr5UV3XrZehziiaEFwXhrc+QB2gDBi3HLZB2OZxRAMy2lPabodk2n1St4XCMx4+RTNA+0g2mirNj0545IJuCa/nOHqUnd0MHwEOwy2t0OIWyE0Hk9OOkf7R/FJCFaXSHerLfjhVF51e/dFV+KmKULIS4tpCBr7pWA6BFWgdM4x6+9OPmoLKqtenA9QewoCcANS2QUbuZI49oGgX2gFyidXMvRbDBKUVmMKgkt06u4o0qDVGaVPM7EicYgaUgJSNDv/HUFrhnB+c939EkLGhMFniZ8G7K3Mj8kwiV3Kz4InD2fcEP5QB5LMevnlH3bmAemeouyRAAwVT8lDL+wtwdCJ+gJotRu+AFrt+J8VQBaxNHWHB6j1GYU2BFEE+ztvQtmn4RmmYaS5RQNcWhVCSRyivVCvtFbJCE595tlEWGULRrg1oEbyg8u/T2rGuHAQ82bcwU7ZWC4ExcWLj9j45cpwN3Muvb8wphq/bF2sCNkrZTEfrreqYgY0upf1KOssoCxRMuM6X7t00vW75LFSDxScjRrlCt1Jr+y0D1q9dieK4mYSNxu9TXrlqtPXaZer9D1htFtNTxhuXUUYi4pPnNF9JKHp5qs05SD0ecBkH9OAVn2Ff5QoE4I4AYgyDmyy9iZr0qTswc/ZmT/f3T491DOlHfqVEJi4ymJ2FTvMk1BVN+Zlwpgctl4znVP6ZWljdeBeYY6loL2fPFLOhOofVZm8zAL1cGzJJ8cQ30spWU/g6w1Vl3JT2rjhdzzto12TMRbVJmSRHcRJp9mOosN2lrKsswlZLB28Dk8sqTqKaNIoQQzRfGGieNKYmyeOmcHVw0TGUaSe5OPGAstXwPniswip6BNcPMyC7N+ZOP4fDv4Lw8GxTxb9ARq6w3tWBtfBtnu7T3xLMds7IVx3j87mldzva08LDumdTiPch91OJw7jeAOoU8+qvkwZp0rbXQXLYClqwg/V1eYkjOPL0rrLvACWKnknbPQn/81PxERaAqsWNx2NczUk0M/gTmFK5+qE9EzBEpfzBSsDKkvItMq9ZK5ywsdcuTiIFBqNcRjFvLDUP42qAFj9TS0KZNpdAHl/YMEgjW3pog1BVanpk3zg0s36Qs36MxMaWTp2R2qc4tZ71EOhRm4/r5ybw6GYwOicy2/ebpASsfjx8ZnMMtROL25Pr06Pz7rPWWiWvgFZ/rhBE4HlZ3oLl32H4YTRCCTuJ4x1L9FSHB+23c3/Bp6DeXHeEQAA
+          B64
+          base64 -d /tmp/p.b64 | gunzip > /tmp/p.patch
+          git apply --recount /tmp/p.patch
+          git add -A
+          git commit -m "1.100: the waiting line is 12sp muted at the start, and its space is held from the press"
+          git push origin HEAD:qa-1.20
