@@ -170,3 +170,55 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'افتح السجل' at [540 2046]
+ log:
+ ON SCREEN: حركة الفلوس | كل دفعة كاش وكل إلغاء، الأحدث الأول. | 5B9AJ8  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 16:35 | +⁧دولار ⁦50⁩⁩ | 6JKHVC  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 12:00 | 6JKHVC  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:48 | -⁧دولار ⁦0⁩⁩ | A42FYE  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 11:41 | A42FYE  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 10:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 10:19 | BGY8XA  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 09:46 | BGY8XA  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 09:35 | C2V6TH  ·  Test Refund  ·  راجع الاسترداد مع المكت
+ --- ALL NODES: LOG282 ---
+ NODE COUNT LOG282: 38
+  224,53: حركة الفلوس
+  346,53: كل دفعة كاش وكل إلغاء، الأحدث الأول.
+  438,190: 5B9AJ8  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  470,53: +⁧دولار ⁦50⁩⁩
+  509,190: 2026-12-28 16:35
+  601,190: 6JKHVC  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  633,53: +⁧دولار ⁦50⁩⁩
+  672,190: 2026-12-28 12:00
+  764,163: 6JKHVC  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب
+  796,53: -⁧دولار ⁦0⁩⁩
+  835,163: 2026-12-28 11:48
+  927,190: A42FYE  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  959,53: +⁧دولار ⁦50⁩⁩
+  998,190: 2026-12-28 11:41
+  1090,163: A42FYE  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب
+  1122,53: -⁧دولار ⁦0⁩⁩
+  1161,163: 2026-12-28 11:30
+  1253,190: K7BT7G  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  1285,53: +⁧دولار ⁦50⁩⁩
+  1324,190: 2026-12-28 10:30
+  1416,163: K7BT7G  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب
+  1448,53: -⁧دولار ⁦0⁩⁩
+  1487,163: 2026-12-28 10:19
+  1579,190: BGY8XA  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  1611,53: +⁧دولار ⁦50⁩⁩
+  1650,190: 2026-12-28 09:46
+  1742,163: BGY8XA  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب
+  1774,53: -⁧دولار ⁦0⁩⁩
+  1813,163: 2026-12-28 09:35
+  1905,163: C2V6TH  ·  Test Refund  ·  راجع الاسترداد مع المكتب
+  1937,53: -⁧دولار ⁦0⁩⁩
+  1976,163: 2026-12-28 04:11
+  2068,190: T5A7VB  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin
+  2100,53: +⁧دولار ⁦50⁩⁩
+  2139,190: 2026-12-28 03:56
+  2231,163: T5A7VB  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب
+  2248,53: -⁧دولار ⁦0⁩⁩
+  2302,163: 2026-12-28 03:45
+shot 282-LOG
+saved xml 282-LOG
+ md5-ok 282-LOG
+ ON SCREEN: حركة الفلوس | كل دفعة كاش وكل إلغاء، الأحدث الأول. | 5B9AJ8  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 16:35 | +⁧دولار ⁦50⁩⁩ | 6JKHVC  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 12:00 | 6JKHVC  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:48 | -⁧دولار ⁦0⁩⁩ | A42FYE  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 11:41 | A42FYE  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 10:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 10:19 | BGY8XA  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 09:46 | BGY8XA  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 09:35 | C2V6TH  ·  Test Refund  ·  راجع الاسترداد مع المكت
+MISS text among: الرحلات
+ no الرحلات filter on the log
+shot MISS-282-LOGFILTER
+saved xml MISS-282-LOGFILTER
+ md5-ok MISS-282-LOGFILTER
+ ON SCREEN: حركة الفلوس | كل دفعة كاش وكل إلغاء، الأحدث الأول. | 5B9AJ8  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 16:35 | +⁧دولار ⁦50⁩⁩ | 6JKHVC  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 12:00 | 6JKHVC  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:48 | -⁧دولار ⁦0⁩⁩ | A42FYE  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 11:41 | A42FYE  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 11:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 10:30 | K7BT7G  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 10:19 | BGY8XA  ·  zezofawzi1+zzbook  ·  Joe Sharm Admin | 2026-12-28 09:46 | BGY8XA  ·  zezofawzi1+zzbook  ·  راجع الاسترداد مع المكتب | 2026-12-28 09:35 | C2V6TH  ·  Test Refund  ·  راجع الاسترداد مع المكت
