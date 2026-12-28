@@ -431,3 +431,14 @@ saved xml 292-LOG-TRIPS
  md5-ok 292-LOG-TRIPS
  ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز ماجاش  ·  J5GY3B | 28 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
  NO-SHOW LINE PRESENT under الرحلات
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز ماجاش  ·  J5GY3B | 28 ديسمبر 2026 · 7:24 م  ·  Joe Sharm Admin
+##### D. cleanup: cancel the test booking #####
+MISS text among: الحجوزات Bookings
+ === office cancel J5GY3B with reason 'حجز غلط' ===
+ filtered:
+ ON SCREEN: → | بيانات النشاط | مين عمل إيه، والأدمن بس اللي يشوفه | سجل النشاط | ‹ | التواصل | اسم النشاط | Joe Sharm Travel | رقم المرشد | +201015194515 | الدعم | الإلغاء | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ code not on screen
+shot MISS-282-cleanup
+saved xml MISS-282-cleanup
+ md5-ok MISS-282-cleanup
+ ON SCREEN: → | بيانات النشاط | مين عمل إيه، والأدمن بس اللي يشوفه | سجل النشاط | ‹ | التواصل | اسم النشاط | Joe Sharm Travel | رقم المرشد | +201015194515 | الدعم | الإلغاء | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
