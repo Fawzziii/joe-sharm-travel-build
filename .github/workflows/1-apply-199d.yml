@@ -1,0 +1,34 @@
+name: 1-apply-199d
+
+# 1.99: the desk-line test registers its own address instead of the seeded owner.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-199d.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the test setup fix
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          H4sICGC+MWsCA2RlbHRhLTE5OWQucGF0Y2gAnVPLbtswELzrKxa61Iatl+MGRYsCNlpf+sil+YE1uZKZUKRKUrKLov9ekrHqtHCT
+          wLyQXOzM7gyXXNQ1ZFkjHGCBXVdYwwpH1hV3OGDBdFvcabI7NG3hDA4ki3XX3fqEPCTA9gJQIhSnA2zLN2xRLfP89XXF67KCqiyv
+          l8sky7KLeklms9ll/axWkFWL5dW8KmH2cFiAD3b9VgoGTKK1cETAzwTCWoXLw/GYNmjBwe3oI9n7D6gYyS9C0Weizt7uaM1boW6w
+          pcnUJxm9t7A5MOqc0GrkDOsrCrVmTgzC/QCE99BpKexuUk7fJdmYhLl12lBuqBHWkZmknzTBtyAQYqF0DqneKzKrUXjuXQjRanG1
+          TM9xSd0INXkGNRtRRQFrqI3PAuTc73YOSrugHywRJw6R6S2MPQrVgB7IACqggw+FALUopE9xvVEWVC/l/K8aVj9mRMZ0r9wrG7hB
+          eTNhr3vJYUueA/2O7B6E8uX8RdcRq1XAO9iRF3kif5GF3D9lhuH2vCP/+PgC6J839+NFxm2+9yjtJA1NBzRIPz5RpY1CItnJ5aPt
+          6fz0lOM6IyXum4Of/hyZ7zNOIp6fkuljWZdw/k/79GnRTR/+V1TN0BjhdSsNkTrY9lTFE/WvBJLfobKsCtUEAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.99: the desk-line test uses its own account'
+          git push origin HEAD:qa-1.20
