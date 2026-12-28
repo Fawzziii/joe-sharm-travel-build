@@ -207,3 +207,10 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  bottom CTA at [278 1401]
 tap 'تأكيد الحجز' at [540 681]
  advanced on try 1
+ CODE GRABBED: [T66QFB]
+ CODE2=[T66QFB]
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
