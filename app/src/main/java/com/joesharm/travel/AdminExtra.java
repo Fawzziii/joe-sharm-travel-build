@@ -667,18 +667,11 @@ class AdminExtra {
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
             String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
             String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
-            // 1.99: a cancel with no reason AND no actor is the customer's own cancel. The desk
-            // sheet cannot confirm without a reason, and every desk line carries the admin's
-            // email - including the desk cancels written before the sheet existed, which have no
-            // reason but do have an email. Both halves are needed, or an old desk cancel would be
-            // reported as the customer's.
-            String cancelWhy = "";
-            if (action.startsWith("booking_cancelled")) {
-                int colon = action.indexOf((char) 58);
-                cancelWhy = colon < 0 ? "" : action.substring(colon + 1).trim();
-            }
-            boolean guestCancel = action.startsWith("booking_cancelled")
-                    && cancelWhy.isEmpty() && whoEmail.isEmpty();
+            // 1.99: the desk writes its reason inside the action ("booking_cancelled: <reason>"),
+            // so a prefix test would read every desk cancel as the customer's. The guest's line is
+            // the one whose action is exactly the bare string and whose actor is empty; an equality,
+            // never startsWith/contains.
+            boolean guestCancel = guestCancelLine(action, whoEmail);
             String label = guestCancel ? m.T("act_cancelled_by_guest") : activityLabel(m, action);
             String who = guestCancel ? "" : actorName(m, whoEmail);
             LinearLayout row = new LinearLayout(m);
@@ -1350,6 +1343,18 @@ class AdminExtra {
                         "Ogni check-in e ripristino finisce qui.",
                         "\u0643\u0644 \u062d\u0636\u0648\u0631 \u0648\u0625\u0644\u063a\u0627\u0621 \u062d\u0636\u0648\u0631 \u0647\u064a\u062a\u0633\u062c\u0644 \u0647\u0646\u0627."),
                 null, null);
+    }
+
+
+    /**
+     * 1.99: true only for the customer's own cancel line. The desk writes its reason inside the
+     * action ("booking_cancelled: <reason>"), so a prefix test would read every desk cancel as the
+     * customer's - this compares the bare action by equality and also needs an empty actor, because
+     * a desk cancel written before the reason sheet existed has no reason but does have an email.
+     */
+    static boolean guestCancelLine(String action, String email) {
+        return "booking_cancelled".equals(action == null ? "" : action.trim())
+                && (email == null || email.trim().isEmpty());
     }
 
 

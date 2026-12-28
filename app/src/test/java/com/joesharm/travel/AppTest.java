@@ -1236,6 +1236,21 @@ public class AppTest {
     }
 
     /**
+     * 1.99: only the bare cancel action with no actor is the customer's. The desk puts its reason
+     * inside the action, so a prefix match would read every desk cancel as the customer's.
+     */
+    @Test
+    public void onlyTheBareCancelWithNoActorIsTheCustomers() throws Exception {
+        assertTrue("the customer's own line",
+                AdminExtra.guestCancelLine("booking_cancelled", ""));
+        assertFalse("the desk line carries its reason inside the action",
+                AdminExtra.guestCancelLine("booking_cancelled: reason_customer_no_show", "owner@joesharm.com"));
+        assertFalse("a desk cancel from before the sheet has no reason but does have an actor",
+                AdminExtra.guestCancelLine("booking_cancelled", "owner@joesharm.com"));
+    }
+
+
+    /**
      * 1.99: the desk cancel line keeps the admin's name, and the guest line carries no actor. The
      * name comes from actorName(), which is what this checks: a desk line must read
      * "Joe Sharm Admin", never an address.
