@@ -1,5 +1,7 @@
 name: apply 1100a
 on:
+  push:
+    paths: ['.github/workflows/1-apply-1100a.yml']
   workflow_dispatch:
 permissions:
   contents: write
