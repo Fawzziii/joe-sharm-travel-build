@@ -1,0 +1,55 @@
+name: 1-apply-100b
+
+# 1.100 follow-up: the two Italian strings from Muse, and the bulk no-show that only says "done"
+# when every write has landed.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-100b.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the follow-up
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          6P/m6nHlChkAAA==
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.100: Italian wording and the bulk no-show reports only what landed'
+          git push origin HEAD:qa-1.20
