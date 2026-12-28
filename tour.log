@@ -65,3 +65,33 @@ tap 'الإدارة' at [671 2267]
 tap 'إدارة الرحلات' at [598 263]
 tap 'رحلة مركب لجزيرة تيران' at [516 435]
  after tapping the trip name:
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: TRIPDETAIL285 ---
+ NODE COUNT TRIPDETAIL285: 19
+  144,948: →
+  146,64: تعديل الرحلة
+  308,42: تعديل الرحلة
+  482,42: التفاصيل
+  602,42: الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد.
+  679,42: الأوقات بتوقيت شرم الشيخ (Africa/Cairo)
+  771,42: اسم الرحلة بالإنجليزي
+  886,42: Tiran Island boat trip
+  1049,42: وصف قصير
+  1164,42: Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional.
+  1395,42: Included in the price, one per line
+  1510,42: داخل السعر، سطر لكل بند
+  1741,42: Paid extra in cash, one per line
+  1856,42: مدفوع زيادة كاش، سطر لكل بند
+  1968,42: حفظ التعديلات
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+shot 285-TRIPDETAIL
+saved xml 285-TRIPDETAIL
+ md5-ok 285-TRIPDETAIL
+ ON SCREEN: تعديل الرحلة | → | التفاصيل | الحجوزات الحالية بتفضل زي ما هي. المقاعد بتتحسب لكل ميعاد. | الأوقات بتوقيت شرم الشيخ (Africa/Cairo) | اسم الرحلة بالإنجليزي | Tiran Island boat trip | وصف قصير | Sunbathe, snorkel or dive in the clear water around Tiran Island. Intro dive is optional. | Included in the price, one per line | داخل السعر، سطر لكل بند | Paid extra in cash, one per line | مدفوع زيادة كاش، سطر لكل بند | حفظ التعديلات | الرئيسية | الإدارة | الحجوزات | حسابي
+MISS text among: التقييمات
+MISS text among: التقييم
+MISS text among: آراء
+MISS text among: المراجعات
