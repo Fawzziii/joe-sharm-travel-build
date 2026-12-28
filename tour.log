@@ -44,3 +44,35 @@ saved xml 302-MANIFEST
 tap 'رحلة مركب لجزيرة تيران' at [758 510]
  opened the time card via رحلة مركب لجزيرة تيران
  the manifest card:
+ ON SCREEN: كشف الركاب | → | الثلاثاء 29 ديسمبر 2026 | رحلة مركب لجزيرة تيران | حضروا 0  ·  مجاش 2  ·  لسه 0 | ‪⁦8:30⁩ ص‬ |   ·   | شخصان | Test Refund | لسه ماتسجلش | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: MANIFEST302-CARD ---
+ NODE COUNT MANIFEST302-CARD: 15
+  144,948: →
+  146,64: كشف الركاب
+  308,42: الثلاثاء 29 ديسمبر 2026
+  469,520: رحلة مركب لجزيرة تيران
+  474,84: حضروا 0  ·  مجاش 2  ·  لسه 0
+  600,718: شخصان
+  600,832: ·
+  600,877: ‪⁦8:30⁩ ص‬
+  693,342: Test Refund
+  704,110: لسه ماتسجلش
+  792,84: شخصان
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+shot 302-MANIFEST-CARD
+saved xml 302-MANIFEST-CARD
+ md5-ok 302-MANIFEST-CARD
+ ON SCREEN: كشف الركاب | → | الثلاثاء 29 ديسمبر 2026 | رحلة مركب لجزيرة تيران | حضروا 0  ·  مجاش 2  ·  لسه 0 | ‪⁦8:30⁩ ص‬ |   ·   | شخصان | Test Refund | لسه ماتسجلش | الرئيسية | الإدارة | الحجوزات | حسابي
+MISS text among: تراجع عن «مجامش»
+MISS text among: تراجع عن مجامش
+MISS text among: تراجع عن مجامش
+MISS text among: تراجع
+MISS text among: التراجع عن مجامش
+ NO UNDO CONTROL on the manifest card
+shot MISS-302-UNDO
+saved xml MISS-302-UNDO
+ !! DUP MISS-302-UNDO identical to 302-MANIFEST-CARD.png
+ ON SCREEN: كشف الركاب | → | الثلاثاء 29 ديسمبر 2026 | رحلة مركب لجزيرة تيران | حضروا 0  ·  مجاش 2  ·  لسه 0 | ‪⁦8:30⁩ ص‬ |   ·   | شخصان | Test Refund | لسه ماتسجلش | الرئيسية | الإدارة | الحجوزات | حسابي
