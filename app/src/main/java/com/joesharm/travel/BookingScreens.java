@@ -699,8 +699,17 @@ abstract class BookingScreens extends ExtraScreens {
             // instead of offering a cancel the app refuses. The words are Muse's, not this file's.
             boolean cancelOpen = Store.cancelAllowed(k, cancelHours());
             TextView cx = textLink(T(cancelOpen ? "cancel_book" : "cancel_link_closed"));
-            cx.setTextColor(0xFFC0392B);
-            cx.setGravity(Gravity.CENTER);
+            if (cancelOpen) {
+                cx.setTextColor(0xFFC0392B);
+                cx.setGravity(Gravity.CENTER);
+            } else {
+                // 1.100 (Muse): once the window has closed the sentence stays a link - smaller, gold,
+                // underlined, opening at the start of the line - not a red button that promises a
+                // cancel the app will refuse. Cancel itself stays red while it is still allowed.
+                cx.setTextSize(13);
+                cx.setTextColor(0xFF8A6A1F);
+                cx.setGravity(Gravity.START);
+            }
             cx.setPadding(0, dp(24), 0, 0);
             cx.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { confirmCancelBooking(k, false); }
@@ -1345,7 +1354,12 @@ abstract class BookingScreens extends ExtraScreens {
                 if (rtl()) mirrorRow(links);
                 c.addView(links, lp(6));
                 if (!cancelOpen) {
-                    cx.setGravity(Gravity.CENTER);
+                    // 1.100 (Muse): the long sentence gets its own line under the row - still a link,
+                    // 13sp, gold, underlined, aligned to the start of the card - while Show QR above it
+                    // keeps its place and width. The extra line is a state, not the shape of every card.
+                    cx.setTextSize(13);
+                    cx.setTextColor(0xFF8A6A1F);
+                    cx.setGravity(Gravity.START);
                     c.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 // The review belongs to this booking, not to the trip: one review per booking, and the
