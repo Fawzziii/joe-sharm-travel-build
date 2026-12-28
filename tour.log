@@ -50,3 +50,18 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز �
  no CTA visible, scrolling (try 1)
 tap 'أكد الحجز' at [278 1401]
  advanced on try 1
+ CODE GRABBED: [VEALJN]
+ BOOKING CODE: [VEALJN]
+ CODE1=[VEALJN]
+ ===== the list, at 1.0 =====
+MISS text among: حجوزاتي My bookings
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (0): none
+ 'VEALJN' NOT on screen after 8 scrolls
+ list at 1.0:
