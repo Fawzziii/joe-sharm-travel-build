@@ -1,0 +1,3 @@
+apk 1.99 from the repo
+/tmp/apk/v271.apk 6868600
+df2b605d64a2c028678433d7abe141117f2eda7175e94b924a3affe271240daf  /tmp/apk/v271.apk
