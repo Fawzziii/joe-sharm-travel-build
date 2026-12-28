@@ -1236,6 +1236,27 @@ public class AppTest {
     }
 
     /**
+     * 1.99: the cash line in the log is plain text. The card shape above wraps the amount in bidi
+     * isolates and an NBSP; inside the log line those lost the gap and the desk read "50دولار".
+     */
+    @Test
+    public void theCashLogAmountIsPlainText() {
+        String ar = LocalizedLabels.priceWithCodePlain(50, "USD", true);
+        assertEquals("50 \u062f\u0648\u0644\u0627\u0631", ar);
+        assertFalse("no NBSP in a log amount", ar.contains("\u00a0"));
+        for (int i = 0; i < ar.length(); i++) {
+            char c = ar.charAt(i);
+            assertFalse("no bidi isolate in a log amount",
+                    c == '\u2066' || c == '\u2067' || c == '\u2069');
+        }
+        assertEquals("50 USD", LocalizedLabels.priceWithCodePlain(50, "USD", false));
+        // The card shape is untouched: the desk's cards still get the isolated form.
+        assertEquals("\u2067\u062f\u0648\u0644\u0627\u0631\u00a0\u206650\u2069\u2069",
+                LocalizedLabels.priceWithCode(50, "USD", true));
+    }
+
+
+    /**
      * 1.99: only the bare cancel action with no actor is the customer's. The desk puts its reason
      * inside the action, so a prefix match would read every desk cancel as the customer's.
      */

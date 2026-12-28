@@ -1667,6 +1667,10 @@ abstract class UiWidgets extends UiBase {
     String money(long amount) { return moneyTimes(amount, 1); }
 
 
+    /** 1.99: the log line's amount, plain: a normal space, no bidi isolates. See priceWithCodePlain. */
+    String moneyPlain(long amount) { return LocalizedLabels.priceWithCodePlain(amount, "USD", rtl()); }
+
+
     String cardMoney(long eur) { return money(eur); }
 
 

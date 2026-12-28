@@ -31,14 +31,7 @@ final class LocalizedLabels {
      * separator: that is a product decision guarded by arabicMoneyLabel.
      */
     static String priceWithCode(long amount, String code, boolean rtl) {
-        // Arabic reads the currency as a word, not as a Latin code: the amount and the Arabic word for
-        // the currency, never the Latin code.
-        String label = code;
-        if (rtl) {
-            if ("USD".equals(code)) label = "\u062f\u0648\u0644\u0627\u0631";
-            else if ("EUR".equals(code)) label = "\u064a\u0648\u0631\u0648";
-            else if ("EGP".equals(code)) label = "\u062c.\u0645";
-        }
+        String label = currencyWord(code, rtl);
         String n = String.format(Locale.US, "%d", amount);
         // Only the number sits inside the LTR isolate. The Arabic currency word stays outside it: inside,
         // the bidi algorithm reorders it and Arabic shaping splits the word into loose letters. The whole
@@ -47,6 +40,30 @@ final class LocalizedLabels {
         return rtl ? "\u2067" + label + "\u00a0" + "\u2066" + n + "\u2069" + "\u2069"
                 : n + "\u00a0" + label;
     }
+
+    /**
+     * The currency as each language says it: Arabic names it as a word, everything else keeps the code.
+     * One mapping, so a log line and a card can never disagree about the word.
+     */
+    static String currencyWord(String code, boolean rtl) {
+        if (!rtl) return code;
+        if ("USD".equals(code)) return "\u062f\u0648\u0644\u0627\u0631";
+        if ("EUR".equals(code)) return "\u064a\u0648\u0631\u0648";
+        if ("EGP".equals(code)) return "\u062c.\u0645";
+        return code;
+    }
+
+
+    /**
+     * 1.99: the same amount as plain text, for a line that already carries Arabic and Latin beside it.
+     * The shape above is built for an amount alone on a card: inside the activity log the isolates and
+     * the NBSP lost the gap, and the desk read "50دولار" instead of "50 دولار". A normal space, and no
+     * bidi controls at all, so the line reads the same in every row.
+     */
+    static String priceWithCodePlain(long amount, String code, boolean rtl) {
+        return String.format(Locale.US, "%d", amount) + " " + currencyWord(code, rtl);
+    }
+
 
     /** Keep a seat count together when neighbors have their own text directions. */
     static String seatCount(int n, String word, boolean rtl) {

@@ -665,7 +665,10 @@ class AdminExtra {
             long amt = 0;
             Object amtObj = r.get("amount");
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
-            String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
+            // 1.99: the log line's amount is plain text. m.money() wraps it in bidi isolates for a card,
+            // and beside the Arabic label and the Latin code those isolates lost the gap: the desk read
+            // "50دولار". Same number, a normal space, no isolates.
+            String amtShown = amt > 0 ? "  \u00b7  " + m.moneyPlain(amt) : "";
             String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
             // 1.99: the desk writes its reason inside the action ("booking_cancelled: <reason>"),
             // so a prefix test would read every desk cancel as the customer's. The guest's line is
