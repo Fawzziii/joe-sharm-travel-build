@@ -10,6 +10,7 @@ jobs:
       - name: Download the signed APK artifact
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_ID: "52264999349"
           ART: joe-sharm-signed-apk-46f9118ff1833861228d758094860e873af1282b
         run: |
