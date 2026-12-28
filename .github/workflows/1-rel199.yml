@@ -1,0 +1,48 @@
+name: 1-rel199
+
+# 1.99 release: attaches the APK built in run 52217433144 to v1.99. It downloads the artifact;
+# it never builds. Nothing here compiles gradle or produces a new APK.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the tested APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          mkdir -p /tmp/rel
+          gh run download 52217433144 --repo Fawzziii/joe-sharm-travel-build \
+            -n joe-sharm-signed-apk-a9a8b8015ab4b024fff39a4a5d3675f7ae138517 -D /tmp/rel
+          APK=$(find /tmp/rel -name '*.apk' | head -1)
+          cp "$APK" /tmp/rel/JoeSharm-Travel-1.99.apk
+          ls -l /tmp/rel/JoeSharm-Travel-1.99.apk
+          GOT=$(sha256sum /tmp/rel/JoeSharm-Travel-1.99.apk | cut -d' ' -f1)
+          echo "local sha256: $GOT"
+          WANT=fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e
+          if [ "$GOT" != "$WANT" ]; then echo "REFUSING: the artifact is not the tested APK"; exit 1; fi
+      - name: Create the release with the tested APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          cat > /tmp/notes.txt <<'NOTES'
+          شيت سبب الإلغاء: كل سبب بقى جنبه اختياره، أسهل في القراءة.
+          سجل النشاط بقى بيقول مين لغى الحجز: المكتب ولا العميل.
+          والسطور القديمة في السجل بتتصلح لوحدها.
+
+          Source commit: a9a8b8015ab4b024fff39a4a5d3675f7ae138517
+          APK SHA-256: fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e
+          NOTES
+          gh release create v1.99 --repo Fawzziii/joe-sharm-travel-build \
+            --target qa-1.20 --title 'Joe Sharm Travel 1.99' \
+            --notes-file /tmp/notes.txt /tmp/rel/JoeSharm-Travel-1.99.apk
+          gh api repos/Fawzziii/joe-sharm-travel-build/releases/tags/v1.99 \
+            --jq '.assets[] | "asset: \(.name) \(.size) digest=\(.digest)"'
