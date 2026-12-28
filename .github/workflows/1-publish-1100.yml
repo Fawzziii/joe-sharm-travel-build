@@ -1,0 +1,60 @@
+name: publish 1.100
+on:
+  push:
+    paths:
+      - '.github/workflows/1-publish-1100.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download the signed artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh run download 52352651197 --repo "${{ github.repository }}" --dir artifact
+          find artifact -type f -exec ls -l {} +
+      - name: Verify the APK
+        run: |
+          set -eu
+          apk="$(find artifact -name '*.apk' | head -n 1)"
+          test -n "$apk"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          size="$(stat -c%s "$apk")"
+          echo "size: $size bytes"
+          test "$size" = "6868600"
+          echo "2d1b8d5d34f4275e3992aa3d6ad318c82d03b527d0f57da82e168ed8bc759719  $apk" | sha256sum -c -
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          cat > notes.md <<'NOTES'
+          لو النت قطع وإنت بتلغي، الإلغاء بيكمل لوحده أول ما الشبكة ترجع.
+          ولو حصلت مشكلة، السبب والملاحظة اللي كتبتهم مش بيضيعوا.
+          وبعد مهلة الإلغاء بقى فيه لينك بيوديك على واتساب عشان نلغيه لك.
+
+          Source commit: 8324c80b83ccca83b0f1839e15df6c9dae0fc285
+          APK SHA-256: 2d1b8d5d34f4275e3992aa3d6ad318c82d03b527d0f57da82e168ed8bc759719
+          NOTES
+          gh release create v1.100 "$APK" \
+            --repo "${{ github.repository }}" \
+            --target 8324c80b83ccca83b0f1839e15df6c9dae0fc285 \
+            --title "Joe Sharm Travel 1.100" \
+            --notes-file notes.md \
+            --latest
+      - name: Verify the published asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          gh release view v1.100 --repo "${{ github.repository }}" \
+            --json tagName,isDraft,isLatest,assets \
+            --jq '"tag=\(.tagName) draft=\(.isDraft) latest=\(.isLatest)", (.assets[] | "asset=\(.name) size=\(.size) digest=\(.digest // "none")")'
+          echo "--- previous release still present:"
+          gh release view v1.99 --repo "${{ github.repository }}" --json tagName,isLatest \
+            --jq '"tag=\(.tagName) latest=\(.isLatest)"'
