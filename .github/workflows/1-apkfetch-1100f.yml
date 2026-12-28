@@ -1,0 +1,37 @@
+name: apkfetch 1100f
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the signed APK artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: "52333333381"
+          ART: joe-sharm-signed-apk-71618eafe5ef20e37f871ab925e73bdead7dc694
+        run: |
+          set -eu
+          gh run download "$RUN_ID" -n "$ART" -D /tmp/apk
+          ls -l /tmp/apk
+      - name: Publish to a temp branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          apk=$(find /tmp/apk -name '*.apk' | head -1)
+          test -n "$apk"
+          mkdir -p /tmp/pub
+          cd /tmp/pub
+          git init -q .
+          git checkout -q -b apk-temp-1100f
+          mkdir -p apk/1.100f
+          cp "$apk" apk/1.100f/JoeSharm-Travel-1.100.apk
+          cp /tmp/apk/verification.txt apk/1.100f/verification.txt || true
+          cp /tmp/apk/SHA256SUMS apk/1.100f/SHA256SUMS || true
+          git add -A
+          git -c user.email=ci@users.noreply.github.com -c user.name=ci commit -q -m "apk 1.100 build 117"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-temp-1100f
