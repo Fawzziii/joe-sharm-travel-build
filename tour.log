@@ -360,3 +360,10 @@ saved xml MISS-292-LIST13
  FOCUS: com.joesharmtravel.app
 tap 'تسجيل الدخول' at [438 1959]
 tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
