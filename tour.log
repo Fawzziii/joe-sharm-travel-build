@@ -70,3 +70,13 @@ MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
   CARDS ON SCREEN (1): PXP8W7
  'PXP8W7' on screen after 1 scrolls
+tap 'إلغاء الحجز' at [540 2193]
+tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  PXP8W7 | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ ===== network OFF, then confirm =====
+ NETWORK OFF (airplane + data + wifi)
+ confirm button [540 2103 تأكيد الإلغاء true]
+ right after the tap:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  PXP8W7 | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | بيتلغي… | مستنيين الشبكة. الإلغاء هيكمل لوحده لما النت يرجع. | رجوع
