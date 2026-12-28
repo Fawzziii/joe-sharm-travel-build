@@ -251,8 +251,9 @@ abstract class UiWidgets extends UiBase {
         f.addView(field, lp(10));
         final Dialog dlg = sheet(f);
         // 1.100 (Muse): the line the waiting state writes into, under the button.
-        final TextView waitLine = tv("", 13, 0xFF8A6A1F, true);
-        waitLine.setGravity(Gravity.CENTER);
+        // 1.100 (Muse): 12sp, muted, regular, opening at the start of the sheet - the wait is not
+        // money and not an action, and a centred line is the one thing this sheet never does.
+        final TextView waitLine = tv("", 12, MUTED, false);
         waitLine.setVisibility(View.GONE);
         Button save = btn(T("save_changes"), TEAL);
         save.setOnClickListener(new View.OnClickListener() {
@@ -880,6 +881,11 @@ abstract class UiWidgets extends UiBase {
     }
 
     Runnable startWaiting(final TextView line, final View wayOut) {
+        // 1.100 (Muse, and Fawzi's own rule that nothing moves under the hand): the line's space is
+        // held from the moment the button is pressed, empty, so the words appearing eight seconds
+        // later land in a slot that is already there and nothing below them moves.
+        line.setMinHeight(dp(18));
+        line.setVisibility(View.INVISIBLE);
         final Runnable show = new Runnable() {
             public void run() {
                 line.setText(T("cancel_waiting_network"));

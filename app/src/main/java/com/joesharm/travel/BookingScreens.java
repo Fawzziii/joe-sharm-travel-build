@@ -1532,8 +1532,9 @@ abstract class BookingScreens extends ExtraScreens {
             public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
         });
         // 1.100 (Muse): the waiting line for a collect that is still on its way, under the actions.
-        final TextView collectWait = tv("", 13, 0xFF8A6A1F, true);
-        collectWait.setGravity(Gravity.CENTER);
+        // 1.100 (Muse): 12sp, muted, regular, opening at the start of the sheet - the wait is not
+        // money and not an action, and a centred line is the one thing this sheet never does.
+        final TextView collectWait = tv("", 12, MUTED, false);
         collectWait.setVisibility(View.GONE);
         f.addView(dialogActionsOf(okBtn, new Runnable() {
             public void run() {

@@ -1094,8 +1094,9 @@ abstract class AuthScreens extends UiHelpers {
         guestErr.setGravity(Gravity.CENTER);
         guestErr.setVisibility(View.GONE);
         // 1.100 (Muse): the waiting state, same words and same shape as the desk sheet.
-        final TextView guestWait = tv("", 13, 0xFF8A6A1F, true);
-        guestWait.setGravity(Gravity.CENTER);
+        // 1.100 (Muse): 12sp, muted, regular, opening at the start of the sheet - the wait is not
+        // money and not an action, and a centred line is the one thing this sheet never does.
+        final TextView guestWait = tv("", 12, MUTED, false);
         guestWait.setVisibility(View.GONE);
         yes.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -1350,8 +1351,9 @@ abstract class AuthScreens extends UiHelpers {
         f.addView(errLine, lp(6));
         // 1.100 (Muse): the line the waiting state writes into, under the button. It is a state of
         // its own: nothing failed, the write is still on its way.
-        final TextView waitLine = tv("", 13, 0xFF8A6A1F, true);
-        waitLine.setGravity(Gravity.CENTER);
+        // 1.100 (Muse): 12sp, muted, regular, opening at the start of the sheet - the wait is not
+        // money and not an action, and a centred line is the one thing this sheet never does.
+        final TextView waitLine = tv("", 12, MUTED, false);
         waitLine.setVisibility(View.GONE);
         f.addView(hint, lp(8));
         confirm.setOnClickListener(new View.OnClickListener() {
