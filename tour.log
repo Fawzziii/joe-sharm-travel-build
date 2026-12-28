@@ -176,3 +176,17 @@ saved xml 198c-tourist-ar-confirm-cust
  CODE_A=[C2V6TH]
  TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | C2V6TH | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
 MISS text among: حجوزاتي My bookings
+ customer list:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+  CLICK FrameLayout text='' desc='المفضلة' bounds="[370,212][486,328]"
+  CLICK FrameLayout text='' desc='الإشعارات' bounds="[243,212][359,328]"
+  CLICK EditText text='' desc='' bounds="[236,364][917,485]"
+  CLICK TextView text='دور على رحلة أو جزيرة' desc='' bounds="[236,364][917,485]"
+  CLICK FrameLayout text='' desc='الفلاتر' bounds="[42,364][168,490]"
+  CLICK TextView text='شوف الكل' desc='' bounds="[42,1257][199,1383]"
+  CLICKABLE COUNT 6
+ no customer cancel control for C2V6TH
+shot MISS-199d-customer-cancelled
+saved xml MISS-199d-customer-cancelled
+ md5-ok MISS-199d-customer-cancelled
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
