@@ -1,0 +1,73 @@
+name: apply 1100j
+on:
+  push:
+    paths:
+      - '.github/workflows/1-apply-1100j.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa-1.20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: the flush retries itself, and a network failure keeps the entry
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/joesharm/travel/MainActivity.java'
+          s = io.open(p, encoding='utf-8').read()
+
+          old_guard = ("        if (flushingCancels || store == null || store.cloud == null || store.cloud.offline) return;\n"
+                       "        final java.util.List<Store.PendingCancel> q = store.pendingCancels();\n"
+                       "        if (q.isEmpty()) return;\n"
+                       "        long now = System.currentTimeMillis();\n"
+                       "        if (now - lastCancelFlush < 5000L) return;")
+          new_guard = ("        if (flushingCancels || store == null || store.cloud == null) return;\n"
+                       "        final java.util.List<Store.PendingCancel> q = store.pendingCancels();\n"
+                       "        if (q.isEmpty()) return;\n"
+                       "        // 1.100: the phone can sit offline on a screen that never redraws, so the retry is\n"
+                       "        // posted from here instead of waiting for the next render to come along.\n"
+                       "        if (store.cloud.offline) { scheduleCancelRetry(); return; }\n"
+                       "        long now = System.currentTimeMillis();\n"
+                       "        if (now - lastCancelFlush < 5000L) { scheduleCancelRetry(); return; }")
+          if new_guard in s:
+              print('guard already there')
+          else:
+              assert old_guard in s, 'guard anchor missing'
+              s = s.replace(old_guard, new_guard, 1)
+              print('guard patched')
+
+          old_fail = ("                if (!CloudStore.offline(e)) {\n"
+                      "                    store.removePendingCancel(c.bookingId);\n"
+                      "                    android.util.Log.w(\"JSCancel\", \"queued cancel refused: \" + e.getMessage());\n"
+                      "                    toast(T(\"booking_changed_reopen\"));\n"
+                      "                    render();\n"
+                      "                }\n")
+          new_fail = ("                if (!CloudStore.offline(e)) {\n"
+                      "                    store.removePendingCancel(c.bookingId);\n"
+                      "                    android.util.Log.w(\"JSCancel\", \"queued cancel refused: \" + e.getMessage());\n"
+                      "                    toast(T(\"booking_changed_reopen\"));\n"
+                      "                    render();\n"
+                      "                } else {\n"
+                      "                    // Still no network: the entry stays queued and the retry is posted again.\n"
+                      "                    scheduleCancelRetry();\n"
+                      "                }\n")
+          if new_fail in s:
+              print('fail already there')
+          else:
+              assert old_fail in s, 'fail anchor missing'
+              s = s.replace(old_fail, new_fail, 1)
+              print('fail patched')
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - name: commit
+        run: |
+          git config user.name "apply"
+          git config user.email "apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.100: the queued cancel retries itself while the phone is offline" || echo "nothing to commit"
+          git push origin HEAD:qa-1.20
