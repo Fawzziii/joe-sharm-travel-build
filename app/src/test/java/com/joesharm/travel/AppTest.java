@@ -1243,10 +1243,12 @@ public class AppTest {
     @Test
     public void theDeskCancelLineKeepsTheAdminName() throws Exception {
         MainActivity a = polish(0);
-        a.store.register("Joe Sharm Admin", "owner@joesharm.com", "1234");
-        a.store.login("owner@joesharm.com", "1234");
+        // A fresh address, not the seeded owner: registering over an existing email returns null,
+        // so the seeded account's own name would be read back instead of the one set here.
+        a.store.register("Joe Sharm Admin", "desk-admin@joesharm.com", "1234");
+        a.store.login("desk-admin@joesharm.com", "1234");
         assertEquals("the desk line names the admin, not the address",
-                "Joe Sharm Admin", AdminExtra.actorName(a, "owner@joesharm.com"));
+                "Joe Sharm Admin", AdminExtra.actorName(a, "desk-admin@joesharm.com"));
         assertEquals("the guest line carries no actor", "", AdminExtra.actorName(a, ""));
     }
 
