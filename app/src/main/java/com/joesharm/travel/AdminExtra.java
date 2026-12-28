@@ -1147,6 +1147,10 @@ class AdminExtra {
                 final String by = me == null || me.name == null ? "" : me.name;
                 final int[] leftToWrite = {left.size()};
                 final int[] okCount = {0};
+                // 1.100: "done" is said when every write landed, not when the taps were made. The
+                // local booking is only marked in ok(), so a failed write leaves it confirmed here
+                // and on the server - and the desk hears about it instead of a success it did not get.
+                final Exception[] firstFail = {null};
                 for (final Store.Booking k : left) {
                     m.store.cloud.markNoShow(k.id, by, new CloudStore.Done<Void>() {
                         public void ok(Void x) {
@@ -1154,20 +1158,32 @@ class AdminExtra {
                             k.noShowBy = by;
                             k.noShowAt = System.currentTimeMillis();
                             okCount[0]++;
-                            if (--leftToWrite[0] == 0) m.render();
+                            if (--leftToWrite[0] == 0) finishNoShows(m, okCount[0], left.size(), firstFail[0]);
                         }
                         public void fail(Exception e) {
                             android.util.Log.e("JSNoShow", "mark failed for " + k.id + ": " + e);
-                            if (--leftToWrite[0] == 0) m.render();
+                            if (firstFail[0] == null) firstFail[0] = e;
+                            if (--leftToWrite[0] == 0) finishNoShows(m, okCount[0], left.size(), firstFail[0]);
                         }
                     });
                 }
-                m.toast(m.T("no_show_done"));
             }
         });
         f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
+
+    /**
+     * 1.100: the result of a bulk no-show, said once, after every write has answered. A partial
+     * failure shows the same error sheet every other write shows, so nothing is reported as done
+     * that the server refused.
+     */
+    static void finishNoShows(final MainActivity m, int okCount, int total, Exception firstFail) {
+        if (okCount == total) m.toast(m.T("no_show_done"));
+        else if (firstFail != null) m.showError(firstFail);
+        m.render();
+    }
+
 
     /** ADM-01: who is on the boat, one card per departure under its day, with the boarding count. */
     static void manifestScreen(final MainActivity m, LinearLayout b) {
