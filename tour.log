@@ -76,3 +76,13 @@ shot MISS-302-UNDO
 saved xml MISS-302-UNDO
  !! DUP MISS-302-UNDO identical to 302-MANIFEST-CARD.png
  ON SCREEN: كشف الركاب | → | الثلاثاء 29 ديسمبر 2026 | رحلة مركب لجزيرة تيران | حضروا 0  ·  مجاش 2  ·  لسه 0 | ‪⁦8:30⁩ ص‬ |   ·   | شخصان | Test Refund | لسه ماتسجلش | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كشف الركاب | → | الثلاثاء 29 ديسمبر 2026 | رحلة مركب لجزيرة تيران | حضروا 0  ·  مجاش 2  ·  لسه 0 | ‪⁦8:30⁩ ص‬ | · | شخصان | Test Refund | لسه ماتسجلش | الرئيسية | الإدارة | الحجوزات | حسابي
+##### 2. cancel J5GY3B from the office #####
+tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (1): TDMTLM
+  CARDS ON SCREEN (2): TDMTLM PCFQWT
+  CARDS ON SCREEN (2): PCFQWT UPEDQM
+  CARDS ON SCREEN (2): UPEDQM B8UTCC
+  CARDS ON SCREEN (1): B8UTCC
+  CARDS ON SCREEN (2): B8UTCC J5GY3B
+ 'J5GY3B' on screen after 6 scrolls
