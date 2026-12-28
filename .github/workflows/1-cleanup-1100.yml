@@ -1,0 +1,25 @@
+name: cleanup 1100
+on:
+  push:
+    paths:
+      - '.github/workflows/1-cleanup-1100.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa-1.20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: remove the scratch patch workflows
+        run: |
+          for f in 1-apply-193b.yml 1-apply-194b.yml 1-apply-1100e.yml 1-apply-1100f.yml 1-apply-1100g.yml 1-cleanup-1100.yml; do
+            git rm -q --ignore-unmatch ".github/workflows/$f" || true
+          done
+          git config user.name "cleanup"
+          git config user.email "cleanup@users.noreply.github.com"
+          git add -A
+          git commit -m "cleanup: remove the scratch patch workflows" || echo "nothing to commit"
+          git push origin HEAD:qa-1.20
