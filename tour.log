@@ -67,3 +67,44 @@ shot MISS-110-sheet
 saved xml MISS-110-sheet
  md5-ok MISS-110-sheet
  ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ TXT: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+##### C. recon: the attendance tab #####
+MISS text among: الحضور Attendance
+ no attendance tab by text
+ attendance screen:
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ --- ALL NODES: ATTEND ---
+ NODE COUNT ATTEND: 13
+  128,0: Home
+  292,99: Mon, Dec 28
+  1479,309: Gmail
+  1479,561: Photos
+  1479,813: YouTube
+  1873,76: Phone
+  1873,328: Messages
+  1873,580: Chrome
+  1873,832: Joe Sharm Travel
+  2125,75: Search
+  2125,741: Voice search
+  2125,867: Google Lens
+  2144,86: Google app
+  CLICK ViewGroup text='' desc='' bounds="[99,224][1023,495]"
+  CLICK TextView text='Mon, Dec 28' desc='Mon, Dec 28' bounds="[99,292][1023,354]"
+  CLICK TextView text='Gmail' desc='Gmail' bounds="[309,1479][519,1751]"
+  CLICK TextView text='Photos' desc='Photos' bounds="[561,1479][771,1751]"
+  CLICK TextView text='YouTube' desc='YouTube' bounds="[813,1479][1023,1751]"
+  CLICK TextView text='Phone' desc='Phone' bounds="[76,1873][249,2068]"
+  CLICK TextView text='Messages' desc='Messages' bounds="[328,1873][501,2068]"
+  CLICK TextView text='Chrome' desc='Chrome' bounds="[580,1873][753,2068]"
+  CLICK TextView text='Joe Sharm Travel' desc='Predicted app: Joe Sharm Travel' bounds="[832,1873][1004,2068]"
+  CLICK FrameLayout text='' desc='Search' bounds="[75,2125][1004,2290]"
+  CLICK ImageView text='' desc='Google app' bounds="[86,2144][212,2270]"
+  CLICK ImageView text='' desc='Voice search' bounds="[741,2125][867,2290]"
+  CLICK ImageButton text='' desc='Google Lens' bounds="[867,2125][993,2290]"
+  CLICKABLE COUNT 13
+shot 110-admin-ar-attendance
+saved xml 110-admin-ar-attendance
+ md5-ok 110-admin-ar-attendance
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+##### D. recon: the admin trip screen for ratings #####
+MISS text among: الإدارة Manage
