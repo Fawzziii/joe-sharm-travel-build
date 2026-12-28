@@ -12,5 +12,6 @@
      keeps the app link size (15sp) and sits on its own line at every font scale. A write that has
      not landed after eight seconds says it is waiting for the network, and the way out comes back.
      The line is 12sp muted at the start, and its space is held from the press so nothing moves.
-     A cancel with no network is queued on the phone and sent when there is one. -->
+     A cancel with no network is queued on the phone and sent when there is one. The cancel link is
+     one definition for every card, so the closed window reads the same wherever it is drawn. -->
 </resources>
