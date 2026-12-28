@@ -155,3 +155,5 @@ tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn 'fetchDemoAss
 // 1.100: the gate runs on the tree with the cancel sheet, the confirmed-only cancel and the no-show filter.
 
 // 1.100: the gate runs on the tree with the Italian wording and the no-show result line.
+
+// 1.100: the gate runs on the tree with the guest cancel window.
