@@ -10,5 +10,6 @@
 <!-- 1.100 (106): the cancel sheet waits for the write to land, and the guest cancel link follows
      the cancellation window instead of offering a cancel the app refuses. The closed-window link
      keeps the app link size (15sp) and sits on its own line at every font scale. A write that has
-     not landed after eight seconds says it is waiting for the network, and the way out comes back. -->
+     not landed after eight seconds says it is waiting for the network, and the way out comes back.
+     The line is 12sp muted at the start, and its space is held from the press so nothing moves. -->
 </resources>
