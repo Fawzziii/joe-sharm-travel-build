@@ -1,0 +1,37 @@
+name: 1-cleanup-vis
+
+# After the v1.99 release: one commit on vis-run1 that removes every wz* workflow and the
+# cancelled apk/1.99 folder, keeping apk/1.99b (the build that shipped). One push, so the deleted
+# workflows never run again.
+on:
+  push:
+    paths: ['.github/workflows/1-cleanup-vis.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  clean-vis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove the wz workflows and the cancelled apk folder from vis-run1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          git clone --depth 1 --branch vis-run1 "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" work
+          cd work
+          git config user.name Instinct
+          git config user.email instinct@users.noreply.github.com
+          before=$(git ls-tree --name-only HEAD .github/workflows/ | grep -c '/wz' || true)
+          echo "wz workflow files before: $before"
+          git ls-tree --name-only HEAD .github/workflows/ | grep '/wz' | while read -r f; do git rm -q "$f"; done
+          if [ -d apk/1.99 ]; then git rm -rq apk/1.99; fi
+          after=$(git ls-tree --name-only HEAD .github/workflows/ | grep -c '/wz' || true)
+          echo "wz workflow files left: $after"
+          ls apk 2>/dev/null || true
+          git commit -qm "cleanup: remove the wz test workflows and the cancelled apk/1.99 from vis-run1"
+          git push origin HEAD:vis-run1
+          git log --oneline -1
