@@ -47,3 +47,10 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  no CTA visible, scrolling (try 1)
 MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
  no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+tap 'تأكيد الحجز' at [540 681]
+ advanced on try 1
+ CODE GRABBED: [PXP8W7]
+ CODE1=[PXP8W7]
