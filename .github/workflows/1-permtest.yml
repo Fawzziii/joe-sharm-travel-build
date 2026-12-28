@@ -1,0 +1,27 @@
+name: 1-permtest
+
+# Read-only diagnostic: what can GITHUB_TOKEN do right now? Creates nothing.
+on:
+  push:
+    paths: ['.github/workflows/1-permtest.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe the token
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          echo "--- repo permissions for this token ---"
+          gh api "repos/$GITHUB_REPOSITORY" --jq '.permissions' 2>&1 | head -5
+          echo "--- POST /releases with an empty body (should be 422 if authorized, 403 if not) ---"
+          curl -sS -i -X POST "https://api.github.com/repos/$GITHUB_REPOSITORY/releases" \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -d '{}' | sed -n '1,25p'
