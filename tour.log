@@ -275,3 +275,62 @@ tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'حجوزاتي' at [409 2267]
   CARDS ON SCREEN (3): TFWPLX BE6M6L B8UTCC
+  CARDS ON SCREEN (2): BE6M6L B8UTCC
+  CARDS ON SCREEN (2): B8UTCC 6SDLRH
+  CARDS ON SCREEN (2): 6SDLRH UPV2BU
+  CARDS ON SCREEN (3): 6SDLRH UPV2BU TPVFZT
+  CARDS ON SCREEN (3): UPV2BU TPVFZT T2R6DW
+  CARDS ON SCREEN (3): TPVFZT T2R6DW MMYWSG
+  CARDS ON SCREEN (3): T2R6DW MMYWSG GGY67M
+ 'J5GY3B' NOT on screen after 8 scrolls
+ list at 1.0:
+ ON SCREEN: T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | رحلة مركب لجزيرة تيران | ملغي | MMYWSG | وقت الحجز: 28 ديسمبر 2026 · 11:50 ص | GGY67M | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | الرئيسية | استكشف | حجوزاتي | حسابي
+ --- ALL NODES: LIST292-10 ---
+ NODE COUNT LIST292-10: 32
+  128,74: T2R6DW
+  194,74: ⁨Test Refund⁩  ·  شخص واحد
+  268,74: الأربعاء، 6 يناير 2027
+  339,74: ⁦8:30⁩ ص
+  413,74: مكان الاستلام: GT GT GT
+  487,74: وقت الحجز: 27 ديسمبر 2026 · 7:25 م
+  574,74: ⁧دولار ⁦50⁩⁩
+  579,208: الإجمالي
+  753,95: ملغي
+  759,242: رحلة مركب لجزيرة تيران
+  864,74: MMYWSG
+  961,74: ⁨Test Refund⁩  ·  شخص واحد
+  1035,74: الأربعاء، 6 يناير 2027
+  1106,74: ⁦8:30⁩ ص
+  1180,74: مكان الاستلام: GT GT GT
+  1254,74: وقت الحجز: 28 ديسمبر 2026 · 11:50 ص
+  1341,74: ⁧دولار ⁦50⁩⁩
+  1346,208: الإجمالي
+  1520,95: ملغي
+  1526,242: رحلة مركب لجزيرة تيران
+  1631,74: GGY67M
+  1728,74: ⁨Test Refund⁩  ·  شخص واحد
+  1802,74: الأربعاء، 6 يناير 2027
+  1873,74: ⁦8:30⁩ ص
+  1947,74: مكان الاستلام: GT GT GT
+  2021,74: وقت الحجز: 28 ديسمبر 2026 · 2:39 ص
+  2108,74: ⁧دولار ⁦50⁩⁩
+  2113,208: الإجمالي
+  2234,16: حسابي
+  2234,278: حجوزاتي
+  2234,540: استكشف
+  2234,802: الرئيسية
+  CLICK (no text)                      desc=             get.LinearLayout [42,128][1038,689]
+  CLICK (no text)                      desc=             get.LinearLayout [42,721][1038,1456]
+  CLICK (no text)                      desc=             get.LinearLayout [42,1488][1038,2136]
+  CLICK (no text)                      desc=             get.LinearLayout [802,2152][1064,2316]
+  CLICK (no text)                      desc=             get.LinearLayout [540,2152][802,2316]
+  CLICK (no text)                      desc=             get.LinearLayout [278,2152][540,2316]
+  CLICK (no text)                      desc=             get.LinearLayout [16,2152][278,2316]
+  CLICKABLE COUNT: 7
+ DEADLINE LINK ABSENT in the list at 1.0
+shot 292-LIST-10
+saved xml 292-LIST-10
+ md5-ok 292-LIST-10
+ ON SCREEN: T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | رحلة مركب لجزيرة تيران | ملغي | MMYWSG | وقت الحجز: 28 ديسمبر 2026 · 11:50 ص | GGY67M | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | الرئيسية | استكشف | حجوزاتي | حسابي
+MISS text among: كلّمنا كلمنا
+ font scale now 1.3
