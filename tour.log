@@ -78,3 +78,15 @@ shot MISS-283-RATINGS
 saved xml MISS-283-RATINGS
  md5-ok MISS-283-RATINGS
  ON SCREEN: إجراءات أخرى | تعديل الرحلة | تغيير السعر | إخفاء عن الضيوف
+ ratings screen:
+ ON SCREEN: إجراءات أخرى | تعديل الرحلة | تغيير السعر | إخفاء عن الضيوف
+ --- ALL NODES: RATINGS283 ---
+ NODE COUNT RATINGS283: 4
+  1030,173: إجراءات أخرى
+  1144,173: تعديل الرحلة
+  1260,173: تغيير السعر
+  1376,173: إخفاء عن الضيوف
+shot 283-RATINGS
+saved xml 283-RATINGS
+ !! DUP 283-RATINGS identical to MISS-283-RATINGS.png
+ ON SCREEN: إجراءات أخرى | تعديل الرحلة | تغيير السعر | إخفاء عن الضيوف
