@@ -1,0 +1,52 @@
+name: 1-apply-199b
+
+# 1.99: the guest cancel keeps the published action and is named at render time from a line with
+# no reason and no actor.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-199b.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.99 guest-line rule
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.99: the guest cancel line is named from its own shape, not a new action'
+          git push origin HEAD:qa-1.20
