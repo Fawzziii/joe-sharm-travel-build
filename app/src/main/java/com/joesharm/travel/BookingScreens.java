@@ -695,7 +695,10 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { changePeople(k); }
             });
             b.addView(chg, btnLp(12, 54));
-            TextView cx = textLink(T("cancel_book"));
+            // 1.100: after the cancellation window closes the link says so and opens the office,
+            // instead of offering a cancel the app refuses. The words are Muse's, not this file's.
+            boolean cancelOpen = Store.cancelAllowed(k, cancelHours());
+            TextView cx = textLink(T(cancelOpen ? "cancel_book" : "cancel_link_closed"));
             cx.setTextColor(0xFFC0392B);
             cx.setGravity(Gravity.CENTER);
             cx.setPadding(0, dp(24), 0, 0);
@@ -1314,6 +1317,8 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { curBookingId = k.id; screen = "booking"; render(); }
                 });
             }
+            // 1.100: the guest cancels a confirmed booking only - the same confirmed -> cancelled
+            // the rules allow. The QR is not tied to it: a used ticket still shows its code.
             if (!staff && !k.cancelled()) {
                 Button qr = btn(T("show_qr"), CORAL);
                 qr.setOnClickListener(new View.OnClickListener() {
@@ -1326,15 +1331,23 @@ abstract class BookingScreens extends ExtraScreens {
                 again.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { rebook(k); }
                 });
-                TextView cx = textLink(T("cancel_book"));
+                // 1.100: a booking the guest can still cancel keeps the two links side by side; once
+                // the window has closed the longer sentence gets its own full-width line under the
+                // row, so it is never cut and never shrunk to fit.
+                boolean cancelOpen = Store.cancelAllowed(k, cancelHours());
+                TextView cx = textLink(T(cancelOpen ? "cancel_book" : "cancel_link_closed"));
                 cx.setTextColor(0xFFC0392B);
                 cx.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) { confirmCancelBooking(k, false); }
                 });
                 links.addView(again, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                links.addView(cx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (cancelOpen) links.addView(cx, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 if (rtl()) mirrorRow(links);
                 c.addView(links, lp(6));
+                if (!cancelOpen) {
+                    cx.setGravity(Gravity.CENTER);
+                    c.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
                 // The review belongs to this booking, not to the trip: one review per booking, and the
                 // same door the bookings list opens, so there is no second way in.
                 if (tripEnded(k) && !k.cancelled() && !"noShow".equals(k.status)) {

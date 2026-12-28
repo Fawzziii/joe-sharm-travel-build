@@ -1012,7 +1012,10 @@ abstract class AuthScreens extends UiHelpers {
             g.setOrientation(LinearLayout.VERTICAL);
             g.setPadding(dp(20), dp(18), dp(20), 0);
             g.addView(tv(T("cancel_book"), 20, NAVY, true));
-            g.addView(tv(T("cancel_paid_contact"), 13, MUTED, false), lp(6));
+            // 1.100: two different refusals, two different sentences. "Paid" is not "past the
+            // deadline": a guest told the wrong one rings the office about the wrong thing.
+            boolean windowClosed = freeCancel && !Store.cancelAllowed(k, cancelHours());
+            g.addView(tv(T(windowClosed ? "cancel_window_closed_msg" : "cancel_paid_contact"), 13, MUTED, false), lp(6));
             contactBlock(g, "cancel", String.format(T("cancel_wa_msg"), k.code, k.title));
             final Dialog gd = sheet(g);
             Button gb = btn(T("close"), NAVY);
