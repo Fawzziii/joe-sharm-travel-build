@@ -667,14 +667,20 @@ class AdminExtra {
             if (amtObj instanceof Number) amt = ((Number) amtObj).longValue();
             String amtShown = amt > 0 ? "  \u00b7  " + m.money(amt) : "";
             String whoEmail = r.get("email") == null ? "" : String.valueOf(r.get("email"));
-            String lineUid = r.get("uid") == null ? "" : String.valueOf(r.get("uid"));
-            // 198: who cancelled is read from the account that wrote the line, not from a blank
-            // email. A uid that matches an admin is the desk; a uid that matches a tourist is the
-            // customer; a uid this device cannot place keeps the plain label and no actor, because
-            // a guess in the log is worse than a missing name.
-            int actor = action.startsWith("booking_cancelled") ? lineActor(m, lineUid) : 0;
-            String label = actor < 0 ? m.T("act_cancelled_by_guest") : activityLabel(m, action);
-            String who = actor < 0 ? "" : actorName(m, whoEmail);
+            // 1.99: a cancel with no reason AND no actor is the customer's own cancel. The desk
+            // sheet cannot confirm without a reason, and every desk line carries the admin's
+            // email - including the desk cancels written before the sheet existed, which have no
+            // reason but do have an email. Both halves are needed, or an old desk cancel would be
+            // reported as the customer's.
+            String cancelWhy = "";
+            if (action.startsWith("booking_cancelled")) {
+                int colon = action.indexOf((char) 58);
+                cancelWhy = colon < 0 ? "" : action.substring(colon + 1).trim();
+            }
+            boolean guestCancel = action.startsWith("booking_cancelled")
+                    && cancelWhy.isEmpty() && whoEmail.isEmpty();
+            String label = guestCancel ? m.T("act_cancelled_by_guest") : activityLabel(m, action);
+            String who = guestCancel ? "" : actorName(m, whoEmail);
             LinearLayout row = new LinearLayout(m);
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, m.dp(7), 0, m.dp(7));
@@ -729,7 +735,6 @@ class AdminExtra {
         if ("booking_no_show_undo".equals(action)) return m.T("act_booking_no_show_undo");
         // The cancel line carries the reason after a colon: a key is translated here, and a
         // reason written as plain words by an older build is shown exactly as it was written.
-        if ("booking_cancelled_customer".equals(action)) return m.T("act_cancelled_by_guest");
         if (action.startsWith("booking_cancelled")) {
             int c = action.indexOf((char) 58);
             String why = c < 0 ? "" : action.substring(c + 1).trim();
@@ -1349,18 +1354,6 @@ class AdminExtra {
 
 
     /** The readable name behind an activity row's email: the account's own name, else the address. */
-    /**
-     * 198: which side wrote a log line. 1 is the desk, -1 is the customer, 0 is a uid this device
-     * cannot place - the caller keeps the plain label for 0 rather than naming the wrong person.
-     */
-    static int lineActor(MainActivity m, String uid) {
-        if (uid == null || uid.isEmpty()) return 0;
-        for (Store.User u : m.store.users())
-            if (uid.equals(u.uid)) return "admin".equals(u.role) ? 1 : -1;
-        return 0;
-    }
-
-
     static String actorName(MainActivity m, String email) {
         if (email == null || email.isEmpty()) return "";
         for (Store.User u : m.store.users()) {

@@ -1793,9 +1793,9 @@ final class CloudStore {
         m.put("ts", System.currentTimeMillis());
         m.put("uid", uid());
         m.put("email", "");
-        // 1.99: the guest's own cancel has its own action, so the log can say who cancelled
-        // without guessing from an empty field.
-        m.put("action", "booking_cancelled_customer");
+        // 1.99: the action stays the one the published rule allows. Who cancelled is read from
+        // the shape of the line at render time - no reason and no actor is the customer's own act.
+        m.put("action", "booking_cancelled");
         // 198: the line names the code the customer holds, so the desk reads "cancelled - T2R6DW"
         // instead of a Firestore id. Both shapes fit the rule: 6 or 14 characters, no separators.
         m.put("ref", codeOf(bookingId));
