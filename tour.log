@@ -50,3 +50,11 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (1): B8UTCC
+ 'B8UTCC' on screen after 1 scrolls
+tap 'إلغاء الحجز' at [540 2227]
+tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  B8UTCC | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ ===== network OFF, then confirm =====
