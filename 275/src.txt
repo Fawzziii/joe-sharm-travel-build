@@ -1,0 +1,3 @@
+apk 1.99b from the repo
+/tmp/apk/v275.apk 6868600
+fac57864d4b842906f67960e0826e78d0903319ac96832eb2e9420a090173b0e  /tmp/apk/v275.apk
