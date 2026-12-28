@@ -1,0 +1,59 @@
+name: 1-apply-199
+
+# 1.99: the reason row puts its control first with the words beside it, and the guest cancel
+# writes its own action so the log can name the customer.
+on:
+  push:
+    paths: ['.github/workflows/1-apply-199.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the 1.99 changes
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          Fzq5C64DQsHfNVkN/H8XAAA=
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.99: the reason row reads control then words, and the guest cancel has its own action'
+          git push origin HEAD:qa-1.20
