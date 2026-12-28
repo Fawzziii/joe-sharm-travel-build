@@ -1,0 +1,3 @@
+apk 1.100b from the repo
+/tmp/apk/v278.apk 6868604
+466cbd21353d6c0651c4086f1b4d1a39bb548d1adcbe00ccef40a0ab13e9963f  /tmp/apk/v278.apk
