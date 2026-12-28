@@ -703,10 +703,10 @@ abstract class BookingScreens extends ExtraScreens {
                 cx.setTextColor(0xFFC0392B);
                 cx.setGravity(Gravity.CENTER);
             } else {
-                // 1.100 (Muse): once the window has closed the sentence stays a link - smaller, gold,
-                // underlined, opening at the start of the line - not a red button that promises a
-                // cancel the app will refuse. Cancel itself stays red while it is still allowed.
-                cx.setTextSize(13);
+                // 1.100 (Muse): once the window has closed the sentence stays a link at the app's one
+                // link size (15sp, gold, underlined) on its own line, opening at the start of the line -
+                // not a red button that promises a cancel the app will refuse. Cancel itself stays red
+                // while it is still allowed.
                 cx.setTextColor(0xFF8A6A1F);
                 cx.setGravity(Gravity.START);
             }
@@ -1354,10 +1354,10 @@ abstract class BookingScreens extends ExtraScreens {
                 if (rtl()) mirrorRow(links);
                 c.addView(links, lp(6));
                 if (!cancelOpen) {
-                    // 1.100 (Muse): the long sentence gets its own line under the row - still a link,
-                    // 13sp, gold, underlined, aligned to the start of the card - while Show QR above it
-                    // keeps its place and width. The extra line is a state, not the shape of every card.
-                    cx.setTextSize(13);
+                    // 1.100 (Muse): the long sentence gets its own line under the row in both font sizes
+                    // - still a link at the app's one link size (15sp, gold, underlined), aligned to the
+                    // start of the card - while Show QR above it keeps its place and width. The extra
+                    // line is a state, not the shape of every card.
                     cx.setTextColor(0xFF8A6A1F);
                     cx.setGravity(Gravity.START);
                     c.addView(cx, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
