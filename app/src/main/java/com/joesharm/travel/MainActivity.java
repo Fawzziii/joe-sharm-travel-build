@@ -609,6 +609,9 @@ public class MainActivity extends BookingScreens {
         if (now - lastCancelFlush < 5000L) { scheduleCancelRetry(); return; }
         lastCancelFlush = now;
         final Store.PendingCancel c = q.get(0);
+        // The sheet writes its intent at the press and is still trying to send it. The queue
+        // only takes over once that attempt has had time to finish, so one press never
+        // becomes two writes.
         // A queued cancel may be hours old: it is only still true if the booking is still confirmed.
         // Anything else (cancelled elsewhere, checked in, marked no-show) must not be overwritten -
         // the entry is dropped and the phone says so, so nobody thinks it went through.

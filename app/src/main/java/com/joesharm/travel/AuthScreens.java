@@ -1117,6 +1117,8 @@ abstract class AuthScreens extends UiHelpers {
                     public void ok(Void x) {
                         stopWaiting(guestWaiting);
                         busy = false;
+                        // The write landed, so the queued intent is no longer needed.
+                        store.removePendingCancel(k.id);
                         dlg.dismiss();
                         toast(T("cancel_done"));
                         render();
@@ -1132,31 +1134,23 @@ abstract class AuthScreens extends UiHelpers {
                         // connection - sheet open or closed, app running or restarted. Nothing about
                         // the booking changes on this phone until the write actually lands.
                         if (CloudStore.offline(e)) {
-                            Store.PendingCancel pc = new Store.PendingCancel();
-                            pc.bookingId = k.id;
-                            pc.ts = System.currentTimeMillis();
-                            store.addPendingCancel(pc);
+                            // Already queued at the press; it stays and the queue sends it.
                             dlg.dismiss();
                             toast(T("saved_will_sync"));
                             render();
                             return;
                         }
+                        store.removePendingCancel(k.id);
                         guestErr.setText(T("err_permission".equals(errorKey(e))
                                 ? "booking_changed_reopen" : "cancel_failed_retry"));
                         guestErr.setVisibility(View.VISIBLE);
                     }
                 };
-                // 1.100: when the phone already knows there is no connection the intent is
-                // written at the press, not after the transaction spends twenty seconds giving
-                // up. Killing the app inside that window used to lose the cancel entirely.
-                if (!onlineNow()) {
-                    store.addPendingCancel(queuedCancel(k, byAdmin, "", "", "", 0));
-                    stopWaiting(guestWaiting);
-                    dlg.dismiss();
-                    toast(T("saved_will_sync"));
-                    render();
-                    return;
-                }
+                // 1.100: the intent is written at the press, always - not only when the phone
+                // admits it is offline. A wifi bar with no internet behind it looks online and
+                // fails twenty seconds later, and a kill inside that window used to lose the
+                // cancel. A write that lands removes the entry at once, so a success leaves none.
+                store.addPendingCancel(queuedCancel(k, byAdmin, "", "", "", 0));
                 // Nothing was paid, so the decision is already made: zero back.
                 if (byAdmin) store.adminCancel(k.id, "", 0, d); else store.cancel(k.id, d);
             }
@@ -1399,6 +1393,8 @@ abstract class AuthScreens extends UiHelpers {
                     public void ok(Void x) {
                         stopWaiting(waiting);
                         busy = false;
+                        // The write landed, so the queued intent is no longer needed.
+                        store.removePendingCancel(k.id);
                         dlg.dismiss();
                         toast(T("cancel_done"));
                         render();
@@ -1414,15 +1410,8 @@ abstract class AuthScreens extends UiHelpers {
                         // decision travel with it, so the cancel the desk asked for is the cancel
                         // that lands later - not a cancel with the reason missing.
                         if (CloudStore.offline(e)) {
-                            Store.PendingCancel pc = new Store.PendingCancel();
-                            pc.bookingId = k.id;
-                            pc.desk = true;
-                            pc.reasonKey = keys[chosen[0]];
-                            pc.reason = T(keys[chosen[0]]);
-                            pc.note = note.getText().toString().trim();
-                            pc.refundChoice = refund;
-                            pc.ts = System.currentTimeMillis();
-                            store.addPendingCancel(pc);
+                            // Already queued at the press with the reason, the note and the
+                            // refund decision on it; it stays and the queue sends it.
                             dlg.dismiss();
                             toast(T("saved_will_sync"));
                             render();
@@ -1431,21 +1420,15 @@ abstract class AuthScreens extends UiHelpers {
                         // A permission failure here is the booking having moved on while the sheet was
                         // open (used, no-show, cancelled elsewhere): telling the desk to try again
                         // would only loop, so it says what to do instead.
+                        store.removePendingCancel(k.id);
                         errLine.setText(T("err_permission".equals(errorKey(e))
                                 ? "booking_changed_reopen" : "cancel_failed_retry"));
                         errLine.setVisibility(View.VISIBLE);
                     }
                 };
-                // 1.100: no connection at the press is a queued cancel, not a twenty-second wait.
-                if (!onlineNow()) {
-                    store.addPendingCancel(queuedCancel(k, true, keys[chosen[0]], T(keys[chosen[0]]),
-                            note.getText().toString().trim(), refund));
-                    stopWaiting(waiting);
-                    dlg.dismiss();
-                    toast(T("saved_will_sync"));
-                    render();
-                    return;
-                }
+                // 1.100: written at the press, always, and removed the moment the write lands.
+                store.addPendingCancel(queuedCancel(k, true, keys[chosen[0]], T(keys[chosen[0]]),
+                        note.getText().toString().trim(), refund));
                 // One write, and the booking is still confirmed until it lands: the reason, the note
                 // and the refund go together, so no cancel exists without its reason.
                 store.adminCancel(k.id, keys[chosen[0]], T(keys[chosen[0]]),
