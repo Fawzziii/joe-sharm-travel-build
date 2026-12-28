@@ -1247,7 +1247,9 @@ abstract class AuthScreens extends UiHelpers {
                     GradientDrawable g = new GradientDrawable();
                     g.setShape(GradientDrawable.OVAL);
                     g.setColor(on ? NAVY : Color.TRANSPARENT);
-                    g.setStroke(dp(2), on ? NAVY : 0xFFEDE6D6);
+                    // 1.99: #EDE6D6 on white is 1.24:1 - an unselected control nobody can see.
+                    // #A2937A carries the 3:1 a control needs.
+                    g.setStroke(dp(2), on ? NAVY : 0xFFA2937A);
                     rings[i].setBackground(g);
                     rings[i].setText(on ? "\u2713" : "");
                     rings[i].setTextColor(Color.WHITE);
@@ -1263,6 +1265,10 @@ abstract class AuthScreens extends UiHelpers {
         for (int i = 0; i < keys.length; i++) {
             final int idx = i;
             LinearLayout row = new LinearLayout(this);
+            // 1.99: the row states its own direction, so the control sits on the reading edge and
+            // the words sit beside it. The order below is what puts the circle on the right in
+            // Arabic: first child of an RTL row is its right edge.
+            row.setLayoutDirection(rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setMinimumHeight(dp(48));
             // A row that carries its own tap must take the touch itself: without this the words
@@ -1272,13 +1278,20 @@ abstract class AuthScreens extends UiHelpers {
             row.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
             // The label carries the pick too: the reason text is the thing the desk aims at, and a
             // tap that lands on the words must select the reason the same way the row does.
-            TextView label = tv(T(keys[i]), 15, INK, false);
-            row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             TextView ring = tv("", 13, Color.WHITE, true);
             ring.setGravity(Gravity.CENTER);
-            ring.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+            // The control sits on the sheet's own margin, level with the title above it; the 12dp
+            // gap belongs between the control and the words, not between the control and the edge.
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(dp(24), dp(24));
             rings[i] = ring;
-            row.addView(ring);
+            row.addView(ring, rlp);
+            TextView label = tv(T(keys[i]), 15, INK, false);
+            // Start, not the edge: the words open next to the control, 12dp away, instead of
+            // hugging the far edge of a full-width box and leaving the row unreadable.
+            label.setGravity((rtl() ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            llp.setMarginStart(dp(12));
+            row.addView(label, llp);
             if (rtl()) mirrorRow(row);
             View.OnClickListener pick = new View.OnClickListener() {
                 public void onClick(View v) { chosen[0] = idx; paint.run(); }

@@ -729,6 +729,7 @@ class AdminExtra {
         if ("booking_no_show_undo".equals(action)) return m.T("act_booking_no_show_undo");
         // The cancel line carries the reason after a colon: a key is translated here, and a
         // reason written as plain words by an older build is shown exactly as it was written.
+        if ("booking_cancelled_customer".equals(action)) return m.T("act_cancelled_by_guest");
         if (action.startsWith("booking_cancelled")) {
             int c = action.indexOf((char) 58);
             String why = c < 0 ? "" : action.substring(c + 1).trim();
