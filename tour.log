@@ -108,3 +108,9 @@ saved xml AFTERBACK-199b-SHEET13
  FOCUS: com.joesharmtravel.app
 MISS text among: تسجيل الدخول Sign in
  MISS exact 'Sign in'
+tap field 0 at [576 467]
+MISS field 1
+MISS text among: تسجيل الدخول Sign in
+ bottom CTA at [797 1305]
+ post-login:
+ ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | ابحث عن الحجز
