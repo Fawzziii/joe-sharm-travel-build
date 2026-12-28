@@ -1,0 +1,97 @@
+name: 1-apply-100
+
+# 1.100: the cancel sheet waits for its write, the desk cancels only confirmed bookings, and the
+# no-show lines get their filter. Version 1.100 (106).
+on:
+  push:
+    paths: ['.github/workflows/1-apply-100.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply 1.100
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.100: the cancel sheet waits for the write, confirmed-only cancel, no-show filter'
+          git push origin HEAD:qa-1.20
