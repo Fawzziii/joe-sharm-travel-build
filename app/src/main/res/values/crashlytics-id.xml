@@ -8,5 +8,6 @@
 <resources>
   <string name="com.crashlytics.android.build_id" translatable="false">6850c7f1-47f7-4fd3-9a53-e305dbe2286e</string>
 <!-- 1.100 (106): the cancel sheet waits for the write to land, and the guest cancel link follows
-     the cancellation window instead of offering a cancel the app refuses. -->
+     the cancellation window instead of offering a cancel the app refuses. The closed-window link
+     keeps the app link size (15sp) and sits on its own line at every font scale. -->
 </resources>
