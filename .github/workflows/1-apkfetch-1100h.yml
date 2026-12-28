@@ -1,0 +1,36 @@
+name: apk fetch 1100h
+on:
+  push:
+    paths:
+      - '.github/workflows/1-apkfetch-1100h.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_ID: "52338681525"
+      ART: "joe-sharm-signed-apk-376f543824da1423451a3e12beb4be412b6ce671"
+      BR: "apk-temp-1100g"
+      DIR: "apk/1.100g"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: download the artifact
+        run: |
+          mkdir -p "$DIR"
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" -n "$ART" -D /tmp/dl
+          find /tmp/dl -maxdepth 2 -type f -printf '%p %s\n'
+          find /tmp/dl -type f -exec cp {} "$DIR"/ \;
+          ls -l "$DIR"
+      - name: push to the temp branch
+        run: |
+          git checkout -B "$BR"
+          git config user.name "fetch"
+          git config user.email "fetch@users.noreply.github.com"
+          git add -f -A
+          git commit -m "apk 1.100 (376f5438)" || echo "nothing to commit"
+          git push -f origin "$BR"
