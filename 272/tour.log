@@ -1,0 +1,292 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.99
+##### A. the office cancels the live GGY67M with a reason #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين النهاردة | رحلة مركب لجزيرة تيران  ·  2026-12-28 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | محجوز | T5A7VB | الرئيسية | الإدارة | الحجوزات | حسابي
+ === office cancel GGY67M with reason 'حجز غلط' ===
+ filtered:
+ ON SCREEN: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | محجوز | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | الباقي | الدفع يوم الرحلة | تحصيل الكاش | الرئيسية | الإدارة | الحجوزات | حسابي
+ sheet:
+ ON SCREEN: رحلة مركب لجزيرة تيران | ‪GGY67M‬ | محجوز | الرحلة | التاريخ والوقت | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد المقاعد | 1 | مكان الاستلام | GT GT GT | الميعاد | لسه هيتأكد | السائح | الاسم | Test Refund | رقم التليفون | ‪+20 100 000 0000‬ | وقت الحجز | 28 ديسمبر 2026 · 2:39 ص | الدفع | غير مدفوع | طريقة الدفع | الدفع يوم الرحلة | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩
+  CLICK Button text='تحصيل الكاش' desc='' bounds="[53,1628][1027,1775]"
+  CLICK Button text='تحويل لتاريخ تاني' desc='' bounds="[53,1801][1027,1927]"
+  CLICK Button text='عدّل مكان الاستلام' desc='' bounds="[53,1948][1027,2074]"
+  CLICK Button text='إلغاء الحجز' desc='' bounds="[53,2100][1027,2226]"
+  CLICK TextView text='إغلاق' desc='' bounds="[53,2226][1027,2337]"
+  CLICKABLE COUNT 5
+tap 'إلغاء الحجز' at [540 2163]
+ first dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  GGY67M | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+tap 'أيوه، الغي' at [539 1615]
+ reason sheet:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[53,1055][932,1138]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[53,1181][932,1264]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[53,1307][932,1390]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[53,1433][932,1516]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[53,1559][932,1642]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[53,1685][932,1768]"
+  CLICK EditText text='ملاحظة (اختياري)' desc='' bounds="[53,1816][1027,1940]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ --- ALL NODES: REASON-199d-admin-office-GGY67M ---
+ NODE COUNT REASON-199d-admin-office-GGY67M: 12
+  840,53: الحجز اتلغى ليه؟
+  962,53: Test Refund  ·  GGY67M
+  1055,53: العميل لغى
+  1181,53: العميل مجاش
+  1307,53: ظروف جوية
+  1433,53: المرشد مش متاح
+  1559,53: حجز مكرر
+  1685,53: حجز غلط
+  1816,53: ملاحظة (اختياري)
+  1961,53: اختار سبب عشان تكمل.
+  2033,53: تأكيد الإلغاء
+  2174,53: رجوع
+shot OK-199d-admin-office-GGY67M-SHEET
+saved xml OK-199d-admin-office-GGY67M-SHEET
+ md5-ok OK-199d-admin-office-GGY67M-SHEET
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+ SHEETNODE الحجز اتلغى ليه؟ y=840-951
+ SHEETNODE ملاحظة (اختياري) y=1816-1940
+ SHEETNODE تأكيد الإلغاء y=2033-2174
+tap 'حجز غلط' at [492 1726]
+ after picking the reason:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[53,1148][932,1231]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[53,1274][932,1357]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[53,1400][932,1483]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[53,1526][932,1609]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[53,1652][932,1735]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[53,1778][932,1861]"
+  CLICK EditText text='ملاحظة (اختياري)' desc='' bounds="[53,1909][1027,2033]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ confirm button state: [true 540 2103]
+tap 'تأكيد الإلغاء' at [540 2103]
+ after the cancel:
+ ON SCREEN: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='GGY67M' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICKABLE COUNT 10
+ --- ALL NODES: AFTER-199d-admin-office-GGY67M ---
+ NODE COUNT AFTER-199d-admin-office-GGY67M: 30
+  197,42: كل الحجوزات
+  351,42: GGY67M
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  961,95: ملغي
+  967,242: رحلة مركب لجزيرة تيران
+  1072,74: GGY67M
+  1169,74: ⁨Test Refund⁩  ·  شخص واحد
+  1243,74: الأربعاء، 6 يناير 2027
+  1314,74: ⁦8:30⁩ ص
+  1388,74: مكان الاستلام: GT GT GT
+  1462,74: وقت الحجز: 28 ديسمبر 2026 · 2:39 ص
+  1586,116: ⁧دولار ⁦50⁩⁩
+  1591,250: إجمالي الحجز
+  1685,116: ⁧دولار ⁦0⁩⁩
+  1690,228: المدفوع
+  1784,116: ⁧دولار ⁦0⁩⁩
+  1789,228: مفيش استرداد
+  1909,74: الدفع يوم الرحلة
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ CANCEL OK GGY67M
+shot OK-199d-admin-office-GGY67M
+saved xml OK-199d-admin-office-GGY67M
+ md5-ok OK-199d-admin-office-GGY67M
+ ON SCREEN: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  REFUND y=1789-1861 'مفيش استرداد'
+ TXT: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+##### B. a new booking, the customer cancels it #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ far chip at [918 1512]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ CODE GRABBED: [C2V6TH]
+ BOOKING CODE: [C2V6TH]
+shot 198c-tourist-ar-confirm-cust
+saved xml 198c-tourist-ar-confirm-cust
+ md5-ok 198c-tourist-ar-confirm-cust
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | C2V6TH | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ CODE_A=[C2V6TH]
+ TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | C2V6TH | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+MISS text among: حجوزاتي My bookings
+ customer list:
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+  CLICK FrameLayout text='' desc='المفضلة' bounds="[370,212][486,328]"
+  CLICK FrameLayout text='' desc='الإشعارات' bounds="[243,212][359,328]"
+  CLICK EditText text='' desc='' bounds="[236,364][917,485]"
+  CLICK TextView text='دور على رحلة أو جزيرة' desc='' bounds="[236,364][917,485]"
+  CLICK FrameLayout text='' desc='الفلاتر' bounds="[42,364][168,490]"
+  CLICK TextView text='شوف الكل' desc='' bounds="[42,1257][199,1383]"
+  CLICKABLE COUNT 6
+ no customer cancel control for C2V6TH
+shot MISS-199d-customer-cancelled
+saved xml MISS-199d-customer-cancelled
+ md5-ok MISS-199d-customer-cancelled
+ ON SCREEN: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+ TXT: أهلا بيك | Test Refund | ♡ | T | دور على رحلة أو جزيرة | ⁧⁧دولار ⁦40⁩⁩  ·  نصف يوم⁩ | اختيارنا ليك | مغامرة قارب السرعة | الأعلى تقييماً | شوف الكل | ★ 3.5 | رحلة مسائية بالمركب | نصف يوم  ·  فاضل 20 مقعدًا | ⁧دولار ⁦45⁩⁩ | سوبر سفاري | ⁧دولار ⁦60⁩⁩ | الرئيسية | استكشف | حجوزاتي | حسابي
+##### C. the activity log: both lines #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'حسابي' at [147 2267]
+tap 'إعدادات التطبيق' at [547 1859]
+tap 'سجل النشاط' at [537 641]
+ activity log:
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  حجز غلط  ·  GGY67M | 28 ديسمبر 2026 · 6:05 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  T5A7VB  ·  50 دولار | 28 ديسمبر 2026 · 5:56 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  YHYVMY  ·  50 دولار | 28 ديسمبر 2026 · 5:13 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  57BQTN  ·  50 دولار | 28 ديسمبر 2026 · 4:13 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  FLNA6C | 28 ديسمبر 2026 · 4:11 ص | حجز اتلغى  ·  حجز غلط  ·  97EWXC | 28 ديسمبر 2026 · 3:03 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  CKMBUK | 28 ديسمبر 2026 · 2:20 ص | حجز اتلغى من العميل  ·  D7M9VG | 28 ديسمبر 2026 · 2:19 ص | حجز اتلغى  ·  العميل مجاش  ·  6JMHUF | 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·
+ --- ALL NODES: LOG199d ---
+ NODE COUNT LOG199d: 31
+  197,53: سجل النشاط
+  334,53: الحضور
+  334,79: الناس
+  334,259: الفلوس
+  334,463: المواعيد
+  334,672: الرحلات
+  334,874: الكل
+  471,138: 30 يوم
+  471,324: 7 يوم
+  471,491: حاجزين النهاردة
+  471,805: كل الفترة
+  605,53: حجز اتلغى  ·  حجز غلط  ·  GGY67M
+  682,53: 28 ديسمبر 2026 · 6:05 ص  ·  Joe Sharm Admin
+  784,53: اتحصّل كاش  ·  T5A7VB  ·  50 دولار
+  861,53: 28 ديسمبر 2026 · 5:56 ص  ·  Joe Sharm Admin
+  963,53: اتحصّل كاش  ·  YHYVMY  ·  50 دولار
+  1040,53: 28 ديسمبر 2026 · 5:13 ص  ·  Joe Sharm Admin
+  1142,53: اتحصّل كاش  ·  57BQTN  ·  50 دولار
+  1219,53: 28 ديسمبر 2026 · 4:13 ص  ·  Joe Sharm Admin
+  1321,53: حجز اتلغى من العميل  ·  FLNA6C
+  1398,53: 28 ديسمبر 2026 · 4:11 ص
+  1500,53: حجز اتلغى  ·  حجز غلط  ·  97EWXC
+  1577,53: 28 ديسمبر 2026 · 3:03 ص  ·  Joe Sharm Admin
+  1679,53: حجز اتلغى من العميل  ·  CKMBUK
+  1756,53: 28 ديسمبر 2026 · 2:20 ص
+  1858,53: حجز اتلغى من العميل  ·  D7M9VG
+  1935,53: 28 ديسمبر 2026 · 2:19 ص
+  2037,53: حجز اتلغى  ·  العميل مجاش  ·  6JMHUF
+  2114,53: 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin
+  2216,53: اتحصّل كاش  ·  6JMHUF  ·  50 دولار
+  2293,53: 28 ديسمبر 2026 · 1:32 ص  ·  Joe Sharm Admin
+  BOUNDS y=197-308 سجل النشاط
+  BOUNDS y=334-450 الحضور
+  BOUNDS y=334-450 الرحلات
+  BOUNDS y=334-450 الفلوس
+  BOUNDS y=334-450 الكل
+  BOUNDS y=334-450 المواعيد
+  BOUNDS y=334-450 الناس
+  BOUNDS y=471-587 30 يوم
+  BOUNDS y=471-587 7 يوم
+  BOUNDS y=471-587 حاجزين النهاردة
+  BOUNDS y=471-587 كل الفترة
+  BOUNDS y=605-677 حجز اتلغى  ·  حجز غلط  ·  GGY67M
+  BOUNDS y=682-748 28 ديسمبر 2026 · 6:05 ص  ·  Joe Sharm Admin
+  BOUNDS y=784-856 اتحصّل كاش  ·  T5A7VB  ·  50 دولار
+  BOUNDS y=861-927 28 ديسمبر 2026 · 5:56 ص  ·  Joe Sharm Admin
+  BOUNDS y=963-1035 اتحصّل كاش  ·  YHYVMY  ·  50 دولار
+  BOUNDS y=1040-1106 28 ديسمبر 2026 · 5:13 ص  ·  Joe Sharm Admin
+  BOUNDS y=1142-1214 اتحصّل كاش  ·  57BQTN  ·  50 دولار
+  BOUNDS y=1219-1285 28 ديسمبر 2026 · 4:13 ص  ·  Joe Sharm Admin
+  BOUNDS y=1321-1393 حجز اتلغى من العميل  ·  FLNA6C
+  BOUNDS y=1398-1464 28 ديسمبر 2026 · 4:11 ص
+  BOUNDS y=1500-1572 حجز اتلغى  ·  حجز غلط  ·  97EWXC
+  BOUNDS y=1577-1643 28 ديسمبر 2026 · 3:03 ص  ·  Joe Sharm Admin
+  BOUNDS y=1679-1751 حجز اتلغى من العميل  ·  CKMBUK
+  BOUNDS y=1756-1822 28 ديسمبر 2026 · 2:20 ص
+  BOUNDS y=1858-1930 حجز اتلغى من العميل  ·  D7M9VG
+  BOUNDS y=1935-2001 28 ديسمبر 2026 · 2:19 ص
+  BOUNDS y=2037-2109 حجز اتلغى  ·  العميل مجاش  ·  6JMHUF
+  BOUNDS y=2114-2180 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS y=2216-2288 اتحصّل كاش  ·  6JMHUF  ·  50 دولار  <<< UNDER THE BAR
+  BOUNDS y=2293-2337 28 ديسمبر 2026 · 1:32 ص  ·  Joe Sharm Admin  <<< UNDER THE BAR
+  BOUNDS NODE COUNT 31
+shot 199d-admin-ar-activity
+saved xml 199d-admin-ar-activity
+ md5-ok 199d-admin-ar-activity
+ ON SCREEN: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  حجز غلط  ·  GGY67M | 28 ديسمبر 2026 · 6:05 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  T5A7VB  ·  50 دولار | 28 ديسمبر 2026 · 5:56 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  YHYVMY  ·  50 دولار | 28 ديسمبر 2026 · 5:13 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  57BQTN  ·  50 دولار | 28 ديسمبر 2026 · 4:13 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  FLNA6C | 28 ديسمبر 2026 · 4:11 ص | حجز اتلغى  ·  حجز غلط  ·  97EWXC | 28 ديسمبر 2026 · 3:03 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  CKMBUK | 28 ديسمبر 2026 · 2:20 ص | حجز اتلغى من العميل  ·  D7M9VG | 28 ديسمبر 2026 · 2:19 ص | حجز اتلغى  ·  العميل مجاش  ·  6JMHUF | 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·
+ LOG CUSTOMER LINE OK
+ LOG has GGY67M
+ LOG ACTOR NAME OK
+ no email on the log screen
+ --- CASH LINE: the gap between the number and the word ---
+  RAW  : 'اتحصّل كاش  ·  T5A7VB  ·  50 دولار'
+  CLEAN: 'اتحصّل كاش  ·  T5A7VB  ·  50 دولار'
+  number-then-word: separator ' ' (SPACE)
+  crop saved: /tmp/shots/199d-cash-line.png (2028, 184)
+ LOG missing CODE_A C2V6TH
+ TXT: سجل النشاط | الكل | الرحلات | المواعيد | الفلوس | الناس | الحضور | كل الفترة | حاجزين النهاردة | 7 يوم | 30 يوم | حجز اتلغى  ·  حجز غلط  ·  GGY67M | 28 ديسمبر 2026 · 6:05 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  T5A7VB  ·  50 دولار | 28 ديسمبر 2026 · 5:56 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  YHYVMY  ·  50 دولار | 28 ديسمبر 2026 · 5:13 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  57BQTN  ·  50 دولار | 28 ديسمبر 2026 · 4:13 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  FLNA6C | 28 ديسمبر 2026 · 4:11 ص | حجز اتلغى  ·  حجز غلط  ·  97EWXC | 28 ديسمبر 2026 · 3:03 ص  ·  Joe Sharm Admin | حجز اتلغى من العميل  ·  CKMBUK | 28 ديسمبر 2026 · 2:20 ص | حجز اتلغى من العميل  ·  D7M9VG | 28 ديسمبر 2026 · 2:19 ص | حجز اتلغى  ·  العميل مجاش  ·  6JMHUF | 28 ديسمبر 2026 · 1:35 ص  ·  Joe Sharm Admin | اتحصّل كاش  ·  6JMHUF  ·  50 دولار | 28 ديسمبر 2026 · 1:32 ص  ·  Joe Sharm Admin
+no crash
+##### DONE #####
