@@ -1,0 +1,26 @@
+name: apply 1100l
+on:
+  push:
+    paths:
+      - '.github/workflows/1-apply-1100l.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa-1.20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: queue at the press, always, and remove when it lands
+        run: |
+          echo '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' | base64 -d | gunzip > /tmp/fix.py
+          python3 /tmp/fix.py app/src/main/java/com/joesharm/travel/AuthScreens.java app/src/main/java/com/joesharm/travel/MainActivity.java
+      - name: commit
+        run: |
+          git config user.name "apply"
+          git config user.email "apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.100: the cancel is queued at the press and removed when it lands" || echo "nothing to commit"
+          git push origin HEAD:qa-1.20
