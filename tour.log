@@ -172,3 +172,10 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  no CTA visible, scrolling (try 1)
 MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
  no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+ CODE GRABBED: []
+ CODE2=[]
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
