@@ -34,3 +34,14 @@ tap 'احجز الآن' at [281 2218]
 8 | موعد المغادرة | المغادرة  ·  ⁦8:30⁩ ص | عدد الأشخاص | − | 1 | + | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | اكتب مكان الاستلام
  near chip at [918 972]
  the pickup field is empty - filling it
+ after filling the pickup:
+ ON SCREEN: الأربعاء
+6 | الخميس
+7 | الجمعة
+8 | موعد المغادرة | المغادرة  ·  ⁦8:30⁩ ص | عدد الأشخاص | − | 2 | + | السعر | للفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | ⁧دولار ⁦100⁩⁩ | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | اكتب الفندق أو مكان الاستلام | هنأكد ميعاد الاستقبال يوم قبلها. | إجمالي الحجز | اكتب مكان الاستلام
+MISS text among: التالي Next متابعة Continue تأكيد الحجز أكد الحجز تأكيد Confirm booking Confirm
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز أكد الحجز تأكيد Confirm booking Confirm
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز أكد الحجز تأكيد Confirm booking Confirm
+ no CTA visible, scrolling (try 1)
