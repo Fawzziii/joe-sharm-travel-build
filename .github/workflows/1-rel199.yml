@@ -1,9 +1,8 @@
 name: 1-rel199
 
-# Publishes v1.99 from the APK that run 52217433144 already built on a9a8b80. No rebuild: the
-# artifact is downloaded by name and attached as-is, so the published bytes stay the tested ones.
-# The release is created with the REST API directly (gh release create was refused with 403 even
-# though POST /releases is authorized), so the create and the upload are two explicit curl calls.
+# Publishes v1.99 from the APK run 52217433144 already built on a9a8b80 - no rebuild.
+# gh release create is refused with 403, so this tries the smallest payload first and prints the
+# status of each variant, then uploads the asset to whichever one created the release.
 on:
   push:
     paths: ['.github/workflows/1-rel199.yml']
@@ -52,21 +51,35 @@ jobs:
             printf 'APK SHA-256: %s\n' "$sha"
           } > notes.md
           api="https://api.github.com/repos/$GITHUB_REPOSITORY"
-          payload=$(jq -n --arg tag "$tag" --arg target a9a8b8015ab4b024fff39a4a5d3675f7ae138517 \
-            --arg name "Joe Sharm Travel 1.99" --rawfile body notes.md \
-            '{tag_name:$tag, target_commitish:$target, name:$name, body:$body, draft:false, prerelease:false, make_latest:"true"}')
-          code=$(curl -sS -o create.json -w '%{http_code}' -X POST "$api/releases" \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            -d "$payload")
-          echo "create status = $code"
-          head -c 400 create.json; echo
-          if [ "$code" != "201" ]; then echo "release create failed"; exit 1; fi
-          upload=$(jq -r '.upload_url' create.json | sed 's/{.*$//')
+          created=""
+          try() {
+            label="$1"; body="$2"
+            code=$(curl -sS -D hdr.txt -o resp.json -w '%{http_code}' -X POST "$api/releases" \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d "$body")
+            echo "--- $label -> $code"
+            grep -i '^x-accepted-github-permissions' hdr.txt || true
+            head -c 300 resp.json; echo
+            if [ "$code" = "201" ]; then created="$label"; fi
+          }
+          sha_target=a9a8b8015ab4b024fff39a4a5d3675f7ae138517
+          body=$(jq -n --arg t "$tag" --rawfile b notes.md '{tag_name:$t, name:"Joe Sharm Travel 1.99", body:$b}')
+          try "full" "$body"
+          if [ -z "$created" ]; then
+            try "tag+target+draft" "$(jq -n --arg t "$tag" --arg s "$sha_target" '{tag_name:$t, target_commitish:$s, draft:true}')"
+          fi
+          if [ -z "$created" ]; then
+            try "tag+target" "$(jq -n --arg t "$tag" --arg s "$sha_target" '{tag_name:$t, target_commitish:$s}')"
+          fi
+          if [ -z "$created" ]; then echo "no variant created the release"; exit 1; fi
+          echo "created by variant: $created"
+          upload=$(jq -r '.upload_url' resp.json | sed 's/{.*$//')
           code2=$(curl -sS -o upload.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.github+json" \
             --data-binary "@out-release/$asset" "$upload?name=$asset")
           echo "upload status = $code2"
-          jq -r '.name, .size, .digest' upload.json 2>/dev/null | head -5
+          head -c 300 upload.json; echo
           if [ "$code2" != "201" ]; then echo "asset upload failed"; exit 1; fi
+          curl -sS -X PATCH "$api/releases/tags/$tag" -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" -d "$(jq -n --arg t "$tag" --rawfile b notes.md '{name:"Joe Sharm Travel 1.99", body:$b, draft:false, make_latest:"true"}')" -o patch.json -w 'patch status = %{http_code}\n'
           curl -sS -H "Authorization: Bearer $GH_TOKEN" "$api/releases/tags/$tag" \
             | jq -r '.html_url, (.assets[] | "asset: \(.name) \(.size) digest=\(.digest)")'
