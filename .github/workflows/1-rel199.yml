@@ -3,6 +3,8 @@ name: 1-rel199
 # 1.99 release: attaches the APK built in run 52217433144 to v1.99. It downloads the artifact;
 # it never builds. Nothing here compiles gradle or produces a new APK.
 on:
+  push:
+    paths: ['.github/workflows/1-rel199.yml']
   workflow_dispatch:
 
 permissions:
