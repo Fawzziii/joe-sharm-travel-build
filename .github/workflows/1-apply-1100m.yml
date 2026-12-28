@@ -1,0 +1,39 @@
+name: apply 1100m
+on:
+  push:
+    paths:
+      - '.github/workflows/1-apply-1100m.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa-1.20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: the flush waits for the sheet's own attempt
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/joesharm/travel/MainActivity.java'
+          s = io.open(p, encoding='utf-8').read()
+          old = '        // becomes two writes.\n'
+          new = ('        // becomes two writes.\n'
+                 '        if (now - c.ts < 45000L) { scheduleCancelRetry(); return; }\n')
+          if 'if (now - c.ts < 45000L)' in s:
+              print('already there')
+          else:
+              assert old in s, 'anchor missing'
+              s = s.replace(old, new, 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+              print('patched')
+          PY
+      - name: commit
+        run: |
+          git config user.name "apply"
+          git config user.email "apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.100: the queue waits for the sheet's own write before taking over" || echo "nothing to commit"
+          git push origin HEAD:qa-1.20
