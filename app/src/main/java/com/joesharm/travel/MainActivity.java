@@ -612,6 +612,7 @@ public class MainActivity extends BookingScreens {
         // The sheet writes its intent at the press and is still trying to send it. The queue
         // only takes over once that attempt has had time to finish, so one press never
         // becomes two writes.
+        if (now - c.ts < 45000L) { scheduleCancelRetry(); return; }
         // A queued cancel may be hours old: it is only still true if the booking is still confirmed.
         // Anything else (cancelled elsewhere, checked in, marked no-show) must not be overwritten -
         // the entry is dropped and the phone says so, so nobody thinks it went through.
