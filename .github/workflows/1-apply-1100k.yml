@@ -1,0 +1,193 @@
+name: apply 1100k
+on:
+  push:
+    paths:
+      - '.github/workflows/1-apply-1100k.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa-1.20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: queue at the press, always
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/joesharm/travel/AuthScreens.java'
+          s = io.open(p, encoding='utf-8').read()
+          done = []
+
+          def rep(old, new, tag):
+              global s
+              if new in s:
+                  done.append(tag + ':already')
+                  return
+              assert old in s, 'anchor missing: ' + tag
+              s = s.replace(old, new, 1)
+              done.append(tag + ':patched')
+
+          # --- guest sheet: remove on success ---
+          rep('                    public void ok(Void x) {\n'
+              '                        stopWaiting(guestWaiting);\n'
+              '                        busy = false;\n'
+              '                        dlg.dismiss();\n'
+              '                        toast(T("cancel_done"));',
+              '                    public void ok(Void x) {\n'
+              '                        stopWaiting(guestWaiting);\n'
+              '                        busy = false;\n'
+              '                        // The write landed, so the queued intent is no longer needed.\n'
+              '                        store.removePendingCancel(k.id);\n'
+              '                        dlg.dismiss();\n'
+              '                        toast(T("cancel_done"));',
+              'guest-ok')
+
+          # --- guest sheet: the offline branch no longer rebuilds the entry ---
+          rep('                        if (CloudStore.offline(e)) {\n'
+              '                            Store.PendingCancel pc = new Store.PendingCancel();\n'
+              '                            pc.bookingId = k.id;\n'
+              '                            pc.ts = System.currentTimeMillis();\n'
+              '                            store.addPendingCancel(pc);\n'
+              '                            dlg.dismiss();',
+              '                        if (CloudStore.offline(e)) {\n'
+              '                            // Already queued at the press; it stays and the queue sends it.\n'
+              '                            dlg.dismiss();',
+              'guest-fail-offline')
+
+          # --- guest sheet: a real refusal must not stay queued ---
+          rep('                        guestErr.setText(T("err_permission".equals(errorKey(e))\n'
+              '                                ? "booking_changed_reopen" : "cancel_failed_retry");\n'
+              '                        guestErr.setVisibility(View.VISIBLE);',
+              '                        store.removePendingCancel(k.id);\n'
+              '                        guestErr.setText(T("err_permission".equals(errorKey(e))\n'
+              '                                ? "booking_changed_reopen" : "cancel_failed_retry");\n'
+              '                        guestErr.setVisibility(View.VISIBLE);',
+              'guest-fail-refusal')
+
+          # --- guest sheet: write the intent at the press, always ---
+          rep('                // 1.100: when the phone already knows there is no connection the intent is\n'
+              '                // written at the press, not after the transaction spends twenty seconds giving\n'
+              '                // up. Killing the app inside that window used to lose the cancel entirely.\n'
+              '                if (!onlineNow()) {\n'
+              '                    store.addPendingCancel(queuedCancel(k, byAdmin, "", "", "", 0));\n'
+              '                    stopWaiting(guestWaiting);\n'
+              '                    dlg.dismiss();\n'
+              '                    toast(T("saved_will_sync"));\n'
+              '                    render();\n'
+              '                    return;\n'
+              '                }\n',
+              '                // 1.100: the intent is written at the press, always - not only when the phone\n'
+              '                // admits it is offline. A wifi bar with no internet behind it looks online and\n'
+              '                // fails twenty seconds later, and a kill inside that window used to lose the\n'
+              '                // cancel. A write that lands removes the entry at once, so a success leaves none.\n'
+              '                store.addPendingCancel(queuedCancel(k, byAdmin, "", "", "", 0));\n',
+              'guest-press')
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print(' '.join(done))
+          PY
+      - name: the desk sheet, the same
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/joesharm/travel/AuthScreens.java'
+          s = io.open(p, encoding='utf-8').read()
+          done = []
+
+          def rep(old, new, tag):
+              global s
+              if new in s:
+                  done.append(tag + ':already')
+                  return
+              assert old in s, 'anchor missing: ' + tag
+              s = s.replace(old, new, 1)
+              done.append(tag + ':patched')
+
+          rep('                    public void ok(Void x) {\n'
+              '                        stopWaiting(waiting);\n'
+              '                        busy = false;\n'
+              '                        dlg.dismiss();\n'
+              '                        toast(T("cancel_done"));',
+              '                    public void ok(Void x) {\n'
+              '                        stopWaiting(waiting);\n'
+              '                        busy = false;\n'
+              '                        // The write landed, so the queued intent is no longer needed.\n'
+              '                        store.removePendingCancel(k.id);\n'
+              '                        dlg.dismiss();\n'
+              '                        toast(T("cancel_done"));',
+              'desk-ok')
+
+          rep('                        if (CloudStore.offline(e)) {\n'
+              '                            Store.PendingCancel pc = new Store.PendingCancel();\n'
+              '                            pc.bookingId = k.id;\n'
+              '                            pc.desk = true;\n'
+              '                            pc.reasonKey = keys[chosen[0]];\n'
+              '                            pc.reason = T(keys[chosen[0]]);\n'
+              '                            pc.note = note.getText().toString().trim();\n'
+              '                            pc.refundChoice = refund;\n'
+              '                            pc.ts = System.currentTimeMillis();\n'
+              '                            store.addPendingCancel(pc);\n'
+              '                            dlg.dismiss();',
+              '                        if (CloudStore.offline(e)) {\n'
+              '                            // Already queued at the press, with the reason, the note and the\n'
+              '                            // refund decision on it; it stays and the queue sends it.\n'
+              '                            dlg.dismiss();',
+              'desk-fail-offline')
+
+          rep('                        errLine.setText(T("err_permission".equals(errorKey(e))\n'
+              '                                ? "booking_changed_reopen" : "cancel_failed_retry");\n'
+              '                        errLine.setVisibility(View.VISIBLE);',
+              '                        store.removePendingCancel(k.id);\n'
+              '                        errLine.setText(T("err_permission".equals(errorKey(e))\n'
+              '                                ? "booking_changed_reopen" : "cancel_failed_retry");\n'
+              '                        errLine.setVisibility(View.VISIBLE);',
+              'desk-fail-refusal')
+
+          rep('                // 1.100: no connection at the press is a queued cancel, not a twenty-second wait.\n'
+              '                if (!onlineNow()) {\n'
+              '                    store.addPendingCancel(queuedCancel(k, true, keys[chosen[0]], T(keys[chosen[0]]),\n'
+              '                            note.getText().toString().trim(), refund));\n'
+              '                    stopWaiting(waiting);\n'
+              '                    dlg.dismiss();\n'
+              '                    toast(T("saved_will_sync"));\n'
+              '                    render();\n'
+              '                    return;\n'
+              '                }\n',
+              '                // 1.100: written at the press, always, and removed the moment the write lands.\n'
+              '                store.addPendingCancel(queuedCancel(k, true, keys[chosen[0]], T(keys[chosen[0]]),\n'
+              '                        note.getText().toString().trim(), refund));\n',
+              'desk-press')
+
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print(' '.join(done))
+          PY
+      - name: the flush leaves the sheet's own write alone
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'app/src/main/java/com/joesharm/travel/MainActivity.java'
+          s = io.open(p, encoding='utf-8').read()
+          old = ('        final Store.PendingCancel c = q.get(0);\n')
+          new = ('        final Store.PendingCancel c = q.get(0);\n'
+                 '        // The sheet writes its intent at the press and is still trying to send it. The\n'
+                 '        // queue only takes over once that attempt has had time to finish, so one press\n'
+                 '        // never becomes two writes.\n'
+                 '        if (now - c.ts < 45000L) { scheduleCancelRetry(); return; }\n')
+          if new in s:
+              print('already there')
+          else:
+              assert old in s
+              s = s.replace(old, new, 1)
+              io.open(p, 'w', encoding='utf-8').write(s)
+              print('patched')
+          PY
+      - name: commit
+        run: |
+          git config user.name "apply"
+          git config user.email "apply@users.noreply.github.com"
+          git add -A
+          git commit -m "1.100: the cancel is queued at the press and removed when it lands" || echo "nothing to commit"
+          git push origin HEAD:qa-1.20
