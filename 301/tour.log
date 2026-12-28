@@ -1,0 +1,62 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.100
+##### A. the tourist books #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ near chip at [918 972]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1361]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+ CODE GRABBED: []
+ CODE1=[]
+ TXT: عدد الأشخاص | − | 2 | + | السعر | للفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | ⁧دولار ⁦100⁩⁩ | مفيش دفع أونلاين — بتدفع كاش للمرشد يوم الرحلة، والمبلغ كامل قبل نهاية الرحلة. | مكان الاستلام  ·  مطلوب | اسم الفندق أو العنوان | إجمالي الحجز | اكتب مكان الاستلام
+##### B. the office sheet, network OFF, confirm, then رجوع #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ NO BOOKING CODE
+shot MISS-301-NOCODE
+saved xml MISS-301-NOCODE
+ md5-ok MISS-301-NOCODE
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT GT GT | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT GT GT | الرئيسية | الإدارة | الحجوزات | حسابي
+##### C. cleanup if it is still live #####
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT GT GT | الرئيسية | الإدارة | الحجوزات | حسابي
+no crash
+##### DONE #####
