@@ -114,3 +114,16 @@ MISS text among: تسجيل الدخول Sign in
  bottom CTA at [797 1305]
  post-login:
  ON SCREEN: امسح التذكرة | الزبون يعرض الـQR من موبايله، وأنت تصوّره بكاميرا الموبايل وتقرأ الكود، أو اكتب الكود هنا. | كود التذكرة | امسح الـQR بالكاميرا | ابحث عن الحجز
+MISS text among: تخطي Skip التالي Next
+MISS text among: الحجوزات Bookings
+ admin bookings again:
+ ON SCREEN: × | ? | الكود مش موجود | جرّب تاني | إغلاق | الرئيسية | الإدارة | الحجوزات | حسابي
+ === office cancel GGY67M with reason 'حجز غلط' ===
+ filtered:
+ ON SCREEN: كل الحجوزات | JsfSxKTnFGBqAlwT6Ip6 | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | مفيش حجوزات بالفلاتر دي. | الرئيسية | الإدارة | الحجوزات | حسابي
+ code not on screen
+shot MISS-199b-admin-office-cancel
+saved xml MISS-199b-admin-office-cancel
+ md5-ok MISS-199b-admin-office-cancel
+ ON SCREEN: كل الحجوزات | JsfSxKTnFGBqAlwT6Ip6 | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | مفيش حجوزات بالفلاتر دي. | الرئيسية | الإدارة | الحجوزات | حسابي
+  REFUND no refund line on screen
