@@ -707,6 +707,9 @@ class AdminExtra {
         if (action.startsWith("departure_")) return "departures";
         if (action.startsWith("cash_collected") || action.startsWith("price_changed")
                 || action.startsWith("booking_cancelled")) return "money";
+        // 1.100: the no-show lines had no filter at all, so they only ever appeared under "All".
+        // They belong with the trips, where the desk goes looking for what happened to a departure.
+        if (action.startsWith("booking_no_show")) return "trips";
         if (action.startsWith("user_") || action.startsWith("guide_")) return "users";
         if (action.startsWith("ticket_checked_in") || action.startsWith("check_in_reset")) return "checkin";
         return "";

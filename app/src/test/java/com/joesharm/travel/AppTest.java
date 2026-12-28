@@ -1236,6 +1236,19 @@ public class AppTest {
     }
 
     /**
+     * 1.100: the no-show lines had no filter, so they never appeared under any of the log's tabs.
+     * They belong with the trips, and the cancel line keeps its money tab.
+     */
+    @Test
+    public void noShowLinesSitUnderTheTripsFilter() {
+        assertEquals("trips", AdminExtra.actKindOf("booking_no_show"));
+        assertEquals("trips", AdminExtra.actKindOf("booking_no_show_undo"));
+        assertEquals("money", AdminExtra.actKindOf("booking_cancelled"));
+        assertEquals("trips", AdminExtra.actKindOf("trip_created"));
+    }
+
+
+    /**
      * 1.99: the cash line in the log is plain text. The card shape above wraps the amount in bidi
      * isolates and an NBSP; inside the log line those lost the gap and the desk read "50دولار".
      */

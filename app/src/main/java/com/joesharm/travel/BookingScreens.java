@@ -261,7 +261,10 @@ abstract class BookingScreens extends ExtraScreens {
                 public void onClick(View v) { closeDetail(); pickupDialog(k); }
             });
             f.addView(ep, btnLp(8, 48));
-            if (!k.cancelled()) {
+            // 1.100: the desk cancels only a confirmed booking - the same condition the published
+            // rules put on the cancel write. A used or no-show booking has nothing to cancel, and a
+            // button that can only end in a refusal is not a button.
+            if ("confirmed".equals(k.status)) {
                 // The desk cancels here, in the action block where an action belongs. It used to be
                 // a bare red line under the payment history, and a desk that cannot find its own
                 // cancel sends the guest back to a phone nobody answers.
@@ -270,7 +273,7 @@ abstract class BookingScreens extends ExtraScreens {
                     public void onClick(View v) { closeDetail(); confirmCancelBooking(k, true); }
                 });
                 f.addView(cx, btnLp(10, 48));
-            } else {
+            } else if (k.cancelled()) {
                 // A cancelled booking offers nothing to cancel: say so instead of a dead-looking button.
                 f.addView(tv(T("cancelled_tag"), 13, MUTED, true), lp(10));
             }
@@ -964,11 +967,13 @@ abstract class BookingScreens extends ExtraScreens {
             String label = place + (p.length >= 2 ? "  \u00b7  " + p[1].trim() : "");
             Button row = btnQuiet(label);
             row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                dlg.dismiss();
-                if (store.cloud == null) return;
+                if (store.cloud == null) { dlg.dismiss(); return; }
+                // 1.100: the sheet closes when the pickup is saved, not before it. A failure keeps
+                // the choice on screen behind the error, so the desk taps the same row again.
+                row.setEnabled(false);
                 store.cloud.updatePickup(k.id, place, new CloudStore.Done<Void>() {
-                    public void ok(Void x) { k.pickup = place; k.pickupTime = ""; toast(T("pickup_time_done")); render(); }
-                    public void fail(Exception e) { showError(e); }
+                    public void ok(Void x) { k.pickup = place; k.pickupTime = ""; dlg.dismiss(); toast(T("pickup_time_done")); render(); }
+                    public void fail(Exception e) { row.setEnabled(true); showError(e); }
                 });
             } });
             f.addView(row, lp(6));
@@ -1356,7 +1361,8 @@ abstract class BookingScreens extends ExtraScreens {
             // B02: cancelling is a red link, centred - the same shape as Yes, cancel in A18.
             // It is not tied to the payment state: a paid booking is exactly the case the app tells
             // the guest to call the office about, so that is the one the desk needs it on most.
-            if (staff && !k.cancelled()) {
+            // 1.100: same rule in the detail sheet - confirmed only, matching the rules.
+            if (staff && "confirmed".equals(k.status)) {
                 TextView cx = textLink(T("cancel_book"));
                 cx.setTextColor(0xFFC0392B);
                 cx.setGravity(Gravity.CENTER);
@@ -1517,24 +1523,29 @@ abstract class BookingScreens extends ExtraScreens {
                 Store.User me = store.session();
                 final String by = me == null ? "" : me.name;
                 busy = true;
-                dlg.dismiss();
+                // 1.100: the sheet closes when the payment is recorded, not before it. A hard
+                // failure leaves the amount typed and the button live, with the error on top.
+                okBtn.setEnabled(false);
                 if (store.cloud == null) {
                     busy = false;
                     recordCash(k, amt, typedUsd, by, opId);
                     toast(T("payment_added"));
+                    dlg.dismiss();
                     render();
                     return;
                 }
                 final long takenAt = System.currentTimeMillis();
                 store.cloud.collect(k.id, amt, typedUsd, by, opId, takenAt, new CloudStore.Done<Void>() {
-                    public void ok(Void x) { busy = false; toast(T("payment_added")); render(); }
+                    public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("payment_added")); render(); }
                     public void fail(Exception e) {
                         busy = false;
+                        okBtn.setEnabled(true);
                         // The cash is in the guide's hand whether or not the marina has signal, so a
                         // network failure keeps the payment on the phone and sends it later.
                         if (offlineError(e)) {
                             recordCash(k, amt, typedUsd, by, opId);
                             toastColor(T("saved_will_sync"), 0xFF8A6A1F);
+                            dlg.dismiss();
                             render();
                             return;
                         }

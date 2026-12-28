@@ -1085,23 +1085,46 @@ abstract class AuthScreens extends UiHelpers {
         yes.setTextColor(0xFFC0392B);
         yes.setGravity(Gravity.CENTER);
         yes.setPadding(0, dp(16), 0, 0);
+        // 1.100: the line a failed guest cancel writes into. Same rule as the desk sheet: nothing
+        // closes until the write lands.
+        final TextView guestErr = tv("", 13, 0xFFC0392B, true);
+        guestErr.setGravity(Gravity.CENTER);
+        guestErr.setVisibility(View.GONE);
         yes.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                dlg.dismiss();
                 if (busy) return;
                 // 198: every desk cancel names a reason, paid or not - the reason is the record, and
-                // the sheet states the money itself. The customer's own cancel path is unchanged.
-                if (byAdmin) { cancelReasonSheet(k); return; }
+                // the sheet states the money itself. Opening the reason sheet is a step, not a
+                // write, so that one still closes this sheet first.
+                if (byAdmin) { dlg.dismiss(); cancelReasonSheet(k); return; }
+                // 1.100: the guest's own cancel stays open until the write lands, and the link says
+                // what it is doing so a second tap cannot fire a second cancel.
                 busy = true;
+                yes.setEnabled(false);
+                yes.setText(T("cancelling"));
+                guestErr.setVisibility(View.GONE);
                 CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
-                    public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
-                    public void fail(Exception e) { busy = false; showError(e); }
+                    public void ok(Void x) {
+                        busy = false;
+                        dlg.dismiss();
+                        toast(T("cancel_done"));
+                        render();
+                    }
+                    public void fail(Exception e) {
+                        busy = false;
+                        yes.setEnabled(true);
+                        yes.setText(T("yes_cancel"));
+                        guestErr.setText(T("err_permission".equals(errorKey(e))
+                                ? "booking_changed_reopen" : "cancel_failed_retry"));
+                        guestErr.setVisibility(View.VISIBLE);
+                    }
                 };
                 // Nothing was paid, so the decision is already made: zero back.
                 if (byAdmin) store.adminCancel(k.id, "", 0, d); else store.cancel(k.id, d);
             }
         });
         f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        f.addView(guestErr, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 
@@ -1307,15 +1330,43 @@ abstract class AuthScreens extends UiHelpers {
         note.setMaxLines(2);
         note.setMinHeight(dp(44));
         f.addView(note, lp(10));
+        // 1.100: the line a failed write writes into, under the note. Hidden until there is one, so
+        // the sheet never grows an empty row.
+        final TextView errLine = tv("", 13, 0xFFC0392B, true);
+        errLine.setVisibility(View.GONE);
+        f.addView(errLine, lp(6));
         f.addView(hint, lp(8));
         confirm.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (chosen[0] < 0 || busy) return;
-                dlg.dismiss();
+                // 1.100: the sheet used to close before the write, so a failure left the desk with
+                // no reason, no note and no idea: the cancel just did not happen. It stays open
+                // until the write lands, and the button says what it is doing so a second tap
+                // cannot fire a second cancel.
                 busy = true;
+                confirm.setEnabled(false);
+                confirm.setText(T("cancelling"));
+                confirm.setTextColor(0xFF9AA0A6);
+                errLine.setVisibility(View.GONE);
                 final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
-                    public void ok(Void x) { busy = false; toast(T("cancel_done")); render(); }
-                    public void fail(Exception e) { busy = false; showError(e); }
+                    public void ok(Void x) {
+                        busy = false;
+                        dlg.dismiss();
+                        toast(T("cancel_done"));
+                        render();
+                    }
+                    public void fail(Exception e) {
+                        busy = false;
+                        confirm.setEnabled(true);
+                        confirm.setText(T("confirm_cancellation"));
+                        paint.run();
+                        // A permission failure here is the booking having moved on while the sheet was
+                        // open (used, no-show, cancelled elsewhere): telling the desk to try again
+                        // would only loop, so it says what to do instead.
+                        errLine.setText(T("err_permission".equals(errorKey(e))
+                                ? "booking_changed_reopen" : "cancel_failed_retry"));
+                        errLine.setVisibility(View.VISIBLE);
+                    }
                 };
                 // One write, and the booking is still confirmed until it lands: the reason, the note
                 // and the refund go together, so no cancel exists without its reason.
