@@ -1,0 +1,158 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.100
+##### A. a fresh booking for the sheet test #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+MISS text among: رحلة مركب لجزيرة تيران
+MISS text among: رحلة مسائية بالمركب
+MISS text among: مغامرة قارب السرعة
+tap 'رحلة مركب لجزيرة تيران' at [466 2016]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ far chip at [918 1512]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ CODE GRABBED: [CZZ3H6]
+ BOOKING CODE: [CZZ3H6]
+shot 198c-tourist-ar-confirm-sheet110
+saved xml 198c-tourist-ar-confirm-sheet110
+ md5-ok 198c-tourist-ar-confirm-sheet110
+ ON SCREEN: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CZZ3H6 | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+ CODE1=[CZZ3H6]
+ TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | CZZ3H6 | نسخ | كود الحجز | حجزك | التاريخ | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص | عدد الأشخاص | شخص واحد | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+##### B. the office opens the sheet: offline failure, then success #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ admin bookings:
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | zezofawzi1+zzbook  ·  شخص واحد | Test Instinct | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | محجوز | CZZ3H6 | الرئيسية | الإدارة | الحجوزات | حسابي
+ filtered:
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ code not on screen
+shot MISS-110-sheet
+saved xml MISS-110-sheet
+ md5-ok MISS-110-sheet
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ TXT: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+##### C. recon: the attendance tab #####
+MISS text among: الحضور Attendance
+ no attendance tab by text
+ attendance screen:
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+ --- ALL NODES: ATTEND ---
+ NODE COUNT ATTEND: 13
+  128,0: Home
+  292,99: Mon, Dec 28
+  1479,309: Gmail
+  1479,561: Photos
+  1479,813: YouTube
+  1873,76: Phone
+  1873,328: Messages
+  1873,580: Chrome
+  1873,832: Joe Sharm Travel
+  2125,75: Search
+  2125,741: Voice search
+  2125,867: Google Lens
+  2144,86: Google app
+  CLICK ViewGroup text='' desc='' bounds="[99,224][1023,495]"
+  CLICK TextView text='Mon, Dec 28' desc='Mon, Dec 28' bounds="[99,292][1023,354]"
+  CLICK TextView text='Gmail' desc='Gmail' bounds="[309,1479][519,1751]"
+  CLICK TextView text='Photos' desc='Photos' bounds="[561,1479][771,1751]"
+  CLICK TextView text='YouTube' desc='YouTube' bounds="[813,1479][1023,1751]"
+  CLICK TextView text='Phone' desc='Phone' bounds="[76,1873][249,2068]"
+  CLICK TextView text='Messages' desc='Messages' bounds="[328,1873][501,2068]"
+  CLICK TextView text='Chrome' desc='Chrome' bounds="[580,1873][753,2068]"
+  CLICK TextView text='Joe Sharm Travel' desc='Predicted app: Joe Sharm Travel' bounds="[832,1873][1004,2068]"
+  CLICK FrameLayout text='' desc='Search' bounds="[75,2125][1004,2290]"
+  CLICK ImageView text='' desc='Google app' bounds="[86,2144][212,2270]"
+  CLICK ImageView text='' desc='Voice search' bounds="[741,2125][867,2290]"
+  CLICK ImageButton text='' desc='Google Lens' bounds="[867,2125][993,2290]"
+  CLICKABLE COUNT 13
+shot 110-admin-ar-attendance
+saved xml 110-admin-ar-attendance
+ md5-ok 110-admin-ar-attendance
+ ON SCREEN: Mon, Dec 28 | Gmail | Photos | YouTube | Phone | Messages | Chrome | Joe Sharm Travel
+##### D. recon: the admin trip screen for ratings #####
+MISS text among: الإدارة Manage
+ manage screen:
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+ --- ALL NODES: MANAGE ---
+ NODE COUNT MANAGE: 28
+  128,0: Home
+  146,46: Search
+  156,214: Search apps, web and more
+  165,67: Google app
+  328,57: YouTube
+  328,298: Settings
+  328,540: Photos
+  328,781: Gmail
+  663,78: 0
+  698,225: 0
+  810,78: 1
+  845,225: 1
+  957,78: 2
+  992,225: 2
+  1104,78: 3
+  1139,225: 3
+  1251,78: 4
+  1286,225: 4
+  1398,78: 5
+  1433,225: 5
+  1545,78: 6
+  1580,225: 6
+  1692,78: 7
+  1727,225: 7
+  1839,78: 8
+  1874,225: 8
+  1986,78: 9
+  2021,225: 9
+  CLICK TextView text='YouTube' desc='YouTube' bounds="[57,328][298,611]"
+  CLICK TextView text='Settings' desc='Settings' bounds="[298,328][540,611]"
+  CLICK TextView text='Photos' desc='Photos' bounds="[540,328][781,611]"
+  CLICK TextView text='Gmail' desc='Gmail' bounds="[781,328][1023,611]"
+  CLICK ImageView text='' desc='Google app' bounds="[67,165][193,291]"
+  CLICK EditText text='Search apps, web and more' desc='' bounds="[214,156][1023,301]"
+  CLICKABLE COUNT 6
+shot 110-admin-ar-manage
+saved xml 110-admin-ar-manage
+ md5-ok 110-admin-ar-manage
+ ON SCREEN: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+MISS text among: رحلة مركب لجزيرة تيران
+ trip not found on the manage screen
+ TXT: YouTube | Settings | Photos | Gmail | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Search apps, web and more
+no crash
+##### DONE #####
