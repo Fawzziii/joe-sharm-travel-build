@@ -1,0 +1,33 @@
+name: 1-clean-198
+
+# Removes the scratch workflows this batch added to publish 1.98. It deletes itself in the same
+# commit, so nothing is left behind to run again.
+on:
+  push:
+    paths: ['.github/workflows/1-clean-198.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Remove the 1.98 scratch workflows
+        run: |
+          set -eu
+          git rm -q --ignore-unmatch \
+            .github/workflows/1-publish-198.yml \
+            .github/workflows/1-publish-198b.yml \
+            .github/workflows/1-publish-198c.yml \
+            .github/workflows/1-publish-198d.yml \
+            .github/workflows/1-tag-198.yml \
+            .github/workflows/1-clean-198.yml
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -m 'cleanup: remove the 1.98 scratch publish workflows'
+          git push origin HEAD:qa-1.20
+          git ls-tree -r --name-only HEAD .github/workflows | grep -c . || true
