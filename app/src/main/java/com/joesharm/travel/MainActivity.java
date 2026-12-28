@@ -599,11 +599,14 @@ public class MainActivity extends BookingScreens {
      * phone, not in the sheet that asked for the cancel.
      */
     void flushPendingCancels() {
-        if (flushingCancels || store == null || store.cloud == null || store.cloud.offline) return;
+        if (flushingCancels || store == null || store.cloud == null) return;
         final java.util.List<Store.PendingCancel> q = store.pendingCancels();
         if (q.isEmpty()) return;
+        // 1.100: the phone can sit offline on a screen that never redraws, so the retry is
+        // posted from here instead of waiting for the next render to come along.
+        if (store.cloud.offline) { scheduleCancelRetry(); return; }
         long now = System.currentTimeMillis();
-        if (now - lastCancelFlush < 5000L) return;
+        if (now - lastCancelFlush < 5000L) { scheduleCancelRetry(); return; }
         lastCancelFlush = now;
         final Store.PendingCancel c = q.get(0);
         // A queued cancel may be hours old: it is only still true if the booking is still confirmed.
@@ -635,6 +638,9 @@ public class MainActivity extends BookingScreens {
                     android.util.Log.w("JSCancel", "queued cancel refused: " + e.getMessage());
                     toast(T("booking_changed_reopen"));
                     render();
+                } else {
+                    // Still no network: the entry stays queued and the retry is posted again.
+                    scheduleCancelRetry();
                 }
             }
         };
