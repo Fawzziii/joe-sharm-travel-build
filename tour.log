@@ -31,3 +31,107 @@ tap 'الحجوزات' at [409 2267]
   CLICKABLE COUNT 5
 tap 'إلغاء الحجز' at [540 2163]
  first dialog:
+ ON SCREEN: تلغي الحجز ده؟ | Test Refund  ·  GGY67M | رحلة مركب لجزيرة تيران | الأربعاء، 6 يناير 2027 · ⁦8:30⁩ ص  ·  شخص واحد | مفيش دفع مسجّل | خلّي الحجز | أيوه، الغي
+  CLICK Button text='خلّي الحجز' desc='' bounds="[193,1411][886,1553]"
+  CLICK TextView text='أيوه، الغي' desc='' bounds="[193,1553][886,1678]"
+  CLICKABLE COUNT 2
+tap 'أيوه، الغي' at [539 1615]
+ reason sheet:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[53,1055][932,1138]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[53,1181][932,1264]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[53,1307][932,1390]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[53,1433][932,1516]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[53,1559][932,1642]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[53,1685][932,1768]"
+  CLICK EditText text='ملاحظة (اختياري)' desc='' bounds="[53,1816][1027,1940]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ --- ALL NODES: REASON-199d-admin-office-GGY67M ---
+ NODE COUNT REASON-199d-admin-office-GGY67M: 12
+  840,53: الحجز اتلغى ليه؟
+  962,53: Test Refund  ·  GGY67M
+  1055,53: العميل لغى
+  1181,53: العميل مجاش
+  1307,53: ظروف جوية
+  1433,53: المرشد مش متاح
+  1559,53: حجز مكرر
+  1685,53: حجز غلط
+  1816,53: ملاحظة (اختياري)
+  1961,53: اختار سبب عشان تكمل.
+  2033,53: تأكيد الإلغاء
+  2174,53: رجوع
+shot OK-199d-admin-office-GGY67M-SHEET
+saved xml OK-199d-admin-office-GGY67M-SHEET
+ md5-ok OK-199d-admin-office-GGY67M-SHEET
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+ SHEETNODE الحجز اتلغى ليه؟ y=840-951
+ SHEETNODE ملاحظة (اختياري) y=1816-1940
+ SHEETNODE تأكيد الإلغاء y=2033-2174
+tap 'حجز غلط' at [492 1726]
+ after picking the reason:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  GGY67M | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | تأكيد الإلغاء | رجوع
+  CLICK TextView text='العميل لغى' desc='' bounds="[53,1148][932,1231]"
+  CLICK TextView text='العميل مجاش' desc='' bounds="[53,1274][932,1357]"
+  CLICK TextView text='ظروف جوية' desc='' bounds="[53,1400][932,1483]"
+  CLICK TextView text='المرشد مش متاح' desc='' bounds="[53,1526][932,1609]"
+  CLICK TextView text='حجز مكرر' desc='' bounds="[53,1652][932,1735]"
+  CLICK TextView text='حجز غلط' desc='' bounds="[53,1778][932,1861]"
+  CLICK EditText text='ملاحظة (اختياري)' desc='' bounds="[53,1909][1027,2033]"
+  CLICK TextView text='تأكيد الإلغاء' desc='' bounds="[53,2033][1027,2174]"
+  CLICK TextView text='رجوع' desc='' bounds="[53,2174][1027,2305]"
+  CLICKABLE COUNT 9
+ confirm button state: [true 540 2103]
+tap 'تأكيد الإلغاء' at [540 2103]
+ after the cancel:
+ ON SCREEN: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  CLICK EditText text='GGY67M' desc='' bounds="[42,351][1038,493]"
+  CLICK TextView text='الكل' desc='' bounds="[922,509][1022,607]"
+  CLICK TextView text='غير مدفوع' desc='' bounds="[726,509][906,607]"
+  CLICK TextView text='عربون' desc='' bounds="[588,509][710,607]"
+  CLICK TextView text='مدفوع' desc='' bounds="[444,509][572,607]"
+  CLICK TextView text='ملغي' desc='' bounds="[315,509][428,607]"
+  CLICK TextView text='كل المواعيد' desc='' bounds="[701,623][1022,721]"
+  CLICK TextView text='النهاردة' desc='' bounds="[364,623][685,721]"
+  CLICK TextView text='بكرة' desc='' bounds="[42,623][364,721]"
+  CLICK Button text='امسح التذكرة' desc='' bounds="[42,747][1038,897]"
+  CLICKABLE COUNT 10
+ --- ALL NODES: AFTER-199d-admin-office-GGY67M ---
+ NODE COUNT AFTER-199d-admin-office-GGY67M: 30
+  197,42: كل الحجوزات
+  351,42: GGY67M
+  509,315: ملغي
+  509,444: مدفوع
+  509,588: عربون
+  509,726: غير مدفوع
+  509,922: الكل
+  623,42: بكرة
+  623,364: النهاردة
+  623,701: كل المواعيد
+  747,42: امسح التذكرة
+  961,95: ملغي
+  967,242: رحلة مركب لجزيرة تيران
+  1072,74: GGY67M
+  1169,74: ⁨Test Refund⁩  ·  شخص واحد
+  1243,74: الأربعاء، 6 يناير 2027
+  1314,74: ⁦8:30⁩ ص
+  1388,74: مكان الاستلام: GT GT GT
+  1462,74: وقت الحجز: 28 ديسمبر 2026 · 2:39 ص
+  1586,116: ⁧دولار ⁦50⁩⁩
+  1591,250: إجمالي الحجز
+  1685,116: ⁧دولار ⁦0⁩⁩
+  1690,228: المدفوع
+  1784,116: ⁧دولار ⁦0⁩⁩
+  1789,228: مفيش استرداد
+  1909,74: الدفع يوم الرحلة
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ CANCEL OK GGY67M
+shot OK-199d-admin-office-GGY67M
+saved xml OK-199d-admin-office-GGY67M
+ md5-ok OK-199d-admin-office-GGY67M
+ ON SCREEN: كل الحجوزات | GGY67M | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | رحلة مركب لجزيرة تيران | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | إجمالي الحجز | ⁧دولار ⁦50⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الدفع يوم الرحلة | الرئيسية | الإدارة | الحجوزات | حسابي
+  REFUND y=1789-1861 'مفيش استرداد'
