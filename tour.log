@@ -36,3 +36,11 @@ MISS text among: التالي Next متابعة Continue تأكيد الحجز C
  bottom CTA at [278 1401]
  CODE GRABBED: [6SDLRH]
  CODE1=[6SDLRH]
+ TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | 6SDLRH | نسخ | كود الحجز | حجزك | التاريخ | الثلاثاء، 29 ديسمبر 2026 · ⁦8:30⁩ ص | عدد الأشخاص | شخصان | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | ⁧دولار ⁦100⁩⁩ | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+##### B. the office sheet, network OFF, confirm, then رجوع #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
