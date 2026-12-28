@@ -15,3 +15,11 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): 6SDLRH
+  CARDS ON SCREEN (1): 6SDLRH
+  CARDS ON SCREEN (2): 6SDLRH MDL3KV
+  CARDS ON SCREEN (1): MDL3KV
+  CARDS ON SCREEN (2): MDL3KV TFWPLX
+ 'TFWPLX' on screen after 6 scrolls
+tap 'إلغاء الحجز' at [540 2151]
