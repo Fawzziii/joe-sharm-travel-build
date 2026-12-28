@@ -1,0 +1,63 @@
+name: 1-apply-100c
+
+# 1.100: the guest's cancel link follows the cancellation window, and the sheet that opens says
+# which refusal it is (past the deadline, not "paid").
+on:
+  push:
+    paths: ['.github/workflows/1-apply-100c.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 0
+      - name: Apply the guest cancel window
+        run: |
+          cat > /tmp/g.b64 <<'B64'
+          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
+          B64
+          base64 -d /tmp/g.b64 | gunzip > /tmp/g.patch
+          git apply --recount --whitespace=nowarn /tmp/g.patch
+          git -c user.name='Instinct' -c user.email='instinct@users.noreply.github.com' commit -am '1.100: the guest cancel link follows the window'
+          git push origin HEAD:qa-1.20
