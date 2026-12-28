@@ -250,22 +250,40 @@ abstract class UiWidgets extends UiBase {
         field.setText(k.pickup);
         f.addView(field, lp(10));
         final Dialog dlg = sheet(f);
+        // 1.100 (Muse): the line the waiting state writes into, under the button.
+        final TextView waitLine = tv("", 13, 0xFF8A6A1F, true);
+        waitLine.setGravity(Gravity.CENTER);
+        waitLine.setVisibility(View.GONE);
         Button save = btn(T("save_changes"), TEAL);
         save.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 String pv = field.getText().toString().trim();
                 if (pv.isEmpty()) { toast(T("pickup_hint")); return; }
                 save.setEnabled(false);
+                waitLine.setVisibility(View.GONE);
+                final Runnable waiting = startWaiting(waitLine, null);
                 store.cloud.updatePickup(k.id, pv, new CloudStore.Done<Void>() {
-                    public void ok(Void x) { dlg.dismiss(); toast(T("saved")); render(); }
-                    public void fail(Exception e) { save.setEnabled(true); showError(e); }
+                    public void ok(Void x) {
+                        stopWaiting(waiting);
+                        waitLine.setVisibility(View.GONE);
+                        dlg.dismiss();
+                        toast(T("saved"));
+                        render();
+                    }
+                    public void fail(Exception e) {
+                        stopWaiting(waiting);
+                        waitLine.setVisibility(View.GONE);
+                        save.setEnabled(true);
+                        showError(e);
+                    }
                 });
             }
         });
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sp.setMargins(0, dp(10), 0, dp(18));
+        sp.setMargins(0, dp(10), 0, 0);
         f.addView(save, sp);
+        f.addView(waitLine, lp(6));
         dlg.show();
     }
 
@@ -837,6 +855,45 @@ abstract class UiWidgets extends UiBase {
         return d;
     }
 
+
+
+    /**
+     * 1.100 (Muse): eight seconds behind a disabled button is not a failure, it is a wait for the
+     * network. The sheet says so under the button, gives the way out back, and the write carries on
+     * in the background: nothing is cancelled and no failure is claimed. When the phone already
+     * knows there is no connection it says so at once instead of waiting the eight seconds.
+     */
+    static final long WAIT_MS = 8000;
+    final android.os.Handler waitHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    boolean onlineNow() {
+        try {
+            android.net.ConnectivityManager cm =
+                    (android.net.ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return true;
+            android.net.NetworkInfo n = cm.getActiveNetworkInfo();
+            return n != null && n.isConnected();
+        } catch (Throwable t) {
+            // No permission or no service: assume there is a connection and let the timer decide.
+            return true;
+        }
+    }
+
+    Runnable startWaiting(final TextView line, final View wayOut) {
+        final Runnable show = new Runnable() {
+            public void run() {
+                line.setText(T("cancel_waiting_network"));
+                line.setVisibility(View.VISIBLE);
+                if (wayOut != null) wayOut.setEnabled(true);
+            }
+        };
+        if (onlineNow()) waitHandler.postDelayed(show, WAIT_MS); else waitHandler.post(show);
+        return show;
+    }
+
+    void stopWaiting(Runnable show) {
+        if (show != null) waitHandler.removeCallbacks(show);
+    }
 
 
     /** Filled confirm plus a quiet cancel, in one row. */

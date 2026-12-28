@@ -1093,6 +1093,10 @@ abstract class AuthScreens extends UiHelpers {
         final TextView guestErr = tv("", 13, 0xFFC0392B, true);
         guestErr.setGravity(Gravity.CENTER);
         guestErr.setVisibility(View.GONE);
+        // 1.100 (Muse): the waiting state, same words and same shape as the desk sheet.
+        final TextView guestWait = tv("", 13, 0xFF8A6A1F, true);
+        guestWait.setGravity(Gravity.CENTER);
+        guestWait.setVisibility(View.GONE);
         yes.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (busy) return;
@@ -1106,14 +1110,19 @@ abstract class AuthScreens extends UiHelpers {
                 yes.setEnabled(false);
                 yes.setText(T("cancelling"));
                 guestErr.setVisibility(View.GONE);
+                guestWait.setVisibility(View.GONE);
+                final Runnable guestWaiting = startWaiting(guestWait, keep);
                 CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
                     public void ok(Void x) {
+                        stopWaiting(guestWaiting);
                         busy = false;
                         dlg.dismiss();
                         toast(T("cancel_done"));
                         render();
                     }
                     public void fail(Exception e) {
+                        stopWaiting(guestWaiting);
+                        guestWait.setVisibility(View.GONE);
                         busy = false;
                         yes.setEnabled(true);
                         yes.setText(T("yes_cancel"));
@@ -1128,6 +1137,7 @@ abstract class AuthScreens extends UiHelpers {
         });
         f.addView(yes, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         f.addView(guestErr, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        f.addView(guestWait, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dlg.show();
     }
 
@@ -1338,6 +1348,11 @@ abstract class AuthScreens extends UiHelpers {
         final TextView errLine = tv("", 13, 0xFFC0392B, true);
         errLine.setVisibility(View.GONE);
         f.addView(errLine, lp(6));
+        // 1.100 (Muse): the line the waiting state writes into, under the button. It is a state of
+        // its own: nothing failed, the write is still on its way.
+        final TextView waitLine = tv("", 13, 0xFF8A6A1F, true);
+        waitLine.setGravity(Gravity.CENTER);
+        waitLine.setVisibility(View.GONE);
         f.addView(hint, lp(8));
         confirm.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -1351,14 +1366,19 @@ abstract class AuthScreens extends UiHelpers {
                 confirm.setText(T("cancelling"));
                 confirm.setTextColor(0xFF9AA0A6);
                 errLine.setVisibility(View.GONE);
+                waitLine.setVisibility(View.GONE);
+                final Runnable waiting = startWaiting(waitLine, null);
                 final CloudStore.Done<Void> after = new CloudStore.Done<Void>() {
                     public void ok(Void x) {
+                        stopWaiting(waiting);
                         busy = false;
                         dlg.dismiss();
                         toast(T("cancel_done"));
                         render();
                     }
                     public void fail(Exception e) {
+                        stopWaiting(waiting);
+                        waitLine.setVisibility(View.GONE);
                         busy = false;
                         confirm.setEnabled(true);
                         confirm.setText(T("confirm_cancellation"));
@@ -1379,6 +1399,8 @@ abstract class AuthScreens extends UiHelpers {
         });
         f.addView(confirm, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Under the button, where the wait belongs: the button is the thing that is still working.
+        f.addView(waitLine, lp(6));
         TextView back = tv(T("back"), 15, NAVY, true);
         back.setGravity(Gravity.CENTER);
         back.setPadding(0, dp(12), 0, dp(6));

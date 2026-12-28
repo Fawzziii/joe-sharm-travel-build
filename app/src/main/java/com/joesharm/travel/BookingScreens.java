@@ -1531,6 +1531,10 @@ abstract class BookingScreens extends ExtraScreens {
             public void beforeTextChanged(CharSequence s2, int a2, int b2, int c2) { }
             public void onTextChanged(CharSequence s2, int a2, int b2, int c2) { }
         });
+        // 1.100 (Muse): the waiting line for a collect that is still on its way, under the actions.
+        final TextView collectWait = tv("", 13, 0xFF8A6A1F, true);
+        collectWait.setGravity(Gravity.CENTER);
+        collectWait.setVisibility(View.GONE);
         f.addView(dialogActionsOf(okBtn, new Runnable() {
             public void run() {
                 if (busy) return;
@@ -1561,10 +1565,20 @@ abstract class BookingScreens extends ExtraScreens {
                     render();
                     return;
                 }
+                collectWait.setVisibility(View.GONE);
+                final Runnable collectWaiting = startWaiting(collectWait, null);
                 final long takenAt = System.currentTimeMillis();
                 store.cloud.collect(k.id, amt, typedUsd, by, opId, takenAt, new CloudStore.Done<Void>() {
-                    public void ok(Void x) { busy = false; dlg.dismiss(); toast(T("payment_added")); render(); }
+                    public void ok(Void x) {
+                        stopWaiting(collectWaiting);
+                        busy = false;
+                        dlg.dismiss();
+                        toast(T("payment_added"));
+                        render();
+                    }
                     public void fail(Exception e) {
+                        stopWaiting(collectWaiting);
+                        collectWait.setVisibility(View.GONE);
                         busy = false;
                         okBtn.setEnabled(true);
                         // The cash is in the guide's hand whether or not the marina has signal, so a
@@ -1581,6 +1595,7 @@ abstract class BookingScreens extends ExtraScreens {
                 });
             }
         }, dlg), lp(10));
+        f.addView(collectWait, lp(6));
         dlg.show();
     }
 
