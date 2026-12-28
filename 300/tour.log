@@ -1,0 +1,200 @@
+##### 0. device setup #####
+Performing Streamed Install
+Success
+ INSTALL OK:     versionName=1.100
+##### A. the tourist books #####
+ font scale now 1.0
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ near chip at [918 972]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1361]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [278 1401]
+ CODE GRABBED: [TDMTLM]
+ CODE1=[TDMTLM]
+ TXT: Joe Sharm Travel | تم تأكيد الحجز | رحلة مركب لجزيرة تيران | TDMTLM | نسخ | كود الحجز | حجزك | التاريخ | الثلاثاء، 29 ديسمبر 2026 · ⁦8:30⁩ ص | عدد الأشخاص | شخصان | مكان الاستلام | ‪GT GT GT‬  ·  لسه هيتأكد | الدفع | سعر الفرد | ⁧دولار ⁦50⁩⁩ | الإجمالي | ⁧دولار ⁦100⁩⁩ | كاش بس — تدفع للمرشد يوم الرحلة. | اعرض حجزي | رجوع للرئيسية
+##### B. the office sheet, network OFF, confirm, then رجوع #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): TDMTLM
+ 'TDMTLM' on screen after 2 scrolls
+tap 'إلغاء الحجز' at [540 2133]
+tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  TDMTLM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ ===== network OFF, then confirm =====
+ NETWORK OFF (airplane + data + wifi)
+ confirm button [540 2103 تأكيد الإلغاء true]
+ right after the tap:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  TDMTLM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | بيتلغي… | مستنيين الشبكة. الإلغاء هيكمل لوحده لما النت يرجع. | رجوع
+ 8s later, offline:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  TDMTLM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | بيتلغي… | مستنيين الشبكة. الإلغاء هيكمل لوحده لما النت يرجع. | رجوع
+ --- ALL NODES: SHEET297-WAIT ---
+ NODE COUNT SHEET297-WAIT: 13
+  851,53: الحجز اتلغى ليه؟
+  973,53: Test Refund  ·  TDMTLM
+  1066,53: العميل لغى
+  1192,53: العميل مجاش
+  1318,53: ظروف جوية
+  1444,53: المرشد مش متاح
+  1570,53: حجز مكرر
+  1696,53: حجز غلط
+  1706,964: ✓
+  1827,53: ملاحظة (اختياري)
+  1951,53: بيتلغي…
+  2108,53: مستنيين الشبكة. الإلغاء هيكمل لوحده لما النت يرجع.
+  2174,53: رجوع
+shot 294-SHEET-WAIT
+saved xml 294-SHEET-WAIT
+ md5-ok 294-SHEET-WAIT
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  TDMTLM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | ✓ | حجز غلط | ملاحظة (اختياري) | بيتلغي… | مستنيين الشبكة. الإلغاء هيكمل لوحده لما النت يرجع. | رجوع
+ WAIT LINE PRESENT
+ ===== am kill while the write is pending (the network is still OFF) =====
+ pid after am kill: []
+ after launch:
+ ON SCREEN: مفيش نت - بنعرض آخر بيانات محفوظة. اضغط للمحاولة تاني. | أهلا بيك | Joe Sharm Admin | 9+ | J | دور على حجز أو اسم أو كود | النهاردة  ·  الاثنين 28 ديسمبر | مفيش رحلات النهاردة | حاجزين بكرة: 5 أشخاص | إدارة الأسعار | ‹ | امسح التذكرة | تحصيل الكاش  ·  17 | حركة الفلوس | اتحصّل: ⁧دولار ⁦2160⁩⁩ | اترجّع: ⁧دولار ⁦0⁩⁩ | الصافي: ⁧دولار ⁦2160⁩⁩ | لسه هنرجّع: ⁧دولار ⁦1200⁩⁩ | لسه هنتحصّل: ⁧دولار ⁦2000⁩⁩ | منها 21 حجوزات مش محدد · لحد ⁧دولار ⁦1050⁩⁩ | افتح السجل | الرئيسية | الإدارة | الحجوزات | حسابي
+ FOCUS: com.joesharmtravel.app
+ after the relaunch, still offline:
+ ON SCREEN: مفيش نت - بنعرض آخر بيانات محفوظة. اضغط للمحاولة تاني. | أهلا بيك | Joe Sharm Admin | 9+ | J | دور على حجز أو اسم أو كود | النهاردة  ·  الاثنين 28 ديسمبر | مفيش رحلات النهاردة | حاجزين بكرة: 5 أشخاص | إدارة الأسعار | ‹ | امسح التذكرة | تحصيل الكاش  ·  17 | حركة الفلوس | اتحصّل: ⁧دولار ⁦2160⁩⁩ | اترجّع: ⁧دولار ⁦0⁩⁩ | الصافي: ⁧دولار ⁦2160⁩⁩ | لسه هنرجّع: ⁧دولار ⁦1200⁩⁩ | لسه هنتحصّل: ⁧دولار ⁦2000⁩⁩ | منها 21 حجوزات مش محدد · لحد ⁧دولار ⁦1050⁩⁩ | افتح السجل | الرئيسية | الإدارة | الحجوزات | حسابي
+shot 297-AFTER-RELAUNCH
+saved xml 297-AFTER-RELAUNCH
+ md5-ok 297-AFTER-RELAUNCH
+ ON SCREEN: مفيش نت - بنعرض آخر بيانات محفوظة. اضغط للمحاولة تاني. | أهلا بيك | Joe Sharm Admin | 9+ | J | دور على حجز أو اسم أو كود | النهاردة  ·  الاثنين 28 ديسمبر | مفيش رحلات النهاردة | حاجزين بكرة: 5 أشخاص | إدارة الأسعار | ‹ | امسح التذكرة | تحصيل الكاش  ·  17 | حركة الفلوس | اتحصّل: ⁧دولار ⁦2160⁩⁩ | اترجّع: ⁧دولار ⁦0⁩⁩ | الصافي: ⁧دولار ⁦2160⁩⁩ | لسه هنرجّع: ⁧دولار ⁦1200⁩⁩ | لسه هنتحصّل: ⁧دولار ⁦2000⁩⁩ | منها 21 حجوزات مش محدد · لحد ⁧دولار ⁦1050⁩⁩ | افتح السجل | الرئيسية | الإدارة | الحجوزات | حسابي
+ ===== network back, polling for 60s =====
+ NETWORK ON again
+tap 'الحجوزات' at [409 2267]
+  CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): TDMTLM
+ 'TDMTLM' on screen after 2 scrolls
+ BADGE above the card: ['ملغي@1337']
+ BADGEWORD=ملغي
+ poll 1 at 32s: badge=[ملغي]
+ QUEUE OK: cancelled after 32s
+shot 297-QUEUE-OK
+saved xml 297-QUEUE-OK
+ md5-ok 297-QUEUE-OK
+ ON SCREEN: حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | الباقي: ⁧دولار ⁦100⁩⁩ | رحلة مركب لجزيرة تيران | ملغي | TDMTLM | ⁨Test Refund⁩  ·  شخصان | الثلاثاء، 29 ديسمبر 2026 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 6:24 م | إجمالي الحجز | ⁧دولار ⁦100⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الرئيسية | الإدارة | الحجوزات | حسابي
+ final state:
+ ON SCREEN: حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | الباقي: ⁧دولار ⁦100⁩⁩ | رحلة مركب لجزيرة تيران | ملغي | TDMTLM | ⁨Test Refund⁩  ·  شخصان | الثلاثاء، 29 ديسمبر 2026 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 6:24 م | إجمالي الحجز | ⁧دولار ⁦100⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الرئيسية | الإدارة | الحجوزات | حسابي
+ --- ALL NODES: LIST297 ---
+ NODE COUNT LIST297: 27
+  128,110: حدد الميعاد
+  186,110: الباقي: ⁧دولار ⁦0⁩⁩
+  268,110: كلّم العميل واتساب
+  476,110: Test Refund  ·  شخصان
+  553,110: GT
+  635,110: محتاج ميعاد استقبال
+  733,110: حدد الميعاد
+  888,110: الباقي: ⁧دولار ⁦100⁩⁩
+  970,110: كلّم العميل واتساب
+  1242,95: ملغي
+  1248,242: رحلة مركب لجزيرة تيران
+  1353,74: TDMTLM
+  1450,74: ⁨Test Refund⁩  ·  شخصان
+  1524,74: الثلاثاء، 29 ديسمبر 2026
+  1595,74: ⁦8:30⁩ ص
+  1669,74: مكان الاستلام: GT GT GT
+  1743,74: وقت الحجز: 28 ديسمبر 2026 · 6:24 م
+  1867,116: ⁧دولار ⁦100⁩⁩
+  1872,272: إجمالي الحجز
+  1966,116: ⁧دولار ⁦0⁩⁩
+  1971,228: المدفوع
+  2065,116: ⁧دولار ⁦0⁩⁩
+  2070,228: مفيش استرداد
+  2234,16: حسابي
+  2234,278: الحجوزات
+  2234,540: الإدارة
+  2234,802: الرئيسية
+ TXT: حدد الميعاد | الباقي: ⁧دولار ⁦0⁩⁩ | كلّم العميل واتساب | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | الباقي: ⁧دولار ⁦100⁩⁩ | رحلة مركب لجزيرة تيران | ملغي | TDMTLM | ⁨Test Refund⁩  ·  شخصان | الثلاثاء، 29 ديسمبر 2026 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 28 ديسمبر 2026 · 6:24 م | إجمالي الحجز | ⁧دولار ⁦100⁩⁩ | المدفوع | ⁧دولار ⁦0⁩⁩ | مفيش استرداد | الرئيسية | الإدارة | الحجوزات | حسابي
+##### B2. the normal case: network ON all the way #####
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | اختار رحلتك | تصفح الرحلات البحرية والجولات والمغامرات. فلتر بالقسم وافتح أي رحلة تشوف الصور والمشمول والمواعيد. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'استكشف' at [671 2267]
+tap 'رحلة مركب لجزيرة تيران' at [466 2114]
+ tapped trip 'رحلة مركب لجزيرة تيران' on scroll 1
+tap 'احجز الآن' at [281 2218]
+ near chip at [918 972]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1361]
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+MISS text among: التالي Next متابعة Continue تأكيد الحجز Confirm booking
+ no CTA visible, scrolling (try 1)
+ bottom CTA at [540 1444]
+ CODE GRABBED: []
+ CODE2=[]
+ after launch:
+ ON SCREEN: Joe Sharm Travel | كل أنواع الرحلات بلمسة واحدة | اللغة | English | Русский | Italiano | العربية | إنشاء حساب | المتابعة عبر جوجل | عندك حساب؟  | تسجيل الدخول | تصفح كضيف
+ FOCUS: com.joesharmtravel.app
+tap 'تسجيل الدخول' at [438 1959]
+tap field 0 at [487 910]
+tap field 1 at [534 1177]
+tap 'تسجيل الدخول' at [540 1476]
+ post-login:
+ ON SCREEN: تخطي | إدارة الرحلات | ضيف أو عدّل الرحلات والصور والأسعار والمواعيد من تبويب الإدارة. | التالي
+tap 'تخطي' at [934 316]
+MISS text among: تخطي Skip التالي Next
+tap 'الحجوزات' at [409 2267]
+ NO CODE2
+shot MISS-297-NOCODE2
+saved xml MISS-297-NOCODE2
+ md5-ok MISS-297-NOCODE2
+ ON SCREEN: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦100⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | TDMTLM | الرئيسية | الإدارة | الحجوزات | حسابي
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦100⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | TDMTLM | الرئيسية | الإدارة | الحجوزات | حسابي
+##### C. cleanup if it is still live #####
+ it is already ملغي - no cleanup needed
+ TXT: كل الحجوزات | ابحث بالاسم أو الكود | الكل | غير مدفوع | عربون | مدفوع | ملغي | كل المواعيد | النهاردة | بكرة | امسح التذكرة | حاجزين بكرة | رحلة مركب لجزيرة تيران  ·  2026-12-29 08:30 | Test Refund  ·  شخصان | GT | محتاج ميعاد استقبال | حدد الميعاد | الباقي: ⁧دولار ⁦100⁩⁩ | كلّم العميل واتساب | رحلة مركب لجزيرة تيران | TDMTLM | الرئيسية | الإدارة | الحجوزات | حسابي
+no crash
+##### DONE #####
