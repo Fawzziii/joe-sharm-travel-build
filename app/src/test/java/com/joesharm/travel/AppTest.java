@@ -1235,6 +1235,22 @@ public class AppTest {
         assertEquals("a fresh booking carries no canceller", "", Store.Booking.from(new Store.Booking().j()).cancelledBy);
     }
 
+    /**
+     * 1.99: the desk cancel line keeps the admin's name, and the guest line carries no actor. The
+     * name comes from actorName(), which is what this checks: a desk line must read
+     * "Joe Sharm Admin", never an address.
+     */
+    @Test
+    public void theDeskCancelLineKeepsTheAdminName() throws Exception {
+        MainActivity a = polish(0);
+        a.store.register("Joe Sharm Admin", "owner@joesharm.com", "1234");
+        a.store.login("owner@joesharm.com", "1234");
+        assertEquals("the desk line names the admin, not the address",
+                "Joe Sharm Admin", AdminExtra.actorName(a, "owner@joesharm.com"));
+        assertEquals("the guest line carries no actor", "", AdminExtra.actorName(a, ""));
+    }
+
+
     /** The admin bookings list cancels a confirmed booking only through the confirmation sheet. */
     @Test
     public void adminBookingCancelAsksFirst() throws Exception {
