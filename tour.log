@@ -16,3 +16,11 @@ tap 'تسجيل الدخول' at [540 1476]
 tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'حجوزاتي' at [409 2267]
+ customer list:
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | GGY67M | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | الرئيسية | استكشف | حسابي
+  CLICKABLE COUNT 0
+ no customer cancel control for C2V6TH
+shot MISS-199e-customer-cancelled
+saved xml MISS-199e-customer-cancelled
+ md5-ok MISS-199e-customer-cancelled
+ ON SCREEN: حجوزاتي | رحلات جاية | رحلة مركب لجزيرة تيران | ملغي | T2R6DW | ⁨Test Refund⁩  ·  شخص واحد | الأربعاء، 6 يناير 2027 | ⁦8:30⁩ ص | مكان الاستلام: GT GT GT | وقت الحجز: 27 ديسمبر 2026 · 7:25 م | الإجمالي | ⁧دولار ⁦50⁩⁩ | GGY67M | وقت الحجز: 28 ديسمبر 2026 · 2:39 ص | الرئيسية | استكشف | حسابي
