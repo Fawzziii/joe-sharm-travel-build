@@ -264,6 +264,7 @@ public class MainActivity extends BookingScreens {
         }
         // ADM-19: cash taken while the marina had no signal goes up as soon as there is one.
         flushPendingPays();
+        flushPendingCancels();
         if (!"roles".equals(screen)) AdminExtra.stopRolesWatch();
         boolean staffShell = staffUi() && "home".equals(screen);
         // The scan result is a closed flow with its own way out, so it carries no app bar of its own.
@@ -577,6 +578,59 @@ public class MainActivity extends BookingScreens {
             }
             public void fail(Exception e) { flushingPays = false; }
         });
+    }
+
+
+    private boolean flushingCancels = false;
+    private long lastCancelFlush = 0;
+
+    /**
+     * 1.100: sends one queued cancellation, then the next one on the render that follows. The queue
+     * is what makes "it will finish on its own when you are back online" true: it lives in the
+     * phone, not in the sheet that asked for the cancel.
+     */
+    void flushPendingCancels() {
+        if (flushingCancels || store == null || store.cloud == null || store.cloud.offline) return;
+        final java.util.List<Store.PendingCancel> q = store.pendingCancels();
+        if (q.isEmpty()) return;
+        long now = System.currentTimeMillis();
+        if (now - lastCancelFlush < 5000L) return;
+        lastCancelFlush = now;
+        final Store.PendingCancel c = q.get(0);
+        // A queued cancel may be hours old: it is only still true if the booking is still confirmed.
+        // Anything else (cancelled elsewhere, checked in, marked no-show) must not be overwritten -
+        // the entry is dropped and the phone says so, so nobody thinks it went through.
+        Store.Booking live = null;
+        for (Store.Booking b : store.bookings())
+            if (b.id != null && b.id.equals(c.bookingId)) { live = b; break; }
+        if (live != null && !"confirmed".equals(live.status)) {
+            store.removePendingCancel(c.bookingId);
+            android.util.Log.w("JSCancel", "queued cancel dropped: booking " + c.bookingId
+                    + " is " + live.status + ", not confirmed");
+            toast(T("booking_changed_reopen"));
+            render();
+            return;
+        }
+        flushingCancels = true;
+        CloudStore.Done<Void> d = new CloudStore.Done<Void>() {
+            public void ok(Void x) {
+                flushingCancels = false;
+                store.removePendingCancel(c.bookingId);
+                render();
+            }
+            public void fail(Exception e) {
+                flushingCancels = false;
+                // Waiting will not turn a refusal into a success: drop it and say what happened.
+                if (!CloudStore.offline(e)) {
+                    store.removePendingCancel(c.bookingId);
+                    android.util.Log.w("JSCancel", "queued cancel refused: " + e.getMessage());
+                    toast(T("booking_changed_reopen"));
+                    render();
+                }
+            }
+        };
+        if (c.desk) store.cloud.adminCancel(c.bookingId, c.reasonKey, c.reason, c.refundChoice, c.note, d);
+        else store.cloud.cancel(c.bookingId, d);
     }
 
 

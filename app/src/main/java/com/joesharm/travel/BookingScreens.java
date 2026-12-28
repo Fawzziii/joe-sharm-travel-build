@@ -1630,14 +1630,8 @@ abstract class BookingScreens extends ExtraScreens {
 
     /** A write that failed because there is no network, as opposed to one the server refused. */
     static boolean offlineError(Exception e) {
-        if (e == null) return false;
-        String n = e.getClass().getName().toLowerCase(java.util.Locale.US);
-        String msg = e.getMessage() == null ? "" : e.getMessage().toLowerCase(java.util.Locale.US);
-        if (n.contains("network") || n.contains("unavailable")) return true;
-        return msg.contains("unavailable") || msg.contains("network") || msg.contains("offline")
-                || msg.contains("timeout") || msg.contains("timed out") || msg.contains("failed to connect");
+        return CloudStore.offline(e);
     }
-
 
     /** One form for adding and for editing a trip. Editing keeps every booking and its seats. */
     void tripForm(LinearLayout b) {

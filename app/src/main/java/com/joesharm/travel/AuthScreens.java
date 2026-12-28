@@ -1127,6 +1127,20 @@ abstract class AuthScreens extends UiHelpers {
                         busy = false;
                         yes.setEnabled(true);
                         yes.setText(T("yes_cancel"));
+                        // 1.100: no network is not a refusal. A transaction cannot be queued offline,
+                        // so the intent is written to the phone's own queue and sent when there is a
+                        // connection - sheet open or closed, app running or restarted. Nothing about
+                        // the booking changes on this phone until the write actually lands.
+                        if (CloudStore.offline(e)) {
+                            Store.PendingCancel pc = new Store.PendingCancel();
+                            pc.bookingId = k.id;
+                            pc.ts = System.currentTimeMillis();
+                            store.addPendingCancel(pc);
+                            dlg.dismiss();
+                            toast(T("saved_will_sync"));
+                            render();
+                            return;
+                        }
                         guestErr.setText(T("err_permission".equals(errorKey(e))
                                 ? "booking_changed_reopen" : "cancel_failed_retry"));
                         guestErr.setVisibility(View.VISIBLE);
@@ -1385,6 +1399,24 @@ abstract class AuthScreens extends UiHelpers {
                         confirm.setEnabled(true);
                         confirm.setText(T("confirm_cancellation"));
                         paint.run();
+                        // 1.100: the same queue the guest uses. The reason, the note and the refund
+                        // decision travel with it, so the cancel the desk asked for is the cancel
+                        // that lands later - not a cancel with the reason missing.
+                        if (CloudStore.offline(e)) {
+                            Store.PendingCancel pc = new Store.PendingCancel();
+                            pc.bookingId = k.id;
+                            pc.desk = true;
+                            pc.reasonKey = keys[chosen[0]];
+                            pc.reason = T(keys[chosen[0]]);
+                            pc.note = note.getText().toString().trim();
+                            pc.refundChoice = refund;
+                            pc.ts = System.currentTimeMillis();
+                            store.addPendingCancel(pc);
+                            dlg.dismiss();
+                            toast(T("saved_will_sync"));
+                            render();
+                            return;
+                        }
                         // A permission failure here is the booking having moved on while the sheet was
                         // open (used, no-show, cancelled elsewhere): telling the desk to try again
                         // would only loop, so it says what to do instead.

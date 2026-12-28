@@ -23,6 +23,11 @@ final class TrialStore {
     void addPendingPay(Store.PendingPay p){Store.addPendingPay(prefs,p);}
     void removePendingPay(String opId){Store.removePendingPay(prefs,opId);}
     boolean hasPendingPay(String bookingId){return Store.hasPendingPay(prefs,bookingId);}
+    /** A cancellation with no network: kept on the phone and sent when there is one. */
+    List<Store.PendingCancel> pendingCancels(){return Store.pendingCancels(prefs);}
+    void addPendingCancel(Store.PendingCancel c){Store.addPendingCancel(prefs,c);}
+    void removePendingCancel(String bookingId){Store.removePendingCancel(prefs,bookingId);}
+    boolean hasPendingCancel(String bookingId){return Store.hasPendingCancel(prefs,bookingId);}
     Store.User guestOverride;
     void guest(){if(cloud!=null)cloud.startGuest();else{Store.User g=new Store.User();g.uid="";g.email="";g.name="";g.role="guest";guestOverride=g;}}
     Store.User session(){if(guestOverride!=null)return guestOverride;return cloud==null?local.session():cloud.session();}

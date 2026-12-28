@@ -1496,6 +1496,23 @@ final class CloudStore {
             }
         });
     }
+    /**
+     * 1.100: no network, as opposed to the server refusing. Only this kind of failure is worth
+     * queueing: a permission denial is the booking having moved on, and waiting will not fix it.
+     */
+    static boolean offline(Exception e) {
+        if (e == null) return false;
+        if (e instanceof FirebaseFirestoreException) {
+            FirebaseFirestoreException.Code c = ((FirebaseFirestoreException) e).getCode();
+            if (c == FirebaseFirestoreException.Code.UNAVAILABLE) return true;
+        }
+        String n = e.getClass().getName().toLowerCase(java.util.Locale.US);
+        String msg = e.getMessage() == null ? "" : e.getMessage().toLowerCase(java.util.Locale.US);
+        if (n.contains("network") || n.contains("unavailable")) return true;
+        return msg.contains("unavailable") || msg.contains("network") || msg.contains("offline")
+                || msg.contains("timeout") || msg.contains("timed out") || msg.contains("failed to connect");
+    }
+
     void book(String tripId,int seats,int children,int language,String pickup,String date,Done<Store.Booking> done){
         book(tripId, seats, children, language, pickup, date, true, done);
     }

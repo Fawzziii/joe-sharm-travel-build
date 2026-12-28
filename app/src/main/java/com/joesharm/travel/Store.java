@@ -803,6 +803,82 @@ public class Store {
         }
     }
 
+    /**
+     * 1.100: a cancellation the phone owes the server. A Firestore transaction needs a live
+     * connection and is never queued offline, so a cancel pressed with no network used to die with
+     * the sheet that asked for it. This is the same queue the desk's cash already uses, for the
+     * one write that must survive the sheet, the screen and the app being closed.
+     */
+    public static class PendingCancel {
+        public String bookingId = "", reasonKey = "", reason = "", note = "";
+        public long refundChoice = -1, ts = 0;
+        public boolean desk = false;   // the desk's cancel carries a reason; the guest's carries none
+
+        public JSONObject j() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("bookingId", bookingId); o.put("desk", desk);
+                o.put("reasonKey", reasonKey); o.put("reason", reason);
+                o.put("note", note); o.put("refundChoice", refundChoice); o.put("ts", ts);
+            } catch (Exception e) { android.util.Log.w("JSStore", "pending cancel could not be written", e); }
+            return o;
+        }
+
+        public static PendingCancel from(JSONObject o) {
+            PendingCancel c = new PendingCancel();
+            c.bookingId = o.optString("bookingId", "");
+            c.desk = o.optBoolean("desk", false);
+            c.reasonKey = o.optString("reasonKey", "");
+            c.reason = o.optString("reason", "");
+            c.note = o.optString("note", "");
+            c.refundChoice = o.optLong("refundChoice", -1);
+            c.ts = o.optLong("ts", 0);
+            return c;
+        }
+    }
+
+    public List<PendingCancel> pendingCancels() { return pendingCancels(sp); }
+
+    public void addPendingCancel(PendingCancel c) { addPendingCancel(sp, c); }
+
+    public void removePendingCancel(String bookingId) { removePendingCancel(sp, bookingId); }
+
+    public boolean hasPendingCancel(String bookingId) { return hasPendingCancel(sp, bookingId); }
+
+    public static List<PendingCancel> pendingCancels(SharedPreferences sp) {
+        List<PendingCancel> out = new ArrayList<PendingCancel>();
+        try {
+            JSONArray a = new JSONArray(sp.getString("pendingCancels", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(PendingCancel.from(a.getJSONObject(i)));
+        } catch (Exception e) { android.util.Log.w("JSStore", "pending cancels could not be read", e); }
+        return out;
+    }
+
+    private static void savePendingCancels(SharedPreferences sp, List<PendingCancel> list) {
+        JSONArray a = new JSONArray();
+        for (PendingCancel c : list) a.put(c.j());
+        sp.edit().putString("pendingCancels", a.toString()).apply();
+    }
+
+    /** One cancel per booking: a second press while the first is still owed adds nothing. */
+    public static void addPendingCancel(SharedPreferences sp, PendingCancel c) {
+        List<PendingCancel> all = pendingCancels(sp);
+        for (PendingCancel q : all) if (q.bookingId.equals(c.bookingId)) return;
+        all.add(c);
+        savePendingCancels(sp, all);
+    }
+
+    public static void removePendingCancel(SharedPreferences sp, String bookingId) {
+        List<PendingCancel> all = pendingCancels(sp);
+        for (int i = 0; i < all.size(); i++)
+            if (all.get(i).bookingId.equals(bookingId)) { all.remove(i); savePendingCancels(sp, all); return; }
+    }
+
+    public static boolean hasPendingCancel(SharedPreferences sp, String bookingId) {
+        for (PendingCancel c : pendingCancels(sp)) if (c.bookingId.equals(bookingId)) return true;
+        return false;
+    }
+
     public List<PendingPay> pendingPays() { return pendingPays(sp); }
 
     public void addPendingPay(PendingPay p) { addPendingPay(sp, p); }
