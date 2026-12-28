@@ -1,1 +1,39 @@
+name: 1-apkfetch-199
 
+# Scratch: put the built review APK on a temporary branch so it can be fetched with curl,
+# then the branch is deleted. No release, no tag, no change to qa-1.20.
+on:
+  push:
+    paths: ['.github/workflows/1-apkfetch-199.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: qa-1.20
+          fetch-depth: 1
+      - name: Download the built APK and put it on a scratch branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/apk
+          gh run download 52217433144 --repo Fawzziii/joe-sharm-travel-build -n joe-sharm-signed-apk-a9a8b8015ab4b024fff39a4a5d3675f7ae138517 -D /tmp/apk
+          find /tmp/apk -type f | head -20
+          APK=$(find /tmp/apk -name '*.apk' | head -1)
+          echo "apk=$APK"
+          mkdir -p /tmp/scratch && cd /tmp/scratch
+          git init -q .
+          git checkout -q -b apk-temp-199
+          cp "$APK" JoeSharm-Travel-1.99.apk
+          ls -l JoeSharm-Travel-1.99.apk
+          git add JoeSharm-Travel-1.99.apk
+          git -c user.name=Instinct -c user.email=instinct@users.noreply.github.com commit -qm "scratch: the 1.99 review APK"
+          git push -f https://x-access-token:${GH_TOKEN}@github.com/Fawzziii/joe-sharm-travel-build.git HEAD:apk-temp-199
+          echo pushed
