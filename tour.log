@@ -109,3 +109,22 @@ tap 'الحجوزات' at [409 2267]
  BADGEWORD=محجوز
  poll 2 at 47s: badge=[محجوز]
 tap 'الحجوزات' at [409 2267]
+ 'B8UTCC' on screen after 0 scrolls
+ BADGE above the card: ['محجوز@2054']
+ BADGEWORD=محجوز
+ poll 3 at 68s: badge=[محجوز]
+tap 'الحجوزات' at [409 2267]
+ 'B8UTCC' on screen after 0 scrolls
+ BADGE above the card: ['محجوز@2054']
+ BADGEWORD=محجوز
+ poll 4 at 88s: badge=[محجوز]
+tap 'الحجوزات' at [409 2267]
+ 'B8UTCC' on screen after 0 scrolls
+ BADGE above the card: ['محجوز@2054']
+ BADGEWORD=محجوز
+ poll 5 at 108s: badge=[محجوز]
+tap 'الحجوزات' at [409 2267]
+ 'B8UTCC' on screen after 0 scrolls
+ BADGE above the card: ['محجوز@2054']
+ BADGEWORD=محجوز
+ poll 6 at 128s: badge=[محجوز]
