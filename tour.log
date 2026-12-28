@@ -51,3 +51,13 @@ tap 'تخطي' at [934 316]
 MISS text among: تخطي Skip التالي Next
 tap 'الحجوزات' at [409 2267]
   CARDS ON SCREEN (0): none
+  CARDS ON SCREEN (1): TDMTLM
+ 'TDMTLM' on screen after 2 scrolls
+tap 'إلغاء الحجز' at [540 2133]
+tap 'أيوه، الغي' at [539 1615]
+ sheet, network ON:
+ ON SCREEN: الحجز اتلغى ليه؟ | Test Refund  ·  TDMTLM | العميل لغى | العميل مجاش | ظروف جوية | المرشد مش متاح | حجز مكرر | حجز غلط | ملاحظة (اختياري) | اختار سبب عشان تكمل. | تأكيد الإلغاء | رجوع
+tap 'حجز غلط' at [492 1726]
+ ===== network OFF, then confirm =====
+ NETWORK OFF (airplane + data + wifi)
+ confirm button [540 2103 تأكيد الإلغاء true]
